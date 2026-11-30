@@ -1,0 +1,71 @@
+import 'dart:convert';
+import 'dart:io';
+
+import 'package:flutter_test/flutter_test.dart';
+import 'package:sitara/core/time_format.dart';
+import 'package:sitara/core/zodiac.dart';
+import 'package:sitara/data/models.dart';
+
+void main() {
+  group('LocalClock', () {
+    test('reads the wall clock from the ISO string, not the phone zone', () {
+      expect(LocalClock.fromIso('2026-12-01T16:05:00+05:30').format(), '4:05pm');
+      expect(LocalClock.fromIso('2026-12-01T07:00:00-08:00').format(), '7am');
+      expect(LocalClock.fromIso('2026-12-02T00:08:46+05:30').format(), '12:08am');
+    });
+
+    test('formatSpan drops the shared am/pm', () {
+      expect(formatSpan('2026-12-01T16:05:00+05:30', '2026-12-01T17:00:00+05:30'), '4:05 to 5pm');
+      expect(formatSpan('2026-12-01T11:50:00+00:00', '2026-12-01T12:30:00+00:00'), '11:50am to 12:30pm');
+    });
+
+    test('formatContractDate is calendar only', () {
+      expect(formatContractDate('2026-12-01'), 'Tuesday, 1 December');
+    });
+  });
+
+  group('Sun sign', () {
+    test('boundaries', () {
+      expect(tropicalSunSign(DateTime(1993, 4, 17)), 'Aries');
+      expect(tropicalSunSign(DateTime(1999, 3, 10)), 'Pisces');
+      expect(tropicalSunSign(DateTime(1990, 12, 22)), 'Capricorn');
+      expect(tropicalSunSign(DateTime(1990, 1, 19)), 'Capricorn');
+      expect(tropicalSunSign(DateTime(1990, 1, 20)), 'Aquarius');
+    });
+  });
+
+  group('Mocks parse into the contracts', () {
+    final dir = Directory('assets/mocks');
+
+    test('every natal chart', () {
+      for (final f in dir.listSync().whereType<File>().where((f) => f.path.contains('natal_'))) {
+        final n = NatalChart.fromJson(jsonDecode(f.readAsStringSync()) as Json);
+        if (n.timePrecision == TimePrecision.unknown) {
+          expect(n.lagnaSign, isNull);
+        } else {
+          expect(n.moonSign, isNotNull);
+        }
+      }
+    });
+
+    test('the unknown-time persona offers two Moon signs (D43)', () {
+      final n = NatalChart.fromJson(jsonDecode(File('assets/mocks/natal_u_priya.json').readAsStringSync()) as Json);
+      expect(n.moonIsAmbiguous, isTrue);
+      expect(n.moonSignOptions, ['Scorpio', 'Sagittarius']);
+    });
+
+    test('every daily context and reading', () {
+      for (final f in dir.listSync().whereType<File>().where((f) => f.path.contains('daily_'))) {
+        DailyContext.fromJson(jsonDecode(f.readAsStringSync()) as Json);
+      }
+      final readings = Directory('assets/mocks/readings').listSync().whereType<File>().toList();
+      expect(readings.length, 35);
+      for (final f in readings) {
+        final r = Reading.fromJson(jsonDecode(f.readAsStringSync()) as Json);
+        expect(r.headline, isNotEmpty);
+        expect(r.areas.length, 5);
+        expect(r.headline.contains('—'), isFalse, reason: 'no em dashes in copy');
+      }
+    });
+  });
+}
