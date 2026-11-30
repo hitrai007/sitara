@@ -1,0 +1,586 @@
+{
+ "contract": "chart-contract/v1",
+ "user_id": "u_james",
+ "computed_at": "2026-11-30T17:46:10+00:00",
+ "engine": {
+  "source": "swisseph-mock",
+  "ayanamsa": "lahiri",
+  "node": "mean",
+  "dasha_year_days": 365.25,
+  "house_system": "whole_sign"
+ },
+ "birth": {
+  "date": "1991-02-21",
+  "time": "14:05",
+  "time_precision": "exact",
+  "place": {
+   "name": "London",
+   "lat": 51.5074,
+   "lon": -0.1278,
+   "tz": "Europe/London"
+  },
+  "utc": "1991-02-21T14:05:00+00:00",
+  "utc_offset_used": "0:00:00",
+  "tz_flags": []
+ },
+ "sun_sign_tropical": "Pisces",
+ "moon": {
+  "sign": "Taurus",
+  "lon": 33.86844,
+  "nakshatra": "Krittika",
+  "pada": 3
+ },
+ "moon_sign_options": null,
+ "lagna": {
+  "sign": "Cancer",
+  "lon": 94.38762
+ },
+ "planets": {
+  "Sun": {
+   "sign": "Aquarius",
+   "lon": 308.70328,
+   "nakshatra": "Shatabhisha",
+   "pada": 1,
+   "retro": false,
+   "house": 8
+  },
+  "Moon": {
+   "sign": "Taurus",
+   "lon": 33.86844,
+   "nakshatra": "Krittika",
+   "pada": 3,
+   "retro": false,
+   "house": 11
+  },
+  "Mars": {
+   "sign": "Taurus",
+   "lon": 46.72687,
+   "nakshatra": "Rohini",
+   "pada": 3,
+   "retro": false,
+   "house": 11
+  },
+  "Mercury": {
+   "sign": "Aquarius",
+   "lon": 301.80904,
+   "nakshatra": "Dhanishta",
+   "pada": 3,
+   "retro": false,
+   "house": 8
+  },
+  "Jupiter": {
+   "sign": "Cancer",
+   "lon": 101.91031,
+   "nakshatra": "Pushya",
+   "pada": 3,
+   "retro": true,
+   "house": 1
+  },
+  "Venus": {
+   "sign": "Pisces",
+   "lon": 335.28811,
+   "nakshatra": "Uttara Bhadrapada",
+   "pada": 1,
+   "retro": false,
+   "house": 9
+  },
+  "Saturn": {
+   "sign": "Capricorn",
+   "lon": 277.91978,
+   "nakshatra": "Uttara Ashadha",
+   "pada": 4,
+   "retro": false,
+   "house": 7
+  },
+  "Rahu": {
+   "sign": "Capricorn",
+   "lon": 272.66499,
+   "nakshatra": "Uttara Ashadha",
+   "pada": 2,
+   "retro": true,
+   "house": 7
+  },
+  "Ketu": {
+   "sign": "Cancer",
+   "lon": 92.66499,
+   "nakshatra": "Punarvasu",
+   "pada": 4,
+   "retro": true,
+   "house": 1
+  }
+ },
+ "dasha": {
+  "system": "vimshottari",
+  "balance_at_birth_years": 2.7592,
+  "maha": [
+   {
+    "lord": "Sun",
+    "start": "1987-11-25",
+    "end": "1993-11-25",
+    "antar": [
+     {
+      "lord": "Sun",
+      "start": "1987-11-25",
+      "end": "1988-03-14"
+     },
+     {
+      "lord": "Moon",
+      "start": "1988-03-14",
+      "end": "1988-09-13"
+     },
+     {
+      "lord": "Mars",
+      "start": "1988-09-13",
+      "end": "1989-01-18"
+     },
+     {
+      "lord": "Rahu",
+      "start": "1989-01-18",
+      "end": "1989-12-13"
+     },
+     {
+      "lord": "Jupiter",
+      "start": "1989-12-13",
+      "end": "1990-10-01"
+     },
+     {
+      "lord": "Saturn",
+      "start": "1990-10-01",
+      "end": "1991-09-13"
+     },
+     {
+      "lord": "Mercury",
+      "start": "1991-09-13",
+      "end": "1992-07-20"
+     },
+     {
+      "lord": "Ketu",
+      "start": "1992-07-20",
+      "end": "1992-11-25"
+     },
+     {
+      "lord": "Venus",
+      "start": "1992-11-25",
+      "end": "1993-11-25"
+     }
+    ]
+   },
+   {
+    "lord": "Moon",
+    "start": "1993-11-25",
+    "end": "2003-11-25",
+    "antar": [
+     {
+      "lord": "Moon",
+      "start": "1993-11-25",
+      "end": "1994-09-25"
+     },
+     {
+      "lord": "Mars",
+      "start": "1994-09-25",
+      "end": "1995-04-26"
+     },
+     {
+      "lord": "Rahu",
+      "start": "1995-04-26",
+      "end": "1996-10-25"
+     },
+     {
+      "lord": "Jupiter",
+      "start": "1996-10-25",
+      "end": "1998-02-24"
+     },
+     {
+      "lord": "Saturn",
+      "start": "1998-02-24",
+      "end": "1999-09-26"
+     },
+     {
+      "lord": "Mercury",
+      "start": "1999-09-26",
+      "end": "2001-02-24"
+     },
+     {
+      "lord": "Ketu",
+      "start": "2001-02-24",
+      "end": "2001-09-25"
+     },
+     {
+      "lord": "Venus",
+      "start": "2001-09-25",
+      "end": "2003-05-27"
+     },
+     {
+      "lord": "Sun",
+      "start": "2003-05-27",
+      "end": "2003-11-25"
+     }
+    ]
+   },
+   {
+    "lord": "Mars",
+    "start": "2003-11-25",
+    "end": "2010-11-25",
+    "antar": [
+     {
+      "lord": "Mars",
+      "start": "2003-11-25",
+      "end": "2004-04-23"
+     },
+     {
+      "lord": "Rahu",
+      "start": "2004-04-23",
+      "end": "2005-05-11"
+     },
+     {
+      "lord": "Jupiter",
+      "start": "2005-05-11",
+      "end": "2006-04-17"
+     },
+     {
+      "lord": "Saturn",
+      "start": "2006-04-17",
+      "end": "2007-05-27"
+     },
+     {
+      "lord": "Mercury",
+      "start": "2007-05-27",
+      "end": "2008-05-23"
+     },
+     {
+      "lord": "Ketu",
+      "start": "2008-05-23",
+      "end": "2008-10-19"
+     },
+     {
+      "lord": "Venus",
+      "start": "2008-10-19",
+      "end": "2009-12-19"
+     },
+     {
+      "lord": "Sun",
+      "start": "2009-12-19",
+      "end": "2010-04-26"
+     },
+     {
+      "lord": "Moon",
+      "start": "2010-04-26",
+      "end": "2010-11-25"
+     }
+    ]
+   },
+   {
+    "lord": "Rahu",
+    "start": "2010-11-25",
+    "end": "2028-11-25",
+    "antar": [
+     {
+      "lord": "Rahu",
+      "start": "2010-11-25",
+      "end": "2013-08-07"
+     },
+     {
+      "lord": "Jupiter",
+      "start": "2013-08-07",
+      "end": "2016-01-01"
+     },
+     {
+      "lord": "Saturn",
+      "start": "2016-01-01",
+      "end": "2018-11-07"
+     },
+     {
+      "lord": "Mercury",
+      "start": "2018-11-07",
+      "end": "2021-05-26"
+     },
+     {
+      "lord": "Ketu",
+      "start": "2021-05-26",
+      "end": "2022-06-14"
+     },
+     {
+      "lord": "Venus",
+      "start": "2022-06-14",
+      "end": "2025-06-14"
+     },
+     {
+      "lord": "Sun",
+      "start": "2025-06-14",
+      "end": "2026-05-08"
+     },
+     {
+      "lord": "Moon",
+      "start": "2026-05-08",
+      "end": "2027-11-07"
+     },
+     {
+      "lord": "Mars",
+      "start": "2027-11-07",
+      "end": "2028-11-25"
+     }
+    ]
+   },
+   {
+    "lord": "Jupiter",
+    "start": "2028-11-25",
+    "end": "2044-11-25",
+    "antar": [
+     {
+      "lord": "Jupiter",
+      "start": "2028-11-25",
+      "end": "2031-01-13"
+     },
+     {
+      "lord": "Saturn",
+      "start": "2031-01-13",
+      "end": "2033-07-26"
+     },
+     {
+      "lord": "Mercury",
+      "start": "2033-07-26",
+      "end": "2035-11-01"
+     },
+     {
+      "lord": "Ketu",
+      "start": "2035-11-01",
+      "end": "2036-10-07"
+     },
+     {
+      "lord": "Venus",
+      "start": "2036-10-07",
+      "end": "2039-06-08"
+     },
+     {
+      "lord": "Sun",
+      "start": "2039-06-08",
+      "end": "2040-03-26"
+     },
+     {
+      "lord": "Moon",
+      "start": "2040-03-26",
+      "end": "2041-07-26"
+     },
+     {
+      "lord": "Mars",
+      "start": "2041-07-26",
+      "end": "2042-07-02"
+     },
+     {
+      "lord": "Rahu",
+      "start": "2042-07-02",
+      "end": "2044-11-25"
+     }
+    ]
+   },
+   {
+    "lord": "Saturn",
+    "start": "2044-11-25",
+    "end": "2063-11-25",
+    "antar": [
+     {
+      "lord": "Saturn",
+      "start": "2044-11-25",
+      "end": "2047-11-28"
+     },
+     {
+      "lord": "Mercury",
+      "start": "2047-11-28",
+      "end": "2050-08-08"
+     },
+     {
+      "lord": "Ketu",
+      "start": "2050-08-08",
+      "end": "2051-09-16"
+     },
+     {
+      "lord": "Venus",
+      "start": "2051-09-16",
+      "end": "2054-11-16"
+     },
+     {
+      "lord": "Sun",
+      "start": "2054-11-16",
+      "end": "2055-10-29"
+     },
+     {
+      "lord": "Moon",
+      "start": "2055-10-29",
+      "end": "2057-05-29"
+     },
+     {
+      "lord": "Mars",
+      "start": "2057-05-29",
+      "end": "2058-07-08"
+     },
+     {
+      "lord": "Rahu",
+      "start": "2058-07-08",
+      "end": "2061-05-14"
+     },
+     {
+      "lord": "Jupiter",
+      "start": "2061-05-14",
+      "end": "2063-11-25"
+     }
+    ]
+   },
+   {
+    "lord": "Mercury",
+    "start": "2063-11-25",
+    "end": "2080-11-25",
+    "antar": [
+     {
+      "lord": "Mercury",
+      "start": "2063-11-25",
+      "end": "2066-04-23"
+     },
+     {
+      "lord": "Ketu",
+      "start": "2066-04-23",
+      "end": "2067-04-20"
+     },
+     {
+      "lord": "Venus",
+      "start": "2067-04-20",
+      "end": "2070-02-18"
+     },
+     {
+      "lord": "Sun",
+      "start": "2070-02-18",
+      "end": "2070-12-26"
+     },
+     {
+      "lord": "Moon",
+      "start": "2070-12-26",
+      "end": "2072-05-26"
+     },
+     {
+      "lord": "Mars",
+      "start": "2072-05-26",
+      "end": "2073-05-23"
+     },
+     {
+      "lord": "Rahu",
+      "start": "2073-05-23",
+      "end": "2075-12-11"
+     },
+     {
+      "lord": "Jupiter",
+      "start": "2075-12-11",
+      "end": "2078-03-18"
+     },
+     {
+      "lord": "Saturn",
+      "start": "2078-03-18",
+      "end": "2080-11-25"
+     }
+    ]
+   },
+   {
+    "lord": "Ketu",
+    "start": "2080-11-25",
+    "end": "2087-11-25",
+    "antar": [
+     {
+      "lord": "Ketu",
+      "start": "2080-11-25",
+      "end": "2081-04-23"
+     },
+     {
+      "lord": "Venus",
+      "start": "2081-04-23",
+      "end": "2082-06-23"
+     },
+     {
+      "lord": "Sun",
+      "start": "2082-06-23",
+      "end": "2082-10-29"
+     },
+     {
+      "lord": "Moon",
+      "start": "2082-10-29",
+      "end": "2083-05-30"
+     },
+     {
+      "lord": "Mars",
+      "start": "2083-05-30",
+      "end": "2083-10-26"
+     },
+     {
+      "lord": "Rahu",
+      "start": "2083-10-26",
+      "end": "2084-11-12"
+     },
+     {
+      "lord": "Jupiter",
+      "start": "2084-11-12",
+      "end": "2085-10-19"
+     },
+     {
+      "lord": "Saturn",
+      "start": "2085-10-19",
+      "end": "2086-11-28"
+     },
+     {
+      "lord": "Mercury",
+      "start": "2086-11-28",
+      "end": "2087-11-25"
+     }
+    ]
+   },
+   {
+    "lord": "Venus",
+    "start": "2087-11-25",
+    "end": "2107-11-26",
+    "antar": [
+     {
+      "lord": "Venus",
+      "start": "2087-11-25",
+      "end": "2091-03-27"
+     },
+     {
+      "lord": "Sun",
+      "start": "2091-03-27",
+      "end": "2092-03-26"
+     },
+     {
+      "lord": "Moon",
+      "start": "2092-03-26",
+      "end": "2093-11-25"
+     },
+     {
+      "lord": "Mars",
+      "start": "2093-11-25",
+      "end": "2095-01-25"
+     },
+     {
+      "lord": "Rahu",
+      "start": "2095-01-25",
+      "end": "2098-01-25"
+     },
+     {
+      "lord": "Jupiter",
+      "start": "2098-01-25",
+      "end": "2100-09-26"
+     },
+     {
+      "lord": "Saturn",
+      "start": "2100-09-26",
+      "end": "2103-11-26"
+     },
+     {
+      "lord": "Mercury",
+      "start": "2103-11-26",
+      "end": "2106-09-26"
+     },
+     {
+      "lord": "Ketu",
+      "start": "2106-09-26",
+      "end": "2107-11-26"
+     }
+    ]
+   }
+  ]
+ }
+}
