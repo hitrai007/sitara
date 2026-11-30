@@ -1,0 +1,96 @@
+{
+ "contract": "reading/v0",
+ "generator": "tools/make_readings.py (templated mock, not the production engine)",
+ "user_id": "u_james",
+ "first_name": "James",
+ "date": "2026-12-03",
+ "confidence": "high",
+ "tone": "steady",
+ "start_flag": "begin",
+ "headline_area": "work",
+ "notification": "Send the message you have been sitting on between 3:11 and 3:52pm.",
+ "home": {
+  "headline": "An even, steady day.",
+  "summary": "Nothing loud is coming today, which is its own kind of gift. Small, finished things count. With the Moon where it is for you, your heart leads, which is lovely for play and less good for big bets.",
+  "body": [
+   "The day lands most on work, especially messages, outreach and short trips. It is a good moment to act on it.",
+   "Money looks the brightest today, while work wants a softer touch. Lean on the first, go easy on the second.",
+   "If you only do one thing, send the message you have been sitting on between 3:11 and 3:52pm. That hour is on your side."
+  ],
+  "area_lines": {
+   "mind": {
+    "band": "steady",
+    "text": "Even, nothing to push."
+   },
+   "health": {
+    "band": "steady",
+    "text": "Even, nothing to push."
+   },
+   "work": {
+    "band": "steady",
+    "text": "Even, nothing to push."
+   },
+   "money": {
+    "band": "good",
+    "text": "Open and easy."
+   },
+   "love": {
+    "band": "steady",
+    "text": "Even, nothing to push."
+   }
+  },
+  "window_lines": {
+   "best": {
+    "start": "2026-12-03T15:11:42+00:00",
+    "end": "2026-12-03T15:52:01+00:00",
+    "text": "Your best hour is 3:11 to 3:52pm. Use it to send the message you have been sitting on."
+   },
+   "avoid": {
+    "start": "2026-12-03T12:50:36+00:00",
+    "end": "2026-12-03T13:51:04+00:00",
+    "text": "Keep 12:50 to 1:51pm free of fresh starts and big decisions."
+   }
+  },
+  "segments": [
+   {
+    "start": "2026-12-03T06:00:00+00:00",
+    "end": "2026-12-03T23:00:00+00:00",
+    "band": "steady"
+   }
+  ],
+  "why": [
+   {
+    "reason_id": "chandra",
+    "title": "Your Moon sign is Taurus",
+    "text": "Today's Moon is in Virgo, the 5th sign from your Taurus Moon. In that spot, your heart leads, which is lovely for play and less good for big bets."
+   },
+   {
+    "reason_id": "tara",
+    "title": "The Moon is in Hasta",
+    "text": "Hasta is a star of plenty for you, so money and resources flow more easily."
+   },
+   {
+    "reason_id": "topic",
+    "title": "Your rising sign is Cancer",
+    "text": "From Cancer rising, today's Moon falls in your 3rd house, the part of life linked to messages, outreach and short trips. That is why work is in focus."
+   }
+  ],
+  "remedies": [
+   {
+    "planet": "Mercury",
+    "kind": "mantra",
+    "title": "Om Budhaya Namah",
+    "text": "Say it 7 times before an important conversation or email.",
+    "why": "Mercury's mantra helps the right words arrive at the right time."
+   },
+   {
+    "planet": "Moon",
+    "kind": "colour",
+    "title": "Wear something white or silver",
+    "text": "A white shirt, a silver ring, even a pale scarf. Something soft and light, like moonlight.",
+    "why": "White is the Moon's colour, a quiet reminder to stay cool and kind."
+   }
+  ],
+  "remedy_callback": "The Moon asked for a little care yesterday as well. Keep the same gentle rhythm, it is building something."
+ }
+}

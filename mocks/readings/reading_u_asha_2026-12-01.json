@@ -1,0 +1,102 @@
+{
+ "contract": "reading/v0",
+ "generator": "tools/make_readings.py (templated mock, not the production engine)",
+ "user_id": "u_asha",
+ "first_name": "Asha",
+ "date": "2026-12-01",
+ "confidence": "high",
+ "tone": "split",
+ "start_flag": "maintain",
+ "headline_area": "love",
+ "notification": "Say the kind thing out loud between 4:53 and 5:50pm.",
+ "home": {
+  "headline": "Asha, slow start, things click after 9am.",
+  "summary": "Today has two moods, and knowing when it turns helps you use both. With the Moon where it is for you, your attention goes to partners and the people you deal with.",
+  "body": [
+   "Until 9am the day feels steady. After that it turns strong. If you can, save what matters for the later part.",
+   "The day lands most on love and family, especially romance, children and play. It is a good moment to act on it.",
+   "Mind and mood looks the brightest today, while work wants a softer touch. Lean on the first, go easy on the second.",
+   "If you only do one thing, say the kind thing out loud between 4:53 and 5:50pm. That hour is on your side."
+  ],
+  "area_lines": {
+   "mind": {
+    "band": "good",
+    "text": "Open and easy."
+   },
+   "health": {
+    "band": "good",
+    "text": "Open and easy."
+   },
+   "work": {
+    "band": "good",
+    "text": "Open and easy."
+   },
+   "money": {
+    "band": "good",
+    "text": "Open and easy."
+   },
+   "love": {
+    "band": "good",
+    "text": "Open and easy."
+   }
+  },
+  "window_lines": {
+   "best": {
+    "start": "2026-12-01T16:53:12+05:30",
+    "end": "2026-12-01T17:50:08+05:30",
+    "text": "Your best hour is 4:53 to 5:50pm. Use it to say the kind thing out loud."
+   },
+   "avoid": {
+    "start": "2026-12-01T14:59:19+05:30",
+    "end": "2026-12-01T16:24:44+05:30",
+    "text": "Keep 2:59 to 4:24pm free of fresh starts and big decisions."
+   }
+  },
+  "segments": [
+   {
+    "start": "2026-12-01T06:00:00+05:30",
+    "end": "2026-12-01T09:00:57+05:30",
+    "band": "steady"
+   },
+   {
+    "start": "2026-12-01T09:00:57+05:30",
+    "end": "2026-12-01T23:00:00+05:30",
+    "band": "strong"
+   }
+  ],
+  "why": [
+   {
+    "reason_id": "chandra",
+    "title": "Your Moon sign is Aquarius",
+    "text": "Today's Moon is in Leo, the 7th sign from your Aquarius Moon. In that spot, your attention goes to partners and the people you deal with."
+   },
+   {
+    "reason_id": "tara",
+    "title": "The Moon is in Magha",
+    "text": "Magha is a star of friction for you, so small delays and crossed wires are more likely. It moves on at 9am."
+   },
+   {
+    "reason_id": "topic",
+    "title": "Your rising sign is Aries",
+    "text": "From Aries rising, today's Moon falls in your 5th house, the part of life linked to romance, children and play. That is why love and family is in focus."
+   }
+  ],
+  "remedies": [
+   {
+    "planet": "Moon",
+    "kind": "colour",
+    "title": "Wear something white or silver",
+    "text": "A white shirt, a silver ring, even a pale scarf. Something soft and light, like moonlight.",
+    "why": "White is the Moon's colour, a quiet reminder to stay cool and kind."
+   },
+   {
+    "planet": "Ketu",
+    "kind": "habit",
+    "title": "Sit quietly for five minutes",
+    "text": "No goal, no app. Just sit and notice your breath.",
+    "why": "Ketu is the inner world, and stillness is its remedy."
+   }
+  ],
+  "remedy_callback": null
+ }
+}

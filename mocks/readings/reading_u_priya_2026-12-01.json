@@ -1,0 +1,91 @@
+{
+ "contract": "reading/v0",
+ "generator": "tools/make_readings.py (templated mock, not the production engine)",
+ "user_id": "u_priya",
+ "first_name": "Priya",
+ "date": "2026-12-01",
+ "confidence": "low",
+ "tone": "good",
+ "start_flag": "begin",
+ "headline_area": "work",
+ "notification": "Start the task you keep pushing back between 7:53 and 8:41am.",
+ "home": {
+  "headline": "Priya, a bright day for Scorpio Moons.",
+  "summary": "For Scorpio Moons, your work and public side get the spotlight. Today leans kind. There is room to get things done without forcing them.",
+  "body": [
+   "The day lands most on work, especially your career and how you are seen. It is a good moment to act on it.",
+   "Mind and mood looks the brightest today, while work wants a softer touch. Lean on the first, go easy on the second.",
+   "If you only do one thing, start the task you keep pushing back between 7:53 and 8:41am. That hour is on your side."
+  ],
+  "area_lines": {
+   "mind": {
+    "band": "good",
+    "text": "Open and easy."
+   },
+   "health": {
+    "band": "good",
+    "text": "Open and easy."
+   },
+   "work": {
+    "band": "good",
+    "text": "Open and easy."
+   },
+   "money": {
+    "band": "good",
+    "text": "Open and easy."
+   },
+   "love": {
+    "band": "good",
+    "text": "Open and easy."
+   }
+  },
+  "window_lines": {
+   "best": {
+    "start": "2026-12-01T07:53:07-08:00",
+    "end": "2026-12-01T08:41:48-08:00",
+    "text": "Your best hour is 7:53 to 8:41am. Use it to start the task you keep pushing back."
+   },
+   "avoid": {
+    "start": "2026-12-01T14:22:37-08:00",
+    "end": "2026-12-01T15:35:39-08:00",
+    "text": "Keep 2:22 to 3:35pm free of fresh starts and big decisions."
+   }
+  },
+  "segments": [
+   {
+    "start": "2026-12-01T06:00:00-08:00",
+    "end": "2026-12-01T23:00:00-08:00",
+    "band": "good"
+   }
+  ],
+  "why": [
+   {
+    "reason_id": "chandra",
+    "title": "Your Moon sign is Scorpio",
+    "text": "Today's Moon is in Leo, the 10th sign from your Scorpio Moon. In that spot, your work and public side get the spotlight."
+   },
+   {
+    "reason_id": "confidence",
+    "title": "Why this is broad",
+    "text": "Without a birth time we read from your Moon sign alone, so this reading is shared with others born under the same Moon. Add a time range to make it yours."
+   }
+  ],
+  "remedies": [
+   {
+    "planet": "Mercury",
+    "kind": "colour",
+    "title": "Wear a touch of green",
+    "text": "A green top, a leaf on your desk, a green pen. Small is enough.",
+    "why": "Green belongs to Mercury, the planet of clear words and quick thinking."
+   },
+   {
+    "planet": "Venus",
+    "kind": "mantra",
+    "title": "Om Shukraya Namah",
+    "text": "Say it 6 times in the evening, slowly, with your eyes closed.",
+    "why": "Venus' mantra invites warmth into relationships."
+   }
+  ],
+  "remedy_callback": null
+ }
+}

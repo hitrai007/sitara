@@ -1,0 +1,101 @@
+{
+ "contract": "reading/v0",
+ "generator": "tools/make_readings.py (templated mock, not the production engine)",
+ "user_id": "u_meera",
+ "first_name": "Meera",
+ "date": "2026-12-06",
+ "confidence": "high",
+ "tone": "steady",
+ "start_flag": "maintain",
+ "headline_area": "work",
+ "notification": "Tidy your list before adding to it between 10:28 and 11:20am.",
+ "home": {
+  "headline": "An even, steady day.",
+  "summary": "Nothing loud is coming today, which is its own kind of gift. Small, finished things count. With the Moon where it is for you, you look for meaning, advice and a bigger picture.",
+  "body": [
+   "The day lands most on work, especially chores, competition and health routines. Keep things simple there and you will be fine.",
+   "Work looks the brightest today, while mind and mood wants a softer touch. Lean on the first, go easy on the second.",
+   "If you only do one thing, tidy your list before adding to it between 10:28 and 11:20am. That hour is on your side."
+  ],
+  "area_lines": {
+   "mind": {
+    "band": "steady",
+    "text": "Even, nothing to push."
+   },
+   "health": {
+    "band": "steady",
+    "text": "Even, nothing to push."
+   },
+   "work": {
+    "band": "steady",
+    "text": "Even, nothing to push."
+   },
+   "money": {
+    "band": "steady",
+    "text": "Even, nothing to push."
+   },
+   "love": {
+    "band": "steady",
+    "text": "Even, nothing to push."
+   }
+  },
+  "window_lines": {
+   "best": {
+    "start": "2026-12-06T10:28:21+05:30",
+    "end": "2026-12-06T11:20:11+05:30",
+    "text": "Your best hour is 10:28 to 11:20am. Use it to tidy your list before adding to it."
+   },
+   "avoid": {
+    "start": "2026-12-06T16:05:13+05:30",
+    "end": "2026-12-06T17:22:57+05:30",
+    "text": "Keep 4:05 to 5:22pm free of fresh starts and big decisions."
+   }
+  },
+  "segments": [
+   {
+    "start": "2026-12-06T06:00:00+05:30",
+    "end": "2026-12-06T13:38:27+05:30",
+    "band": "steady"
+   },
+   {
+    "start": "2026-12-06T13:38:27+05:30",
+    "end": "2026-12-06T23:00:00+05:30",
+    "band": "careful"
+   }
+  ],
+  "why": [
+   {
+    "reason_id": "chandra",
+    "title": "Your Moon sign is Aquarius",
+    "text": "Today's Moon is in Libra, the 9th sign from your Aquarius Moon. In that spot, you look for meaning, advice and a bigger picture."
+   },
+   {
+    "reason_id": "tara",
+    "title": "The Moon is in Swati",
+    "text": "Swati is a deeply supportive star for you, so the people around you have your back. It moves on at 1:38pm."
+   },
+   {
+    "reason_id": "topic",
+    "title": "Your rising sign is Taurus",
+    "text": "From Taurus rising, today's Moon falls in your 6th house, the part of life linked to chores, competition and health routines. That is why work is in focus."
+   }
+  ],
+  "remedies": [
+   {
+    "planet": "Moon",
+    "kind": "water",
+    "title": "Drink water slowly",
+    "text": "Keep a glass of water close and take slow sips through the day. Let each one feel like a small pause.",
+    "why": "The Moon rules water and the mind, so calm water helps calm the mood."
+   },
+   {
+    "planet": "Rahu",
+    "kind": "habit",
+    "title": "Unplug for twenty minutes",
+    "text": "Put the phone in another room and do one thing with your hands.",
+    "why": "Rahu stirs restlessness, and a short break from screens settles it."
+   }
+  ],
+  "remedy_callback": "The Moon asked for a little care yesterday as well. Keep the same gentle rhythm, it is building something."
+ }
+}

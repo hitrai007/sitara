@@ -1,0 +1,91 @@
+{
+ "contract": "reading/v0",
+ "generator": "tools/make_readings.py (templated mock, not the production engine)",
+ "user_id": "u_priya",
+ "first_name": "Priya",
+ "date": "2026-12-04",
+ "confidence": "low",
+ "tone": "strong",
+ "start_flag": "begin",
+ "headline_area": "money",
+ "notification": "Settle a pending bill or claim between 11:57am and 12:46pm.",
+ "home": {
+  "headline": "A bright day for Scorpio Moons.",
+  "summary": "For Scorpio Moons, wishes, gains and friends come together. Today has a tailwind. Things you push on are likely to move, and people meet you halfway.",
+  "body": [
+   "The day lands most on money, especially gains, friends and wishes. It is a good moment to act on it.",
+   "Mind and mood looks the brightest today, while work wants a softer touch. Lean on the first, go easy on the second.",
+   "If you only do one thing, settle a pending bill or claim between 11:57am and 12:46pm. That hour is on your side."
+  ],
+  "area_lines": {
+   "mind": {
+    "band": "strong",
+    "text": "Wind at your back."
+   },
+   "health": {
+    "band": "good",
+    "text": "Open and easy."
+   },
+   "work": {
+    "band": "good",
+    "text": "Open and easy."
+   },
+   "money": {
+    "band": "good",
+    "text": "Open and easy."
+   },
+   "love": {
+    "band": "good",
+    "text": "Open and easy."
+   }
+  },
+  "window_lines": {
+   "best": {
+    "start": "2026-12-04T11:57:45-08:00",
+    "end": "2026-12-04T12:46:11-08:00",
+    "text": "Your best hour is 11:57am to 12:46pm. Use it to settle a pending bill or claim."
+   },
+   "avoid": {
+    "start": "2026-12-04T10:45:07-08:00",
+    "end": "2026-12-04T11:57:45-08:00",
+    "text": "Keep 10:45 to 11:57am free of fresh starts and big decisions."
+   }
+  },
+  "segments": [
+   {
+    "start": "2026-12-04T06:00:00-08:00",
+    "end": "2026-12-04T23:00:00-08:00",
+    "band": "strong"
+   }
+  ],
+  "why": [
+   {
+    "reason_id": "chandra",
+    "title": "Your Moon sign is Scorpio",
+    "text": "Today's Moon is in Virgo, the 11th sign from your Scorpio Moon. In that spot, wishes, gains and friends come together."
+   },
+   {
+    "reason_id": "confidence",
+    "title": "Why this is broad",
+    "text": "Without a birth time we read from your Moon sign alone, so this reading is shared with others born under the same Moon. Add a time range to make it yours."
+   }
+  ],
+  "remedies": [
+   {
+    "planet": "Jupiter",
+    "kind": "colour",
+    "title": "Wear something yellow",
+    "text": "A soft yellow, like early sun. A scarf, a shirt or a flower on the table.",
+    "why": "Yellow is Jupiter's colour, linked with growth and good judgement."
+   },
+   {
+    "planet": "Mars",
+    "kind": "mantra",
+    "title": "Om Angarakaya Namah",
+    "text": "Say it 9 times before a demanding task, steady and unhurried.",
+    "why": "Mars' mantra channels courage without the sharp edges."
+   }
+  ],
+  "remedy_callback": "Jupiter asked for a little care yesterday as well. Keep the same gentle rhythm, it is building something."
+ }
+}

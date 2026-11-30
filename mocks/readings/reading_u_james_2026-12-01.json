@@ -1,0 +1,96 @@
+{
+ "contract": "reading/v0",
+ "generator": "tools/make_readings.py (templated mock, not the production engine)",
+ "user_id": "u_james",
+ "first_name": "James",
+ "date": "2026-12-01",
+ "confidence": "high",
+ "tone": "steady",
+ "start_flag": "begin",
+ "headline_area": "money",
+ "notification": "Settle a pending bill or claim between 8:26 and 9:06am.",
+ "home": {
+  "headline": "James, an even, steady day.",
+  "summary": "Nothing loud is coming today, which is its own kind of gift. Small, finished things count. With the Moon where it is for you, you want comfort and home more than the outside world.",
+  "body": [
+   "The day lands most on money, especially savings, family and the way you speak. It is a good moment to act on it.",
+   "Mind and mood looks the brightest today, while work wants a softer touch. Lean on the first, go easy on the second.",
+   "If you only do one thing, settle a pending bill or claim between 8:26 and 9:06am. That hour is on your side."
+  ],
+  "area_lines": {
+   "mind": {
+    "band": "steady",
+    "text": "Even, nothing to push."
+   },
+   "health": {
+    "band": "steady",
+    "text": "Even, nothing to push."
+   },
+   "work": {
+    "band": "steady",
+    "text": "Even, nothing to push."
+   },
+   "money": {
+    "band": "steady",
+    "text": "Even, nothing to push."
+   },
+   "love": {
+    "band": "steady",
+    "text": "Even, nothing to push."
+   }
+  },
+  "window_lines": {
+   "best": {
+    "start": "2026-12-01T08:26:08+00:00",
+    "end": "2026-12-01T09:06:46+00:00",
+    "text": "Your best hour is 8:26 to 9:06am. Use it to settle a pending bill or claim."
+   },
+   "avoid": {
+    "start": "2026-12-01T13:51:16+00:00",
+    "end": "2026-12-01T14:52:13+00:00",
+    "text": "Keep 1:51 to 2:52pm free of fresh starts and big decisions."
+   }
+  },
+  "segments": [
+   {
+    "start": "2026-12-01T06:00:00+00:00",
+    "end": "2026-12-01T23:00:00+00:00",
+    "band": "steady"
+   }
+  ],
+  "why": [
+   {
+    "reason_id": "chandra",
+    "title": "Your Moon sign is Taurus",
+    "text": "Today's Moon is in Leo, the 4th sign from your Taurus Moon. In that spot, you want comfort and home more than the outside world."
+   },
+   {
+    "reason_id": "tara",
+    "title": "The Moon is in Purva Phalguni",
+    "text": "Purva Phalguni is a deeply supportive star for you, so the people around you have your back."
+   },
+   {
+    "reason_id": "topic",
+    "title": "Your rising sign is Cancer",
+    "text": "From Cancer rising, today's Moon falls in your 2nd house, the part of life linked to savings, family and the way you speak. That is why money is in focus."
+   }
+  ],
+  "remedies": [
+   {
+    "planet": "Jupiter",
+    "kind": "colour",
+    "title": "Wear something yellow",
+    "text": "A soft yellow, like early sun. A scarf, a shirt or a flower on the table.",
+    "why": "Yellow is Jupiter's colour, linked with growth and good judgement."
+   },
+   {
+    "planet": "Venus",
+    "kind": "habit",
+    "title": "Bring fresh flowers home",
+    "text": "Even one stem in a glass. Put it where you will see it this evening.",
+    "why": "Venus loves beauty and ease, and small beauty softens the whole day."
+   }
+  ],
+  "remedy_callback": null
+ }
+}

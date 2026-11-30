@@ -1,0 +1,96 @@
+{
+ "contract": "reading/v0",
+ "generator": "tools/make_readings.py (templated mock, not the production engine)",
+ "user_id": "u_james",
+ "first_name": "James",
+ "date": "2026-12-05",
+ "confidence": "high",
+ "tone": "strong",
+ "start_flag": "begin",
+ "headline_area": "love",
+ "notification": "Call someone you miss between 11:50am and 12:30pm.",
+ "home": {
+  "headline": "A day that carries you.",
+  "summary": "Today has a tailwind. Things you push on are likely to move, and people meet you halfway. With the Moon where it is for you, you are sharp at clearing problems and beating a to-do list.",
+  "body": [
+   "The day lands most on love and family, especially home, family and comfort. It is a good moment to act on it.",
+   "Mind and mood looks the brightest today, while work wants a softer touch. Lean on the first, go easy on the second.",
+   "If you only do one thing, call someone you miss between 11:50am and 12:30pm. That hour is on your side."
+  ],
+  "area_lines": {
+   "mind": {
+    "band": "strong",
+    "text": "Wind at your back."
+   },
+   "health": {
+    "band": "good",
+    "text": "Open and easy."
+   },
+   "work": {
+    "band": "good",
+    "text": "Open and easy."
+   },
+   "money": {
+    "band": "good",
+    "text": "Open and easy."
+   },
+   "love": {
+    "band": "good",
+    "text": "Open and easy."
+   }
+  },
+  "window_lines": {
+   "best": {
+    "start": "2026-12-05T11:50:57+00:00",
+    "end": "2026-12-05T12:30:58+00:00",
+    "text": "Your best hour is 11:50am to 12:30pm. Use it to call someone you miss."
+   },
+   "avoid": {
+    "start": "2026-12-05T09:50:53+00:00",
+    "end": "2026-12-05T10:50:55+00:00",
+    "text": "Keep 9:50 to 10:50am free of fresh starts and big decisions."
+   }
+  },
+  "segments": [
+   {
+    "start": "2026-12-05T06:00:00+00:00",
+    "end": "2026-12-05T23:00:00+00:00",
+    "band": "strong"
+   }
+  ],
+  "why": [
+   {
+    "reason_id": "chandra",
+    "title": "Your Moon sign is Taurus",
+    "text": "Today's Moon is in Libra, the 6th sign from your Taurus Moon. In that spot, you are sharp at clearing problems and beating a to-do list."
+   },
+   {
+    "reason_id": "tara",
+    "title": "The Moon is in Swati",
+    "text": "Swati is a star of comfort for you, so the body and home feel settled."
+   },
+   {
+    "reason_id": "topic",
+    "title": "Your rising sign is Cancer",
+    "text": "From Cancer rising, today's Moon falls in your 4th house, the part of life linked to home, family and comfort. That is why love and family is in focus."
+   }
+  ],
+  "remedies": [
+   {
+    "planet": "Moon",
+    "kind": "colour",
+    "title": "Wear something white or silver",
+    "text": "A white shirt, a silver ring, even a pale scarf. Something soft and light, like moonlight.",
+    "why": "White is the Moon's colour, a quiet reminder to stay cool and kind."
+   },
+   {
+    "planet": "Rahu",
+    "kind": "habit",
+    "title": "Unplug for twenty minutes",
+    "text": "Put the phone in another room and do one thing with your hands.",
+    "why": "Rahu stirs restlessness, and a short break from screens settles it."
+   }
+  ],
+  "remedy_callback": "The Moon asked for a little care yesterday as well. Keep the same gentle rhythm, it is building something."
+ }
+}

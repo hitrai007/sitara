@@ -1,0 +1,99 @@
+{
+ "contract": "reading/v0",
+ "generator": "tools/make_readings.py (templated mock, not the production engine)",
+ "user_id": "u_meera",
+ "first_name": "Meera",
+ "date": "2026-12-07",
+ "confidence": "high",
+ "tone": "good",
+ "start_flag": "maintain",
+ "headline_area": "mind",
+ "notification": "Read something that lifts you between 5:23 and 6:31pm.",
+ "home": {
+  "headline": "A good day for mind and mood.",
+  "summary": "Today leans kind. There is room to get things done without forcing them. With the Moon where it is for you, you look for meaning, advice and a bigger picture.",
+  "body": [
+   "The day lands most on mind and mood. It is a good moment to act on it.",
+   "Mind and mood looks the brightest today, while work wants a softer touch. Lean on the first, go easy on the second.",
+   "If you only do one thing, read something that lifts you between 5:23 and 6:31pm. That hour is on your side."
+  ],
+  "area_lines": {
+   "mind": {
+    "band": "good",
+    "text": "Open and easy."
+   },
+   "health": {
+    "band": "good",
+    "text": "Open and easy."
+   },
+   "work": {
+    "band": "good",
+    "text": "Open and easy."
+   },
+   "money": {
+    "band": "good",
+    "text": "Open and easy."
+   },
+   "love": {
+    "band": "good",
+    "text": "Open and easy."
+   }
+  },
+  "window_lines": {
+   "best": {
+    "start": "2026-12-07T17:23:05+05:30",
+    "end": "2026-12-07T18:31:22+05:30",
+    "text": "Your best hour is 5:23 to 6:31pm. Use it to read something that lifts you."
+   },
+   "avoid": {
+    "start": "2026-12-07T08:19:27+05:30",
+    "end": "2026-12-07T09:37:07+05:30",
+    "text": "Keep 8:19 to 9:37am free of fresh starts and big decisions."
+   }
+  },
+  "segments": [
+   {
+    "start": "2026-12-07T06:00:00+05:30",
+    "end": "2026-12-07T09:14:04+05:30",
+    "band": "careful"
+   },
+   {
+    "start": "2026-12-07T09:14:04+05:30",
+    "end": "2026-12-07T15:48:19+05:30",
+    "band": "steady"
+   },
+   {
+    "start": "2026-12-07T15:48:19+05:30",
+    "end": "2026-12-07T23:00:00+05:30",
+    "band": "strong"
+   }
+  ],
+  "why": [
+   {
+    "reason_id": "chandra",
+    "title": "Your Moon sign is Aquarius",
+    "text": "Today's Moon is in Libra, the 9th sign from your Aquarius Moon. In that spot, you look for meaning, advice and a bigger picture."
+   },
+   {
+    "reason_id": "tara",
+    "title": "The Moon is in Vishakha",
+    "text": "Vishakha is a star that mirrors your own, so you may feel things a little more personally. It moves on at 3:48pm."
+   },
+   {
+    "reason_id": "topic",
+    "title": "Your rising sign is Taurus",
+    "text": "From Taurus rising, today's Moon falls in your 6th house, the part of life linked to chores, competition and health routines. That is why work is in focus."
+   }
+  ],
+  "remedies": [
+   {
+    "planet": "Jupiter",
+    "kind": "habit",
+    "title": "Thank a teacher",
+    "text": "Send a short note to someone who once taught you something. One line is plenty.",
+    "why": "Jupiter is the teacher. Honouring one invites good advice back to you."
+   }
+  ],
+  "remedy_callback": null
+ }
+}

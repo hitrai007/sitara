@@ -1,0 +1,101 @@
+{
+ "contract": "reading/v0",
+ "generator": "tools/make_readings.py (templated mock, not the production engine)",
+ "user_id": "u_rohan",
+ "first_name": "Rohan",
+ "date": "2026-12-04",
+ "confidence": "high",
+ "tone": "careful",
+ "start_flag": "maintain",
+ "headline_area": "mind",
+ "notification": "Keep the news and noise low between 6:31 and 7:51pm.",
+ "home": {
+  "headline": "Go gently with mind and mood today.",
+  "summary": "Today asks for a little more care than usual. It is not a bad day, just one to take slowly. With the Moon where it is for you, your mind turns to money, food and family.",
+  "body": [
+   "The day lands most on mind and mood. Keep things simple there and you will be fine.",
+   "Work looks the brightest today, while mind and mood wants a softer touch. Lean on the first, go easy on the second.",
+   "If you only do one thing, keep the news and noise low between 6:31 and 7:51pm. It is the calmest hour you have today."
+  ],
+  "area_lines": {
+   "mind": {
+    "band": "careful",
+    "text": "Go gently here."
+   },
+   "health": {
+    "band": "careful",
+    "text": "Go gently here."
+   },
+   "work": {
+    "band": "careful",
+    "text": "Go gently here."
+   },
+   "money": {
+    "band": "careful",
+    "text": "Go gently here."
+   },
+   "love": {
+    "band": "careful",
+    "text": "Go gently here."
+   }
+  },
+  "window_lines": {
+   "best": {
+    "start": "2026-12-04T18:31:24+00:00",
+    "end": "2026-12-04T19:51:21+00:00",
+    "text": "Your best hour is 6:31 to 7:51pm. Use it to keep the news and noise low."
+   },
+   "avoid": {
+    "start": "2026-12-04T10:50:17+00:00",
+    "end": "2026-12-04T11:50:32+00:00",
+    "text": "Keep 10:50 to 11:50am free of fresh starts and big decisions."
+   }
+  },
+  "segments": [
+   {
+    "start": "2026-12-04T06:00:00+00:00",
+    "end": "2026-12-04T17:32:57+00:00",
+    "band": "rough"
+   },
+   {
+    "start": "2026-12-04T17:32:57+00:00",
+    "end": "2026-12-04T23:00:00+00:00",
+    "band": "steady"
+   }
+  ],
+  "why": [
+   {
+    "reason_id": "chandra",
+    "title": "Your Moon sign is Leo",
+    "text": "Today's Moon is in Virgo, the 2nd sign from your Leo Moon. In that spot, your mind turns to money, food and family."
+   },
+   {
+    "reason_id": "tara",
+    "title": "The Moon is in Chitra",
+    "text": "Chitra is a star of friction for you, so small delays and crossed wires are more likely."
+   },
+   {
+    "reason_id": "topic",
+    "title": "Your rising sign is Cancer",
+    "text": "From Cancer rising, today's Moon falls in your 3rd house, the part of life linked to messages, outreach and short trips. That is why work is in focus."
+   }
+  ],
+  "remedies": [
+   {
+    "planet": "Moon",
+    "kind": "colour",
+    "title": "Wear something white or silver",
+    "text": "A white shirt, a silver ring, even a pale scarf. Something soft and light, like moonlight.",
+    "why": "White is the Moon's colour, a quiet reminder to stay cool and kind."
+   },
+   {
+    "planet": "Mars",
+    "kind": "habit",
+    "title": "Move before noon",
+    "text": "A brisk walk, a few stairs, a short run. Let your body burn off the extra heat early.",
+    "why": "Mars is energy. Used early, it turns into drive instead of irritation."
+   }
+  ],
+  "remedy_callback": "The Moon asked for a little care yesterday as well. Keep the same gentle rhythm, it is building something."
+ }
+}

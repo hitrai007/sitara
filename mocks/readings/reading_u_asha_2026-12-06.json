@@ -1,0 +1,101 @@
+{
+ "contract": "reading/v0",
+ "generator": "tools/make_readings.py (templated mock, not the production engine)",
+ "user_id": "u_asha",
+ "first_name": "Asha",
+ "date": "2026-12-06",
+ "confidence": "high",
+ "tone": "steady",
+ "start_flag": "maintain",
+ "headline_area": "love",
+ "notification": "Listen a little longer before you answer between 2:04 and 3pm.",
+ "home": {
+  "headline": "An even, steady day.",
+  "summary": "Nothing loud is coming today, which is its own kind of gift. Small, finished things count. With the Moon where it is for you, you look for meaning, advice and a bigger picture.",
+  "body": [
+   "The day lands most on love and family, especially partners, deals and agreements. Keep things simple there and you will be fine.",
+   "Work looks the brightest today, while mind and mood wants a softer touch. Lean on the first, go easy on the second.",
+   "If you only do one thing, listen a little longer before you answer between 2:04 and 3pm. That hour is on your side."
+  ],
+  "area_lines": {
+   "mind": {
+    "band": "steady",
+    "text": "Even, nothing to push."
+   },
+   "health": {
+    "band": "steady",
+    "text": "Even, nothing to push."
+   },
+   "work": {
+    "band": "steady",
+    "text": "Even, nothing to push."
+   },
+   "money": {
+    "band": "steady",
+    "text": "Even, nothing to push."
+   },
+   "love": {
+    "band": "steady",
+    "text": "Even, nothing to push."
+   }
+  },
+  "window_lines": {
+   "best": {
+    "start": "2026-12-06T14:04:08+05:30",
+    "end": "2026-12-06T15:00:58+05:30",
+    "text": "Your best hour is 2:04 to 3pm. Use it to listen a little longer before you answer."
+   },
+   "avoid": {
+    "start": "2026-12-06T16:26:12+05:30",
+    "end": "2026-12-06T17:51:25+05:30",
+    "text": "Keep 4:26 to 5:51pm free of fresh starts and big decisions."
+   }
+  },
+  "segments": [
+   {
+    "start": "2026-12-06T06:00:00+05:30",
+    "end": "2026-12-06T13:38:27+05:30",
+    "band": "careful"
+   },
+   {
+    "start": "2026-12-06T13:38:27+05:30",
+    "end": "2026-12-06T23:00:00+05:30",
+    "band": "steady"
+   }
+  ],
+  "why": [
+   {
+    "reason_id": "chandra",
+    "title": "Your Moon sign is Aquarius",
+    "text": "Today's Moon is in Libra, the 9th sign from your Aquarius Moon. In that spot, you look for meaning, advice and a bigger picture."
+   },
+   {
+    "reason_id": "tara",
+    "title": "The Moon is in Swati",
+    "text": "Swati is a star that mirrors your own, so you may feel things a little more personally. It moves on at 1:38pm."
+   },
+   {
+    "reason_id": "topic",
+    "title": "Your rising sign is Aries",
+    "text": "From Aries rising, today's Moon falls in your 7th house, the part of life linked to partners, deals and agreements. That is why love and family is in focus."
+   }
+  ],
+  "remedies": [
+   {
+    "planet": "Moon",
+    "kind": "mantra",
+    "title": "Om Som Somaya Namah",
+    "text": "Say it softly 11 times, morning or night. Let your breath slow down with the words.",
+    "why": "This is the Moon's own mantra, a gentle way to steady the heart."
+   },
+   {
+    "planet": "Rahu",
+    "kind": "habit",
+    "title": "Unplug for twenty minutes",
+    "text": "Put the phone in another room and do one thing with your hands.",
+    "why": "Rahu stirs restlessness, and a short break from screens settles it."
+   }
+  ],
+  "remedy_callback": "The Moon asked for a little care yesterday as well. Keep the same gentle rhythm, it is building something."
+ }
+}

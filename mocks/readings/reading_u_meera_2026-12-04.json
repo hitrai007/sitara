@@ -1,0 +1,95 @@
+{
+ "contract": "reading/v0",
+ "generator": "tools/make_readings.py (templated mock, not the production engine)",
+ "user_id": "u_meera",
+ "first_name": "Meera",
+ "date": "2026-12-04",
+ "confidence": "high",
+ "tone": "split",
+ "start_flag": "maintain",
+ "headline_area": "health",
+ "notification": "Keep your evening slow and light between 1:03 and 1:55pm.",
+ "home": {
+  "headline": "Slow start, things click after 10:23am.",
+  "summary": "Today has two moods, and knowing when it turns helps you use both. With the Moon where it is for you, this is the Moon's most tender spot for you, so energy and mood run lower.",
+  "body": [
+   "Until 10:23am the day feels rough. After that it turns careful. If you can, save what matters for the later part.",
+   "The day lands most on health and energy. Keep things simple there and you will be fine.",
+   "Work looks the brightest today, while health and energy wants a softer touch. Lean on the first, go easy on the second.",
+   "If you only do one thing, keep your evening slow and light between 1:03 and 1:55pm. It is the calmest hour you have today."
+  ],
+  "area_lines": {
+   "mind": {
+    "band": "rough",
+    "text": "Protect this today."
+   },
+   "health": {
+    "band": "rough",
+    "text": "Protect this today."
+   },
+   "work": {
+    "band": "careful",
+    "text": "Go gently here."
+   },
+   "money": {
+    "band": "careful",
+    "text": "Go gently here."
+   },
+   "love": {
+    "band": "careful",
+    "text": "Go gently here."
+   }
+  },
+  "window_lines": {
+   "best": {
+    "start": "2026-12-04T13:03:06+05:30",
+    "end": "2026-12-04T13:55:02+05:30",
+    "text": "Your best hour is 1:03 to 1:55pm. Use it to keep your evening slow and light."
+   },
+   "avoid": {
+    "start": "2026-12-04T10:53:16+05:30",
+    "end": "2026-12-04T12:11:10+05:30",
+    "text": "Keep 10:53am to 12:11pm free of fresh starts and big decisions."
+   }
+  },
+  "segments": [
+   {
+    "start": "2026-12-04T06:00:00+05:30",
+    "end": "2026-12-04T10:23:03+05:30",
+    "band": "rough"
+   },
+   {
+    "start": "2026-12-04T10:23:03+05:30",
+    "end": "2026-12-04T23:00:00+05:30",
+    "band": "careful"
+   }
+  ],
+  "why": [
+   {
+    "reason_id": "chandra",
+    "title": "Your Moon sign is Aquarius",
+    "text": "Today's Moon is in Virgo, the 8th sign from your Aquarius Moon. In that spot, this is the Moon's most tender spot for you, so energy and mood run lower."
+   },
+   {
+    "reason_id": "tara",
+    "title": "The Moon is in Hasta",
+    "text": "Hasta is a low-energy star for you, so your battery runs lower than usual. It moves on at 10:23am."
+   },
+   {
+    "reason_id": "topic",
+    "title": "Your rising sign is Taurus",
+    "text": "From Taurus rising, today's Moon falls in your 5th house, the part of life linked to romance, children and play. That is why love and family is in focus."
+   }
+  ],
+  "remedies": [
+   {
+    "planet": "Moon",
+    "kind": "colour",
+    "title": "Wear something white or silver",
+    "text": "A white shirt, a silver ring, even a pale scarf. Something soft and light, like moonlight.",
+    "why": "White is the Moon's colour, a quiet reminder to stay cool and kind."
+   }
+  ],
+  "remedy_callback": "The Moon asked for a little care yesterday as well. Keep the same gentle rhythm, it is building something."
+ }
+}

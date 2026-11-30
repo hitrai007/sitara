@@ -1,0 +1,107 @@
+{
+ "contract": "reading/v0",
+ "generator": "tools/make_readings.py (templated mock, not the production engine)",
+ "user_id": "u_meera",
+ "first_name": "Meera",
+ "date": "2026-12-02",
+ "confidence": "high",
+ "tone": "split",
+ "start_flag": "maintain",
+ "headline_area": "love",
+ "notification": "Say the kind thing out loud between 2:46 and 3:38pm.",
+ "home": {
+  "headline": "Slow start, things click after 8:55am.",
+  "summary": "Today has two moods, and knowing when it turns helps you use both. With the Moon where it is for you, your attention goes to partners and the people you deal with.",
+  "body": [
+   "Until 8:55am the day feels steady. After that it turns strong. If you can, save what matters for the later part.",
+   "The day lands most on love and family, especially home, family and comfort. It is a good moment to act on it.",
+   "Mind and mood looks the brightest today, while work wants a softer touch. Lean on the first, go easy on the second.",
+   "If you only do one thing, say the kind thing out loud between 2:46 and 3:38pm. That hour is on your side."
+  ],
+  "area_lines": {
+   "mind": {
+    "band": "steady",
+    "text": "Even, nothing to push."
+   },
+   "health": {
+    "band": "steady",
+    "text": "Even, nothing to push."
+   },
+   "work": {
+    "band": "steady",
+    "text": "Even, nothing to push."
+   },
+   "money": {
+    "band": "steady",
+    "text": "Even, nothing to push."
+   },
+   "love": {
+    "band": "steady",
+    "text": "Even, nothing to push."
+   }
+  },
+  "window_lines": {
+   "best": {
+    "start": "2026-12-02T14:46:32+05:30",
+    "end": "2026-12-02T15:38:35+05:30",
+    "text": "Your best hour is 2:46 to 3:38pm. Use it to say the kind thing out loud."
+   },
+   "avoid": {
+    "start": "2026-12-02T12:10:23+05:30",
+    "end": "2026-12-02T13:28:27+05:30",
+    "text": "Keep 12:10 to 1:28pm free of fresh starts and big decisions."
+   }
+  },
+  "segments": [
+   {
+    "start": "2026-12-02T06:00:00+05:30",
+    "end": "2026-12-02T08:55:24+05:30",
+    "band": "steady"
+   },
+   {
+    "start": "2026-12-02T08:55:24+05:30",
+    "end": "2026-12-02T14:59:27+05:30",
+    "band": "strong"
+   },
+   {
+    "start": "2026-12-02T14:59:27+05:30",
+    "end": "2026-12-02T23:00:00+05:30",
+    "band": "steady"
+   }
+  ],
+  "why": [
+   {
+    "reason_id": "chandra",
+    "title": "Your Moon sign is Aquarius",
+    "text": "Today's Moon is in Leo, the 7th sign from your Aquarius Moon. In that spot, your attention goes to partners and the people you deal with."
+   },
+   {
+    "reason_id": "tara",
+    "title": "The Moon is in Purva Phalguni",
+    "text": "Purva Phalguni is a star of friction for you, so small delays and crossed wires are more likely. It moves on at 8:55am."
+   },
+   {
+    "reason_id": "topic",
+    "title": "Your rising sign is Taurus",
+    "text": "From Taurus rising, today's Moon falls in your 4th house, the part of life linked to home, family and comfort. That is why love and family is in focus."
+   }
+  ],
+  "remedies": [
+   {
+    "planet": "Moon",
+    "kind": "mantra",
+    "title": "Om Som Somaya Namah",
+    "text": "Say it softly 11 times, morning or night. Let your breath slow down with the words.",
+    "why": "This is the Moon's own mantra, a gentle way to steady the heart."
+   },
+   {
+    "planet": "Venus",
+    "kind": "habit",
+    "title": "Bring fresh flowers home",
+    "text": "Even one stem in a glass. Put it where you will see it this evening.",
+    "why": "Venus loves beauty and ease, and small beauty softens the whole day."
+   }
+  ],
+  "remedy_callback": "The Moon asked for a little care yesterday as well. Keep the same gentle rhythm, it is building something."
+ }
+}

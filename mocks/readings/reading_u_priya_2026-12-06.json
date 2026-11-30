@@ -1,0 +1,91 @@
+{
+ "contract": "reading/v0",
+ "generator": "tools/make_readings.py (templated mock, not the production engine)",
+ "user_id": "u_priya",
+ "first_name": "Priya",
+ "date": "2026-12-06",
+ "confidence": "low",
+ "tone": "careful",
+ "start_flag": "maintain",
+ "headline_area": "money",
+ "notification": "Check one bill before you pay it between 11:10 and 11:58am.",
+ "home": {
+  "headline": "A gentle, go-slow day for Scorpio Moons.",
+  "summary": "For Scorpio Moons, you need rest and quiet, and spending comes more easily. Today asks for a little more care than usual. It is not a bad day, just one to take slowly.",
+  "body": [
+   "The day lands most on money, especially expenses, rest and closing loops. Keep things simple there and you will be fine.",
+   "Work looks the brightest today, while mind and mood wants a softer touch. Lean on the first, go easy on the second.",
+   "If you only do one thing, check one bill before you pay it between 11:10 and 11:58am. It is the calmest hour you have today."
+  ],
+  "area_lines": {
+   "mind": {
+    "band": "careful",
+    "text": "Go gently here."
+   },
+   "health": {
+    "band": "careful",
+    "text": "Go gently here."
+   },
+   "work": {
+    "band": "careful",
+    "text": "Go gently here."
+   },
+   "money": {
+    "band": "careful",
+    "text": "Go gently here."
+   },
+   "love": {
+    "band": "careful",
+    "text": "Go gently here."
+   }
+  },
+  "window_lines": {
+   "best": {
+    "start": "2026-12-06T11:10:19-08:00",
+    "end": "2026-12-06T11:58:36-08:00",
+    "text": "Your best hour is 11:10 to 11:58am. Use it to check one bill before you pay it."
+   },
+   "avoid": {
+    "start": "2026-12-06T15:35:51-08:00",
+    "end": "2026-12-06T16:48:16-08:00",
+    "text": "Keep 3:35 to 4:48pm free of fresh starts and big decisions."
+   }
+  },
+  "segments": [
+   {
+    "start": "2026-12-06T06:00:00-08:00",
+    "end": "2026-12-06T23:00:00-08:00",
+    "band": "careful"
+   }
+  ],
+  "why": [
+   {
+    "reason_id": "chandra",
+    "title": "Your Moon sign is Scorpio",
+    "text": "Today's Moon is in Libra, the 12th sign from your Scorpio Moon. In that spot, you need rest and quiet, and spending comes more easily."
+   },
+   {
+    "reason_id": "confidence",
+    "title": "Why this is broad",
+    "text": "Without a birth time we read from your Moon sign alone, so this reading is shared with others born under the same Moon. Add a time range to make it yours."
+   }
+  ],
+  "remedies": [
+   {
+    "planet": "Moon",
+    "kind": "mantra",
+    "title": "Om Som Somaya Namah",
+    "text": "Say it softly 11 times, morning or night. Let your breath slow down with the words.",
+    "why": "This is the Moon's own mantra, a gentle way to steady the heart."
+   },
+   {
+    "planet": "Jupiter",
+    "kind": "habit",
+    "title": "Thank a teacher",
+    "text": "Send a short note to someone who once taught you something. One line is plenty.",
+    "why": "Jupiter is the teacher. Honouring one invites good advice back to you."
+   }
+  ],
+  "remedy_callback": "Yesterday you had Om Som Somaya Namah too. Today a few quiet repetitions are enough, and you can add a white flower nearby for a little extra calm."
+ }
+}

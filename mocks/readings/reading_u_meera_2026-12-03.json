@@ -1,0 +1,102 @@
+{
+ "contract": "reading/v0",
+ "generator": "tools/make_readings.py (templated mock, not the production engine)",
+ "user_id": "u_meera",
+ "first_name": "Meera",
+ "date": "2026-12-03",
+ "confidence": "high",
+ "tone": "split",
+ "start_flag": "maintain",
+ "headline_area": "love",
+ "notification": "Give a little extra patience to the people closest to you between 8:42 and 9:34am.",
+ "home": {
+  "headline": "Strong start, softer after 9:23am.",
+  "summary": "Today has two moods, and knowing when it turns helps you use both. With the Moon where it is for you, this is the Moon's most tender spot for you, so energy and mood run lower.",
+  "body": [
+   "Until 9:23am the day feels steady. After that it turns rough. If you can, save what matters for the earlier part.",
+   "The day lands most on love and family, especially romance, children and play. Keep things simple there and you will be fine.",
+   "Work looks the brightest today, while mind and mood wants a softer touch. Lean on the first, go easy on the second.",
+   "If you only do one thing, give a little extra patience to the people closest to you between 8:42 and 9:34am. It is the calmest hour you have today."
+  ],
+  "area_lines": {
+   "mind": {
+    "band": "rough",
+    "text": "Protect this today."
+   },
+   "health": {
+    "band": "rough",
+    "text": "Protect this today."
+   },
+   "work": {
+    "band": "careful",
+    "text": "Go gently here."
+   },
+   "money": {
+    "band": "rough",
+    "text": "Protect this today."
+   },
+   "love": {
+    "band": "rough",
+    "text": "Protect this today."
+   }
+  },
+  "window_lines": {
+   "best": {
+    "start": "2026-12-03T08:42:48+05:30",
+    "end": "2026-12-03T09:34:48+05:30",
+    "text": "Your best hour is 8:42 to 9:34am. Use it to give a little extra patience to the people closest to you."
+   },
+   "avoid": {
+    "start": "2026-12-03T13:28:45+05:30",
+    "end": "2026-12-03T14:46:45+05:30",
+    "text": "Keep 1:28 to 2:46pm free of fresh starts and big decisions."
+   }
+  },
+  "segments": [
+   {
+    "start": "2026-12-03T06:00:00+05:30",
+    "end": "2026-12-03T09:23:53+05:30",
+    "band": "steady"
+   },
+   {
+    "start": "2026-12-03T09:23:53+05:30",
+    "end": "2026-12-03T23:00:00+05:30",
+    "band": "rough"
+   }
+  ],
+  "why": [
+   {
+    "reason_id": "chandra",
+    "title": "Your Moon sign is Aquarius",
+    "text": "Today's Moon is in Virgo, the 8th sign from your Aquarius Moon. In that spot, this is the Moon's most tender spot for you, so energy and mood run lower."
+   },
+   {
+    "reason_id": "tara",
+    "title": "The Moon is in Uttara Phalguni",
+    "text": "Uttara Phalguni is a star of achievement for you, so effort turns into results. It moves on at 9:23am."
+   },
+   {
+    "reason_id": "topic",
+    "title": "Your rising sign is Taurus",
+    "text": "From Taurus rising, today's Moon falls in your 5th house, the part of life linked to romance, children and play. That is why love and family is in focus."
+   }
+  ],
+  "remedies": [
+   {
+    "planet": "Moon",
+    "kind": "water",
+    "title": "Drink water slowly",
+    "text": "Keep a glass of water close and take slow sips through the day. Let each one feel like a small pause.",
+    "why": "The Moon rules water and the mind, so calm water helps calm the mood."
+   },
+   {
+    "planet": "Sun",
+    "kind": "habit",
+    "title": "Catch the morning light",
+    "text": "Step outside within an hour of sunrise and let the light reach your face for a few minutes.",
+    "why": "The Sun is vitality and confidence, and its light is the simplest way to borrow some."
+   }
+  ],
+  "remedy_callback": "The Moon asked for a little care yesterday as well. Keep the same gentle rhythm, it is building something."
+ }
+}

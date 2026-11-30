@@ -1,0 +1,91 @@
+{
+ "contract": "reading/v0",
+ "generator": "tools/make_readings.py (templated mock, not the production engine)",
+ "user_id": "u_priya",
+ "first_name": "Priya",
+ "date": "2026-12-07",
+ "confidence": "low",
+ "tone": "steady",
+ "start_flag": "maintain",
+ "headline_area": "health",
+ "notification": "Move your body for twenty minutes between 9:34 and 10:22am.",
+ "home": {
+  "headline": "An even day for Scorpio Moons.",
+  "summary": "For Scorpio Moons, your feelings sit close to the surface, and that is a strength today. Nothing loud is coming today, which is its own kind of gift. Small, finished things count.",
+  "body": [
+   "The day lands most on health and energy, especially your energy and how you come across. It is a good moment to act on it.",
+   "Mind and mood looks the brightest today, while work wants a softer touch. Lean on the first, go easy on the second.",
+   "If you only do one thing, move your body for twenty minutes between 9:34 and 10:22am. That hour is on your side."
+  ],
+  "area_lines": {
+   "mind": {
+    "band": "steady",
+    "text": "Even, nothing to push."
+   },
+   "health": {
+    "band": "steady",
+    "text": "Even, nothing to push."
+   },
+   "work": {
+    "band": "steady",
+    "text": "Even, nothing to push."
+   },
+   "money": {
+    "band": "steady",
+    "text": "Even, nothing to push."
+   },
+   "love": {
+    "band": "steady",
+    "text": "Even, nothing to push."
+   }
+  },
+  "window_lines": {
+   "best": {
+    "start": "2026-12-07T09:34:25-08:00",
+    "end": "2026-12-07T10:22:37-08:00",
+    "text": "Your best hour is 9:34 to 10:22am. Use it to move your body for twenty minutes."
+   },
+   "avoid": {
+    "start": "2026-12-07T08:22:06-08:00",
+    "end": "2026-12-07T09:34:25-08:00",
+    "text": "Keep 8:22 to 9:34am free of fresh starts and big decisions."
+   }
+  },
+  "segments": [
+   {
+    "start": "2026-12-07T06:00:00-08:00",
+    "end": "2026-12-07T23:00:00-08:00",
+    "band": "steady"
+   }
+  ],
+  "why": [
+   {
+    "reason_id": "chandra",
+    "title": "Your Moon sign is Scorpio",
+    "text": "Today's Moon is in Scorpio, the 1st sign from your Scorpio Moon. In that spot, your feelings sit close to the surface, and that is a strength today."
+   },
+   {
+    "reason_id": "confidence",
+    "title": "Why this is broad",
+    "text": "Without a birth time we read from your Moon sign alone, so this reading is shared with others born under the same Moon. Add a time range to make it yours."
+   }
+  ],
+  "remedies": [
+   {
+    "planet": "Mars",
+    "kind": "mantra",
+    "title": "Om Angarakaya Namah",
+    "text": "Say it 9 times before a demanding task, steady and unhurried.",
+    "why": "Mars' mantra channels courage without the sharp edges."
+   },
+   {
+    "planet": "Saturn",
+    "kind": "habit",
+    "title": "Clear one small corner",
+    "text": "A drawer, a desk, a shelf. Finish it completely, then stop.",
+    "why": "Saturn rewards patient, finished work, even tiny pieces of it."
+   }
+  ],
+  "remedy_callback": null
+ }
+}

@@ -1,0 +1,100 @@
+{
+ "contract": "reading/v0",
+ "generator": "tools/make_readings.py (templated mock, not the production engine)",
+ "user_id": "u_asha",
+ "first_name": "Asha",
+ "date": "2026-12-07",
+ "confidence": "high",
+ "tone": "split",
+ "start_flag": "maintain",
+ "headline_area": "money",
+ "notification": "Have the money talk you have been planning between 3:01 and 3:58pm.",
+ "home": {
+  "headline": "Strong start, softer after 3:48pm.",
+  "summary": "Today has two moods, and knowing when it turns helps you use both. With the Moon where it is for you, you look for meaning, advice and a bigger picture.",
+  "body": [
+   "Until 3:48pm the day feels strong. After that it turns steady. If you can, save what matters for the earlier part.",
+   "The day lands most on money. It is a good moment to act on it.",
+   "Money looks the brightest today, while work wants a softer touch. Lean on the first, go easy on the second.",
+   "If you only do one thing, have the money talk you have been planning between 3:01 and 3:58pm. That hour is on your side."
+  ],
+  "area_lines": {
+   "mind": {
+    "band": "good",
+    "text": "Open and easy."
+   },
+   "health": {
+    "band": "good",
+    "text": "Open and easy."
+   },
+   "work": {
+    "band": "good",
+    "text": "Open and easy."
+   },
+   "money": {
+    "band": "good",
+    "text": "Open and easy."
+   },
+   "love": {
+    "band": "good",
+    "text": "Open and easy."
+   }
+  },
+  "window_lines": {
+   "best": {
+    "start": "2026-12-07T15:01:20+05:30",
+    "end": "2026-12-07T15:58:08+05:30",
+    "text": "Your best hour is 3:01 to 3:58pm. Use it to have the money talk you have been planning."
+   },
+   "avoid": {
+    "start": "2026-12-07T07:55:20+05:30",
+    "end": "2026-12-07T09:20:32+05:30",
+    "text": "Keep 7:55 to 9:20am free of fresh starts and big decisions."
+   }
+  },
+  "segments": [
+   {
+    "start": "2026-12-07T06:00:00+05:30",
+    "end": "2026-12-07T09:14:04+05:30",
+    "band": "steady"
+   },
+   {
+    "start": "2026-12-07T09:14:04+05:30",
+    "end": "2026-12-07T15:48:19+05:30",
+    "band": "strong"
+   },
+   {
+    "start": "2026-12-07T15:48:19+05:30",
+    "end": "2026-12-07T23:00:00+05:30",
+    "band": "steady"
+   }
+  ],
+  "why": [
+   {
+    "reason_id": "chandra",
+    "title": "Your Moon sign is Aquarius",
+    "text": "Today's Moon is in Libra, the 9th sign from your Aquarius Moon. In that spot, you look for meaning, advice and a bigger picture."
+   },
+   {
+    "reason_id": "tara",
+    "title": "The Moon is in Vishakha",
+    "text": "Vishakha is a star of plenty for you, so money and resources flow more easily. It moves on at 3:48pm."
+   },
+   {
+    "reason_id": "topic",
+    "title": "Your rising sign is Aries",
+    "text": "From Aries rising, today's Moon falls in your 7th house, the part of life linked to partners, deals and agreements. That is why love and family is in focus."
+   }
+  ],
+  "remedies": [
+   {
+    "planet": "Jupiter",
+    "kind": "colour",
+    "title": "Wear something yellow",
+    "text": "A soft yellow, like early sun. A scarf, a shirt or a flower on the table.",
+    "why": "Yellow is Jupiter's colour, linked with growth and good judgement."
+   }
+  ],
+  "remedy_callback": null
+ }
+}

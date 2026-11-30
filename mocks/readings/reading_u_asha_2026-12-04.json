@@ -1,0 +1,94 @@
+{
+ "contract": "reading/v0",
+ "generator": "tools/make_readings.py (templated mock, not the production engine)",
+ "user_id": "u_asha",
+ "first_name": "Asha",
+ "date": "2026-12-04",
+ "confidence": "high",
+ "tone": "careful",
+ "start_flag": "maintain",
+ "headline_area": "work",
+ "notification": "Tidy your list before adding to it between 12:09 and 1:06pm.",
+ "home": {
+  "headline": "Go gently with work today.",
+  "summary": "Today asks for a little more care than usual. It is not a bad day, just one to take slowly. With the Moon where it is for you, this is the Moon's most tender spot for you, so energy and mood run lower.",
+  "body": [
+   "The day lands most on work, especially chores, competition and health routines. Keep things simple there and you will be fine.",
+   "Work looks the brightest today, while mind and mood wants a softer touch. Lean on the first, go easy on the second.",
+   "If you only do one thing, tidy your list before adding to it between 12:09 and 1:06pm. That hour is on your side."
+  ],
+  "area_lines": {
+   "mind": {
+    "band": "careful",
+    "text": "Go gently here."
+   },
+   "health": {
+    "band": "careful",
+    "text": "Go gently here."
+   },
+   "work": {
+    "band": "steady",
+    "text": "Even, nothing to push."
+   },
+   "money": {
+    "band": "steady",
+    "text": "Even, nothing to push."
+   },
+   "love": {
+    "band": "steady",
+    "text": "Even, nothing to push."
+   }
+  },
+  "window_lines": {
+   "best": {
+    "start": "2026-12-04T12:09:40+05:30",
+    "end": "2026-12-04T13:06:32+05:30",
+    "text": "Your best hour is 12:09 to 1:06pm. Use it to tidy your list before adding to it."
+   },
+   "avoid": {
+    "start": "2026-12-04T10:44:22+05:30",
+    "end": "2026-12-04T12:09:40+05:30",
+    "text": "Keep 10:44am to 12:09pm free of fresh starts and big decisions."
+   }
+  },
+  "segments": [
+   {
+    "start": "2026-12-04T06:00:00+05:30",
+    "end": "2026-12-04T10:23:03+05:30",
+    "band": "careful"
+   },
+   {
+    "start": "2026-12-04T10:23:03+05:30",
+    "end": "2026-12-04T23:00:00+05:30",
+    "band": "steady"
+   }
+  ],
+  "why": [
+   {
+    "reason_id": "chandra",
+    "title": "Your Moon sign is Aquarius",
+    "text": "Today's Moon is in Virgo, the 8th sign from your Aquarius Moon. In that spot, this is the Moon's most tender spot for you, so energy and mood run lower."
+   },
+   {
+    "reason_id": "tara",
+    "title": "The Moon is in Hasta",
+    "text": "Hasta is a friendly star for you, so people are more willing to help. It moves on at 10:23am."
+   },
+   {
+    "reason_id": "topic",
+    "title": "Your rising sign is Aries",
+    "text": "From Aries rising, today's Moon falls in your 6th house, the part of life linked to chores, competition and health routines. That is why work is in focus."
+   }
+  ],
+  "remedies": [
+   {
+    "planet": "Moon",
+    "kind": "water",
+    "title": "Drink water slowly",
+    "text": "Keep a glass of water close and take slow sips through the day. Let each one feel like a small pause.",
+    "why": "The Moon rules water and the mind, so calm water helps calm the mood."
+   }
+  ],
+  "remedy_callback": "The Moon asked for a little care yesterday as well. Keep the same gentle rhythm, it is building something."
+ }
+}

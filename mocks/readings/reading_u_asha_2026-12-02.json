@@ -1,0 +1,107 @@
+{
+ "contract": "reading/v0",
+ "generator": "tools/make_readings.py (templated mock, not the production engine)",
+ "user_id": "u_asha",
+ "first_name": "Asha",
+ "date": "2026-12-02",
+ "confidence": "high",
+ "tone": "split",
+ "start_flag": "maintain",
+ "headline_area": "mind",
+ "notification": "Write down what is on your mind between 9:18 and 10:15am.",
+ "home": {
+  "headline": "Strong start, softer after 8:55am.",
+  "summary": "Today has two moods, and knowing when it turns helps you use both. With the Moon where it is for you, your attention goes to partners and the people you deal with.",
+  "body": [
+   "Until 8:55am the day feels strong. After that it turns careful. If you can, save what matters for the earlier part.",
+   "The day lands most on mind and mood. Keep things simple there and you will be fine.",
+   "Work looks the brightest today, while mind and mood wants a softer touch. Lean on the first, go easy on the second.",
+   "If you only do one thing, write down what is on your mind between 9:18 and 10:15am. It is the calmest hour you have today."
+  ],
+  "area_lines": {
+   "mind": {
+    "band": "rough",
+    "text": "Protect this today."
+   },
+   "health": {
+    "band": "careful",
+    "text": "Go gently here."
+   },
+   "work": {
+    "band": "careful",
+    "text": "Go gently here."
+   },
+   "money": {
+    "band": "careful",
+    "text": "Go gently here."
+   },
+   "love": {
+    "band": "careful",
+    "text": "Go gently here."
+   }
+  },
+  "window_lines": {
+   "best": {
+    "start": "2026-12-02T09:18:08+05:30",
+    "end": "2026-12-02T10:15:03+05:30",
+    "text": "Your best hour is 9:18 to 10:15am. Use it to write down what is on your mind."
+   },
+   "avoid": {
+    "start": "2026-12-02T12:08:53+05:30",
+    "end": "2026-12-02T13:34:15+05:30",
+    "text": "Keep 12:08 to 1:34pm free of fresh starts and big decisions."
+   }
+  },
+  "segments": [
+   {
+    "start": "2026-12-02T06:00:00+05:30",
+    "end": "2026-12-02T08:55:24+05:30",
+    "band": "strong"
+   },
+   {
+    "start": "2026-12-02T08:55:24+05:30",
+    "end": "2026-12-02T14:59:27+05:30",
+    "band": "careful"
+   },
+   {
+    "start": "2026-12-02T14:59:27+05:30",
+    "end": "2026-12-02T23:00:00+05:30",
+    "band": "rough"
+   }
+  ],
+  "why": [
+   {
+    "reason_id": "chandra",
+    "title": "Your Moon sign is Aquarius",
+    "text": "Today's Moon is in Leo, the 7th sign from your Aquarius Moon. In that spot, your attention goes to partners and the people you deal with."
+   },
+   {
+    "reason_id": "tara",
+    "title": "The Moon is in Purva Phalguni",
+    "text": "Purva Phalguni is a star of achievement for you, so effort turns into results. It moves on at 8:55am."
+   },
+   {
+    "reason_id": "topic",
+    "title": "Your rising sign is Aries",
+    "text": "From Aries rising, today's Moon falls in your 5th house, the part of life linked to romance, children and play. That is why love and family is in focus."
+   }
+  ],
+  "remedies": [
+   {
+    "planet": "Moon",
+    "kind": "water",
+    "title": "Drink water slowly",
+    "text": "Keep a glass of water close and take slow sips through the day. Let each one feel like a small pause.",
+    "why": "The Moon rules water and the mind, so calm water helps calm the mood."
+   },
+   {
+    "planet": "Venus",
+    "kind": "habit",
+    "title": "Bring fresh flowers home",
+    "text": "Even one stem in a glass. Put it where you will see it this evening.",
+    "why": "Venus loves beauty and ease, and small beauty softens the whole day."
+   }
+  ],
+  "remedy_callback": "The Moon asked for a little care yesterday as well. Keep the same gentle rhythm, it is building something."
+ }
+}

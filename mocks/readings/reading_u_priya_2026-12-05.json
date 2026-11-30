@@ -1,0 +1,91 @@
+{
+ "contract": "reading/v0",
+ "generator": "tools/make_readings.py (templated mock, not the production engine)",
+ "user_id": "u_priya",
+ "first_name": "Priya",
+ "date": "2026-12-05",
+ "confidence": "low",
+ "tone": "careful",
+ "start_flag": "maintain",
+ "headline_area": "mind",
+ "notification": "Keep the news and noise low between 8:44 and 9:33am.",
+ "home": {
+  "headline": "A gentle, go-slow day for Scorpio Moons.",
+  "summary": "For Scorpio Moons, you need rest and quiet, and spending comes more easily. Today asks for a little more care than usual. It is not a bad day, just one to take slowly.",
+  "body": [
+   "The day lands most on mind and mood. Keep things simple there and you will be fine.",
+   "Work looks the brightest today, while mind and mood wants a softer touch. Lean on the first, go easy on the second.",
+   "If you only do one thing, keep the news and noise low between 8:44 and 9:33am. It is the calmest hour you have today."
+  ],
+  "area_lines": {
+   "mind": {
+    "band": "careful",
+    "text": "Go gently here."
+   },
+   "health": {
+    "band": "careful",
+    "text": "Go gently here."
+   },
+   "work": {
+    "band": "careful",
+    "text": "Go gently here."
+   },
+   "money": {
+    "band": "careful",
+    "text": "Go gently here."
+   },
+   "love": {
+    "band": "careful",
+    "text": "Go gently here."
+   }
+  },
+  "window_lines": {
+   "best": {
+    "start": "2026-12-05T08:44:46-08:00",
+    "end": "2026-12-05T09:33:07-08:00",
+    "text": "Your best hour is 8:44 to 9:33am. Use it to keep the news and noise low."
+   },
+   "avoid": {
+    "start": "2026-12-05T09:33:07-08:00",
+    "end": "2026-12-05T10:45:39-08:00",
+    "text": "Keep 9:33 to 10:45am free of fresh starts and big decisions."
+   }
+  },
+  "segments": [
+   {
+    "start": "2026-12-05T06:00:00-08:00",
+    "end": "2026-12-05T23:00:00-08:00",
+    "band": "careful"
+   }
+  ],
+  "why": [
+   {
+    "reason_id": "chandra",
+    "title": "Your Moon sign is Scorpio",
+    "text": "Today's Moon is in Libra, the 12th sign from your Scorpio Moon. In that spot, you need rest and quiet, and spending comes more easily."
+   },
+   {
+    "reason_id": "confidence",
+    "title": "Why this is broad",
+    "text": "Without a birth time we read from your Moon sign alone, so this reading is shared with others born under the same Moon. Add a time range to make it yours."
+   }
+  ],
+  "remedies": [
+   {
+    "planet": "Moon",
+    "kind": "mantra",
+    "title": "Om Som Somaya Namah",
+    "text": "Say it softly 11 times, morning or night. Let your breath slow down with the words.",
+    "why": "This is the Moon's own mantra, a gentle way to steady the heart."
+   },
+   {
+    "planet": "Rahu",
+    "kind": "habit",
+    "title": "Unplug for twenty minutes",
+    "text": "Put the phone in another room and do one thing with your hands.",
+    "why": "Rahu stirs restlessness, and a short break from screens settles it."
+   }
+  ],
+  "remedy_callback": null
+ }
+}

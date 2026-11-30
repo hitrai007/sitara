@@ -1,0 +1,101 @@
+{
+ "contract": "reading/v0",
+ "generator": "tools/make_readings.py (templated mock, not the production engine)",
+ "user_id": "u_asha",
+ "first_name": "Asha",
+ "date": "2026-12-05",
+ "confidence": "high",
+ "tone": "steady",
+ "start_flag": "maintain",
+ "headline_area": "love",
+ "notification": "Give a little extra patience to the people closest to you between 8:22 and 9:19am.",
+ "home": {
+  "headline": "An even, steady day.",
+  "summary": "Nothing loud is coming today, which is its own kind of gift. Small, finished things count. With the Moon where it is for you, you look for meaning, advice and a bigger picture.",
+  "body": [
+   "The day lands most on love and family, especially partners, deals and agreements. Keep things simple there and you will be fine.",
+   "Work looks the brightest today, while mind and mood wants a softer touch. Lean on the first, go easy on the second.",
+   "If you only do one thing, give a little extra patience to the people closest to you between 8:22 and 9:19am. That hour is on your side."
+  ],
+  "area_lines": {
+   "mind": {
+    "band": "steady",
+    "text": "Even, nothing to push."
+   },
+   "health": {
+    "band": "steady",
+    "text": "Even, nothing to push."
+   },
+   "work": {
+    "band": "steady",
+    "text": "Even, nothing to push."
+   },
+   "money": {
+    "band": "steady",
+    "text": "Even, nothing to push."
+   },
+   "love": {
+    "band": "steady",
+    "text": "Even, nothing to push."
+   }
+  },
+  "window_lines": {
+   "best": {
+    "start": "2026-12-05T08:22:43+05:30",
+    "end": "2026-12-05T09:19:33+05:30",
+    "text": "Your best hour is 8:22 to 9:19am. Use it to give a little extra patience to the people closest to you."
+   },
+   "avoid": {
+    "start": "2026-12-05T09:19:33+05:30",
+    "end": "2026-12-05T10:44:49+05:30",
+    "text": "Keep 9:19 to 10:44am free of fresh starts and big decisions."
+   }
+  },
+  "segments": [
+   {
+    "start": "2026-12-05T06:00:00+05:30",
+    "end": "2026-12-05T11:49:05+05:30",
+    "band": "steady"
+   },
+   {
+    "start": "2026-12-05T11:49:05+05:30",
+    "end": "2026-12-05T23:00:00+05:30",
+    "band": "careful"
+   }
+  ],
+  "why": [
+   {
+    "reason_id": "chandra",
+    "title": "Your Moon sign is Aquarius",
+    "text": "Today's Moon is in Libra, the 9th sign from your Aquarius Moon. In that spot, you look for meaning, advice and a bigger picture."
+   },
+   {
+    "reason_id": "tara",
+    "title": "The Moon is in Chitra",
+    "text": "Chitra is a deeply supportive star for you, so the people around you have your back. It moves on at 11:49am."
+   },
+   {
+    "reason_id": "topic",
+    "title": "Your rising sign is Aries",
+    "text": "From Aries rising, today's Moon falls in your 7th house, the part of life linked to partners, deals and agreements. That is why love and family is in focus."
+   }
+  ],
+  "remedies": [
+   {
+    "planet": "Moon",
+    "kind": "colour",
+    "title": "Wear something white or silver",
+    "text": "A white shirt, a silver ring, even a pale scarf. Something soft and light, like moonlight.",
+    "why": "White is the Moon's colour, a quiet reminder to stay cool and kind."
+   },
+   {
+    "planet": "Mars",
+    "kind": "mantra",
+    "title": "Om Angarakaya Namah",
+    "text": "Say it 9 times before a demanding task, steady and unhurried.",
+    "why": "Mars' mantra channels courage without the sharp edges."
+   }
+  ],
+  "remedy_callback": "The Moon asked for a little care yesterday as well. Keep the same gentle rhythm, it is building something."
+ }
+}

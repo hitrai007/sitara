@@ -1,0 +1,88 @@
+{
+ "contract": "reading/v0",
+ "generator": "tools/make_readings.py (templated mock, not the production engine)",
+ "user_id": "u_rohan",
+ "first_name": "Rohan",
+ "date": "2026-12-03",
+ "confidence": "high",
+ "tone": "steady",
+ "start_flag": "maintain",
+ "headline_area": "work",
+ "notification": "Ask for the thing you need at work between 3:11 and 3:52pm.",
+ "home": {
+  "headline": "An even, steady day.",
+  "summary": "Nothing loud is coming today, which is its own kind of gift. Small, finished things count. With the Moon where it is for you, your mind turns to money, food and family.",
+  "body": [
+   "The day lands most on work, especially messages, outreach and short trips. It is a good moment to act on it.",
+   "If you only do one thing, ask for the thing you need at work between 3:11 and 3:52pm. That hour is on your side."
+  ],
+  "area_lines": {
+   "mind": {
+    "band": "steady",
+    "text": "Even, nothing to push."
+   },
+   "health": {
+    "band": "steady",
+    "text": "Even, nothing to push."
+   },
+   "work": {
+    "band": "steady",
+    "text": "Even, nothing to push."
+   },
+   "money": {
+    "band": "steady",
+    "text": "Even, nothing to push."
+   },
+   "love": {
+    "band": "steady",
+    "text": "Even, nothing to push."
+   }
+  },
+  "window_lines": {
+   "best": {
+    "start": "2026-12-03T15:11:42+00:00",
+    "end": "2026-12-03T15:52:01+00:00",
+    "text": "Your best hour is 3:11 to 3:52pm. Use it to ask for the thing you need at work."
+   },
+   "avoid": {
+    "start": "2026-12-03T12:50:36+00:00",
+    "end": "2026-12-03T13:51:04+00:00",
+    "text": "Keep 12:50 to 1:51pm free of fresh starts and big decisions."
+   }
+  },
+  "segments": [
+   {
+    "start": "2026-12-03T06:00:00+00:00",
+    "end": "2026-12-03T23:00:00+00:00",
+    "band": "steady"
+   }
+  ],
+  "why": [
+   {
+    "reason_id": "chandra",
+    "title": "Your Moon sign is Leo",
+    "text": "Today's Moon is in Virgo, the 2nd sign from your Leo Moon. In that spot, your mind turns to money, food and family."
+   },
+   {
+    "reason_id": "tara",
+    "title": "The Moon is in Hasta",
+    "text": "Hasta is a star of comfort for you, so the body and home feel settled."
+   },
+   {
+    "reason_id": "topic",
+    "title": "Your rising sign is Cancer",
+    "text": "From Cancer rising, today's Moon falls in your 3rd house, the part of life linked to messages, outreach and short trips. That is why work is in focus."
+   }
+  ],
+  "remedies": [
+   {
+    "planet": "Moon",
+    "kind": "water",
+    "title": "Drink water slowly",
+    "text": "Keep a glass of water close and take slow sips through the day. Let each one feel like a small pause.",
+    "why": "The Moon rules water and the mind, so calm water helps calm the mood."
+   }
+  ],
+  "remedy_callback": "The Moon asked for a little care yesterday as well. Keep the same gentle rhythm, it is building something."
+ }
+}

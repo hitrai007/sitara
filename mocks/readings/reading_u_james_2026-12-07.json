@@ -1,0 +1,95 @@
+{
+ "contract": "reading/v0",
+ "generator": "tools/make_readings.py (templated mock, not the production engine)",
+ "user_id": "u_james",
+ "first_name": "James",
+ "date": "2026-12-07",
+ "confidence": "high",
+ "tone": "split",
+ "start_flag": "maintain",
+ "headline_area": "mind",
+ "notification": "Make a plan for something you want between 3:10 and 3:50pm.",
+ "home": {
+  "headline": "Slow start, things click after 10:18am.",
+  "summary": "Today has two moods, and knowing when it turns helps you use both. With the Moon where it is for you, your attention goes to partners and the people you deal with.",
+  "body": [
+   "Until 10:18am the day feels steady. After that it turns strong. If you can, save what matters for the later part.",
+   "The day lands most on mind and mood. It is a good moment to act on it.",
+   "Mind and mood looks the brightest today, while work wants a softer touch. Lean on the first, go easy on the second.",
+   "If you only do one thing, make a plan for something you want between 3:10 and 3:50pm. That hour is on your side."
+  ],
+  "area_lines": {
+   "mind": {
+    "band": "good",
+    "text": "Open and easy."
+   },
+   "health": {
+    "band": "good",
+    "text": "Open and easy."
+   },
+   "work": {
+    "band": "good",
+    "text": "Open and easy."
+   },
+   "money": {
+    "band": "good",
+    "text": "Open and easy."
+   },
+   "love": {
+    "band": "good",
+    "text": "Open and easy."
+   }
+  },
+  "window_lines": {
+   "best": {
+    "start": "2026-12-07T15:10:35+00:00",
+    "end": "2026-12-07T15:50:20+00:00",
+    "text": "Your best hour is 3:10 to 3:50pm. Use it to make a plan for something you want."
+   },
+   "avoid": {
+    "start": "2026-12-07T08:52:55+00:00",
+    "end": "2026-12-07T09:52:33+00:00",
+    "text": "Keep 8:52 to 9:52am free of fresh starts and big decisions."
+   }
+  },
+  "segments": [
+   {
+    "start": "2026-12-07T06:00:00+00:00",
+    "end": "2026-12-07T10:18:19+00:00",
+    "band": "steady"
+   },
+   {
+    "start": "2026-12-07T10:18:19+00:00",
+    "end": "2026-12-07T23:00:00+00:00",
+    "band": "strong"
+   }
+  ],
+  "why": [
+   {
+    "reason_id": "chandra",
+    "title": "Your Moon sign is Taurus",
+    "text": "Today's Moon is in Scorpio, the 7th sign from your Taurus Moon. In that spot, your attention goes to partners and the people you deal with."
+   },
+   {
+    "reason_id": "tara",
+    "title": "The Moon is in Vishakha",
+    "text": "Vishakha is a star of friction for you, so small delays and crossed wires are more likely. It moves on at 10:18am."
+   },
+   {
+    "reason_id": "topic",
+    "title": "Your rising sign is Cancer",
+    "text": "From Cancer rising, today's Moon falls in your 5th house, the part of life linked to romance, children and play. That is why love and family is in focus."
+   }
+  ],
+  "remedies": [
+   {
+    "planet": "Jupiter",
+    "kind": "colour",
+    "title": "Wear something yellow",
+    "text": "A soft yellow, like early sun. A scarf, a shirt or a flower on the table.",
+    "why": "Yellow is Jupiter's colour, linked with growth and good judgement."
+   }
+  ],
+  "remedy_callback": null
+ }
+}

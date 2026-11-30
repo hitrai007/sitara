@@ -1,0 +1,101 @@
+{
+ "contract": "reading/v0",
+ "generator": "tools/make_readings.py (templated mock, not the production engine)",
+ "user_id": "u_meera",
+ "first_name": "Meera",
+ "date": "2026-12-01",
+ "confidence": "high",
+ "tone": "steady",
+ "start_flag": "maintain",
+ "headline_area": "love",
+ "notification": "Listen a little longer before you answer between 8:41 and 9:33am.",
+ "home": {
+  "headline": "Meera, an even, steady day.",
+  "summary": "Nothing loud is coming today, which is its own kind of gift. Small, finished things count. With the Moon where it is for you, your attention goes to partners and the people you deal with.",
+  "body": [
+   "The day lands most on love and family, especially home, family and comfort. Keep things simple there and you will be fine.",
+   "Work looks the brightest today, while mind and mood wants a softer touch. Lean on the first, go easy on the second.",
+   "If you only do one thing, listen a little longer before you answer between 8:41 and 9:33am. That hour is on your side."
+  ],
+  "area_lines": {
+   "mind": {
+    "band": "steady",
+    "text": "Even, nothing to push."
+   },
+   "health": {
+    "band": "steady",
+    "text": "Even, nothing to push."
+   },
+   "work": {
+    "band": "steady",
+    "text": "Even, nothing to push."
+   },
+   "money": {
+    "band": "steady",
+    "text": "Even, nothing to push."
+   },
+   "love": {
+    "band": "steady",
+    "text": "Even, nothing to push."
+   }
+  },
+  "window_lines": {
+   "best": {
+    "start": "2026-12-01T08:41:31+05:30",
+    "end": "2026-12-01T09:33:38+05:30",
+    "text": "Your best hour is 8:41 to 9:33am. Use it to listen a little longer before you answer."
+   },
+   "avoid": {
+    "start": "2026-12-01T14:46:21+05:30",
+    "end": "2026-12-01T16:04:31+05:30",
+    "text": "Keep 2:46 to 4:04pm free of fresh starts and big decisions."
+   }
+  },
+  "segments": [
+   {
+    "start": "2026-12-01T06:00:00+05:30",
+    "end": "2026-12-01T09:00:57+05:30",
+    "band": "good"
+   },
+   {
+    "start": "2026-12-01T09:00:57+05:30",
+    "end": "2026-12-01T23:00:00+05:30",
+    "band": "steady"
+   }
+  ],
+  "why": [
+   {
+    "reason_id": "chandra",
+    "title": "Your Moon sign is Aquarius",
+    "text": "Today's Moon is in Leo, the 7th sign from your Aquarius Moon. In that spot, your attention goes to partners and the people you deal with."
+   },
+   {
+    "reason_id": "tara",
+    "title": "The Moon is in Magha",
+    "text": "Magha is a star of comfort for you, so the body and home feel settled. It moves on at 9am."
+   },
+   {
+    "reason_id": "topic",
+    "title": "Your rising sign is Taurus",
+    "text": "From Taurus rising, today's Moon falls in your 4th house, the part of life linked to home, family and comfort. That is why love and family is in focus."
+   }
+  ],
+  "remedies": [
+   {
+    "planet": "Moon",
+    "kind": "colour",
+    "title": "Wear something white or silver",
+    "text": "A white shirt, a silver ring, even a pale scarf. Something soft and light, like moonlight.",
+    "why": "White is the Moon's colour, a quiet reminder to stay cool and kind."
+   },
+   {
+    "planet": "Ketu",
+    "kind": "habit",
+    "title": "Sit quietly for five minutes",
+    "text": "No goal, no app. Just sit and notice your breath.",
+    "why": "Ketu is the inner world, and stillness is its remedy."
+   }
+  ],
+  "remedy_callback": null
+ }
+}

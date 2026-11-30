@@ -1,0 +1,102 @@
+{
+ "contract": "reading/v0",
+ "generator": "tools/make_readings.py (templated mock, not the production engine)",
+ "user_id": "u_rohan",
+ "first_name": "Rohan",
+ "date": "2026-12-06",
+ "confidence": "high",
+ "tone": "split",
+ "start_flag": "maintain",
+ "headline_area": "love",
+ "notification": "Listen a little longer before you answer between 7:52 and 8:31am.",
+ "home": {
+  "headline": "Strong start, softer after 8:08am.",
+  "summary": "Today has two moods, and knowing when it turns helps you use both. With the Moon where it is for you, you have more courage than usual to start and follow through.",
+  "body": [
+   "Until 8:08am the day feels strong. After that it turns steady. If you can, save what matters for the earlier part.",
+   "The day lands most on love and family, especially home, family and comfort. Keep things simple there and you will be fine.",
+   "Work looks the brightest today, while mind and mood wants a softer touch. Lean on the first, go easy on the second.",
+   "If you only do one thing, listen a little longer before you answer between 7:52 and 8:31am. That hour is on your side."
+  ],
+  "area_lines": {
+   "mind": {
+    "band": "steady",
+    "text": "Even, nothing to push."
+   },
+   "health": {
+    "band": "steady",
+    "text": "Even, nothing to push."
+   },
+   "work": {
+    "band": "steady",
+    "text": "Even, nothing to push."
+   },
+   "money": {
+    "band": "steady",
+    "text": "Even, nothing to push."
+   },
+   "love": {
+    "band": "steady",
+    "text": "Even, nothing to push."
+   }
+  },
+  "window_lines": {
+   "best": {
+    "start": "2026-12-06T07:52:05+00:00",
+    "end": "2026-12-06T08:31:58+00:00",
+    "text": "Your best hour is 7:52 to 8:31am. Use it to listen a little longer before you answer."
+   },
+   "avoid": {
+    "start": "2026-12-06T14:50:51+00:00",
+    "end": "2026-12-06T15:50:40+00:00",
+    "text": "Keep 2:50 to 3:50pm free of fresh starts and big decisions."
+   }
+  },
+  "segments": [
+   {
+    "start": "2026-12-06T06:00:00+00:00",
+    "end": "2026-12-06T08:08:27+00:00",
+    "band": "strong"
+   },
+   {
+    "start": "2026-12-06T08:08:27+00:00",
+    "end": "2026-12-06T23:00:00+00:00",
+    "band": "steady"
+   }
+  ],
+  "why": [
+   {
+    "reason_id": "chandra",
+    "title": "Your Moon sign is Leo",
+    "text": "Today's Moon is in Libra, the 3rd sign from your Leo Moon. In that spot, you have more courage than usual to start and follow through."
+   },
+   {
+    "reason_id": "tara",
+    "title": "The Moon is in Swati",
+    "text": "Swati is a star of achievement for you, so effort turns into results. It moves on at 8:08am."
+   },
+   {
+    "reason_id": "topic",
+    "title": "Your rising sign is Cancer",
+    "text": "From Cancer rising, today's Moon falls in your 4th house, the part of life linked to home, family and comfort. That is why love and family is in focus."
+   }
+  ],
+  "remedies": [
+   {
+    "planet": "Moon",
+    "kind": "mantra",
+    "title": "Om Som Somaya Namah",
+    "text": "Say it softly 11 times, morning or night. Let your breath slow down with the words.",
+    "why": "This is the Moon's own mantra, a gentle way to steady the heart."
+   },
+   {
+    "planet": "Rahu",
+    "kind": "habit",
+    "title": "Unplug for twenty minutes",
+    "text": "Put the phone in another room and do one thing with your hands.",
+    "why": "Rahu stirs restlessness, and a short break from screens settles it."
+   }
+  ],
+  "remedy_callback": "The Moon asked for a little care yesterday as well. Keep the same gentle rhythm, it is building something."
+ }
+}

@@ -1,0 +1,101 @@
+{
+ "contract": "reading/v0",
+ "generator": "tools/make_readings.py (templated mock, not the production engine)",
+ "user_id": "u_rohan",
+ "first_name": "Rohan",
+ "date": "2026-12-02",
+ "confidence": "high",
+ "tone": "careful",
+ "start_flag": "maintain",
+ "headline_area": "mind",
+ "notification": "Take ten quiet minutes for yourself between 7:46 and 8:27am.",
+ "home": {
+  "headline": "Go gently with mind and mood today.",
+  "summary": "Today asks for a little more care than usual. It is not a bad day, just one to take slowly. With the Moon where it is for you, your feelings sit close to the surface, and that is a strength today.",
+  "body": [
+   "The day lands most on mind and mood. Keep things simple there and you will be fine.",
+   "Work looks the brightest today, while mind and mood wants a softer touch. Lean on the first, go easy on the second.",
+   "If you only do one thing, take ten quiet minutes for yourself between 7:46 and 8:27am. That hour is on your side."
+  ],
+  "area_lines": {
+   "mind": {
+    "band": "careful",
+    "text": "Go gently here."
+   },
+   "health": {
+    "band": "careful",
+    "text": "Go gently here."
+   },
+   "work": {
+    "band": "careful",
+    "text": "Go gently here."
+   },
+   "money": {
+    "band": "careful",
+    "text": "Go gently here."
+   },
+   "love": {
+    "band": "careful",
+    "text": "Go gently here."
+   }
+  },
+  "window_lines": {
+   "best": {
+    "start": "2026-12-02T07:46:52+00:00",
+    "end": "2026-12-02T08:27:21+00:00",
+    "text": "Your best hour is 7:46 to 8:27am. Use it to take ten quiet minutes for yourself."
+   },
+   "avoid": {
+    "start": "2026-12-02T11:49:43+00:00",
+    "end": "2026-12-02T12:50:26+00:00",
+    "text": "Keep 11:49am to 12:50pm free of fresh starts and big decisions."
+   }
+  },
+  "segments": [
+   {
+    "start": "2026-12-02T06:00:00+00:00",
+    "end": "2026-12-02T09:29:27+00:00",
+    "band": "steady"
+   },
+   {
+    "start": "2026-12-02T09:29:27+00:00",
+    "end": "2026-12-02T23:00:00+00:00",
+    "band": "rough"
+   }
+  ],
+  "why": [
+   {
+    "reason_id": "chandra",
+    "title": "Your Moon sign is Leo",
+    "text": "Today's Moon is in Leo, the 1st sign from your Leo Moon. In that spot, your feelings sit close to the surface, and that is a strength today."
+   },
+   {
+    "reason_id": "tara",
+    "title": "The Moon is in Uttara Phalguni",
+    "text": "Uttara Phalguni is a star of small obstacles for you, so plans may need a second try."
+   },
+   {
+    "reason_id": "topic",
+    "title": "Your rising sign is Cancer",
+    "text": "From Cancer rising, today's Moon falls in your 2nd house, the part of life linked to savings, family and the way you speak. That is why money is in focus."
+   }
+  ],
+  "remedies": [
+   {
+    "planet": "Moon",
+    "kind": "colour",
+    "title": "Wear something white or silver",
+    "text": "A white shirt, a silver ring, even a pale scarf. Something soft and light, like moonlight.",
+    "why": "White is the Moon's colour, a quiet reminder to stay cool and kind."
+   },
+   {
+    "planet": "Sun",
+    "kind": "mantra",
+    "title": "Om Suryaya Namah",
+    "text": "Say it 12 times facing east in the morning.",
+    "why": "The Sun's mantra wakes up energy and self-belief."
+   }
+  ],
+  "remedy_callback": null
+ }
+}
