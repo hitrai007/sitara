@@ -1,0 +1,281 @@
+// Dart views of the two contracts the UI reads:
+//   chart contract v1 (docs/chart-contract-v1.md): NatalChart, DailyContext
+//   reading contract v0 (docs/reading-contract-v0.md): Reading
+// Only the fields the UI uses are typed. Parsing is tolerant: unknown birth time means
+// lagna and planets.Moon are null, and windows can be empty near the poles.
+
+typedef Json = Map<String, dynamic>;
+
+enum TimePrecision { exact, range, unknown }
+
+TimePrecision _precision(String? s) => switch (s) {
+      'exact' => TimePrecision.exact,
+      'range' => TimePrecision.range,
+      _ => TimePrecision.unknown,
+    };
+
+class Place {
+  final String name;
+  final double lat;
+  final double lon;
+  final String tz;
+  const Place({required this.name, required this.lat, required this.lon, required this.tz});
+
+  factory Place.fromJson(Json j) => Place(
+        name: j['name'] as String,
+        lat: (j['lat'] as num).toDouble(),
+        lon: (j['lon'] as num).toDouble(),
+        tz: j['tz'] as String,
+      );
+}
+
+class NatalChart {
+  final String userId;
+  final TimePrecision timePrecision;
+  final String sunSignTropical;
+  final String? moonSign; // null if truly unknown
+  final String? moonNakshatra;
+  final List<String>? moonSignOptions; // two signs when time is unknown and the Moon changed sign (D43)
+  final String? lagnaSign;
+
+  const NatalChart({
+    required this.userId,
+    required this.timePrecision,
+    required this.sunSignTropical,
+    required this.moonSign,
+    required this.moonNakshatra,
+    required this.moonSignOptions,
+    required this.lagnaSign,
+  });
+
+  bool get moonIsAmbiguous => (moonSignOptions?.length ?? 0) > 1;
+
+  factory NatalChart.fromJson(Json j) {
+    final moon = j['moon'] as Json?;
+    final lagna = j['lagna'] as Json?;
+    final opts = (j['moon_sign_options'] as List?)?.cast<String>();
+    return NatalChart(
+      userId: j['user_id'] as String,
+      timePrecision: _precision((j['birth'] as Json)['time_precision'] as String?),
+      sunSignTropical: j['sun_sign_tropical'] as String,
+      moonSign: moon?['sign'] as String?,
+      moonNakshatra: moon?['nakshatra'] as String?,
+      moonSignOptions: opts,
+      lagnaSign: lagna?['sign'] as String?,
+    );
+  }
+}
+
+class TimeWindow {
+  final String start; // ISO, city-local offset
+  final String end;
+  const TimeWindow(this.start, this.end);
+
+  static TimeWindow? maybe(Object? j) {
+    if (j is! Json || j['start'] == null || j['end'] == null) return null;
+    return TimeWindow(j['start'] as String, j['end'] as String);
+  }
+}
+
+class DailyContext {
+  final String userId;
+  final String date;
+  final Place city;
+  final String? sunrise;
+  final String moonSign;
+  final String moonNakshatra;
+  final TimeWindow? rahuKaal;
+  final bool hasWindows;
+
+  const DailyContext({
+    required this.userId,
+    required this.date,
+    required this.city,
+    required this.sunrise,
+    required this.moonSign,
+    required this.moonNakshatra,
+    required this.rahuKaal,
+    required this.hasWindows,
+  });
+
+  factory DailyContext.fromJson(Json j) {
+    final p = j['panchang'] as Json;
+    final w = (j['windows'] as Json?) ?? const {};
+    return DailyContext(
+      userId: j['user_id'] as String,
+      date: j['date'] as String,
+      city: Place.fromJson(j['city'] as Json),
+      sunrise: (j['sun'] as Json?)?['sunrise'] as String?,
+      moonSign: p['moon_sign'] as String,
+      moonNakshatra: p['moon_nakshatra'] as String,
+      rahuKaal: TimeWindow.maybe(w['rahu_kaal']),
+      hasWindows: ((w['hora'] as List?) ?? const []).isNotEmpty,
+    );
+  }
+}
+
+enum Band { rough, careful, steady, good, strong }
+
+Band bandFrom(String? s) => Band.values.firstWhere((b) => b.name == s, orElse: () => Band.steady);
+
+extension BandLabel on Band {
+  String get label => switch (this) {
+        Band.rough => 'Protect',
+        Band.careful => 'Gentle',
+        Band.steady => 'Steady',
+        Band.good => 'Good',
+        Band.strong => 'Strong',
+      };
+}
+
+class AreaLine {
+  final String area;
+  final Band band;
+  final String text;
+  const AreaLine(this.area, this.band, this.text);
+}
+
+class WindowLine {
+  final TimeWindow window;
+  final String text;
+  const WindowLine(this.window, this.text);
+
+  static WindowLine? maybe(Object? j) {
+    final w = TimeWindow.maybe(j);
+    if (w == null) return null;
+    return WindowLine(w, (j as Json)['text'] as String);
+  }
+}
+
+class Segment {
+  final TimeWindow window;
+  final Band band;
+  const Segment(this.window, this.band);
+}
+
+class WhyItem {
+  final String reasonId;
+  final String title;
+  final String text;
+  const WhyItem(this.reasonId, this.title, this.text);
+}
+
+class Remedy {
+  final String planet;
+  final String kind; // mantra | water | colour | habit
+  final String title;
+  final String text;
+  final String why;
+  const Remedy(this.planet, this.kind, this.title, this.text, this.why);
+}
+
+class Reading {
+  final String userId;
+  final String firstName; // the persona's name in mocks; swapped for the user's name in the UI
+  final String date;
+  final String confidence; // high | medium | low
+  final String tone;
+  final String headlineArea;
+  final String notification;
+  final String headline;
+  final String summary;
+  final List<String> body;
+  final List<AreaLine> areas;
+  final WindowLine? best;
+  final WindowLine? avoid;
+  final List<Segment> segments;
+  final List<WhyItem> why;
+  final List<Remedy> remedies;
+  final String? remedyCallback;
+
+  const Reading({
+    required this.userId,
+    required this.firstName,
+    required this.date,
+    required this.confidence,
+    required this.tone,
+    required this.headlineArea,
+    required this.notification,
+    required this.headline,
+    required this.summary,
+    required this.body,
+    required this.areas,
+    required this.best,
+    required this.avoid,
+    required this.segments,
+    required this.why,
+    required this.remedies,
+    required this.remedyCallback,
+  });
+
+  static const areaOrder = ['work', 'money', 'love', 'health', 'mind'];
+
+  factory Reading.fromJson(Json j) {
+    final h = j['home'] as Json;
+    final areas = (h['area_lines'] as Json? ?? const {});
+    final windows = (h['window_lines'] as Json? ?? const {});
+    return Reading(
+      userId: j['user_id'] as String,
+      firstName: (j['first_name'] as String?) ?? '',
+      date: j['date'] as String,
+      confidence: j['confidence'] as String? ?? 'high',
+      tone: j['tone'] as String? ?? 'steady',
+      headlineArea: j['headline_area'] as String? ?? 'mind',
+      notification: j['notification'] as String? ?? '',
+      headline: h['headline'] as String,
+      summary: h['summary'] as String? ?? '',
+      body: ((h['body'] as List?) ?? const []).cast<String>(),
+      areas: [
+        for (final a in areaOrder)
+          if (areas[a] is Json) AreaLine(a, bandFrom((areas[a] as Json)['band'] as String?), (areas[a] as Json)['text'] as String),
+      ],
+      best: WindowLine.maybe(windows['best']),
+      avoid: WindowLine.maybe(windows['avoid']),
+      segments: [
+        for (final s in (h['segments'] as List? ?? const []).cast<Json>())
+          Segment(TimeWindow(s['start'] as String, s['end'] as String), bandFrom(s['band'] as String?)),
+      ],
+      why: [
+        for (final w in (h['why'] as List? ?? const []).cast<Json>())
+          WhyItem(w['reason_id'] as String, w['title'] as String, w['text'] as String),
+      ],
+      remedies: [
+        for (final r in (h['remedies'] as List? ?? const []).cast<Json>())
+          Remedy(r['planet'] as String, r['kind'] as String, r['title'] as String, r['text'] as String, r['why'] as String),
+      ],
+      remedyCallback: h['remedy_callback'] as String?,
+    );
+  }
+
+  /// Mocks are written for a persona; put the user's own name in (D38).
+  Reading personalised(String name) {
+    String swap(String s) => firstName.isEmpty || name.isEmpty ? s : s.replaceAll(firstName, name);
+    return Reading(
+      userId: userId,
+      firstName: name,
+      date: date,
+      confidence: confidence,
+      tone: tone,
+      headlineArea: headlineArea,
+      notification: swap(notification),
+      headline: swap(headline),
+      summary: swap(summary),
+      body: body.map(swap).toList(),
+      areas: areas,
+      best: best,
+      avoid: avoid,
+      segments: segments,
+      why: why,
+      remedies: remedies,
+      remedyCallback: remedyCallback,
+    );
+  }
+}
+
+const areaLabel = {
+  'work': 'Work',
+  'money': 'Money',
+  'love': 'Love and family',
+  'health': 'Health and energy',
+  'mind': 'Mind and mood',
+};

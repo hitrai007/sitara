@@ -1,0 +1,59 @@
+/// Time helpers that respect the contract rule: show times in the city's own zone, exactly as
+/// the ISO string says. Never convert with the phone's zone (a traveller's phone can lag).
+///
+/// `DateTime.parse` would turn '2026-12-01T16:05:00+05:30' into UTC, so we read the local wall
+/// clock straight from the string instead.
+class LocalClock {
+  final int hour; // 0..23, city-local
+  final int minute;
+  const LocalClock(this.hour, this.minute);
+
+  /// Reads 'YYYY-MM-DDTHH:MM...' and returns the wall-clock time in the string's own offset.
+  static LocalClock fromIso(String iso) {
+    final t = iso.indexOf('T');
+    return LocalClock(int.parse(iso.substring(t + 1, t + 3)), int.parse(iso.substring(t + 4, t + 6)));
+  }
+
+  bool get isPm => hour >= 12;
+  int get hour12 => hour % 12 == 0 ? 12 : hour % 12;
+
+  /// '4:05pm', or '4pm' on the hour.
+  String format() {
+    final suffix = isPm ? 'pm' : 'am';
+    return minute == 0 ? '$hour12$suffix' : '$hour12:${minute.toString().padLeft(2, '0')}$suffix';
+  }
+}
+
+/// '4:05 to 5pm', dropping the first am/pm when both share it.
+String formatSpan(String startIso, String endIso) {
+  final a = LocalClock.fromIso(startIso);
+  final b = LocalClock.fromIso(endIso);
+  var first = a.format();
+  if (a.isPm == b.isPm) first = first.substring(0, first.length - 2);
+  return '$first to ${b.format()}';
+}
+
+const _weekdays = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+const _months = [
+  'January', 'February', 'March', 'April', 'May', 'June',
+  'July', 'August', 'September', 'October', 'November', 'December',
+];
+
+/// '2026-12-01' to 'Tuesday, 1 December'. Pure calendar maths, no time zone involved.
+String formatContractDate(String yyyyMmDd) {
+  final d = DateTime.utc(
+    int.parse(yyyyMmDd.substring(0, 4)),
+    int.parse(yyyyMmDd.substring(5, 7)),
+    int.parse(yyyyMmDd.substring(8, 10)),
+  );
+  return '${_weekdays[d.weekday - 1]}, ${d.day} ${_months[d.month - 1]}';
+}
+
+String formatBirthDate(DateTime d) => '${d.day} ${_months[d.month - 1]} ${d.year}';
+
+/// A greeting from the city-local sunrise clock of the reading, not the phone clock.
+String greetingFor(int cityHour) {
+  if (cityHour < 12) return 'Good morning';
+  if (cityHour < 17) return 'Good afternoon';
+  return 'Good evening';
+}

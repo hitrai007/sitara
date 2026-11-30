@@ -1,0 +1,49 @@
+{
+  "_note": "Hand-written trait bank for onboarding reveals (D42). Sun sign = Western, from date of birth. Moon sign = Vedic. Pair lines are keyed by element pair (sun_moon). Draft copy, not yet approved by Hitesh. No em dashes.",
+  "sun": {
+    "Aries": {"nickname": "the Spark", "line": "You move first and think on the way. People feel braver around you."},
+    "Taurus": {"nickname": "the Steady One", "line": "You build things that last, and you know the worth of a quiet, good life."},
+    "Gemini": {"nickname": "the Bright Mind", "line": "Curious about everything, you turn strangers into conversations."},
+    "Cancer": {"nickname": "the Protector", "line": "You remember how people like their tea. Home is wherever you care for someone."},
+    "Leo": {"nickname": "the Warm Light", "line": "You light up a room without trying, and you are loyal to the core."},
+    "Virgo": {"nickname": "the Quiet Fixer", "line": "You notice what others miss and make things better, gently."},
+    "Libra": {"nickname": "the Peacemaker", "line": "You see both sides and you love things that are fair and beautiful."},
+    "Scorpio": {"nickname": "the Deep Diver", "line": "You feel things fully and you never do anything halfway."},
+    "Sagittarius": {"nickname": "the Explorer", "line": "Restless in the best way, you are always looking for the next horizon."},
+    "Capricorn": {"nickname": "the Climber", "line": "Patient and capable, you get there, one sure step at a time."},
+    "Aquarius": {"nickname": "the Original", "line": "You think differently, and you care about people in big, generous ways."},
+    "Pisces": {"nickname": "the Dreamer", "line": "Attuned to feeling like a fish to water, you sense what others leave unsaid."}
+  },
+  "moon": {
+    "Aries": {"nickname": "the Brave Heart", "line": "Your feelings arrive fast and leave fast. You recover quicker than most."},
+    "Taurus": {"nickname": "the Calm Heart", "line": "This is the Moon at its most content. You need comfort, and you give it freely."},
+    "Gemini": {"nickname": "the Talking Heart", "line": "You feel better once you have talked it through. Words are how you heal."},
+    "Cancer": {"nickname": "the Caring Heart", "line": "The Moon is at home here. You love deeply and you carry people with you."},
+    "Leo": {"nickname": "the Proud Heart", "line": "You need to feel seen, and you make the people you love feel like the only ones."},
+    "Virgo": {"nickname": "the Thoughtful Heart", "line": "You show love by doing small, useful things. You worry because you care."},
+    "Libra": {"nickname": "the Gentle Heart", "line": "Harmony matters to you. A kind word lands with you for days."},
+    "Scorpio": {"nickname": "the Deep Heart", "line": "Your feelings run deep and private. Once you trust, it is for life."},
+    "Sagittarius": {"nickname": "the Free Heart", "line": "You need room to breathe. Hope is your natural state."},
+    "Capricorn": {"nickname": "the Strong Heart", "line": "You keep calm when others cannot, and you feel more than you show."},
+    "Aquarius": {"nickname": "the Wide Heart", "line": "You care about everyone, and you need a little space to feel your own feelings."},
+    "Pisces": {"nickname": "the Dreaming Heart", "line": "Soft, intuitive and endlessly kind, you feel the room before anyone speaks."}
+  },
+  "pair": {
+    "fire_fire": "Bold outside, bold inside. Your energy is real, so rest is your secret skill.",
+    "fire_earth": "You start with fire and finish with care. That is a rare mix.",
+    "fire_air": "Ideas and courage feed each other in you. You talk, then you act.",
+    "fire_water": "Bright on the outside, tender underneath. The people close to you know both.",
+    "earth_fire": "Steady hands with a warm heart. You are calmer than you feel.",
+    "earth_earth": "Grounded all the way through. People lean on you, and you can take it.",
+    "earth_air": "Practical in life, light in the heart. You make hard things feel simple.",
+    "earth_water": "Calm on top, deep below. You hold space for people without a fuss.",
+    "air_fire": "A thinker with a spark. When you believe in something, it moves.",
+    "air_earth": "Big ideas, steady feelings. You dream, then you build.",
+    "air_air": "Your mind and heart both love to roam. Conversation is your comfort.",
+    "air_water": "You see clearly and feel deeply. That is why people bring you their stories.",
+    "water_fire": "Gentle on the surface, fierce inside. You protect what you love.",
+    "water_earth": "Sensitive and solid at once. You feel it all and still keep your footing.",
+    "water_air": "You feel with your mind and think with your heart. Empathy comes easily to you.",
+    "water_water": "Feeling is your first language. Your kindness is the strongest thing about you."
+  }
+}
