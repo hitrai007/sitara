@@ -475,6 +475,21 @@ a time of day; behaviour when opened after the best hour; notification ask moved
 framed around their hour; a bridge into "What can you do" and removing planet labels from remedies;
 softer "See you tomorrow at 7"; showing prices after a tap or not at all (D3).
 
+Also agreed in the project chat on 1 Dec 2026, still waiting for the go to build:
+- **Edit your own details:** in "Why this prediction for you?" show "Based on: born <date>, <time>,
+  <place>. Edit". After an edit, say "Your reading has been updated". If birth time was skipped, show
+  "Know your birth time? Add it for sharper hours" in the same spot. Also an edit option per person
+  in the "Whose day?" sheet if that is built.
+- **Unknown birth time and Moon sign certainty:** if the Moon stays in one sign all day on the birth
+  date (in the birth timezone), read normally with two-hour windows. If it changes sign that day
+  (about 40 to 45% of dates), ask one soft question, "Were you born closer to morning or night?". If
+  still unknown, read from the more likely sign (the one the Moon held for more of the day) and say
+  once that adding a birth time sharpens it. Same logic for the Moon's nakshatra. Note: this replaces
+  the current "pick between two signs" screen, which is D43, so the decisions log needs updating.
+
+Proposed, not confirmed: a "Whose day?" sheet (tap the name on home) for readings of other people,
+with a DPDP consent line when adding someone; an A/B test of the two intro subheadings.
+
 **Engineering debt:**
 - No persistence: the profile is lost when the app closes.
 - Fonts fetched at runtime; bundle them before release.
