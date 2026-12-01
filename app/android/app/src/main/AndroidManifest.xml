@@ -1,6 +1,8 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Only for fetching the Fraunces and Inter fonts until they are bundled (see app/README.md). -->
+    <uses-permission android:name="android.permission.INTERNET"/>
     <application
-        android:label="sitara"
+        android:label="Sitara"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">
         <activity
