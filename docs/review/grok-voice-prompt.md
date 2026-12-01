@@ -67,4 +67,6 @@ birth time is known.
 5. How should it talk about yesterday, without guilt, streaks or sounding like it is tracking me?
 6. Three things this voice must never do.
 
-Exact copy, please, not principles.
+The voice guide (3) is what we will actually ship: every day's copy will be written by a small LLM
+from fixed facts, so the rules must produce good lines on their own. The rewrites (4) are there to
+show your rules working and to serve as examples in that prompt. Keep the rules short and concrete.
