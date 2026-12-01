@@ -51,6 +51,24 @@ my day be?" Then, if it helps, you say what to make of it.
 | Second tough day | Another slower one, but your kinder hour comes early, at 7:46am. | Keep today small. The days after this get lighter. (only when the engine says so) | A slower day. 7:46am is the kinder hour. Keep the rest of it small. |
 | Unknown birth time | A slower day, easier in the evening. | The better window is around 6 to 8pm. If something can wait, wait for then. | A slower day. Around 6 to 8pm is the better window. |
 
+## Situations (added 2 Dec 2026, v0.3.0)
+
+- **Opened after the good hour:** say when it was, without guilt, then lead with what is ahead:
+  "Your good hour was at 1:03pm. The rest of the day stays slower, so keep it light." Under it:
+  "Tomorrow starts lighter, and its good hour opens at 5:22pm."
+- **Inside the good hour:** "You're in your good hour now, until 1:55pm."
+- **Remedies:** a heading that continues the story ("To make the heavy part lighter", "To make the
+  most of it") and one plain line naming the cause ("Today's slower pace comes from where the Moon
+  is, not from you."). No planet labels. Planet and sign names are tappable for a short explainer.
+- **Unknown birth time:** "Were you born closer to morning or night?" If not sure: "This is the
+  likelier one. Adding a birth time later will make it certain." Say it once.
+- **Someone else's day:** the cause is still the sky, never them. Whether to write "you" or their
+  name is open.
+- **Asking for notifications:** "Want your good hour each day?" with a note at 7am. Never sell it as
+  "your morning reading".
+- **Intro:** describe the day, not the app's tone ("What the day ahead is like, and when it turns."),
+  never "calm words" or "each morning".
+
 ## Never
 
 1. Give an order in the headline, or invent a task to fill the line under it.

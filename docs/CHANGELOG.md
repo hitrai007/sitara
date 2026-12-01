@@ -1,0 +1,37 @@
+# Changelog
+
+Versions match `app/pubspec.yaml` and annotated git tags. Details for developers: `docs/HANDBOOK.md`.
+
+## v0.3.0 (2 Dec 2026)
+
+Phone feedback round, built from Hitesh's go on D47 to D53.
+
+- Intro subheading: "What the day ahead is like, and when it turns."
+- Greeting is the name only, no time of day.
+- Time of opening: before, during and after the good hour, by the city's clock.
+- Notification ask appears only after reading down to the remedies, once per session; framed around
+  the good hour ("Want your good hour each day?").
+- Remedies: bridge heading and intro line, no planet labels, tappable planet and sign names with
+  sheets from the website glossary and "Read more on sitara.today" in a Custom Tab.
+- Why this: "Based on ... Edit", "Add your birth time", "Your reading has been updated".
+- Unknown birth time: "Were you born closer to morning or night?" replaces the sign picker (D43).
+- "This day is for" sheet: follow other people, short add form with a consent line, "Get Sitara".
+- Accounts: `AuthService` interface with a local stub; Supabase and Google setup documented.
+- No prices on coming-soon cards; reveal trait lines warm or neutral only.
+- Android application id changed to `today.sitara.app` (uninstall the old app first).
+
+## v0.2.0 (1 Dec 2026)
+
+- Forecast-first voice: "It's the sky, not you, and it passes." Voice guide added.
+- Headline forecasts the day around the exact best hour; the line under says what to make of it.
+- What an hour suits comes from its ruling planet; hard days say when it gets lighter.
+
+## v0.1.1 (1 Dec 2026)
+
+- One story per day after the Grok review: type-only hour block, three chapters, only the areas
+  that moved, plain Why, wider window for unknown birth time, coming-soon follow-up question.
+
+## v0.1.0 (1 Dec 2026)
+
+- First stable mock build on Android: onboarding with Sun and Moon reveals, the 5 second reveal,
+  and home driven by chart contract v1 mocks.

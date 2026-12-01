@@ -55,6 +55,7 @@ decision, or out of curiosity, at any hour. Do not anchor copy or behaviour to m
 | Daily rules layer design | How a day is scored: inputs, bands, windows, anti-repetition, LLM prompt contract. Draft, weights are guesses. | https://claude.ai/artifact/25hMkicS8kTQK6EwXt8UTb |
 | Astrology API pick | Vendor comparison, cost model, accuracy kit, **chart contract v1** | https://claude.ai/artifact/NP4z3RMELBbnKvWkL3LMA8 |
 | `docs/PRD.md` | Short snapshot of the log | repo |
+| `docs/CHANGELOG.md` | What changed in each version | repo |
 | `docs/voice-guide.md` | The voice and the LLM system prompt rules | repo |
 | `docs/chart-contract-v1.md`, `docs/reading-contract-v0.md` | The only data shapes the app reads | repo |
 | `CLAUDE.md` | Rules for AI agents working in the repo | repo |

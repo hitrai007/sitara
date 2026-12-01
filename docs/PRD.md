@@ -1,6 +1,6 @@
 # Sitara PRD (MVP)
 
-Snapshot distilled from the product decisions log on 30 Nov 2026.
+Snapshot distilled from the product decisions log, last synced 2 Dec 2026 (app v0.3.0).
 **Source of truth:** https://claude.ai/artifact/2RwUaSZw56HJjbosanY6w1. If this file and the log
 disagree, the log wins. D-numbers are decided, P-numbers are only proposed.
 
@@ -27,48 +27,67 @@ MVP is the free daily prediction only (D1). Thresholds fixed before launch (D5):
 | Fake-door tap rate | set per feature (open) |
 
 Monetisation later through event-driven, low-price purchases: muhurat, compatibility, specific
-questions (D2). MVP measures willingness to pay with fake doors that show a price and lead to
-"Launching soon, notify me" (D3, D40).
+questions (D2). MVP measures interest with "coming soon" cards that ask one follow-up question and
+lead to "Launching soon, notify me" (D3). **No prices anywhere for now** (Hitesh, 2 Dec 2026: a price
+is friction, add it only when it brings value). The weekly remedy plan fake door is dropped (D40).
 
 ## 3. User flow
 
 Ad ("know how your day will go") to Play Store to install (D15). No login at first open (D16).
+Under the hood every install is an anonymous account, with optional Google sign-in to protect it
+across phones (P4 accepted 2 Dec 2026). People open the app at any hour (a bad day, a decision,
+curiosity), not only after the 7am push, so nothing is anchored to mornings.
 
 ### Onboarding (D17, D31, D41, D43)
 
 One input per screen, with small reveals between them.
 
-1. **Intro.** Name and promise. One quiet consent line for birth data (D12).
+1. **Intro.** "Sitara", "How is your day?", "What the day ahead is like, and when it turns." One
+   quiet consent line for birth data (D12).
 2. **Name.**
 3. **Date of birth**, then a **Sun sign reveal** (Western Sun sign from the date, labelled "Sun sign").
 4. **Time of birth**, with an **"I don't know"** path. Fallback ladder from the rules doc: exact
    time, a rough range (morning, afternoon, evening, night), then date only. Then a **Moon sign
-   reveal**. If time is unknown and the Moon changed sign that day (about 44% of dates), say so and
-   let the user pick between the two signs.
+   reveal**. If time is unknown and the Moon changed sign that day (about 40 to 45% of dates), ask
+   "Were you born closer to morning or night?"; if they are not sure, use the likelier sign and say
+   once that a birth time will make it certain (D43, updated 2 Dec 2026).
 5. **Place of birth.** Bundled GeoNames city list plus IANA tz (D11). Historical offsets must be
    right (D10).
 6. **Current location.** Feeds sunrise-based time windows. Kept on purpose (P3 rejected).
 7. **Reveal screen** (D29, D42): about 4 to 6 seconds. Motion that clearly signals processing,
    slow to fast, then a done state (inspiration: CRED and Razorpay payment animations, calmer).
-   Text from a fixed, hand-written trait bank per Sun sign, Moon sign and pair.
-8. **Home** with the first reading. Then ask "Get this every morning at 7?" for notifications,
-   never a cold OS prompt during onboarding (D30).
+   Text from a fixed, hand-written trait bank per Sun sign, Moon sign and pair, warm or neutral
+   only, never a flaw.
+8. **Home** with the first reading. The notification ask ("Want your good hour each day?", a note
+   at 7am) appears only once the user has read down to the remedies, at most once per session, and
+   never as a cold OS prompt during onboarding (D30).
 
 ### Home screen (D22, D23, D35, D38)
 
 One screen, one gesture.
 
-- **Headline:** 1 to 2 sentences, big. The first reading is clearly personal: the user's name, one
-  specific time window and one concrete action.
-- **Longer reading** directly below in smaller type, revealed by scrolling. No "read more" button.
+- **Name** at the top (no time of day). Tapping it opens **"This day is for"**: your own day, people
+  you added, or "Someone else" (short form, DPDP consent line). Their reading keeps "the sky, not
+  them", and once per person shows "you can have it on your own phone".
+- **Headline:** a forecast of the day with the exact best hour (voice guide). The line under it says
+  what to make of it.
+- **Time of opening:** before the good hour, the normal reading; during it, "You're in your good hour
+  now"; after it, it says when the hour was, how the rest of the day runs, and tomorrow's hour.
+- **Best hour and a window to leave empty**, as plain type. Then **how the day runs** in three
+  parts, and only the 2 or 3 **areas** that moved. No "read more" button; scroll reveals it.
 - **"Why this prediction for you?"** expands in place. Plain, causal. Built from the top 2 or 3
   score drivers passed as fixed facts; the AI only phrases them (D24, D33, D34, D39). Shows the Sun
-  sign next to the Moon sign (D28). No "dosha" on the default screen.
-- **"What can you do?"** expands in place. Easy, free remedies (mantra, water, colour), each with a
-  short explanation, in a gentle, story-like voice (D25). Variation comes from the engine with a
+  sign next to the Moon sign (D28). No "dosha" on the default screen. Ends with "Based on: born
+  <date>, <time>, <place>. Edit", plus "Add your birth time" if it was skipped; after an edit, "Your
+  reading has been updated".
+- **Remedies** expand in place under a bridge heading that continues the story ("To make the heavy
+  part lighter" / "To make the most of it") and one plain line naming the cause. No planet labels;
+  planet and sign names are tappable and open a short explainer with "Read more on sitara.today".
+  Easy, free remedies (mantra, water, colour), each with a short explanation, in a gentle,
+  story-like voice (D25). Deeper content review pending with Hitesh. Variation comes from the engine with a
   reason, never from the AI (D36, D37). Past remedies are referred to conversationally (D26).
-- **Fake door** under remedies: "Get a remedy plan for this week" with a price (D40). Others:
-  "Find a muhurat", "Check compatibility" (D3).
+- **Coming soon** at the bottom: "When should you do the big thing?" and "What will you two be like
+  on an ordinary Tuesday?", each asking one question before "Launching soon" (D3). No prices.
 
 ## 4. Readings and tone
 
@@ -79,6 +98,8 @@ One screen, one gesture.
 - Main levers against repetition: brand voice and actionable time windows (D20). The rules doc adds
   angle rotation, action seeds and slower layers.
 - Always label "Moon sign" or "Sun sign" (D27).
+- Content philosophy: **"It's the sky, not you, and it passes"** (P27). Full rules in
+  `docs/voice-guide.md`.
 
 ## 5. Look and feel (D14, D32)
 
@@ -107,6 +128,7 @@ the notification and home text, then push.
 | --- | --- |
 | Mobile | Flutter (chosen by Hitesh, 30 Nov 2026) |
 | Backend and DB | Supabase |
+| Auth | Supabase anonymous accounts, optional Google sign-in (P4 accepted) |
 | Push | Firebase Cloud Messaging |
 | Calculations | Astrology API (proposed DivineAPI), adapter to chart contract v1 |
 | Prediction copy | Rules layer scores, small LLM (e.g. Gemini Flash-Lite) phrases, batch overnight |
@@ -118,7 +140,7 @@ vendor accuracy test (must happen before public launch).
 
 ## 9. Open questions (from the log)
 
-- Brand voice (leaning warm and calm).
+- Readings for someone else: "you" or their name.
 - English only, or Hindi too (affects the hero font, P14).
 - First 1,000 users plan.
 - Fake-door tap rate targets.
@@ -127,5 +149,8 @@ vendor accuracy test (must happen before public launch).
 
 ## 10. What the current build covers
 
-Onboarding, reveal and home screen driven entirely by mocks. No backend, no notifications sent,
-no network calls. Fake doors and the notification ask are UI only.
+v0.3.0 (2 Dec 2026): onboarding, reveal, home with time-of-opening states, the people sheet, edit
+details, remedies with glossary explainers, and coming soon, all driven by mocks. Android app id
+`today.sitara.app`. No backend; the only network use is font loading and "Read more" pages. Account,
+notifications, fake doors and the notification ask are UI only (stubs). Nothing is saved between
+launches yet. Developer detail: `docs/HANDBOOK.md`.
