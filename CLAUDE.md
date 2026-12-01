@@ -28,6 +28,8 @@ disagree, the log wins; fix the PRD.
 
 | Path | What |
 | --- | --- |
+| `docs/HANDBOOK.md` | **Developer handbook: start here.** How everything is built and why |
+| `docs/voice-guide.md` | Content philosophy and voice rules for all copy |
 | `docs/PRD.md` | Product requirements distilled from the decisions log |
 | `docs/chart-contract-v1.md` | The only shape the app reads for astro data (NatalChart, DailyContext) |
 | `docs/reading-contract-v0.md` | Draft shape for the written reading (headline, why, remedies) |
@@ -58,7 +60,9 @@ disagree, the log wins; fix the PRD.
 
 ## Working in this repo
 
-- Small, focused commits. Ask Hitesh before the first push to GitHub and before anything destructive.
+- Small, focused commits. Ask Hitesh before pushing to GitHub and before anything destructive.
+- **Update `docs/HANDBOOK.md` in the same commit** as any change to behaviour, copy rules, data shapes or setup.
+- Discuss copy, design and flow changes with Hitesh before coding them; he reviews on a real phone.
 - When a product decision changes, update the decisions log first, then `docs/PRD.md`.
 - The app currently runs fully on mocks. No backend, no network calls.
 
