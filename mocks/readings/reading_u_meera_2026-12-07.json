@@ -43,12 +43,12 @@
    "best": {
     "start": "2026-12-07T17:23:05+05:30",
     "end": "2026-12-07T18:31:22+05:30",
-    "text": "Your best hour is 5:23 to 6:31pm. Use it to read something that lifts you."
+    "text": "Use it to read something that lifts you."
    },
    "avoid": {
     "start": "2026-12-07T08:19:27+05:30",
     "end": "2026-12-07T09:37:07+05:30",
-    "text": "Keep 8:19 to 9:37am free of fresh starts and big decisions."
+    "text": "Keep this window free of fresh starts and big decisions."
    }
   },
   "segments": [

@@ -42,12 +42,12 @@
    "best": {
     "start": "2026-12-03T15:11:42+00:00",
     "end": "2026-12-03T15:52:01+00:00",
-    "text": "Your best hour is 3:11 to 3:52pm. Use it to ask for the thing you need at work."
+    "text": "Use it to ask for the thing you need at work."
    },
    "avoid": {
     "start": "2026-12-03T12:50:36+00:00",
     "end": "2026-12-03T13:51:04+00:00",
-    "text": "Keep 12:50 to 1:51pm free of fresh starts and big decisions."
+    "text": "Keep this window free of fresh starts and big decisions."
    }
   },
   "segments": [

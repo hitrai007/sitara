@@ -324,15 +324,15 @@ def make(natal, daily, prev):
     best_line = avoid_line = None
     if best:
         best_line = {"start": best["start"], "end": best["end"],
-                     "text": f"Your best hour is {span(best['start'], best['end'])}. Use it to {action}."}
+                     "text": f"Use it to {action}."}
     if rk.get("start"):
         avoid_line = {"start": rk["start"], "end": rk["end"],
-                      "text": f"Keep {span(rk['start'], rk['end'])} free of fresh starts and big decisions."}
+                      "text": "Keep this window free of fresh starts and big decisions."}
 
     # Copy
     area = AREA_NAME[headline_area]
     first_day = prev is None
-    lead = f"{name}, " if first_day else ""
+    lead = ""  # the greeting above the headline carries the name (D38)
     if not known:
         moon_label = f"{natal_moon} Moons"
         if tone in ("good", "strong"):

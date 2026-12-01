@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../../core/theme.dart';
-import '../../core/zodiac.dart';
 import '../../data/models.dart';
 import '../../data/repository.dart' show TraitBank;
 import '../../state/profile.dart';
@@ -72,7 +71,7 @@ class _RevealLayout extends StatelessWidget {
                   const SizedBox(width: 14),
                   Padding(
                     padding: const EdgeInsets.only(bottom: 10),
-                    child: Text(signGlyph[sign] ?? '', style: SitaraType.display(30, color: SitaraColors.gold)),
+                    child: Text('\u2726', style: SitaraType.display(26, color: SitaraColors.gold)),
                   ),
                 ],
               ),
@@ -263,7 +262,7 @@ class _MoonPicker extends StatelessWidget {
                         children: [
                           Text('$s Moon', style: SitaraType.display(24)),
                           const Spacer(),
-                          Text(signGlyph[s] ?? '', style: SitaraType.display(22, color: SitaraColors.gold)),
+                          Text('\u2726', style: SitaraType.display(18, color: SitaraColors.gold)),
                         ],
                       ),
                       if (traits?.moon[s] != null) ...[

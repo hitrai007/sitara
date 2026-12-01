@@ -64,5 +64,7 @@ disagree, the log wins; fix the PRD.
 
 ## Running the app
 
-Flutter is not installed on Hitesh's Mac yet (checked 30 Nov 2026). See `app/README.md` for the
-one-time setup, including generating the `android/` folder with `flutter create`.
+Flutter (Homebrew) and Android Studio are installed on Hitesh's Mac (1 Dec 2026), with an emulator
+`Medium_Phone_API_37.0`. From `app/`: `flutter test`, `flutter run`. See `app/README.md`.
+`flutter analyze` currently fails to start on this Mac (macOS blocks the analyzer snapshot); use
+`flutter test` and `flutter build apk --debug` to catch errors.

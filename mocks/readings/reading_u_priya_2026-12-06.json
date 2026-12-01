@@ -43,12 +43,12 @@
    "best": {
     "start": "2026-12-06T11:10:19-08:00",
     "end": "2026-12-06T11:58:36-08:00",
-    "text": "Your best hour is 11:10 to 11:58am. Use it to check one bill before you pay it."
+    "text": "Use it to check one bill before you pay it."
    },
    "avoid": {
     "start": "2026-12-06T15:35:51-08:00",
     "end": "2026-12-06T16:48:16-08:00",
-    "text": "Keep 3:35 to 4:48pm free of fresh starts and big decisions."
+    "text": "Keep this window free of fresh starts and big decisions."
    }
   },
   "segments": [

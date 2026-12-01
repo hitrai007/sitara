@@ -43,12 +43,12 @@
    "best": {
     "start": "2026-12-05T08:44:46-08:00",
     "end": "2026-12-05T09:33:07-08:00",
-    "text": "Your best hour is 8:44 to 9:33am. Use it to keep the news and noise low."
+    "text": "Use it to keep the news and noise low."
    },
    "avoid": {
     "start": "2026-12-05T09:33:07-08:00",
     "end": "2026-12-05T10:45:39-08:00",
-    "text": "Keep 9:33 to 10:45am free of fresh starts and big decisions."
+    "text": "Keep this window free of fresh starts and big decisions."
    }
   },
   "segments": [

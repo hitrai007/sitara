@@ -44,12 +44,12 @@
    "best": {
     "start": "2026-12-02T09:18:08+05:30",
     "end": "2026-12-02T10:15:03+05:30",
-    "text": "Your best hour is 9:18 to 10:15am. Use it to write down what is on your mind."
+    "text": "Use it to write down what is on your mind."
    },
    "avoid": {
     "start": "2026-12-02T12:08:53+05:30",
     "end": "2026-12-02T13:34:15+05:30",
-    "text": "Keep 12:08 to 1:34pm free of fresh starts and big decisions."
+    "text": "Keep this window free of fresh starts and big decisions."
    }
   },
   "segments": [

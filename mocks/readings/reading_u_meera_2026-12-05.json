@@ -43,12 +43,12 @@
    "best": {
     "start": "2026-12-05T17:22:51+05:30",
     "end": "2026-12-05T18:31:02+05:30",
-    "text": "Your best hour is 5:22 to 6:31pm. Use it to send the message you have been sitting on."
+    "text": "Use it to send the message you have been sitting on."
    },
    "avoid": {
     "start": "2026-12-05T09:35:57+05:30",
     "end": "2026-12-05T10:53:46+05:30",
-    "text": "Keep 9:35 to 10:53am free of fresh starts and big decisions."
+    "text": "Keep this window free of fresh starts and big decisions."
    }
   },
   "segments": [

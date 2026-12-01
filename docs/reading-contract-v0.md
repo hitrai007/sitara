@@ -20,7 +20,7 @@ so the UI has realistic data. Mocks live in `mocks/readings/`.
   "headline_area": "work | money | love | health | mind",
   "notification": "<= 90 chars, one window as a clock time, one action",
   "home": {
-    "headline": "<= 60 chars, uses the first name on the first reading",
+    "headline": "<= 60 chars; the greeting above it carries the first name (D38)",
     "summary": "2 to 3 sentences",
     "body": ["longer reading, 2 to 4 short paragraphs, revealed by scroll"],
     "area_lines": {"work": {"band": "good", "text": "..."}, "money": {}, "love": {}, "health": {}, "mind": {}},

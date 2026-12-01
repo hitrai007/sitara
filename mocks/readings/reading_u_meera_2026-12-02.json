@@ -44,12 +44,12 @@
    "best": {
     "start": "2026-12-02T14:46:32+05:30",
     "end": "2026-12-02T15:38:35+05:30",
-    "text": "Your best hour is 2:46 to 3:38pm. Use it to say the kind thing out loud."
+    "text": "Use it to say the kind thing out loud."
    },
    "avoid": {
     "start": "2026-12-02T12:10:23+05:30",
     "end": "2026-12-02T13:28:27+05:30",
-    "text": "Keep 12:10 to 1:28pm free of fresh starts and big decisions."
+    "text": "Keep this window free of fresh starts and big decisions."
    }
   },
   "segments": [

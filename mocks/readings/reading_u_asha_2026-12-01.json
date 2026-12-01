@@ -10,7 +10,7 @@
  "headline_area": "love",
  "notification": "Say the kind thing out loud between 4:53 and 5:50pm.",
  "home": {
-  "headline": "Asha, slow start, things click after 9am.",
+  "headline": "Slow start, things click after 9am.",
   "summary": "Today has two moods, and knowing when it turns helps you use both. With the Moon where it is for you, your attention goes to partners and the people you deal with.",
   "body": [
    "Until 9am the day feels steady. After that it turns strong. If you can, save what matters for the later part.",
@@ -44,12 +44,12 @@
    "best": {
     "start": "2026-12-01T16:53:12+05:30",
     "end": "2026-12-01T17:50:08+05:30",
-    "text": "Your best hour is 4:53 to 5:50pm. Use it to say the kind thing out loud."
+    "text": "Use it to say the kind thing out loud."
    },
    "avoid": {
     "start": "2026-12-01T14:59:19+05:30",
     "end": "2026-12-01T16:24:44+05:30",
-    "text": "Keep 2:59 to 4:24pm free of fresh starts and big decisions."
+    "text": "Keep this window free of fresh starts and big decisions."
    }
   },
   "segments": [

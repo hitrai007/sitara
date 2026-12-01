@@ -44,12 +44,12 @@
    "best": {
     "start": "2026-12-03T14:59:56+05:30",
     "end": "2026-12-03T15:56:49+05:30",
-    "text": "Your best hour is 2:59 to 3:56pm. Use it to tidy your list before adding to it."
+    "text": "Use it to tidy your list before adding to it."
    },
    "avoid": {
     "start": "2026-12-03T13:34:36+05:30",
     "end": "2026-12-03T14:59:56+05:30",
-    "text": "Keep 1:34 to 2:59pm free of fresh starts and big decisions."
+    "text": "Keep this window free of fresh starts and big decisions."
    }
   },
   "segments": [

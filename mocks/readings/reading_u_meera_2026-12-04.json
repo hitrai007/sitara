@@ -44,12 +44,12 @@
    "best": {
     "start": "2026-12-04T13:03:06+05:30",
     "end": "2026-12-04T13:55:02+05:30",
-    "text": "Your best hour is 1:03 to 1:55pm. Use it to keep your evening slow and light."
+    "text": "Use it to keep your evening slow and light."
    },
    "avoid": {
     "start": "2026-12-04T10:53:16+05:30",
     "end": "2026-12-04T12:11:10+05:30",
-    "text": "Keep 10:53am to 12:11pm free of fresh starts and big decisions."
+    "text": "Keep this window free of fresh starts and big decisions."
    }
   },
   "segments": [

@@ -78,7 +78,12 @@ class _HomeScreenState extends State<HomeScreen> {
       _data = _load(p);
     }
 
-    return Scaffold(
+    return AnnotatedRegion<SystemUiOverlayStyle>(
+      value: SystemUiOverlayStyle.dark.copyWith(
+        statusBarColor: Colors.transparent,
+        systemNavigationBarColor: SitaraColors.paper,
+      ),
+      child: Scaffold(
       body: FutureBuilder<(Reading, DailyContext, NatalChart)>(
         future: _data,
         builder: (context, snap) {
@@ -124,6 +129,7 @@ class _HomeScreenState extends State<HomeScreen> {
           );
         },
       ),
+    ),
     );
   }
 }
@@ -169,7 +175,7 @@ class _ReadingView extends StatelessWidget {
                 if (kDebugMode) _DebugBar(profile: p),
                 // Above the fold: greeting, headline, summary.
                 ConstrainedBox(
-                  constraints: BoxConstraints(minHeight: screenH * 0.68),
+                  constraints: BoxConstraints(minHeight: screenH * 0.58),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     mainAxisAlignment: MainAxisAlignment.center,
