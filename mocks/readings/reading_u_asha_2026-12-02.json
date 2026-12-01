@@ -5,55 +5,57 @@
  "first_name": "Asha",
  "date": "2026-12-02",
  "confidence": "high",
- "tone": "split",
+ "tone": "rough",
  "start_flag": "maintain",
  "headline_area": "mind",
  "notification": "Send the message that matters most today between 9:18 and 10:15am.",
  "home": {
-  "headline": "Strong start, softer after 8:55am.",
-  "summary": "The day changes partway through, so timing matters more than usual. Today, your attention goes to partners and the people you deal with.",
-  "body": [
-   "Until 8:55am you have real momentum. After that, things may feel slow or a bit off. Put the things that matter most in the morning.",
-   "Most of today's energy goes to mind and mood. You may feel more sensitive or restless than usual. Give yourself quiet time and keep the noise low.",
-   "If you only do one thing, send the message that matters most today between 9:18 and 10:15am. It is the calmest hour you have today."
-  ],
-  "area_lines": {
-   "mind": {
-    "band": "rough",
-    "text": "Feeling low",
-    "detail": "Be kind to yourself today."
+  "headline": "Send the message that matters most today at 9:18am.",
+  "summary": "Your energy is lower today. Do less, and do it well.",
+  "chapters": [
+   {
+    "label": "Until 9:18am",
+    "text": "Steady work. Save the big thing for your hour."
    },
-   "health": {
-    "band": "careful",
-    "text": "Rest more",
-    "detail": "Energy dips, pace yourself."
+   {
+    "label": "9:18 to 10:15am",
+    "text": "Send the message that matters most today."
    },
-   "work": {
-    "band": "careful",
-    "text": "Go slow",
-    "detail": "Expect delays, finish what you started."
-   },
-   "money": {
-    "band": "careful",
-    "text": "Hold big spends",
-    "detail": "Wait a day before buying."
-   },
-   "love": {
-    "band": "careful",
-    "text": "Be patient",
-    "detail": "Small things may sting more."
+   {
+    "label": "After that",
+    "text": "Keep the evening light and sleep a little earlier."
    }
-  },
+  ],
+  "areas": [
+   {
+    "area": "feel",
+    "band": "rough",
+    "lean": false,
+    "text": "Energy is lower. Plan fewer things today."
+   },
+   {
+    "area": "money",
+    "band": "careful",
+    "lean": false,
+    "text": "Wait a day on anything you don't need."
+   },
+   {
+    "area": "love",
+    "band": "careful",
+    "lean": false,
+    "text": "Listen first. Keep plans at home light."
+   }
+  ],
   "window_lines": {
    "best": {
     "start": "2026-12-02T09:18:08+05:30",
     "end": "2026-12-02T10:15:03+05:30",
-    "text": "Use it to send the message that matters most today."
+    "text": "Send the message that matters most today."
    },
    "avoid": {
     "start": "2026-12-02T12:08:53+05:30",
     "end": "2026-12-02T13:34:15+05:30",
-    "text": "Keep this window free of fresh starts and big decisions."
+    "text": "No fresh starts. No big decisions."
    }
   },
   "segments": [
@@ -73,73 +75,16 @@
     "band": "rough"
    }
   ],
-  "day_shape": [
-   {
-    "start": "2026-12-02T06:27:24+05:30",
-    "end": "2026-12-02T09:18:08+05:30",
-    "band": "good"
-   },
-   {
-    "start": "2026-12-02T09:18:08+05:30",
-    "end": "2026-12-02T10:15:03+05:30",
-    "band": "steady"
-   },
-   {
-    "start": "2026-12-02T10:15:03+05:30",
-    "end": "2026-12-02T11:11:58+05:30",
-    "band": "careful"
-   },
-   {
-    "start": "2026-12-02T11:11:58+05:30",
-    "end": "2026-12-02T12:08:53+05:30",
-    "band": "steady"
-   },
-   {
-    "start": "2026-12-02T12:08:53+05:30",
-    "end": "2026-12-02T14:02:42+05:30",
-    "band": "rough"
-   },
-   {
-    "start": "2026-12-02T14:02:42+05:30",
-    "end": "2026-12-02T14:59:37+05:30",
-    "band": "steady"
-   },
-   {
-    "start": "2026-12-02T14:59:37+05:30",
-    "end": "2026-12-02T15:56:32+05:30",
-    "band": "rough"
-   },
-   {
-    "start": "2026-12-02T15:56:32+05:30",
-    "end": "2026-12-02T17:50:22+05:30",
-    "band": "careful"
-   },
-   {
-    "start": "2026-12-02T17:50:22+05:30",
-    "end": "2026-12-02T20:59:45+05:30",
-    "band": "rough"
-   },
-   {
-    "start": "2026-12-02T20:59:45+05:30",
-    "end": "2026-12-02T23:00:00+05:30",
-    "band": "careful"
-   }
-  ],
   "why": [
    {
-    "reason_id": "chandra",
+    "reason_id": "moon",
     "title": "Your Moon sign is Aquarius",
-    "text": "Today's Moon is in Leo, the 7th sign from your Aquarius Moon. In that spot, your attention goes to partners and the people you deal with."
+    "text": "You were born with the Moon in Aquarius. Today the Moon is in a spot where your attention goes to partners and the people you deal with."
    },
    {
-    "reason_id": "tara",
-    "title": "The Moon is in Purva Phalguni",
-    "text": "Purva Phalguni is a star of achievement for you, so effort turns into results. It moves on at 8:55am."
-   },
-   {
-    "reason_id": "topic",
-    "title": "Your rising sign is Aries",
-    "text": "From Aries rising, today's Moon falls in your 5th house, the part of life linked to romance, children and play. That is why love and family is in focus."
+    "reason_id": "hour",
+    "title": "Why 9:18am",
+    "text": "9:18 to 10:15am is the hour that works best with your chart today, and it stays clear of the day's slower windows."
    }
   ],
   "remedies": [
@@ -158,6 +103,6 @@
     "why": "Venus loves beauty and ease, and small beauty softens the whole day."
    }
   ],
-  "remedy_callback": "The Moon asked for a little care yesterday as well. Keep the same gentle rhythm, it is building something."
+  "remedy_callback": null
  }
 }

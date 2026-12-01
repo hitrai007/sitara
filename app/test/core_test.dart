@@ -63,7 +63,15 @@ void main() {
       for (final f in readings) {
         final r = Reading.fromJson(jsonDecode(f.readAsStringSync()) as Json);
         expect(r.headline, isNotEmpty);
-        expect(r.areas.length, 5);
+        expect(r.areas.length, lessThanOrEqualTo(3), reason: 'only the areas that moved');
+        expect(r.chapters.length, anyOf(0, 3));
+        if (r.best != null) {
+          // One story per day: the push and the headline share the best hour.
+          final t = LocalClock.fromIso(r.best!.window.start).format();
+          final hourOnly = t.replaceAll(RegExp(r'(am|pm)$'), '');
+          expect(r.headline.contains(hourOnly), isTrue, reason: '${f.path}: headline has the hour');
+          expect(r.notification.contains(hourOnly), isTrue, reason: '${f.path}: push has the hour');
+        }
         expect(r.headline.contains('—'), isFalse, reason: 'no em dashes in copy');
       }
     });

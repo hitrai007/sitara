@@ -10,50 +10,40 @@
  "headline_area": "work",
  "notification": "Have the money talk you have been planning between 3:11 and 3:52pm.",
  "home": {
-  "headline": "An even, steady day. Your best hour starts at 3:11pm.",
-  "summary": "No big highs or lows today. A good day to finish small things. Today, your heart leads, which is lovely for play and less good for big bets.",
-  "body": [
-   "Most of today's energy goes to work, especially messages, outreach and short trips. Effort pays off today, so tackle the task you have been putting off.",
-   "Money is your strongest area today: a good time for money decisions.",
-   "If you only do one thing, have the money talk you have been planning between 3:11 and 3:52pm. That hour is on your side."
-  ],
-  "area_lines": {
-   "mind": {
-    "band": "steady",
-    "text": "Balanced",
-    "detail": "An even mood."
+  "headline": "Have the money talk you have been planning at 3:11pm.",
+  "summary": "An ordinary day, and that is fine.",
+  "chapters": [
+   {
+    "label": "Until 3:11pm",
+    "text": "Ordinary pace. Clear the small tasks."
    },
-   "health": {
-    "band": "steady",
-    "text": "Normal",
-    "detail": "Your usual energy."
+   {
+    "label": "3:11 to 3:52pm",
+    "text": "Have the money talk you have been planning."
    },
-   "work": {
-    "band": "steady",
-    "text": "Routine day",
-    "detail": "Keep to your usual pace."
-   },
-   "money": {
-    "band": "good",
-    "text": "Good for money talks",
-    "detail": "Plans and payments go smoothly."
-   },
-   "love": {
-    "band": "steady",
-    "text": "Calm",
-    "detail": "Nothing unusual at home."
+   {
+    "label": "After that",
+    "text": "Keep it light."
    }
-  },
+  ],
+  "areas": [
+   {
+    "area": "money",
+    "band": "good",
+    "lean": true,
+    "text": "A good day to ask, settle or plan. Have the talk at 3:11pm."
+   }
+  ],
   "window_lines": {
    "best": {
     "start": "2026-12-03T15:11:42+00:00",
     "end": "2026-12-03T15:52:01+00:00",
-    "text": "Use it to have the money talk you have been planning."
+    "text": "Have the money talk you have been planning."
    },
    "avoid": {
     "start": "2026-12-03T12:50:36+00:00",
     "end": "2026-12-03T13:51:04+00:00",
-    "text": "Keep this window free of fresh starts and big decisions."
+    "text": "No fresh starts. No big decisions."
    }
   },
   "segments": [
@@ -63,83 +53,16 @@
     "band": "steady"
    }
   ],
-  "day_shape": [
-   {
-    "start": "2026-12-03T07:48:13+00:00",
-    "end": "2026-12-03T09:08:51+00:00",
-    "band": "steady"
-   },
-   {
-    "start": "2026-12-03T09:08:51+00:00",
-    "end": "2026-12-03T09:49:10+00:00",
-    "band": "good"
-   },
-   {
-    "start": "2026-12-03T09:49:10+00:00",
-    "end": "2026-12-03T10:29:29+00:00",
-    "band": "careful"
-   },
-   {
-    "start": "2026-12-03T10:29:29+00:00",
-    "end": "2026-12-03T11:09:48+00:00",
-    "band": "steady"
-   },
-   {
-    "start": "2026-12-03T11:09:48+00:00",
-    "end": "2026-12-03T12:30:26+00:00",
-    "band": "good"
-   },
-   {
-    "start": "2026-12-03T12:30:26+00:00",
-    "end": "2026-12-03T13:51:04+00:00",
-    "band": "careful"
-   },
-   {
-    "start": "2026-12-03T13:51:04+00:00",
-    "end": "2026-12-03T14:31:23+00:00",
-    "band": "good"
-   },
-   {
-    "start": "2026-12-03T14:31:23+00:00",
-    "end": "2026-12-03T15:11:42+00:00",
-    "band": "steady"
-   },
-   {
-    "start": "2026-12-03T15:11:42+00:00",
-    "end": "2026-12-03T18:31:36+00:00",
-    "band": "good"
-   },
-   {
-    "start": "2026-12-03T18:31:36+00:00",
-    "end": "2026-12-03T21:11:12+00:00",
-    "band": "steady"
-   },
-   {
-    "start": "2026-12-03T21:11:12+00:00",
-    "end": "2026-12-03T22:30:59+00:00",
-    "band": "good"
-   },
-   {
-    "start": "2026-12-03T22:30:59+00:00",
-    "end": "2026-12-03T23:00:00+00:00",
-    "band": "steady"
-   }
-  ],
   "why": [
    {
-    "reason_id": "chandra",
+    "reason_id": "moon",
     "title": "Your Moon sign is Taurus",
-    "text": "Today's Moon is in Virgo, the 5th sign from your Taurus Moon. In that spot, your heart leads, which is lovely for play and less good for big bets."
+    "text": "You were born with the Moon in Taurus. Today the Moon is in a spot where your heart leads, which is lovely for play and less good for big bets."
    },
    {
-    "reason_id": "tara",
-    "title": "The Moon is in Hasta",
-    "text": "Hasta is a star of plenty for you, so money and resources flow more easily."
-   },
-   {
-    "reason_id": "topic",
-    "title": "Your rising sign is Cancer",
-    "text": "From Cancer rising, today's Moon falls in your 3rd house, the part of life linked to messages, outreach and short trips. That is why work is in focus."
+    "reason_id": "hour",
+    "title": "Why 3:11pm",
+    "text": "3:11 to 3:52pm is the hour that works best with your chart today, and it stays clear of the day's slower windows."
    }
   ],
   "remedies": [
@@ -158,6 +81,6 @@
     "why": "White is the Moon's colour, a quiet reminder to stay cool and kind."
    }
   ],
-  "remedy_callback": "The Moon asked for a little care yesterday as well. Keep the same gentle rhythm, it is building something."
+  "remedy_callback": null
  }
 }

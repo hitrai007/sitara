@@ -10,49 +10,33 @@
  "headline_area": "love",
  "notification": "Make the decision you have been weighing between 7:52 and 8:31am.",
  "home": {
-  "headline": "An even, steady day. Your best hour starts at 7:52am.",
-  "summary": "No big highs or lows today. A good day to finish small things. Today, you are sharp at clearing problems and beating a to-do list.",
-  "body": [
-   "Most of today's energy goes to love and family, especially home, family and comfort. People close to you are warm and easy to reach. Make the plan or the call.",
-   "If you only do one thing, make the decision you have been weighing between 7:52 and 8:31am. That hour is on your side."
-  ],
-  "area_lines": {
-   "mind": {
-    "band": "steady",
-    "text": "Balanced",
-    "detail": "An even mood."
+  "headline": "Make the decision you have been weighing at 7:52am.",
+  "summary": "An ordinary day, and that is fine.",
+  "chapters": [
+   {
+    "label": "Until 7:52am",
+    "text": "Steady work. Save the big thing for your hour."
    },
-   "health": {
-    "band": "steady",
-    "text": "Normal",
-    "detail": "Your usual energy."
+   {
+    "label": "7:52 to 8:31am",
+    "text": "Make the decision you have been weighing."
    },
-   "work": {
-    "band": "steady",
-    "text": "Routine day",
-    "detail": "Keep to your usual pace."
-   },
-   "money": {
-    "band": "steady",
-    "text": "Nothing major",
-    "detail": "A normal money day."
-   },
-   "love": {
-    "band": "steady",
-    "text": "Calm",
-    "detail": "Nothing unusual at home."
+   {
+    "label": "After that",
+    "text": "Keep it light."
    }
-  },
+  ],
+  "areas": [],
   "window_lines": {
    "best": {
     "start": "2026-12-06T07:52:05+00:00",
     "end": "2026-12-06T08:31:58+00:00",
-    "text": "Use it to make the decision you have been weighing."
+    "text": "Make the decision you have been weighing."
    },
    "avoid": {
     "start": "2026-12-06T14:50:51+00:00",
     "end": "2026-12-06T15:50:40+00:00",
-    "text": "Keep this window free of fresh starts and big decisions."
+    "text": "No fresh starts. No big decisions."
    }
   },
   "segments": [
@@ -67,73 +51,16 @@
     "band": "steady"
    }
   ],
-  "day_shape": [
-   {
-    "start": "2026-12-06T07:52:05+00:00",
-    "end": "2026-12-06T08:31:58+00:00",
-    "band": "good"
-   },
-   {
-    "start": "2026-12-06T08:31:58+00:00",
-    "end": "2026-12-06T09:51:44+00:00",
-    "band": "steady"
-   },
-   {
-    "start": "2026-12-06T09:51:44+00:00",
-    "end": "2026-12-06T10:31:37+00:00",
-    "band": "good"
-   },
-   {
-    "start": "2026-12-06T10:31:37+00:00",
-    "end": "2026-12-06T11:51:23+00:00",
-    "band": "steady"
-   },
-   {
-    "start": "2026-12-06T11:51:23+00:00",
-    "end": "2026-12-06T12:31:16+00:00",
-    "band": "careful"
-   },
-   {
-    "start": "2026-12-06T12:31:16+00:00",
-    "end": "2026-12-06T14:30:54+00:00",
-    "band": "steady"
-   },
-   {
-    "start": "2026-12-06T14:30:54+00:00",
-    "end": "2026-12-06T15:50:40+00:00",
-    "band": "careful"
-   },
-   {
-    "start": "2026-12-06T15:50:40+00:00",
-    "end": "2026-12-06T18:31:07+00:00",
-    "band": "steady"
-   },
-   {
-    "start": "2026-12-06T18:31:07+00:00",
-    "end": "2026-12-06T19:51:20+00:00",
-    "band": "good"
-   },
-   {
-    "start": "2026-12-06T19:51:20+00:00",
-    "end": "2026-12-06T23:00:00+00:00",
-    "band": "steady"
-   }
-  ],
   "why": [
    {
-    "reason_id": "chandra",
+    "reason_id": "moon",
     "title": "Your Moon sign is Taurus",
-    "text": "Today's Moon is in Libra, the 6th sign from your Taurus Moon. In that spot, you are sharp at clearing problems and beating a to-do list."
+    "text": "You were born with the Moon in Taurus. Today the Moon is in a spot where you are sharp at clearing problems and beating a to-do list."
    },
    {
-    "reason_id": "tara",
-    "title": "The Moon is in Swati",
-    "text": "Swati is a star of comfort for you, so the body and home feel settled. It moves on at 8:08am."
-   },
-   {
-    "reason_id": "topic",
-    "title": "Your rising sign is Cancer",
-    "text": "From Cancer rising, today's Moon falls in your 4th house, the part of life linked to home, family and comfort. That is why love and family is in focus."
+    "reason_id": "hour",
+    "title": "Why 7:52am",
+    "text": "7:52 to 8:31am is the hour that works best with your chart today, and it stays clear of the day's slower windows."
    }
   ],
   "remedies": [
@@ -152,6 +79,6 @@
     "why": "Rahu stirs restlessness, and a short break from screens settles it."
    }
   ],
-  "remedy_callback": "The Moon asked for a little care yesterday as well. Keep the same gentle rhythm, it is building something."
+  "remedy_callback": null
  }
 }

@@ -10,49 +10,33 @@
  "headline_area": "work",
  "notification": "Make the decision you have been weighing between 5:22 and 6:31pm.",
  "home": {
-  "headline": "An even, steady day. Your best hour starts at 5:22pm.",
-  "summary": "No big highs or lows today. A good day to finish small things. Today, you look for meaning, advice and a bigger picture.",
-  "body": [
-   "Most of today's energy goes to work, especially chores, competition and health routines. Effort pays off today, so tackle the task you have been putting off.",
-   "If you only do one thing, make the decision you have been weighing between 5:22 and 6:31pm. That hour is on your side."
-  ],
-  "area_lines": {
-   "mind": {
-    "band": "steady",
-    "text": "Balanced",
-    "detail": "An even mood."
+  "headline": "Make the decision you have been weighing at 5:22pm.",
+  "summary": "An ordinary day, and that is fine.",
+  "chapters": [
+   {
+    "label": "Until 5:22pm",
+    "text": "Ordinary pace. Clear the small tasks."
    },
-   "health": {
-    "band": "steady",
-    "text": "Normal",
-    "detail": "Your usual energy."
+   {
+    "label": "5:22 to 6:31pm",
+    "text": "Make the decision you have been weighing."
    },
-   "work": {
-    "band": "steady",
-    "text": "Routine day",
-    "detail": "Keep to your usual pace."
-   },
-   "money": {
-    "band": "steady",
-    "text": "Nothing major",
-    "detail": "A normal money day."
-   },
-   "love": {
-    "band": "steady",
-    "text": "Calm",
-    "detail": "Nothing unusual at home."
+   {
+    "label": "After that",
+    "text": "Keep it light."
    }
-  },
+  ],
+  "areas": [],
   "window_lines": {
    "best": {
     "start": "2026-12-05T17:22:51+05:30",
     "end": "2026-12-05T18:31:02+05:30",
-    "text": "Use it to make the decision you have been weighing."
+    "text": "Make the decision you have been weighing."
    },
    "avoid": {
     "start": "2026-12-05T09:35:57+05:30",
     "end": "2026-12-05T10:53:46+05:30",
-    "text": "Keep this window free of fresh starts and big decisions."
+    "text": "No fresh starts. No big decisions."
    }
   },
   "segments": [
@@ -67,78 +51,16 @@
     "band": "steady"
    }
   ],
-  "day_shape": [
-   {
-    "start": "2026-12-05T07:00:19+05:30",
-    "end": "2026-12-05T07:52:12+05:30",
-    "band": "steady"
-   },
-   {
-    "start": "2026-12-05T07:52:12+05:30",
-    "end": "2026-12-05T08:44:04+05:30",
-    "band": "careful"
-   },
-   {
-    "start": "2026-12-05T08:44:04+05:30",
-    "end": "2026-12-05T09:35:57+05:30",
-    "band": "steady"
-   },
-   {
-    "start": "2026-12-05T09:35:57+05:30",
-    "end": "2026-12-05T10:27:50+05:30",
-    "band": "rough"
-   },
-   {
-    "start": "2026-12-05T10:27:50+05:30",
-    "end": "2026-12-05T11:19:42+05:30",
-    "band": "careful"
-   },
-   {
-    "start": "2026-12-05T11:19:42+05:30",
-    "end": "2026-12-05T14:47:13+05:30",
-    "band": "steady"
-   },
-   {
-    "start": "2026-12-05T14:47:13+05:30",
-    "end": "2026-12-05T15:39:05+05:30",
-    "band": "good"
-   },
-   {
-    "start": "2026-12-05T15:39:05+05:30",
-    "end": "2026-12-05T16:30:58+05:30",
-    "band": "steady"
-   },
-   {
-    "start": "2026-12-05T16:30:58+05:30",
-    "end": "2026-12-05T18:31:02+05:30",
-    "band": "good"
-   },
-   {
-    "start": "2026-12-05T18:31:02+05:30",
-    "end": "2026-12-05T19:39:13+05:30",
-    "band": "steady"
-   },
-   {
-    "start": "2026-12-05T19:39:13+05:30",
-    "end": "2026-12-05T23:00:00+05:30",
-    "band": "good"
-   }
-  ],
   "why": [
    {
-    "reason_id": "chandra",
+    "reason_id": "moon",
     "title": "Your Moon sign is Aquarius",
-    "text": "Today's Moon is in Libra, the 9th sign from your Aquarius Moon. In that spot, you look for meaning, advice and a bigger picture."
+    "text": "You were born with the Moon in Aquarius. Today the Moon is in a spot where you look for meaning, advice and a bigger picture."
    },
    {
-    "reason_id": "tara",
-    "title": "The Moon is in Chitra",
-    "text": "Chitra is a friendly star for you, so people are more willing to help. It moves on at 11:49am."
-   },
-   {
-    "reason_id": "topic",
-    "title": "Your rising sign is Taurus",
-    "text": "From Taurus rising, today's Moon falls in your 6th house, the part of life linked to chores, competition and health routines. That is why work is in focus."
+    "reason_id": "hour",
+    "title": "Why 5:22pm",
+    "text": "5:22 to 6:31pm is the hour that works best with your chart today, and it stays clear of the day's slower windows."
    }
   ],
   "remedies": [
@@ -157,6 +79,6 @@
     "why": "Mars is energy. Used early, it turns into drive instead of irritation."
    }
   ],
-  "remedy_callback": "The Moon asked for a little care yesterday as well. Keep the same gentle rhythm, it is building something."
+  "remedy_callback": null
  }
 }

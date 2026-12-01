@@ -10,50 +10,40 @@
  "headline_area": "work",
  "notification": "Ask for the thing you need at work between 12:09 and 1:06pm.",
  "home": {
-  "headline": "Work needs patience today. Your best hour starts at 12:09pm.",
-  "summary": "Today needs a little more patience than usual. Expect some things to take longer. Today, the Moon sits in its most tender spot for you, so energy and mood run lower.",
-  "body": [
-   "Most of today's energy goes to work, especially chores, competition and health routines. Work may move slower than you want. Finish what is already started instead of starting something new.",
-   "Mind and mood needs care: expect to feel a bit more sensitive.",
-   "If you only do one thing, ask for the thing you need at work between 12:09 and 1:06pm. That hour is on your side."
-  ],
-  "area_lines": {
-   "mind": {
-    "band": "careful",
-    "text": "Easily unsettled",
-    "detail": "Keep the noise low."
+  "headline": "Ask for the thing you need at work at 12:09pm.",
+  "summary": "Expect to move slower than you want. That is okay.",
+  "chapters": [
+   {
+    "label": "Until 12:09pm",
+    "text": "Go slow. Finish things, don't start new ones."
    },
-   "health": {
-    "band": "careful",
-    "text": "Rest more",
-    "detail": "Energy dips, pace yourself."
+   {
+    "label": "12:09 to 1:06pm",
+    "text": "Ask for the thing you need at work."
    },
-   "work": {
-    "band": "steady",
-    "text": "Routine day",
-    "detail": "Keep to your usual pace."
-   },
-   "money": {
-    "band": "steady",
-    "text": "Nothing major",
-    "detail": "A normal money day."
-   },
-   "love": {
-    "band": "steady",
-    "text": "Calm",
-    "detail": "Nothing unusual at home."
+   {
+    "label": "After that",
+    "text": "Keep it light."
    }
-  },
+  ],
+  "areas": [
+   {
+    "area": "feel",
+    "band": "careful",
+    "lean": false,
+    "text": "Energy is lower. Plan fewer things today."
+   }
+  ],
   "window_lines": {
    "best": {
     "start": "2026-12-04T12:09:40+05:30",
     "end": "2026-12-04T13:06:32+05:30",
-    "text": "Use it to ask for the thing you need at work."
+    "text": "Ask for the thing you need at work."
    },
    "avoid": {
     "start": "2026-12-04T10:44:22+05:30",
     "end": "2026-12-04T12:09:40+05:30",
-    "text": "Keep this window free of fresh starts and big decisions."
+    "text": "No fresh starts. No big decisions."
    }
   },
   "segments": [
@@ -68,68 +58,16 @@
     "band": "steady"
    }
   ],
-  "day_shape": [
-   {
-    "start": "2026-12-04T06:28:29+05:30",
-    "end": "2026-12-04T08:22:13+05:30",
-    "band": "careful"
-   },
-   {
-    "start": "2026-12-04T08:22:13+05:30",
-    "end": "2026-12-04T10:15:56+05:30",
-    "band": "steady"
-   },
-   {
-    "start": "2026-12-04T10:15:56+05:30",
-    "end": "2026-12-04T12:09:40+05:30",
-    "band": "careful"
-   },
-   {
-    "start": "2026-12-04T12:09:40+05:30",
-    "end": "2026-12-04T13:06:32+05:30",
-    "band": "good"
-   },
-   {
-    "start": "2026-12-04T13:06:32+05:30",
-    "end": "2026-12-04T14:03:24+05:30",
-    "band": "steady"
-   },
-   {
-    "start": "2026-12-04T14:03:24+05:30",
-    "end": "2026-12-04T16:54:00+05:30",
-    "band": "careful"
-   },
-   {
-    "start": "2026-12-04T16:54:00+05:30",
-    "end": "2026-12-04T19:57:13+05:30",
-    "band": "steady"
-   },
-   {
-    "start": "2026-12-04T19:57:13+05:30",
-    "end": "2026-12-04T21:00:24+05:30",
-    "band": "careful"
-   },
-   {
-    "start": "2026-12-04T21:00:24+05:30",
-    "end": "2026-12-04T23:00:00+05:30",
-    "band": "steady"
-   }
-  ],
   "why": [
    {
-    "reason_id": "chandra",
+    "reason_id": "moon",
     "title": "Your Moon sign is Aquarius",
-    "text": "Today's Moon is in Virgo, the 8th sign from your Aquarius Moon. In that spot, the Moon sits in its most tender spot for you, so energy and mood run lower."
+    "text": "You were born with the Moon in Aquarius. Today the Moon is in a spot where energy and mood run lower than usual."
    },
    {
-    "reason_id": "tara",
-    "title": "The Moon is in Hasta",
-    "text": "Hasta is a friendly star for you, so people are more willing to help. It moves on at 10:23am."
-   },
-   {
-    "reason_id": "topic",
-    "title": "Your rising sign is Aries",
-    "text": "From Aries rising, today's Moon falls in your 6th house, the part of life linked to chores, competition and health routines. That is why work is in focus."
+    "reason_id": "hour",
+    "title": "Why 12:09pm",
+    "text": "12:09 to 1:06pm is the hour that works best with your chart today, and it stays clear of the day's slower windows."
    }
   ],
   "remedies": [
@@ -141,6 +79,6 @@
     "why": "The Moon rules water and the mind, so calm water helps calm the mood."
    }
   ],
-  "remedy_callback": "The Moon asked for a little care yesterday as well. Keep the same gentle rhythm, it is building something."
+  "remedy_callback": null
  }
 }

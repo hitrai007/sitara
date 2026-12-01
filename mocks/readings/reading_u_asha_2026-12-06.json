@@ -8,51 +8,35 @@
  "tone": "steady",
  "start_flag": "maintain",
  "headline_area": "love",
- "notification": "Send the message you have been sitting on between 2:04 and 3pm.",
+ "notification": "Send the message you have been sitting on between 5:51 and 6:54pm.",
  "home": {
-  "headline": "An even, steady day. Your best hour starts at 2:04pm.",
-  "summary": "No big highs or lows today. A good day to finish small things. Today, you look for meaning, advice and a bigger picture.",
-  "body": [
-   "Most of today's energy goes to love and family, especially partners, deals and agreements. Small comments can land harder than meant. Listen first and keep plans at home simple.",
-   "If you only do one thing, send the message you have been sitting on between 2:04 and 3pm. That hour is on your side."
-  ],
-  "area_lines": {
-   "mind": {
-    "band": "steady",
-    "text": "Balanced",
-    "detail": "An even mood."
+  "headline": "Send the message you have been sitting on at 5:51pm.",
+  "summary": "An ordinary day, and that is fine.",
+  "chapters": [
+   {
+    "label": "Until 5:51pm",
+    "text": "Go slow. Finish things, don't start new ones."
    },
-   "health": {
-    "band": "steady",
-    "text": "Normal",
-    "detail": "Your usual energy."
+   {
+    "label": "5:51 to 6:54pm",
+    "text": "Send the message you have been sitting on."
    },
-   "work": {
-    "band": "steady",
-    "text": "Routine day",
-    "detail": "Keep to your usual pace."
-   },
-   "money": {
-    "band": "steady",
-    "text": "Nothing major",
-    "detail": "A normal money day."
-   },
-   "love": {
-    "band": "steady",
-    "text": "Calm",
-    "detail": "Nothing unusual at home."
+   {
+    "label": "After that",
+    "text": "Keep it light."
    }
-  },
+  ],
+  "areas": [],
   "window_lines": {
    "best": {
-    "start": "2026-12-06T14:04:08+05:30",
-    "end": "2026-12-06T15:00:58+05:30",
-    "text": "Use it to send the message you have been sitting on."
+    "start": "2026-12-06T17:51:25+05:30",
+    "end": "2026-12-06T18:54:39+05:30",
+    "text": "Send the message you have been sitting on."
    },
    "avoid": {
     "start": "2026-12-06T16:26:12+05:30",
     "end": "2026-12-06T17:51:25+05:30",
-    "text": "Keep this window free of fresh starts and big decisions."
+    "text": "No fresh starts. No big decisions."
    }
   },
   "segments": [
@@ -67,63 +51,16 @@
     "band": "steady"
    }
   ],
-  "day_shape": [
-   {
-    "start": "2026-12-06T06:29:34+05:30",
-    "end": "2026-12-06T07:26:24+05:30",
-    "band": "steady"
-   },
-   {
-    "start": "2026-12-06T07:26:24+05:30",
-    "end": "2026-12-06T09:20:02+05:30",
-    "band": "careful"
-   },
-   {
-    "start": "2026-12-06T09:20:02+05:30",
-    "end": "2026-12-06T12:10:30+05:30",
-    "band": "steady"
-   },
-   {
-    "start": "2026-12-06T12:10:30+05:30",
-    "end": "2026-12-06T14:04:08+05:30",
-    "band": "careful"
-   },
-   {
-    "start": "2026-12-06T14:04:08+05:30",
-    "end": "2026-12-06T15:00:58+05:30",
-    "band": "good"
-   },
-   {
-    "start": "2026-12-06T15:00:58+05:30",
-    "end": "2026-12-06T17:51:25+05:30",
-    "band": "careful"
-   },
-   {
-    "start": "2026-12-06T17:51:25+05:30",
-    "end": "2026-12-06T21:01:06+05:30",
-    "band": "good"
-   },
-   {
-    "start": "2026-12-06T21:01:06+05:30",
-    "end": "2026-12-06T23:00:00+05:30",
-    "band": "steady"
-   }
-  ],
   "why": [
    {
-    "reason_id": "chandra",
+    "reason_id": "moon",
     "title": "Your Moon sign is Aquarius",
-    "text": "Today's Moon is in Libra, the 9th sign from your Aquarius Moon. In that spot, you look for meaning, advice and a bigger picture."
+    "text": "You were born with the Moon in Aquarius. Today the Moon is in a spot where you look for meaning, advice and a bigger picture."
    },
    {
-    "reason_id": "tara",
-    "title": "The Moon is in Swati",
-    "text": "Swati is a star that mirrors your own, so you may feel things a little more personally. It moves on at 1:38pm."
-   },
-   {
-    "reason_id": "topic",
-    "title": "Your rising sign is Aries",
-    "text": "From Aries rising, today's Moon falls in your 7th house, the part of life linked to partners, deals and agreements. That is why love and family is in focus."
+    "reason_id": "hour",
+    "title": "Why 5:51pm",
+    "text": "5:51 to 6:54pm is the hour that works best with your chart today, and it stays clear of the day's slower windows."
    }
   ],
   "remedies": [
@@ -142,6 +79,6 @@
     "why": "Rahu stirs restlessness, and a short break from screens settles it."
    }
   ],
-  "remedy_callback": "The Moon asked for a little care yesterday as well. Keep the same gentle rhythm, it is building something."
+  "remedy_callback": null
  }
 }

@@ -10,49 +10,33 @@
  "headline_area": "money",
  "notification": "Make a plan for something you want between 8:26 and 9:06am.",
  "home": {
-  "headline": "An even, steady day. Your best hour starts at 8:26am.",
-  "summary": "No big highs or lows today. A good day to finish small things. Today, you want comfort and home more than the outside world.",
-  "body": [
-   "Most of today's energy goes to money, especially savings, family and the way you speak. A good day for money matters: paying, planning or asking for what you are owed.",
-   "If you only do one thing, make a plan for something you want between 8:26 and 9:06am. That hour is on your side."
-  ],
-  "area_lines": {
-   "mind": {
-    "band": "steady",
-    "text": "Balanced",
-    "detail": "An even mood."
+  "headline": "Make a plan for something you want at 8:26am.",
+  "summary": "An ordinary day, and that is fine.",
+  "chapters": [
+   {
+    "label": "Until 8:26am",
+    "text": "Ordinary pace. Clear the small tasks."
    },
-   "health": {
-    "band": "steady",
-    "text": "Normal",
-    "detail": "Your usual energy."
+   {
+    "label": "8:26 to 9:06am",
+    "text": "Make a plan for something you want."
    },
-   "work": {
-    "band": "steady",
-    "text": "Routine day",
-    "detail": "Keep to your usual pace."
-   },
-   "money": {
-    "band": "steady",
-    "text": "Nothing major",
-    "detail": "A normal money day."
-   },
-   "love": {
-    "band": "steady",
-    "text": "Calm",
-    "detail": "Nothing unusual at home."
+   {
+    "label": "After that",
+    "text": "Keep it light."
    }
-  },
+  ],
+  "areas": [],
   "window_lines": {
    "best": {
     "start": "2026-12-01T08:26:08+00:00",
     "end": "2026-12-01T09:06:46+00:00",
-    "text": "Use it to make a plan for something you want."
+    "text": "Make a plan for something you want."
    },
    "avoid": {
     "start": "2026-12-01T13:51:16+00:00",
     "end": "2026-12-01T14:52:13+00:00",
-    "text": "Keep this window free of fresh starts and big decisions."
+    "text": "No fresh starts. No big decisions."
    }
   },
   "segments": [
@@ -62,83 +46,16 @@
     "band": "steady"
    }
   ],
-  "day_shape": [
-   {
-    "start": "2026-12-01T07:45:29+00:00",
-    "end": "2026-12-01T08:26:08+00:00",
-    "band": "steady"
-   },
-   {
-    "start": "2026-12-01T08:26:08+00:00",
-    "end": "2026-12-01T09:06:46+00:00",
-    "band": "good"
-   },
-   {
-    "start": "2026-12-01T09:06:46+00:00",
-    "end": "2026-12-01T11:08:42+00:00",
-    "band": "steady"
-   },
-   {
-    "start": "2026-12-01T11:08:42+00:00",
-    "end": "2026-12-01T11:49:20+00:00",
-    "band": "good"
-   },
-   {
-    "start": "2026-12-01T11:49:20+00:00",
-    "end": "2026-12-01T13:10:37+00:00",
-    "band": "steady"
-   },
-   {
-    "start": "2026-12-01T13:10:37+00:00",
-    "end": "2026-12-01T13:51:16+00:00",
-    "band": "good"
-   },
-   {
-    "start": "2026-12-01T13:51:16+00:00",
-    "end": "2026-12-01T15:12:33+00:00",
-    "band": "careful"
-   },
-   {
-    "start": "2026-12-01T15:12:33+00:00",
-    "end": "2026-12-01T15:53:11+00:00",
-    "band": "good"
-   },
-   {
-    "start": "2026-12-01T15:53:11+00:00",
-    "end": "2026-12-01T18:32:08+00:00",
-    "band": "steady"
-   },
-   {
-    "start": "2026-12-01T18:32:08+00:00",
-    "end": "2026-12-01T21:11:05+00:00",
-    "band": "good"
-   },
-   {
-    "start": "2026-12-01T21:11:05+00:00",
-    "end": "2026-12-01T22:30:33+00:00",
-    "band": "steady"
-   },
-   {
-    "start": "2026-12-01T22:30:33+00:00",
-    "end": "2026-12-01T23:00:00+00:00",
-    "band": "good"
-   }
-  ],
   "why": [
    {
-    "reason_id": "chandra",
+    "reason_id": "moon",
     "title": "Your Moon sign is Taurus",
-    "text": "Today's Moon is in Leo, the 4th sign from your Taurus Moon. In that spot, you want comfort and home more than the outside world."
+    "text": "You were born with the Moon in Taurus. Today the Moon is in a spot where you want comfort and home more than the outside world."
    },
    {
-    "reason_id": "tara",
-    "title": "The Moon is in Purva Phalguni",
-    "text": "Purva Phalguni is a deeply supportive star for you, so the people around you have your back."
-   },
-   {
-    "reason_id": "topic",
-    "title": "Your rising sign is Cancer",
-    "text": "From Cancer rising, today's Moon falls in your 2nd house, the part of life linked to savings, family and the way you speak. That is why money is in focus."
+    "reason_id": "hour",
+    "title": "Why 8:26am",
+    "text": "8:26 to 9:06am is the hour that works best with your chart today, and it stays clear of the day's slower windows."
    }
   ],
   "remedies": [

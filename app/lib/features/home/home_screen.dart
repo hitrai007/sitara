@@ -26,15 +26,10 @@ class _HomeScreenState extends State<HomeScreen> {
   Future<(Reading, DailyContext, NatalChart)>? _data;
   String? _loadedKey;
   bool _showNotifyAsk = false;
-  double _cueOpacity = 1;
 
   @override
   void initState() {
     super.initState();
-    _scroll.addListener(() {
-      final o = (1 - _scroll.offset / 120).clamp(0.0, 1.0);
-      if (o != _cueOpacity) setState(() => _cueOpacity = o);
-    });
     // D30: ask for notifications right after the first reading lands, not during onboarding.
     if (widget.firstReading) {
       Future.delayed(const Duration(milliseconds: 2600), () {
@@ -105,7 +100,6 @@ class _HomeScreenState extends State<HomeScreen> {
                 daily: daily,
                 natal: natal,
                 profile: p,
-                cueOpacity: _cueOpacity,
                 onFakeDoor: _openFakeDoor,
               ),
               _NotifyAsk(
@@ -140,7 +134,6 @@ class _ReadingView extends StatelessWidget {
     required this.daily,
     required this.natal,
     required this.profile,
-    required this.cueOpacity,
     required this.onFakeDoor,
   });
 
@@ -149,7 +142,6 @@ class _ReadingView extends StatelessWidget {
   final DailyContext daily;
   final NatalChart natal;
   final ProfileController profile;
-  final double cueOpacity;
   final void Function(String id, String title) onFakeDoor;
 
   @override
@@ -158,7 +150,6 @@ class _ReadingView extends StatelessWidget {
     final sunSign = p.dob != null ? tropicalSunSign(p.dob!) : natal.sunSignTropical;
     final moonSign = p.moonSign ?? natal.moonSign ?? '';
     final cityHour = daily.sunrise != null ? LocalClock.fromIso(daily.sunrise!).hour : 7;
-    final screenH = MediaQuery.sizeOf(context).height;
 
     return CustomScrollView(
       controller: scroll,
@@ -172,70 +163,42 @@ class _ReadingView extends StatelessWidget {
               children: [
                 _TopBar(daily: daily, profile: p),
                 if (kDebugMode) _DebugBar(profile: p),
-                // Above the fold: greeting, headline, summary.
-                ConstrainedBox(
-                  constraints: BoxConstraints(minHeight: screenH * 0.58),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      const SizedBox(height: 32),
-                      FadeRise(
-                        child: Text('${greetingFor(cityHour)}${p.name.isNotEmpty ? ', ${p.name}' : ''}',
-                            style: SitaraType.body(16, color: SitaraColors.muted)),
-                      ),
-                      const SizedBox(height: 16),
-                      FadeRise(
-                        delay: const Duration(milliseconds: 250),
-                        child: Text(reading.headline, style: SitaraType.display(38)),
-                      ),
-                      const SizedBox(height: 20),
-                      FadeRise(
-                        delay: const Duration(milliseconds: 600),
-                        child: Text(reading.summary, style: SitaraType.body(18, color: SitaraColors.inkSoft)),
-                      ),
-                      const SizedBox(height: 40),
-                      Opacity(
-                        opacity: cueOpacity,
-                        child: FadeRise(
-                          delay: const Duration(milliseconds: 1400),
-                          child: const Center(
-                            child: Icon(Icons.keyboard_arrow_down_rounded, color: SitaraColors.muted),
-                          ),
-                        ),
-                      ),
-                    ],
+                // Above the fold: greeting, the headline (the screen), one line, your hour. Then stop.
+                const SizedBox(height: 48),
+                FadeRise(
+                  child: Text('${greetingFor(cityHour)}${p.name.isNotEmpty ? ', ${p.name}' : ''}',
+                      style: SitaraType.body(15, color: SitaraColors.muted)),
+                ),
+                const SizedBox(height: 14),
+                FadeRise(
+                  delay: const Duration(milliseconds: 250),
+                  child: Text.rich(TextSpan(children: timeSpans(reading.headline, SitaraType.display(34)))),
+                ),
+                const SizedBox(height: 16),
+                FadeRise(
+                  delay: const Duration(milliseconds: 600),
+                  child: Text(reading.summary, style: SitaraType.body(17, color: SitaraColors.inkSoft)),
+                ),
+                const SizedBox(height: 56),
+                FadeRise(
+                  delay: const Duration(milliseconds: 900),
+                  child: HourBlock(
+                    best: daily.hasWindows ? reading.best : null,
+                    avoid: daily.hasWindows ? reading.avoid : null,
+                    cityName: daily.city.name,
                   ),
                 ),
-                // The fuller reading, revealed by scrolling (no read-more button).
-                for (final para in reading.body)
-                  Padding(
-                    padding: const EdgeInsets.only(bottom: 18),
-                    child: Text(para, style: SitaraType.body(16.5, height: 1.65)),
-                  ),
-                const SizedBox(height: 20),
-                if (daily.hasWindows && reading.dayShape.isNotEmpty) ...[
-                  DayShape(segments: reading.dayShape),
-                  const SizedBox(height: 32),
+                // Below the fold: optional, quieter.
+                const SizedBox(height: 72),
+                if (reading.chapters.isNotEmpty) ...[
+                  ChapterList(chapters: reading.chapters),
+                  const SizedBox(height: 28),
                 ],
-                WindowsCard(
-                  best: daily.hasWindows ? reading.best : null,
-                  avoid: daily.hasWindows ? reading.avoid : null,
-                  cityName: daily.city.name,
-                ),
-                const SizedBox(height: 32),
-                AreaList(areas: reading.areas, headlineArea: reading.headlineArea),
-                const SizedBox(height: 28),
+                if (reading.areas.isNotEmpty) ...[
+                  AreaList(areas: reading.areas),
+                  const SizedBox(height: 24),
+                ],
                 const Divider(height: 1, color: SitaraColors.paperDeep),
-                ExpandSection(
-                  title: 'Why this prediction for you?',
-                  child: WhyContent(
-                    sunSign: sunSign,
-                    moonSign: moonSign,
-                    risingSign: natal.lagnaSign,
-                    why: reading.why,
-                  ),
-                ),
                 ExpandSection(
                   title: 'What can you do?',
                   child: RemedyContent(
@@ -243,20 +206,24 @@ class _ReadingView extends StatelessWidget {
                     callback: reading.remedyCallback,
                   ),
                 ),
-                const SizedBox(height: 36),
+                ExpandSection(
+                  title: 'Why this prediction for you?',
+                  child: WhyContent(sunSign: sunSign, moonSign: moonSign, why: reading.why),
+                ),
+                const SizedBox(height: 48),
                 const SectionLabel('Coming soon'),
                 const SizedBox(height: 12),
                 FakeDoorTile(
                   id: 'muhurat',
-                  title: 'When is your lucky day?',
-                  subtitle: 'Find the best day for a big step, like a move, a new job or a wedding',
+                  title: 'When should you do the big thing?',
+                  subtitle: 'A wedding, a move, a new job. We will tell you which day will hold it.',
                   onTap: onFakeDoor,
                 ),
                 const SizedBox(height: 10),
                 FakeDoorTile(
                   id: 'compatibility',
-                  title: 'Are you two meant to be?',
-                  subtitle: 'See how your stars and theirs fit together',
+                  title: 'What will you two be like on an ordinary Tuesday?',
+                  subtitle: 'Not destiny. How you actually get on.',
                   onTap: onFakeDoor,
                 ),
                 if (!p.timeKnown) ...[

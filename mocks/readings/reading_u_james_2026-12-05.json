@@ -8,52 +8,54 @@
  "tone": "strong",
  "start_flag": "begin",
  "headline_area": "love",
- "notification": "Make a plan for something you want between 11:50am and 12:30pm.",
+ "notification": "Make a plan for something you want between 5:11 and 6:31pm.",
  "home": {
-  "headline": "A day that carries you. Your best hour starts at 11:50am.",
-  "summary": "Things you push on today are likely to move, and people meet you halfway. Today, you are sharp at clearing problems and beating a to-do list.",
-  "body": [
-   "Most of today's energy goes to love and family, especially home, family and comfort. People close to you are warm and easy to reach. Make the plan or the call.",
-   "Mind and mood is your strongest area today: your thinking is clear.",
-   "If you only do one thing, make a plan for something you want between 11:50am and 12:30pm. That hour is on your side."
-  ],
-  "area_lines": {
-   "mind": {
-    "band": "strong",
-    "text": "Clear and upbeat",
-    "detail": "Good for big thinking."
+  "headline": "Make a plan for something you want at 5:11pm.",
+  "summary": "A clear, confident day. People are more likely to say yes.",
+  "chapters": [
+   {
+    "label": "Until 5:11pm",
+    "text": "Steady work. Save the big thing for your hour."
    },
-   "health": {
-    "band": "good",
-    "text": "Good energy",
-    "detail": "You can do a bit more."
+   {
+    "label": "5:11 to 6:31pm",
+    "text": "Make a plan for something you want."
    },
-   "work": {
-    "band": "good",
-    "text": "Good progress",
-    "detail": "Things move without forcing."
-   },
-   "money": {
-    "band": "good",
-    "text": "Good for money talks",
-    "detail": "Plans and payments go smoothly."
-   },
-   "love": {
-    "band": "good",
-    "text": "Easy to connect",
-    "detail": "A good day to make plans."
+   {
+    "label": "After that",
+    "text": "Keep going on what you started."
    }
-  },
+  ],
+  "areas": [
+   {
+    "area": "feel",
+    "band": "strong",
+    "lean": true,
+    "text": "You have energy to spare. Good for a workout or a fresh routine."
+   },
+   {
+    "area": "work",
+    "band": "good",
+    "lean": true,
+    "text": "Follow up on something already moving. Effort lands today."
+   },
+   {
+    "area": "money",
+    "band": "good",
+    "lean": true,
+    "text": "A good day to ask, settle or plan."
+   }
+  ],
   "window_lines": {
    "best": {
-    "start": "2026-12-05T11:50:57+00:00",
-    "end": "2026-12-05T12:30:58+00:00",
-    "text": "Use it to make a plan for something you want."
+    "start": "2026-12-05T17:11:09+00:00",
+    "end": "2026-12-05T18:31:14+00:00",
+    "text": "Make a plan for something you want."
    },
    "avoid": {
     "start": "2026-12-05T09:50:53+00:00",
     "end": "2026-12-05T10:50:55+00:00",
-    "text": "Keep this window free of fresh starts and big decisions."
+    "text": "No fresh starts. No big decisions."
    }
   },
   "segments": [
@@ -63,68 +65,16 @@
     "band": "strong"
    }
   ],
-  "day_shape": [
-   {
-    "start": "2026-12-05T07:50:50+00:00",
-    "end": "2026-12-05T09:10:52+00:00",
-    "band": "steady"
-   },
-   {
-    "start": "2026-12-05T09:10:52+00:00",
-    "end": "2026-12-05T09:50:53+00:00",
-    "band": "good"
-   },
-   {
-    "start": "2026-12-05T09:50:53+00:00",
-    "end": "2026-12-05T11:10:56+00:00",
-    "band": "careful"
-   },
-   {
-    "start": "2026-12-05T11:10:56+00:00",
-    "end": "2026-12-05T14:31:02+00:00",
-    "band": "good"
-   },
-   {
-    "start": "2026-12-05T14:31:02+00:00",
-    "end": "2026-12-05T15:11:03+00:00",
-    "band": "strong"
-   },
-   {
-    "start": "2026-12-05T15:11:03+00:00",
-    "end": "2026-12-05T15:51:04+00:00",
-    "band": "good"
-   },
-   {
-    "start": "2026-12-05T15:51:04+00:00",
-    "end": "2026-12-05T18:31:14+00:00",
-    "band": "strong"
-   },
-   {
-    "start": "2026-12-05T18:31:14+00:00",
-    "end": "2026-12-05T22:31:29+00:00",
-    "band": "good"
-   },
-   {
-    "start": "2026-12-05T22:31:29+00:00",
-    "end": "2026-12-05T23:00:00+00:00",
-    "band": "strong"
-   }
-  ],
   "why": [
    {
-    "reason_id": "chandra",
+    "reason_id": "moon",
     "title": "Your Moon sign is Taurus",
-    "text": "Today's Moon is in Libra, the 6th sign from your Taurus Moon. In that spot, you are sharp at clearing problems and beating a to-do list."
+    "text": "You were born with the Moon in Taurus. Today the Moon is in a spot where you are sharp at clearing problems and beating a to-do list."
    },
    {
-    "reason_id": "tara",
-    "title": "The Moon is in Swati",
-    "text": "Swati is a star of comfort for you, so the body and home feel settled."
-   },
-   {
-    "reason_id": "topic",
-    "title": "Your rising sign is Cancer",
-    "text": "From Cancer rising, today's Moon falls in your 4th house, the part of life linked to home, family and comfort. That is why love and family is in focus."
+    "reason_id": "hour",
+    "title": "Why 5:11pm",
+    "text": "5:11 to 6:31pm is the hour that works best with your chart today, and it stays clear of the day's slower windows."
    }
   ],
   "remedies": [
@@ -143,6 +93,6 @@
     "why": "Rahu stirs restlessness, and a short break from screens settles it."
    }
   ],
-  "remedy_callback": "The Moon asked for a little care yesterday as well. Keep the same gentle rhythm, it is building something."
+  "remedy_callback": null
  }
 }

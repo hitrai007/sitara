@@ -10,49 +10,52 @@
  "headline_area": "mind",
  "notification": "Do the one task that matters most today between 7:46 and 8:27am.",
  "home": {
-  "headline": "A more sensitive day than usual. Your best hour starts at 7:46am.",
-  "summary": "Today needs a little more patience than usual. Expect some things to take longer. Today, your feelings sit close to the surface, and that is a strength today.",
-  "body": [
-   "Most of today's energy goes to mind and mood. You may feel more sensitive or restless than usual. Give yourself quiet time and keep the noise low.",
-   "If you only do one thing, do the one task that matters most today between 7:46 and 8:27am. That hour is on your side."
-  ],
-  "area_lines": {
-   "mind": {
-    "band": "careful",
-    "text": "Easily unsettled",
-    "detail": "Keep the noise low."
+  "headline": "Do the one task that matters most today at 7:46am.",
+  "summary": "Expect to move slower than you want. That is okay.",
+  "chapters": [
+   {
+    "label": "Until 7:46am",
+    "text": "Ordinary pace. Clear the small tasks."
    },
-   "health": {
-    "band": "careful",
-    "text": "Rest more",
-    "detail": "Energy dips, pace yourself."
+   {
+    "label": "7:46 to 8:27am",
+    "text": "Do the one task that matters most today."
    },
-   "work": {
-    "band": "careful",
-    "text": "Go slow",
-    "detail": "Expect delays, finish what you started."
-   },
-   "money": {
-    "band": "careful",
-    "text": "Hold big spends",
-    "detail": "Wait a day before buying."
-   },
-   "love": {
-    "band": "careful",
-    "text": "Be patient",
-    "detail": "Small things may sting more."
+   {
+    "label": "After that",
+    "text": "Keep it light."
    }
-  },
+  ],
+  "areas": [
+   {
+    "area": "feel",
+    "band": "careful",
+    "lean": false,
+    "text": "Energy is lower. Plan fewer things today."
+   },
+   {
+    "area": "work",
+    "band": "careful",
+    "lean": false,
+    "text": "Finish what you started. Don't open anything new before 7:46am."
+   },
+   {
+    "area": "money",
+    "band": "careful",
+    "lean": false,
+    "text": "Wait a day on anything you don't need."
+   }
+  ],
   "window_lines": {
    "best": {
     "start": "2026-12-02T07:46:52+00:00",
     "end": "2026-12-02T08:27:21+00:00",
-    "text": "Use it to do the one task that matters most today."
+    "text": "Do the one task that matters most today."
    },
    "avoid": {
     "start": "2026-12-02T11:49:43+00:00",
     "end": "2026-12-02T12:50:26+00:00",
-    "text": "Keep this window free of fresh starts and big decisions."
+    "text": "No fresh starts. No big decisions."
    }
   },
   "segments": [
@@ -67,68 +70,16 @@
     "band": "rough"
    }
   ],
-  "day_shape": [
-   {
-    "start": "2026-12-02T07:46:52+00:00",
-    "end": "2026-12-02T08:27:21+00:00",
-    "band": "good"
-   },
-   {
-    "start": "2026-12-02T08:27:21+00:00",
-    "end": "2026-12-02T09:07:49+00:00",
-    "band": "steady"
-   },
-   {
-    "start": "2026-12-02T09:07:49+00:00",
-    "end": "2026-12-02T10:28:46+00:00",
-    "band": "careful"
-   },
-   {
-    "start": "2026-12-02T10:28:46+00:00",
-    "end": "2026-12-02T11:09:15+00:00",
-    "band": "rough"
-   },
-   {
-    "start": "2026-12-02T11:09:15+00:00",
-    "end": "2026-12-02T11:49:43+00:00",
-    "band": "careful"
-   },
-   {
-    "start": "2026-12-02T11:49:43+00:00",
-    "end": "2026-12-02T12:30:12+00:00",
-    "band": "rough"
-   },
-   {
-    "start": "2026-12-02T12:30:12+00:00",
-    "end": "2026-12-02T18:31:51+00:00",
-    "band": "careful"
-   },
-   {
-    "start": "2026-12-02T18:31:51+00:00",
-    "end": "2026-12-02T21:11:08+00:00",
-    "band": "steady"
-   },
-   {
-    "start": "2026-12-02T21:11:08+00:00",
-    "end": "2026-12-02T23:00:00+00:00",
-    "band": "careful"
-   }
-  ],
   "why": [
    {
-    "reason_id": "chandra",
+    "reason_id": "moon",
     "title": "Your Moon sign is Leo",
-    "text": "Today's Moon is in Leo, the 1st sign from your Leo Moon. In that spot, your feelings sit close to the surface, and that is a strength today."
+    "text": "You were born with the Moon in Leo. Today the Moon is in a spot where you feel things more strongly than usual."
    },
    {
-    "reason_id": "tara",
-    "title": "The Moon is in Uttara Phalguni",
-    "text": "Uttara Phalguni is a star of small obstacles for you, so plans may need a second try."
-   },
-   {
-    "reason_id": "topic",
-    "title": "Your rising sign is Cancer",
-    "text": "From Cancer rising, today's Moon falls in your 2nd house, the part of life linked to savings, family and the way you speak. That is why money is in focus."
+    "reason_id": "hour",
+    "title": "Why 7:46am",
+    "text": "7:46 to 8:27am is the hour that works best with your chart today, and it stays clear of the day's slower windows."
    }
   ],
   "remedies": [

@@ -8,53 +8,51 @@
  "tone": "strong",
  "start_flag": "begin",
  "headline_area": "money",
- "notification": "Make the decision you have been weighing between 11:57am and 12:46pm.",
+ "notification": "Make the decision you have been weighing between 11am and 1pm.",
  "home": {
-  "headline": "A bright day for Scorpio Moons. Best hour starts at 11:57am.",
-  "summary": "For Scorpio Moons today, wishes, gains and friends come together. Things you push on today are likely to move, and people meet you halfway.",
-  "body": [
-   "Most of today's energy goes to money, especially gains, friends and wishes. A good day for money matters: paying, planning or asking for what you are owed.",
-   "Mind and mood is your strongest area today: your thinking is clear.",
-   "If you only do one thing, make the decision you have been weighing between 11:57am and 12:46pm. That hour is on your side."
-  ],
-  "area_lines": {
-   "mind": {
-    "band": "strong",
-    "text": "Clear and upbeat",
-    "detail": "Good for big thinking."
+  "headline": "Make the decision you have been weighing between 11am and 1pm.",
+  "summary": "For Scorpio Moons: a clear, confident day. People are more likely to say yes. Born at an unknown time, so your hour is a wider window.",
+  "chapters": [
+   {
+    "label": "Until 11am",
+    "text": "Steady work. Save the big thing for your hour."
    },
-   "health": {
-    "band": "good",
-    "text": "Good energy",
-    "detail": "You can do a bit more."
+   {
+    "label": "11am to 1pm",
+    "text": "Make the decision you have been weighing."
    },
-   "work": {
-    "band": "good",
-    "text": "Good progress",
-    "detail": "Things move without forcing."
-   },
-   "money": {
-    "band": "good",
-    "text": "Good for money talks",
-    "detail": "Plans and payments go smoothly."
-   },
-   "love": {
-    "band": "good",
-    "text": "Easy to connect",
-    "detail": "A good day to make plans."
+   {
+    "label": "After that",
+    "text": "Keep going on what you started."
    }
-  },
+  ],
+  "areas": [
+   {
+    "area": "feel",
+    "band": "strong",
+    "lean": true,
+    "text": "You have energy to spare. Good for a workout or a fresh routine."
+   },
+   {
+    "area": "work",
+    "band": "good",
+    "lean": true,
+    "text": "Follow up on something already moving. Effort lands today."
+   },
+   {
+    "area": "money",
+    "band": "good",
+    "lean": true,
+    "text": "A good day to ask, settle or plan."
+   }
+  ],
   "window_lines": {
    "best": {
-    "start": "2026-12-04T11:57:45-08:00",
-    "end": "2026-12-04T12:46:11-08:00",
-    "text": "Use it to make the decision you have been weighing."
+    "start": "2026-12-04T11:00:00-08:00",
+    "end": "2026-12-04T13:00:00-08:00",
+    "text": "Make the decision you have been weighing."
    },
-   "avoid": {
-    "start": "2026-12-04T10:45:07-08:00",
-    "end": "2026-12-04T11:57:45-08:00",
-    "text": "Keep this window free of fresh starts and big decisions."
-   }
+   "avoid": null
   },
   "segments": [
    {
@@ -63,68 +61,16 @@
     "band": "strong"
    }
   ],
-  "day_shape": [
-   {
-    "start": "2026-12-04T07:07:11-08:00",
-    "end": "2026-12-04T07:55:36-08:00",
-    "band": "good"
-   },
-   {
-    "start": "2026-12-04T07:55:36-08:00",
-    "end": "2026-12-04T08:44:02-08:00",
-    "band": "steady"
-   },
-   {
-    "start": "2026-12-04T08:44:02-08:00",
-    "end": "2026-12-04T10:20:54-08:00",
-    "band": "good"
-   },
-   {
-    "start": "2026-12-04T10:20:54-08:00",
-    "end": "2026-12-04T11:57:45-08:00",
-    "band": "careful"
-   },
-   {
-    "start": "2026-12-04T11:57:45-08:00",
-    "end": "2026-12-04T12:46:11-08:00",
-    "band": "strong"
-   },
-   {
-    "start": "2026-12-04T12:46:11-08:00",
-    "end": "2026-12-04T13:34:37-08:00",
-    "band": "good"
-   },
-   {
-    "start": "2026-12-04T13:34:37-08:00",
-    "end": "2026-12-04T15:59:54-08:00",
-    "band": "steady"
-   },
-   {
-    "start": "2026-12-04T15:59:54-08:00",
-    "end": "2026-12-04T21:34:55-08:00",
-    "band": "good"
-   },
-   {
-    "start": "2026-12-04T21:34:55-08:00",
-    "end": "2026-12-04T22:46:33-08:00",
-    "band": "strong"
-   },
-   {
-    "start": "2026-12-04T22:46:33-08:00",
-    "end": "2026-12-04T23:00:00-08:00",
-    "band": "good"
-   }
-  ],
   "why": [
    {
-    "reason_id": "chandra",
+    "reason_id": "moon",
     "title": "Your Moon sign is Scorpio",
-    "text": "Today's Moon is in Virgo, the 11th sign from your Scorpio Moon. In that spot, wishes, gains and friends come together."
+    "text": "You were born with the Moon in Scorpio. Today the Moon is in a spot where wishes, gains and friends come together."
    },
    {
-    "reason_id": "confidence",
-    "title": "Why this is broad",
-    "text": "Without a birth time we read from your Moon sign alone, so this reading is shared with others born under the same Moon. Add a time range to make it yours."
+    "reason_id": "hour",
+    "title": "Why 11am",
+    "text": "Without a birth time we can only narrow it down to a two-hour window. Add even a rough birth time to sharpen it."
    }
   ],
   "remedies": [
@@ -143,6 +89,6 @@
     "why": "Mars' mantra channels courage without the sharp edges."
    }
   ],
-  "remedy_callback": "Jupiter asked for a little care yesterday as well. Keep the same gentle rhythm, it is building something."
+  "remedy_callback": null
  }
 }

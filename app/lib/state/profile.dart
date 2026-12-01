@@ -53,6 +53,8 @@ class ProfileController extends ChangeNotifier {
   /// Fake-door taps and "notify me" sign-ups (D3, D40). TODO: send to analytics.
   final fakeDoorTaps = <String, int>{};
   final fakeDoorNotify = <String>{};
+  /// The follow-up answer per fake door, e.g. 'A move'. Names typed for compatibility are not stored.
+  final fakeDoorAnswers = <String, String>{};
 
   void update(void Function(ProfileController p) change) {
     change(this);

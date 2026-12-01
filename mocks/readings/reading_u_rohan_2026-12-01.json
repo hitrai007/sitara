@@ -10,49 +10,52 @@
  "headline_area": "money",
  "notification": "Have the money talk you have been planning between 8:26 and 9:06am.",
  "home": {
-  "headline": "A day that carries you. Your best hour starts at 8:26am.",
-  "summary": "Things you push on today are likely to move, and people meet you halfway. Today, your feelings sit close to the surface, and that is a strength today.",
-  "body": [
-   "Most of today's energy goes to money, especially savings, family and the way you speak. A good day for money matters: paying, planning or asking for what you are owed.",
-   "If you only do one thing, have the money talk you have been planning between 8:26 and 9:06am. That hour is on your side."
-  ],
-  "area_lines": {
-   "mind": {
-    "band": "strong",
-    "text": "Clear and upbeat",
-    "detail": "Good for big thinking."
+  "headline": "Have the money talk you have been planning at 8:26am.",
+  "summary": "A clear, confident day. People are more likely to say yes.",
+  "chapters": [
+   {
+    "label": "Until 8:26am",
+    "text": "Steady work. Save the big thing for your hour."
    },
-   "health": {
-    "band": "good",
-    "text": "Good energy",
-    "detail": "You can do a bit more."
+   {
+    "label": "8:26 to 9:06am",
+    "text": "Have the money talk you have been planning."
    },
-   "work": {
-    "band": "good",
-    "text": "Good progress",
-    "detail": "Things move without forcing."
-   },
-   "money": {
-    "band": "strong",
-    "text": "Good for deals",
-    "detail": "Ask, negotiate, settle."
-   },
-   "love": {
-    "band": "good",
-    "text": "Easy to connect",
-    "detail": "A good day to make plans."
+   {
+    "label": "After that",
+    "text": "Keep going on what you started."
    }
-  },
+  ],
+  "areas": [
+   {
+    "area": "money",
+    "band": "strong",
+    "lean": true,
+    "text": "A good day to ask, settle or plan. Have the talk at 8:26am."
+   },
+   {
+    "area": "feel",
+    "band": "strong",
+    "lean": true,
+    "text": "You have energy to spare. Good for a workout or a fresh routine."
+   },
+   {
+    "area": "work",
+    "band": "good",
+    "lean": true,
+    "text": "Follow up on something already moving. Effort lands today."
+   }
+  ],
   "window_lines": {
    "best": {
     "start": "2026-12-01T08:26:08+00:00",
     "end": "2026-12-01T09:06:46+00:00",
-    "text": "Use it to have the money talk you have been planning."
+    "text": "Have the money talk you have been planning."
    },
    "avoid": {
     "start": "2026-12-01T13:51:16+00:00",
     "end": "2026-12-01T14:52:13+00:00",
-    "text": "Keep this window free of fresh starts and big decisions."
+    "text": "No fresh starts. No big decisions."
    }
   },
   "segments": [
@@ -62,53 +65,16 @@
     "band": "strong"
    }
   ],
-  "day_shape": [
-   {
-    "start": "2026-12-01T07:45:29+00:00",
-    "end": "2026-12-01T12:29:59+00:00",
-    "band": "good"
-   },
-   {
-    "start": "2026-12-01T12:29:59+00:00",
-    "end": "2026-12-01T13:10:37+00:00",
-    "band": "steady"
-   },
-   {
-    "start": "2026-12-01T13:10:37+00:00",
-    "end": "2026-12-01T13:51:16+00:00",
-    "band": "good"
-   },
-   {
-    "start": "2026-12-01T13:51:16+00:00",
-    "end": "2026-12-01T15:12:33+00:00",
-    "band": "careful"
-   },
-   {
-    "start": "2026-12-01T15:12:33+00:00",
-    "end": "2026-12-01T22:30:33+00:00",
-    "band": "good"
-   },
-   {
-    "start": "2026-12-01T22:30:33+00:00",
-    "end": "2026-12-01T23:00:00+00:00",
-    "band": "strong"
-   }
-  ],
   "why": [
    {
-    "reason_id": "chandra",
+    "reason_id": "moon",
     "title": "Your Moon sign is Leo",
-    "text": "Today's Moon is in Leo, the 1st sign from your Leo Moon. In that spot, your feelings sit close to the surface, and that is a strength today."
+    "text": "You were born with the Moon in Leo. Today the Moon is in a spot where you feel things more strongly than usual."
    },
    {
-    "reason_id": "tara",
-    "title": "The Moon is in Purva Phalguni",
-    "text": "Purva Phalguni is a star of plenty for you, so money and resources flow more easily."
-   },
-   {
-    "reason_id": "topic",
-    "title": "Your rising sign is Cancer",
-    "text": "From Cancer rising, today's Moon falls in your 2nd house, the part of life linked to savings, family and the way you speak. That is why money is in focus."
+    "reason_id": "hour",
+    "title": "Why 8:26am",
+    "text": "8:26 to 9:06am is the hour that works best with your chart today, and it stays clear of the day's slower windows."
    }
   ],
   "remedies": [

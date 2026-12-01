@@ -10,49 +10,52 @@
  "headline_area": "mind",
  "notification": "Make the decision you have been weighing between 5:23 and 6:31pm.",
  "home": {
-  "headline": "A clear-headed, hopeful day. Your best hour starts at 5:23pm.",
-  "summary": "There is room today to get things done without forcing them. Today, you look for meaning, advice and a bigger picture.",
-  "body": [
-   "Most of today's energy goes to mind and mood. Your mind is clear and hopeful. A good day to plan or ask for advice.",
-   "If you only do one thing, make the decision you have been weighing between 5:23 and 6:31pm. That hour is on your side."
-  ],
-  "area_lines": {
-   "mind": {
-    "band": "good",
-    "text": "Positive",
-    "detail": "Your mood is light."
+  "headline": "Make the decision you have been weighing at 5:23pm.",
+  "summary": "An easy day to get things moving.",
+  "chapters": [
+   {
+    "label": "Until 5:23pm",
+    "text": "Go slow. Finish things, don't start new ones."
    },
-   "health": {
-    "band": "good",
-    "text": "Good energy",
-    "detail": "You can do a bit more."
+   {
+    "label": "5:23 to 6:31pm",
+    "text": "Make the decision you have been weighing."
    },
-   "work": {
-    "band": "good",
-    "text": "Good progress",
-    "detail": "Things move without forcing."
-   },
-   "money": {
-    "band": "good",
-    "text": "Good for money talks",
-    "detail": "Plans and payments go smoothly."
-   },
-   "love": {
-    "band": "good",
-    "text": "Easy to connect",
-    "detail": "A good day to make plans."
+   {
+    "label": "After that",
+    "text": "Keep going on what you started."
    }
-  },
+  ],
+  "areas": [
+   {
+    "area": "feel",
+    "band": "good",
+    "lean": true,
+    "text": "You have energy to spare. Good for a workout or a fresh routine."
+   },
+   {
+    "area": "work",
+    "band": "good",
+    "lean": true,
+    "text": "Follow up on something already moving. Effort lands today."
+   },
+   {
+    "area": "money",
+    "band": "good",
+    "lean": true,
+    "text": "A good day to ask, settle or plan."
+   }
+  ],
   "window_lines": {
    "best": {
     "start": "2026-12-07T17:23:05+05:30",
     "end": "2026-12-07T18:31:22+05:30",
-    "text": "Use it to make the decision you have been weighing."
+    "text": "Make the decision you have been weighing."
    },
    "avoid": {
     "start": "2026-12-07T08:19:27+05:30",
     "end": "2026-12-07T09:37:07+05:30",
-    "text": "Keep this window free of fresh starts and big decisions."
+    "text": "No fresh starts. No big decisions."
    }
   },
   "segments": [
@@ -72,88 +75,16 @@
     "band": "strong"
    }
   ],
-  "day_shape": [
-   {
-    "start": "2026-12-07T07:01:47+05:30",
-    "end": "2026-12-07T08:45:20+05:30",
-    "band": "careful"
-   },
-   {
-    "start": "2026-12-07T08:45:20+05:30",
-    "end": "2026-12-07T09:37:07+05:30",
-    "band": "rough"
-   },
-   {
-    "start": "2026-12-07T09:37:07+05:30",
-    "end": "2026-12-07T10:28:53+05:30",
-    "band": "good"
-   },
-   {
-    "start": "2026-12-07T10:28:53+05:30",
-    "end": "2026-12-07T11:20:40+05:30",
-    "band": "careful"
-   },
-   {
-    "start": "2026-12-07T11:20:40+05:30",
-    "end": "2026-12-07T12:12:26+05:30",
-    "band": "steady"
-   },
-   {
-    "start": "2026-12-07T12:12:26+05:30",
-    "end": "2026-12-07T13:04:13+05:30",
-    "band": "good"
-   },
-   {
-    "start": "2026-12-07T13:04:13+05:30",
-    "end": "2026-12-07T13:55:59+05:30",
-    "band": "careful"
-   },
-   {
-    "start": "2026-12-07T13:55:59+05:30",
-    "end": "2026-12-07T14:47:46+05:30",
-    "band": "steady"
-   },
-   {
-    "start": "2026-12-07T14:47:46+05:30",
-    "end": "2026-12-07T17:23:05+05:30",
-    "band": "good"
-   },
-   {
-    "start": "2026-12-07T17:23:05+05:30",
-    "end": "2026-12-07T18:31:22+05:30",
-    "band": "strong"
-   },
-   {
-    "start": "2026-12-07T18:31:22+05:30",
-    "end": "2026-12-07T19:39:39+05:30",
-    "band": "good"
-   },
-   {
-    "start": "2026-12-07T19:39:39+05:30",
-    "end": "2026-12-07T20:47:56+05:30",
-    "band": "steady"
-   },
-   {
-    "start": "2026-12-07T20:47:56+05:30",
-    "end": "2026-12-07T23:00:00+05:30",
-    "band": "good"
-   }
-  ],
   "why": [
    {
-    "reason_id": "chandra",
+    "reason_id": "moon",
     "title": "Your Moon sign is Aquarius",
-    "text": "Today's Moon is in Libra, the 9th sign from your Aquarius Moon. In that spot, you look for meaning, advice and a bigger picture."
+    "text": "You were born with the Moon in Aquarius. Today the Moon is in a spot where you look for meaning, advice and a bigger picture."
    },
    {
-    "reason_id": "tara",
-    "title": "The Moon is in Vishakha",
-    "text": "Vishakha is a star that mirrors your own, so you may feel things a little more personally. It moves on at 3:48pm."
-   },
-   {
-    "reason_id": "topic",
-    "title": "Your rising sign is Taurus",
-    "text": "From Taurus rising, today's Moon falls in your 6th house, the part of life linked to chores, competition and health routines. That is why work is in focus."
+    "reason_id": "hour",
+    "title": "Why 5:23pm",
+    "text": "5:23 to 6:31pm is the hour that works best with your chart today, and it stays clear of the day's slower windows."
    }
   ],
   "remedies": [

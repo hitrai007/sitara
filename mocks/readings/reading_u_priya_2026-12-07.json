@@ -8,52 +8,32 @@
  "tone": "steady",
  "start_flag": "maintain",
  "headline_area": "health",
- "notification": "Ask someone wiser for their view between 9:34 and 10:22am.",
+ "notification": "Ask someone wiser for their view between 9 and 11am.",
  "home": {
-  "headline": "An even day for Scorpio Moons. Best hour starts at 9:34am.",
-  "summary": "For Scorpio Moons today, your feelings sit close to the surface, and that is a strength today. No big highs or lows today. A good day to finish small things.",
-  "body": [
-   "Most of today's energy goes to health and energy, especially your energy and how you come across. Your body has energy to spare. Good for exercise or starting a new routine.",
-   "If you only do one thing, ask someone wiser for their view between 9:34 and 10:22am. That hour is on your side."
-  ],
-  "area_lines": {
-   "mind": {
-    "band": "steady",
-    "text": "Balanced",
-    "detail": "An even mood."
+  "headline": "Ask someone wiser for their view between 9 and 11am.",
+  "summary": "For Scorpio Moons: an ordinary day, and that is fine. Born at an unknown time, so your hour is a wider window.",
+  "chapters": [
+   {
+    "label": "Until 9am",
+    "text": "Ordinary pace. Clear the small tasks."
    },
-   "health": {
-    "band": "steady",
-    "text": "Normal",
-    "detail": "Your usual energy."
+   {
+    "label": "9 to 11am",
+    "text": "Ask someone wiser for their view."
    },
-   "work": {
-    "band": "steady",
-    "text": "Routine day",
-    "detail": "Keep to your usual pace."
-   },
-   "money": {
-    "band": "steady",
-    "text": "Nothing major",
-    "detail": "A normal money day."
-   },
-   "love": {
-    "band": "steady",
-    "text": "Calm",
-    "detail": "Nothing unusual at home."
+   {
+    "label": "After that",
+    "text": "Keep it light."
    }
-  },
+  ],
+  "areas": [],
   "window_lines": {
    "best": {
-    "start": "2026-12-07T09:34:25-08:00",
-    "end": "2026-12-07T10:22:37-08:00",
-    "text": "Use it to ask someone wiser for their view."
+    "start": "2026-12-07T09:00:00-08:00",
+    "end": "2026-12-07T11:00:00-08:00",
+    "text": "Ask someone wiser for their view."
    },
-   "avoid": {
-    "start": "2026-12-07T08:22:06-08:00",
-    "end": "2026-12-07T09:34:25-08:00",
-    "text": "Keep this window free of fresh starts and big decisions."
-   }
+   "avoid": null
   },
   "segments": [
    {
@@ -62,73 +42,16 @@
     "band": "steady"
    }
   ],
-  "day_shape": [
-   {
-    "start": "2026-12-07T07:09:47-08:00",
-    "end": "2026-12-07T07:58:00-08:00",
-    "band": "good"
-   },
-   {
-    "start": "2026-12-07T07:58:00-08:00",
-    "end": "2026-12-07T09:34:25-08:00",
-    "band": "careful"
-   },
-   {
-    "start": "2026-12-07T09:34:25-08:00",
-    "end": "2026-12-07T10:22:37-08:00",
-    "band": "good"
-   },
-   {
-    "start": "2026-12-07T10:22:37-08:00",
-    "end": "2026-12-07T11:10:50-08:00",
-    "band": "steady"
-   },
-   {
-    "start": "2026-12-07T11:10:50-08:00",
-    "end": "2026-12-07T11:59:02-08:00",
-    "band": "careful"
-   },
-   {
-    "start": "2026-12-07T11:59:02-08:00",
-    "end": "2026-12-07T14:23:40-08:00",
-    "band": "steady"
-   },
-   {
-    "start": "2026-12-07T14:23:40-08:00",
-    "end": "2026-12-07T16:48:18-08:00",
-    "band": "good"
-   },
-   {
-    "start": "2026-12-07T16:48:18-08:00",
-    "end": "2026-12-07T19:12:01-08:00",
-    "band": "steady"
-   },
-   {
-    "start": "2026-12-07T19:12:01-08:00",
-    "end": "2026-12-07T20:23:52-08:00",
-    "band": "good"
-   },
-   {
-    "start": "2026-12-07T20:23:52-08:00",
-    "end": "2026-12-07T21:35:44-08:00",
-    "band": "steady"
-   },
-   {
-    "start": "2026-12-07T21:35:44-08:00",
-    "end": "2026-12-07T23:00:00-08:00",
-    "band": "good"
-   }
-  ],
   "why": [
    {
-    "reason_id": "chandra",
+    "reason_id": "moon",
     "title": "Your Moon sign is Scorpio",
-    "text": "Today's Moon is in Scorpio, the 1st sign from your Scorpio Moon. In that spot, your feelings sit close to the surface, and that is a strength today."
+    "text": "You were born with the Moon in Scorpio. Today the Moon is in a spot where you feel things more strongly than usual."
    },
    {
-    "reason_id": "confidence",
-    "title": "Why this is broad",
-    "text": "Without a birth time we read from your Moon sign alone, so this reading is shared with others born under the same Moon. Add a time range to make it yours."
+    "reason_id": "hour",
+    "title": "Why 9am",
+    "text": "Without a birth time we can only narrow it down to a two-hour window. Add even a rough birth time to sharpen it."
    }
   ],
   "remedies": [

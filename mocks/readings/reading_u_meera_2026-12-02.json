@@ -10,50 +10,33 @@
  "headline_area": "love",
  "notification": "Make the decision you have been weighing between 2:46 and 3:38pm.",
  "home": {
-  "headline": "Slow start, things click after 8:55am.",
-  "summary": "The day changes partway through, so timing matters more than usual. Today, your attention goes to partners and the people you deal with.",
-  "body": [
-   "Until 8:55am the day feels even. After that, you have real momentum. Put the things that matter most in the later part of the day.",
-   "Most of today's energy goes to love and family, especially home, family and comfort. People close to you are warm and easy to reach. Make the plan or the call.",
-   "If you only do one thing, make the decision you have been weighing between 2:46 and 3:38pm. That hour is on your side."
-  ],
-  "area_lines": {
-   "mind": {
-    "band": "steady",
-    "text": "Balanced",
-    "detail": "An even mood."
+  "headline": "Make the decision you have been weighing at 2:46pm.",
+  "summary": "The first part of the day will feel heavier. It eases by your hour.",
+  "chapters": [
+   {
+    "label": "Until 2:46pm",
+    "text": "Ordinary pace. Clear the small tasks."
    },
-   "health": {
-    "band": "steady",
-    "text": "Normal",
-    "detail": "Your usual energy."
+   {
+    "label": "2:46 to 3:38pm",
+    "text": "Make the decision you have been weighing."
    },
-   "work": {
-    "band": "steady",
-    "text": "Routine day",
-    "detail": "Keep to your usual pace."
-   },
-   "money": {
-    "band": "steady",
-    "text": "Nothing major",
-    "detail": "A normal money day."
-   },
-   "love": {
-    "band": "steady",
-    "text": "Calm",
-    "detail": "Nothing unusual at home."
+   {
+    "label": "After that",
+    "text": "Keep it light."
    }
-  },
+  ],
+  "areas": [],
   "window_lines": {
    "best": {
     "start": "2026-12-02T14:46:32+05:30",
     "end": "2026-12-02T15:38:35+05:30",
-    "text": "Use it to make the decision you have been weighing."
+    "text": "Make the decision you have been weighing."
    },
    "avoid": {
     "start": "2026-12-02T12:10:23+05:30",
     "end": "2026-12-02T13:28:27+05:30",
-    "text": "Keep this window free of fresh starts and big decisions."
+    "text": "No fresh starts. No big decisions."
    }
   },
   "segments": [
@@ -73,93 +56,21 @@
     "band": "steady"
    }
   ],
-  "day_shape": [
-   {
-    "start": "2026-12-02T06:58:03+05:30",
-    "end": "2026-12-02T07:50:07+05:30",
-    "band": "good"
-   },
-   {
-    "start": "2026-12-02T07:50:07+05:30",
-    "end": "2026-12-02T08:42:10+05:30",
-    "band": "careful"
-   },
-   {
-    "start": "2026-12-02T08:42:10+05:30",
-    "end": "2026-12-02T09:34:13+05:30",
-    "band": "steady"
-   },
-   {
-    "start": "2026-12-02T09:34:13+05:30",
-    "end": "2026-12-02T10:26:16+05:30",
-    "band": "good"
-   },
-   {
-    "start": "2026-12-02T10:26:16+05:30",
-    "end": "2026-12-02T12:10:23+05:30",
-    "band": "steady"
-   },
-   {
-    "start": "2026-12-02T12:10:23+05:30",
-    "end": "2026-12-02T13:54:29+05:30",
-    "band": "careful"
-   },
-   {
-    "start": "2026-12-02T13:54:29+05:30",
-    "end": "2026-12-02T14:46:32+05:30",
-    "band": "steady"
-   },
-   {
-    "start": "2026-12-02T14:46:32+05:30",
-    "end": "2026-12-02T15:38:35+05:30",
-    "band": "good"
-   },
-   {
-    "start": "2026-12-02T15:38:35+05:30",
-    "end": "2026-12-02T17:22:42+05:30",
-    "band": "steady"
-   },
-   {
-    "start": "2026-12-02T17:22:42+05:30",
-    "end": "2026-12-02T18:30:42+05:30",
-    "band": "careful"
-   },
-   {
-    "start": "2026-12-02T18:30:42+05:30",
-    "end": "2026-12-02T19:38:43+05:30",
-    "band": "steady"
-   },
-   {
-    "start": "2026-12-02T19:38:43+05:30",
-    "end": "2026-12-02T20:46:44+05:30",
-    "band": "good"
-   },
-   {
-    "start": "2026-12-02T20:46:44+05:30",
-    "end": "2026-12-02T21:54:44+05:30",
-    "band": "steady"
-   },
-   {
-    "start": "2026-12-02T21:54:44+05:30",
-    "end": "2026-12-02T23:00:00+05:30",
-    "band": "good"
-   }
-  ],
   "why": [
    {
-    "reason_id": "chandra",
+    "reason_id": "moon",
     "title": "Your Moon sign is Aquarius",
-    "text": "Today's Moon is in Leo, the 7th sign from your Aquarius Moon. In that spot, your attention goes to partners and the people you deal with."
+    "text": "You were born with the Moon in Aquarius. Today the Moon is in a spot where your attention goes to partners and the people you deal with."
    },
    {
-    "reason_id": "tara",
-    "title": "The Moon is in Purva Phalguni",
-    "text": "Purva Phalguni is a star of friction for you, so small delays and crossed wires are more likely. It moves on at 8:55am."
+    "reason_id": "turn",
+    "title": "Why the day changes",
+    "text": "The Moon moves to a kinder place for you later today, which is why the morning is the hard part."
    },
    {
-    "reason_id": "topic",
-    "title": "Your rising sign is Taurus",
-    "text": "From Taurus rising, today's Moon falls in your 4th house, the part of life linked to home, family and comfort. That is why love and family is in focus."
+    "reason_id": "hour",
+    "title": "Why 2:46pm",
+    "text": "2:46 to 3:38pm is the hour that works best with your chart today, and it stays clear of the day's slower windows."
    }
   ],
   "remedies": [
@@ -178,6 +89,6 @@
     "why": "Venus loves beauty and ease, and small beauty softens the whole day."
    }
   ],
-  "remedy_callback": "The Moon asked for a little care yesterday as well. Keep the same gentle rhythm, it is building something."
+  "remedy_callback": null
  }
 }

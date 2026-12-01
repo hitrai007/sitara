@@ -24,105 +24,23 @@ class SectionLabel extends StatelessWidget {
       Text(text.toUpperCase(), style: SitaraType.label(11, color: SitaraColors.muted));
 }
 
-/// Your day at a glance: one bar, three plain states. Green is a good time, amber is a time to go
-/// easy, and the rest is an ordinary time. Shown on every day.
-enum _Glance { good, ordinary, easy }
-
-_Glance _glanceOf(Band b) => switch (b) {
-      Band.strong || Band.good => _Glance.good,
-      Band.steady => _Glance.ordinary,
-      Band.careful || Band.rough => _Glance.easy,
-    };
-
-Color _glanceColor(_Glance g) => switch (g) {
-      _Glance.good => SitaraColors.strong,
-      _Glance.ordinary => SitaraColors.paperDeep,
-      _Glance.easy => SitaraColors.careful,
-    };
-
-class DayShape extends StatelessWidget {
-  const DayShape({super.key, required this.segments});
-  final List<Segment> segments;
-
-  @override
-  Widget build(BuildContext context) {
-    if (segments.isEmpty) return const SizedBox.shrink();
-    // Merge neighbours that read the same at a glance.
-    final runs = <(String, String, _Glance)>[];
-    for (final s in segments) {
-      final g = _glanceOf(s.band);
-      if (runs.isNotEmpty && runs.last.$3 == g) {
-        runs[runs.length - 1] = (runs.last.$1, s.window.end, g);
-      } else {
-        runs.add((s.window.start, s.window.end, g));
-      }
-    }
-    int mins(String a, String b) => DateTime.parse(b).difference(DateTime.parse(a)).inMinutes.clamp(1, 24 * 60);
-    // Name only the three longest stretches of each kind, in time order, so the line stays readable.
-    List<String> top(_Glance g) {
-      final picked = [for (final r in runs) if (r.$3 == g) r]
-        ..sort((a, b) => mins(b.$1, b.$2).compareTo(mins(a.$1, a.$2)));
-      final kept = picked.take(3).toList()..sort((a, b) => a.$1.compareTo(b.$1));
-      return [for (final r in kept) formatSpan(r.$1, r.$2)];
-    }
-
-    final good = top(_Glance.good);
-    final easy = top(_Glance.easy);
-
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        const SectionLabel('Your day at a glance'),
-        const SizedBox(height: 16),
-        ClipRRect(
-          borderRadius: BorderRadius.circular(7),
-          child: Row(
-            children: [
-              for (final r in runs)
-                Expanded(flex: mins(r.$1, r.$2), child: Container(height: 14, color: _glanceColor(r.$3))),
-            ],
-          ),
-        ),
-        const SizedBox(height: 8),
-        Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: [
-            Text(LocalClock.fromIso(runs.first.$1).format(), style: SitaraType.body(12, color: SitaraColors.muted)),
-            Text(LocalClock.fromIso(runs.last.$2).format(), style: SitaraType.body(12, color: SitaraColors.muted)),
-          ],
-        ),
-        const SizedBox(height: 14),
-        if (good.isNotEmpty) _line(SitaraColors.strong, 'Good time', good),
-        if (easy.isNotEmpty) _line(SitaraColors.careful, 'Go easy', easy),
-      ],
-    );
+/// Highlights clock times (like 1:03pm or 6 to 8pm) in dusk violet, the only place that colour is used.
+List<InlineSpan> timeSpans(String text, TextStyle base) {
+  final re = RegExp(r'\b\d{1,2}(:\d{2})?(am|pm)?( to \d{1,2}(:\d{2})?)?(am|pm)\b');
+  final spans = <InlineSpan>[];
+  var i = 0;
+  for (final m in re.allMatches(text)) {
+    if (m.start > i) spans.add(TextSpan(text: text.substring(i, m.start), style: base));
+    spans.add(TextSpan(text: m.group(0), style: base.copyWith(color: SitaraColors.dusk)));
+    i = m.end;
   }
-
-  Widget _line(Color c, String label, List<String> spans) => Padding(
-        padding: const EdgeInsets.only(bottom: 8),
-        child: Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Container(
-              margin: const EdgeInsets.only(top: 6, right: 10),
-              width: 10,
-              height: 10,
-              decoration: BoxDecoration(color: c, borderRadius: BorderRadius.circular(3)),
-            ),
-            Expanded(
-              child: Text.rich(TextSpan(children: [
-                TextSpan(text: '$label  ', style: SitaraType.body(14.5, color: SitaraColors.ink, weight: FontWeight.w600)),
-                TextSpan(text: spans.join(', '), style: SitaraType.body(14.5)),
-              ])),
-            ),
-          ],
-        ),
-      );
+  if (i < text.length) spans.add(TextSpan(text: text.substring(i), style: base));
+  return spans;
 }
 
-/// Best hour and keep-clear window. Times are shown exactly as the contract gives them.
-class WindowsCard extends StatelessWidget {
-  const WindowsCard({super.key, required this.best, required this.avoid, required this.cityName});
+/// Option A from the review: type only. Your hour, and a window to leave empty when there is one.
+class HourBlock extends StatelessWidget {
+  const HourBlock({super.key, required this.best, required this.avoid, required this.cityName});
   final WindowLine? best;
   final WindowLine? avoid;
   final String cityName;
@@ -131,45 +49,37 @@ class WindowsCard extends StatelessWidget {
   Widget build(BuildContext context) {
     if (best == null && avoid == null) {
       // Polar regions: no sunrise, no windows. A gentle fallback, not an error.
-      return Text(
-        'There is no clear sunrise in $cityName today, so there are no time windows. Go by how you feel.',
-        style: SitaraType.body(15, color: SitaraColors.muted),
-      );
+      return Text('No clear sunrise in $cityName today, so no hours to pick. Go by how you feel.',
+          style: SitaraType.body(15, color: SitaraColors.muted));
     }
-    return Container(
-      padding: const EdgeInsets.all(20),
-      decoration: BoxDecoration(color: SitaraColors.paperDeep.withValues(alpha: 0.55), borderRadius: BorderRadius.circular(20)),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          if (best != null) _row('Best hour', best!, SitaraColors.strong),
-          if (best != null && avoid != null)
-            const Padding(padding: EdgeInsets.symmetric(vertical: 16), child: Divider(height: 1, color: SitaraColors.paperDeep)),
-          if (avoid != null) _row('Keep clear', avoid!, SitaraColors.careful),
-          const SizedBox(height: 14),
-          Text('Times for $cityName', style: SitaraType.body(12, color: SitaraColors.muted)),
-        ],
-      ),
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        if (best != null) _row('Best hour', best!, SitaraColors.dusk),
+        if (best != null && avoid != null) const SizedBox(height: 22),
+        if (avoid != null) _row('Leave empty', avoid!, SitaraColors.ink),
+        const SizedBox(height: 14),
+        Text('Times for $cityName', style: SitaraType.body(12, color: SitaraColors.muted)),
+      ],
     );
   }
 
-  Widget _row(String label, WindowLine w, Color dot) => Row(
+  Widget _row(String label, WindowLine w, Color timeColor) => Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Container(
-            margin: const EdgeInsets.only(top: 8, right: 12),
-            width: 8,
-            height: 8,
-            decoration: BoxDecoration(color: dot, shape: BoxShape.circle),
+          SizedBox(
+            width: 104,
+            child: Padding(
+              padding: const EdgeInsets.only(top: 8),
+              child: Text(label, style: SitaraType.body(14, color: SitaraColors.muted)),
+            ),
           ),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(label.toUpperCase(), style: SitaraType.label(10)),
-                const SizedBox(height: 4),
-                Text(formatSpan(w.window.start, w.window.end), style: SitaraType.display(22)),
-                const SizedBox(height: 4),
+                Text(formatSpan(w.window.start, w.window.end), style: SitaraType.display(24, color: timeColor)),
+                const SizedBox(height: 2),
                 Text(w.text, style: SitaraType.body(15)),
               ],
             ),
@@ -178,71 +88,70 @@ class WindowsCard extends StatelessWidget {
       );
 }
 
-/// Areas split into what is going well and what needs care, plus the ordinary ones in one line.
-class AreaList extends StatelessWidget {
-  const AreaList({super.key, required this.areas, required this.headlineArea});
-  final List<AreaLine> areas;
-  final String headlineArea;
+/// The day in three parts. Replaces the repeating paragraphs.
+class ChapterList extends StatelessWidget {
+  const ChapterList({super.key, required this.chapters});
+  final List<Chapter> chapters;
 
   @override
   Widget build(BuildContext context) {
-    final good = [for (final a in areas) if (a.band == Band.good || a.band == Band.strong) a];
-    final care = [for (final a in areas) if (a.band == Band.careful || a.band == Band.rough) a];
-    final usual = [for (final a in areas) if (a.band == Band.steady) a];
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        if (good.isNotEmpty) ...[
-          const SectionLabel('Going well today'),
-          const SizedBox(height: 6),
-          for (final a in good) _row(a, SitaraColors.strong),
-          const SizedBox(height: 20),
-        ],
-        if (care.isNotEmpty) ...[
-          const SectionLabel('Take care with'),
-          const SizedBox(height: 6),
-          for (final a in care) _row(a, SitaraColors.careful),
-          const SizedBox(height: 20),
-        ],
-        if (usual.isNotEmpty) ...[
-          const SectionLabel('Business as usual'),
-          const SizedBox(height: 10),
-          Text(
-            usual.length == areas.length
-                ? 'Every part of your day looks steady. Nothing needs extra care.'
-                : '${usual.map((a) => areaLabel[a.area] ?? a.area).join(', ')}. Nothing unusual here today.',
-            style: SitaraType.body(15),
+        const SectionLabel('How the day runs'),
+        const SizedBox(height: 14),
+        for (final c in chapters)
+          Padding(
+            padding: const EdgeInsets.only(bottom: 16),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(c.label, style: SitaraType.body(14, color: SitaraColors.ink, weight: FontWeight.w600)),
+                const SizedBox(height: 2),
+                Text(c.text, style: SitaraType.body(16)),
+              ],
+            ),
           ),
-        ],
       ],
     );
   }
+}
 
-  Widget _row(AreaLine a, Color dot) => Padding(
-        padding: const EdgeInsets.symmetric(vertical: 10),
-        child: Row(
+/// Only the two or three areas that moved, as "Lean into" and "Go easy on". Empty groups are hidden.
+class AreaList extends StatelessWidget {
+  const AreaList({super.key, required this.areas});
+  final List<AreaLine> areas;
+
+  @override
+  Widget build(BuildContext context) {
+    final lean = [for (final a in areas) if (a.lean) a];
+    final easy = [for (final a in areas) if (!a.lean) a];
+    Widget group(String label, List<AreaLine> items) => Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Container(
-              margin: const EdgeInsets.only(top: 8, right: 14),
-              width: 8,
-              height: 8,
-              decoration: BoxDecoration(color: dot, shape: BoxShape.circle),
-            ),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text('${areaLabel[a.area] ?? a.area}: ${a.text.toLowerCase()}',
-                      style: SitaraType.body(16,
-                          color: SitaraColors.ink, weight: a.area == headlineArea ? FontWeight.w600 : FontWeight.w500)),
-                  if (a.detail.isNotEmpty) Text(a.detail, style: SitaraType.body(14.5, height: 1.45)),
-                ],
+            SectionLabel(label),
+            const SizedBox(height: 10),
+            for (final a in items)
+              Padding(
+                padding: const EdgeInsets.only(bottom: 14),
+                child: Text.rich(TextSpan(children: [
+                  TextSpan(
+                      text: '${areaLabel[a.area] ?? a.area}. ',
+                      style: SitaraType.body(16, color: SitaraColors.ink, weight: FontWeight.w600)),
+                  ...timeSpans(a.text, SitaraType.body(16)),
+                ])),
               ),
-            ),
           ],
-        ),
-      );
+        );
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        if (lean.isNotEmpty) group('Lean into', lean),
+        if (lean.isNotEmpty && easy.isNotEmpty) const SizedBox(height: 14),
+        if (easy.isNotEmpty) group('Go easy on', easy),
+      ],
+    );
+  }
 }
 
 /// "Why this" and "What you can do": subtle, expand in place (D23, D35).
@@ -305,10 +214,9 @@ class _ExpandSectionState extends State<ExpandSection> {
 }
 
 class WhyContent extends StatelessWidget {
-  const WhyContent({super.key, required this.sunSign, required this.moonSign, this.risingSign, required this.why});
+  const WhyContent({super.key, required this.sunSign, required this.moonSign, required this.why});
   final String sunSign;
   final String moonSign;
-  final String? risingSign;
   final List<WhyItem> why;
 
   @override
@@ -323,7 +231,6 @@ class WhyContent extends StatelessWidget {
           children: [
             SignChip(kind: 'Moon sign', sign: moonSign),
             SignChip(kind: 'Sun sign', sign: sunSign),
-            if (risingSign != null) SignChip(kind: 'Rising sign', sign: risingSign!),
           ],
         ),
         const SizedBox(height: 8),
@@ -435,16 +342,21 @@ class FakeDoorTile extends StatelessWidget {
   }
 }
 
-/// "Launching soon, notify me" (D3).
+/// Coming soon (D3). One follow-up question first, because an answer is a far stronger signal than a
+/// tap. Then "launching soon" with an optional note.
 Future<void> showFakeDoorSheet(BuildContext context, {required String id, required String title}) {
   final p = ProfileScope.read(context);
   p.update((p) => p.fakeDoorTaps[id] = (p.fakeDoorTaps[id] ?? 0) + 1);
   return showModalBottomSheet<void>(
     context: context,
+    isScrollControlled: true,
     backgroundColor: SitaraColors.paper,
     showDragHandle: true,
     shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(28))),
-    builder: (ctx) => _FakeDoorSheet(id: id, title: title),
+    builder: (ctx) => Padding(
+      padding: EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(ctx).bottom),
+      child: _FakeDoorSheet(id: id, title: title),
+    ),
   );
 }
 
@@ -458,46 +370,109 @@ class _FakeDoorSheet extends StatefulWidget {
 }
 
 class _FakeDoorSheetState extends State<_FakeDoorSheet> {
-  late bool _done = ProfileScope.read(context).fakeDoorNotify.contains(widget.id);
+  late String? _answer = ProfileScope.read(context).fakeDoorAnswers[widget.id];
+  late bool _notified = ProfileScope.read(context).fakeDoorNotify.contains(widget.id);
+  final _name = TextEditingController();
+
+  bool get _isCompat => widget.id == 'compatibility';
+
+  @override
+  void dispose() {
+    _name.dispose();
+    super.dispose();
+  }
+
+  void _setAnswer(String a) {
+    ProfileScope.read(context).update((p) => p.fakeDoorAnswers[widget.id] = a);
+    setState(() => _answer = a);
+  }
 
   @override
   Widget build(BuildContext context) {
     return SafeArea(
       child: Padding(
         padding: const EdgeInsets.fromLTRB(28, 0, 28, 24),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text('Launching soon', style: SitaraType.label(11, color: SitaraColors.dusk)),
-            const SizedBox(height: 10),
-            Text(widget.title, style: SitaraType.display(26)),
-            const SizedBox(height: 10),
-            Text(
-              'We are putting the finishing touches on this. Want a quiet note when it is ready?',
-              style: SitaraType.body(16),
-            ),
-            const SizedBox(height: 28),
-            AnimatedSwitcher(
-              duration: SitaraMotion.calm,
-              child: _done
-                  ? Padding(
-                      key: const ValueKey('done'),
-                      padding: const EdgeInsets.symmetric(vertical: 16),
-                      child: Text('Thank you. We will let you know.', style: SitaraType.display(18, color: SitaraColors.strong)),
-                    )
-                  : SitaraButton(
-                      key: const ValueKey('ask'),
-                      label: 'Notify me',
-                      onPressed: () {
-                        ProfileScope.read(context).update((p) => p.fakeDoorNotify.add(widget.id));
-                        setState(() => _done = true);
-                      },
-                    ),
-            ),
-          ],
+        child: AnimatedSize(
+          duration: SitaraMotion.calm,
+          curve: SitaraMotion.ease,
+          child: _answer == null ? _question() : _comingSoon(),
         ),
       ),
     );
   }
+
+  Widget _question() => Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(_isCompat ? 'Whose date should we use?' : 'What is the big thing?', style: SitaraType.display(26)),
+          const SizedBox(height: 18),
+          if (_isCompat) ...[
+            TextField(
+              controller: _name,
+              autofocus: true,
+              textCapitalization: TextCapitalization.words,
+              onChanged: (_) => setState(() {}),
+              style: SitaraType.body(17, color: SitaraColors.ink),
+              decoration: InputDecoration(
+                hintText: 'Their first name',
+                hintStyle: SitaraType.body(17, color: SitaraColors.muted),
+                filled: true,
+                fillColor: SitaraColors.paperDeep.withValues(alpha: 0.6),
+                border: OutlineInputBorder(borderRadius: BorderRadius.circular(16), borderSide: BorderSide.none),
+              ),
+            ),
+            const SizedBox(height: 18),
+            SitaraButton(
+              label: 'Continue',
+              onPressed: _name.text.trim().isEmpty ? null : () => _setAnswer('named'),
+            ),
+          ] else
+            Wrap(
+              spacing: 10,
+              runSpacing: 10,
+              children: [
+                for (final o in const ['A move', 'A new job', 'A wedding', 'A signing', 'Something else'])
+                  ActionChip(
+                    label: Text(o, style: SitaraType.body(15, color: SitaraColors.ink)),
+                    backgroundColor: SitaraColors.paperDeep.withValues(alpha: 0.6),
+                    side: BorderSide.none,
+                    shape: const StadiumBorder(),
+                    onPressed: () => _setAnswer(o),
+                  ),
+              ],
+            ),
+        ],
+      );
+
+  Widget _comingSoon() => Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text('Launching soon', style: SitaraType.label(11, color: SitaraColors.dusk)),
+          const SizedBox(height: 10),
+          Text(widget.title, style: SitaraType.display(26)),
+          const SizedBox(height: 10),
+          Text('We are putting the finishing touches on this. Want a quiet note when it is ready?',
+              style: SitaraType.body(16)),
+          const SizedBox(height: 28),
+          AnimatedSwitcher(
+            duration: SitaraMotion.calm,
+            child: _notified
+                ? Padding(
+                    key: const ValueKey('done'),
+                    padding: const EdgeInsets.symmetric(vertical: 16),
+                    child: Text('Thank you. We will let you know.', style: SitaraType.display(18, color: SitaraColors.strong)),
+                  )
+                : SitaraButton(
+                    key: const ValueKey('ask'),
+                    label: 'Notify me',
+                    onPressed: () {
+                      ProfileScope.read(context).update((p) => p.fakeDoorNotify.add(widget.id));
+                      setState(() => _notified = true);
+                    },
+                  ),
+          ),
+        ],
+      );
 }

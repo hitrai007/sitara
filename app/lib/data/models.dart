@@ -128,12 +128,20 @@ extension BandLabel on Band {
       };
 }
 
+/// One area of life that moved today. Only 2 or 3 are ever shown.
 class AreaLine {
-  final String area;
+  final String area; // work | money | love | feel
   final Band band;
-  final String text; // short label, e.g. 'Hold big spends'
-  final String detail; // one plain line, e.g. 'Wait a day before buying.'
-  const AreaLine(this.area, this.band, this.text, this.detail);
+  final bool lean; // true: lean into it; false: go easy on it
+  final String text; // one specific sentence
+  const AreaLine(this.area, this.band, this.lean, this.text);
+}
+
+/// The day in three parts: before your hour, your hour, after it.
+class Chapter {
+  final String label;
+  final String text;
+  const Chapter(this.label, this.text);
 }
 
 class WindowLine {
@@ -180,7 +188,7 @@ class Reading {
   final String notification;
   final String headline;
   final String summary;
-  final List<String> body;
+  final List<Chapter> chapters;
   final List<AreaLine> areas;
   final WindowLine? best;
   final WindowLine? avoid;
@@ -200,7 +208,7 @@ class Reading {
     required this.notification,
     required this.headline,
     required this.summary,
-    required this.body,
+    required this.chapters,
     required this.areas,
     required this.best,
     required this.avoid,
@@ -211,11 +219,8 @@ class Reading {
     required this.remedyCallback,
   });
 
-  static const areaOrder = ['work', 'money', 'love', 'health', 'mind'];
-
   factory Reading.fromJson(Json j) {
     final h = j['home'] as Json;
-    final areas = (h['area_lines'] as Json? ?? const {});
     final windows = (h['window_lines'] as Json? ?? const {});
     return Reading(
       userId: j['user_id'] as String,
@@ -227,12 +232,12 @@ class Reading {
       notification: j['notification'] as String? ?? '',
       headline: h['headline'] as String,
       summary: h['summary'] as String? ?? '',
-      body: ((h['body'] as List?) ?? const []).cast<String>(),
+      chapters: [
+        for (final c in (h['chapters'] as List? ?? const []).cast<Json>()) Chapter(c['label'] as String, c['text'] as String),
+      ],
       areas: [
-        for (final a in areaOrder)
-          if (areas[a] is Json)
-            AreaLine(a, bandFrom((areas[a] as Json)['band'] as String?), (areas[a] as Json)['text'] as String,
-                ((areas[a] as Json)['detail'] as String?) ?? ''),
+        for (final a in (h['areas'] as List? ?? const []).cast<Json>())
+          AreaLine(a['area'] as String, bandFrom(a['band'] as String?), a['lean'] as bool? ?? true, a['text'] as String),
       ],
       best: WindowLine.maybe(windows['best']),
       avoid: WindowLine.maybe(windows['avoid']),
@@ -269,7 +274,7 @@ class Reading {
       notification: swap(notification),
       headline: swap(headline),
       summary: swap(summary),
-      body: body.map(swap).toList(),
+      chapters: chapters,
       areas: areas,
       best: best,
       avoid: avoid,
@@ -288,4 +293,5 @@ const areaLabel = {
   'love': 'Love and family',
   'health': 'Health and energy',
   'mind': 'Mind and mood',
+  'feel': 'How you feel',
 };

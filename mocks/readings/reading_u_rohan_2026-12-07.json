@@ -10,50 +10,40 @@
  "headline_area": "health",
  "notification": "Ask for the thing you need at work between 3:10 and 3:50pm.",
  "home": {
-  "headline": "Slow start, a little easier after 10:18am.",
-  "summary": "The day changes partway through, so timing matters more than usual. Today, you want comfort and home more than the outside world.",
-  "body": [
-   "Until 10:18am your energy is low and small things can feel heavy. After that, the day feels even. Put the things that matter most in the later part of the day.",
-   "Most of today's energy goes to health and energy. Your energy runs lower than usual. Plan fewer tasks and sleep a little earlier.",
-   "If you only do one thing, ask for the thing you need at work between 3:10 and 3:50pm. That hour is on your side."
-  ],
-  "area_lines": {
-   "mind": {
-    "band": "careful",
-    "text": "Easily unsettled",
-    "detail": "Keep the noise low."
+  "headline": "Ask for the thing you need at work at 3:10pm. The morning can wait.",
+  "summary": "The first part of the day will feel heavier. It eases by your hour.",
+  "chapters": [
+   {
+    "label": "Until 3:10pm",
+    "text": "Go slow. Finish things, don't start new ones."
    },
-   "health": {
-    "band": "careful",
-    "text": "Rest more",
-    "detail": "Energy dips, pace yourself."
+   {
+    "label": "3:10 to 3:50pm",
+    "text": "Ask for the thing you need at work."
    },
-   "work": {
-    "band": "steady",
-    "text": "Routine day",
-    "detail": "Keep to your usual pace."
-   },
-   "money": {
-    "band": "steady",
-    "text": "Nothing major",
-    "detail": "A normal money day."
-   },
-   "love": {
-    "band": "steady",
-    "text": "Calm",
-    "detail": "Nothing unusual at home."
+   {
+    "label": "After that",
+    "text": "Keep it light."
    }
-  },
+  ],
+  "areas": [
+   {
+    "area": "feel",
+    "band": "careful",
+    "lean": false,
+    "text": "Energy is lower. Plan fewer things today."
+   }
+  ],
   "window_lines": {
    "best": {
     "start": "2026-12-07T15:10:35+00:00",
     "end": "2026-12-07T15:50:20+00:00",
-    "text": "Use it to ask for the thing you need at work."
+    "text": "Ask for the thing you need at work."
    },
    "avoid": {
     "start": "2026-12-07T08:52:55+00:00",
     "end": "2026-12-07T09:52:33+00:00",
-    "text": "Keep this window free of fresh starts and big decisions."
+    "text": "No fresh starts. No big decisions."
    }
   },
   "segments": [
@@ -68,73 +58,21 @@
     "band": "steady"
    }
   ],
-  "day_shape": [
-   {
-    "start": "2026-12-07T07:53:18+00:00",
-    "end": "2026-12-07T08:33:03+00:00",
-    "band": "steady"
-   },
-   {
-    "start": "2026-12-07T08:33:03+00:00",
-    "end": "2026-12-07T09:52:33+00:00",
-    "band": "rough"
-   },
-   {
-    "start": "2026-12-07T09:52:33+00:00",
-    "end": "2026-12-07T10:32:18+00:00",
-    "band": "careful"
-   },
-   {
-    "start": "2026-12-07T10:32:18+00:00",
-    "end": "2026-12-07T11:12:04+00:00",
-    "band": "steady"
-   },
-   {
-    "start": "2026-12-07T11:12:04+00:00",
-    "end": "2026-12-07T11:51:49+00:00",
-    "band": "careful"
-   },
-   {
-    "start": "2026-12-07T11:51:49+00:00",
-    "end": "2026-12-07T13:11:19+00:00",
-    "band": "steady"
-   },
-   {
-    "start": "2026-12-07T13:11:19+00:00",
-    "end": "2026-12-07T13:51:04+00:00",
-    "band": "careful"
-   },
-   {
-    "start": "2026-12-07T13:51:04+00:00",
-    "end": "2026-12-07T15:10:35+00:00",
-    "band": "steady"
-   },
-   {
-    "start": "2026-12-07T15:10:35+00:00",
-    "end": "2026-12-07T15:50:20+00:00",
-    "band": "good"
-   },
-   {
-    "start": "2026-12-07T15:50:20+00:00",
-    "end": "2026-12-07T23:00:00+00:00",
-    "band": "steady"
-   }
-  ],
   "why": [
    {
-    "reason_id": "chandra",
+    "reason_id": "moon",
     "title": "Your Moon sign is Leo",
-    "text": "Today's Moon is in Scorpio, the 4th sign from your Leo Moon. In that spot, you want comfort and home more than the outside world."
+    "text": "You were born with the Moon in Leo. Today the Moon is in a spot where you want comfort and home more than the outside world."
    },
    {
-    "reason_id": "tara",
-    "title": "The Moon is in Vishakha",
-    "text": "Vishakha is a low-energy star for you, so your battery runs lower than usual. It moves on at 10:18am."
+    "reason_id": "turn",
+    "title": "Why the day changes",
+    "text": "The Moon moves to a kinder place for you later today, which is why the morning is the hard part."
    },
    {
-    "reason_id": "topic",
-    "title": "Your rising sign is Cancer",
-    "text": "From Cancer rising, today's Moon falls in your 5th house, the part of life linked to romance, children and play. That is why love and family is in focus."
+    "reason_id": "hour",
+    "title": "Why 3:10pm",
+    "text": "3:10 to 3:50pm is the hour that works best with your chart today, and it stays clear of the day's slower windows."
    }
   ],
   "remedies": [
@@ -153,6 +91,6 @@
     "why": "Jupiter is the teacher. Honouring one invites good advice back to you."
    }
   ],
-  "remedy_callback": "The Moon asked for a little care yesterday as well. Keep the same gentle rhythm, it is building something."
+  "remedy_callback": null
  }
 }

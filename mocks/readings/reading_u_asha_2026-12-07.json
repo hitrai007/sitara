@@ -10,50 +10,52 @@
  "headline_area": "money",
  "notification": "Have the money talk you have been planning between 3:01 and 3:58pm.",
  "home": {
-  "headline": "Strong start, softer after 3:48pm.",
-  "summary": "The day changes partway through, so timing matters more than usual. Today, you look for meaning, advice and a bigger picture.",
-  "body": [
-   "Until 3:48pm you have real momentum. After that, the day feels even. Put the things that matter most in the morning.",
-   "Most of today's energy goes to money. A good day for money matters: paying, planning or asking for what you are owed.",
-   "If you only do one thing, have the money talk you have been planning between 3:01 and 3:58pm. That hour is on your side."
-  ],
-  "area_lines": {
-   "mind": {
-    "band": "good",
-    "text": "Positive",
-    "detail": "Your mood is light."
+  "headline": "Have the money talk you have been planning at 3:01pm.",
+  "summary": "Your energy is best up to your hour, then it fades. Front-load the day.",
+  "chapters": [
+   {
+    "label": "Until 3:01pm",
+    "text": "Ordinary pace. Clear the small tasks."
    },
-   "health": {
-    "band": "good",
-    "text": "Good energy",
-    "detail": "You can do a bit more."
+   {
+    "label": "3:01 to 3:58pm",
+    "text": "Have the money talk you have been planning."
    },
-   "work": {
-    "band": "good",
-    "text": "Good progress",
-    "detail": "Things move without forcing."
-   },
-   "money": {
-    "band": "good",
-    "text": "Good for money talks",
-    "detail": "Plans and payments go smoothly."
-   },
-   "love": {
-    "band": "good",
-    "text": "Easy to connect",
-    "detail": "A good day to make plans."
+   {
+    "label": "After that",
+    "text": "Keep it light."
    }
-  },
+  ],
+  "areas": [
+   {
+    "area": "money",
+    "band": "good",
+    "lean": true,
+    "text": "A good day to ask, settle or plan. Have the talk at 3:01pm."
+   },
+   {
+    "area": "feel",
+    "band": "good",
+    "lean": true,
+    "text": "You have energy to spare. Good for a workout or a fresh routine."
+   },
+   {
+    "area": "work",
+    "band": "good",
+    "lean": true,
+    "text": "Follow up on something already moving. Effort lands today."
+   }
+  ],
   "window_lines": {
    "best": {
     "start": "2026-12-07T15:01:20+05:30",
     "end": "2026-12-07T15:58:08+05:30",
-    "text": "Use it to have the money talk you have been planning."
+    "text": "Have the money talk you have been planning."
    },
    "avoid": {
     "start": "2026-12-07T07:55:20+05:30",
     "end": "2026-12-07T09:20:32+05:30",
-    "text": "Keep this window free of fresh starts and big decisions."
+    "text": "No fresh starts. No big decisions."
    }
   },
   "segments": [
@@ -73,88 +75,21 @@
     "band": "steady"
    }
   ],
-  "day_shape": [
-   {
-    "start": "2026-12-07T06:30:07+05:30",
-    "end": "2026-12-07T07:26:55+05:30",
-    "band": "good"
-   },
-   {
-    "start": "2026-12-07T07:26:55+05:30",
-    "end": "2026-12-07T09:20:32+05:30",
-    "band": "careful"
-   },
-   {
-    "start": "2026-12-07T09:20:32+05:30",
-    "end": "2026-12-07T10:17:20+05:30",
-    "band": "strong"
-   },
-   {
-    "start": "2026-12-07T10:17:20+05:30",
-    "end": "2026-12-07T11:14:08+05:30",
-    "band": "good"
-   },
-   {
-    "start": "2026-12-07T11:14:08+05:30",
-    "end": "2026-12-07T13:07:44+05:30",
-    "band": "steady"
-   },
-   {
-    "start": "2026-12-07T13:07:44+05:30",
-    "end": "2026-12-07T14:04:32+05:30",
-    "band": "good"
-   },
-   {
-    "start": "2026-12-07T14:04:32+05:30",
-    "end": "2026-12-07T15:01:20+05:30",
-    "band": "steady"
-   },
-   {
-    "start": "2026-12-07T15:01:20+05:30",
-    "end": "2026-12-07T15:58:08+05:30",
-    "band": "strong"
-   },
-   {
-    "start": "2026-12-07T15:58:08+05:30",
-    "end": "2026-12-07T17:51:44+05:30",
-    "band": "good"
-   },
-   {
-    "start": "2026-12-07T17:51:44+05:30",
-    "end": "2026-12-07T18:54:59+05:30",
-    "band": "steady"
-   },
-   {
-    "start": "2026-12-07T18:54:59+05:30",
-    "end": "2026-12-07T19:58:13+05:30",
-    "band": "careful"
-   },
-   {
-    "start": "2026-12-07T19:58:13+05:30",
-    "end": "2026-12-07T22:04:43+05:30",
-    "band": "steady"
-   },
-   {
-    "start": "2026-12-07T22:04:43+05:30",
-    "end": "2026-12-07T23:00:00+05:30",
-    "band": "good"
-   }
-  ],
   "why": [
    {
-    "reason_id": "chandra",
+    "reason_id": "moon",
     "title": "Your Moon sign is Aquarius",
-    "text": "Today's Moon is in Libra, the 9th sign from your Aquarius Moon. In that spot, you look for meaning, advice and a bigger picture."
+    "text": "You were born with the Moon in Aquarius. Today the Moon is in a spot where you look for meaning, advice and a bigger picture."
    },
    {
-    "reason_id": "tara",
-    "title": "The Moon is in Vishakha",
-    "text": "Vishakha is a star of plenty for you, so money and resources flow more easily. It moves on at 3:48pm."
+    "reason_id": "turn",
+    "title": "Why the day changes",
+    "text": "The Moon moves somewhere quieter for you later today, which is why the early hours are your best."
    },
    {
-    "reason_id": "topic",
-    "title": "Your rising sign is Aries",
-    "text": "From Aries rising, today's Moon falls in your 7th house, the part of life linked to partners, deals and agreements. That is why love and family is in focus."
+    "reason_id": "hour",
+    "title": "Why 3:01pm",
+    "text": "3:01 to 3:58pm is the hour that works best with your chart today, and it stays clear of the day's slower windows."
    }
   ],
   "remedies": [

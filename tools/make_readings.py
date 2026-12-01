@@ -41,14 +41,14 @@ TARA_PLAIN = {
 }
 CHANDRA_SCORE = {1: 1, 2: -1, 3: 2, 4: -1, 5: -1, 6: 2, 7: 1, 8: -3, 9: -1, 10: 2, 11: 3, 12: -2}
 CHANDRA_PLAIN = {
-    1: "your feelings sit close to the surface, and that is a strength today",
+    1: "you feel things more strongly than usual",
     2: "your mind turns to money, food and family",
     3: "you have more courage than usual to start and follow through",
     4: "you want comfort and home more than the outside world",
     5: "your heart leads, which is lovely for play and less good for big bets",
     6: "you are sharp at clearing problems and beating a to-do list",
     7: "your attention goes to partners and the people you deal with",
-    8: "the Moon sits in its most tender spot for you, so energy and mood run lower",
+    8: "energy and mood run lower than usual",
     9: "you look for meaning, advice and a bigger picture",
     10: "your work and public side get the spotlight",
     11: "wishes, gains and friends come together",
@@ -343,182 +343,158 @@ def make(natal, daily, prev):
     start_flag = "begin" if (v_day >= 1 and tithi_name not in RIKTA and "Amavasya" not in p["tithi"]
                              and p["yoga"] not in ("Vyatipata", "Vaidhriti")) else "maintain"
 
-    # Windows
+    # Windows. One story per day (Grok review, agreed with Hitesh 1 Dec 2026): one hour, used by the
+    # push, the headline and the chapters alike, plus at most one window to leave empty.
     w = daily["windows"]
     blocked = [w[k] for k in ("rahu_kaal", "yamaganda", "gulika") if w.get(k) and w[k].get("start")]
     ref_lord = SIGN_LORD[lagna] if lagna else SIGN_LORD[natal_moon]
     send = iso(date + "T07:30:00" + tz_sample[-6:])
+    latest = iso(date + "T20:00:00" + tz_sample[-6:])
+    best_seg_v = max(sg["v"] for sg in segs)
     best, best_score = None, -99
-    for h in w.get("hora", []):
-        a, b = iso(h["start"]), iso(h["end"])
-        if a < send or b > day_end.replace(hour=21):
-            continue
-        if any(overlaps(a, b, iso(x["start"]), iso(x["end"])) for x in blocked):
-            continue
-        seg_v = next((s["v"] for s in segs if iso(s["start"]) <= a < iso(s["end"])), v_day)
-        lord = h["lord"]
-        sc = seg_v
-        sc += 1 if lord in FRIENDS.get(ref_lord, set()) or lord == ref_lord else 0
-        sc -= 1 if lord in ENEMIES.get(ref_lord, set()) else 0
-        sc += 0.5 if lord in KARAKA[headline_area] else 0
-        if any(c["quality"] == "good" and overlaps(a, b, iso(c["start"]), iso(c["end"])) for c in w.get("choghadiya", [])):
-            sc += 0.5
-        if h["part"] == "night":
-            sc -= 0.75  # prefer daylight for action
-        if sc > best_score:
-            best, best_score = h, sc
+    for strict in (True, False):  # strict: never put the hour in the weaker part of a split day
+        if best:
+            break
+        for h in w.get("hora", []):
+            a, b = iso(h["start"]), iso(h["end"])
+            if a < send or b > latest:
+                continue
+            if any(overlaps(a, b, iso(x["start"]), iso(x["end"])) for x in blocked):
+                continue
+            seg_v = next((sg["v"] for sg in segs if iso(sg["start"]) <= a < iso(sg["end"])), v_day)
+            if strict and split and seg_v < best_seg_v:
+                continue
+            lord = h["lord"]
+            sc = seg_v
+            sc += 1 if lord in FRIENDS.get(ref_lord, set()) or lord == ref_lord else 0
+            sc -= 1 if lord in ENEMIES.get(ref_lord, set()) else 0
+            sc += 0.5 if lord in KARAKA[headline_area] else 0
+            if any(c["quality"] == "good" and overlaps(a, b, iso(c["start"]), iso(c["end"]))
+                   for c in w.get("choghadiya", [])):
+                sc += 0.5
+            if sc > best_score:
+                best, best_score = h, sc
+        if best and not strict and split:
+            # The hour had to fall outside the stronger part, so do not tell a split-day story.
+            split, tone = False, band(v_day)
     rk = w.get("rahu_kaal") or {}
 
-    # The best hour is for doing, never for resting (Hitesh, 1 Dec 2026). Use the day's strongest
-    # area if it is at least steady, otherwise the one task that matters most.
+    # The best hour is for doing, never for resting (Hitesh, 1 Dec 2026).
     top_area = max(scores, key=scores.get)
     if band(scores[top_area]) in ("steady", "good", "strong"):
         action = pick(ACTIONS[(top_area, True)], uid, date, top_area)
+        action_area = top_area
     else:
         action = pick(BEST_HOUR_FALLBACK, uid, date)
+        action_area = None
+    Action = action[0].upper() + action[1:]
+
+    # Unknown birth time: no exact minutes. Widen to a two-hour window on round hours, say so once.
+    hour_start = hour_end = None
+    if best:
+        hour_start, hour_end = best["start"], best["end"]
+        if not known:
+            a = iso(best["start"]).replace(minute=0, second=0)
+            hour_start, hour_end = a.isoformat(), a.replace(hour=min(a.hour + 2, 23)).isoformat()
     best_line = avoid_line = None
     if best:
-        best_line = {"start": best["start"], "end": best["end"],
-                     "text": f"Use it to {action}."}
-    if rk.get("start"):
-        avoid_line = {"start": rk["start"], "end": rk["end"],
-                      "text": "Keep this window free of fresh starts and big decisions."}
+        best_line = {"start": hour_start, "end": hour_end, "text": Action + "."}
+    if rk.get("start") and iso(rk["start"]) >= send and not (
+            hour_start and overlaps(iso(rk["start"]), iso(rk["end"]), iso(hour_start), iso(hour_end))):
+        avoid_line = {"start": rk["start"], "end": rk["end"], "text": "No fresh starts. No big decisions."}
 
-    # Copy. Plain first: every sentence says what will happen and what to do about it.
-    area = AREA_NAME[headline_area]
-    best_at = clock(best["start"]) if best else None
-    if not known:
-        moon_label = f"{natal_moon} Moons"
-        headline = {
-            "strong": f"A bright day for {moon_label}.", "good": f"A bright day for {moon_label}.",
-            "careful": f"A slower day for {moon_label}.", "rough": f"A slower day for {moon_label}.",
-        }.get(tone, f"An even day for {moon_label}.") + (f" Best hour starts at {best_at}." if best_at else "")
-    elif tone == "split":
-        early_better = before["v"] > after["v"]
-        turn = clock(after["start"])
-        if early_better:
-            headline = f"Strong start, softer after {turn}."
-        elif band(after["v"]) in ("good", "strong"):
-            headline = f"Slow start, things click after {turn}."
-        else:
-            headline = f"Slow start, a little easier after {turn}."
+    # Headline and push: the same sentence, one time.
+    part = "morning" if (best and iso(hour_start).hour < 12) else ("afternoon" if best and iso(hour_start).hour < 17 else "evening")
+    if best and known:
+        when = clock(hour_start)
+        tail = {
+            "strong": f" A good {part} to be direct.", "good": f" A good {part} to be direct.",
+            "steady": " The rest of the day is yours.",
+            "careful": " Go slow before and after.", "rough": " Go slow before and after.",
+            "split": " The morning can wait." if (part != "morning" and after["v"] > before["v"]) else "",
+        }[tone]
+        headline = f"{Action} at {when}.{tail}"
+        if len(headline) > 70:
+            headline = f"{Action} at {when}."
+        notification = f"{Action} {between(hour_start, hour_end)}."
+    elif best:
+        headline = f"{Action} {between(hour_start, hour_end)}."
+        notification = headline
     else:
-        # Hitesh, 1 Dec 2026: an exact time in the headline is the hook. Use the best hour.
-        hook = f" Your best hour starts at {best_at}." if best_at else ""
-        good_line = {"work": "A good day to get things done.", "money": "A good day for money matters.",
-                     "love": "A warm day for the people you love.", "health": "A day with energy to spare.",
-                     "mind": "A clear-headed, hopeful day."}
-        careful_line = {"work": "Work needs patience today.", "money": "Hold off on big spends today.",
-                        "love": "Go gently with the people close to you.", "health": "Your energy dips today.",
-                        "mind": "A more sensitive day than usual."}
-        headline = {
-            "strong": "A day that carries you.",
-            "good": good_line[headline_area],
-            "steady": "An even, steady day.",
-            "careful": careful_line[headline_area],
-            "rough": "A low-energy day. Pace yourself.",
-        }[tone] + hook
-
-    if best:
-        notification = f"{action[0].upper() + action[1:]} {between(best['start'], best['end'])}."
-    else:
-        notification = f"{AREA_LINE[headline_area][band(scores[headline_area])][0]} today."
+        headline = "A quiet day. Go at your own pace."
+        notification = headline
     if len(notification) > 90:
         notification = notification[:87].rsplit(" ", 1)[0] + "..."
 
+    # One line under the headline: the feeling, in a few words.
     feel = {
-        "strong": "Things you push on today are likely to move, and people meet you halfway.",
-        "good": "There is room today to get things done without forcing them.",
-        "steady": "No big highs or lows today. A good day to finish small things.",
-        "careful": "Today needs a little more patience than usual. Expect some things to take longer.",
-        "rough": "Your energy may run low today. Plan less and leave space to rest.",
-        "split": "The day changes partway through, so timing matters more than usual.",
+        "strong": "A clear, confident day. People are more likely to say yes.",
+        "good": "An easy day to get things moving.",
+        "steady": "An ordinary day, and that is fine.",
+        "careful": "Expect to move slower than you want. That is okay.",
+        "rough": "Your energy is lower today. Do less, and do it well.",
+        "split": ("Your energy is best up to your hour, then it fades. Front-load the day." if before["v"] > after["v"]
+                  else "The first part of the day will feel heavier. It eases by your hour."),
     }[tone]
+    summary = f"For {natal_moon} Moons: {feel[0].lower() + feel[1:]}" if not known else feel
     if not known:
-        summary = f"For {natal_moon} Moons today, {CHANDRA_PLAIN[house]}. {feel}"
-    else:
-        summary = f"{feel} Today, {CHANDRA_PLAIN[segs[0]['house']]}."
-    body = []
-    if split:
-        before_txt, after_txt = SPLIT_FEEL[band(before["v"])], SPLIT_FEEL[band(after["v"])]
-        body.append(f"Until {clock(after['start'])} {before_txt}. After that, {after_txt}. "
-                    f"Put the things that matter most in the {'morning' if before['v'] > after['v'] else 'later part of the day'}.")
-    best_area = max(scores, key=scores.get)
-    low_area = min(scores, key=scores.get)
-    focus = f"{area}, especially {topic_flavour}" if headline_area == topic_area else area
-    body.append(f"Most of today's energy goes to {focus}. {AREA_GUIDE[(headline_area, positive)]}")
-    contrast = []
-    if band(scores[best_area]) in ("good", "strong") and best_area != headline_area:
-        contrast.append(f"{AREA_NAME[best_area].capitalize()} is your strongest area today: {AREA_STRONG[best_area]}.")
-    if band(scores[low_area]) in ("careful", "rough") and low_area != headline_area:
-        contrast.append(f"{AREA_NAME[low_area].capitalize()} needs care: {AREA_WEAK[low_area]}.")
-    if contrast:
-        body.append(" ".join(contrast))
-    if best_line:
-        body.append(f"If you only do one thing, {action} {between(best['start'], best['end'])}. "
-                    + ("That hour is on your side." if best_score > 0 else "It is the calmest hour you have today."))
-    else:
-        body.append("There is no clear standout hour today, so move at your own pace.")
+        summary += " Born at an unknown time, so your hour is a wider window."
 
-    area_lines = {}
-    for a, sc in scores.items():
-        bnd = band(sc)
-        area_lines[a] = {"band": bnd, "text": AREA_LINE[a][bnd][0], "detail": AREA_LINE[a][bnd][1]}
+    # Chapters: before your hour, your hour, after it. Replaces the repeating paragraphs.
+    def chapter_text(v, when):
+        bnd = band(v)
+        if when == "before":
+            return {"strong": "Steady work. Save the big thing for your hour.",
+                    "good": "Steady work. Save the big thing for your hour.",
+                    "steady": "Ordinary pace. Clear the small tasks.",
+                    "careful": "Go slow. Finish things, don't start new ones.",
+                    "rough": "Go slow. Finish things, don't start new ones."}[bnd]
+        return {"strong": "Keep going on what you started.", "good": "Keep going on what you started.",
+                "steady": "Keep it light.",
+                "careful": "Keep the evening light and sleep a little earlier.",
+                "rough": "Keep the evening light and sleep a little earlier."}[bnd]
 
-    # Day shape: hour by hour across waking hours (Hitesh, 1 Dec 2026: on every day, more granular).
-    shape = []
-    for h in w.get("hora", []):
-        a, b = iso(h["start"]), iso(h["end"])
-        if b <= day_start or a >= day_end:
-            continue
-        a, b = max(a, day_start), min(b, day_end)
-        seg_v = next((sg["v"] for sg in segs if iso(sg["start"]) <= a < iso(sg["end"])), v_day)
-        lord = h["lord"]
-        sc = seg_v * 0.6
-        sc += 1 if lord in FRIENDS.get(ref_lord, set()) or lord == ref_lord else 0
-        sc -= 1 if lord in ENEMIES.get(ref_lord, set()) else 0
-        if any(c["quality"] == "good" and overlaps(a, b, iso(c["start"]), iso(c["end"])) for c in w.get("choghadiya", [])):
-            sc += 0.75
-        if any(c["quality"] == "bad" and overlaps(a, b, iso(c["start"]), iso(c["end"])) for c in w.get("choghadiya", [])):
-            sc -= 0.5
-        if any(overlaps(a, b, iso(x["start"]), iso(x["end"])) for x in blocked):
-            sc -= 1.5
-        bnd = band(sc)
-        if rk.get("start") and overlaps(a, b, iso(rk["start"]), iso(rk["end"])):
-            bnd = "careful" if bnd not in ("careful", "rough") else bnd  # the keep-clear window always reads as go easy
-        shape.append({"start": a.isoformat(), "end": b.isoformat(), "band": bnd})
-    merged = []
-    for sh in shape:
-        if merged and merged[-1]["band"] == sh["band"]:
-            merged[-1]["end"] = sh["end"]
-        else:
-            merged.append(dict(sh))
+    chapters = []
+    if best:
+        seg_at = lambda t: next((sg["v"] for sg in segs if iso(sg["start"]) <= t < iso(sg["end"])), v_day)
+        chapters.append({"label": f"Until {clock(hour_start)}", "text": chapter_text(seg_at(day_start), "before")})
+        chapters.append({"label": span(hour_start, hour_end), "text": Action + "."})
+        chapters.append({"label": "After that", "text": chapter_text(seg_at(min(iso(hour_end), day_end - (day_end - day_start) / 1000)), "after")})
 
-    # Why: top drivers, plain and causal
+    # Areas: only the two or three that moved. Health and mind merge into "How you feel".
+    s2 = dict(scores)
+    hv, mv = s2.pop("health"), s2.pop("mind")
+    s2["feel"] = min(hv, mv) if (hv < 0 and mv < 0) else (hv if abs(hv) >= abs(mv) else mv)
+    t = clock(hour_start) if (best and known) else None
+    sentences = {
+        ("work", True): "Follow up on something already moving. Effort lands today.",
+        ("work", False): "Finish what you started." + (f" Don't open anything new before {t}." if t else ""),
+        ("money", True): "A good day to ask, settle or plan." + (f" Have the talk at {t}." if t and action_area == "money" else ""),
+        ("money", False): "Wait a day on anything you don't need.",
+        ("love", True): "People close to you are easy to reach. Make the plan.",
+        ("love", False): "Listen first. Keep plans at home light.",
+        ("feel", True): "You have energy to spare. Good for a workout or a fresh routine.",
+        ("feel", False): "Energy is lower. Plan fewer things today.",
+    }
+    moved = sorted((a for a in s2 if abs(s2[a]) > 1), key=lambda a: -abs(s2[a]))[:3]
+    areas = [{"area": a, "band": band(s2[a]), "lean": s2[a] > 0, "text": sentences[(a, s2[a] > 0)]} for a in moved]
+
+    # Why: answers "why should I believe this hour?", in plain words, no astrology terms.
     why = []
-    why.append({"reason_id": "chandra", "title": f"Your Moon sign is {natal_moon}",
-                "text": f"Today's Moon is in {moon_now}, the {ORDINAL[house]} sign from your {natal_moon} Moon. "
-                        f"In that spot, {CHANDRA_PLAIN[house]}."})
-    if tara_i:
-        star, effect = TARA_PLAIN[tara_i]
-        why.append({"reason_id": "tara", "title": f"The Moon is in {p['moon_nakshatra']}",
-                    "text": f"{p['moon_nakshatra']} is {star}, so {effect}."
-                            + (f" It moves on at {clock(p['moon_nakshatra_ends'])}." if any(
-                                c[0] == "nak" for c in cuts) else "")})
-    if lagna:
-        why.append({"reason_id": "topic", "title": f"Your rising sign is {lagna}",
-                    "text": f"From {lagna} rising, today's Moon falls in your {ORDINAL[topic_house]} house, "
-                            f"the part of life linked to {topic_flavour}. That is why {AREA_NAME[topic_area]} is in focus."})
-    if known and daily.get("current_dasha"):
-        cd = daily["current_dasha"]
-        why.append({"reason_id": "dasha", "title": f"You are in a {cd['maha']} chapter",
-                    "text": f"Your long {cd['maha']} period is about {PLANET_THEME[cd['maha']]}. Inside it, "
-                            f"{cd['antar']} leads until {cd['antar_ends'][:4]}, adding {PLANET_THEME[cd['antar']]}."})
-    if not known:
-        why.append({"reason_id": "confidence", "title": "Why this is broad",
-                    "text": "Without a birth time we read from your Moon sign alone, so this reading is shared "
-                            "with others born under the same Moon. Add a time range to make it yours."})
-    why = why[:3] if known else why
+    why.append({"reason_id": "moon", "title": f"Your Moon sign is {natal_moon}",
+                "text": f"You were born with the Moon in {natal_moon}. Today the Moon is in a spot where "
+                        f"{CHANDRA_PLAIN[segs[0]['house']]}."})
+    if split and known:
+        why.append({"reason_id": "turn", "title": "Why the day changes",
+                    "text": ("The Moon moves to a kinder place for you later today, which is why the morning is the hard part."
+                             if after["v"] > before["v"] else
+                             "The Moon moves somewhere quieter for you later today, which is why the early hours are your best.")})
+    if best:
+        why.append({"reason_id": "hour", "title": f"Why {clock(hour_start)}",
+                    "text": (f"{span(hour_start, hour_end)} is the hour that works best with your chart today, "
+                             "and it stays clear of the day's slower windows.") if known else
+                            ("Without a birth time we can only narrow it down to a two-hour window. "
+                             "Add even a rough birth time to sharpen it.")})
 
     # Remedies (engine picks the planet, with a reason)
     planets = ["Moon"] if v_day < 1 else [sorted(KARAKA[headline_area])[0]]
@@ -530,18 +506,15 @@ def make(natal, daily, prev):
         kind, title, text, reason = pick(REMEDIES[pl], uid, date, pl)
         remedies.append({"planet": pl, "kind": kind, "title": title, "text": text, "why": reason})
     callback = None
-    if prev:
+    if prev and prev["tone"] in ("careful", "rough") and tone in ("careful", "rough"):
+        callback = "Yesterday also asked you to go slower. Today is the same kind of day, so keep the lighter plan."
+    elif prev:
         prev_titles = {r["title"]: r for r in prev["home"]["remedies"]}
         for r in remedies:
             if r["title"] in prev_titles and r["kind"] == "mantra":
                 callback = (f"Yesterday you had {r['title']} too. Today a few quiet repetitions are enough, "
                             f"and you can add a white flower nearby for a little extra calm.")
                 break
-            if r["planet"] in {x["planet"] for x in prev["home"]["remedies"]}:
-                callback = (f"{'The ' + r['planet'] if r['planet'] in ('Sun', 'Moon') else r['planet']} asked for a little care yesterday as well. Keep the same gentle rhythm, "
-                            f"it is building something.")
-                break
-
     return {
         "contract": "reading/v0",
         "generator": "tools/make_readings.py (templated mock, not the production engine)",
@@ -552,11 +525,10 @@ def make(natal, daily, prev):
         "home": {
             "headline": headline,
             "summary": summary,
-            "body": body,
-            "area_lines": area_lines,
+            "chapters": chapters,
+            "areas": areas,
             "window_lines": {"best": best_line, "avoid": avoid_line},
-            "segments": [{"start": s["start"], "end": s["end"], "band": band(s["v"])} for s in segs],
-            "day_shape": merged,
+            "segments": [{"start": sg["start"], "end": sg["end"], "band": band(sg["v"])} for sg in segs],
             "why": why,
             "remedies": remedies,
             "remedy_callback": callback,

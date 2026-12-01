@@ -12,39 +12,41 @@ so the UI has realistic data. Mocks live in `mocks/readings/`.
 ```json
 {
   "contract": "reading/v0",
-  "user_id": "u_asha",
-  "date": "2026-12-01",
-  "confidence": "high | medium | low",
+  "user_id": "u_meera", "date": "2026-12-04",
+  "confidence": "high | low",
   "tone": "strong | good | steady | careful | rough | split",
   "start_flag": "begin | maintain",
   "headline_area": "work | money | love | health | mind",
-  "notification": "<= 90 chars, one window as a clock time, one action",
+  "notification": "the headline's action with the full window, e.g. Make the call you have been putting off between 1:03 and 1:55pm.",
   "home": {
-    "headline": "<= 70 chars, includes one exact time (a turn time or the best hour); the greeting above it carries the first name (D38)",
-    "summary": "2 to 3 sentences",
-    "body": ["longer reading, 2 to 4 short paragraphs, revealed by scroll"],
-    "area_lines": {"work": {"band": "good", "text": "short label, e.g. Hold big spends", "detail": "one plain line"}, "money": {}, "love": {}, "health": {}, "mind": {}},
+    "headline": "<= 70 chars, the action at the hour, e.g. Make the call you have been putting off at 1:03pm.",
+    "summary": "one line, the feeling of the day, no astrology",
+    "chapters": [{"label": "Until 1:03pm", "text": "Go slow. Finish things, don't start new ones."},
+                 {"label": "1:03 to 1:55pm", "text": "Make the call you have been putting off."},
+                 {"label": "After that", "text": "Keep the evening light and sleep a little earlier."}],
+    "areas": [{"area": "work | money | love | feel", "band": "careful", "lean": false, "text": "one specific sentence"}],
     "window_lines": {
-      "best": {"start": "ISO", "end": "ISO", "text": "..."},
-      "avoid": {"start": "ISO", "end": "ISO", "text": "..."}
+      "best": {"start": "ISO", "end": "ISO", "text": "the action"},
+      "avoid": {"start": "ISO", "end": "ISO", "text": "No fresh starts. No big decisions."}
     },
     "segments": [{"start": "ISO", "end": "ISO", "band": "steady"}],
-    "day_shape": [{"start": "ISO", "end": "ISO", "band": "steady"}],
-    "why": [{"reason_id": "chandra | tara | topic | dasha | window", "title": "...", "text": "..."}],
+    "why": [{"reason_id": "moon | turn | hour", "title": "...", "text": "plain, no houses, stars or rising sign"}],
     "remedies": [{"planet": "Moon", "kind": "mantra | water | colour | habit", "title": "...", "text": "...", "why": "..."}],
-    "remedy_callback": "optional line that refers to a past remedy (D26), null on day one"
+    "remedy_callback": "optional line that refers to yesterday by pattern, never personifies a planet"
   }
 }
 ```
 
-Rules:
+Rules (agreed with Hitesh after the Grok review, 1 Dec 2026):
 
-- `segments` are the coarse Moon segments (split days). `day_shape` is hour by hour across waking hours,
-  shown on every day as the day bar (Hitesh, 1 Dec 2026).
-- Copy is plain first: every sentence says what will happen and what to do. Dreaminess only in remedies.
-
-- Every clock time in the prose must exist in `window_lines` or `segments` (rules doc validator).
-- `why` items come from score drivers only, top 2 or 3, plain and causal (D34, D39).
-- Remedies: easy, free, gentle voice (D25). Chosen by the engine with a reason (D36, D37).
-- Low confidence (unknown birth time): no split-day claims, no dasha talk, phrase as
-  "for Scorpio Moons today".
+- **One story per day.** The push, the headline, the hour block and the chapters all use the same hour.
+  At most two times on the page: the best hour, and a window to leave empty only when it is real,
+  after send time and not overlapping the hour.
+- The best hour is for doing something, never resting, and never in the weaker part of a split day.
+- Areas: only the 2 or 3 that moved (|score| > 1). Health and mind merge into "feel" (How you feel).
+  Shown as "Lean into" and "Go easy on"; empty groups hidden.
+- Why answers "why should I believe this hour?" in plain words. No nakshatra names, houses, "8th from"
+  or rising sign on the default screen. Moon sign is allowed.
+- Unknown birth time: no exact minutes. The hour becomes a two-hour window on round hours, and the
+  summary says so once.
+- No em dashes. Every clock time in the prose must exist in `window_lines`.

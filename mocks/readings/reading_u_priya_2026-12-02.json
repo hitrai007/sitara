@@ -8,52 +8,54 @@
  "tone": "strong",
  "start_flag": "maintain",
  "headline_area": "money",
- "notification": "Make the decision you have been weighing between 3:11 and 3:59pm.",
+ "notification": "Make the decision you have been weighing between 3 and 5pm.",
  "home": {
-  "headline": "A bright day for Scorpio Moons. Best hour starts at 3:11pm.",
-  "summary": "For Scorpio Moons today, wishes, gains and friends come together. Things you push on today are likely to move, and people meet you halfway.",
-  "body": [
-   "Most of today's energy goes to money, especially gains, friends and wishes. A good day for money matters: paying, planning or asking for what you are owed.",
-   "Mind and mood is your strongest area today: your thinking is clear.",
-   "If you only do one thing, make the decision you have been weighing between 3:11 and 3:59pm. That hour is on your side."
-  ],
-  "area_lines": {
-   "mind": {
-    "band": "strong",
-    "text": "Clear and upbeat",
-    "detail": "Good for big thinking."
+  "headline": "Make the decision you have been weighing between 3 and 5pm.",
+  "summary": "For Scorpio Moons: a clear, confident day. People are more likely to say yes. Born at an unknown time, so your hour is a wider window.",
+  "chapters": [
+   {
+    "label": "Until 3pm",
+    "text": "Steady work. Save the big thing for your hour."
    },
-   "health": {
-    "band": "good",
-    "text": "Good energy",
-    "detail": "You can do a bit more."
+   {
+    "label": "3 to 5pm",
+    "text": "Make the decision you have been weighing."
    },
-   "work": {
-    "band": "good",
-    "text": "Good progress",
-    "detail": "Things move without forcing."
-   },
-   "money": {
-    "band": "good",
-    "text": "Good for money talks",
-    "detail": "Plans and payments go smoothly."
-   },
-   "love": {
-    "band": "good",
-    "text": "Easy to connect",
-    "detail": "A good day to make plans."
+   {
+    "label": "After that",
+    "text": "Keep going on what you started."
    }
-  },
+  ],
+  "areas": [
+   {
+    "area": "feel",
+    "band": "strong",
+    "lean": true,
+    "text": "You have energy to spare. Good for a workout or a fresh routine."
+   },
+   {
+    "area": "work",
+    "band": "good",
+    "lean": true,
+    "text": "Follow up on something already moving. Effort lands today."
+   },
+   {
+    "area": "money",
+    "band": "good",
+    "lean": true,
+    "text": "A good day to ask, settle or plan."
+   }
+  ],
   "window_lines": {
    "best": {
-    "start": "2026-12-02T15:11:20-08:00",
-    "end": "2026-12-02T15:59:56-08:00",
-    "text": "Use it to make the decision you have been weighing."
+    "start": "2026-12-02T15:00:00-08:00",
+    "end": "2026-12-02T17:00:00-08:00",
+    "text": "Make the decision you have been weighing."
    },
    "avoid": {
     "start": "2026-12-02T11:56:57-08:00",
     "end": "2026-12-02T13:09:51-08:00",
-    "text": "Keep this window free of fresh starts and big decisions."
+    "text": "No fresh starts. No big decisions."
    }
   },
   "segments": [
@@ -63,53 +65,16 @@
     "band": "strong"
    }
   ],
-  "day_shape": [
-   {
-    "start": "2026-12-02T07:05:21-08:00",
-    "end": "2026-12-02T11:56:57-08:00",
-    "band": "good"
-   },
-   {
-    "start": "2026-12-02T11:56:57-08:00",
-    "end": "2026-12-02T13:34:08-08:00",
-    "band": "careful"
-   },
-   {
-    "start": "2026-12-02T13:34:08-08:00",
-    "end": "2026-12-02T15:11:20-08:00",
-    "band": "good"
-   },
-   {
-    "start": "2026-12-02T15:11:20-08:00",
-    "end": "2026-12-02T16:48:32-08:00",
-    "band": "strong"
-   },
-   {
-    "start": "2026-12-02T16:48:32-08:00",
-    "end": "2026-12-02T20:22:58-08:00",
-    "band": "good"
-   },
-   {
-    "start": "2026-12-02T20:22:58-08:00",
-    "end": "2026-12-02T21:34:27-08:00",
-    "band": "strong"
-   },
-   {
-    "start": "2026-12-02T21:34:27-08:00",
-    "end": "2026-12-02T23:00:00-08:00",
-    "band": "good"
-   }
-  ],
   "why": [
    {
-    "reason_id": "chandra",
+    "reason_id": "moon",
     "title": "Your Moon sign is Scorpio",
-    "text": "Today's Moon is in Virgo, the 11th sign from your Scorpio Moon. In that spot, wishes, gains and friends come together."
+    "text": "You were born with the Moon in Scorpio. Today the Moon is in a spot where wishes, gains and friends come together."
    },
    {
-    "reason_id": "confidence",
-    "title": "Why this is broad",
-    "text": "Without a birth time we read from your Moon sign alone, so this reading is shared with others born under the same Moon. Add a time range to make it yours."
+    "reason_id": "hour",
+    "title": "Why 3pm",
+    "text": "Without a birth time we can only narrow it down to a two-hour window. Add even a rough birth time to sharpen it."
    }
   ],
   "remedies": [

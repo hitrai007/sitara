@@ -10,49 +10,52 @@
  "headline_area": "mind",
  "notification": "Send the message that matters most today between 7:46 and 8:27am.",
  "home": {
-  "headline": "A more sensitive day than usual. Your best hour starts at 7:46am.",
-  "summary": "Today needs a little more patience than usual. Expect some things to take longer. Today, you want comfort and home more than the outside world.",
-  "body": [
-   "Most of today's energy goes to mind and mood. You may feel more sensitive or restless than usual. Give yourself quiet time and keep the noise low.",
-   "If you only do one thing, send the message that matters most today between 7:46 and 8:27am. It is the calmest hour you have today."
-  ],
-  "area_lines": {
-   "mind": {
-    "band": "careful",
-    "text": "Easily unsettled",
-    "detail": "Keep the noise low."
+  "headline": "Send the message that matters most today at 7:46am.",
+  "summary": "Expect to move slower than you want. That is okay.",
+  "chapters": [
+   {
+    "label": "Until 7:46am",
+    "text": "Go slow. Finish things, don't start new ones."
    },
-   "health": {
-    "band": "careful",
-    "text": "Rest more",
-    "detail": "Energy dips, pace yourself."
+   {
+    "label": "7:46 to 8:27am",
+    "text": "Send the message that matters most today."
    },
-   "work": {
-    "band": "careful",
-    "text": "Go slow",
-    "detail": "Expect delays, finish what you started."
-   },
-   "money": {
-    "band": "careful",
-    "text": "Hold big spends",
-    "detail": "Wait a day before buying."
-   },
-   "love": {
-    "band": "careful",
-    "text": "Be patient",
-    "detail": "Small things may sting more."
+   {
+    "label": "After that",
+    "text": "Keep the evening light and sleep a little earlier."
    }
-  },
+  ],
+  "areas": [
+   {
+    "area": "feel",
+    "band": "careful",
+    "lean": false,
+    "text": "Energy is lower. Plan fewer things today."
+   },
+   {
+    "area": "work",
+    "band": "careful",
+    "lean": false,
+    "text": "Finish what you started. Don't open anything new before 7:46am."
+   },
+   {
+    "area": "money",
+    "band": "careful",
+    "lean": false,
+    "text": "Wait a day on anything you don't need."
+   }
+  ],
   "window_lines": {
    "best": {
     "start": "2026-12-02T07:46:52+00:00",
     "end": "2026-12-02T08:27:21+00:00",
-    "text": "Use it to send the message that matters most today."
+    "text": "Send the message that matters most today."
    },
    "avoid": {
     "start": "2026-12-02T11:49:43+00:00",
     "end": "2026-12-02T12:50:26+00:00",
-    "text": "Keep this window free of fresh starts and big decisions."
+    "text": "No fresh starts. No big decisions."
    }
   },
   "segments": [
@@ -67,68 +70,16 @@
     "band": "careful"
    }
   ],
-  "day_shape": [
-   {
-    "start": "2026-12-02T07:46:52+00:00",
-    "end": "2026-12-02T09:07:49+00:00",
-    "band": "steady"
-   },
-   {
-    "start": "2026-12-02T09:07:49+00:00",
-    "end": "2026-12-02T11:09:15+00:00",
-    "band": "careful"
-   },
-   {
-    "start": "2026-12-02T11:09:15+00:00",
-    "end": "2026-12-02T11:49:43+00:00",
-    "band": "steady"
-   },
-   {
-    "start": "2026-12-02T11:49:43+00:00",
-    "end": "2026-12-02T12:30:12+00:00",
-    "band": "rough"
-   },
-   {
-    "start": "2026-12-02T12:30:12+00:00",
-    "end": "2026-12-02T13:10:40+00:00",
-    "band": "careful"
-   },
-   {
-    "start": "2026-12-02T13:10:40+00:00",
-    "end": "2026-12-02T13:51:09+00:00",
-    "band": "steady"
-   },
-   {
-    "start": "2026-12-02T13:51:09+00:00",
-    "end": "2026-12-02T14:31:37+00:00",
-    "band": "careful"
-   },
-   {
-    "start": "2026-12-02T14:31:37+00:00",
-    "end": "2026-12-02T22:30:46+00:00",
-    "band": "steady"
-   },
-   {
-    "start": "2026-12-02T22:30:46+00:00",
-    "end": "2026-12-02T23:00:00+00:00",
-    "band": "careful"
-   }
-  ],
   "why": [
    {
-    "reason_id": "chandra",
+    "reason_id": "moon",
     "title": "Your Moon sign is Taurus",
-    "text": "Today's Moon is in Leo, the 4th sign from your Taurus Moon. In that spot, you want comfort and home more than the outside world."
+    "text": "You were born with the Moon in Taurus. Today the Moon is in a spot where you want comfort and home more than the outside world."
    },
    {
-    "reason_id": "tara",
-    "title": "The Moon is in Uttara Phalguni",
-    "text": "Uttara Phalguni is a star that mirrors your own, so you may feel things a little more personally."
-   },
-   {
-    "reason_id": "topic",
-    "title": "Your rising sign is Cancer",
-    "text": "From Cancer rising, today's Moon falls in your 2nd house, the part of life linked to savings, family and the way you speak. That is why money is in focus."
+    "reason_id": "hour",
+    "title": "Why 7:46am",
+    "text": "7:46 to 8:27am is the hour that works best with your chart today, and it stays clear of the day's slower windows."
    }
   ],
   "remedies": [

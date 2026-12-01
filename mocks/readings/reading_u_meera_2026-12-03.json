@@ -10,51 +10,52 @@
  "headline_area": "love",
  "notification": "Do the one task that matters most today between 8:42 and 9:34am.",
  "home": {
-  "headline": "Strong start, softer after 9:23am.",
-  "summary": "The day changes partway through, so timing matters more than usual. Today, the Moon sits in its most tender spot for you, so energy and mood run lower.",
-  "body": [
-   "Until 9:23am the day feels even. After that, your energy is low and small things can feel heavy. Put the things that matter most in the morning.",
-   "Most of today's energy goes to love and family, especially romance, children and play. Small comments can land harder than meant. Listen first and keep plans at home simple.",
-   "Mind and mood needs care: expect to feel a bit more sensitive.",
-   "If you only do one thing, do the one task that matters most today between 8:42 and 9:34am. It is the calmest hour you have today."
-  ],
-  "area_lines": {
-   "mind": {
-    "band": "rough",
-    "text": "Feeling low",
-    "detail": "Be kind to yourself today."
+  "headline": "Do the one task that matters most today at 8:42am.",
+  "summary": "Your energy is best up to your hour, then it fades. Front-load the day.",
+  "chapters": [
+   {
+    "label": "Until 8:42am",
+    "text": "Ordinary pace. Clear the small tasks."
    },
-   "health": {
-    "band": "rough",
-    "text": "Low energy",
-    "detail": "Rest is the priority."
+   {
+    "label": "8:42 to 9:34am",
+    "text": "Do the one task that matters most today."
    },
-   "work": {
-    "band": "careful",
-    "text": "Go slow",
-    "detail": "Expect delays, finish what you started."
-   },
-   "money": {
-    "band": "rough",
-    "text": "Avoid big spends",
-    "detail": "Keep money moves small."
-   },
-   "love": {
-    "band": "rough",
-    "text": "Give space",
-    "detail": "Keep conversations light."
+   {
+    "label": "After that",
+    "text": "Keep the evening light and sleep a little earlier."
    }
-  },
+  ],
+  "areas": [
+   {
+    "area": "money",
+    "band": "rough",
+    "lean": false,
+    "text": "Wait a day on anything you don't need."
+   },
+   {
+    "area": "love",
+    "band": "rough",
+    "lean": false,
+    "text": "Listen first. Keep plans at home light."
+   },
+   {
+    "area": "feel",
+    "band": "rough",
+    "lean": false,
+    "text": "Energy is lower. Plan fewer things today."
+   }
+  ],
   "window_lines": {
    "best": {
     "start": "2026-12-03T08:42:48+05:30",
     "end": "2026-12-03T09:34:48+05:30",
-    "text": "Use it to do the one task that matters most today."
+    "text": "Do the one task that matters most today."
    },
    "avoid": {
     "start": "2026-12-03T13:28:45+05:30",
     "end": "2026-12-03T14:46:45+05:30",
-    "text": "Keep this window free of fresh starts and big decisions."
+    "text": "No fresh starts. No big decisions."
    }
   },
   "segments": [
@@ -69,63 +70,21 @@
     "band": "rough"
    }
   ],
-  "day_shape": [
-   {
-    "start": "2026-12-03T06:58:49+05:30",
-    "end": "2026-12-03T09:34:48+05:30",
-    "band": "careful"
-   },
-   {
-    "start": "2026-12-03T09:34:48+05:30",
-    "end": "2026-12-03T12:10:46+05:30",
-    "band": "rough"
-   },
-   {
-    "start": "2026-12-03T12:10:46+05:30",
-    "end": "2026-12-03T13:02:46+05:30",
-    "band": "careful"
-   },
-   {
-    "start": "2026-12-03T13:02:46+05:30",
-    "end": "2026-12-03T15:38:44+05:30",
-    "band": "rough"
-   },
-   {
-    "start": "2026-12-03T15:38:44+05:30",
-    "end": "2026-12-03T17:22:43+05:30",
-    "band": "careful"
-   },
-   {
-    "start": "2026-12-03T17:22:43+05:30",
-    "end": "2026-12-03T18:30:47+05:30",
-    "band": "rough"
-   },
-   {
-    "start": "2026-12-03T18:30:47+05:30",
-    "end": "2026-12-03T19:38:52+05:30",
-    "band": "careful"
-   },
-   {
-    "start": "2026-12-03T19:38:52+05:30",
-    "end": "2026-12-03T23:00:00+05:30",
-    "band": "rough"
-   }
-  ],
   "why": [
    {
-    "reason_id": "chandra",
+    "reason_id": "moon",
     "title": "Your Moon sign is Aquarius",
-    "text": "Today's Moon is in Virgo, the 8th sign from your Aquarius Moon. In that spot, the Moon sits in its most tender spot for you, so energy and mood run lower."
+    "text": "You were born with the Moon in Aquarius. Today the Moon is in a spot where energy and mood run lower than usual."
    },
    {
-    "reason_id": "tara",
-    "title": "The Moon is in Uttara Phalguni",
-    "text": "Uttara Phalguni is a star of achievement for you, so effort turns into results. It moves on at 9:23am."
+    "reason_id": "turn",
+    "title": "Why the day changes",
+    "text": "The Moon moves somewhere quieter for you later today, which is why the early hours are your best."
    },
    {
-    "reason_id": "topic",
-    "title": "Your rising sign is Taurus",
-    "text": "From Taurus rising, today's Moon falls in your 5th house, the part of life linked to romance, children and play. That is why love and family is in focus."
+    "reason_id": "hour",
+    "title": "Why 8:42am",
+    "text": "8:42 to 9:34am is the hour that works best with your chart today, and it stays clear of the day's slower windows."
    }
   ],
   "remedies": [
@@ -144,6 +103,6 @@
     "why": "The Sun is vitality and confidence, and its light is the simplest way to borrow some."
    }
   ],
-  "remedy_callback": "The Moon asked for a little care yesterday as well. Keep the same gentle rhythm, it is building something."
+  "remedy_callback": null
  }
 }

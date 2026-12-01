@@ -8,52 +8,54 @@
  "tone": "good",
  "start_flag": "begin",
  "headline_area": "work",
- "notification": "Make a plan for something you want between 7:53 and 8:41am.",
+ "notification": "Make a plan for something you want between 7 and 9am.",
  "home": {
-  "headline": "A bright day for Scorpio Moons. Best hour starts at 7:53am.",
-  "summary": "For Scorpio Moons today, your work and public side get the spotlight. There is room today to get things done without forcing them.",
-  "body": [
-   "Most of today's energy goes to work, especially your career and how you are seen. Effort pays off today, so tackle the task you have been putting off.",
-   "Mind and mood is your strongest area today: your thinking is clear.",
-   "If you only do one thing, make a plan for something you want between 7:53 and 8:41am. That hour is on your side."
-  ],
-  "area_lines": {
-   "mind": {
-    "band": "good",
-    "text": "Positive",
-    "detail": "Your mood is light."
+  "headline": "Make a plan for something you want between 7 and 9am.",
+  "summary": "For Scorpio Moons: an easy day to get things moving. Born at an unknown time, so your hour is a wider window.",
+  "chapters": [
+   {
+    "label": "Until 7am",
+    "text": "Steady work. Save the big thing for your hour."
    },
-   "health": {
-    "band": "good",
-    "text": "Good energy",
-    "detail": "You can do a bit more."
+   {
+    "label": "7 to 9am",
+    "text": "Make a plan for something you want."
    },
-   "work": {
-    "band": "good",
-    "text": "Good progress",
-    "detail": "Things move without forcing."
-   },
-   "money": {
-    "band": "good",
-    "text": "Good for money talks",
-    "detail": "Plans and payments go smoothly."
-   },
-   "love": {
-    "band": "good",
-    "text": "Easy to connect",
-    "detail": "A good day to make plans."
+   {
+    "label": "After that",
+    "text": "Keep going on what you started."
    }
-  },
+  ],
+  "areas": [
+   {
+    "area": "feel",
+    "band": "good",
+    "lean": true,
+    "text": "You have energy to spare. Good for a workout or a fresh routine."
+   },
+   {
+    "area": "work",
+    "band": "good",
+    "lean": true,
+    "text": "Follow up on something already moving. Effort lands today."
+   },
+   {
+    "area": "money",
+    "band": "good",
+    "lean": true,
+    "text": "A good day to ask, settle or plan."
+   }
+  ],
   "window_lines": {
    "best": {
-    "start": "2026-12-01T07:53:07-08:00",
-    "end": "2026-12-01T08:41:48-08:00",
-    "text": "Use it to make a plan for something you want."
+    "start": "2026-12-01T07:00:00-08:00",
+    "end": "2026-12-01T09:00:00-08:00",
+    "text": "Make a plan for something you want."
    },
    "avoid": {
     "start": "2026-12-01T14:22:37-08:00",
     "end": "2026-12-01T15:35:39-08:00",
-    "text": "Keep this window free of fresh starts and big decisions."
+    "text": "No fresh starts. No big decisions."
    }
   },
   "segments": [
@@ -63,73 +65,16 @@
     "band": "good"
    }
   ],
-  "day_shape": [
-   {
-    "start": "2026-12-01T07:04:25-08:00",
-    "end": "2026-12-01T08:41:48-08:00",
-    "band": "good"
-   },
-   {
-    "start": "2026-12-01T08:41:48-08:00",
-    "end": "2026-12-01T09:30:29-08:00",
-    "band": "steady"
-   },
-   {
-    "start": "2026-12-01T09:30:29-08:00",
-    "end": "2026-12-01T10:19:11-08:00",
-    "band": "careful"
-   },
-   {
-    "start": "2026-12-01T10:19:11-08:00",
-    "end": "2026-12-01T12:45:15-08:00",
-    "band": "good"
-   },
-   {
-    "start": "2026-12-01T12:45:15-08:00",
-    "end": "2026-12-01T13:33:56-08:00",
-    "band": "steady"
-   },
-   {
-    "start": "2026-12-01T13:33:56-08:00",
-    "end": "2026-12-01T14:22:37-08:00",
-    "band": "good"
-   },
-   {
-    "start": "2026-12-01T14:22:37-08:00",
-    "end": "2026-12-01T16:00:00-08:00",
-    "band": "careful"
-   },
-   {
-    "start": "2026-12-01T16:00:00-08:00",
-    "end": "2026-12-01T16:48:41-08:00",
-    "band": "good"
-   },
-   {
-    "start": "2026-12-01T16:48:41-08:00",
-    "end": "2026-12-01T18:00:05-08:00",
-    "band": "steady"
-   },
-   {
-    "start": "2026-12-01T18:00:05-08:00",
-    "end": "2026-12-01T22:45:38-08:00",
-    "band": "good"
-   },
-   {
-    "start": "2026-12-01T22:45:38-08:00",
-    "end": "2026-12-01T23:00:00-08:00",
-    "band": "steady"
-   }
-  ],
   "why": [
    {
-    "reason_id": "chandra",
+    "reason_id": "moon",
     "title": "Your Moon sign is Scorpio",
-    "text": "Today's Moon is in Leo, the 10th sign from your Scorpio Moon. In that spot, your work and public side get the spotlight."
+    "text": "You were born with the Moon in Scorpio. Today the Moon is in a spot where your work and public side get the spotlight."
    },
    {
-    "reason_id": "confidence",
-    "title": "Why this is broad",
-    "text": "Without a birth time we read from your Moon sign alone, so this reading is shared with others born under the same Moon. Add a time range to make it yours."
+    "reason_id": "hour",
+    "title": "Why 7am",
+    "text": "Without a birth time we can only narrow it down to a two-hour window. Add even a rough birth time to sharpen it."
    }
   ],
   "remedies": [

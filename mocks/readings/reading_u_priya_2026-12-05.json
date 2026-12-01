@@ -8,51 +8,54 @@
  "tone": "careful",
  "start_flag": "maintain",
  "headline_area": "mind",
- "notification": "Do the one task that matters most today between 8:44 and 9:33am.",
+ "notification": "Do the one task that matters most today between 6 and 8pm.",
  "home": {
-  "headline": "A slower day for Scorpio Moons. Best hour starts at 8:44am.",
-  "summary": "For Scorpio Moons today, you need rest and quiet, and spending comes more easily. Today needs a little more patience than usual. Expect some things to take longer.",
-  "body": [
-   "Most of today's energy goes to mind and mood. You may feel more sensitive or restless than usual. Give yourself quiet time and keep the noise low.",
-   "If you only do one thing, do the one task that matters most today between 8:44 and 9:33am. It is the calmest hour you have today."
-  ],
-  "area_lines": {
-   "mind": {
-    "band": "careful",
-    "text": "Easily unsettled",
-    "detail": "Keep the noise low."
+  "headline": "Do the one task that matters most today between 6 and 8pm.",
+  "summary": "For Scorpio Moons: expect to move slower than you want. That is okay. Born at an unknown time, so your hour is a wider window.",
+  "chapters": [
+   {
+    "label": "Until 6pm",
+    "text": "Go slow. Finish things, don't start new ones."
    },
-   "health": {
-    "band": "careful",
-    "text": "Rest more",
-    "detail": "Energy dips, pace yourself."
+   {
+    "label": "6 to 8pm",
+    "text": "Do the one task that matters most today."
    },
-   "work": {
-    "band": "careful",
-    "text": "Go slow",
-    "detail": "Expect delays, finish what you started."
-   },
-   "money": {
-    "band": "careful",
-    "text": "Hold big spends",
-    "detail": "Wait a day before buying."
-   },
-   "love": {
-    "band": "careful",
-    "text": "Be patient",
-    "detail": "Small things may sting more."
+   {
+    "label": "After that",
+    "text": "Keep the evening light and sleep a little earlier."
    }
-  },
+  ],
+  "areas": [
+   {
+    "area": "feel",
+    "band": "careful",
+    "lean": false,
+    "text": "Energy is lower. Plan fewer things today."
+   },
+   {
+    "area": "work",
+    "band": "careful",
+    "lean": false,
+    "text": "Finish what you started."
+   },
+   {
+    "area": "money",
+    "band": "careful",
+    "lean": false,
+    "text": "Wait a day on anything you don't need."
+   }
+  ],
   "window_lines": {
    "best": {
-    "start": "2026-12-05T08:44:46-08:00",
-    "end": "2026-12-05T09:33:07-08:00",
-    "text": "Use it to do the one task that matters most today."
+    "start": "2026-12-05T18:00:00-08:00",
+    "end": "2026-12-05T20:00:00-08:00",
+    "text": "Do the one task that matters most today."
    },
    "avoid": {
     "start": "2026-12-05T09:33:07-08:00",
     "end": "2026-12-05T10:45:39-08:00",
-    "text": "Keep this window free of fresh starts and big decisions."
+    "text": "No fresh starts. No big decisions."
    }
   },
   "segments": [
@@ -62,83 +65,16 @@
     "band": "careful"
    }
   ],
-  "day_shape": [
-   {
-    "start": "2026-12-05T07:08:04-08:00",
-    "end": "2026-12-05T07:56:25-08:00",
-    "band": "rough"
-   },
-   {
-    "start": "2026-12-05T07:56:25-08:00",
-    "end": "2026-12-05T08:44:46-08:00",
-    "band": "careful"
-   },
-   {
-    "start": "2026-12-05T08:44:46-08:00",
-    "end": "2026-12-05T09:33:07-08:00",
-    "band": "steady"
-   },
-   {
-    "start": "2026-12-05T09:33:07-08:00",
-    "end": "2026-12-05T10:21:28-08:00",
-    "band": "careful"
-   },
-   {
-    "start": "2026-12-05T10:21:28-08:00",
-    "end": "2026-12-05T11:09:49-08:00",
-    "band": "rough"
-   },
-   {
-    "start": "2026-12-05T11:09:49-08:00",
-    "end": "2026-12-05T11:58:10-08:00",
-    "band": "careful"
-   },
-   {
-    "start": "2026-12-05T11:58:10-08:00",
-    "end": "2026-12-05T12:46:31-08:00",
-    "band": "steady"
-   },
-   {
-    "start": "2026-12-05T12:46:31-08:00",
-    "end": "2026-12-05T13:34:53-08:00",
-    "band": "careful"
-   },
-   {
-    "start": "2026-12-05T13:34:53-08:00",
-    "end": "2026-12-05T15:59:56-08:00",
-    "band": "steady"
-   },
-   {
-    "start": "2026-12-05T15:59:56-08:00",
-    "end": "2026-12-05T18:00:00-08:00",
-    "band": "careful"
-   },
-   {
-    "start": "2026-12-05T18:00:00-08:00",
-    "end": "2026-12-05T19:11:44-08:00",
-    "band": "steady"
-   },
-   {
-    "start": "2026-12-05T19:11:44-08:00",
-    "end": "2026-12-05T20:23:27-08:00",
-    "band": "careful"
-   },
-   {
-    "start": "2026-12-05T20:23:27-08:00",
-    "end": "2026-12-05T23:00:00-08:00",
-    "band": "steady"
-   }
-  ],
   "why": [
    {
-    "reason_id": "chandra",
+    "reason_id": "moon",
     "title": "Your Moon sign is Scorpio",
-    "text": "Today's Moon is in Libra, the 12th sign from your Scorpio Moon. In that spot, you need rest and quiet, and spending comes more easily."
+    "text": "You were born with the Moon in Scorpio. Today the Moon is in a spot where you need rest and quiet, and spending comes more easily."
    },
    {
-    "reason_id": "confidence",
-    "title": "Why this is broad",
-    "text": "Without a birth time we read from your Moon sign alone, so this reading is shared with others born under the same Moon. Add a time range to make it yours."
+    "reason_id": "hour",
+    "title": "Why 6pm",
+    "text": "Without a birth time we can only narrow it down to a two-hour window. Add even a rough birth time to sharpen it."
    }
   ],
   "remedies": [
