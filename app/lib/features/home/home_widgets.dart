@@ -1,3 +1,4 @@
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
@@ -6,6 +7,8 @@ import '../../core/time_format.dart';
 import '../../data/models.dart';
 import '../../state/profile.dart';
 import '../../widgets/common.dart';
+import '../../content/planets.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 Color bandColor(Band b) => switch (b) {
       Band.strong => SitaraColors.strong,
@@ -40,7 +43,15 @@ List<InlineSpan> timeSpans(String text, TextStyle base) {
 
 /// Option A from the review: type only. Your hour, and a window to leave empty when there is one.
 class HourBlock extends StatelessWidget {
-  const HourBlock({super.key, required this.best, required this.avoid, required this.cityName, this.showCity = false});
+  const HourBlock({
+    super.key,
+    required this.best,
+    required this.avoid,
+    required this.cityName,
+    this.showCity = false,
+    this.bestLabel = 'Best hour',
+  });
+  final String bestLabel;
   final WindowLine? best;
   final WindowLine? avoid;
   final String cityName;
@@ -56,7 +67,7 @@ class HourBlock extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        if (best != null) _row('Best hour', best!, SitaraColors.dusk),
+        if (best != null) _row(bestLabel, best!, SitaraColors.dusk),
         if (best != null && avoid != null) const SizedBox(height: 22),
         if (avoid != null) _row('Leave empty', avoid!, SitaraColors.ink),
         if (showCity) ...[
@@ -217,10 +228,21 @@ class _ExpandSectionState extends State<ExpandSection> {
 }
 
 class WhyContent extends StatelessWidget {
-  const WhyContent({super.key, required this.sunSign, required this.moonSign, required this.why});
+  const WhyContent({
+    super.key,
+    required this.sunSign,
+    required this.moonSign,
+    required this.why,
+    required this.basedOn,
+    required this.onEdit,
+    this.timeKnown = true,
+  });
   final String sunSign;
   final String moonSign;
   final List<WhyItem> why;
+  final String basedOn; // "born 15 January 1995, 7:30am, Mumbai"
+  final VoidCallback onEdit;
+  final bool timeKnown;
 
   @override
   Widget build(BuildContext context) {
@@ -250,8 +272,27 @@ class WhyContent extends StatelessWidget {
               children: [
                 Text(w.title, style: SitaraType.body(16, color: SitaraColors.ink, weight: FontWeight.w600)),
                 const SizedBox(height: 4),
-                Text(w.text, style: SitaraType.body(15.5)),
+                PlanetText(w.text, style: SitaraType.body(15.5)),
               ],
+            ),
+          ),
+        // Seeing your own inputs builds trust, and lets you fix them (2 Dec 2026).
+        Row(
+          crossAxisAlignment: CrossAxisAlignment.center,
+          children: [
+            Expanded(
+              child: Text('Based on: $basedOn.', style: SitaraType.body(13.5, color: SitaraColors.muted)),
+            ),
+            QuietButton(label: 'Edit', onPressed: onEdit, color: SitaraColors.dusk),
+          ],
+        ),
+        if (!timeKnown)
+          Align(
+            alignment: Alignment.centerLeft,
+            child: QuietButton(
+              label: 'Know your birth time? Add it for sharper hours',
+              onPressed: onEdit,
+              color: SitaraColors.dusk,
             ),
           ),
       ],
@@ -259,16 +300,103 @@ class WhyContent extends StatelessWidget {
   }
 }
 
+/// Text where planet names are tappable and open a short explainer sheet.
+class PlanetText extends StatefulWidget {
+  const PlanetText(this.text, {super.key, required this.style});
+  final String text;
+  final TextStyle style;
+
+  @override
+  State<PlanetText> createState() => _PlanetTextState();
+}
+
+class _PlanetTextState extends State<PlanetText> {
+  final _recognizers = <TapGestureRecognizer>[];
+
+  @override
+  void dispose() {
+    for (final r in _recognizers) {
+      r.dispose();
+    }
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    for (final r in _recognizers) {
+      r.dispose();
+    }
+    _recognizers.clear();
+    final terms = Glossary.instance.byTerm;
+    if (terms.isEmpty) return Text(widget.text, style: widget.style);
+    final re = RegExp('\\b(${terms.keys.map(RegExp.escape).join('|')})\\b');
+    final spans = <InlineSpan>[];
+    var i = 0;
+    for (final m in re.allMatches(widget.text)) {
+      if (m.start > i) spans.add(TextSpan(text: widget.text.substring(i, m.start)));
+      final info = terms[m.group(1)]!;
+      final rec = TapGestureRecognizer()..onTap = () => showPlanetSheet(context, info);
+      _recognizers.add(rec);
+      spans.add(TextSpan(
+        text: m.group(0),
+        recognizer: rec,
+        style: const TextStyle(decoration: TextDecoration.underline, decorationStyle: TextDecorationStyle.dotted),
+      ));
+      i = m.end;
+    }
+    if (i < widget.text.length) spans.add(TextSpan(text: widget.text.substring(i)));
+    return Text.rich(TextSpan(style: widget.style, children: spans));
+  }
+}
+
+Future<void> showPlanetSheet(BuildContext context, GlossaryEntry info) {
+  return showModalBottomSheet<void>(
+    context: context,
+    backgroundColor: SitaraColors.paper,
+    showDragHandle: true,
+    shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(28))),
+    builder: (ctx) => SafeArea(
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(28, 0, 28, 24),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(info.name, style: SitaraType.display(26)),
+            if (info.line.isNotEmpty) ...[
+              const SizedBox(height: 4),
+              Text(info.line, style: SitaraType.body(16, color: SitaraColors.dusk)),
+            ],
+            const SizedBox(height: 10),
+            Text(info.body, style: SitaraType.body(16)),
+            const SizedBox(height: 16),
+            QuietButton(
+              label: 'Read more on sitara.today',
+              color: SitaraColors.dusk,
+              onPressed: () => launchUrl(info.url, mode: LaunchMode.inAppBrowserView),
+            ),
+          ],
+        ),
+      ),
+    ),
+  );
+}
+
 class RemedyContent extends StatelessWidget {
-  const RemedyContent({super.key, required this.remedies, this.callback});
+  const RemedyContent({super.key, required this.remedies, this.callback, this.intro = ''});
   final List<Remedy> remedies;
   final String? callback;
+  final String intro; // one plain line that links the remedies to the reading
 
   @override
   Widget build(BuildContext context) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
+        if (intro.isNotEmpty) ...[
+          PlanetText(intro, style: SitaraType.body(16)),
+          const SizedBox(height: 16),
+        ],
         if (callback != null) ...[
           Text(callback!, style: SitaraType.display(17, color: SitaraColors.dusk).copyWith(fontStyle: FontStyle.italic)),
           const SizedBox(height: 18),
@@ -285,13 +413,11 @@ class RemedyContent extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(r.planet.toUpperCase(), style: SitaraType.label(10, color: SitaraColors.gold)),
-                const SizedBox(height: 6),
                 Text(r.title, style: SitaraType.display(20)),
                 const SizedBox(height: 8),
-                Text(r.text, style: SitaraType.body(15.5)),
+                PlanetText(r.text, style: SitaraType.body(15.5)),
                 const SizedBox(height: 8),
-                Text(r.why, style: SitaraType.body(13.5, color: SitaraColors.muted)),
+                PlanetText(r.why, style: SitaraType.body(13.5, color: SitaraColors.muted)),
               ],
             ),
           ),

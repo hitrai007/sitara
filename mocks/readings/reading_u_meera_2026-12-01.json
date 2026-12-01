@@ -80,6 +80,13 @@
     "why": "Ketu is the inner world, and stillness is its remedy."
    }
   ],
-  "remedy_callback": null
+  "remedy_callback": null,
+  "remedy_heading": "To make the most of it",
+  "remedy_intro": "The sky is on your side today. A small ritual helps you keep it that way.",
+  "during": "You're in your good hour now, until 9:33am.",
+  "later": {
+   "headline": "Your good hour was at 8:41am. The rest of the day runs steady.",
+   "summary": "Tomorrow's good hour opens at 2:46pm."
+  }
  }
 }

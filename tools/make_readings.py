@@ -288,7 +288,7 @@ def overlaps(a0, a1, b0, b1):
     return a0 < b1 and b0 < a1
 
 
-def make(natal, daily, prev, lighter_next=None):
+def make(natal, daily, prev, lighter_next=None, next_hour=None):
     uid, date = daily["user_id"], daily["date"]
     name = FIRST_NAMES.get(uid, "friend")
     known = natal["birth"]["time_precision"] == "exact"
@@ -472,6 +472,31 @@ def make(natal, daily, prev, lighter_next=None):
         notification = notification[:107].rsplit(" ", 1)[0] + "..."
     summary = under
 
+    # Opened at different times of day (D-list, 2 Dec 2026). The app picks one of three states by the
+    # city's current time: before the hour (headline as above), during it, or after it.
+    during = later = None
+    if best:
+        end_t = clock(hour_end)
+        during = f"You're in your good hour now, until {end_t}."
+        after_seg = band(next((sg["v"] for sg in segs if iso(sg["start"]) <= iso(hour_end) < iso(sg["end"])), v_day))
+        rest = {"strong": "The rest of the day keeps its pace.", "good": "The rest of the day stays easy.",
+                "steady": "The rest of the day runs steady.", "careful": "The rest of the day stays slower, so keep it light.",
+                "rough": "The rest of the day stays slower, so keep it light."}[after_seg]
+        nh = next_hour if known else None
+        if lift == "Tomorrow starts lighter.":
+            nxt = f"Tomorrow starts lighter, and its good hour opens at {nh}." if nh else "Tomorrow starts lighter."
+        elif nh:
+            nxt = f"Tomorrow's good hour opens at {nh}." + (f" {lift}" if lift else "")
+        else:
+            nxt = lift or "Tomorrow brings a new hour."
+        lead_later = f"Your good hour was at {t}." if known else f"Your better window was {window}."
+        later = {"headline": f"{lead_later} {rest}", "summary": nxt}
+
+    # "What can you do": a heading and one plain line that continue the story.
+    remedy_heading = "To make the heavy part lighter" if hard else "To make the most of it"
+    remedy_intro = ("Today's slower pace comes from where the Moon is, not from you. These small things help soften it."
+                    if hard else "The sky is on your side today. A small ritual helps you keep it that way.")
+
     best_line = avoid_line = None
     if best:
         best_line = {"start": hour_start, "end": hour_end,
@@ -577,6 +602,10 @@ def make(natal, daily, prev, lighter_next=None):
             "why": why,
             "remedies": remedies,
             "remedy_callback": callback,
+            "remedy_heading": remedy_heading,
+            "remedy_intro": remedy_intro,
+            "during": during,
+            "later": later,
         },
     }
 
@@ -589,14 +618,17 @@ def main():
         uid = natal["user_id"]
         dailies = [json.load(open(pth)) for pth in sorted(glob.glob(os.path.join(MOCKS, f"daily_{uid}_*.json")))]
         # First pass: which days are lighter, so a hard day can say when it gets better.
-        light = [not make(natal, d, None)["hard"] for d in dailies]
+        first = [make(natal, d, None) for d in dailies]
+        light = [not r0["hard"] for r0 in first]
+        hours = [(r0["home"]["window_lines"]["best"] or {}).get("start") for r0 in first]
         prev = None
         for i, daily in enumerate(dailies):
             nxt = next((j for j in range(i + 1, len(dailies)) if light[j]), None)
             lighter_next = None
             if nxt is not None:
                 lighter_next = "tomorrow" if nxt == i + 1 else datetime.fromisoformat(dailies[nxt]["date"]).strftime("%A")
-            r = make(natal, daily, prev, lighter_next)
+            nh = clock(hours[i + 1]) if i + 1 < len(dailies) and hours[i + 1] else None
+            r = make(natal, daily, prev, lighter_next, nh)
             with open(os.path.join(OUT, f"reading_{uid}_{daily['date']}.json"), "w") as f:
                 json.dump(r, f, indent=1, ensure_ascii=False)
             prev = r

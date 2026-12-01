@@ -71,6 +71,13 @@
     "why": "Saturn rewards patient, finished work, even tiny pieces of it."
    }
   ],
-  "remedy_callback": null
+  "remedy_callback": null,
+  "remedy_heading": "To make the most of it",
+  "remedy_intro": "The sky is on your side today. A small ritual helps you keep it that way.",
+  "during": "You're in your good hour now, until 11am.",
+  "later": {
+   "headline": "Your better window was around 9 to 11am. The rest of the day runs steady.",
+   "summary": "Tomorrow brings a new hour."
+  }
  }
 }

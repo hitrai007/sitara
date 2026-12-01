@@ -80,6 +80,13 @@
     "why": "Mars' mantra channels courage without the sharp edges."
    }
   ],
-  "remedy_callback": null
+  "remedy_callback": null,
+  "remedy_heading": "To make the most of it",
+  "remedy_intro": "The sky is on your side today. A small ritual helps you keep it that way.",
+  "during": "You're in your good hour now, until 9:19am.",
+  "later": {
+   "headline": "Your good hour was at 8:22am. The rest of the day runs steady.",
+   "summary": "Tomorrow's good hour opens at 5:51pm."
+  }
  }
 }

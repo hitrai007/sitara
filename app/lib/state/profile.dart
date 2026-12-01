@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../data/models.dart';
 import '../data/repository.dart';
+import '../services/auth.dart';
 
 enum BirthTimeMode { exact, range, unknown }
 
@@ -23,11 +24,33 @@ extension BirthTimeRangeLabel on BirthTimeRange {
       };
 }
 
+/// Someone else whose day the user follows (D-list, 2 Dec 2026: "This day is for" sheet).
+class Person {
+  Person({
+    required this.id,
+    required this.name,
+    required this.dob,
+    required this.timeMode,
+    this.birthTime,
+    this.birthPlace,
+    required this.personaId,
+  });
+  final String id;
+  String name;
+  DateTime dob;
+  BirthTimeMode timeMode;
+  TimeOfDay? birthTime;
+  Place? birthPlace;
+  String personaId; // mock wiring; a real chart id later
+  bool timeKnown() => timeMode != BirthTimeMode.unknown;
+}
+
 /// Everything onboarding collects. Lives in memory for the mock build; nothing leaves the device.
 /// TODO: persist on device (encrypted) and sync with anonymous auth if P4 is accepted.
 class ProfileController extends ChangeNotifier {
-  ProfileController(this.repo);
+  ProfileController(this.repo, {AuthService? auth}) : auth = auth ?? LocalAuthService();
   final SitaraRepository repo;
+  final AuthService auth;
 
   String name = '';
   DateTime? dob;
@@ -49,6 +72,26 @@ class ProfileController extends ChangeNotifier {
   bool onboarded = false;
   bool? notificationsAccepted; // null = not asked yet (D30)
   bool soundOn = false; // off by default (D32)
+
+  /// Notification ask: shown at most once per session, retried once on a later visit (D30, 2 Dec 2026).
+  /// TODO: persist notifyAsks across launches.
+  int notifyAsks = 0;
+  bool notifyAskedThisSession = false;
+
+  /// The unknown-birth-time note is said once.
+  bool birthTimeNoteShown = false;
+
+  /// Other people whose day the user follows. `activePersonId` null means the user's own day.
+  final people = <Person>[];
+  String? activePersonId;
+  final getSitaraShown = <String>{}; // "Get Sitara" invite shown once per added person
+  bool protectPromptShown = false; // one-time sign-in prompt after adding a second person
+
+  /// Debug only: pretend it is this many minutes past midnight in the city, to test time states.
+  int? debugMinutes;
+
+  Person? get activePerson =>
+      activePersonId == null ? null : people.where((p) => p.id == activePersonId).firstOrNull;
 
   /// Fake-door taps and "notify me" sign-ups (D3, D40). TODO: send to analytics.
   final fakeDoorTaps = <String, int>{};

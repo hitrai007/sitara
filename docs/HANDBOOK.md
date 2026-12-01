@@ -3,7 +3,7 @@
 Everything a new developer needs to work on Sitara without asking anyone. Keep it current: **every
 commit that changes behaviour, copy rules, data shapes or setup updates this file in the same commit.**
 
-Last updated: 1 Dec 2026, app version 0.2.0 (tag `v0.2.0`).
+Last updated: 2 Dec 2026, app version 0.3.0 (tag `v0.3.0`).
 
 ---
 
@@ -248,13 +248,13 @@ screen. One question per screen. No login (D16). Progress dots at top right (5 s
 
 | Step | Widget | What it does |
 | --- | --- | --- |
-| Intro | `IntroStep` | Wordmark "Sitara", line "How is your day?", a subheading (**being rewritten**: no "calm words", no "morning"), Begin button, and one quiet DPDP consent line (D12). Faint starfield. |
+| Intro | `IntroStep` | Wordmark "Sitara", line "How is your day?", subheading "What the day ahead is like, and when it turns.", Begin button, and one quiet DPDP consent line (D12). Faint starfield. |
 | Name | `NameStep` | Single text field, Fraunces 30, autofocus. Continue enabled when non-empty. |
 | Date of birth | `DobStep` | Cupertino wheel (day, month, year), 1920 to today, default 15 Jan 1995. Saves `dob`. |
 | Sun sign reveal | `SunRevealStep` | Tropical Sun sign from `tropicalSunSign`, gold star mark, nickname and trait line from `traits.json`. |
 | Birth time | `TimeStep` | Cupertino time wheel (12-hour). "I don't know my birth time" goes to the next row. Saves `timeMode = exact`, `birthTime`. |
 | I don't know | `TimeUnknownStep` | Choose a rough range (morning, afternoon, evening, night) or "I have no idea". Saves `timeMode = range` or `unknown`. |
-| Moon sign reveal | `MoonRevealStep` | Loads the persona's natal chart. Shows Moon sign, nickname, trait line, and Sun and Moon sign chips side by side (D28). If `moonSignOptions` has two signs and none is picked, shows `_MoonPicker`: "The Moon changed sign on the day you were born", two cards, tap to pick (D43). |
+| Moon sign reveal | `MoonRevealStep` | Loads the persona's natal chart. Shows Moon sign, nickname, trait line, and Sun and Moon sign chips side by side (D28). If birth time is unknown and the Moon changed sign that day (`moonSignOptions` has two signs), first asks `_MorningOrNight`: "Were you born closer to morning or night?" (morning: the earlier sign, night: the later sign, not sure: the likelier sign, said once). Replaces the old pick-a-sign screen (D43 updated 2 Dec 2026). |
 | Birth place | `PlaceStep.birth` | Search over `cities.json` (placeholder for GeoNames + IANA, D11). |
 | Current location | `PlaceStep.current` | Same list plus "Same as where I was born". Explains it drives the day's hours. Kept on purpose (P3 rejected). |
 
@@ -276,34 +276,71 @@ touch D28, D29, D41, D42 and are Hitesh's call.
 
 Top to bottom:
 
-1. **Top bar:** date ("Friday, 4 December") and city, sound toggle (off by default).
-2. **Debug bar** (debug builds only).
-3. **Greeting** "Good morning, {name}" (**known bug**: always morning; fix pending, likely drop time
-   of day).
+1. **Top bar:** date ("Friday, 4 December") and city, settings icon (opens `showSettingsSheet`:
+   "Protect this if you change phones" and Sound).
+2. **Debug bar** (debug builds only): persona switcher, time-of-day override (Now, 9am, 1:30pm, 7pm),
+   and the 7 mock days.
+3. **Name** (no time of day), with a small chevron. Tap opens **"This day is for"** (see 8.4). When
+   viewing someone else it reads "{Name}'s day".
 4. **Headline** in Fraunces 34, times highlighted in dusk violet (`timeSpans`).
-5. **Line under it** (`reading.summary`).
-6. **Hour block** (`HourBlock`): "Best hour" with the time in violet and what it is good for, and
-   "Leave empty" when real. "Times in {city}" only when the phone's offset differs from the city's.
-   Polar fallback text when there is no sunrise.
+5. **Line under it.**
+6. **Hour block** (`HourBlock`): the good hour with the time in violet and what it is good for, and
+   "Leave empty" while that window is still ahead. "Times in {city}" only when the phone's offset
+   differs from the city's. Polar fallback when there is no sunrise.
 7. **How the day runs** (`ChapterList`): until your hour, your hour, after that.
-8. **Areas** (`AreaList`): only the 2 or 3 that moved, under "Lean into" and "Go easy on". Empty
-   groups hidden. Areas: work, money, love (Love and family), feel (How you feel).
-9. **What can you do?** (`ExpandSection` + `RemedyContent`): optional callback line, remedy cards.
-   **Pending:** a bridge so it continues the story, and removing planet labels like "KETU".
-10. **Why this prediction for you?** (`ExpandSection` + `WhyContent`): Moon sign and Sun sign chips,
-    then 2 or 3 plain reasons (your Moon, why the day changes, why this hour).
-11. **Coming soon** (`FakeDoorTile` x2): "When should you do the big thing?" and "What will you two be
-    like on an ordinary Tuesday?". Tap opens `showFakeDoorSheet`: one follow-up question (what the big
-    thing is, or their first name), then "Launching soon" and an optional "Notify me". Taps, answers
-    and notify sign-ups are stored in `ProfileController` (not sent anywhere yet). No prices (Hitesh,
-    1 Dec 2026; this changes D3, pending his final call on showing a price after the tap).
-12. **Make this more yours** (`_MakeItPersonal`), only when birth time is unknown.
+8. **Areas** (`AreaList`): only the 2 or 3 that moved, under "Lean into" and "Go easy on".
+9. **What can you do** as a bridge heading from the engine ("To make the heavy part lighter" on hard
+   days, "To make the most of it" otherwise), expanding to one plain intro line that names the
+   cause, an optional callback line and the remedy cards. No planet labels on cards.
+10. **Why this prediction for you?**: Moon and Sun sign chips, 2 or 3 plain reasons, then "Based on:
+    born 15 January 1995, 7:30am, Mumbai. Edit". If birth time is unknown, also "Know your birth
+    time? Add it for sharper hours". Edit opens the details form; after saving, a snackbar says
+    "Your reading has been updated".
+11. When viewing someone else: once per person, "If this is your day, {name}, you can have it on your
+    own phone." with "Get Sitara" (opens sitara.today).
+12. **Coming soon** (`FakeDoorTile` x2), each opening a one-question sheet then "Launching soon" with
+    "Notify me". No prices anywhere (Hitesh, 2 Dec 2026).
 13. Footer wordmark.
 
-**Notification ask** (`_NotifyAsk`, D30): a dark card "Get this every morning at 7?" slides up 2.6s
-after the first reading. Yes or Not now; stored in `notificationsAccepted`. **Pending:** move it
-further down the page so only engaged readers see it, and frame it around their hour. No real
-permission request or scheduling yet.
+**Time of opening** (`hourStateFor`, `cityMinutesNow`): the city's clock decides one of three states.
+Before the good hour: the normal headline and line. During: the line becomes "You're in your good
+hour now, until 1:55pm." and the label "Now". After: the headline becomes the engine's `later`
+headline ("Your good hour was at 1:03pm. The rest of the day stays slower, so keep it light."), the
+line points to tomorrow ("Tomorrow starts lighter, and its good hour opens at 5:22pm."), the label
+reads "Earlier", and a past "Leave empty" window is hidden.
+
+**Tappable planet and sign names** (`PlanetText`): any planet or sign name or alias from the bundled
+glossary is underlined with dots and opens `showPlanetSheet`: name, short line, body, and "Read more
+on sitara.today" in a Chrome Custom Tab (`url_launcher`, `LaunchMode.inAppBrowserView`).
+
+**Notification ask** (`_NotifyAsk`, D30): appears only once the "What can you do" divider scrolls
+into the top three quarters of the screen. At most once per session and twice in total
+(`notifyAsks`, not yet persisted). Copy: "Want your good hour each day?" / "Today it is 2:46pm. A
+short note at 7am tells you tomorrow's, before the day fills up." On yes: "Done. Tomorrow's good hour
+will reach you at 7am." No real permission request or scheduling yet.
+
+### 8.4 People: "This day is for" (`features/people/`)
+
+`showDayForSheet`: rows for you (labelled "You"), each added person, and "Someone else". Adding opens
+`openDetailsForm` (name, date wheel, time wheel or "I don't know the time", city search) with a DPDP
+consent line: "Only add someone who is happy for you to. Their details stay private, on this phone,
+and are used only to write their readings." No reveals in this path. After adding a second person,
+`showProtectPrompt` offers Google sign-in once ("Keep these readings safe"). The same form edits your
+own or a person's details from Why this. `describeBirth` builds the "Based on" line.
+
+### 8.5 Settings and account (`features/settings/`, `services/auth.dart`)
+
+`AuthService` (P4 accepted 2 Dec 2026): anonymous user by default, `linkGoogle()` to protect the
+profile across phones. Never say "nothing is lost". Today `LocalAuthService` is a stub (link returns
+false and shows "Google sign-in arrives in a coming build."). To make it real:
+
+1. Create a Supabase project; enable Anonymous sign-ins and the Google provider.
+2. Create a Google Cloud OAuth client for Android with package `today.sitara.app` and the SHA-1 of
+   the signing key (debug and upload keys), plus a Web client ID for Supabase.
+3. Add `supabase_flutter` and `google_sign_in`, implement `SupabaseAuthService` with
+   `signInAnonymously()` and `linkIdentity(OAuthProvider.google)` (or native Google ID token sign-in
+   then link), and pass it to `ProfileController(..., auth: SupabaseAuthService())` in `main.dart`.
+4. Keep the Supabase URL and anon key out of git (`--dart-define` or a gitignored config).
 
 ## 9. Data contracts
 
@@ -331,7 +368,8 @@ What home shows: `confidence` (high|low), `tone` (strong|good|steady|careful|rou
 `headline_area`, `hard`, `notification`, and under `home`: `headline`, `summary` (the line under),
 `chapters` (label, text), `areas` (area, band, lean, text), `window_lines` (best and avoid, with
 start, end, text), `segments` (coarse Moon segments), `why` (reason id, title, text), `remedies`
-(planet, kind, title, text, why), `remedy_callback`. Every clock time in prose must exist in
+(planet, kind, title, text, why), `remedy_callback`, `remedy_heading`, `remedy_intro`, `during`
+(line while inside the hour), `later` (headline and summary once it has passed). Every clock time in prose must exist in
 `window_lines`.
 
 ## 10. The reading engine (mock today, real later)
@@ -422,12 +460,25 @@ times with the city. `greetingFor(hour)`.
 **`state/profile.dart`**: `BirthTimeMode` (exact, range, unknown); `BirthTimeRange` with `label` and
 `hint`; `ProfileController` fields: `name`, `dob`, `timeMode`, `birthTime`, `birthRange`,
 `birthPlace`, `currentPlace`, `moonSign`, `moonSignUserPicked`, `personaId`, `mockDate`,
-`onboarded`, `notificationsAccepted`, `soundOn`, `fakeDoorTaps`, `fakeDoorNotify`,
-`fakeDoorAnswers`; `update()`; `timeKnown`. `ProfileScope.of/read`.
+`onboarded`, `notificationsAccepted`, `soundOn`, `notifyAsks`, `notifyAskedThisSession`,
+`birthTimeNoteShown`, `people` (list of `Person`), `activePersonId`, `activePerson`, `getSitaraShown`,
+`protectPromptShown`, `debugMinutes`, `fakeDoorTaps`, `fakeDoorNotify`, `fakeDoorAnswers`; `update()`;
+`timeKnown`. `Person` holds name, date, time mode, time, place and its mock `personaId`. `ProfileScope.of/read`.
 
 **`widgets/common.dart`**: `SitaraButton` (pill, dark or light, haptic), `QuietButton` (text),
 `FadeRise` (staggered entrance), `StepLayout` (onboarding question layout with back and dots),
 `SignChip` (labelled sign).
+
+**`content/planets.dart`**: `Glossary.load()` (called in `main`) reads `assets/content/glossary.json`
+(21 entries: 9 planets, 12 signs; id, kind, name, aliases, line, body, url) and exposes `byTerm`.
+The file comes from the website project so app and site say the same thing.
+
+**`services/auth.dart`**: `AuthService`, `LocalAuthService` (stub).
+
+**`features/people/`**: `details_form.dart` (`BirthDetails`, `openDetailsForm`, `describeBirth`),
+`day_for_sheet.dart` (`showDayForSheet`, `showProtectPrompt`).
+
+**`features/settings/settings_sheet.dart`**: `showSettingsSheet`, `linkGoogleAccount`.
 
 **`widgets/starfield.dart`**: `Starfield` (sparse twinkling points, `CustomPainter`).
 
@@ -439,18 +490,21 @@ stack, `_afterTime` picks persona and loads the natal chart, `_finish` goes to t
 
 **`features/reveal/reveal_screen.dart`**: `RevealScreen`, `_OrbitPainter`.
 
-**`features/home/home_screen.dart`**: `HomeScreen` (loads reading, daily, natal; notification ask
-timing), `_ReadingView` (the layout in 8.3), `_TopBar`, `_DebugBar`, `_MakeItPersonal`, `_NotifyAsk`.
+**`features/home/home_screen.dart`**: `HomeScreen` (loads the active person's reading, daily and natal
+chart; notification ask on scroll; edit details), `HourState`, `cityMinutesNow`, `hourStateFor`,
+`_ReadingView` (the layout in 8.3), `_GetSitara`, `_TopBar`, `_DebugBar`, `_NotifyAsk`.
 
 **`features/home/home_widgets.dart`**: `bandColor`, `SectionLabel`, `timeSpans` (violet times),
 `HourBlock`, `ChapterList`, `AreaList`, `ExpandSection`, `WhyContent`, `RemedyContent`,
-`FakeDoorTile`, `showFakeDoorSheet` and `_FakeDoorSheet`.
+`PlanetText`, `showPlanetSheet`, `FakeDoorTile`, `showFakeDoorSheet` and `_FakeDoorSheet`.
 
 **Assets:** `assets/content/traits.json` (Sun and Moon sign nickname and line, 16 element-pair lines;
-draft copy); `assets/content/cities.json` (39 cities, placeholder); `assets/mocks` (symlink).
+warm or neutral only, never a flaw, D42), `assets/content/glossary.json`; `assets/content/cities.json` (39 cities, placeholder); `assets/mocks` (symlink).
 
-**Android:** `android/app/src/main/AndroidManifest.xml` sets label "Sitara" and the INTERNET
-permission (fonts only). Application id `app.sitara.sitara`.
+**Android:** `android/app/src/main/AndroidManifest.xml` sets label "Sitara", the INTERNET permission
+(fonts only) and a `<queries>` entry for https links (url_launcher). **Application id
+`today.sitara.app`** (2 Dec 2026): the reverse of sitara.today, permanent once on Play, and the id
+the site's `assetlinks.json` uses. The Kotlin namespace stays `app.sitara.sitara`.
 
 **Tests:** `test/core_test.dart` covers time formatting, Sun sign boundaries, parsing of every mock,
 the unknown-time persona, and the one-story rule.
@@ -469,29 +523,18 @@ the unknown-time persona, and the one-story rule.
 
 ## 14. Known gaps, debt and open questions
 
-**Pending Hitesh's go (discussed 1 Dec 2026):** intro subheading (options: "What the day ahead is
-like, and when it turns." or "How today looks, from the sky you were born under."); greeting without
-a time of day; behaviour when opened after the best hour; notification ask moved further down and
-framed around their hour; a bridge into "What can you do" and removing planet labels from remedies;
-softer "See you tomorrow at 7"; showing prices after a tap or not at all (D3).
+**Built 2 Dec 2026 (v0.3.0, decisions D47 to D53 in the log):** intro subheading, name-only
+greeting, time-of-opening states, notification ask moved down, remedy bridge and no planet labels,
+tappable planet and sign explainers, edit details, morning-or-night question, "This day is for"
+people sheet, account interface (stub), no prices, warm-only trait lines, application id
+`today.sitara.app`.
 
-Also agreed in the project chat on 1 Dec 2026, still waiting for the go to build:
-- **Edit your own details:** in "Why this prediction for you?" show "Based on: born <date>, <time>,
-  <place>. Edit". After an edit, say "Your reading has been updated". If birth time was skipped, show
-  "Know your birth time? Add it for sharper hours" in the same spot. Also an edit option per person
-  in the "Whose day?" sheet if that is built.
-- **Unknown birth time and Moon sign certainty:** if the Moon stays in one sign all day on the birth
-  date (in the birth timezone), read normally with two-hour windows. If it changes sign that day
-  (about 40 to 45% of dates), ask one soft question, "Were you born closer to morning or night?". If
-  still unknown, read from the more likely sign (the one the Moon held for more of the day) and say
-  once that adding a birth time sharpens it. Same logic for the Moon's nakshatra. Note: this replaces
-  the current "pick between two signs" screen, which is D43, so the decisions log needs updating.
-
-Proposed, not confirmed: a "Whose day?" sheet (tap the name on home) for readings of other people,
-with a DPDP consent line when adding someone; an A/B test of the two intro subheadings.
+**Still to decide or do:** wire Supabase auth (setup steps in 8.5); persist the profile and the
+notification ask count; the in-depth remedies review with Hitesh; whether readings for other people
+should use third person ("it isn't her") instead of "you".
 
 **Engineering debt:**
-- No persistence: the profile is lost when the app closes.
+- No persistence: the profile and added people are lost when the app closes.
 - Fonts fetched at runtime; bundle them before release.
 - Release signing not configured.
 - Real notification permission and scheduling not built.
@@ -499,7 +542,7 @@ with a DPDP consent line when adding someone; an A/B test of the two intro subhe
 - `make_readings.py` still contains unused tables from earlier iterations (`ACTIONS`, `AREA_GUIDE`,
   `AREA_STRONG`, `AREA_WEAK`, `AREA_LINE`, `SPLIT_FEEL`, `TARA_PLAIN`, `TOPIC` flavour text) and
   `Reading.dayShape` / `day_shape` is no longer produced. Safe to remove in a cleanup commit.
-- `signGlyph` and `bandColor` are now mostly unused.
+- `signGlyph`, `bandColor` and `Reading.dayShape` are now unused.
 - Remedies still show raw mantra names as titles and planet labels; pinned for Hitesh's review.
 
 **Open product questions (decisions log):** brand voice details; English only or Hindi too (P14);
@@ -516,3 +559,4 @@ API pick (P22 to P26); content philosophy (P27).
 | 1 Dec 2026 | v0.1.1 | After Grok's review: one story per day, type-only hour block, chapters, only moved areas, plain Why, wider window for unknown birth time, coming-soon follow-up question |
 | 1 Dec 2026 | v0.2.0 | Forecast-first voice ("It's the sky, not you, and it passes"), voice guide, what-the-hour-suits, when-it-gets-better look-ahead |
 | 1 Dec 2026 | | App named "Sitara" on the home screen; INTERNET permission for fonts; release APK side-loaded on Hitesh's phone; this handbook |
+| 2 Dec 2026 | v0.3.0 | Phone feedback round: time-of-opening states, people sheet, edit details, morning-or-night question, remedy bridge, glossary explainers, account interface, notification ask on scroll, application id `today.sitara.app` |

@@ -1,7 +1,7 @@
 name: sitara
 description: "Sitara: How is your day? A calm daily reading, Vedic engine underneath."
 publish_to: "none"
-version: 0.2.0+2
+version: 0.3.0+3
 
 environment:
   sdk: ">=3.5.0 <4.0.0"
@@ -12,6 +12,8 @@ dependencies:
   cupertino_icons: ^1.0.8
   # Display and body fonts. Fetched at runtime in dev; bundle the files before release (see README).
   google_fonts: ^6.2.1
+  # Opens "Read more" pages on sitara.today in a Chrome Custom Tab.
+  url_launcher: ^6.3.0
 
 dev_dependencies:
   flutter_test:

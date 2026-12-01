@@ -1,0 +1,233 @@
+{
+  "version": 1,
+  "updated": "2026-12-01",
+  "items": [
+    {
+      "id": "sun",
+      "kind": "planet",
+      "name": "Sun",
+      "aliases": [
+        "Surya"
+      ],
+      "line": "Your steady centre.",
+      "body": "The Sun stands for confidence, purpose and energy. When it's strong in your day, it's easier to be seen and to lead. When it's quieter, rest counts too.",
+      "url": "https://sitara.today/planets/sun?utm_source=app&utm_medium=sheet&utm_campaign=sun"
+    },
+    {
+      "id": "moon",
+      "kind": "planet",
+      "name": "Moon",
+      "aliases": [
+        "Chandra"
+      ],
+      "line": "The mood of your day.",
+      "body": "The Moon stands for your mind and feelings, and it changes sign every two to three days. It's why some days feel lighter than others. Like the Moon, moods move on.",
+      "url": "https://sitara.today/planets/moon?utm_source=app&utm_medium=sheet&utm_campaign=moon"
+    },
+    {
+      "id": "mars",
+      "kind": "planet",
+      "name": "Mars",
+      "aliases": [
+        "Mangal"
+      ],
+      "line": "Your energy to act.",
+      "body": "Mars, or Mangal, stands for drive, courage and heat. When it's active, you get things moving, and tempers can run short. Spend the energy on effort, not on arguments.",
+      "url": "https://sitara.today/planets/mars?utm_source=app&utm_medium=sheet&utm_campaign=mars"
+    },
+    {
+      "id": "mercury",
+      "kind": "planet",
+      "name": "Mercury",
+      "aliases": [
+        "Budh"
+      ],
+      "line": "How you think and talk.",
+      "body": "Mercury, or Budh, stands for your mind at work: words, numbers, learning and deals. When it's busy, conversations and paperwork need a second look. Clear thinking comes back quickly.",
+      "url": "https://sitara.today/planets/mercury?utm_source=app&utm_medium=sheet&utm_campaign=mercury"
+    },
+    {
+      "id": "jupiter",
+      "kind": "planet",
+      "name": "Jupiter",
+      "aliases": [
+        "Guru"
+      ],
+      "line": "The planet of growth.",
+      "body": "Jupiter, or Guru, stands for wisdom, generosity and good fortune. When it supports your day, help and good advice are easier to find. Say yes to learning.",
+      "url": "https://sitara.today/planets/jupiter?utm_source=app&utm_medium=sheet&utm_campaign=jupiter"
+    },
+    {
+      "id": "venus",
+      "kind": "planet",
+      "name": "Venus",
+      "aliases": [
+        "Shukra"
+      ],
+      "line": "Love and the good things.",
+      "body": "Venus, or Shukra, stands for love, beauty and comfort. When it's warm in your day, people and plans feel easier and small pleasures land well. Let yourself enjoy them.",
+      "url": "https://sitara.today/planets/venus?utm_source=app&utm_medium=sheet&utm_campaign=venus"
+    },
+    {
+      "id": "saturn",
+      "kind": "planet",
+      "name": "Saturn",
+      "aliases": [
+        "Shani"
+      ],
+      "line": "The slow teacher.",
+      "body": "Saturn, or Shani, stands for time, patience and effort. When it presses on your day, things move slower and ask more of you. What you build now tends to last.",
+      "url": "https://sitara.today/planets/saturn?utm_source=app&utm_medium=sheet&utm_campaign=saturn"
+    },
+    {
+      "id": "rahu",
+      "kind": "planet",
+      "name": "Rahu",
+      "aliases": [],
+      "line": "The pull toward more.",
+      "body": "Rahu is a point in the sky linked with wanting and reaching for the new. When it's active, you may feel restless or extra ambitious. Use the drive, and check before you leap.",
+      "url": "https://sitara.today/planets/rahu?utm_source=app&utm_medium=sheet&utm_campaign=rahu"
+    },
+    {
+      "id": "ketu",
+      "kind": "planet",
+      "name": "Ketu",
+      "aliases": [],
+      "line": "The quiet pull to let go.",
+      "body": "Ketu is a point in the sky, not a planet you can see. When it's active, old things feel ready to end and it's easier to look inward. It passes, and what's left usually feels lighter.",
+      "url": "https://sitara.today/planets/ketu?utm_source=app&utm_medium=sheet&utm_campaign=ketu"
+    },
+    {
+      "id": "aries",
+      "kind": "sign",
+      "name": "Aries",
+      "aliases": [
+        "Mesha"
+      ],
+      "line": "Quick to start, brave first.",
+      "body": "Aries, or Mesha, is the first sign: fire, ruled by Mars. As a Moon sign it gives a quick, honest heart that moves first and thinks second. Feelings flare and fade fast.",
+      "url": "https://sitara.today/signs/aries?utm_source=app&utm_medium=sheet&utm_campaign=aries"
+    },
+    {
+      "id": "taurus",
+      "kind": "sign",
+      "name": "Taurus",
+      "aliases": [
+        "Vrishabha"
+      ],
+      "line": "Steady, warm and loyal.",
+      "body": "Taurus, or Vrishabha, is an earth sign ruled by Venus. As a Moon sign it is one of the calmest places for the Moon, steady and comfort-loving. It settles slowly and holds on long.",
+      "url": "https://sitara.today/signs/taurus?utm_source=app&utm_medium=sheet&utm_campaign=taurus"
+    },
+    {
+      "id": "gemini",
+      "kind": "sign",
+      "name": "Gemini",
+      "aliases": [
+        "Mithuna"
+      ],
+      "line": "Curious, quick and talkative.",
+      "body": "Gemini, or Mithuna, is an air sign ruled by Mercury. As a Moon sign it gives a curious, restless mind that feels better after talking things through. Moods shift like conversations.",
+      "url": "https://sitara.today/signs/gemini?utm_source=app&utm_medium=sheet&utm_campaign=gemini"
+    },
+    {
+      "id": "cancer",
+      "kind": "sign",
+      "name": "Cancer",
+      "aliases": [
+        "Karka"
+      ],
+      "line": "Caring, protective, deeply feeling.",
+      "body": "Cancer, or Karka, is a water sign ruled by the Moon itself. As a Moon sign it gives deep feelings, strong memory and a big need for home. Caring comes naturally.",
+      "url": "https://sitara.today/signs/cancer?utm_source=app&utm_medium=sheet&utm_campaign=cancer"
+    },
+    {
+      "id": "leo",
+      "kind": "sign",
+      "name": "Leo",
+      "aliases": [
+        "Simha"
+      ],
+      "line": "Warm, proud, big-hearted.",
+      "body": "Leo, or Simha, is a fire sign ruled by the Sun. As a Moon sign it gives a warm, proud heart that needs to feel seen and appreciated. Generous when happy.",
+      "url": "https://sitara.today/signs/leo?utm_source=app&utm_medium=sheet&utm_campaign=leo"
+    },
+    {
+      "id": "virgo",
+      "kind": "sign",
+      "name": "Virgo",
+      "aliases": [
+        "Kanya"
+      ],
+      "line": "Careful, helpful, detail-minded.",
+      "body": "Virgo, or Kanya, is an earth sign ruled by Mercury. As a Moon sign it gives a careful, helpful mind that feels calmer when things are in order. Kind in practical ways.",
+      "url": "https://sitara.today/signs/virgo?utm_source=app&utm_medium=sheet&utm_campaign=virgo"
+    },
+    {
+      "id": "libra",
+      "kind": "sign",
+      "name": "Libra",
+      "aliases": [
+        "Tula"
+      ],
+      "line": "Fair, gracious, people-minded.",
+      "body": "Libra, or Tula, is an air sign ruled by Venus. As a Moon sign it gives a gracious heart that feels best when things are fair and calm between people. Peace matters.",
+      "url": "https://sitara.today/signs/libra?utm_source=app&utm_medium=sheet&utm_campaign=libra"
+    },
+    {
+      "id": "scorpio",
+      "kind": "sign",
+      "name": "Scorpio",
+      "aliases": [
+        "Vrishchika"
+      ],
+      "line": "Deep, private, intensely loyal.",
+      "body": "Scorpio, or Vrishchika, is a water sign ruled by Mars. As a Moon sign it gives deep, private feelings and fierce loyalty. It feels a lot and shows a little.",
+      "url": "https://sitara.today/signs/scorpio?utm_source=app&utm_medium=sheet&utm_campaign=scorpio"
+    },
+    {
+      "id": "sagittarius",
+      "kind": "sign",
+      "name": "Sagittarius",
+      "aliases": [
+        "Dhanu"
+      ],
+      "line": "Hopeful, honest, freedom-loving.",
+      "body": "Sagittarius, or Dhanu, is a fire sign ruled by Jupiter. As a Moon sign it gives a hopeful, honest heart that needs room to move and something to believe in.",
+      "url": "https://sitara.today/signs/sagittarius?utm_source=app&utm_medium=sheet&utm_campaign=sagittarius"
+    },
+    {
+      "id": "capricorn",
+      "kind": "sign",
+      "name": "Capricorn",
+      "aliases": [
+        "Makara"
+      ],
+      "line": "Patient, responsible, quietly ambitious.",
+      "body": "Capricorn, or Makara, is an earth sign ruled by Saturn. As a Moon sign it gives a steady, responsible heart that feels safe when things are under control. Tough and dependable.",
+      "url": "https://sitara.today/signs/capricorn?utm_source=app&utm_medium=sheet&utm_campaign=capricorn"
+    },
+    {
+      "id": "aquarius",
+      "kind": "sign",
+      "name": "Aquarius",
+      "aliases": [
+        "Kumbha"
+      ],
+      "line": "Independent, fair, thinking ahead.",
+      "body": "Aquarius, or Kumbha, is an air sign ruled by Saturn. As a Moon sign it gives an independent, thoughtful heart that cares about people and needs its own space.",
+      "url": "https://sitara.today/signs/aquarius?utm_source=app&utm_medium=sheet&utm_campaign=aquarius"
+    },
+    {
+      "id": "pisces",
+      "kind": "sign",
+      "name": "Pisces",
+      "aliases": [
+        "Meena"
+      ],
+      "line": "Gentle, imaginative, deeply kind.",
+      "body": "Pisces, or Meena, is a water sign ruled by Jupiter. As a Moon sign it gives a gentle, imaginative heart that feels what others feel. Soft edges, deep kindness.",
+      "url": "https://sitara.today/signs/pisces?utm_source=app&utm_medium=sheet&utm_campaign=pisces"
+    }
+  ]
+}

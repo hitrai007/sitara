@@ -80,6 +80,13 @@
     "why": "Rahu stirs restlessness, and a short break from screens settles it."
    }
   ],
-  "remedy_callback": null
+  "remedy_callback": null,
+  "remedy_heading": "To make the most of it",
+  "remedy_intro": "The sky is on your side today. A small ritual helps you keep it that way.",
+  "during": "You're in your good hour now, until 6:54pm.",
+  "later": {
+   "headline": "Your good hour was at 5:51pm. The rest of the day runs steady.",
+   "summary": "Tomorrow's good hour opens at 9:20am."
+  }
  }
 }

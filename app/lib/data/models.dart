@@ -197,6 +197,11 @@ class Reading {
   final List<WhyItem> why;
   final List<Remedy> remedies;
   final String? remedyCallback;
+  final String remedyHeading; // bridge into "what can you do", e.g. "To make the heavy part lighter"
+  final String remedyIntro; // one plain line that names the cause
+  final String? during; // shown while the user is inside the good hour
+  final String? laterHeadline; // shown once the good hour has passed
+  final String? laterSummary;
 
   const Reading({
     required this.userId,
@@ -217,6 +222,11 @@ class Reading {
     required this.why,
     required this.remedies,
     required this.remedyCallback,
+    this.remedyHeading = 'To make the most of it',
+    this.remedyIntro = '',
+    this.during,
+    this.laterHeadline,
+    this.laterSummary,
   });
 
   factory Reading.fromJson(Json j) {
@@ -258,6 +268,11 @@ class Reading {
           Remedy(r['planet'] as String, r['kind'] as String, r['title'] as String, r['text'] as String, r['why'] as String),
       ],
       remedyCallback: h['remedy_callback'] as String?,
+      remedyHeading: h['remedy_heading'] as String? ?? 'To make the most of it',
+      remedyIntro: h['remedy_intro'] as String? ?? '',
+      during: h['during'] as String?,
+      laterHeadline: (h['later'] as Json?)?['headline'] as String?,
+      laterSummary: (h['later'] as Json?)?['summary'] as String?,
     );
   }
 
@@ -283,6 +298,11 @@ class Reading {
       why: why,
       remedies: remedies,
       remedyCallback: remedyCallback,
+      remedyHeading: remedyHeading,
+      remedyIntro: remedyIntro,
+      during: during,
+      laterHeadline: laterHeadline,
+      laterSummary: laterSummary,
     );
   }
 }

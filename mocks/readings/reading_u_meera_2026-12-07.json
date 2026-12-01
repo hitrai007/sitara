@@ -97,6 +97,13 @@
     "why": "Jupiter is the teacher. Honouring one invites good advice back to you."
    }
   ],
-  "remedy_callback": null
+  "remedy_callback": null,
+  "remedy_heading": "To make the most of it",
+  "remedy_intro": "The sky is on your side today. A small ritual helps you keep it that way.",
+  "during": "You're in your good hour now, until 6:31pm.",
+  "later": {
+   "headline": "Your good hour was at 5:23pm. The rest of the day keeps its pace.",
+   "summary": "Tomorrow brings a new hour."
+  }
  }
 }

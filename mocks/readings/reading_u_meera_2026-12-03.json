@@ -104,6 +104,13 @@
     "why": "The Sun is vitality and confidence, and its light is the simplest way to borrow some."
    }
   ],
-  "remedy_callback": null
+  "remedy_callback": null,
+  "remedy_heading": "To make the most of it",
+  "remedy_intro": "The sky is on your side today. A small ritual helps you keep it that way.",
+  "during": "You're in your good hour now, until 9:34am.",
+  "later": {
+   "headline": "Your good hour was at 8:42am. The rest of the day stays slower, so keep it light.",
+   "summary": "Tomorrow's good hour opens at 1:03pm."
+  }
  }
 }

@@ -68,6 +68,13 @@
     "why": "The Moon rules water and the mind, so calm water helps calm the mood."
    }
   ],
-  "remedy_callback": null
+  "remedy_callback": null,
+  "remedy_heading": "To make the most of it",
+  "remedy_intro": "The sky is on your side today. A small ritual helps you keep it that way.",
+  "during": "You're in your good hour now, until 3:52pm.",
+  "later": {
+   "headline": "Your good hour was at 3:11pm. The rest of the day runs steady.",
+   "summary": "Tomorrow's good hour opens at 6:31pm."
+  }
  }
 }

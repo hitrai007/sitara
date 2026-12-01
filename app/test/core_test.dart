@@ -5,6 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:sitara/core/time_format.dart';
 import 'package:sitara/core/zodiac.dart';
 import 'package:sitara/data/models.dart';
+import 'package:sitara/features/home/home_screen.dart';
 
 void main() {
   group('LocalClock', () {
@@ -74,6 +75,19 @@ void main() {
         }
         expect(r.headline.contains('—'), isFalse, reason: 'no em dashes in copy');
       }
+    });
+  });
+
+  group('Time of opening', () {
+    final r = Reading.fromJson(jsonDecode(File('assets/mocks/readings/reading_u_meera_2026-12-04.json').readAsStringSync()) as Json);
+    test('before, during and after the good hour (1:03 to 1:55pm)', () {
+      expect(hourStateFor(r, 9 * 60), HourState.before);
+      expect(hourStateFor(r, 13 * 60 + 20), HourState.during);
+      expect(hourStateFor(r, 19 * 60), HourState.after);
+    });
+    test('after-hour copy exists and keeps the same hour', () {
+      expect(r.laterHeadline, contains('1:03pm'));
+      expect(r.during, contains('1:55pm'));
     });
   });
 }

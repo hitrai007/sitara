@@ -94,6 +94,13 @@
     "why": "White is the Moon's colour, a quiet reminder to stay cool and kind."
    }
   ],
-  "remedy_callback": null
+  "remedy_callback": null,
+  "remedy_heading": "To make the most of it",
+  "remedy_intro": "The sky is on your side today. A small ritual helps you keep it that way.",
+  "during": "You're in your good hour now, until 6pm.",
+  "later": {
+   "headline": "Your better window was around 4 to 6pm. The rest of the day keeps its pace.",
+   "summary": "Tomorrow brings a new hour."
+  }
  }
 }

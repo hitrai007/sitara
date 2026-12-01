@@ -1,0 +1,76 @@
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+
+import '../../core/theme.dart';
+import '../../state/profile.dart';
+
+/// A small settings sheet from the top bar: protect your readings (P4), sound (D32).
+Future<void> showSettingsSheet(BuildContext context) {
+  return showModalBottomSheet<void>(
+    context: context,
+    backgroundColor: SitaraColors.paper,
+    showDragHandle: true,
+    shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(28))),
+    builder: (_) => const _SettingsSheet(),
+  );
+}
+
+class _SettingsSheet extends StatelessWidget {
+  const _SettingsSheet();
+
+  @override
+  Widget build(BuildContext context) {
+    final p = ProfileScope.of(context);
+    return SafeArea(
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(24, 0, 24, 20),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Padding(
+              padding: const EdgeInsets.only(left: 4, bottom: 8),
+              child: Text('Settings', style: SitaraType.display(24)),
+            ),
+            ListTile(
+              contentPadding: const EdgeInsets.symmetric(horizontal: 4),
+              leading: const Icon(Icons.shield_outlined, color: SitaraColors.inkSoft),
+              title: Text('Protect this if you change phones',
+                  style: SitaraType.body(16, color: SitaraColors.ink, weight: FontWeight.w500)),
+              subtitle: Text(p.auth.isLinked ? 'Signed in as ${p.auth.linkedEmail}' : 'Sign in with Google',
+                  style: SitaraType.body(13, color: SitaraColors.muted)),
+              onTap: p.auth.isLinked ? null : () => linkGoogleAccount(context),
+            ),
+            SwitchListTile(
+              contentPadding: const EdgeInsets.symmetric(horizontal: 4),
+              secondary: const Icon(Icons.volume_up_outlined, color: SitaraColors.inkSoft),
+              title: Text('Sound', style: SitaraType.body(16, color: SitaraColors.ink, weight: FontWeight.w500)),
+              value: p.soundOn,
+              activeThumbColor: SitaraColors.dusk,
+              onChanged: (v) {
+                HapticFeedback.selectionClick();
+                p.update((p) => p.soundOn = v);
+              },
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// Links Google to the anonymous account. Until Supabase is set up the stub returns false.
+Future<void> linkGoogleAccount(BuildContext context) async {
+  final p = ProfileScope.read(context);
+  final ok = await p.auth.linkGoogle();
+  if (!context.mounted) return;
+  p.update((_) {});
+  ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+    behavior: SnackBarBehavior.floating,
+    backgroundColor: SitaraColors.ink,
+    content: Text(
+      ok ? 'Signed in. Your readings are protected.' : 'Google sign-in arrives in a coming build.',
+      style: SitaraType.body(14, color: SitaraColors.paper),
+    ),
+  ));
+}

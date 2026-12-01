@@ -94,6 +94,13 @@
     "why": "Venus' mantra invites warmth into relationships."
    }
   ],
-  "remedy_callback": null
+  "remedy_callback": null,
+  "remedy_heading": "To make the most of it",
+  "remedy_intro": "The sky is on your side today. A small ritual helps you keep it that way.",
+  "during": "You're in your good hour now, until 9am.",
+  "later": {
+   "headline": "Your better window was around 7 to 9am. The rest of the day stays easy.",
+   "summary": "Tomorrow brings a new hour."
+  }
  }
 }

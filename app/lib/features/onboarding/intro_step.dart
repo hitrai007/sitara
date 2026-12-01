@@ -33,8 +33,7 @@ class IntroStep extends StatelessWidget {
                 FadeRise(
                   delay: const Duration(milliseconds: 600),
                   child: Text(
-                    'A few calm words each morning about the day ahead, '
-                    'written for you from the sky you were born under.',
+                    'What the day ahead is like, and when it turns.',
                     style: SitaraType.body(17),
                   ),
                 ),

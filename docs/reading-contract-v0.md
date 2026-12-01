@@ -32,7 +32,11 @@ so the UI has realistic data. Mocks live in `mocks/readings/`.
     "segments": [{"start": "ISO", "end": "ISO", "band": "steady"}],
     "why": [{"reason_id": "moon | turn | hour", "title": "...", "text": "plain, no houses, stars or rising sign"}],
     "remedies": [{"planet": "Moon", "kind": "mantra | water | colour | habit", "title": "...", "text": "...", "why": "..."}],
-    "remedy_callback": "optional line that refers to yesterday by pattern, never personifies a planet"
+    "remedy_callback": "optional line that refers to yesterday by pattern, never personifies a planet",
+    "remedy_heading": "To make the heavy part lighter | To make the most of it",
+    "remedy_intro": "one plain line that names the cause",
+    "during": "You're in your good hour now, until 1:55pm.",
+    "later": {"headline": "Your good hour was at 1:03pm. The rest of the day ...", "summary": "Tomorrow starts lighter, and its good hour opens at 5:22pm."}
   }
 }
 ```

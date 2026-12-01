@@ -80,6 +80,13 @@
     "why": "Mars is energy. Used early, it turns into drive instead of irritation."
    }
   ],
-  "remedy_callback": null
+  "remedy_callback": null,
+  "remedy_heading": "To make the most of it",
+  "remedy_intro": "The sky is on your side today. A small ritual helps you keep it that way.",
+  "during": "You're in your good hour now, until 6:31pm.",
+  "later": {
+   "headline": "Your good hour was at 5:22pm. The rest of the day runs steady.",
+   "summary": "Tomorrow's good hour opens at 10:28am."
+  }
  }
 }

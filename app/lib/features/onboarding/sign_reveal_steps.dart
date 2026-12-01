@@ -176,16 +176,21 @@ class _MoonRevealStepState extends State<MoonRevealStep> {
     final natal = widget.natal;
     if (natal == null) return const Center(child: CircularProgressIndicator(strokeWidth: 1.5));
 
+    // Unknown birth time and the Moon changed sign that day (about 40 to 45% of dates): ask one soft
+    // question instead of making people pick a sign. Replaces the old pick screen (D43, 2 Dec 2026).
     if (natal.moonIsAmbiguous && p.moonSign == null) {
-      return _MoonPicker(
-        options: natal.moonSignOptions!,
-        traits: widget.traits,
+      final opts = natal.moonSignOptions!;
+      return _MorningOrNight(
         onBack: widget.onBack,
-        onPick: (s) {
+        onAnswer: (answer) {
           HapticFeedback.mediumImpact();
           p.update((p) {
-            p.moonSign = s;
-            p.moonSignUserPicked = true;
+            p.moonSign = switch (answer) {
+              'morning' => opts.first, // the sign the Moon held earlier in the day
+              'night' => opts.last,
+              _ => natal.moonSign ?? opts.first, // the sign it held for more of the day
+            };
+            p.moonSignUserPicked = answer == 'unsure';
           });
         },
       );
@@ -206,7 +211,7 @@ class _MoonRevealStepState extends State<MoonRevealStep> {
         ],
       ),
       footnote: p.moonSignUserPicked
-          ? 'You can change this any time, or add a birth time to know for sure.'
+          ? 'This is the likelier one. Adding a birth time later will make it certain.'
           : 'In Vedic astrology your Moon sign shapes your feelings and your days. It is what Sitara reads from.',
       actionLabel: 'Continue',
       onBack: () {
@@ -221,61 +226,41 @@ class _MoonRevealStepState extends State<MoonRevealStep> {
   }
 }
 
-class _MoonPicker extends StatelessWidget {
-  const _MoonPicker({required this.options, required this.traits, required this.onBack, required this.onPick});
-  final List<String> options;
-  final TraitBank? traits;
+class _MorningOrNight extends StatelessWidget {
+  const _MorningOrNight({required this.onBack, required this.onAnswer});
   final VoidCallback onBack;
-  final ValueChanged<String> onPick;
+  final ValueChanged<String> onAnswer;
 
   @override
   Widget build(BuildContext context) {
+    Widget option(String label, String value) => Padding(
+          padding: const EdgeInsets.only(bottom: 12),
+          child: InkWell(
+            borderRadius: BorderRadius.circular(16),
+            onTap: () => onAnswer(value),
+            child: Container(
+              width: double.infinity,
+              padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 18),
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(16),
+                border: Border.all(color: SitaraColors.paperDeep, width: 1.2),
+              ),
+              child: Text(label, style: SitaraType.body(17, color: SitaraColors.ink, weight: FontWeight.w500)),
+            ),
+          ),
+        );
     return StepLayout(
       step: 3,
       onBack: onBack,
-      question: 'The Moon changed sign on the day you were born.',
-      hint: 'Without a birth time, your Moon sign could be either of these. Which feels more like you?',
-      action: Text(
-        'Not sure? Pick the one that sounds closer. You can change it later.',
-        textAlign: TextAlign.center,
-        style: SitaraType.body(13, color: SitaraColors.muted),
-      ),
+      question: 'Were you born closer to morning or night?',
+      hint: 'The Moon moved into a new sign on the day you were born. Even a rough guess helps.',
+      action: const SizedBox.shrink(),
       child: ListView(
         padding: EdgeInsets.zero,
         children: [
-          for (final s in options)
-            Padding(
-              padding: const EdgeInsets.only(bottom: 14),
-              child: InkWell(
-                borderRadius: BorderRadius.circular(20),
-                onTap: () => onPick(s),
-                child: Container(
-                  padding: const EdgeInsets.all(20),
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(20),
-                    border: Border.all(color: SitaraColors.paperDeep, width: 1.2),
-                  ),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Row(
-                        children: [
-                          Text('$s Moon', style: SitaraType.display(24)),
-                          const Spacer(),
-                          Text('\u2726', style: SitaraType.display(18, color: SitaraColors.gold)),
-                        ],
-                      ),
-                      if (traits?.moon[s] != null) ...[
-                        const SizedBox(height: 4),
-                        Text(traits!.moon[s]!.nickname, style: SitaraType.body(14, color: SitaraColors.dusk)),
-                        const SizedBox(height: 8),
-                        Text(traits!.moon[s]!.line, style: SitaraType.body(15)),
-                      ],
-                    ],
-                  ),
-                ),
-              ),
-            ),
+          option('Closer to morning', 'morning'),
+          option('Closer to night', 'night'),
+          option("I'm not sure", 'unsure'),
         ],
       ),
     );
