@@ -8,13 +8,13 @@
  "tone": "good",
  "start_flag": "maintain",
  "headline_area": "mind",
- "notification": "Read something that lifts you between 5:23 and 6:31pm.",
+ "notification": "Make the decision you have been weighing between 5:23 and 6:31pm.",
  "home": {
   "headline": "A clear-headed, hopeful day. Your best hour starts at 5:23pm.",
   "summary": "There is room today to get things done without forcing them. Today, you look for meaning, advice and a bigger picture.",
   "body": [
    "Most of today's energy goes to mind and mood. Your mind is clear and hopeful. A good day to plan or ask for advice.",
-   "If you only do one thing, read something that lifts you between 5:23 and 6:31pm. That hour is on your side."
+   "If you only do one thing, make the decision you have been weighing between 5:23 and 6:31pm. That hour is on your side."
   ],
   "area_lines": {
    "mind": {
@@ -47,7 +47,7 @@
    "best": {
     "start": "2026-12-07T17:23:05+05:30",
     "end": "2026-12-07T18:31:22+05:30",
-    "text": "Use it to read something that lifts you."
+    "text": "Use it to make the decision you have been weighing."
    },
    "avoid": {
     "start": "2026-12-07T08:19:27+05:30",

@@ -8,13 +8,13 @@
  "tone": "steady",
  "start_flag": "maintain",
  "headline_area": "love",
- "notification": "Give a little extra patience to the people closest to you between 8:22 and 9:19am.",
+ "notification": "Send the message you have been sitting on between 8:22 and 9:19am.",
  "home": {
   "headline": "An even, steady day. Your best hour starts at 8:22am.",
   "summary": "No big highs or lows today. A good day to finish small things. Today, you look for meaning, advice and a bigger picture.",
   "body": [
    "Most of today's energy goes to love and family, especially partners, deals and agreements. Small comments can land harder than meant. Listen first and keep plans at home simple.",
-   "If you only do one thing, give a little extra patience to the people closest to you between 8:22 and 9:19am. That hour is on your side."
+   "If you only do one thing, send the message you have been sitting on between 8:22 and 9:19am. That hour is on your side."
   ],
   "area_lines": {
    "mind": {
@@ -47,7 +47,7 @@
    "best": {
     "start": "2026-12-05T08:22:43+05:30",
     "end": "2026-12-05T09:19:33+05:30",
-    "text": "Use it to give a little extra patience to the people closest to you."
+    "text": "Use it to send the message you have been sitting on."
    },
    "avoid": {
     "start": "2026-12-05T09:19:33+05:30",
@@ -85,11 +85,6 @@
    },
    {
     "start": "2026-12-05T09:19:33+05:30",
-    "end": "2026-12-05T10:16:24+05:30",
-    "band": "steady"
-   },
-   {
-    "start": "2026-12-05T10:16:24+05:30",
     "end": "2026-12-05T11:13:14+05:30",
     "band": "careful"
    },

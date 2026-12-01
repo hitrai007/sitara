@@ -8,14 +8,14 @@
  "tone": "careful",
  "start_flag": "maintain",
  "headline_area": "work",
- "notification": "Tidy your list before adding to it between 12:09 and 1:06pm.",
+ "notification": "Ask for the thing you need at work between 12:09 and 1:06pm.",
  "home": {
   "headline": "Work needs patience today. Your best hour starts at 12:09pm.",
   "summary": "Today needs a little more patience than usual. Expect some things to take longer. Today, the Moon sits in its most tender spot for you, so energy and mood run lower.",
   "body": [
    "Most of today's energy goes to work, especially chores, competition and health routines. Work may move slower than you want. Finish what is already started instead of starting something new.",
    "Mind and mood needs care: expect to feel a bit more sensitive.",
-   "If you only do one thing, tidy your list before adding to it between 12:09 and 1:06pm. That hour is on your side."
+   "If you only do one thing, ask for the thing you need at work between 12:09 and 1:06pm. That hour is on your side."
   ],
   "area_lines": {
    "mind": {
@@ -48,7 +48,7 @@
    "best": {
     "start": "2026-12-04T12:09:40+05:30",
     "end": "2026-12-04T13:06:32+05:30",
-    "text": "Use it to tidy your list before adding to it."
+    "text": "Use it to ask for the thing you need at work."
    },
    "avoid": {
     "start": "2026-12-04T10:44:22+05:30",

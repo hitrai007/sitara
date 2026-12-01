@@ -8,13 +8,13 @@
  "tone": "steady",
  "start_flag": "begin",
  "headline_area": "money",
- "notification": "Settle a pending bill or claim between 8:26 and 9:06am.",
+ "notification": "Make a plan for something you want between 8:26 and 9:06am.",
  "home": {
   "headline": "An even, steady day. Your best hour starts at 8:26am.",
   "summary": "No big highs or lows today. A good day to finish small things. Today, you want comfort and home more than the outside world.",
   "body": [
    "Most of today's energy goes to money, especially savings, family and the way you speak. A good day for money matters: paying, planning or asking for what you are owed.",
-   "If you only do one thing, settle a pending bill or claim between 8:26 and 9:06am. That hour is on your side."
+   "If you only do one thing, make a plan for something you want between 8:26 and 9:06am. That hour is on your side."
   ],
   "area_lines": {
    "mind": {
@@ -47,7 +47,7 @@
    "best": {
     "start": "2026-12-01T08:26:08+00:00",
     "end": "2026-12-01T09:06:46+00:00",
-    "text": "Use it to settle a pending bill or claim."
+    "text": "Use it to make a plan for something you want."
    },
    "avoid": {
     "start": "2026-12-01T13:51:16+00:00",
@@ -96,7 +96,7 @@
    {
     "start": "2026-12-01T13:51:16+00:00",
     "end": "2026-12-01T15:12:33+00:00",
-    "band": "steady"
+    "band": "careful"
    },
    {
     "start": "2026-12-01T15:12:33+00:00",

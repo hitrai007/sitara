@@ -24,114 +24,99 @@ class SectionLabel extends StatelessWidget {
       Text(text.toUpperCase(), style: SitaraType.label(11, color: SitaraColors.muted));
 }
 
-/// The shape of the day, hour by hour across waking hours, with the best hour and the
-/// keep-clear window marked underneath. Shown on every day.
+/// Your day at a glance: one bar, three plain states. Green is a good time, amber is a time to go
+/// easy, and the rest is an ordinary time. Shown on every day.
+enum _Glance { good, ordinary, easy }
+
+_Glance _glanceOf(Band b) => switch (b) {
+      Band.strong || Band.good => _Glance.good,
+      Band.steady => _Glance.ordinary,
+      Band.careful || Band.rough => _Glance.easy,
+    };
+
+Color _glanceColor(_Glance g) => switch (g) {
+      _Glance.good => SitaraColors.strong,
+      _Glance.ordinary => SitaraColors.paperDeep,
+      _Glance.easy => SitaraColors.careful,
+    };
+
 class DayShape extends StatelessWidget {
-  const DayShape({super.key, required this.segments, this.best, this.avoid});
+  const DayShape({super.key, required this.segments});
   final List<Segment> segments;
-  final TimeWindow? best;
-  final TimeWindow? avoid;
 
   @override
   Widget build(BuildContext context) {
     if (segments.isEmpty) return const SizedBox.shrink();
-    final t0 = DateTime.parse(segments.first.window.start);
-    final t1 = DateTime.parse(segments.last.window.end);
-    final total = t1.difference(t0).inMinutes.clamp(1, 24 * 60).toDouble();
-    double frac(String iso) => (DateTime.parse(iso).difference(t0).inMinutes / total).clamp(0.0, 1.0);
-    final used = {for (final s in segments) s.band}.toList()..sort((a, b) => b.index.compareTo(a.index));
-
-    // Axis ticks: start, end, and the round hours in between every 4 hours.
-    final ticks = <String>[segments.first.window.start];
-    final startClock = LocalClock.fromIso(segments.first.window.start);
-    for (var h = (startClock.hour ~/ 4 + 1) * 4; h < 24; h += 4) {
-      final iso = '${segments.first.window.start.substring(0, 11)}${h.toString().padLeft(2, '0')}:00'
-          '${segments.first.window.start.substring(19)}';
-      if (frac(iso) > 0.08 && frac(iso) < 0.92) ticks.add(iso);
+    // Merge neighbours that read the same at a glance.
+    final runs = <(String, String, _Glance)>[];
+    for (final s in segments) {
+      final g = _glanceOf(s.band);
+      if (runs.isNotEmpty && runs.last.$3 == g) {
+        runs[runs.length - 1] = (runs.last.$1, s.window.end, g);
+      } else {
+        runs.add((s.window.start, s.window.end, g));
+      }
     }
-    ticks.add(segments.last.window.end);
+    int mins(String a, String b) => DateTime.parse(b).difference(DateTime.parse(a)).inMinutes.clamp(1, 24 * 60);
+    // Name only the three longest stretches of each kind, in time order, so the line stays readable.
+    List<String> top(_Glance g) {
+      final picked = [for (final r in runs) if (r.$3 == g) r]
+        ..sort((a, b) => mins(b.$1, b.$2).compareTo(mins(a.$1, a.$2)));
+      final kept = picked.take(3).toList()..sort((a, b) => a.$1.compareTo(b.$1));
+      return [for (final r in kept) formatSpan(r.$1, r.$2)];
+    }
+
+    final good = top(_Glance.good);
+    final easy = top(_Glance.easy);
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const SectionLabel('The shape of your day'),
+        const SectionLabel('Your day at a glance'),
         const SizedBox(height: 16),
-        LayoutBuilder(builder: (context, box) {
-          final w = box.maxWidth;
-          return SizedBox(
-            height: 64,
-            child: Stack(
-              clipBehavior: Clip.none,
-              children: [
-                // The bar.
-                Positioned(
-                  left: 0,
-                  right: 0,
-                  top: 0,
-                  height: 12,
-                  child: ClipRRect(
-                    borderRadius: BorderRadius.circular(6),
-                    child: Row(
-                      children: [
-                        for (final s in segments)
-                          Expanded(
-                            flex: DateTime.parse(s.window.end)
-                                .difference(DateTime.parse(s.window.start))
-                                .inMinutes
-                                .clamp(1, 24 * 60),
-                            child: Container(color: bandColor(s.band)),
-                          ),
-                      ],
-                    ),
-                  ),
-                ),
-                // Best hour and keep-clear markers under the bar.
-                if (best != null) _marker(w, frac(best!.start), frac(best!.end), SitaraColors.strong),
-                if (avoid != null) _marker(w, frac(avoid!.start), frac(avoid!.end), SitaraColors.careful),
-                // Axis labels.
-                for (final t in ticks)
-                  Positioned(
-                    left: (frac(t) * w - 18).clamp(0.0, w - 40),
-                    top: 30,
-                    child: Text(LocalClock.fromIso(t).format(),
-                        style: SitaraType.body(11.5, color: SitaraColors.muted, height: 1)),
-                  ),
-              ],
-            ),
-          );
-        }),
-        Wrap(
-          spacing: 14,
-          runSpacing: 6,
+        ClipRRect(
+          borderRadius: BorderRadius.circular(7),
+          child: Row(
+            children: [
+              for (final r in runs)
+                Expanded(flex: mins(r.$1, r.$2), child: Container(height: 14, color: _glanceColor(r.$3))),
+            ],
+          ),
+        ),
+        const SizedBox(height: 8),
+        Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            for (final b in used) _legend(bandColor(b), b.label),
-            if (best != null) _legend(SitaraColors.strong, 'Best hour', line: true),
-            if (avoid != null) _legend(SitaraColors.careful, 'Keep clear', line: true),
+            Text(LocalClock.fromIso(runs.first.$1).format(), style: SitaraType.body(12, color: SitaraColors.muted)),
+            Text(LocalClock.fromIso(runs.last.$2).format(), style: SitaraType.body(12, color: SitaraColors.muted)),
           ],
         ),
+        const SizedBox(height: 14),
+        if (good.isNotEmpty) _line(SitaraColors.strong, 'Good time', good),
+        if (easy.isNotEmpty) _line(SitaraColors.careful, 'Go easy', easy),
       ],
     );
   }
 
-  Widget _marker(double w, double a, double b, Color c) => Positioned(
-        left: a * w,
-        width: ((b - a) * w).clamp(3.0, w),
-        top: 17,
-        height: 3,
-        child: DecoratedBox(decoration: BoxDecoration(color: c, borderRadius: BorderRadius.circular(2))),
-      );
-
-  Widget _legend(Color c, String label, {bool line = false}) => Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Container(
-            width: line ? 12 : 8,
-            height: line ? 3 : 8,
-            decoration: BoxDecoration(color: c, borderRadius: BorderRadius.circular(line ? 2 : 4)),
-          ),
-          const SizedBox(width: 6),
-          Text(label, style: SitaraType.body(12, color: SitaraColors.muted, height: 1)),
-        ],
+  Widget _line(Color c, String label, List<String> spans) => Padding(
+        padding: const EdgeInsets.only(bottom: 8),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Container(
+              margin: const EdgeInsets.only(top: 6, right: 10),
+              width: 10,
+              height: 10,
+              decoration: BoxDecoration(color: c, borderRadius: BorderRadius.circular(3)),
+            ),
+            Expanded(
+              child: Text.rich(TextSpan(children: [
+                TextSpan(text: '$label  ', style: SitaraType.body(14.5, color: SitaraColors.ink, weight: FontWeight.w600)),
+                TextSpan(text: spans.join(', '), style: SitaraType.body(14.5)),
+              ])),
+            ),
+          ],
+        ),
       );
 }
 
@@ -193,6 +178,7 @@ class WindowsCard extends StatelessWidget {
       );
 }
 
+/// Areas split into what is going well and what needs care, plus the ordinary ones in one line.
 class AreaList extends StatelessWidget {
   const AreaList({super.key, required this.areas, required this.headlineArea});
   final List<AreaLine> areas;
@@ -200,45 +186,63 @@ class AreaList extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final good = [for (final a in areas) if (a.band == Band.good || a.band == Band.strong) a];
+    final care = [for (final a in areas) if (a.band == Band.careful || a.band == Band.rough) a];
+    final usual = [for (final a in areas) if (a.band == Band.steady) a];
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const SectionLabel('Across your day'),
-        const SizedBox(height: 8),
-        for (final a in areas)
-          Padding(
-            padding: const EdgeInsets.symmetric(vertical: 10),
-            child: Row(
-              children: [
-                Container(
-                  width: 8,
-                  height: 8,
-                  decoration: BoxDecoration(color: bandColor(a.band), shape: BoxShape.circle),
-                ),
-                const SizedBox(width: 14),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        areaLabel[a.area] ?? a.area,
-                        style: SitaraType.body(16,
-                            color: SitaraColors.ink,
-                            weight: a.area == headlineArea ? FontWeight.w600 : FontWeight.w400),
-                      ),
-                      if (a.detail.isNotEmpty)
-                        Text(a.detail, style: SitaraType.body(13, color: SitaraColors.muted, height: 1.4)),
-                    ],
-                  ),
-                ),
-                const SizedBox(width: 12),
-                Text(a.text, style: SitaraType.body(14.5, color: SitaraColors.inkSoft, weight: FontWeight.w500)),
-              ],
-            ),
+        if (good.isNotEmpty) ...[
+          const SectionLabel('Going well today'),
+          const SizedBox(height: 6),
+          for (final a in good) _row(a, SitaraColors.strong),
+          const SizedBox(height: 20),
+        ],
+        if (care.isNotEmpty) ...[
+          const SectionLabel('Take care with'),
+          const SizedBox(height: 6),
+          for (final a in care) _row(a, SitaraColors.careful),
+          const SizedBox(height: 20),
+        ],
+        if (usual.isNotEmpty) ...[
+          const SectionLabel('Business as usual'),
+          const SizedBox(height: 10),
+          Text(
+            usual.length == areas.length
+                ? 'Every part of your day looks steady. Nothing needs extra care.'
+                : '${usual.map((a) => areaLabel[a.area] ?? a.area).join(', ')}. Nothing unusual here today.',
+            style: SitaraType.body(15),
           ),
+        ],
       ],
     );
   }
+
+  Widget _row(AreaLine a, Color dot) => Padding(
+        padding: const EdgeInsets.symmetric(vertical: 10),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Container(
+              margin: const EdgeInsets.only(top: 8, right: 14),
+              width: 8,
+              height: 8,
+              decoration: BoxDecoration(color: dot, shape: BoxShape.circle),
+            ),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text('${areaLabel[a.area] ?? a.area}: ${a.text.toLowerCase()}',
+                      style: SitaraType.body(16,
+                          color: SitaraColors.ink, weight: a.area == headlineArea ? FontWeight.w600 : FontWeight.w500)),
+                  if (a.detail.isNotEmpty) Text(a.detail, style: SitaraType.body(14.5, height: 1.45)),
+                ],
+              ),
+            ),
+          ],
+        ),
+      );
 }
 
 /// "Why this" and "What you can do": subtle, expand in place (D23, D35).

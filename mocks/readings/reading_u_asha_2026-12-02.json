@@ -8,14 +8,14 @@
  "tone": "split",
  "start_flag": "maintain",
  "headline_area": "mind",
- "notification": "Write down what is on your mind between 9:18 and 10:15am.",
+ "notification": "Send the message that matters most today between 9:18 and 10:15am.",
  "home": {
   "headline": "Strong start, softer after 8:55am.",
   "summary": "The day changes partway through, so timing matters more than usual. Today, your attention goes to partners and the people you deal with.",
   "body": [
    "Until 8:55am you have real momentum. After that, things may feel slow or a bit off. Put the things that matter most in the morning.",
    "Most of today's energy goes to mind and mood. You may feel more sensitive or restless than usual. Give yourself quiet time and keep the noise low.",
-   "If you only do one thing, write down what is on your mind between 9:18 and 10:15am. It is the calmest hour you have today."
+   "If you only do one thing, send the message that matters most today between 9:18 and 10:15am. It is the calmest hour you have today."
   ],
   "area_lines": {
    "mind": {
@@ -48,7 +48,7 @@
    "best": {
     "start": "2026-12-02T09:18:08+05:30",
     "end": "2026-12-02T10:15:03+05:30",
-    "text": "Use it to write down what is on your mind."
+    "text": "Use it to send the message that matters most today."
    },
    "avoid": {
     "start": "2026-12-02T12:08:53+05:30",

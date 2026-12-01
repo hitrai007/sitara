@@ -8,14 +8,14 @@
  "tone": "split",
  "start_flag": "maintain",
  "headline_area": "health",
- "notification": "Rest for twenty minutes between 1:03 and 1:55pm.",
+ "notification": "Make the call you have been putting off between 1:03 and 1:55pm.",
  "home": {
   "headline": "Slow start, a little easier after 10:23am.",
   "summary": "The day changes partway through, so timing matters more than usual. Today, the Moon sits in its most tender spot for you, so energy and mood run lower.",
   "body": [
    "Until 10:23am your energy is low and small things can feel heavy. After that, things may feel slow or a bit off. Put the things that matter most in the later part of the day.",
    "Most of today's energy goes to health and energy. Your energy runs lower than usual. Plan fewer tasks and sleep a little earlier.",
-   "If you only do one thing, rest for twenty minutes between 1:03 and 1:55pm. It is the calmest hour you have today."
+   "If you only do one thing, make the call you have been putting off between 1:03 and 1:55pm. It is the calmest hour you have today."
   ],
   "area_lines": {
    "mind": {
@@ -48,7 +48,7 @@
    "best": {
     "start": "2026-12-04T13:03:06+05:30",
     "end": "2026-12-04T13:55:02+05:30",
-    "text": "Use it to rest for twenty minutes."
+    "text": "Use it to make the call you have been putting off."
    },
    "avoid": {
     "start": "2026-12-04T10:53:16+05:30",

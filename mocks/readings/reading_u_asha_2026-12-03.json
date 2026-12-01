@@ -8,7 +8,7 @@
  "tone": "split",
  "start_flag": "maintain",
  "headline_area": "work",
- "notification": "Tidy your list before adding to it between 2:59 and 3:56pm.",
+ "notification": "Send the message that matters most today between 2:59 and 3:56pm.",
  "home": {
   "headline": "Slow start, a little easier after 9:23am.",
   "summary": "The day changes partway through, so timing matters more than usual. Today, the Moon sits in its most tender spot for you, so energy and mood run lower.",
@@ -16,7 +16,7 @@
    "Until 9:23am your energy is low and small things can feel heavy. After that, things may feel slow or a bit off. Put the things that matter most in the later part of the day.",
    "Most of today's energy goes to work, especially chores, competition and health routines. Work may move slower than you want. Finish what is already started instead of starting something new.",
    "Health and energy needs care: do not overbook yourself.",
-   "If you only do one thing, tidy your list before adding to it between 2:59 and 3:56pm. It is the calmest hour you have today."
+   "If you only do one thing, send the message that matters most today between 2:59 and 3:56pm. It is the calmest hour you have today."
   ],
   "area_lines": {
    "mind": {
@@ -49,7 +49,7 @@
    "best": {
     "start": "2026-12-03T14:59:56+05:30",
     "end": "2026-12-03T15:56:49+05:30",
-    "text": "Use it to tidy your list before adding to it."
+    "text": "Use it to send the message that matters most today."
    },
    "avoid": {
     "start": "2026-12-03T13:34:36+05:30",
@@ -77,6 +77,16 @@
    },
    {
     "start": "2026-12-03T11:12:23+05:30",
+    "end": "2026-12-03T13:06:09+05:30",
+    "band": "steady"
+   },
+   {
+    "start": "2026-12-03T13:06:09+05:30",
+    "end": "2026-12-03T14:59:56+05:30",
+    "band": "careful"
+   },
+   {
+    "start": "2026-12-03T14:59:56+05:30",
     "end": "2026-12-03T16:53:43+05:30",
     "band": "steady"
    },

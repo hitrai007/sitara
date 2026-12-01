@@ -8,7 +8,7 @@
  "tone": "split",
  "start_flag": "maintain",
  "headline_area": "love",
- "notification": "Say the kind thing out loud between 4:53 and 5:50pm.",
+ "notification": "Make a plan for something you want between 4:53 and 5:50pm.",
  "home": {
   "headline": "Slow start, things click after 9am.",
   "summary": "The day changes partway through, so timing matters more than usual. Today, your attention goes to partners and the people you deal with.",
@@ -16,7 +16,7 @@
    "Until 9am the day feels even. After that, you have real momentum. Put the things that matter most in the later part of the day.",
    "Most of today's energy goes to love and family, especially romance, children and play. People close to you are warm and easy to reach. Make the plan or the call.",
    "Mind and mood is your strongest area today: your thinking is clear.",
-   "If you only do one thing, say the kind thing out loud between 4:53 and 5:50pm. That hour is on your side."
+   "If you only do one thing, make a plan for something you want between 4:53 and 5:50pm. That hour is on your side."
   ],
   "area_lines": {
    "mind": {
@@ -49,7 +49,7 @@
    "best": {
     "start": "2026-12-01T16:53:12+05:30",
     "end": "2026-12-01T17:50:08+05:30",
-    "text": "Use it to say the kind thing out loud."
+    "text": "Use it to make a plan for something you want."
    },
    "avoid": {
     "start": "2026-12-01T14:59:19+05:30",
@@ -87,13 +87,13 @@
    },
    {
     "start": "2026-12-01T10:14:37+05:30",
-    "end": "2026-12-01T15:56:16+05:30",
+    "end": "2026-12-01T14:59:19+05:30",
     "band": "good"
    },
    {
-    "start": "2026-12-01T15:56:16+05:30",
+    "start": "2026-12-01T14:59:19+05:30",
     "end": "2026-12-01T16:53:12+05:30",
-    "band": "steady"
+    "band": "careful"
    },
    {
     "start": "2026-12-01T16:53:12+05:30",

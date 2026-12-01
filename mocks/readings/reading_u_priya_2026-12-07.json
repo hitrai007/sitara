@@ -8,13 +8,13 @@
  "tone": "steady",
  "start_flag": "maintain",
  "headline_area": "health",
- "notification": "Move your body for twenty minutes between 9:34 and 10:22am.",
+ "notification": "Ask someone wiser for their view between 9:34 and 10:22am.",
  "home": {
   "headline": "An even day for Scorpio Moons. Best hour starts at 9:34am.",
   "summary": "For Scorpio Moons today, your feelings sit close to the surface, and that is a strength today. No big highs or lows today. A good day to finish small things.",
   "body": [
    "Most of today's energy goes to health and energy, especially your energy and how you come across. Your body has energy to spare. Good for exercise or starting a new routine.",
-   "If you only do one thing, move your body for twenty minutes between 9:34 and 10:22am. That hour is on your side."
+   "If you only do one thing, ask someone wiser for their view between 9:34 and 10:22am. That hour is on your side."
   ],
   "area_lines": {
    "mind": {
@@ -47,7 +47,7 @@
    "best": {
     "start": "2026-12-07T09:34:25-08:00",
     "end": "2026-12-07T10:22:37-08:00",
-    "text": "Use it to move your body for twenty minutes."
+    "text": "Use it to ask someone wiser for their view."
    },
    "avoid": {
     "start": "2026-12-07T08:22:06-08:00",
@@ -71,7 +71,7 @@
    {
     "start": "2026-12-07T07:58:00-08:00",
     "end": "2026-12-07T09:34:25-08:00",
-    "band": "steady"
+    "band": "careful"
    },
    {
     "start": "2026-12-07T09:34:25-08:00",

@@ -107,7 +107,7 @@ ACTIONS = {
                        "move your body for twenty minutes"],
     ("health", False): ["take a real break away from screens", "drink more water than usual",
                         "rest for twenty minutes"],
-    ("mind", True): ["ask someone wiser for their view", "read something that lifts you",
+    ("mind", True): ["ask someone wiser for their view", "make the decision you have been weighing",
                      "make a plan for something you want"],
     ("mind", False): ["write down what is on your mind", "take ten quiet minutes for yourself",
                       "keep the news and noise low"],
@@ -212,6 +212,9 @@ AREA_LINE = {  # area -> band -> (short label shown in the list, longer line)
              "steady": ("Balanced", "An even mood."), "careful": ("Easily unsettled", "Keep the noise low."),
              "rough": ("Feeling low", "Be kind to yourself today.")},
 }
+
+BEST_HOUR_FALLBACK = ["do the one task that matters most today", "make the call you have been putting off",
+                      "send the message that matters most today"]
 
 BAND_ORDER = ["rough", "careful", "steady", "good", "strong"]
 
@@ -366,7 +369,13 @@ def make(natal, daily, prev):
             best, best_score = h, sc
     rk = w.get("rahu_kaal") or {}
 
-    action = pick(ACTIONS[(headline_area, positive)], uid, date, headline_area)
+    # The best hour is for doing, never for resting (Hitesh, 1 Dec 2026). Use the day's strongest
+    # area if it is at least steady, otherwise the one task that matters most.
+    top_area = max(scores, key=scores.get)
+    if band(scores[top_area]) in ("steady", "good", "strong"):
+        action = pick(ACTIONS[(top_area, True)], uid, date, top_area)
+    else:
+        action = pick(BEST_HOUR_FALLBACK, uid, date)
     best_line = avoid_line = None
     if best:
         best_line = {"start": best["start"], "end": best["end"],
@@ -474,7 +483,10 @@ def make(natal, daily, prev):
             sc -= 0.5
         if any(overlaps(a, b, iso(x["start"]), iso(x["end"])) for x in blocked):
             sc -= 1.5
-        shape.append({"start": a.isoformat(), "end": b.isoformat(), "band": band(sc)})
+        bnd = band(sc)
+        if rk.get("start") and overlaps(a, b, iso(rk["start"]), iso(rk["end"])):
+            bnd = "careful" if bnd not in ("careful", "rough") else bnd  # the keep-clear window always reads as go easy
+        shape.append({"start": a.isoformat(), "end": b.isoformat(), "band": bnd})
     merged = []
     for sh in shape:
         if merged and merged[-1]["band"] == sh["band"]:

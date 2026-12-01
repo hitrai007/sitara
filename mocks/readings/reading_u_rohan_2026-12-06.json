@@ -8,14 +8,14 @@
  "tone": "split",
  "start_flag": "maintain",
  "headline_area": "love",
- "notification": "Listen a little longer before you answer between 7:52 and 8:31am.",
+ "notification": "Send the message you have been sitting on between 7:52 and 8:31am.",
  "home": {
   "headline": "Strong start, softer after 8:08am.",
   "summary": "The day changes partway through, so timing matters more than usual. Today, you have more courage than usual to start and follow through.",
   "body": [
    "Until 8:08am you have real momentum. After that, the day feels even. Put the things that matter most in the morning.",
    "Most of today's energy goes to love and family, especially home, family and comfort. Small comments can land harder than meant. Listen first and keep plans at home simple.",
-   "If you only do one thing, listen a little longer before you answer between 7:52 and 8:31am. That hour is on your side."
+   "If you only do one thing, send the message you have been sitting on between 7:52 and 8:31am. That hour is on your side."
   ],
   "area_lines": {
    "mind": {
@@ -48,7 +48,7 @@
    "best": {
     "start": "2026-12-06T07:52:05+00:00",
     "end": "2026-12-06T08:31:58+00:00",
-    "text": "Use it to listen a little longer before you answer."
+    "text": "Use it to send the message you have been sitting on."
    },
    "avoid": {
     "start": "2026-12-06T14:50:51+00:00",

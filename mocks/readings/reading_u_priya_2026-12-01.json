@@ -8,14 +8,14 @@
  "tone": "good",
  "start_flag": "begin",
  "headline_area": "work",
- "notification": "Start the task you keep pushing back between 7:53 and 8:41am.",
+ "notification": "Make a plan for something you want between 7:53 and 8:41am.",
  "home": {
   "headline": "A bright day for Scorpio Moons. Best hour starts at 7:53am.",
   "summary": "For Scorpio Moons today, your work and public side get the spotlight. There is room today to get things done without forcing them.",
   "body": [
    "Most of today's energy goes to work, especially your career and how you are seen. Effort pays off today, so tackle the task you have been putting off.",
    "Mind and mood is your strongest area today: your thinking is clear.",
-   "If you only do one thing, start the task you keep pushing back between 7:53 and 8:41am. That hour is on your side."
+   "If you only do one thing, make a plan for something you want between 7:53 and 8:41am. That hour is on your side."
   ],
   "area_lines": {
    "mind": {
@@ -48,7 +48,7 @@
    "best": {
     "start": "2026-12-01T07:53:07-08:00",
     "end": "2026-12-01T08:41:48-08:00",
-    "text": "Use it to start the task you keep pushing back."
+    "text": "Use it to make a plan for something you want."
    },
    "avoid": {
     "start": "2026-12-01T14:22:37-08:00",
@@ -96,11 +96,6 @@
    },
    {
     "start": "2026-12-01T14:22:37-08:00",
-    "end": "2026-12-01T15:11:19-08:00",
-    "band": "steady"
-   },
-   {
-    "start": "2026-12-01T15:11:19-08:00",
     "end": "2026-12-01T16:00:00-08:00",
     "band": "careful"
    },

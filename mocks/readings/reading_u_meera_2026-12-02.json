@@ -8,14 +8,14 @@
  "tone": "split",
  "start_flag": "maintain",
  "headline_area": "love",
- "notification": "Say the kind thing out loud between 2:46 and 3:38pm.",
+ "notification": "Make the decision you have been weighing between 2:46 and 3:38pm.",
  "home": {
   "headline": "Slow start, things click after 8:55am.",
   "summary": "The day changes partway through, so timing matters more than usual. Today, your attention goes to partners and the people you deal with.",
   "body": [
    "Until 8:55am the day feels even. After that, you have real momentum. Put the things that matter most in the later part of the day.",
    "Most of today's energy goes to love and family, especially home, family and comfort. People close to you are warm and easy to reach. Make the plan or the call.",
-   "If you only do one thing, say the kind thing out loud between 2:46 and 3:38pm. That hour is on your side."
+   "If you only do one thing, make the decision you have been weighing between 2:46 and 3:38pm. That hour is on your side."
   ],
   "area_lines": {
    "mind": {
@@ -48,7 +48,7 @@
    "best": {
     "start": "2026-12-02T14:46:32+05:30",
     "end": "2026-12-02T15:38:35+05:30",
-    "text": "Use it to say the kind thing out loud."
+    "text": "Use it to make the decision you have been weighing."
    },
    "avoid": {
     "start": "2026-12-02T12:10:23+05:30",
@@ -96,6 +96,16 @@
    },
    {
     "start": "2026-12-02T10:26:16+05:30",
+    "end": "2026-12-02T12:10:23+05:30",
+    "band": "steady"
+   },
+   {
+    "start": "2026-12-02T12:10:23+05:30",
+    "end": "2026-12-02T13:54:29+05:30",
+    "band": "careful"
+   },
+   {
+    "start": "2026-12-02T13:54:29+05:30",
     "end": "2026-12-02T14:46:32+05:30",
     "band": "steady"
    },

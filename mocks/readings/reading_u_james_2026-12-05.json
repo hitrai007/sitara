@@ -8,14 +8,14 @@
  "tone": "strong",
  "start_flag": "begin",
  "headline_area": "love",
- "notification": "Call someone you miss between 11:50am and 12:30pm.",
+ "notification": "Make a plan for something you want between 11:50am and 12:30pm.",
  "home": {
   "headline": "A day that carries you. Your best hour starts at 11:50am.",
   "summary": "Things you push on today are likely to move, and people meet you halfway. Today, you are sharp at clearing problems and beating a to-do list.",
   "body": [
    "Most of today's energy goes to love and family, especially home, family and comfort. People close to you are warm and easy to reach. Make the plan or the call.",
    "Mind and mood is your strongest area today: your thinking is clear.",
-   "If you only do one thing, call someone you miss between 11:50am and 12:30pm. That hour is on your side."
+   "If you only do one thing, make a plan for something you want between 11:50am and 12:30pm. That hour is on your side."
   ],
   "area_lines": {
    "mind": {
@@ -48,7 +48,7 @@
    "best": {
     "start": "2026-12-05T11:50:57+00:00",
     "end": "2026-12-05T12:30:58+00:00",
-    "text": "Use it to call someone you miss."
+    "text": "Use it to make a plan for something you want."
    },
    "avoid": {
     "start": "2026-12-05T09:50:53+00:00",
@@ -77,7 +77,7 @@
    {
     "start": "2026-12-05T09:50:53+00:00",
     "end": "2026-12-05T11:10:56+00:00",
-    "band": "steady"
+    "band": "careful"
    },
    {
     "start": "2026-12-05T11:10:56+00:00",

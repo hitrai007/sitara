@@ -8,7 +8,7 @@
  "tone": "split",
  "start_flag": "maintain",
  "headline_area": "love",
- "notification": "Give a little extra patience to the people closest to you between 8:42 and 9:34am.",
+ "notification": "Do the one task that matters most today between 8:42 and 9:34am.",
  "home": {
   "headline": "Strong start, softer after 9:23am.",
   "summary": "The day changes partway through, so timing matters more than usual. Today, the Moon sits in its most tender spot for you, so energy and mood run lower.",
@@ -16,7 +16,7 @@
    "Until 9:23am the day feels even. After that, your energy is low and small things can feel heavy. Put the things that matter most in the morning.",
    "Most of today's energy goes to love and family, especially romance, children and play. Small comments can land harder than meant. Listen first and keep plans at home simple.",
    "Mind and mood needs care: expect to feel a bit more sensitive.",
-   "If you only do one thing, give a little extra patience to the people closest to you between 8:42 and 9:34am. It is the calmest hour you have today."
+   "If you only do one thing, do the one task that matters most today between 8:42 and 9:34am. It is the calmest hour you have today."
   ],
   "area_lines": {
    "mind": {
@@ -49,7 +49,7 @@
    "best": {
     "start": "2026-12-03T08:42:48+05:30",
     "end": "2026-12-03T09:34:48+05:30",
-    "text": "Use it to give a little extra patience to the people closest to you."
+    "text": "Use it to do the one task that matters most today."
    },
    "avoid": {
     "start": "2026-12-03T13:28:45+05:30",

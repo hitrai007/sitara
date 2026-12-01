@@ -8,13 +8,13 @@
  "tone": "steady",
  "start_flag": "maintain",
  "headline_area": "love",
- "notification": "Call someone you miss between 7:52 and 8:31am.",
+ "notification": "Make the decision you have been weighing between 7:52 and 8:31am.",
  "home": {
   "headline": "An even, steady day. Your best hour starts at 7:52am.",
   "summary": "No big highs or lows today. A good day to finish small things. Today, you are sharp at clearing problems and beating a to-do list.",
   "body": [
    "Most of today's energy goes to love and family, especially home, family and comfort. People close to you are warm and easy to reach. Make the plan or the call.",
-   "If you only do one thing, call someone you miss between 7:52 and 8:31am. That hour is on your side."
+   "If you only do one thing, make the decision you have been weighing between 7:52 and 8:31am. That hour is on your side."
   ],
   "area_lines": {
    "mind": {
@@ -47,7 +47,7 @@
    "best": {
     "start": "2026-12-06T07:52:05+00:00",
     "end": "2026-12-06T08:31:58+00:00",
-    "text": "Use it to call someone you miss."
+    "text": "Use it to make the decision you have been weighing."
    },
    "avoid": {
     "start": "2026-12-06T14:50:51+00:00",
@@ -95,11 +95,11 @@
    },
    {
     "start": "2026-12-06T12:31:16+00:00",
-    "end": "2026-12-06T15:10:47+00:00",
+    "end": "2026-12-06T14:30:54+00:00",
     "band": "steady"
    },
    {
-    "start": "2026-12-06T15:10:47+00:00",
+    "start": "2026-12-06T14:30:54+00:00",
     "end": "2026-12-06T15:50:40+00:00",
     "band": "careful"
    },

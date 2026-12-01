@@ -8,13 +8,13 @@
  "tone": "steady",
  "start_flag": "maintain",
  "headline_area": "work",
- "notification": "Tidy your list before adding to it between 10:28 and 11:20am.",
+ "notification": "Ask for the thing you need at work between 10:28 and 11:20am.",
  "home": {
   "headline": "An even, steady day. Your best hour starts at 10:28am.",
   "summary": "No big highs or lows today. A good day to finish small things. Today, you look for meaning, advice and a bigger picture.",
   "body": [
    "Most of today's energy goes to work, especially chores, competition and health routines. Work may move slower than you want. Finish what is already started instead of starting something new.",
-   "If you only do one thing, tidy your list before adding to it between 10:28 and 11:20am. That hour is on your side."
+   "If you only do one thing, ask for the thing you need at work between 10:28 and 11:20am. That hour is on your side."
   ],
   "area_lines": {
    "mind": {
@@ -47,7 +47,7 @@
    "best": {
     "start": "2026-12-06T10:28:21+05:30",
     "end": "2026-12-06T11:20:11+05:30",
-    "text": "Use it to tidy your list before adding to it."
+    "text": "Use it to ask for the thing you need at work."
    },
    "avoid": {
     "start": "2026-12-06T16:05:13+05:30",

@@ -215,7 +215,7 @@ class _ReadingView extends StatelessWidget {
                   ),
                 const SizedBox(height: 20),
                 if (daily.hasWindows && reading.dayShape.isNotEmpty) ...[
-                  DayShape(segments: reading.dayShape, best: reading.best?.window, avoid: reading.avoid?.window),
+                  DayShape(segments: reading.dayShape),
                   const SizedBox(height: 32),
                 ],
                 WindowsCard(
@@ -248,15 +248,15 @@ class _ReadingView extends StatelessWidget {
                 const SizedBox(height: 12),
                 FakeDoorTile(
                   id: 'muhurat',
-                  title: 'Find your perfect moment',
-                  subtitle: 'The best day and hour for your next big step',
+                  title: 'When is your lucky day?',
+                  subtitle: 'Find the best day for a big step, like a move, a new job or a wedding',
                   onTap: onFakeDoor,
                 ),
                 const SizedBox(height: 10),
                 FakeDoorTile(
                   id: 'compatibility',
-                  title: 'Who are you truly in sync with?',
-                  subtitle: 'See how your Moon meets theirs, in love, work and friendship',
+                  title: 'Are you two meant to be?',
+                  subtitle: 'See how your stars and theirs fit together',
                   onTap: onFakeDoor,
                 ),
                 if (!p.timeKnown) ...[

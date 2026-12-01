@@ -8,14 +8,14 @@
  "tone": "careful",
  "start_flag": "maintain",
  "headline_area": "money",
- "notification": "Check one bill before you pay it between 11:10 and 11:58am.",
+ "notification": "Do the one task that matters most today between 11:10 and 11:58am.",
  "home": {
   "headline": "A slower day for Scorpio Moons. Best hour starts at 11:10am.",
   "summary": "For Scorpio Moons today, you need rest and quiet, and spending comes more easily. Today needs a little more patience than usual. Expect some things to take longer.",
   "body": [
    "Most of today's energy goes to money, especially expenses, rest and closing loops. Spending comes easily today. Wait a day before any big purchase.",
    "Mind and mood needs care: expect to feel a bit more sensitive.",
-   "If you only do one thing, check one bill before you pay it between 11:10 and 11:58am. It is the calmest hour you have today."
+   "If you only do one thing, do the one task that matters most today between 11:10 and 11:58am. It is the calmest hour you have today."
   ],
   "area_lines": {
    "mind": {
@@ -48,7 +48,7 @@
    "best": {
     "start": "2026-12-06T11:10:19-08:00",
     "end": "2026-12-06T11:58:36-08:00",
-    "text": "Use it to check one bill before you pay it."
+    "text": "Use it to do the one task that matters most today."
    },
    "avoid": {
     "start": "2026-12-06T15:35:51-08:00",

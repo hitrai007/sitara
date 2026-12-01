@@ -8,13 +8,13 @@
  "tone": "steady",
  "start_flag": "maintain",
  "headline_area": "work",
- "notification": "Ask for the thing you need at work between 3:11 and 3:52pm.",
+ "notification": "Make the decision you have been weighing between 3:11 and 3:52pm.",
  "home": {
   "headline": "An even, steady day. Your best hour starts at 3:11pm.",
   "summary": "No big highs or lows today. A good day to finish small things. Today, your mind turns to money, food and family.",
   "body": [
    "Most of today's energy goes to work, especially messages, outreach and short trips. Effort pays off today, so tackle the task you have been putting off.",
-   "If you only do one thing, ask for the thing you need at work between 3:11 and 3:52pm. That hour is on your side."
+   "If you only do one thing, make the decision you have been weighing between 3:11 and 3:52pm. That hour is on your side."
   ],
   "area_lines": {
    "mind": {
@@ -47,7 +47,7 @@
    "best": {
     "start": "2026-12-03T15:11:42+00:00",
     "end": "2026-12-03T15:52:01+00:00",
-    "text": "Use it to ask for the thing you need at work."
+    "text": "Use it to make the decision you have been weighing."
    },
    "avoid": {
     "start": "2026-12-03T12:50:36+00:00",
@@ -85,6 +85,16 @@
    },
    {
     "start": "2026-12-03T10:29:29+00:00",
+    "end": "2026-12-03T12:30:26+00:00",
+    "band": "steady"
+   },
+   {
+    "start": "2026-12-03T12:30:26+00:00",
+    "end": "2026-12-03T13:51:04+00:00",
+    "band": "careful"
+   },
+   {
+    "start": "2026-12-03T13:51:04+00:00",
     "end": "2026-12-03T15:11:42+00:00",
     "band": "steady"
    },
