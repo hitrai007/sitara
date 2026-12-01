@@ -10,33 +10,38 @@
  "headline_area": "work",
  "notification": "Send the message you have been sitting on between 3:11 and 3:52pm.",
  "home": {
-  "headline": "An even, steady day.",
-  "summary": "Nothing loud is coming today, which is its own kind of gift. Small, finished things count. With the Moon where it is for you, your heart leads, which is lovely for play and less good for big bets.",
+  "headline": "An even, steady day. Your best hour starts at 3:11pm.",
+  "summary": "No big highs or lows today. A good day to finish small things. Today, your heart leads, which is lovely for play and less good for big bets.",
   "body": [
-   "The day lands most on work, especially messages, outreach and short trips. It is a good moment to act on it.",
-   "Money looks the brightest today, while work wants a softer touch. Lean on the first, go easy on the second.",
+   "Most of today's energy goes to work, especially messages, outreach and short trips. Effort pays off today, so tackle the task you have been putting off.",
+   "Money is your strongest area today: a good time for money decisions.",
    "If you only do one thing, send the message you have been sitting on between 3:11 and 3:52pm. That hour is on your side."
   ],
   "area_lines": {
    "mind": {
     "band": "steady",
-    "text": "Even, nothing to push."
+    "text": "Balanced",
+    "detail": "An even mood."
    },
    "health": {
     "band": "steady",
-    "text": "Even, nothing to push."
+    "text": "Normal",
+    "detail": "Your usual energy."
    },
    "work": {
     "band": "steady",
-    "text": "Even, nothing to push."
+    "text": "Routine day",
+    "detail": "Keep to your usual pace."
    },
    "money": {
     "band": "good",
-    "text": "Open and easy."
+    "text": "Good for money talks",
+    "detail": "Plans and payments go smoothly."
    },
    "love": {
     "band": "steady",
-    "text": "Even, nothing to push."
+    "text": "Calm",
+    "detail": "Nothing unusual at home."
    }
   },
   "window_lines": {
@@ -54,6 +59,68 @@
   "segments": [
    {
     "start": "2026-12-03T06:00:00+00:00",
+    "end": "2026-12-03T23:00:00+00:00",
+    "band": "steady"
+   }
+  ],
+  "day_shape": [
+   {
+    "start": "2026-12-03T07:48:13+00:00",
+    "end": "2026-12-03T09:08:51+00:00",
+    "band": "steady"
+   },
+   {
+    "start": "2026-12-03T09:08:51+00:00",
+    "end": "2026-12-03T09:49:10+00:00",
+    "band": "good"
+   },
+   {
+    "start": "2026-12-03T09:49:10+00:00",
+    "end": "2026-12-03T10:29:29+00:00",
+    "band": "careful"
+   },
+   {
+    "start": "2026-12-03T10:29:29+00:00",
+    "end": "2026-12-03T11:09:48+00:00",
+    "band": "steady"
+   },
+   {
+    "start": "2026-12-03T11:09:48+00:00",
+    "end": "2026-12-03T12:30:26+00:00",
+    "band": "good"
+   },
+   {
+    "start": "2026-12-03T12:30:26+00:00",
+    "end": "2026-12-03T13:51:04+00:00",
+    "band": "steady"
+   },
+   {
+    "start": "2026-12-03T13:51:04+00:00",
+    "end": "2026-12-03T14:31:23+00:00",
+    "band": "good"
+   },
+   {
+    "start": "2026-12-03T14:31:23+00:00",
+    "end": "2026-12-03T15:11:42+00:00",
+    "band": "steady"
+   },
+   {
+    "start": "2026-12-03T15:11:42+00:00",
+    "end": "2026-12-03T18:31:36+00:00",
+    "band": "good"
+   },
+   {
+    "start": "2026-12-03T18:31:36+00:00",
+    "end": "2026-12-03T21:11:12+00:00",
+    "band": "steady"
+   },
+   {
+    "start": "2026-12-03T21:11:12+00:00",
+    "end": "2026-12-03T22:30:59+00:00",
+    "band": "good"
+   },
+   {
+    "start": "2026-12-03T22:30:59+00:00",
     "end": "2026-12-03T23:00:00+00:00",
     "band": "steady"
    }

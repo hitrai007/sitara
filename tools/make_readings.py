@@ -48,7 +48,7 @@ CHANDRA_PLAIN = {
     5: "your heart leads, which is lovely for play and less good for big bets",
     6: "you are sharp at clearing problems and beating a to-do list",
     7: "your attention goes to partners and the people you deal with",
-    8: "this is the Moon's most tender spot for you, so energy and mood run lower",
+    8: "the Moon sits in its most tender spot for you, so energy and mood run lower",
     9: "you look for meaning, advice and a bigger picture",
     10: "your work and public side get the spotlight",
     11: "wishes, gains and friends come together",
@@ -105,8 +105,8 @@ ACTIONS = {
                       "give a little extra patience to the people closest to you"],
     ("health", True): ["take a long walk in daylight", "start the routine you keep meaning to try",
                        "move your body for twenty minutes"],
-    ("health", False): ["go to bed a little earlier", "drink more water than usual",
-                        "keep your evening slow and light"],
+    ("health", False): ["take a real break away from screens", "drink more water than usual",
+                        "rest for twenty minutes"],
     ("mind", True): ["ask someone wiser for their view", "read something that lifts you",
                      "make a plan for something you want"],
     ("mind", False): ["write down what is on your mind", "take ten quiet minutes for yourself",
@@ -165,6 +165,52 @@ REMEDIES = {  # planet -> list of (kind, title, text, why)
     "Ketu": [("habit", "Sit quietly for five minutes",
               "No goal, no app. Just sit and notice your breath.",
               "Ketu is the inner world, and stillness is its remedy.")],
+}
+
+
+SPLIT_FEEL = {
+    "strong": "you have real momentum", "good": "things flow easily",
+    "steady": "the day feels even", "careful": "things may feel slow or a bit off",
+    "rough": "your energy is low and small things can feel heavy",
+}
+AREA_GUIDE = {  # (area, positive) -> what it means and what to do, in plain words
+    ("work", True): "Effort pays off today, so tackle the task you have been putting off.",
+    ("work", False): "Work may move slower than you want. Finish what is already started instead of starting something new.",
+    ("money", True): "A good day for money matters: paying, planning or asking for what you are owed.",
+    ("money", False): "Spending comes easily today. Wait a day before any big purchase.",
+    ("love", True): "People close to you are warm and easy to reach. Make the plan or the call.",
+    ("love", False): "Small comments can land harder than meant. Listen first and keep plans at home simple.",
+    ("health", True): "Your body has energy to spare. Good for exercise or starting a new routine.",
+    ("health", False): "Your energy runs lower than usual. Plan fewer tasks and sleep a little earlier.",
+    ("mind", True): "Your mind is clear and hopeful. A good day to plan or ask for advice.",
+    ("mind", False): "You may feel more sensitive or restless than usual. Give yourself quiet time and keep the noise low.",
+}
+AREA_STRONG = {
+    "work": "a good time to push on something that matters", "money": "a good time for money decisions",
+    "love": "a good time to reach out to someone", "health": "your body is ready to move",
+    "mind": "your thinking is clear",
+}
+AREA_WEAK = {
+    "work": "keep work to what is already on your plate", "money": "hold off on big spends",
+    "love": "be a little more patient with people close to you", "health": "do not overbook yourself",
+    "mind": "expect to feel a bit more sensitive",
+}
+AREA_LINE = {  # area -> band -> (short label shown in the list, longer line)
+    "work": {"strong": ("Push ahead", "Effort turns into results."), "good": ("Good progress", "Things move without forcing."),
+             "steady": ("Routine day", "Keep to your usual pace."), "careful": ("Go slow", "Expect delays, finish what you started."),
+             "rough": ("Do the essentials", "Keep work to the minimum.")},
+    "money": {"strong": ("Good for deals", "Ask, negotiate, settle."), "good": ("Good for money talks", "Plans and payments go smoothly."),
+              "steady": ("Nothing major", "A normal money day."), "careful": ("Hold big spends", "Wait a day before buying."),
+              "rough": ("Avoid big spends", "Keep money moves small.")},
+    "love": {"strong": ("Warm and close", "People are easy to reach."), "good": ("Easy to connect", "A good day to make plans."),
+             "steady": ("Calm", "Nothing unusual at home."), "careful": ("Be patient", "Small things may sting more."),
+             "rough": ("Give space", "Keep conversations light.")},
+    "health": {"strong": ("High energy", "A good day to exercise."), "good": ("Good energy", "You can do a bit more."),
+               "steady": ("Normal", "Your usual energy."), "careful": ("Rest more", "Energy dips, pace yourself."),
+               "rough": ("Low energy", "Rest is the priority.")},
+    "mind": {"strong": ("Clear and upbeat", "Good for big thinking."), "good": ("Positive", "Your mood is light."),
+             "steady": ("Balanced", "An even mood."), "careful": ("Easily unsettled", "Keep the noise low."),
+             "rough": ("Feeling low", "Be kind to yourself today.")},
 }
 
 BAND_ORDER = ["rough", "careful", "steady", "good", "strong"]
@@ -329,66 +375,76 @@ def make(natal, daily, prev):
         avoid_line = {"start": rk["start"], "end": rk["end"],
                       "text": "Keep this window free of fresh starts and big decisions."}
 
-    # Copy
+    # Copy. Plain first: every sentence says what will happen and what to do about it.
     area = AREA_NAME[headline_area]
-    first_day = prev is None
-    lead = ""  # the greeting above the headline carries the name (D38)
+    best_at = clock(best["start"]) if best else None
     if not known:
         moon_label = f"{natal_moon} Moons"
-        if tone in ("good", "strong"):
-            headline = f"A bright day for {moon_label}."
-        elif tone in ("careful", "rough"):
-            headline = f"A gentle, go-slow day for {moon_label}."
-        else:
-            headline = f"An even day for {moon_label}."
-        headline = lead + headline[0].lower() + headline[1:] if lead else headline
+        headline = {
+            "strong": f"A bright day for {moon_label}.", "good": f"A bright day for {moon_label}.",
+            "careful": f"A slower day for {moon_label}.", "rough": f"A slower day for {moon_label}.",
+        }.get(tone, f"An even day for {moon_label}.") + (f" Best hour starts at {best_at}." if best_at else "")
     elif tone == "split":
         early_better = before["v"] > after["v"]
         turn = clock(after["start"])
-        headline = (f"{lead}strong start, softer after {turn}." if early_better
-                    else f"{lead}slow start, things click after {turn}.")
+        if early_better:
+            headline = f"Strong start, softer after {turn}."
+        elif band(after["v"]) in ("good", "strong"):
+            headline = f"Slow start, things click after {turn}."
+        else:
+            headline = f"Slow start, a little easier after {turn}."
     else:
+        # Hitesh, 1 Dec 2026: an exact time in the headline is the hook. Use the best hour.
+        hook = f" Your best hour starts at {best_at}." if best_at else ""
+        good_line = {"work": "A good day to get things done.", "money": "A good day for money matters.",
+                     "love": "A warm day for the people you love.", "health": "A day with energy to spare.",
+                     "mind": "A clear-headed, hopeful day."}
+        careful_line = {"work": "Work needs patience today.", "money": "Hold off on big spends today.",
+                        "love": "Go gently with the people close to you.", "health": "Your energy dips today.",
+                        "mind": "A more sensitive day than usual."}
         headline = {
-            "strong": f"{lead}a day that carries you.",
-            "good": f"{lead}a good day for {area}.",
-            "steady": f"{lead}an even, steady day.",
-            "careful": f"{lead}go gently with {area} today.",
-            "rough": f"{lead}a low-battery day. Protect your energy.",
-        }[tone]
-    headline = headline[0].upper() + headline[1:]
+            "strong": "A day that carries you.",
+            "good": good_line[headline_area],
+            "steady": "An even, steady day.",
+            "careful": careful_line[headline_area],
+            "rough": "A low-energy day. Pace yourself.",
+        }[tone] + hook
 
     if best:
         notification = f"{action[0].upper() + action[1:]} {between(best['start'], best['end'])}."
     else:
-        notification = f"{area.capitalize()} looks {band(scores[headline_area])} today."
+        notification = f"{AREA_LINE[headline_area][band(scores[headline_area])][0]} today."
     if len(notification) > 90:
         notification = notification[:87].rsplit(" ", 1)[0] + "..."
 
     feel = {
-        "strong": "Today has a tailwind. Things you push on are likely to move, and people meet you halfway.",
-        "good": "Today leans kind. There is room to get things done without forcing them.",
-        "steady": "Nothing loud is coming today, which is its own kind of gift. Small, finished things count.",
-        "careful": "Today asks for a little more care than usual. It is not a bad day, just one to take slowly.",
-        "rough": "Your battery may run low today, and that is okay. Do less, and do it kindly.",
-        "split": "Today has two moods, and knowing when it turns helps you use both.",
+        "strong": "Things you push on today are likely to move, and people meet you halfway.",
+        "good": "There is room today to get things done without forcing them.",
+        "steady": "No big highs or lows today. A good day to finish small things.",
+        "careful": "Today needs a little more patience than usual. Expect some things to take longer.",
+        "rough": "Your energy may run low today. Plan less and leave space to rest.",
+        "split": "The day changes partway through, so timing matters more than usual.",
     }[tone]
     if not known:
-        summary = (f"For {natal_moon} Moons, {CHANDRA_PLAIN[house]}. {feel}")
+        summary = f"For {natal_moon} Moons today, {CHANDRA_PLAIN[house]}. {feel}"
     else:
-        summary = f"{feel} With the Moon where it is for you, {CHANDRA_PLAIN[segs[0]['house']]}."
+        summary = f"{feel} Today, {CHANDRA_PLAIN[segs[0]['house']]}."
     body = []
     if split:
-        a_band, b_band = band(before["v"]), band(after["v"])
-        body.append(f"Until {clock(after['start'])} the day feels {a_band}. After that it turns {b_band}. "
-                    f"If you can, save what matters for the {'earlier' if before['v'] > after['v'] else 'later'} part.")
+        before_txt, after_txt = SPLIT_FEEL[band(before["v"])], SPLIT_FEEL[band(after["v"])]
+        body.append(f"Until {clock(after['start'])} {before_txt}. After that, {after_txt}. "
+                    f"Put the things that matter most in the {'morning' if before['v'] > after['v'] else 'later part of the day'}.")
     best_area = max(scores, key=scores.get)
     low_area = min(scores, key=scores.get)
     focus = f"{area}, especially {topic_flavour}" if headline_area == topic_area else area
-    body.append(f"The day lands most on {focus}. "
-                + ("It is a good moment to act on it." if positive else "Keep things simple there and you will be fine."))
-    if best_area != low_area:
-        body.append(f"{AREA_NAME[best_area].capitalize()} looks the brightest today, while "
-                    f"{AREA_NAME[low_area]} wants a softer touch. Lean on the first, go easy on the second.")
+    body.append(f"Most of today's energy goes to {focus}. {AREA_GUIDE[(headline_area, positive)]}")
+    contrast = []
+    if band(scores[best_area]) in ("good", "strong") and best_area != headline_area:
+        contrast.append(f"{AREA_NAME[best_area].capitalize()} is your strongest area today: {AREA_STRONG[best_area]}.")
+    if band(scores[low_area]) in ("careful", "rough") and low_area != headline_area:
+        contrast.append(f"{AREA_NAME[low_area].capitalize()} needs care: {AREA_WEAK[low_area]}.")
+    if contrast:
+        body.append(" ".join(contrast))
     if best_line:
         body.append(f"If you only do one thing, {action} {between(best['start'], best['end'])}. "
                     + ("That hour is on your side." if best_score > 0 else "It is the calmest hour you have today."))
@@ -396,13 +452,35 @@ def make(natal, daily, prev):
         body.append("There is no clear standout hour today, so move at your own pace.")
 
     area_lines = {}
-    for a, s in scores.items():
-        bnd = band(s)
-        txt = {
-            "strong": "Wind at your back.", "good": "Open and easy.", "steady": "Even, nothing to push.",
-            "careful": "Go gently here.", "rough": "Protect this today.",
-        }[bnd]
-        area_lines[a] = {"band": bnd, "text": txt}
+    for a, sc in scores.items():
+        bnd = band(sc)
+        area_lines[a] = {"band": bnd, "text": AREA_LINE[a][bnd][0], "detail": AREA_LINE[a][bnd][1]}
+
+    # Day shape: hour by hour across waking hours (Hitesh, 1 Dec 2026: on every day, more granular).
+    shape = []
+    for h in w.get("hora", []):
+        a, b = iso(h["start"]), iso(h["end"])
+        if b <= day_start or a >= day_end:
+            continue
+        a, b = max(a, day_start), min(b, day_end)
+        seg_v = next((sg["v"] for sg in segs if iso(sg["start"]) <= a < iso(sg["end"])), v_day)
+        lord = h["lord"]
+        sc = seg_v * 0.6
+        sc += 1 if lord in FRIENDS.get(ref_lord, set()) or lord == ref_lord else 0
+        sc -= 1 if lord in ENEMIES.get(ref_lord, set()) else 0
+        if any(c["quality"] == "good" and overlaps(a, b, iso(c["start"]), iso(c["end"])) for c in w.get("choghadiya", [])):
+            sc += 0.75
+        if any(c["quality"] == "bad" and overlaps(a, b, iso(c["start"]), iso(c["end"])) for c in w.get("choghadiya", [])):
+            sc -= 0.5
+        if any(overlaps(a, b, iso(x["start"]), iso(x["end"])) for x in blocked):
+            sc -= 1.5
+        shape.append({"start": a.isoformat(), "end": b.isoformat(), "band": band(sc)})
+    merged = []
+    for sh in shape:
+        if merged and merged[-1]["band"] == sh["band"]:
+            merged[-1]["end"] = sh["end"]
+        else:
+            merged.append(dict(sh))
 
     # Why: top drivers, plain and causal
     why = []
@@ -466,6 +544,7 @@ def make(natal, daily, prev):
             "area_lines": area_lines,
             "window_lines": {"best": best_line, "avoid": avoid_line},
             "segments": [{"start": s["start"], "end": s["end"], "band": band(s["v"])} for s in segs],
+            "day_shape": merged,
             "why": why,
             "remedies": remedies,
             "remedy_callback": callback,

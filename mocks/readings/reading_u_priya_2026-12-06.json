@@ -10,33 +10,38 @@
  "headline_area": "money",
  "notification": "Check one bill before you pay it between 11:10 and 11:58am.",
  "home": {
-  "headline": "A gentle, go-slow day for Scorpio Moons.",
-  "summary": "For Scorpio Moons, you need rest and quiet, and spending comes more easily. Today asks for a little more care than usual. It is not a bad day, just one to take slowly.",
+  "headline": "A slower day for Scorpio Moons. Best hour starts at 11:10am.",
+  "summary": "For Scorpio Moons today, you need rest and quiet, and spending comes more easily. Today needs a little more patience than usual. Expect some things to take longer.",
   "body": [
-   "The day lands most on money, especially expenses, rest and closing loops. Keep things simple there and you will be fine.",
-   "Work looks the brightest today, while mind and mood wants a softer touch. Lean on the first, go easy on the second.",
+   "Most of today's energy goes to money, especially expenses, rest and closing loops. Spending comes easily today. Wait a day before any big purchase.",
+   "Mind and mood needs care: expect to feel a bit more sensitive.",
    "If you only do one thing, check one bill before you pay it between 11:10 and 11:58am. It is the calmest hour you have today."
   ],
   "area_lines": {
    "mind": {
     "band": "careful",
-    "text": "Go gently here."
+    "text": "Easily unsettled",
+    "detail": "Keep the noise low."
    },
    "health": {
     "band": "careful",
-    "text": "Go gently here."
+    "text": "Rest more",
+    "detail": "Energy dips, pace yourself."
    },
    "work": {
     "band": "careful",
-    "text": "Go gently here."
+    "text": "Go slow",
+    "detail": "Expect delays, finish what you started."
    },
    "money": {
     "band": "careful",
-    "text": "Go gently here."
+    "text": "Hold big spends",
+    "detail": "Wait a day before buying."
    },
    "love": {
     "band": "careful",
-    "text": "Go gently here."
+    "text": "Be patient",
+    "detail": "Small things may sting more."
    }
   },
   "window_lines": {
@@ -56,6 +61,63 @@
     "start": "2026-12-06T06:00:00-08:00",
     "end": "2026-12-06T23:00:00-08:00",
     "band": "careful"
+   }
+  ],
+  "day_shape": [
+   {
+    "start": "2026-12-06T07:08:56-08:00",
+    "end": "2026-12-06T07:57:13-08:00",
+    "band": "steady"
+   },
+   {
+    "start": "2026-12-06T07:57:13-08:00",
+    "end": "2026-12-06T09:33:46-08:00",
+    "band": "careful"
+   },
+   {
+    "start": "2026-12-06T09:33:46-08:00",
+    "end": "2026-12-06T11:58:36-08:00",
+    "band": "steady"
+   },
+   {
+    "start": "2026-12-06T11:58:36-08:00",
+    "end": "2026-12-06T13:35:09-08:00",
+    "band": "careful"
+   },
+   {
+    "start": "2026-12-06T13:35:09-08:00",
+    "end": "2026-12-06T14:23:26-08:00",
+    "band": "steady"
+   },
+   {
+    "start": "2026-12-06T14:23:26-08:00",
+    "end": "2026-12-06T15:11:43-08:00",
+    "band": "rough"
+   },
+   {
+    "start": "2026-12-06T15:11:43-08:00",
+    "end": "2026-12-06T16:00:00-08:00",
+    "band": "careful"
+   },
+   {
+    "start": "2026-12-06T16:00:00-08:00",
+    "end": "2026-12-06T16:48:16-08:00",
+    "band": "rough"
+   },
+   {
+    "start": "2026-12-06T16:48:16-08:00",
+    "end": "2026-12-06T20:23:39-08:00",
+    "band": "steady"
+   },
+   {
+    "start": "2026-12-06T20:23:39-08:00",
+    "end": "2026-12-06T22:47:14-08:00",
+    "band": "careful"
+   },
+   {
+    "start": "2026-12-06T22:47:14-08:00",
+    "end": "2026-12-06T23:00:00-08:00",
+    "band": "steady"
    }
   ],
   "why": [

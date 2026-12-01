@@ -66,8 +66,7 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
-  void _openFakeDoor(String id, String title, String price) =>
-      showFakeDoorSheet(context, id: id, title: title, price: price);
+  void _openFakeDoor(String id, String title) => showFakeDoorSheet(context, id: id, title: title);
 
   @override
   Widget build(BuildContext context) {
@@ -151,7 +150,7 @@ class _ReadingView extends StatelessWidget {
   final NatalChart natal;
   final ProfileController profile;
   final double cueOpacity;
-  final void Function(String id, String title, String price) onFakeDoor;
+  final void Function(String id, String title) onFakeDoor;
 
   @override
   Widget build(BuildContext context) {
@@ -215,8 +214,8 @@ class _ReadingView extends StatelessWidget {
                     child: Text(para, style: SitaraType.body(16.5, height: 1.65)),
                   ),
                 const SizedBox(height: 20),
-                if (reading.segments.length > 1) ...[
-                  DayShape(segments: reading.segments),
+                if (daily.hasWindows && reading.dayShape.isNotEmpty) ...[
+                  DayShape(segments: reading.dayShape, best: reading.best?.window, avoid: reading.avoid?.window),
                   const SizedBox(height: 32),
                 ],
                 WindowsCard(
@@ -242,7 +241,6 @@ class _ReadingView extends StatelessWidget {
                   child: RemedyContent(
                     remedies: reading.remedies,
                     callback: reading.remedyCallback,
-                    onFakeDoor: onFakeDoor,
                   ),
                 ),
                 const SizedBox(height: 36),
@@ -250,17 +248,15 @@ class _ReadingView extends StatelessWidget {
                 const SizedBox(height: 12),
                 FakeDoorTile(
                   id: 'muhurat',
-                  title: 'Find a muhurat',
-                  subtitle: 'The best time for a big day',
-                  price: Prices.muhurat,
+                  title: 'Find your perfect moment',
+                  subtitle: 'The best day and hour for your next big step',
                   onTap: onFakeDoor,
                 ),
                 const SizedBox(height: 10),
                 FakeDoorTile(
                   id: 'compatibility',
-                  title: 'Check compatibility',
-                  subtitle: 'How two charts get along',
-                  price: Prices.compatibility,
+                  title: 'Who are you truly in sync with?',
+                  subtitle: 'See how your Moon meets theirs, in love, work and friendship',
                   onTap: onFakeDoor,
                 ),
                 if (!p.timeKnown) ...[

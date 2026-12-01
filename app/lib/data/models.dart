@@ -120,19 +120,20 @@ Band bandFrom(String? s) => Band.values.firstWhere((b) => b.name == s, orElse: (
 
 extension BandLabel on Band {
   String get label => switch (this) {
-        Band.rough => 'Protect',
-        Band.careful => 'Gentle',
-        Band.steady => 'Steady',
+        Band.rough => 'Low',
+        Band.careful => 'Slow',
+        Band.steady => 'Even',
         Band.good => 'Good',
-        Band.strong => 'Strong',
+        Band.strong => 'Great',
       };
 }
 
 class AreaLine {
   final String area;
   final Band band;
-  final String text;
-  const AreaLine(this.area, this.band, this.text);
+  final String text; // short label, e.g. 'Hold big spends'
+  final String detail; // one plain line, e.g. 'Wait a day before buying.'
+  const AreaLine(this.area, this.band, this.text, this.detail);
 }
 
 class WindowLine {
@@ -184,6 +185,7 @@ class Reading {
   final WindowLine? best;
   final WindowLine? avoid;
   final List<Segment> segments;
+  final List<Segment> dayShape; // hour by hour across waking hours
   final List<WhyItem> why;
   final List<Remedy> remedies;
   final String? remedyCallback;
@@ -203,6 +205,7 @@ class Reading {
     required this.best,
     required this.avoid,
     required this.segments,
+    required this.dayShape,
     required this.why,
     required this.remedies,
     required this.remedyCallback,
@@ -227,12 +230,18 @@ class Reading {
       body: ((h['body'] as List?) ?? const []).cast<String>(),
       areas: [
         for (final a in areaOrder)
-          if (areas[a] is Json) AreaLine(a, bandFrom((areas[a] as Json)['band'] as String?), (areas[a] as Json)['text'] as String),
+          if (areas[a] is Json)
+            AreaLine(a, bandFrom((areas[a] as Json)['band'] as String?), (areas[a] as Json)['text'] as String,
+                ((areas[a] as Json)['detail'] as String?) ?? ''),
       ],
       best: WindowLine.maybe(windows['best']),
       avoid: WindowLine.maybe(windows['avoid']),
       segments: [
         for (final s in (h['segments'] as List? ?? const []).cast<Json>())
+          Segment(TimeWindow(s['start'] as String, s['end'] as String), bandFrom(s['band'] as String?)),
+      ],
+      dayShape: [
+        for (final s in (h['day_shape'] as List? ?? const []).cast<Json>())
           Segment(TimeWindow(s['start'] as String, s['end'] as String), bandFrom(s['band'] as String?)),
       ],
       why: [
@@ -265,6 +274,7 @@ class Reading {
       best: best,
       avoid: avoid,
       segments: segments,
+      dayShape: dayShape,
       why: why,
       remedies: remedies,
       remedyCallback: remedyCallback,

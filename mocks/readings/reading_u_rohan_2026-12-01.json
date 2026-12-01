@@ -10,33 +10,37 @@
  "headline_area": "money",
  "notification": "Have the money talk you have been planning between 8:26 and 9:06am.",
  "home": {
-  "headline": "A day that carries you.",
-  "summary": "Today has a tailwind. Things you push on are likely to move, and people meet you halfway. With the Moon where it is for you, your feelings sit close to the surface, and that is a strength today.",
+  "headline": "A day that carries you. Your best hour starts at 8:26am.",
+  "summary": "Things you push on today are likely to move, and people meet you halfway. Today, your feelings sit close to the surface, and that is a strength today.",
   "body": [
-   "The day lands most on money, especially savings, family and the way you speak. It is a good moment to act on it.",
-   "Money looks the brightest today, while work wants a softer touch. Lean on the first, go easy on the second.",
+   "Most of today's energy goes to money, especially savings, family and the way you speak. A good day for money matters: paying, planning or asking for what you are owed.",
    "If you only do one thing, have the money talk you have been planning between 8:26 and 9:06am. That hour is on your side."
   ],
   "area_lines": {
    "mind": {
     "band": "strong",
-    "text": "Wind at your back."
+    "text": "Clear and upbeat",
+    "detail": "Good for big thinking."
    },
    "health": {
     "band": "good",
-    "text": "Open and easy."
+    "text": "Good energy",
+    "detail": "You can do a bit more."
    },
    "work": {
     "band": "good",
-    "text": "Open and easy."
+    "text": "Good progress",
+    "detail": "Things move without forcing."
    },
    "money": {
     "band": "strong",
-    "text": "Wind at your back."
+    "text": "Good for deals",
+    "detail": "Ask, negotiate, settle."
    },
    "love": {
     "band": "good",
-    "text": "Open and easy."
+    "text": "Easy to connect",
+    "detail": "A good day to make plans."
    }
   },
   "window_lines": {
@@ -54,6 +58,28 @@
   "segments": [
    {
     "start": "2026-12-01T06:00:00+00:00",
+    "end": "2026-12-01T23:00:00+00:00",
+    "band": "strong"
+   }
+  ],
+  "day_shape": [
+   {
+    "start": "2026-12-01T07:45:29+00:00",
+    "end": "2026-12-01T12:29:59+00:00",
+    "band": "good"
+   },
+   {
+    "start": "2026-12-01T12:29:59+00:00",
+    "end": "2026-12-01T13:10:37+00:00",
+    "band": "steady"
+   },
+   {
+    "start": "2026-12-01T13:10:37+00:00",
+    "end": "2026-12-01T22:30:33+00:00",
+    "band": "good"
+   },
+   {
+    "start": "2026-12-01T22:30:33+00:00",
     "end": "2026-12-01T23:00:00+00:00",
     "band": "strong"
    }

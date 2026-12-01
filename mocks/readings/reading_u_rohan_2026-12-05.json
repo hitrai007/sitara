@@ -10,33 +10,38 @@
  "headline_area": "love",
  "notification": "Say the kind thing out loud between 11:50am and 12:30pm.",
  "home": {
-  "headline": "A day that carries you.",
-  "summary": "Today has a tailwind. Things you push on are likely to move, and people meet you halfway. With the Moon where it is for you, you have more courage than usual to start and follow through.",
+  "headline": "A day that carries you. Your best hour starts at 11:50am.",
+  "summary": "Things you push on today are likely to move, and people meet you halfway. Today, you have more courage than usual to start and follow through.",
   "body": [
-   "The day lands most on love and family, especially home, family and comfort. It is a good moment to act on it.",
-   "Work looks the brightest today, while money wants a softer touch. Lean on the first, go easy on the second.",
+   "Most of today's energy goes to love and family, especially home, family and comfort. People close to you are warm and easy to reach. Make the plan or the call.",
+   "Work is your strongest area today: a good time to push on something that matters.",
    "If you only do one thing, say the kind thing out loud between 11:50am and 12:30pm. That hour is on your side."
   ],
   "area_lines": {
    "mind": {
     "band": "strong",
-    "text": "Wind at your back."
+    "text": "Clear and upbeat",
+    "detail": "Good for big thinking."
    },
    "health": {
     "band": "strong",
-    "text": "Wind at your back."
+    "text": "High energy",
+    "detail": "A good day to exercise."
    },
    "work": {
     "band": "strong",
-    "text": "Wind at your back."
+    "text": "Push ahead",
+    "detail": "Effort turns into results."
    },
    "money": {
     "band": "good",
-    "text": "Open and easy."
+    "text": "Good for money talks",
+    "detail": "Plans and payments go smoothly."
    },
    "love": {
     "band": "good",
-    "text": "Open and easy."
+    "text": "Easy to connect",
+    "detail": "A good day to make plans."
    }
   },
   "window_lines": {
@@ -54,6 +59,73 @@
   "segments": [
    {
     "start": "2026-12-05T06:00:00+00:00",
+    "end": "2026-12-05T23:00:00+00:00",
+    "band": "strong"
+   }
+  ],
+  "day_shape": [
+   {
+    "start": "2026-12-05T07:50:50+00:00",
+    "end": "2026-12-05T08:30:51+00:00",
+    "band": "steady"
+   },
+   {
+    "start": "2026-12-05T08:30:51+00:00",
+    "end": "2026-12-05T09:10:52+00:00",
+    "band": "good"
+   },
+   {
+    "start": "2026-12-05T09:10:52+00:00",
+    "end": "2026-12-05T09:50:53+00:00",
+    "band": "strong"
+   },
+   {
+    "start": "2026-12-05T09:50:53+00:00",
+    "end": "2026-12-05T10:30:55+00:00",
+    "band": "good"
+   },
+   {
+    "start": "2026-12-05T10:30:55+00:00",
+    "end": "2026-12-05T11:10:56+00:00",
+    "band": "steady"
+   },
+   {
+    "start": "2026-12-05T11:10:56+00:00",
+    "end": "2026-12-05T11:50:57+00:00",
+    "band": "good"
+   },
+   {
+    "start": "2026-12-05T11:50:57+00:00",
+    "end": "2026-12-05T12:30:58+00:00",
+    "band": "strong"
+   },
+   {
+    "start": "2026-12-05T12:30:58+00:00",
+    "end": "2026-12-05T13:51:00+00:00",
+    "band": "good"
+   },
+   {
+    "start": "2026-12-05T13:51:00+00:00",
+    "end": "2026-12-05T15:11:03+00:00",
+    "band": "strong"
+   },
+   {
+    "start": "2026-12-05T15:11:03+00:00",
+    "end": "2026-12-05T15:51:04+00:00",
+    "band": "good"
+   },
+   {
+    "start": "2026-12-05T15:51:04+00:00",
+    "end": "2026-12-05T18:31:14+00:00",
+    "band": "strong"
+   },
+   {
+    "start": "2026-12-05T18:31:14+00:00",
+    "end": "2026-12-05T19:51:19+00:00",
+    "band": "good"
+   },
+   {
+    "start": "2026-12-05T19:51:19+00:00",
     "end": "2026-12-05T23:00:00+00:00",
     "band": "strong"
    }

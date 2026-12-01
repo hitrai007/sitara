@@ -11,33 +11,37 @@
  "notification": "Make a plan for something you want between 3:10 and 3:50pm.",
  "home": {
   "headline": "Slow start, things click after 10:18am.",
-  "summary": "Today has two moods, and knowing when it turns helps you use both. With the Moon where it is for you, your attention goes to partners and the people you deal with.",
+  "summary": "The day changes partway through, so timing matters more than usual. Today, your attention goes to partners and the people you deal with.",
   "body": [
-   "Until 10:18am the day feels steady. After that it turns strong. If you can, save what matters for the later part.",
-   "The day lands most on mind and mood. It is a good moment to act on it.",
-   "Mind and mood looks the brightest today, while work wants a softer touch. Lean on the first, go easy on the second.",
+   "Until 10:18am the day feels even. After that, you have real momentum. Put the things that matter most in the later part of the day.",
+   "Most of today's energy goes to mind and mood. Your mind is clear and hopeful. A good day to plan or ask for advice.",
    "If you only do one thing, make a plan for something you want between 3:10 and 3:50pm. That hour is on your side."
   ],
   "area_lines": {
    "mind": {
     "band": "good",
-    "text": "Open and easy."
+    "text": "Positive",
+    "detail": "Your mood is light."
    },
    "health": {
     "band": "good",
-    "text": "Open and easy."
+    "text": "Good energy",
+    "detail": "You can do a bit more."
    },
    "work": {
     "band": "good",
-    "text": "Open and easy."
+    "text": "Good progress",
+    "detail": "Things move without forcing."
    },
    "money": {
     "band": "good",
-    "text": "Open and easy."
+    "text": "Good for money talks",
+    "detail": "Plans and payments go smoothly."
    },
    "love": {
     "band": "good",
-    "text": "Open and easy."
+    "text": "Easy to connect",
+    "detail": "A good day to make plans."
    }
   },
   "window_lines": {
@@ -62,6 +66,58 @@
     "start": "2026-12-07T10:18:19+00:00",
     "end": "2026-12-07T23:00:00+00:00",
     "band": "strong"
+   }
+  ],
+  "day_shape": [
+   {
+    "start": "2026-12-07T07:53:18+00:00",
+    "end": "2026-12-07T08:33:03+00:00",
+    "band": "good"
+   },
+   {
+    "start": "2026-12-07T08:33:03+00:00",
+    "end": "2026-12-07T09:52:33+00:00",
+    "band": "careful"
+   },
+   {
+    "start": "2026-12-07T09:52:33+00:00",
+    "end": "2026-12-07T10:32:18+00:00",
+    "band": "steady"
+   },
+   {
+    "start": "2026-12-07T10:32:18+00:00",
+    "end": "2026-12-07T11:12:04+00:00",
+    "band": "good"
+   },
+   {
+    "start": "2026-12-07T11:12:04+00:00",
+    "end": "2026-12-07T11:51:49+00:00",
+    "band": "steady"
+   },
+   {
+    "start": "2026-12-07T11:51:49+00:00",
+    "end": "2026-12-07T12:31:34+00:00",
+    "band": "good"
+   },
+   {
+    "start": "2026-12-07T12:31:34+00:00",
+    "end": "2026-12-07T13:51:04+00:00",
+    "band": "steady"
+   },
+   {
+    "start": "2026-12-07T13:51:04+00:00",
+    "end": "2026-12-07T15:10:35+00:00",
+    "band": "good"
+   },
+   {
+    "start": "2026-12-07T15:10:35+00:00",
+    "end": "2026-12-07T15:50:20+00:00",
+    "band": "strong"
+   },
+   {
+    "start": "2026-12-07T15:50:20+00:00",
+    "end": "2026-12-07T23:00:00+00:00",
+    "band": "good"
    }
   ],
   "why": [

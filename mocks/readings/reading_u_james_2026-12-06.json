@@ -10,33 +10,37 @@
  "headline_area": "love",
  "notification": "Call someone you miss between 7:52 and 8:31am.",
  "home": {
-  "headline": "An even, steady day.",
-  "summary": "Nothing loud is coming today, which is its own kind of gift. Small, finished things count. With the Moon where it is for you, you are sharp at clearing problems and beating a to-do list.",
+  "headline": "An even, steady day. Your best hour starts at 7:52am.",
+  "summary": "No big highs or lows today. A good day to finish small things. Today, you are sharp at clearing problems and beating a to-do list.",
   "body": [
-   "The day lands most on love and family, especially home, family and comfort. It is a good moment to act on it.",
-   "Mind and mood looks the brightest today, while work wants a softer touch. Lean on the first, go easy on the second.",
+   "Most of today's energy goes to love and family, especially home, family and comfort. People close to you are warm and easy to reach. Make the plan or the call.",
    "If you only do one thing, call someone you miss between 7:52 and 8:31am. That hour is on your side."
   ],
   "area_lines": {
    "mind": {
     "band": "steady",
-    "text": "Even, nothing to push."
+    "text": "Balanced",
+    "detail": "An even mood."
    },
    "health": {
     "band": "steady",
-    "text": "Even, nothing to push."
+    "text": "Normal",
+    "detail": "Your usual energy."
    },
    "work": {
     "band": "steady",
-    "text": "Even, nothing to push."
+    "text": "Routine day",
+    "detail": "Keep to your usual pace."
    },
    "money": {
     "band": "steady",
-    "text": "Even, nothing to push."
+    "text": "Nothing major",
+    "detail": "A normal money day."
    },
    "love": {
     "band": "steady",
-    "text": "Even, nothing to push."
+    "text": "Calm",
+    "detail": "Nothing unusual at home."
    }
   },
   "window_lines": {
@@ -59,6 +63,58 @@
    },
    {
     "start": "2026-12-06T08:08:27+00:00",
+    "end": "2026-12-06T23:00:00+00:00",
+    "band": "steady"
+   }
+  ],
+  "day_shape": [
+   {
+    "start": "2026-12-06T07:52:05+00:00",
+    "end": "2026-12-06T08:31:58+00:00",
+    "band": "good"
+   },
+   {
+    "start": "2026-12-06T08:31:58+00:00",
+    "end": "2026-12-06T09:51:44+00:00",
+    "band": "steady"
+   },
+   {
+    "start": "2026-12-06T09:51:44+00:00",
+    "end": "2026-12-06T10:31:37+00:00",
+    "band": "good"
+   },
+   {
+    "start": "2026-12-06T10:31:37+00:00",
+    "end": "2026-12-06T11:51:23+00:00",
+    "band": "steady"
+   },
+   {
+    "start": "2026-12-06T11:51:23+00:00",
+    "end": "2026-12-06T12:31:16+00:00",
+    "band": "careful"
+   },
+   {
+    "start": "2026-12-06T12:31:16+00:00",
+    "end": "2026-12-06T15:10:47+00:00",
+    "band": "steady"
+   },
+   {
+    "start": "2026-12-06T15:10:47+00:00",
+    "end": "2026-12-06T15:50:40+00:00",
+    "band": "careful"
+   },
+   {
+    "start": "2026-12-06T15:50:40+00:00",
+    "end": "2026-12-06T18:31:07+00:00",
+    "band": "steady"
+   },
+   {
+    "start": "2026-12-06T18:31:07+00:00",
+    "end": "2026-12-06T19:51:20+00:00",
+    "band": "good"
+   },
+   {
+    "start": "2026-12-06T19:51:20+00:00",
     "end": "2026-12-06T23:00:00+00:00",
     "band": "steady"
    }

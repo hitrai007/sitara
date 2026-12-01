@@ -8,43 +8,47 @@
  "tone": "split",
  "start_flag": "maintain",
  "headline_area": "health",
- "notification": "Keep your evening slow and light between 1:03 and 1:55pm.",
+ "notification": "Rest for twenty minutes between 1:03 and 1:55pm.",
  "home": {
-  "headline": "Slow start, things click after 10:23am.",
-  "summary": "Today has two moods, and knowing when it turns helps you use both. With the Moon where it is for you, this is the Moon's most tender spot for you, so energy and mood run lower.",
+  "headline": "Slow start, a little easier after 10:23am.",
+  "summary": "The day changes partway through, so timing matters more than usual. Today, the Moon sits in its most tender spot for you, so energy and mood run lower.",
   "body": [
-   "Until 10:23am the day feels rough. After that it turns careful. If you can, save what matters for the later part.",
-   "The day lands most on health and energy. Keep things simple there and you will be fine.",
-   "Work looks the brightest today, while health and energy wants a softer touch. Lean on the first, go easy on the second.",
-   "If you only do one thing, keep your evening slow and light between 1:03 and 1:55pm. It is the calmest hour you have today."
+   "Until 10:23am your energy is low and small things can feel heavy. After that, things may feel slow or a bit off. Put the things that matter most in the later part of the day.",
+   "Most of today's energy goes to health and energy. Your energy runs lower than usual. Plan fewer tasks and sleep a little earlier.",
+   "If you only do one thing, rest for twenty minutes between 1:03 and 1:55pm. It is the calmest hour you have today."
   ],
   "area_lines": {
    "mind": {
     "band": "rough",
-    "text": "Protect this today."
+    "text": "Feeling low",
+    "detail": "Be kind to yourself today."
    },
    "health": {
     "band": "rough",
-    "text": "Protect this today."
+    "text": "Low energy",
+    "detail": "Rest is the priority."
    },
    "work": {
     "band": "careful",
-    "text": "Go gently here."
+    "text": "Go slow",
+    "detail": "Expect delays, finish what you started."
    },
    "money": {
     "band": "careful",
-    "text": "Go gently here."
+    "text": "Hold big spends",
+    "detail": "Wait a day before buying."
    },
    "love": {
     "band": "careful",
-    "text": "Go gently here."
+    "text": "Be patient",
+    "detail": "Small things may sting more."
    }
   },
   "window_lines": {
    "best": {
     "start": "2026-12-04T13:03:06+05:30",
     "end": "2026-12-04T13:55:02+05:30",
-    "text": "Use it to keep your evening slow and light."
+    "text": "Use it to rest for twenty minutes."
    },
    "avoid": {
     "start": "2026-12-04T10:53:16+05:30",
@@ -64,11 +68,63 @@
     "band": "careful"
    }
   ],
+  "day_shape": [
+   {
+    "start": "2026-12-04T06:59:34+05:30",
+    "end": "2026-12-04T07:51:30+05:30",
+    "band": "careful"
+   },
+   {
+    "start": "2026-12-04T07:51:30+05:30",
+    "end": "2026-12-04T09:35:22+05:30",
+    "band": "rough"
+   },
+   {
+    "start": "2026-12-04T09:35:22+05:30",
+    "end": "2026-12-04T11:19:14+05:30",
+    "band": "careful"
+   },
+   {
+    "start": "2026-12-04T11:19:14+05:30",
+    "end": "2026-12-04T12:11:10+05:30",
+    "band": "rough"
+   },
+   {
+    "start": "2026-12-04T12:11:10+05:30",
+    "end": "2026-12-04T13:03:06+05:30",
+    "band": "careful"
+   },
+   {
+    "start": "2026-12-04T13:03:06+05:30",
+    "end": "2026-12-04T14:46:58+05:30",
+    "band": "steady"
+   },
+   {
+    "start": "2026-12-04T14:46:58+05:30",
+    "end": "2026-12-04T15:38:54+05:30",
+    "band": "rough"
+   },
+   {
+    "start": "2026-12-04T15:38:54+05:30",
+    "end": "2026-12-04T19:39:02+05:30",
+    "band": "careful"
+   },
+   {
+    "start": "2026-12-04T19:39:02+05:30",
+    "end": "2026-12-04T21:55:17+05:30",
+    "band": "steady"
+   },
+   {
+    "start": "2026-12-04T21:55:17+05:30",
+    "end": "2026-12-04T23:00:00+05:30",
+    "band": "careful"
+   }
+  ],
   "why": [
    {
     "reason_id": "chandra",
     "title": "Your Moon sign is Aquarius",
-    "text": "Today's Moon is in Virgo, the 8th sign from your Aquarius Moon. In that spot, this is the Moon's most tender spot for you, so energy and mood run lower."
+    "text": "Today's Moon is in Virgo, the 8th sign from your Aquarius Moon. In that spot, the Moon sits in its most tender spot for you, so energy and mood run lower."
    },
    {
     "reason_id": "tara",

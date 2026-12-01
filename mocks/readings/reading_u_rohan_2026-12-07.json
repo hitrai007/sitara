@@ -8,43 +8,47 @@
  "tone": "split",
  "start_flag": "maintain",
  "headline_area": "health",
- "notification": "Keep your evening slow and light between 3:10 and 3:50pm.",
+ "notification": "Rest for twenty minutes between 3:10 and 3:50pm.",
  "home": {
-  "headline": "Slow start, things click after 10:18am.",
-  "summary": "Today has two moods, and knowing when it turns helps you use both. With the Moon where it is for you, you want comfort and home more than the outside world.",
+  "headline": "Slow start, a little easier after 10:18am.",
+  "summary": "The day changes partway through, so timing matters more than usual. Today, you want comfort and home more than the outside world.",
   "body": [
-   "Until 10:18am the day feels rough. After that it turns steady. If you can, save what matters for the later part.",
-   "The day lands most on health and energy. Keep things simple there and you will be fine.",
-   "Work looks the brightest today, while health and energy wants a softer touch. Lean on the first, go easy on the second.",
-   "If you only do one thing, keep your evening slow and light between 3:10 and 3:50pm. That hour is on your side."
+   "Until 10:18am your energy is low and small things can feel heavy. After that, the day feels even. Put the things that matter most in the later part of the day.",
+   "Most of today's energy goes to health and energy. Your energy runs lower than usual. Plan fewer tasks and sleep a little earlier.",
+   "If you only do one thing, rest for twenty minutes between 3:10 and 3:50pm. That hour is on your side."
   ],
   "area_lines": {
    "mind": {
     "band": "careful",
-    "text": "Go gently here."
+    "text": "Easily unsettled",
+    "detail": "Keep the noise low."
    },
    "health": {
     "band": "careful",
-    "text": "Go gently here."
+    "text": "Rest more",
+    "detail": "Energy dips, pace yourself."
    },
    "work": {
     "band": "steady",
-    "text": "Even, nothing to push."
+    "text": "Routine day",
+    "detail": "Keep to your usual pace."
    },
    "money": {
     "band": "steady",
-    "text": "Even, nothing to push."
+    "text": "Nothing major",
+    "detail": "A normal money day."
    },
    "love": {
     "band": "steady",
-    "text": "Even, nothing to push."
+    "text": "Calm",
+    "detail": "Nothing unusual at home."
    }
   },
   "window_lines": {
    "best": {
     "start": "2026-12-07T15:10:35+00:00",
     "end": "2026-12-07T15:50:20+00:00",
-    "text": "Use it to keep your evening slow and light."
+    "text": "Use it to rest for twenty minutes."
    },
    "avoid": {
     "start": "2026-12-07T08:52:55+00:00",
@@ -60,6 +64,58 @@
    },
    {
     "start": "2026-12-07T10:18:19+00:00",
+    "end": "2026-12-07T23:00:00+00:00",
+    "band": "steady"
+   }
+  ],
+  "day_shape": [
+   {
+    "start": "2026-12-07T07:53:18+00:00",
+    "end": "2026-12-07T08:33:03+00:00",
+    "band": "steady"
+   },
+   {
+    "start": "2026-12-07T08:33:03+00:00",
+    "end": "2026-12-07T09:52:33+00:00",
+    "band": "rough"
+   },
+   {
+    "start": "2026-12-07T09:52:33+00:00",
+    "end": "2026-12-07T10:32:18+00:00",
+    "band": "careful"
+   },
+   {
+    "start": "2026-12-07T10:32:18+00:00",
+    "end": "2026-12-07T11:12:04+00:00",
+    "band": "steady"
+   },
+   {
+    "start": "2026-12-07T11:12:04+00:00",
+    "end": "2026-12-07T11:51:49+00:00",
+    "band": "careful"
+   },
+   {
+    "start": "2026-12-07T11:51:49+00:00",
+    "end": "2026-12-07T13:11:19+00:00",
+    "band": "steady"
+   },
+   {
+    "start": "2026-12-07T13:11:19+00:00",
+    "end": "2026-12-07T13:51:04+00:00",
+    "band": "careful"
+   },
+   {
+    "start": "2026-12-07T13:51:04+00:00",
+    "end": "2026-12-07T15:10:35+00:00",
+    "band": "steady"
+   },
+   {
+    "start": "2026-12-07T15:10:35+00:00",
+    "end": "2026-12-07T15:50:20+00:00",
+    "band": "good"
+   },
+   {
+    "start": "2026-12-07T15:50:20+00:00",
     "end": "2026-12-07T23:00:00+00:00",
     "band": "steady"
    }

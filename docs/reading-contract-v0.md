@@ -20,15 +20,16 @@ so the UI has realistic data. Mocks live in `mocks/readings/`.
   "headline_area": "work | money | love | health | mind",
   "notification": "<= 90 chars, one window as a clock time, one action",
   "home": {
-    "headline": "<= 60 chars; the greeting above it carries the first name (D38)",
+    "headline": "<= 70 chars, includes one exact time (a turn time or the best hour); the greeting above it carries the first name (D38)",
     "summary": "2 to 3 sentences",
     "body": ["longer reading, 2 to 4 short paragraphs, revealed by scroll"],
-    "area_lines": {"work": {"band": "good", "text": "..."}, "money": {}, "love": {}, "health": {}, "mind": {}},
+    "area_lines": {"work": {"band": "good", "text": "short label, e.g. Hold big spends", "detail": "one plain line"}, "money": {}, "love": {}, "health": {}, "mind": {}},
     "window_lines": {
       "best": {"start": "ISO", "end": "ISO", "text": "..."},
       "avoid": {"start": "ISO", "end": "ISO", "text": "..."}
     },
     "segments": [{"start": "ISO", "end": "ISO", "band": "steady"}],
+    "day_shape": [{"start": "ISO", "end": "ISO", "band": "steady"}],
     "why": [{"reason_id": "chandra | tara | topic | dasha | window", "title": "...", "text": "..."}],
     "remedies": [{"planet": "Moon", "kind": "mantra | water | colour | habit", "title": "...", "text": "...", "why": "..."}],
     "remedy_callback": "optional line that refers to a past remedy (D26), null on day one"
@@ -37,6 +38,10 @@ so the UI has realistic data. Mocks live in `mocks/readings/`.
 ```
 
 Rules:
+
+- `segments` are the coarse Moon segments (split days). `day_shape` is hour by hour across waking hours,
+  shown on every day as the day bar (Hitesh, 1 Dec 2026).
+- Copy is plain first: every sentence says what will happen and what to do. Dreaminess only in remedies.
 
 - Every clock time in the prose must exist in `window_lines` or `segments` (rules doc validator).
 - `why` items come from score drivers only, top 2 or 3, plain and causal (D34, D39).

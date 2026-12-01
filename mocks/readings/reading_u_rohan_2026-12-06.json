@@ -11,33 +11,37 @@
  "notification": "Listen a little longer before you answer between 7:52 and 8:31am.",
  "home": {
   "headline": "Strong start, softer after 8:08am.",
-  "summary": "Today has two moods, and knowing when it turns helps you use both. With the Moon where it is for you, you have more courage than usual to start and follow through.",
+  "summary": "The day changes partway through, so timing matters more than usual. Today, you have more courage than usual to start and follow through.",
   "body": [
-   "Until 8:08am the day feels strong. After that it turns steady. If you can, save what matters for the earlier part.",
-   "The day lands most on love and family, especially home, family and comfort. Keep things simple there and you will be fine.",
-   "Work looks the brightest today, while mind and mood wants a softer touch. Lean on the first, go easy on the second.",
+   "Until 8:08am you have real momentum. After that, the day feels even. Put the things that matter most in the morning.",
+   "Most of today's energy goes to love and family, especially home, family and comfort. Small comments can land harder than meant. Listen first and keep plans at home simple.",
    "If you only do one thing, listen a little longer before you answer between 7:52 and 8:31am. That hour is on your side."
   ],
   "area_lines": {
    "mind": {
     "band": "steady",
-    "text": "Even, nothing to push."
+    "text": "Balanced",
+    "detail": "An even mood."
    },
    "health": {
     "band": "steady",
-    "text": "Even, nothing to push."
+    "text": "Normal",
+    "detail": "Your usual energy."
    },
    "work": {
     "band": "steady",
-    "text": "Even, nothing to push."
+    "text": "Routine day",
+    "detail": "Keep to your usual pace."
    },
    "money": {
     "band": "steady",
-    "text": "Even, nothing to push."
+    "text": "Nothing major",
+    "detail": "A normal money day."
    },
    "love": {
     "band": "steady",
-    "text": "Even, nothing to push."
+    "text": "Calm",
+    "detail": "Nothing unusual at home."
    }
   },
   "window_lines": {
@@ -60,6 +64,63 @@
    },
    {
     "start": "2026-12-06T08:08:27+00:00",
+    "end": "2026-12-06T23:00:00+00:00",
+    "band": "steady"
+   }
+  ],
+  "day_shape": [
+   {
+    "start": "2026-12-06T07:52:05+00:00",
+    "end": "2026-12-06T08:31:58+00:00",
+    "band": "good"
+   },
+   {
+    "start": "2026-12-06T08:31:58+00:00",
+    "end": "2026-12-06T09:11:51+00:00",
+    "band": "careful"
+   },
+   {
+    "start": "2026-12-06T09:11:51+00:00",
+    "end": "2026-12-06T09:51:44+00:00",
+    "band": "steady"
+   },
+   {
+    "start": "2026-12-06T09:51:44+00:00",
+    "end": "2026-12-06T10:31:37+00:00",
+    "band": "good"
+   },
+   {
+    "start": "2026-12-06T10:31:37+00:00",
+    "end": "2026-12-06T11:51:23+00:00",
+    "band": "steady"
+   },
+   {
+    "start": "2026-12-06T11:51:23+00:00",
+    "end": "2026-12-06T12:31:16+00:00",
+    "band": "careful"
+   },
+   {
+    "start": "2026-12-06T12:31:16+00:00",
+    "end": "2026-12-06T13:51:02+00:00",
+    "band": "steady"
+   },
+   {
+    "start": "2026-12-06T13:51:02+00:00",
+    "end": "2026-12-06T15:50:40+00:00",
+    "band": "careful"
+   },
+   {
+    "start": "2026-12-06T15:50:40+00:00",
+    "end": "2026-12-06T18:31:07+00:00",
+    "band": "steady"
+   },
+   {
+    "start": "2026-12-06T18:31:07+00:00",
+    "end": "2026-12-06T19:51:20+00:00",
+    "band": "good"
+   },
+   {
+    "start": "2026-12-06T19:51:20+00:00",
     "end": "2026-12-06T23:00:00+00:00",
     "band": "steady"
    }

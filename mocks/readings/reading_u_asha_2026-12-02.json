@@ -11,33 +11,37 @@
  "notification": "Write down what is on your mind between 9:18 and 10:15am.",
  "home": {
   "headline": "Strong start, softer after 8:55am.",
-  "summary": "Today has two moods, and knowing when it turns helps you use both. With the Moon where it is for you, your attention goes to partners and the people you deal with.",
+  "summary": "The day changes partway through, so timing matters more than usual. Today, your attention goes to partners and the people you deal with.",
   "body": [
-   "Until 8:55am the day feels strong. After that it turns careful. If you can, save what matters for the earlier part.",
-   "The day lands most on mind and mood. Keep things simple there and you will be fine.",
-   "Work looks the brightest today, while mind and mood wants a softer touch. Lean on the first, go easy on the second.",
+   "Until 8:55am you have real momentum. After that, things may feel slow or a bit off. Put the things that matter most in the morning.",
+   "Most of today's energy goes to mind and mood. You may feel more sensitive or restless than usual. Give yourself quiet time and keep the noise low.",
    "If you only do one thing, write down what is on your mind between 9:18 and 10:15am. It is the calmest hour you have today."
   ],
   "area_lines": {
    "mind": {
     "band": "rough",
-    "text": "Protect this today."
+    "text": "Feeling low",
+    "detail": "Be kind to yourself today."
    },
    "health": {
     "band": "careful",
-    "text": "Go gently here."
+    "text": "Rest more",
+    "detail": "Energy dips, pace yourself."
    },
    "work": {
     "band": "careful",
-    "text": "Go gently here."
+    "text": "Go slow",
+    "detail": "Expect delays, finish what you started."
    },
    "money": {
     "band": "careful",
-    "text": "Go gently here."
+    "text": "Hold big spends",
+    "detail": "Wait a day before buying."
    },
    "love": {
     "band": "careful",
-    "text": "Go gently here."
+    "text": "Be patient",
+    "detail": "Small things may sting more."
    }
   },
   "window_lines": {
@@ -67,6 +71,58 @@
     "start": "2026-12-02T14:59:27+05:30",
     "end": "2026-12-02T23:00:00+05:30",
     "band": "rough"
+   }
+  ],
+  "day_shape": [
+   {
+    "start": "2026-12-02T06:27:24+05:30",
+    "end": "2026-12-02T09:18:08+05:30",
+    "band": "good"
+   },
+   {
+    "start": "2026-12-02T09:18:08+05:30",
+    "end": "2026-12-02T10:15:03+05:30",
+    "band": "steady"
+   },
+   {
+    "start": "2026-12-02T10:15:03+05:30",
+    "end": "2026-12-02T11:11:58+05:30",
+    "band": "careful"
+   },
+   {
+    "start": "2026-12-02T11:11:58+05:30",
+    "end": "2026-12-02T12:08:53+05:30",
+    "band": "steady"
+   },
+   {
+    "start": "2026-12-02T12:08:53+05:30",
+    "end": "2026-12-02T14:02:42+05:30",
+    "band": "rough"
+   },
+   {
+    "start": "2026-12-02T14:02:42+05:30",
+    "end": "2026-12-02T14:59:37+05:30",
+    "band": "steady"
+   },
+   {
+    "start": "2026-12-02T14:59:37+05:30",
+    "end": "2026-12-02T15:56:32+05:30",
+    "band": "rough"
+   },
+   {
+    "start": "2026-12-02T15:56:32+05:30",
+    "end": "2026-12-02T17:50:22+05:30",
+    "band": "careful"
+   },
+   {
+    "start": "2026-12-02T17:50:22+05:30",
+    "end": "2026-12-02T20:59:45+05:30",
+    "band": "rough"
+   },
+   {
+    "start": "2026-12-02T20:59:45+05:30",
+    "end": "2026-12-02T23:00:00+05:30",
+    "band": "careful"
    }
   ],
   "why": [

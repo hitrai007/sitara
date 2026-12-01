@@ -10,33 +10,37 @@
  "headline_area": "mind",
  "notification": "Keep the news and noise low between 6:31 and 7:51pm.",
  "home": {
-  "headline": "Go gently with mind and mood today.",
-  "summary": "Today asks for a little more care than usual. It is not a bad day, just one to take slowly. With the Moon where it is for you, your mind turns to money, food and family.",
+  "headline": "A more sensitive day than usual. Your best hour starts at 6:31pm.",
+  "summary": "Today needs a little more patience than usual. Expect some things to take longer. Today, your mind turns to money, food and family.",
   "body": [
-   "The day lands most on mind and mood. Keep things simple there and you will be fine.",
-   "Work looks the brightest today, while mind and mood wants a softer touch. Lean on the first, go easy on the second.",
+   "Most of today's energy goes to mind and mood. You may feel more sensitive or restless than usual. Give yourself quiet time and keep the noise low.",
    "If you only do one thing, keep the news and noise low between 6:31 and 7:51pm. It is the calmest hour you have today."
   ],
   "area_lines": {
    "mind": {
     "band": "careful",
-    "text": "Go gently here."
+    "text": "Easily unsettled",
+    "detail": "Keep the noise low."
    },
    "health": {
     "band": "careful",
-    "text": "Go gently here."
+    "text": "Rest more",
+    "detail": "Energy dips, pace yourself."
    },
    "work": {
     "band": "careful",
-    "text": "Go gently here."
+    "text": "Go slow",
+    "detail": "Expect delays, finish what you started."
    },
    "money": {
     "band": "careful",
-    "text": "Go gently here."
+    "text": "Hold big spends",
+    "detail": "Wait a day before buying."
    },
    "love": {
     "band": "careful",
-    "text": "Go gently here."
+    "text": "Be patient",
+    "detail": "Small things may sting more."
    }
   },
   "window_lines": {
@@ -59,6 +63,53 @@
    },
    {
     "start": "2026-12-04T17:32:57+00:00",
+    "end": "2026-12-04T23:00:00+00:00",
+    "band": "steady"
+   }
+  ],
+  "day_shape": [
+   {
+    "start": "2026-12-04T07:49:33+00:00",
+    "end": "2026-12-04T10:30:12+00:00",
+    "band": "careful"
+   },
+   {
+    "start": "2026-12-04T10:30:12+00:00",
+    "end": "2026-12-04T11:50:32+00:00",
+    "band": "rough"
+   },
+   {
+    "start": "2026-12-04T11:50:32+00:00",
+    "end": "2026-12-04T12:30:42+00:00",
+    "band": "steady"
+   },
+   {
+    "start": "2026-12-04T12:30:42+00:00",
+    "end": "2026-12-04T14:31:11+00:00",
+    "band": "careful"
+   },
+   {
+    "start": "2026-12-04T14:31:11+00:00",
+    "end": "2026-12-04T15:11:21+00:00",
+    "band": "rough"
+   },
+   {
+    "start": "2026-12-04T15:11:21+00:00",
+    "end": "2026-12-04T18:31:24+00:00",
+    "band": "careful"
+   },
+   {
+    "start": "2026-12-04T18:31:24+00:00",
+    "end": "2026-12-04T19:51:21+00:00",
+    "band": "steady"
+   },
+   {
+    "start": "2026-12-04T19:51:21+00:00",
+    "end": "2026-12-04T22:31:14+00:00",
+    "band": "good"
+   },
+   {
+    "start": "2026-12-04T22:31:14+00:00",
     "end": "2026-12-04T23:00:00+00:00",
     "band": "steady"
    }

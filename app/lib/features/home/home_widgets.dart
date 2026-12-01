@@ -24,57 +24,115 @@ class SectionLabel extends StatelessWidget {
       Text(text.toUpperCase(), style: SitaraType.label(11, color: SitaraColors.muted));
 }
 
-/// The day's shape when the Moon changes star or sign mid-day (a Split day in the rules doc).
+/// The shape of the day, hour by hour across waking hours, with the best hour and the
+/// keep-clear window marked underneath. Shown on every day.
 class DayShape extends StatelessWidget {
-  const DayShape({super.key, required this.segments});
+  const DayShape({super.key, required this.segments, this.best, this.avoid});
   final List<Segment> segments;
+  final TimeWindow? best;
+  final TimeWindow? avoid;
 
   @override
   Widget build(BuildContext context) {
-    final mins = [
-      for (final s in segments)
-        DateTime.parse(s.window.end).difference(DateTime.parse(s.window.start)).inMinutes.clamp(1, 24 * 60),
-    ];
+    if (segments.isEmpty) return const SizedBox.shrink();
+    final t0 = DateTime.parse(segments.first.window.start);
+    final t1 = DateTime.parse(segments.last.window.end);
+    final total = t1.difference(t0).inMinutes.clamp(1, 24 * 60).toDouble();
+    double frac(String iso) => (DateTime.parse(iso).difference(t0).inMinutes / total).clamp(0.0, 1.0);
+    final used = {for (final s in segments) s.band}.toList()..sort((a, b) => b.index.compareTo(a.index));
+
+    // Axis ticks: start, end, and the round hours in between every 4 hours.
+    final ticks = <String>[segments.first.window.start];
+    final startClock = LocalClock.fromIso(segments.first.window.start);
+    for (var h = (startClock.hour ~/ 4 + 1) * 4; h < 24; h += 4) {
+      final iso = '${segments.first.window.start.substring(0, 11)}${h.toString().padLeft(2, '0')}:00'
+          '${segments.first.window.start.substring(19)}';
+      if (frac(iso) > 0.08 && frac(iso) < 0.92) ticks.add(iso);
+    }
+    ticks.add(segments.last.window.end);
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         const SectionLabel('The shape of your day'),
-        const SizedBox(height: 14),
-        ClipRRect(
-          borderRadius: BorderRadius.circular(6),
-          child: Row(
-            children: [
-              for (var i = 0; i < segments.length; i++)
-                Expanded(
-                  flex: mins[i],
-                  child: Container(
-                    height: 10,
-                    margin: EdgeInsets.only(right: i == segments.length - 1 ? 0 : 2),
-                    color: bandColor(segments[i].band),
+        const SizedBox(height: 16),
+        LayoutBuilder(builder: (context, box) {
+          final w = box.maxWidth;
+          return SizedBox(
+            height: 64,
+            child: Stack(
+              clipBehavior: Clip.none,
+              children: [
+                // The bar.
+                Positioned(
+                  left: 0,
+                  right: 0,
+                  top: 0,
+                  height: 12,
+                  child: ClipRRect(
+                    borderRadius: BorderRadius.circular(6),
+                    child: Row(
+                      children: [
+                        for (final s in segments)
+                          Expanded(
+                            flex: DateTime.parse(s.window.end)
+                                .difference(DateTime.parse(s.window.start))
+                                .inMinutes
+                                .clamp(1, 24 * 60),
+                            child: Container(color: bandColor(s.band)),
+                          ),
+                      ],
+                    ),
                   ),
                 ),
-            ],
-          ),
-        ),
-        const SizedBox(height: 10),
-        Row(
+                // Best hour and keep-clear markers under the bar.
+                if (best != null) _marker(w, frac(best!.start), frac(best!.end), SitaraColors.strong),
+                if (avoid != null) _marker(w, frac(avoid!.start), frac(avoid!.end), SitaraColors.careful),
+                // Axis labels.
+                for (final t in ticks)
+                  Positioned(
+                    left: (frac(t) * w - 18).clamp(0.0, w - 40),
+                    top: 30,
+                    child: Text(LocalClock.fromIso(t).format(),
+                        style: SitaraType.body(11.5, color: SitaraColors.muted, height: 1)),
+                  ),
+              ],
+            ),
+          );
+        }),
+        Wrap(
+          spacing: 14,
+          runSpacing: 6,
           children: [
-            for (var i = 0; i < segments.length; i++)
-              Expanded(
-                flex: mins[i],
-                child: Text(
-                  '${LocalClock.fromIso(segments[i].window.start).format()}\n${segments[i].band.label}',
-                  style: SitaraType.body(12, color: SitaraColors.muted, height: 1.4),
-                  overflow: TextOverflow.fade,
-                  softWrap: false,
-                  maxLines: 2,
-                ),
-              ),
+            for (final b in used) _legend(bandColor(b), b.label),
+            if (best != null) _legend(SitaraColors.strong, 'Best hour', line: true),
+            if (avoid != null) _legend(SitaraColors.careful, 'Keep clear', line: true),
           ],
         ),
       ],
     );
   }
+
+  Widget _marker(double w, double a, double b, Color c) => Positioned(
+        left: a * w,
+        width: ((b - a) * w).clamp(3.0, w),
+        top: 17,
+        height: 3,
+        child: DecoratedBox(decoration: BoxDecoration(color: c, borderRadius: BorderRadius.circular(2))),
+      );
+
+  Widget _legend(Color c, String label, {bool line = false}) => Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Container(
+            width: line ? 12 : 8,
+            height: line ? 3 : 8,
+            decoration: BoxDecoration(color: c, borderRadius: BorderRadius.circular(line ? 2 : 4)),
+          ),
+          const SizedBox(width: 6),
+          Text(label, style: SitaraType.body(12, color: SitaraColors.muted, height: 1)),
+        ],
+      );
 }
 
 /// Best hour and keep-clear window. Times are shown exactly as the contract gives them.
@@ -159,13 +217,22 @@ class AreaList extends StatelessWidget {
                 ),
                 const SizedBox(width: 14),
                 Expanded(
-                  child: Text(
-                    areaLabel[a.area] ?? a.area,
-                    style: SitaraType.body(16,
-                        color: SitaraColors.ink, weight: a.area == headlineArea ? FontWeight.w600 : FontWeight.w400),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        areaLabel[a.area] ?? a.area,
+                        style: SitaraType.body(16,
+                            color: SitaraColors.ink,
+                            weight: a.area == headlineArea ? FontWeight.w600 : FontWeight.w400),
+                      ),
+                      if (a.detail.isNotEmpty)
+                        Text(a.detail, style: SitaraType.body(13, color: SitaraColors.muted, height: 1.4)),
+                    ],
                   ),
                 ),
-                Text(a.band.label, style: SitaraType.body(15, color: SitaraColors.muted)),
+                const SizedBox(width: 12),
+                Text(a.text, style: SitaraType.body(14.5, color: SitaraColors.inkSoft, weight: FontWeight.w500)),
               ],
             ),
           ),
@@ -279,10 +346,9 @@ class WhyContent extends StatelessWidget {
 }
 
 class RemedyContent extends StatelessWidget {
-  const RemedyContent({super.key, required this.remedies, this.callback, required this.onFakeDoor});
+  const RemedyContent({super.key, required this.remedies, this.callback});
   final List<Remedy> remedies;
   final String? callback;
-  final void Function(String id, String title, String price) onFakeDoor;
 
   @override
   Widget build(BuildContext context) {
@@ -315,26 +381,9 @@ class RemedyContent extends StatelessWidget {
               ],
             ),
           ),
-        const SizedBox(height: 4),
-        // D40: fake door under remedies, where intent is highest.
-        FakeDoorTile(
-          id: 'remedy_plan_week',
-          title: 'Get a remedy plan for this week',
-          subtitle: 'Seven days of small rituals, made for your chart',
-          price: Prices.remedyPlan,
-          onTap: onFakeDoor,
-        ),
       ],
     );
   }
-}
-
-/// Placeholder prices for fake doors. Real pricing is an open question in the decisions log.
-class Prices {
-  static bool get _india => WidgetsBinding.instance.platformDispatcher.locale.countryCode == 'IN';
-  static String get remedyPlan => _india ? '₹99' : '\$1.99';
-  static String get muhurat => _india ? '₹199' : '\$2.99';
-  static String get compatibility => _india ? '₹149' : '\$2.49';
 }
 
 class FakeDoorTile extends StatelessWidget {
@@ -343,20 +392,18 @@ class FakeDoorTile extends StatelessWidget {
     required this.id,
     required this.title,
     required this.subtitle,
-    required this.price,
     required this.onTap,
   });
   final String id;
   final String title;
   final String subtitle;
-  final String price;
-  final void Function(String id, String title, String price) onTap;
+  final void Function(String id, String title) onTap;
 
   @override
   Widget build(BuildContext context) {
     return InkWell(
       borderRadius: BorderRadius.circular(18),
-      onTap: () => onTap(id, title, price),
+      onTap: () => onTap(id, title),
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 16),
         decoration: BoxDecoration(
@@ -376,7 +423,7 @@ class FakeDoorTile extends StatelessWidget {
               ),
             ),
             const SizedBox(width: 12),
-            Text(price, style: SitaraType.body(15, color: SitaraColors.ink, weight: FontWeight.w600)),
+            const Icon(Icons.arrow_forward_rounded, size: 18, color: SitaraColors.muted),
           ],
         ),
       ),
@@ -385,7 +432,7 @@ class FakeDoorTile extends StatelessWidget {
 }
 
 /// "Launching soon, notify me" (D3).
-Future<void> showFakeDoorSheet(BuildContext context, {required String id, required String title, required String price}) {
+Future<void> showFakeDoorSheet(BuildContext context, {required String id, required String title}) {
   final p = ProfileScope.read(context);
   p.update((p) => p.fakeDoorTaps[id] = (p.fakeDoorTaps[id] ?? 0) + 1);
   return showModalBottomSheet<void>(
@@ -393,15 +440,14 @@ Future<void> showFakeDoorSheet(BuildContext context, {required String id, requir
     backgroundColor: SitaraColors.paper,
     showDragHandle: true,
     shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(28))),
-    builder: (ctx) => _FakeDoorSheet(id: id, title: title, price: price),
+    builder: (ctx) => _FakeDoorSheet(id: id, title: title),
   );
 }
 
 class _FakeDoorSheet extends StatefulWidget {
-  const _FakeDoorSheet({required this.id, required this.title, required this.price});
+  const _FakeDoorSheet({required this.id, required this.title});
   final String id;
   final String title;
-  final String price;
 
   @override
   State<_FakeDoorSheet> createState() => _FakeDoorSheetState();
@@ -424,8 +470,7 @@ class _FakeDoorSheetState extends State<_FakeDoorSheet> {
             Text(widget.title, style: SitaraType.display(26)),
             const SizedBox(height: 10),
             Text(
-              'We are putting the finishing touches on this. It will be ${widget.price}. '
-              'Want a quiet note when it is ready?',
+              'We are putting the finishing touches on this. Want a quiet note when it is ready?',
               style: SitaraType.body(16),
             ),
             const SizedBox(height: 28),

@@ -10,33 +10,38 @@
  "headline_area": "money",
  "notification": "Settle a pending bill or claim between 11:57am and 12:46pm.",
  "home": {
-  "headline": "A bright day for Scorpio Moons.",
-  "summary": "For Scorpio Moons, wishes, gains and friends come together. Today has a tailwind. Things you push on are likely to move, and people meet you halfway.",
+  "headline": "A bright day for Scorpio Moons. Best hour starts at 11:57am.",
+  "summary": "For Scorpio Moons today, wishes, gains and friends come together. Things you push on today are likely to move, and people meet you halfway.",
   "body": [
-   "The day lands most on money, especially gains, friends and wishes. It is a good moment to act on it.",
-   "Mind and mood looks the brightest today, while work wants a softer touch. Lean on the first, go easy on the second.",
+   "Most of today's energy goes to money, especially gains, friends and wishes. A good day for money matters: paying, planning or asking for what you are owed.",
+   "Mind and mood is your strongest area today: your thinking is clear.",
    "If you only do one thing, settle a pending bill or claim between 11:57am and 12:46pm. That hour is on your side."
   ],
   "area_lines": {
    "mind": {
     "band": "strong",
-    "text": "Wind at your back."
+    "text": "Clear and upbeat",
+    "detail": "Good for big thinking."
    },
    "health": {
     "band": "good",
-    "text": "Open and easy."
+    "text": "Good energy",
+    "detail": "You can do a bit more."
    },
    "work": {
     "band": "good",
-    "text": "Open and easy."
+    "text": "Good progress",
+    "detail": "Things move without forcing."
    },
    "money": {
     "band": "good",
-    "text": "Open and easy."
+    "text": "Good for money talks",
+    "detail": "Plans and payments go smoothly."
    },
    "love": {
     "band": "good",
-    "text": "Open and easy."
+    "text": "Easy to connect",
+    "detail": "A good day to make plans."
    }
   },
   "window_lines": {
@@ -56,6 +61,58 @@
     "start": "2026-12-04T06:00:00-08:00",
     "end": "2026-12-04T23:00:00-08:00",
     "band": "strong"
+   }
+  ],
+  "day_shape": [
+   {
+    "start": "2026-12-04T07:07:11-08:00",
+    "end": "2026-12-04T07:55:36-08:00",
+    "band": "good"
+   },
+   {
+    "start": "2026-12-04T07:55:36-08:00",
+    "end": "2026-12-04T08:44:02-08:00",
+    "band": "steady"
+   },
+   {
+    "start": "2026-12-04T08:44:02-08:00",
+    "end": "2026-12-04T11:09:19-08:00",
+    "band": "good"
+   },
+   {
+    "start": "2026-12-04T11:09:19-08:00",
+    "end": "2026-12-04T11:57:45-08:00",
+    "band": "steady"
+   },
+   {
+    "start": "2026-12-04T11:57:45-08:00",
+    "end": "2026-12-04T12:46:11-08:00",
+    "band": "strong"
+   },
+   {
+    "start": "2026-12-04T12:46:11-08:00",
+    "end": "2026-12-04T13:34:37-08:00",
+    "band": "good"
+   },
+   {
+    "start": "2026-12-04T13:34:37-08:00",
+    "end": "2026-12-04T15:59:54-08:00",
+    "band": "steady"
+   },
+   {
+    "start": "2026-12-04T15:59:54-08:00",
+    "end": "2026-12-04T21:34:55-08:00",
+    "band": "good"
+   },
+   {
+    "start": "2026-12-04T21:34:55-08:00",
+    "end": "2026-12-04T22:46:33-08:00",
+    "band": "strong"
+   },
+   {
+    "start": "2026-12-04T22:46:33-08:00",
+    "end": "2026-12-04T23:00:00-08:00",
+    "band": "good"
    }
   ],
   "why": [

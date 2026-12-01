@@ -10,33 +10,38 @@
  "headline_area": "work",
  "notification": "Tidy your list before adding to it between 12:09 and 1:06pm.",
  "home": {
-  "headline": "Go gently with work today.",
-  "summary": "Today asks for a little more care than usual. It is not a bad day, just one to take slowly. With the Moon where it is for you, this is the Moon's most tender spot for you, so energy and mood run lower.",
+  "headline": "Work needs patience today. Your best hour starts at 12:09pm.",
+  "summary": "Today needs a little more patience than usual. Expect some things to take longer. Today, the Moon sits in its most tender spot for you, so energy and mood run lower.",
   "body": [
-   "The day lands most on work, especially chores, competition and health routines. Keep things simple there and you will be fine.",
-   "Work looks the brightest today, while mind and mood wants a softer touch. Lean on the first, go easy on the second.",
+   "Most of today's energy goes to work, especially chores, competition and health routines. Work may move slower than you want. Finish what is already started instead of starting something new.",
+   "Mind and mood needs care: expect to feel a bit more sensitive.",
    "If you only do one thing, tidy your list before adding to it between 12:09 and 1:06pm. That hour is on your side."
   ],
   "area_lines": {
    "mind": {
     "band": "careful",
-    "text": "Go gently here."
+    "text": "Easily unsettled",
+    "detail": "Keep the noise low."
    },
    "health": {
     "band": "careful",
-    "text": "Go gently here."
+    "text": "Rest more",
+    "detail": "Energy dips, pace yourself."
    },
    "work": {
     "band": "steady",
-    "text": "Even, nothing to push."
+    "text": "Routine day",
+    "detail": "Keep to your usual pace."
    },
    "money": {
     "band": "steady",
-    "text": "Even, nothing to push."
+    "text": "Nothing major",
+    "detail": "A normal money day."
    },
    "love": {
     "band": "steady",
-    "text": "Even, nothing to push."
+    "text": "Calm",
+    "detail": "Nothing unusual at home."
    }
   },
   "window_lines": {
@@ -63,11 +68,58 @@
     "band": "steady"
    }
   ],
+  "day_shape": [
+   {
+    "start": "2026-12-04T06:28:29+05:30",
+    "end": "2026-12-04T08:22:13+05:30",
+    "band": "careful"
+   },
+   {
+    "start": "2026-12-04T08:22:13+05:30",
+    "end": "2026-12-04T10:15:56+05:30",
+    "band": "steady"
+   },
+   {
+    "start": "2026-12-04T10:15:56+05:30",
+    "end": "2026-12-04T12:09:40+05:30",
+    "band": "careful"
+   },
+   {
+    "start": "2026-12-04T12:09:40+05:30",
+    "end": "2026-12-04T13:06:32+05:30",
+    "band": "good"
+   },
+   {
+    "start": "2026-12-04T13:06:32+05:30",
+    "end": "2026-12-04T14:03:24+05:30",
+    "band": "steady"
+   },
+   {
+    "start": "2026-12-04T14:03:24+05:30",
+    "end": "2026-12-04T16:54:00+05:30",
+    "band": "careful"
+   },
+   {
+    "start": "2026-12-04T16:54:00+05:30",
+    "end": "2026-12-04T19:57:13+05:30",
+    "band": "steady"
+   },
+   {
+    "start": "2026-12-04T19:57:13+05:30",
+    "end": "2026-12-04T21:00:24+05:30",
+    "band": "careful"
+   },
+   {
+    "start": "2026-12-04T21:00:24+05:30",
+    "end": "2026-12-04T23:00:00+05:30",
+    "band": "steady"
+   }
+  ],
   "why": [
    {
     "reason_id": "chandra",
     "title": "Your Moon sign is Aquarius",
-    "text": "Today's Moon is in Virgo, the 8th sign from your Aquarius Moon. In that spot, this is the Moon's most tender spot for you, so energy and mood run lower."
+    "text": "Today's Moon is in Virgo, the 8th sign from your Aquarius Moon. In that spot, the Moon sits in its most tender spot for you, so energy and mood run lower."
    },
    {
     "reason_id": "tara",
