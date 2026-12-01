@@ -8,18 +8,19 @@
  "tone": "steady",
  "start_flag": "maintain",
  "headline_area": "work",
- "notification": "Make the decision you have been weighing between 5:22 and 6:31pm.",
+ "hard": false,
+ "notification": "An ordinary day. 5:22pm is a good hour for talking things through, writing and sorting things out.",
  "home": {
-  "headline": "Make the decision you have been weighing at 5:22pm.",
-  "summary": "An ordinary day, and that is fine.",
+  "headline": "An ordinary day, with a better hour at 5:22pm.",
+  "summary": "It's a good hour for talking things through, writing and sorting things out. If nothing needs it, that's fine too.",
   "chapters": [
    {
     "label": "Until 5:22pm",
-    "text": "Ordinary pace. Clear the small tasks."
+    "text": "Ordinary pace. Clear the small things."
    },
    {
     "label": "5:22 to 6:31pm",
-    "text": "Make the decision you have been weighing."
+    "text": "Your better hour. Use it if something needs it."
    },
    {
     "label": "After that",
@@ -31,7 +32,7 @@
    "best": {
     "start": "2026-12-05T17:22:51+05:30",
     "end": "2026-12-05T18:31:02+05:30",
-    "text": "Make the decision you have been weighing."
+    "text": "Good for talking things through, writing and sorting things out."
    },
    "avoid": {
     "start": "2026-12-05T09:35:57+05:30",

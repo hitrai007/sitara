@@ -8,18 +8,19 @@
  "tone": "steady",
  "start_flag": "maintain",
  "headline_area": "love",
- "notification": "Send the message you have been sitting on between 5:51 and 6:54pm.",
+ "hard": false,
+ "notification": "An ordinary day. 5:51pm is a good hour for asking for help or advice.",
  "home": {
-  "headline": "Send the message you have been sitting on at 5:51pm.",
-  "summary": "An ordinary day, and that is fine.",
+  "headline": "An ordinary day, with a better hour at 5:51pm.",
+  "summary": "It's a good hour for asking for help or advice. If nothing needs it, that's fine too.",
   "chapters": [
    {
     "label": "Until 5:51pm",
-    "text": "Go slow. Finish things, don't start new ones."
+    "text": "Go slow. Finish things rather than start new ones."
    },
    {
     "label": "5:51 to 6:54pm",
-    "text": "Send the message you have been sitting on."
+    "text": "Your better hour. Use it if something needs it."
    },
    {
     "label": "After that",
@@ -31,7 +32,7 @@
    "best": {
     "start": "2026-12-06T17:51:25+05:30",
     "end": "2026-12-06T18:54:39+05:30",
-    "text": "Send the message you have been sitting on."
+    "text": "Good for asking for help or advice."
    },
    "avoid": {
     "start": "2026-12-06T16:26:12+05:30",

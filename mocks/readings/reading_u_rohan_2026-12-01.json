@@ -8,18 +8,19 @@
  "tone": "strong",
  "start_flag": "begin",
  "headline_area": "money",
- "notification": "Have the money talk you have been planning between 8:26 and 9:06am.",
+ "hard": false,
+ "notification": "A strong morning ahead. 8:26am is a good hour for speaking up for yourself.",
  "home": {
-  "headline": "Have the money talk you have been planning at 8:26am.",
-  "summary": "A clear, confident day. People are more likely to say yes.",
+  "headline": "A strong morning ahead, at its best at 8:26am.",
+  "summary": "It's a good hour for speaking up for yourself.",
   "chapters": [
    {
     "label": "Until 8:26am",
-    "text": "Steady work. Save the big thing for your hour."
+    "text": "Steady work. Save the bigger thing for your hour."
    },
    {
     "label": "8:26 to 9:06am",
-    "text": "Have the money talk you have been planning."
+    "text": "Your better hour. Use it if something needs it."
    },
    {
     "label": "After that",
@@ -31,7 +32,7 @@
     "area": "money",
     "band": "strong",
     "lean": true,
-    "text": "A good day to ask, settle or plan. Have the talk at 8:26am."
+    "text": "Money should be the easier subject today. If something needs asking or settling, 8:26am is the hour."
    },
    {
     "area": "feel",
@@ -50,7 +51,7 @@
    "best": {
     "start": "2026-12-01T08:26:08+00:00",
     "end": "2026-12-01T09:06:46+00:00",
-    "text": "Have the money talk you have been planning."
+    "text": "Good for speaking up for yourself."
    },
    "avoid": {
     "start": "2026-12-01T13:51:16+00:00",

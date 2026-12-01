@@ -8,22 +8,23 @@
  "tone": "careful",
  "start_flag": "maintain",
  "headline_area": "mind",
- "notification": "Send the message that matters most today between 7:46 and 8:27am.",
+ "hard": true,
+ "notification": "A slower day. If you can, keep the harder thing for 7:46am.",
  "home": {
-  "headline": "Send the message that matters most today at 7:46am.",
-  "summary": "Expect to move slower than you want. That is okay.",
+  "headline": "A slower day, and it isn't you. Your kinder hour is 7:46am.",
+  "summary": "If something has been sitting with you, 7:46am is a kinder hour for it. Tomorrow starts lighter.",
   "chapters": [
    {
     "label": "Until 7:46am",
-    "text": "Go slow. Finish things, don't start new ones."
+    "text": "Go slow. Finish things rather than start new ones."
    },
    {
     "label": "7:46 to 8:27am",
-    "text": "Send the message that matters most today."
+    "text": "Your kinder hour. Keep it for the thing that matters most."
    },
    {
     "label": "After that",
-    "text": "Keep the evening light and sleep a little earlier."
+    "text": "Keep the evening light and sleep a little earlier. Tomorrow starts lighter."
    }
   ],
   "areas": [
@@ -50,7 +51,7 @@
    "best": {
     "start": "2026-12-02T07:46:52+00:00",
     "end": "2026-12-02T08:27:21+00:00",
-    "text": "Send the message that matters most today."
+    "text": "Good for talking things through, writing and sorting things out."
    },
    "avoid": {
     "start": "2026-12-02T11:49:43+00:00",

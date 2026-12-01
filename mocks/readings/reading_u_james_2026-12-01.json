@@ -8,18 +8,19 @@
  "tone": "steady",
  "start_flag": "begin",
  "headline_area": "money",
- "notification": "Make a plan for something you want between 8:26 and 9:06am.",
+ "hard": false,
+ "notification": "An ordinary day. 8:26am is a good hour for speaking up for yourself.",
  "home": {
-  "headline": "Make a plan for something you want at 8:26am.",
-  "summary": "An ordinary day, and that is fine.",
+  "headline": "An ordinary day, with a better hour at 8:26am.",
+  "summary": "It's a good hour for speaking up for yourself. If nothing needs it, that's fine too.",
   "chapters": [
    {
     "label": "Until 8:26am",
-    "text": "Ordinary pace. Clear the small tasks."
+    "text": "Ordinary pace. Clear the small things."
    },
    {
     "label": "8:26 to 9:06am",
-    "text": "Make a plan for something you want."
+    "text": "Your better hour. Use it if something needs it."
    },
    {
     "label": "After that",
@@ -31,7 +32,7 @@
    "best": {
     "start": "2026-12-01T08:26:08+00:00",
     "end": "2026-12-01T09:06:46+00:00",
-    "text": "Make a plan for something you want."
+    "text": "Good for speaking up for yourself."
    },
    "avoid": {
     "start": "2026-12-01T13:51:16+00:00",

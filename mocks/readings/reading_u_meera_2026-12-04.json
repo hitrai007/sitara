@@ -8,22 +8,23 @@
  "tone": "split",
  "start_flag": "maintain",
  "headline_area": "health",
- "notification": "Make the call you have been putting off between 1:03 and 1:55pm.",
+ "hard": true,
+ "notification": "A heavy start. If you can, keep the harder thing for 1:03pm.",
  "home": {
-  "headline": "Make the call you have been putting off at 1:03pm.",
-  "summary": "The first part of the day will feel heavier. It eases by your hour.",
+  "headline": "A heavy start, and it isn't you. It should feel lighter from 1:03pm.",
+  "summary": "If something has been sitting with you, 1:03pm is a kinder hour for it. Tomorrow starts lighter.",
   "chapters": [
    {
     "label": "Until 1:03pm",
-    "text": "Go slow. Finish things, don't start new ones."
+    "text": "Go slow. Finish things rather than start new ones."
    },
    {
     "label": "1:03 to 1:55pm",
-    "text": "Make the call you have been putting off."
+    "text": "Your kinder hour. Keep it for the thing that matters most."
    },
    {
     "label": "After that",
-    "text": "Keep the evening light and sleep a little earlier."
+    "text": "Keep the evening light and sleep a little earlier. Tomorrow starts lighter."
    }
   ],
   "areas": [
@@ -50,7 +51,7 @@
    "best": {
     "start": "2026-12-04T13:03:06+05:30",
     "end": "2026-12-04T13:55:02+05:30",
-    "text": "Make the call you have been putting off."
+    "text": "Good for the people you care about."
    },
    "avoid": {
     "start": "2026-12-04T10:53:16+05:30",

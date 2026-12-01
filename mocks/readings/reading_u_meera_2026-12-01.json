@@ -8,18 +8,19 @@
  "tone": "steady",
  "start_flag": "maintain",
  "headline_area": "love",
- "notification": "Send the message you have been sitting on between 8:41 and 9:33am.",
+ "hard": false,
+ "notification": "An ordinary day. 8:41am is a good hour for the people you care about.",
  "home": {
-  "headline": "Send the message you have been sitting on at 8:41am.",
-  "summary": "An ordinary day, and that is fine.",
+  "headline": "An ordinary day, with a better hour at 8:41am.",
+  "summary": "It's a good hour for the people you care about. If nothing needs it, that's fine too.",
   "chapters": [
    {
     "label": "Until 8:41am",
-    "text": "Steady work. Save the big thing for your hour."
+    "text": "Steady work. Save the bigger thing for your hour."
    },
    {
     "label": "8:41 to 9:33am",
-    "text": "Send the message you have been sitting on."
+    "text": "Your better hour. Use it if something needs it."
    },
    {
     "label": "After that",
@@ -31,7 +32,7 @@
    "best": {
     "start": "2026-12-01T08:41:31+05:30",
     "end": "2026-12-01T09:33:38+05:30",
-    "text": "Send the message you have been sitting on."
+    "text": "Good for the people you care about."
    },
    "avoid": {
     "start": "2026-12-01T14:46:21+05:30",

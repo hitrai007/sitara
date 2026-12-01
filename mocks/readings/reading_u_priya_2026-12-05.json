@@ -8,22 +8,23 @@
  "tone": "careful",
  "start_flag": "maintain",
  "headline_area": "mind",
- "notification": "Do the one task that matters most today between 6 and 8pm.",
+ "hard": true,
+ "notification": "A slower day. Around 6 to 8pm is the better window.",
  "home": {
-  "headline": "Do the one task that matters most today between 6 and 8pm.",
-  "summary": "For Scorpio Moons: expect to move slower than you want. That is okay. Born at an unknown time, so your hour is a wider window.",
+  "headline": "A slower day, easier in the evening.",
+  "summary": "The better window is around 6 to 8pm. If something can wait, wait for then.",
   "chapters": [
    {
     "label": "Until 6pm",
-    "text": "Go slow. Finish things, don't start new ones."
+    "text": "Go slow. Finish things rather than start new ones."
    },
    {
     "label": "6 to 8pm",
-    "text": "Do the one task that matters most today."
+    "text": "Your kinder hour. Keep it for the thing that matters most."
    },
    {
     "label": "After that",
-    "text": "Keep the evening light and sleep a little earlier."
+    "text": "Keep the evening light and sleep a little earlier. Monday looks lighter."
    }
   ],
   "areas": [
@@ -50,7 +51,7 @@
    "best": {
     "start": "2026-12-05T18:00:00-08:00",
     "end": "2026-12-05T20:00:00-08:00",
-    "text": "Do the one task that matters most today."
+    "text": "Good for family and things close to home."
    },
    "avoid": {
     "start": "2026-12-05T09:33:07-08:00",

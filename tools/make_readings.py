@@ -216,6 +216,16 @@ AREA_LINE = {  # area -> band -> (short label shown in the list, longer line)
 BEST_HOUR_FALLBACK = ["do the one task that matters most today", "make the call you have been putting off",
                       "send the message that matters most today"]
 
+HOUR_SUITS = {  # what an hour is good for, from the planet that rules it (plain words, no astrology)
+    "Mercury": "talking things through, writing and sorting things out",
+    "Jupiter": "asking for help or advice",
+    "Venus": "the people you care about",
+    "Sun": "speaking up for yourself",
+    "Mars": "getting moving on something",
+    "Saturn": "steady, careful work",
+    "Moon": "family and things close to home",
+}
+
 BAND_ORDER = ["rough", "careful", "steady", "good", "strong"]
 
 
@@ -278,7 +288,7 @@ def overlaps(a0, a1, b0, b1):
     return a0 < b1 and b0 < a1
 
 
-def make(natal, daily, prev):
+def make(natal, daily, prev, lighter_next=None):
     uid, date = daily["user_id"], daily["date"]
     name = FIRST_NAMES.get(uid, "friend")
     known = natal["birth"]["time_precision"] == "exact"
@@ -379,76 +389,106 @@ def make(natal, daily, prev):
             split, tone = False, band(v_day)
     rk = w.get("rahu_kaal") or {}
 
-    # The best hour is for doing, never for resting (Hitesh, 1 Dec 2026).
-    top_area = max(scores, key=scores.get)
-    if band(scores[top_area]) in ("steady", "good", "strong"):
-        action = pick(ACTIONS[(top_area, True)], uid, date, top_area)
-        action_area = top_area
-    else:
-        action = pick(BEST_HOUR_FALLBACK, uid, date)
-        action_area = None
-    Action = action[0].upper() + action[1:]
+    # What the hour suits comes from the ruler of that hour, a real engine fact. We never invent a
+    # task from the user's life (voice guide, 1 Dec 2026).
+    lord = best["lord"] if best else None
+    friendly = bool(lord) and (lord == ref_lord or lord in FRIENDS.get(ref_lord, set()))
+    suits = HOUR_SUITS.get(lord) if friendly else None
+    hard = tone in ("careful", "rough") or (split and after["v"] > before["v"])
+    prev_hard = bool(prev) and prev.get("hard", False)
 
-    # Unknown birth time: no exact minutes. Widen to a two-hour window on round hours, say so once.
+    # Unknown birth time: no exact minutes. Widen to a two-hour window on round hours.
     hour_start = hour_end = None
     if best:
         hour_start, hour_end = best["start"], best["end"]
         if not known:
             a = iso(best["start"]).replace(minute=0, second=0)
             hour_start, hour_end = a.isoformat(), a.replace(hour=min(a.hour + 2, 23)).isoformat()
+    t = clock(hour_start) if best else None
+    part = "morning" if (best and iso(hour_start).hour < 12) else ("afternoon" if best and iso(hour_start).hour < 17 else "evening")
+    window = f"around {span(hour_start, hour_end)}" if best else None
+
+    # When it gets better: the next lighter day, from the engine's own look-ahead.
+    lift = None
+    if hard and lighter_next:
+        lift = "Tomorrow starts lighter." if lighter_next == "tomorrow" else f"{lighter_next} looks lighter."
+
+    # Headline: forecast first, with the exact hour. Never an order, never a personality word.
+    if not best:
+        headline = "A quiet day. Go at your own pace."
+    elif not known:
+        mood = {"strong": "A bright day", "good": "A good day", "steady": "An ordinary day",
+                "careful": "A slower day", "rough": "A slower day", "split": "A day of two halves"}[tone]
+        headline = f"{mood}, easier in the {part}." if hard or tone == "steady" else f"{mood}, at its best in the {part}."
+    elif hard and prev_hard:
+        headline = f"Another slower one, but your kinder hour comes {'early' if part == 'morning' else 'later'}, at {t}."
+    elif split and after["v"] > before["v"]:
+        headline = f"A heavy start, and it isn't you. It should feel lighter from {t}."
+    elif split:
+        headline = f"A strong day until about {clock(after['start'])}. Your hour is {t}."
+    elif hard:
+        lead = "A heavy morning" if part != "morning" else "A slower day"
+        headline = f"{lead}, and it isn't you. " + (f"It should feel lighter from {t}." if part != "morning" else f"Your kinder hour is {t}.")
+    elif tone == "strong":
+        headline = f"A strong {part} ahead, at its best at {t}."
+    elif tone == "good":
+        headline = f"A good day, with your best hour at {t}."
+    else:
+        headline = f"An ordinary day, with a better hour at {t}."
+
+    # The line under it: what to make of it. A use for the hour only when the engine gives one.
+    if not best:
+        under = "Nothing needs pushing today."
+    elif not known:
+        under = f"The better window is {window}. If something can wait, wait for then."
+        if prev is None:
+            under += " We don't have your birth time, so this is a window rather than an exact hour."
+    elif hard:
+        under = (f"Keep today small. {lift}" if prev_hard and lift else
+                 f"If something has been sitting with you, {t} is a kinder hour for it." if suits else
+                 f"Let {t} be the first thing that asks something of you.")
+        if lift and not prev_hard:
+            under += f" {lift}"
+    elif suits:
+        under = f"It's a good hour for {suits}."
+        if tone == "steady":
+            under += " If nothing needs it, that's fine too."
+    else:
+        under = f"If something can wait until {t}, it can. If it can't, that's fine too."
+
+    # Push: the same hour, written the same way. A real use if there is one, else the forecast.
+    lead_phrase = headline.split(",")[0].split(". ")[0].rstrip(".")
+    if not best:
+        notification = headline
+    elif not known:
+        notification = f"{lead_phrase}. {window[0].upper() + window[1:]} is the better window."
+    elif hard:
+        notification = f"{lead_phrase}. If you can, keep the harder thing for {t}."
+    elif suits:
+        notification = f"{lead_phrase}. {t} is a good hour for {suits}."
+    else:
+        notification = f"{lead_phrase}. If something can wait, {t} is the better hour."
+    if len(notification) > 110:
+        notification = notification[:107].rsplit(" ", 1)[0] + "..."
+    summary = under
+
     best_line = avoid_line = None
     if best:
-        best_line = {"start": hour_start, "end": hour_end, "text": Action + "."}
+        best_line = {"start": hour_start, "end": hour_end,
+                     "text": (f"Good for {suits}." if suits else "Your kinder hour today." if hard else "The better hour today.")}
     if rk.get("start") and iso(rk["start"]) >= send and not (
             hour_start and overlaps(iso(rk["start"]), iso(rk["end"]), iso(hour_start), iso(hour_end))):
         avoid_line = {"start": rk["start"], "end": rk["end"], "text": "No fresh starts. No big decisions."}
 
-    # Headline and push: the same sentence, one time.
-    part = "morning" if (best and iso(hour_start).hour < 12) else ("afternoon" if best and iso(hour_start).hour < 17 else "evening")
-    if best and known:
-        when = clock(hour_start)
-        tail = {
-            "strong": f" A good {part} to be direct.", "good": f" A good {part} to be direct.",
-            "steady": " The rest of the day is yours.",
-            "careful": " Go slow before and after.", "rough": " Go slow before and after.",
-            "split": " The morning can wait." if (part != "morning" and after["v"] > before["v"]) else "",
-        }[tone]
-        headline = f"{Action} at {when}.{tail}"
-        if len(headline) > 70:
-            headline = f"{Action} at {when}."
-        notification = f"{Action} {between(hour_start, hour_end)}."
-    elif best:
-        headline = f"{Action} {between(hour_start, hour_end)}."
-        notification = headline
-    else:
-        headline = "A quiet day. Go at your own pace."
-        notification = headline
-    if len(notification) > 90:
-        notification = notification[:87].rsplit(" ", 1)[0] + "..."
-
-    # One line under the headline: the feeling, in a few words.
-    feel = {
-        "strong": "A clear, confident day. People are more likely to say yes.",
-        "good": "An easy day to get things moving.",
-        "steady": "An ordinary day, and that is fine.",
-        "careful": "Expect to move slower than you want. That is okay.",
-        "rough": "Your energy is lower today. Do less, and do it well.",
-        "split": ("Your energy is best up to your hour, then it fades. Front-load the day." if before["v"] > after["v"]
-                  else "The first part of the day will feel heavier. It eases by your hour."),
-    }[tone]
-    summary = f"For {natal_moon} Moons: {feel[0].lower() + feel[1:]}" if not known else feel
-    if not known:
-        summary += " Born at an unknown time, so your hour is a wider window."
-
-    # Chapters: before your hour, your hour, after it. Replaces the repeating paragraphs.
+    # Chapters: before your hour, your hour, after it.
     def chapter_text(v, when):
         bnd = band(v)
         if when == "before":
-            return {"strong": "Steady work. Save the big thing for your hour.",
-                    "good": "Steady work. Save the big thing for your hour.",
-                    "steady": "Ordinary pace. Clear the small tasks.",
-                    "careful": "Go slow. Finish things, don't start new ones.",
-                    "rough": "Go slow. Finish things, don't start new ones."}[bnd]
+            return {"strong": "Steady work. Save the bigger thing for your hour.",
+                    "good": "Steady work. Save the bigger thing for your hour.",
+                    "steady": "Ordinary pace. Clear the small things.",
+                    "careful": "Go slow. Finish things rather than start new ones.",
+                    "rough": "Go slow. Finish things rather than start new ones."}[bnd]
         return {"strong": "Keep going on what you started.", "good": "Keep going on what you started.",
                 "steady": "Keep it light.",
                 "careful": "Keep the evening light and sleep a little earlier.",
@@ -456,20 +496,24 @@ def make(natal, daily, prev):
 
     chapters = []
     if best:
-        seg_at = lambda t: next((sg["v"] for sg in segs if iso(sg["start"]) <= t < iso(sg["end"])), v_day)
+        seg_at = lambda tt: next((sg["v"] for sg in segs if iso(sg["start"]) <= tt < iso(sg["end"])), v_day)
         chapters.append({"label": f"Until {clock(hour_start)}", "text": chapter_text(seg_at(day_start), "before")})
-        chapters.append({"label": span(hour_start, hour_end), "text": Action + "."})
-        chapters.append({"label": "After that", "text": chapter_text(seg_at(min(iso(hour_end), day_end - (day_end - day_start) / 1000)), "after")})
+        chapters.append({"label": span(hour_start, hour_end),
+                         "text": ("Your kinder hour. Keep it for the thing that matters most." if hard else
+                                  "Your better hour. Use it if something needs it.")})
+        after_txt = chapter_text(seg_at(min(iso(hour_end), day_end - (day_end - day_start) / 1000)), "after")
+        if lift:
+            after_txt += f" {lift}"
+        chapters.append({"label": "After that", "text": after_txt})
 
     # Areas: only the two or three that moved. Health and mind merge into "How you feel".
     s2 = dict(scores)
     hv, mv = s2.pop("health"), s2.pop("mind")
     s2["feel"] = min(hv, mv) if (hv < 0 and mv < 0) else (hv if abs(hv) >= abs(mv) else mv)
-    t = clock(hour_start) if (best and known) else None
     sentences = {
         ("work", True): "Follow up on something already moving. Effort lands today.",
-        ("work", False): "Finish what you started." + (f" Don't open anything new before {t}." if t else ""),
-        ("money", True): "A good day to ask, settle or plan." + (f" Have the talk at {t}." if t and action_area == "money" else ""),
+        ("work", False): "Finish what you started." + (f" Don't open anything new before {t}." if t and known else ""),
+        ("money", True): "Money should be the easier subject today." + (f" If something needs asking or settling, {t} is the hour." if t and known else ""),
         ("money", False): "Wait a day on anything you don't need.",
         ("love", True): "People close to you are easy to reach. Make the plan.",
         ("love", False): "Listen first. Keep plans at home light.",
@@ -521,6 +565,7 @@ def make(natal, daily, prev):
         "user_id": uid, "first_name": name, "date": date,
         "confidence": confidence, "tone": tone, "start_flag": start_flag,
         "headline_area": headline_area,
+        "hard": hard,
         "notification": notification,
         "home": {
             "headline": headline,
@@ -542,10 +587,16 @@ def main():
     for natal_path in sorted(glob.glob(os.path.join(MOCKS, "natal_*.json"))):
         natal = json.load(open(natal_path))
         uid = natal["user_id"]
+        dailies = [json.load(open(pth)) for pth in sorted(glob.glob(os.path.join(MOCKS, f"daily_{uid}_*.json")))]
+        # First pass: which days are lighter, so a hard day can say when it gets better.
+        light = [not make(natal, d, None)["hard"] for d in dailies]
         prev = None
-        for daily_path in sorted(glob.glob(os.path.join(MOCKS, f"daily_{uid}_*.json"))):
-            daily = json.load(open(daily_path))
-            r = make(natal, daily, prev)
+        for i, daily in enumerate(dailies):
+            nxt = next((j for j in range(i + 1, len(dailies)) if light[j]), None)
+            lighter_next = None
+            if nxt is not None:
+                lighter_next = "tomorrow" if nxt == i + 1 else datetime.fromisoformat(dailies[nxt]["date"]).strftime("%A")
+            r = make(natal, daily, prev, lighter_next)
             with open(os.path.join(OUT, f"reading_{uid}_{daily['date']}.json"), "w") as f:
                 json.dump(r, f, indent=1, ensure_ascii=False)
             prev = r

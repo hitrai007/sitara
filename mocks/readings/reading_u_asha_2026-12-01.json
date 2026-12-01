@@ -8,22 +8,23 @@
  "tone": "split",
  "start_flag": "maintain",
  "headline_area": "love",
- "notification": "Make a plan for something you want between 4:53 and 5:50pm.",
+ "hard": true,
+ "notification": "A heavy start. If you can, keep the harder thing for 4:53pm.",
  "home": {
-  "headline": "Make a plan for something you want at 4:53pm. The morning can wait.",
-  "summary": "The first part of the day will feel heavier. It eases by your hour.",
+  "headline": "A heavy start, and it isn't you. It should feel lighter from 4:53pm.",
+  "summary": "If something has been sitting with you, 4:53pm is a kinder hour for it. Saturday looks lighter.",
   "chapters": [
    {
     "label": "Until 4:53pm",
-    "text": "Ordinary pace. Clear the small tasks."
+    "text": "Ordinary pace. Clear the small things."
    },
    {
     "label": "4:53 to 5:50pm",
-    "text": "Make a plan for something you want."
+    "text": "Your kinder hour. Keep it for the thing that matters most."
    },
    {
     "label": "After that",
-    "text": "Keep going on what you started."
+    "text": "Keep going on what you started. Saturday looks lighter."
    }
   ],
   "areas": [
@@ -43,14 +44,14 @@
     "area": "money",
     "band": "good",
     "lean": true,
-    "text": "A good day to ask, settle or plan."
+    "text": "Money should be the easier subject today. If something needs asking or settling, 4:53pm is the hour."
    }
   ],
   "window_lines": {
    "best": {
     "start": "2026-12-01T16:53:12+05:30",
     "end": "2026-12-01T17:50:08+05:30",
-    "text": "Make a plan for something you want."
+    "text": "Good for family and things close to home."
    },
    "avoid": {
     "start": "2026-12-01T14:59:19+05:30",

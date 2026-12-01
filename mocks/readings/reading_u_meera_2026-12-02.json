@@ -8,22 +8,23 @@
  "tone": "split",
  "start_flag": "maintain",
  "headline_area": "love",
- "notification": "Make the decision you have been weighing between 2:46 and 3:38pm.",
+ "hard": true,
+ "notification": "A heavy start. If you can, keep the harder thing for 2:46pm.",
  "home": {
-  "headline": "Make the decision you have been weighing at 2:46pm.",
-  "summary": "The first part of the day will feel heavier. It eases by your hour.",
+  "headline": "A heavy start, and it isn't you. It should feel lighter from 2:46pm.",
+  "summary": "If something has been sitting with you, 2:46pm is a kinder hour for it. Tomorrow starts lighter.",
   "chapters": [
    {
     "label": "Until 2:46pm",
-    "text": "Ordinary pace. Clear the small tasks."
+    "text": "Ordinary pace. Clear the small things."
    },
    {
     "label": "2:46 to 3:38pm",
-    "text": "Make the decision you have been weighing."
+    "text": "Your kinder hour. Keep it for the thing that matters most."
    },
    {
     "label": "After that",
-    "text": "Keep it light."
+    "text": "Keep it light. Tomorrow starts lighter."
    }
   ],
   "areas": [],
@@ -31,7 +32,7 @@
    "best": {
     "start": "2026-12-02T14:46:32+05:30",
     "end": "2026-12-02T15:38:35+05:30",
-    "text": "Make the decision you have been weighing."
+    "text": "Good for steady, careful work."
    },
    "avoid": {
     "start": "2026-12-02T12:10:23+05:30",

@@ -40,10 +40,11 @@ List<InlineSpan> timeSpans(String text, TextStyle base) {
 
 /// Option A from the review: type only. Your hour, and a window to leave empty when there is one.
 class HourBlock extends StatelessWidget {
-  const HourBlock({super.key, required this.best, required this.avoid, required this.cityName});
+  const HourBlock({super.key, required this.best, required this.avoid, required this.cityName, this.showCity = false});
   final WindowLine? best;
   final WindowLine? avoid;
   final String cityName;
+  final bool showCity; // only when the city's clock differs from the phone's
 
   @override
   Widget build(BuildContext context) {
@@ -58,8 +59,10 @@ class HourBlock extends StatelessWidget {
         if (best != null) _row('Best hour', best!, SitaraColors.dusk),
         if (best != null && avoid != null) const SizedBox(height: 22),
         if (avoid != null) _row('Leave empty', avoid!, SitaraColors.ink),
-        const SizedBox(height: 14),
-        Text('Times for $cityName', style: SitaraType.body(12, color: SitaraColors.muted)),
+        if (showCity) ...[
+          const SizedBox(height: 14),
+          Text('Times in $cityName', style: SitaraType.body(12, color: SitaraColors.muted)),
+        ],
       ],
     );
   }

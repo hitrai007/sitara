@@ -8,18 +8,19 @@
  "tone": "steady",
  "start_flag": "maintain",
  "headline_area": "love",
- "notification": "Make the decision you have been weighing between 7:52 and 8:31am.",
+ "hard": false,
+ "notification": "An ordinary day. 7:52am is a good hour for speaking up for yourself.",
  "home": {
-  "headline": "Make the decision you have been weighing at 7:52am.",
-  "summary": "An ordinary day, and that is fine.",
+  "headline": "An ordinary day, with a better hour at 7:52am.",
+  "summary": "It's a good hour for speaking up for yourself. If nothing needs it, that's fine too.",
   "chapters": [
    {
     "label": "Until 7:52am",
-    "text": "Steady work. Save the big thing for your hour."
+    "text": "Steady work. Save the bigger thing for your hour."
    },
    {
     "label": "7:52 to 8:31am",
-    "text": "Make the decision you have been weighing."
+    "text": "Your better hour. Use it if something needs it."
    },
    {
     "label": "After that",
@@ -31,7 +32,7 @@
    "best": {
     "start": "2026-12-06T07:52:05+00:00",
     "end": "2026-12-06T08:31:58+00:00",
-    "text": "Make the decision you have been weighing."
+    "text": "Good for speaking up for yourself."
    },
    "avoid": {
     "start": "2026-12-06T14:50:51+00:00",

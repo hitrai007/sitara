@@ -8,18 +8,19 @@
  "tone": "split",
  "start_flag": "maintain",
  "headline_area": "money",
- "notification": "Have the money talk you have been planning between 3:01 and 3:58pm.",
+ "hard": false,
+ "notification": "A strong day until about 3:48pm. 3:01pm is a good hour for asking for help or advice.",
  "home": {
-  "headline": "Have the money talk you have been planning at 3:01pm.",
-  "summary": "Your energy is best up to your hour, then it fades. Front-load the day.",
+  "headline": "A strong day until about 3:48pm. Your hour is 3:01pm.",
+  "summary": "It's a good hour for asking for help or advice.",
   "chapters": [
    {
     "label": "Until 3:01pm",
-    "text": "Ordinary pace. Clear the small tasks."
+    "text": "Ordinary pace. Clear the small things."
    },
    {
     "label": "3:01 to 3:58pm",
-    "text": "Have the money talk you have been planning."
+    "text": "Your better hour. Use it if something needs it."
    },
    {
     "label": "After that",
@@ -31,7 +32,7 @@
     "area": "money",
     "band": "good",
     "lean": true,
-    "text": "A good day to ask, settle or plan. Have the talk at 3:01pm."
+    "text": "Money should be the easier subject today. If something needs asking or settling, 3:01pm is the hour."
    },
    {
     "area": "feel",
@@ -50,7 +51,7 @@
    "best": {
     "start": "2026-12-07T15:01:20+05:30",
     "end": "2026-12-07T15:58:08+05:30",
-    "text": "Have the money talk you have been planning."
+    "text": "Good for asking for help or advice."
    },
    "avoid": {
     "start": "2026-12-07T07:55:20+05:30",

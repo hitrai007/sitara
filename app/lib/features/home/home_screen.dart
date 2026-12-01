@@ -186,6 +186,7 @@ class _ReadingView extends StatelessWidget {
                     best: daily.hasWindows ? reading.best : null,
                     avoid: daily.hasWindows ? reading.avoid : null,
                     cityName: daily.city.name,
+                    showCity: daily.sunrise != null && !sameOffsetAsPhone(daily.sunrise!),
                   ),
                 ),
                 // Below the fold: optional, quieter.

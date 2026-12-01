@@ -8,18 +8,19 @@
  "tone": "split",
  "start_flag": "maintain",
  "headline_area": "love",
- "notification": "Send the message you have been sitting on between 7:52 and 8:31am.",
+ "hard": false,
+ "notification": "A strong day until about 8:08am. 7:52am is a good hour for speaking up for yourself.",
  "home": {
-  "headline": "Send the message you have been sitting on at 7:52am.",
-  "summary": "Your energy is best up to your hour, then it fades. Front-load the day.",
+  "headline": "A strong day until about 8:08am. Your hour is 7:52am.",
+  "summary": "It's a good hour for speaking up for yourself.",
   "chapters": [
    {
     "label": "Until 7:52am",
-    "text": "Steady work. Save the big thing for your hour."
+    "text": "Steady work. Save the bigger thing for your hour."
    },
    {
     "label": "7:52 to 8:31am",
-    "text": "Send the message you have been sitting on."
+    "text": "Your better hour. Use it if something needs it."
    },
    {
     "label": "After that",
@@ -31,7 +32,7 @@
    "best": {
     "start": "2026-12-06T07:52:05+00:00",
     "end": "2026-12-06T08:31:58+00:00",
-    "text": "Send the message you have been sitting on."
+    "text": "Good for speaking up for yourself."
    },
    "avoid": {
     "start": "2026-12-06T14:50:51+00:00",

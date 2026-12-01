@@ -8,22 +8,23 @@
  "tone": "split",
  "start_flag": "maintain",
  "headline_area": "work",
- "notification": "Send the message that matters most today between 2:59 and 3:56pm.",
+ "hard": true,
+ "notification": "Another slower one. If you can, keep the harder thing for 2:59pm.",
  "home": {
-  "headline": "Send the message that matters most today at 2:59pm.",
-  "summary": "The first part of the day will feel heavier. It eases by your hour.",
+  "headline": "Another slower one, but your kinder hour comes later, at 2:59pm.",
+  "summary": "Keep today small. Saturday looks lighter.",
   "chapters": [
    {
     "label": "Until 2:59pm",
-    "text": "Go slow. Finish things, don't start new ones."
+    "text": "Go slow. Finish things rather than start new ones."
    },
    {
     "label": "2:59 to 3:56pm",
-    "text": "Send the message that matters most today."
+    "text": "Your kinder hour. Keep it for the thing that matters most."
    },
    {
     "label": "After that",
-    "text": "Keep the evening light and sleep a little earlier."
+    "text": "Keep the evening light and sleep a little earlier. Saturday looks lighter."
    }
   ],
   "areas": [
@@ -50,7 +51,7 @@
    "best": {
     "start": "2026-12-03T14:59:56+05:30",
     "end": "2026-12-03T15:56:49+05:30",
-    "text": "Send the message that matters most today."
+    "text": "Good for speaking up for yourself."
    },
    "avoid": {
     "start": "2026-12-03T13:34:36+05:30",

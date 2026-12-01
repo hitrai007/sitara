@@ -51,6 +51,16 @@ String formatContractDate(String yyyyMmDd) {
 
 String formatBirthDate(DateTime d) => '${d.day} ${_months[d.month - 1]} ${d.year}';
 
+/// True when the ISO string's UTC offset matches the phone's current offset. Used only to decide
+/// whether to label times with the city; times themselves are never converted.
+bool sameOffsetAsPhone(String iso) {
+  final m = RegExp(r'([+-])(\d{2}):(\d{2})$').firstMatch(iso);
+  if (m == null) return iso.endsWith('Z') && DateTime.now().timeZoneOffset == Duration.zero;
+  final mins = int.parse(m.group(2)!) * 60 + int.parse(m.group(3)!);
+  final offset = Duration(minutes: m.group(1) == '-' ? -mins : mins);
+  return offset == DateTime.now().timeZoneOffset;
+}
+
 /// A greeting from the city-local sunrise clock of the reading, not the phone clock.
 String greetingFor(int cityHour) {
   if (cityHour < 12) return 'Good morning';

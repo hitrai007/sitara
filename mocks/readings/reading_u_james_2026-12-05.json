@@ -8,18 +8,19 @@
  "tone": "strong",
  "start_flag": "begin",
  "headline_area": "love",
- "notification": "Make a plan for something you want between 5:11 and 6:31pm.",
+ "hard": false,
+ "notification": "A strong evening ahead. 5:11pm is a good hour for family and things close to home.",
  "home": {
-  "headline": "Make a plan for something you want at 5:11pm.",
-  "summary": "A clear, confident day. People are more likely to say yes.",
+  "headline": "A strong evening ahead, at its best at 5:11pm.",
+  "summary": "It's a good hour for family and things close to home.",
   "chapters": [
    {
     "label": "Until 5:11pm",
-    "text": "Steady work. Save the big thing for your hour."
+    "text": "Steady work. Save the bigger thing for your hour."
    },
    {
     "label": "5:11 to 6:31pm",
-    "text": "Make a plan for something you want."
+    "text": "Your better hour. Use it if something needs it."
    },
    {
     "label": "After that",
@@ -43,14 +44,14 @@
     "area": "money",
     "band": "good",
     "lean": true,
-    "text": "A good day to ask, settle or plan."
+    "text": "Money should be the easier subject today. If something needs asking or settling, 5:11pm is the hour."
    }
   ],
   "window_lines": {
    "best": {
     "start": "2026-12-05T17:11:09+00:00",
     "end": "2026-12-05T18:31:14+00:00",
-    "text": "Make a plan for something you want."
+    "text": "Good for family and things close to home."
    },
    "avoid": {
     "start": "2026-12-05T09:50:53+00:00",

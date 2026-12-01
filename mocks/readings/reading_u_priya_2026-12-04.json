@@ -8,18 +8,19 @@
  "tone": "strong",
  "start_flag": "begin",
  "headline_area": "money",
- "notification": "Make the decision you have been weighing between 11am and 1pm.",
+ "hard": false,
+ "notification": "A bright day. Around 11am to 1pm is the better window.",
  "home": {
-  "headline": "Make the decision you have been weighing between 11am and 1pm.",
-  "summary": "For Scorpio Moons: a clear, confident day. People are more likely to say yes. Born at an unknown time, so your hour is a wider window.",
+  "headline": "A bright day, at its best in the morning.",
+  "summary": "The better window is around 11am to 1pm. If something can wait, wait for then.",
   "chapters": [
    {
     "label": "Until 11am",
-    "text": "Steady work. Save the big thing for your hour."
+    "text": "Steady work. Save the bigger thing for your hour."
    },
    {
     "label": "11am to 1pm",
-    "text": "Make the decision you have been weighing."
+    "text": "Your better hour. Use it if something needs it."
    },
    {
     "label": "After that",
@@ -43,14 +44,14 @@
     "area": "money",
     "band": "good",
     "lean": true,
-    "text": "A good day to ask, settle or plan."
+    "text": "Money should be the easier subject today."
    }
   ],
   "window_lines": {
    "best": {
     "start": "2026-12-04T11:00:00-08:00",
     "end": "2026-12-04T13:00:00-08:00",
-    "text": "Make the decision you have been weighing."
+    "text": "Good for speaking up for yourself."
    },
    "avoid": null
   },

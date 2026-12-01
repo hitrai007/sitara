@@ -8,18 +8,19 @@
  "tone": "good",
  "start_flag": "begin",
  "headline_area": "work",
- "notification": "Make a plan for something you want between 7 and 9am.",
+ "hard": false,
+ "notification": "A good day. Around 7 to 9am is the better window.",
  "home": {
-  "headline": "Make a plan for something you want between 7 and 9am.",
-  "summary": "For Scorpio Moons: an easy day to get things moving. Born at an unknown time, so your hour is a wider window.",
+  "headline": "A good day, at its best in the morning.",
+  "summary": "The better window is around 7 to 9am. If something can wait, wait for then. We don't have your birth time, so this is a window rather than an exact hour.",
   "chapters": [
    {
     "label": "Until 7am",
-    "text": "Steady work. Save the big thing for your hour."
+    "text": "Steady work. Save the bigger thing for your hour."
    },
    {
     "label": "7 to 9am",
-    "text": "Make a plan for something you want."
+    "text": "Your better hour. Use it if something needs it."
    },
    {
     "label": "After that",
@@ -43,14 +44,14 @@
     "area": "money",
     "band": "good",
     "lean": true,
-    "text": "A good day to ask, settle or plan."
+    "text": "Money should be the easier subject today."
    }
   ],
   "window_lines": {
    "best": {
     "start": "2026-12-01T07:00:00-08:00",
     "end": "2026-12-01T09:00:00-08:00",
-    "text": "Make a plan for something you want."
+    "text": "Good for speaking up for yourself."
    },
    "avoid": {
     "start": "2026-12-01T14:22:37-08:00",

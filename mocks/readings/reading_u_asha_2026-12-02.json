@@ -8,22 +8,23 @@
  "tone": "rough",
  "start_flag": "maintain",
  "headline_area": "mind",
- "notification": "Send the message that matters most today between 9:18 and 10:15am.",
+ "hard": true,
+ "notification": "Another slower one. If you can, keep the harder thing for 9:18am.",
  "home": {
-  "headline": "Send the message that matters most today at 9:18am.",
-  "summary": "Your energy is lower today. Do less, and do it well.",
+  "headline": "Another slower one, but your kinder hour comes early, at 9:18am.",
+  "summary": "Keep today small. Saturday looks lighter.",
   "chapters": [
    {
     "label": "Until 9:18am",
-    "text": "Steady work. Save the big thing for your hour."
+    "text": "Steady work. Save the bigger thing for your hour."
    },
    {
     "label": "9:18 to 10:15am",
-    "text": "Send the message that matters most today."
+    "text": "Your kinder hour. Keep it for the thing that matters most."
    },
    {
     "label": "After that",
-    "text": "Keep the evening light and sleep a little earlier."
+    "text": "Keep the evening light and sleep a little earlier. Saturday looks lighter."
    }
   ],
   "areas": [
@@ -50,7 +51,7 @@
    "best": {
     "start": "2026-12-02T09:18:08+05:30",
     "end": "2026-12-02T10:15:03+05:30",
-    "text": "Send the message that matters most today."
+    "text": "Good for asking for help or advice."
    },
    "avoid": {
     "start": "2026-12-02T12:08:53+05:30",

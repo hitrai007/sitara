@@ -8,18 +8,19 @@
  "tone": "good",
  "start_flag": "maintain",
  "headline_area": "mind",
- "notification": "Make the decision you have been weighing between 5:23 and 6:31pm.",
+ "hard": false,
+ "notification": "A good day. 5:23pm is a good hour for the people you care about.",
  "home": {
-  "headline": "Make the decision you have been weighing at 5:23pm.",
-  "summary": "An easy day to get things moving.",
+  "headline": "A good day, with your best hour at 5:23pm.",
+  "summary": "It's a good hour for the people you care about.",
   "chapters": [
    {
     "label": "Until 5:23pm",
-    "text": "Go slow. Finish things, don't start new ones."
+    "text": "Go slow. Finish things rather than start new ones."
    },
    {
     "label": "5:23 to 6:31pm",
-    "text": "Make the decision you have been weighing."
+    "text": "Your better hour. Use it if something needs it."
    },
    {
     "label": "After that",
@@ -43,14 +44,14 @@
     "area": "money",
     "band": "good",
     "lean": true,
-    "text": "A good day to ask, settle or plan."
+    "text": "Money should be the easier subject today. If something needs asking or settling, 5:23pm is the hour."
    }
   ],
   "window_lines": {
    "best": {
     "start": "2026-12-07T17:23:05+05:30",
     "end": "2026-12-07T18:31:22+05:30",
-    "text": "Make the decision you have been weighing."
+    "text": "Good for the people you care about."
    },
    "avoid": {
     "start": "2026-12-07T08:19:27+05:30",

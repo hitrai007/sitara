@@ -8,22 +8,23 @@
  "tone": "careful",
  "start_flag": "maintain",
  "headline_area": "work",
- "notification": "Ask for the thing you need at work between 12:09 and 1:06pm.",
+ "hard": true,
+ "notification": "Another slower one. If you can, keep the harder thing for 12:09pm.",
  "home": {
-  "headline": "Ask for the thing you need at work at 12:09pm.",
-  "summary": "Expect to move slower than you want. That is okay.",
+  "headline": "Another slower one, but your kinder hour comes later, at 12:09pm.",
+  "summary": "Keep today small. Tomorrow starts lighter.",
   "chapters": [
    {
     "label": "Until 12:09pm",
-    "text": "Go slow. Finish things, don't start new ones."
+    "text": "Go slow. Finish things rather than start new ones."
    },
    {
     "label": "12:09 to 1:06pm",
-    "text": "Ask for the thing you need at work."
+    "text": "Your kinder hour. Keep it for the thing that matters most."
    },
    {
     "label": "After that",
-    "text": "Keep it light."
+    "text": "Keep it light. Tomorrow starts lighter."
    }
   ],
   "areas": [
@@ -38,7 +39,7 @@
    "best": {
     "start": "2026-12-04T12:09:40+05:30",
     "end": "2026-12-04T13:06:32+05:30",
-    "text": "Ask for the thing you need at work."
+    "text": "Good for speaking up for yourself."
    },
    "avoid": {
     "start": "2026-12-04T10:44:22+05:30",
