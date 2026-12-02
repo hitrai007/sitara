@@ -535,6 +535,11 @@ people sheet, account interface (stub), no prices, warm-only trait lines, applic
 and below and for the notification icon. Files and mapping: project library
 `logo/concepts/bindu/paper/README.txt`. Replaces the Flutter default icon.
 
+Also queued (Hitesh's phone review of v0.3.0, 2 Dec 2026): on the intro, the big "Sitara" reads like
+the user's name being addressed. Proposed: a small Bindu mark with a lowercase "sitara" wordmark at
+the top, "How is your day?" as the headline, and "What the day ahead is like, and when it turns."
+under it. More phone feedback is coming before the batch is confirmed.
+
 **Still to decide or do:** wire Supabase auth (setup steps in 8.5); persist the profile and the
 notification ask count; the in-depth remedies review with Hitesh; whether readings for other people
 should use third person ("it isn't her") instead of "you".
