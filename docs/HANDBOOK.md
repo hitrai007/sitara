@@ -531,9 +531,9 @@ people sheet, account interface (stub), no prices, warm-only trait lines, applic
 `today.sitara.app`.
 
 **Queued for the next batch (waiting for Hitesh's go):** wire in the **Bindu** logo Hitesh chose on
-2 Dec 2026 (assets in the project library under `logo/concepts/bindu/`: adaptive icon layers,
-themed and notification icon, 512px Play icon, wordmark for the splash), replacing the Flutter
-default icon.
+2 Dec 2026 in its **paper-tile** version (cream tile, ink s, lavender dot), plus the small-size s for 32px
+and below and for the notification icon. Files and mapping: project library
+`logo/concepts/bindu/paper/README.txt`. Replaces the Flutter default icon.
 
 **Still to decide or do:** wire Supabase auth (setup steps in 8.5); persist the profile and the
 notification ask count; the in-depth remedies review with Hitesh; whether readings for other people
