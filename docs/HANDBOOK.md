@@ -539,6 +539,13 @@ Also queued (Hitesh's phone review of v0.3.0, 2 Dec 2026): on the intro, the big
 the user's name being addressed. Proposed: a small Bindu mark with a lowercase "sitara" wordmark at
 the top, "How is your day?" as the headline, and "What the day ahead is like, and when it turns."
 under it. More phone feedback is coming before the batch is confirmed.
+- "This day is for" sheet: a small "Edit" on the right of each row (you and added people), tick
+  beside the name; tapping the row still switches the day. Keep "Based on ... Edit" in Why this.
+- Footer: replace the old "Sitara" text with the new wordmark.
+- Bug: "Get Sitara" (D50) can vanish before it is seen. `_GetSitaraState` marks the person as shown
+  on first build, and list rows are built slightly before they scroll into view and rebuilt after
+  scrolling away, so a later copy renders nothing. Fix: mark shown only once it is actually visible,
+  keep it for the rest of the visit, and persist the flag with storage.
 
 **Still to decide or do:** wire Supabase auth (setup steps in 8.5); persist the profile and the
 notification ask count; the in-depth remedies review with Hitesh; whether readings for other people
