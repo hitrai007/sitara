@@ -423,7 +423,11 @@ def make(natal, daily, prev, lighter_next=None, next_hour=None):
     elif hard and prev_hard:
         headline = f"Another slower one, but your kinder hour comes {'early' if part == 'morning' else 'later'}, at {t}."
     elif split and after["v"] > before["v"]:
-        headline = f"A heavy start, and it isn't you. It should feel lighter from {t}."
+        headline = {
+            "rough": f"A heavy start, and it isn't you. It should feel lighter from {t}.",
+            "careful": f"A heavy start, and it isn't you. It should feel lighter from {t}.",
+            "steady": f"A slower start, and it gets better from {t}.",
+        }.get(band(before["v"]), f"A good day that gets better from {t}.")
     elif split:
         headline = f"A strong day until about {clock(after['start'])}. Your hour is {t}."
     elif hard:
@@ -482,7 +486,7 @@ def make(natal, daily, prev, lighter_next=None, next_hour=None):
         rest = {"strong": "The rest of the day keeps its pace.", "good": "The rest of the day stays easy.",
                 "steady": "The rest of the day runs steady.", "careful": "The rest of the day stays slower, so keep it light.",
                 "rough": "The rest of the day stays slower, so keep it light."}[after_seg]
-        nh = next_hour if known else None
+        nh = clock(next_hour["start"]) if (known and next_hour and next_hour.get("start")) else None
         if lift == "Tomorrow starts lighter.":
             nxt = f"Tomorrow starts lighter, and its good hour opens at {nh}." if nh else "Tomorrow starts lighter."
         elif nh:
@@ -548,6 +552,163 @@ def make(natal, daily, prev, lighter_next=None, next_hour=None):
     moved = sorted((a for a in s2 if abs(s2[a]) > 1), key=lambda a: -abs(s2[a]))[:3]
     areas = [{"area": a, "band": band(s2[a]), "lean": s2[a] > 0, "text": sentences[(a, s2[a] > 0)]} for a in moved]
 
+
+    # ---- v0.5.0 daily reading (approved 2 Dec 2026, "Sitara daily reading mocks") ----
+    # One theme line, time-aware headlines, the day in four parts, up to three areas that moved
+    # (a positive one first, People included), one remedy, and a Why list tagged by what it explains.
+    THEME = {
+        "love": "Today leans towards the people around you. Conversations go further than tasks.",
+        "work": "Today leans towards work and getting things done. Steady effort counts more than talk.",
+        "money": "Today leans towards money and the practical side of life. Small sums matter.",
+        "health": "Today leans towards your body and energy. How you pace yourself shapes the day.",
+        "mind": "Today leans inward, towards your thoughts and plans. Quiet time pays off.",
+    }
+    theme = THEME[topic_area]
+
+    rk_s = iso(rk["start"]) if rk.get("start") else None
+    rk_e = iso(rk["end"]) if rk.get("end") else None
+    b_s = iso(hour_start) if best else None
+    b_e = iso(hour_end) if best else None
+    off = tz_sample[-6:]
+    sunrise = iso(daily["sun"]["sunrise"])
+    noon = iso(date + "T12:00:00" + off)
+    five = iso(date + "T17:00:00" + off)
+    ten = iso(date + "T22:00:00" + off)
+    next_sr = iso(daily["sun"].get("next_sunrise") or (date + "T06:00:00" + off)) if daily["sun"].get("next_sunrise") else ten.replace(hour=23, minute=59)
+
+    def v_at(t):
+        return next((sg["v"] for sg in segs if iso(sg["start"]) <= t < iso(sg["end"])), segs[-1]["v"] if t >= day_end else segs[0]["v"])
+
+    # Something real after 10pm: the Moon changing sign or star before next sunrise.
+    night_event = None
+    for key in ("moon_sign_changes_at", "moon_nakshatra_ends"):
+        val = p.get(key)
+        if val and ten <= iso(val) < next_sr:
+            night_event = val if night_event is None or iso(val) < iso(night_event) else night_event
+
+    FEEL = {"strong": "Clear and bright", "good": "Easy", "steady": "Even", "careful": "Slow to get going",
+            "rough": "Low and slow"}
+    LINE = {
+        "morning": {"strong": "A good start. Put the harder thing first.", "good": "An easy start. Get the awkward task done early.",
+                    "steady": "An ordinary start. Clear the small things.",
+                    "careful": "Stick to what's already on your list. It picks up later.",
+                    "rough": "Go gently. Do the essentials and leave the rest."},
+        "afternoon": {"strong": "The strongest stretch of the day. Use it for what matters.", "good": "Things move without forcing.",
+                      "steady": "Even and workable.", "careful": "Things may take longer than you want.",
+                      "rough": "Energy dips. Keep the afternoon light."},
+        "evening": {"strong": "Good for plans and people. Say yes to the invitation.", "good": "Good for long talks and slow dinners.",
+                    "steady": "A quiet evening. Nothing needs pushing.",
+                    "careful": "Keep it light. Leave decisions for another day.",
+                    "rough": "Rest early. Tomorrow looks after itself."},
+    }
+
+    def part(pid, name, rng, s, e):
+        v = (v_at(s) + v_at(e - (e - s) / 2) + v_at(e - (e - s) / 10)) / 3
+        bnd = band(v)
+        feel = {"afternoon": {"careful": "Patchy"}, "evening": {"careful": "Slow and quiet", "rough": "Low-key"}}.get(pid, {}).get(bnd, FEEL[bnd])
+        line = LINE[pid][bnd]
+        has_best = best and b_s and s <= b_s < e
+        has_rk = rk_s and s <= rk_s < e
+        if has_best and has_rk:
+            feel = "Patchy, then clear" if b_s > rk_s else "Clear, then patchy"
+        elif has_best:
+            feel = "Clearer" if bnd in ("careful", "rough") else feel
+        if has_rk:
+            line = f"A stuck stretch from {clock(rk['start'])} to {clock(rk['end'])}. " + (
+                f"Then the clearest part of the day from {clock(hour_start)}." if has_best and b_s > rk_s
+                else "Otherwise, " + line[0].lower() + line[1:])
+        elif has_best:
+            line = f"The clearest part of the day from {clock(hour_start)}. " + line
+        return {"id": pid, "name": name, "range": rng, "start": s.isoformat(), "end": e.isoformat(), "feel": feel, "line": line}
+
+    parts = [part("morning", "Morning", "until 12pm", min(sunrise, noon), noon),
+             part("afternoon", "Afternoon", "12 to 5pm", noon, five),
+             part("evening", "Evening", "5 to 10pm", five, ten)]
+    if night_event:
+        parts.append({"id": "night", "name": "Night", "range": "after 10pm", "start": ten.isoformat(),
+                      "end": next_sr.isoformat(), "feel": "Unsettled",
+                      "line": f"The sky shifts at {clock(night_event)}. If sleep comes late, it isn't you."})
+    evening_band = band(v_at(five + (ten - five) / 2))
+
+    # Headlines and the line under, one per time of opening.
+    headline_before = headline
+    if best and known and split and after["v"] > before["v"] and parts[0]["feel"] in ("Easy", "Clear and bright"):
+        headline_before = f"A good day that gets better from {clock(hour_start)}."  # agree with the Morning part
+    if best and not known:
+        headline_during = f"Your better window is now, until {clock(hour_end)}."
+    elif best:
+        headline_during = f"The clearest part of your day is now, until {clock(hour_end)}."
+    else:
+        headline_during = headline
+    eve_word = {"strong": "A bright", "good": "A warm, easy", "steady": "A quiet", "careful": "A slow", "rough": "A low-key"}[evening_band]
+    late = night_event and iso(night_event) < ten.replace(hour=23, minute=59)
+    headline_after = f"{eve_word} evening" + (f", steady until {clock(night_event)}." if late and evening_band in ("strong", "good", "steady") else ".")
+    # Opened after the hour but before the evening: speak to the rest of the afternoon.
+    aft_band = band(v_at(noon + (five - noon) / 2))
+    headline_after_day = {"strong": "A strong afternoon. Keep the momentum going.",
+                          "good": "An easy afternoon ahead.",
+                          "steady": "An even afternoon. Nothing needs pushing.",
+                          "careful": "A slower afternoon. Keep it light.",
+                          "rough": "A low-energy afternoon. Do the essentials."}[aft_band]
+    under_after = theme.split(".")[0].replace("Today leans", "The day still leans") + (
+        ", and tonight is the best of it." if evening_band in ("strong", "good") else ".")
+
+    # Tomorrow's hour for the evening view.
+    tomorrow = None
+    if next_hour and next_hour.get("start") and known:
+        tomorrow = {"label": "Tomorrow's hour", "start": next_hour["start"], "end": next_hour["end"],
+                    "text": (next_hour.get("text") or "").replace("Your kinder hour today.", "A kinder hour tomorrow.")
+                            .replace("The better hour today.", "The better hour tomorrow.") or "The better hour tomorrow."}
+
+    # Areas that moved: a positive one first, People included, at most three.
+    AREA_NAME2 = {"love": "People", "work": "Work", "money": "Money", "feel": "How you feel"}
+    WORD = {("love", True): "warm", ("love", False): "tender", ("work", True): "moving", ("work", False): "slow start",
+            ("money", True): "steady", ("money", False): "hold back", ("feel", True): "bright", ("feel", False): "low"}
+    TEXT = {
+        ("love", True): "The easiest part of today. Time with people you're close to comes without effort.",
+        ("love", False): "Small comments can land harder than meant. Listen first.",
+        ("work", True): "Effort lands today. Follow up on something already moving.",
+        ("work", False): "Finish rather than start. Anything that needs a reply goes better later.",
+        ("money", True): "A good day to ask, settle or plan.",
+        ("money", False): "Wait a day on anything you don't need.",
+        ("feel", True): "You have energy to spare. Good for a walk or a fresh routine.",
+        ("feel", False): "Energy is lower than usual. Don't judge the day by its first hours.",
+    }
+    EVENING_TEXT = {
+        ("love", True): "If someone has been on your mind, tonight is a good time to reach out.",
+        ("love", False): "Keep tonight's conversations light.",
+        ("money", True): "A calm evening to look over plans.",
+        ("money", False): "Leave spending decisions for tomorrow.",
+        ("feel", True): "Still plenty in the tank this evening.",
+        ("feel", False): "Wind down a little earlier than usual.",
+    }
+    moved2 = sorted((a for a in s2 if abs(s2[a]) > 1), key=lambda a: (s2[a] <= 0, -abs(s2[a])))[:3]
+    if not any(s2[a] > 1 for a in moved2):
+        pos = [a for a in s2 if s2[a] > 0 and a not in moved2]
+        if pos:
+            moved2 = ([max(pos, key=lambda a: s2[a])] + moved2)[:3]
+    areas_now = [{"area": a, "name": AREA_NAME2[a], "word": WORD[(a, s2[a] > 0)], "text": TEXT[(a, s2[a] > 0)],
+                  "lean": s2[a] > 0} for a in moved2]
+    areas_evening = [{"area": a, "name": AREA_NAME2[a], "word": WORD[(a, s2[a] > 0)], "text": EVENING_TEXT[(a, s2[a] > 0)],
+                      "lean": s2[a] > 0} for a in moved2 if a != "work"]
+
+    # Why, tagged by the part of the reading each line explains.
+    why_tagged = [{"tag": "Line under", "text": f"Today's Moon sits in the part of your chart about {topic_flavour}."}]
+    if parts[0]["feel"] in ("Slow to get going", "Low and slow"):
+        why_tagged.append({"tag": "Morning", "text": "Until later in the day the Moon is at a weak angle to your birth Moon, which slows the start."})
+    if best and known:
+        why_tagged.append({"tag": "Good hour", "text": f"From {clock(hour_start)} the hour is ruled by {best['lord']}, "
+                           f"a friendly planet for your Moon sign. It lasts until {clock(hour_end)}."})
+    elif best:
+        why_tagged.append({"tag": "Good hour", "text": "Without a birth time we can only narrow it to a two-hour window."})
+    if rk.get("start"):
+        why_tagged.append({"tag": "Leave empty", "text": f"{clock(rk['start'])} to {clock(rk['end'])} is Rahu kaal in "
+                           f"{daily['city']['name']} today, a daily stretch kept free of new starts."})
+    if night_event:
+        why_tagged.append({"tag": "Night", "text": f"The Moon moves on at {clock(night_event)}."})
+
+    remedy_one = None
+
     # Why: answers "why should I believe this hour?", in plain words, no astrology terms.
     why = []
     why.append({"reason_id": "moon", "title": f"Your Moon sign is {natal_moon}",
@@ -606,6 +767,15 @@ def make(natal, daily, prev, lighter_next=None, next_hour=None):
             "remedy_intro": remedy_intro,
             "during": during,
             "later": later,
+            "theme": theme,
+            "headlines": {"before": headline_before, "during": headline_during, "after": headline_after,
+                          "after_day": headline_after_day},
+            "unders": {"before": theme, "during": theme, "after": under_after, "after_day": theme},
+            "tomorrow": tomorrow,
+            "parts": parts,
+            "areas_now": areas_now,
+            "areas_evening": areas_evening,
+            "why_tagged": why_tagged,
         },
     }
 
@@ -630,6 +800,13 @@ THIRD = [
     ("with your chart", "with {name}'s chart"), ("for you later today", "for {name} later today"),
     ("Your Moon sign is", "{name}'s Moon sign is"), ("spot where your", "spot where their"),
     ("Your energy", "Their energy"), ("for you.", "for them."),
+    ("The clearest part of your day", "The clearest part of {name}'s day"),
+    ("Your better window is now", "{name}'s better window is now"),
+    ("around you", "around them"), ("you're close to", "they're close to"),
+    ("If sleep comes late, it isn't you", "If sleep comes late, it isn't {name}"),
+    ("your birth Moon", "their birth Moon"), ("your Moon sign", "their Moon sign"),
+    ("part of your chart", "part of their chart"), ("If someone has been on your mind", "If someone has been on their mind"),
+    ("Today's slower pace comes from where the Moon is, not from you", "Today's slower pace comes from where the Moon is, not from {name}"),
 ]
 
 
@@ -655,14 +832,14 @@ def main():
         # First pass: which days are lighter, so a hard day can say when it gets better.
         first = [make(natal, d, None) for d in dailies]
         light = [not r0["hard"] for r0 in first]
-        hours = [(r0["home"]["window_lines"]["best"] or {}).get("start") for r0 in first]
+        hours = [r0["home"]["window_lines"]["best"] for r0 in first]
         prev = None
         for i, daily in enumerate(dailies):
             nxt = next((j for j in range(i + 1, len(dailies)) if light[j]), None)
             lighter_next = None
             if nxt is not None:
                 lighter_next = "tomorrow" if nxt == i + 1 else datetime.fromisoformat(dailies[nxt]["date"]).strftime("%A")
-            nh = clock(hours[i + 1]) if i + 1 < len(dailies) and hours[i + 1] else None
+            nh = hours[i + 1] if i + 1 < len(dailies) else None
             r = make(natal, daily, prev, lighter_next, nh)
             r["home_third"] = third_person({k: v for k, v in r["home"].items() if k not in ("remedies",)})
             with open(os.path.join(OUT, f"reading_{uid}_{daily['date']}.json"), "w") as f:

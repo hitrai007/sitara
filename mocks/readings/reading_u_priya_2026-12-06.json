@@ -101,7 +101,116 @@
   "later": {
    "headline": "Your better window was around 11am to 1pm. The rest of the day stays slower, so keep it light.",
    "summary": "Tomorrow starts lighter."
-  }
+  },
+  "theme": "Today leans towards money and the practical side of life. Small sums matter.",
+  "headlines": {
+   "before": "A slower day, easier in the morning.",
+   "during": "Your better window is now, until 1pm.",
+   "after": "A slow evening.",
+   "after_day": "A slower afternoon. Keep it light."
+  },
+  "unders": {
+   "before": "Today leans towards money and the practical side of life. Small sums matter.",
+   "during": "Today leans towards money and the practical side of life. Small sums matter.",
+   "after": "The day still leans towards money and the practical side of life.",
+   "after_day": "Today leans towards money and the practical side of life. Small sums matter."
+  },
+  "tomorrow": null,
+  "parts": [
+   {
+    "id": "morning",
+    "name": "Morning",
+    "range": "until 12pm",
+    "start": "2026-12-06T07:08:56-08:00",
+    "end": "2026-12-06T12:00:00-08:00",
+    "feel": "Clearer",
+    "line": "The clearest part of the day from 11am. Stick to what's already on your list. It picks up later."
+   },
+   {
+    "id": "afternoon",
+    "name": "Afternoon",
+    "range": "12 to 5pm",
+    "start": "2026-12-06T12:00:00-08:00",
+    "end": "2026-12-06T17:00:00-08:00",
+    "feel": "Patchy",
+    "line": "A stuck stretch from 3:35pm to 4:48pm. Otherwise, things may take longer than you want."
+   },
+   {
+    "id": "evening",
+    "name": "Evening",
+    "range": "5 to 10pm",
+    "start": "2026-12-06T17:00:00-08:00",
+    "end": "2026-12-06T22:00:00-08:00",
+    "feel": "Slow and quiet",
+    "line": "Keep it light. Leave decisions for another day."
+   },
+   {
+    "id": "night",
+    "name": "Night",
+    "range": "after 10pm",
+    "start": "2026-12-06T22:00:00-08:00",
+    "end": "2026-12-07T07:09:47-08:00",
+    "feel": "Unsettled",
+    "line": "The sky shifts at 2:18am. If sleep comes late, it isn't you."
+   }
+  ],
+  "areas_now": [
+   {
+    "area": "feel",
+    "name": "How you feel",
+    "word": "low",
+    "text": "Energy is lower than usual. Don't judge the day by its first hours.",
+    "lean": false
+   },
+   {
+    "area": "work",
+    "name": "Work",
+    "word": "slow start",
+    "text": "Finish rather than start. Anything that needs a reply goes better later.",
+    "lean": false
+   },
+   {
+    "area": "money",
+    "name": "Money",
+    "word": "hold back",
+    "text": "Wait a day on anything you don't need.",
+    "lean": false
+   }
+  ],
+  "areas_evening": [
+   {
+    "area": "feel",
+    "name": "How you feel",
+    "word": "low",
+    "text": "Wind down a little earlier than usual.",
+    "lean": false
+   },
+   {
+    "area": "money",
+    "name": "Money",
+    "word": "hold back",
+    "text": "Leave spending decisions for tomorrow.",
+    "lean": false
+   }
+  ],
+  "why_tagged": [
+   {
+    "tag": "Line under",
+    "text": "Today's Moon sits in the part of your chart about expenses, rest and closing loops."
+   },
+   {
+    "tag": "Good hour",
+    "text": "Without a birth time we can only narrow it to a two-hour window."
+   },
+   {
+    "tag": "Leave empty",
+    "text": "3:35pm to 4:48pm is Rahu kaal in San Jose today, a daily stretch kept free of new starts."
+   },
+   {
+    "tag": "Night",
+    "text": "The Moon moves on at 2:18am."
+   }
+  ]
  },
  "home_third": {
   "headline": "A slower day, easier in the morning.",
@@ -178,6 +287,115 @@
   "later": {
    "headline": "{name}'s better window was around 11am to 1pm. The rest of the day stays slower, so keep it light.",
    "summary": "Tomorrow starts lighter."
-  }
+  },
+  "theme": "Today leans towards money and the practical side of life. Small sums matter.",
+  "headlines": {
+   "before": "A slower day, easier in the morning.",
+   "during": "{name}'s better window is now, until 1pm.",
+   "after": "A slow evening.",
+   "after_day": "A slower afternoon. Keep it light."
+  },
+  "unders": {
+   "before": "Today leans towards money and the practical side of life. Small sums matter.",
+   "during": "Today leans towards money and the practical side of life. Small sums matter.",
+   "after": "The day still leans towards money and the practical side of life.",
+   "after_day": "Today leans towards money and the practical side of life. Small sums matter."
+  },
+  "tomorrow": null,
+  "parts": [
+   {
+    "id": "morning",
+    "name": "Morning",
+    "range": "until 12pm",
+    "start": "2026-12-06T07:08:56-08:00",
+    "end": "2026-12-06T12:00:00-08:00",
+    "feel": "Clearer",
+    "line": "The clearest part of the day from 11am. Stick to what's already on your list. It picks up later."
+   },
+   {
+    "id": "afternoon",
+    "name": "Afternoon",
+    "range": "12 to 5pm",
+    "start": "2026-12-06T12:00:00-08:00",
+    "end": "2026-12-06T17:00:00-08:00",
+    "feel": "Patchy",
+    "line": "A stuck stretch from 3:35pm to 4:48pm. Otherwise, things may take longer than you want."
+   },
+   {
+    "id": "evening",
+    "name": "Evening",
+    "range": "5 to 10pm",
+    "start": "2026-12-06T17:00:00-08:00",
+    "end": "2026-12-06T22:00:00-08:00",
+    "feel": "Slow and quiet",
+    "line": "Keep it light. Leave decisions for another day."
+   },
+   {
+    "id": "night",
+    "name": "Night",
+    "range": "after 10pm",
+    "start": "2026-12-06T22:00:00-08:00",
+    "end": "2026-12-07T07:09:47-08:00",
+    "feel": "Unsettled",
+    "line": "The sky shifts at 2:18am. If sleep comes late, it isn't {name}."
+   }
+  ],
+  "areas_now": [
+   {
+    "area": "feel",
+    "name": "How you feel",
+    "word": "low",
+    "text": "Energy is lower than usual. Don't judge the day by its first hours.",
+    "lean": false
+   },
+   {
+    "area": "work",
+    "name": "Work",
+    "word": "slow start",
+    "text": "Finish rather than start. Anything that needs a reply goes better later.",
+    "lean": false
+   },
+   {
+    "area": "money",
+    "name": "Money",
+    "word": "hold back",
+    "text": "Wait a day on anything you don't need.",
+    "lean": false
+   }
+  ],
+  "areas_evening": [
+   {
+    "area": "feel",
+    "name": "How you feel",
+    "word": "low",
+    "text": "Wind down a little earlier than usual.",
+    "lean": false
+   },
+   {
+    "area": "money",
+    "name": "Money",
+    "word": "hold back",
+    "text": "Leave spending decisions for tomorrow.",
+    "lean": false
+   }
+  ],
+  "why_tagged": [
+   {
+    "tag": "Line under",
+    "text": "Today's Moon sits in the part of their chart about expenses, rest and closing loops."
+   },
+   {
+    "tag": "Good hour",
+    "text": "Without a birth time we can only narrow it to a two-hour window."
+   },
+   {
+    "tag": "Leave empty",
+    "text": "3:35pm to 4:48pm is Rahu kaal in San Jose today, a daily stretch kept free of new starts."
+   },
+   {
+    "tag": "Night",
+    "text": "The Moon moves on at 2:18am."
+   }
+  ]
  }
 }

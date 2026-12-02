@@ -1,0 +1,323 @@
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+
+import '../../core/theme.dart';
+import '../../core/time_format.dart';
+import '../../data/models.dart';
+import 'home_widgets.dart';
+
+/// v0.5.0 reading layout (approved mocks "Sitara daily reading mocks", 2 Dec 2026).
+/// Headline knows the time, a line on what the day is about, the day in parts with Now open and
+/// past parts folded, at most three areas that moved, one remedy, and a tagged Why.
+
+int _mins(String iso) {
+  final c = LocalClock.fromIso(iso);
+  return c.hour * 60 + c.minute;
+}
+
+/// Minutes since the start of the reading's date; times on the next day count past 24h.
+int minutesOnDay(String iso, String date) {
+  final m = _mins(iso);
+  return iso.startsWith(date) ? m : m + 24 * 60;
+}
+
+/// The top block: before the hour, the good hour and a window to leave empty if still ahead;
+/// during it, the hour with how much is left; after it, tomorrow's hour.
+class HoursBlockV5 extends StatelessWidget {
+  const HoursBlockV5({
+    super.key,
+    required this.state,
+    required this.best,
+    required this.avoid,
+    required this.tomorrow,
+    required this.nowMinutes,
+    required this.date,
+  });
+  final String state; // before | during | after
+  final WindowLine? best;
+  final WindowLine? avoid;
+  final WindowLine? tomorrow;
+  final int nowMinutes;
+  final String date;
+
+  @override
+  Widget build(BuildContext context) {
+    final rows = <Widget>[];
+    if (state == 'after') {
+      if (tomorrow != null) rows.add(_row('Tomorrow', tomorrow!, true));
+    } else {
+      if (best != null) rows.add(_row('Good hour', best!, true, live: state == 'during'));
+      if (state == 'before' && avoid != null && minutesOnDay(avoid!.window.end, date) > nowMinutes) {
+        rows.add(_row('Leave empty', avoid!, false));
+      }
+    }
+    if (rows.isEmpty) return const SizedBox.shrink();
+    return Column(children: [
+      for (var i = 0; i < rows.length; i++) ...[if (i > 0) const SizedBox(height: 20), rows[i]],
+    ]);
+  }
+
+  Widget _row(String label, WindowLine w, bool accent, {bool live = false}) {
+    Widget? liveRow;
+    if (live) {
+      final s = minutesOnDay(w.window.start, date), e = minutesOnDay(w.window.end, date);
+      final left = (e - nowMinutes).clamp(0, 24 * 60);
+      final done = e > s ? ((nowMinutes - s) / (e - s)).clamp(0.0, 1.0) : 1.0;
+      liveRow = Padding(
+        padding: const EdgeInsets.only(top: 8),
+        child: Row(children: [
+          Container(width: 7, height: 7, decoration: const BoxDecoration(color: SitaraColors.dusk, shape: BoxShape.circle)),
+          const SizedBox(width: 10),
+          Expanded(
+            child: ClipRRect(
+              borderRadius: BorderRadius.circular(3),
+              child: LinearProgressIndicator(
+                value: done,
+                minHeight: 3,
+                backgroundColor: SitaraColors.paperDeep,
+                color: SitaraColors.dusk,
+              ),
+            ),
+          ),
+          const SizedBox(width: 10),
+          Text('$left min left', style: SitaraType.body(12.5, color: SitaraColors.muted)),
+        ]),
+      );
+    }
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        SizedBox(
+          width: 112,
+          child: Padding(
+            padding: const EdgeInsets.only(top: 7, right: 8),
+            child: Text(label, style: SitaraType.body(13.5, color: SitaraColors.muted)),
+          ),
+        ),
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(formatSpan(w.window.start, w.window.end),
+                  style: SitaraType.display(24, color: accent ? SitaraColors.dusk : SitaraColors.ink)),
+              if (liveRow != null) liveRow,
+              const SizedBox(height: 3),
+              Text(w.text, style: SitaraType.body(14.5)),
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+/// The day in parts. Now is open and shaded, past parts fold to one dimmed line (tap to reopen),
+/// future parts show in full.
+class DayPartsV5 extends StatelessWidget {
+  const DayPartsV5({super.key, required this.parts, required this.nowMinutes, required this.date});
+  final List<DayPart> parts;
+  final int nowMinutes;
+  final String date;
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        const SectionLabel('The day in parts'),
+        const SizedBox(height: 12),
+        for (final p in parts) _part(p),
+      ],
+    );
+  }
+
+  Widget _part(DayPart p) {
+    final s = minutesOnDay(p.start, date), e = minutesOnDay(p.end, date);
+    if (e <= nowMinutes) return _PastPart(part: p);
+    final now = s <= nowMinutes && nowMinutes < e;
+    final content = Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Wrap(crossAxisAlignment: WrapCrossAlignment.center, spacing: 8, children: [
+          if (now)
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
+              decoration: BoxDecoration(color: SitaraColors.ink, borderRadius: BorderRadius.circular(5)),
+              child: Text('NOW', style: SitaraType.label(10, color: SitaraColors.paper)),
+            ),
+          Text(p.name, style: SitaraType.body(14.5, color: SitaraColors.ink, weight: FontWeight.w600)),
+          Text(p.range, style: SitaraType.body(12.5, color: SitaraColors.muted)),
+        ]),
+        const SizedBox(height: 2),
+        Text(p.feel, style: SitaraType.display(19).copyWith(fontStyle: FontStyle.italic)),
+        const SizedBox(height: 3),
+        Text.rich(TextSpan(children: timeSpans(p.line, SitaraType.body(15)))),
+      ],
+    );
+    if (now) {
+      return Container(
+        width: double.infinity,
+        margin: const EdgeInsets.symmetric(vertical: 4),
+        padding: const EdgeInsets.fromLTRB(12, 12, 12, 14),
+        decoration: BoxDecoration(color: SitaraColors.paperDeep, borderRadius: BorderRadius.circular(14)),
+        child: content,
+      );
+    }
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.symmetric(vertical: 10),
+      decoration: const BoxDecoration(border: Border(bottom: BorderSide(color: SitaraColors.paperDeep))),
+      child: content,
+    );
+  }
+}
+
+class _PastPart extends StatefulWidget {
+  const _PastPart({required this.part});
+  final DayPart part;
+
+  @override
+  State<_PastPart> createState() => _PastPartState();
+}
+
+class _PastPartState extends State<_PastPart> {
+  bool _open = false;
+
+  @override
+  Widget build(BuildContext context) {
+    final p = widget.part;
+    return InkWell(
+      onTap: () {
+        HapticFeedback.selectionClick();
+        setState(() => _open = !_open);
+      },
+      child: Container(
+        width: double.infinity,
+        padding: const EdgeInsets.symmetric(vertical: 10),
+        decoration: const BoxDecoration(border: Border(bottom: BorderSide(color: SitaraColors.paperDeep))),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(children: [
+              Text(p.name, style: SitaraType.body(13.5, color: SitaraColors.muted, weight: FontWeight.w500)),
+              const SizedBox(width: 8),
+              Expanded(child: Text(p.feel, style: SitaraType.body(13.5, color: SitaraColors.muted))),
+              Text('done', style: SitaraType.body(11.5, color: SitaraColors.muted)),
+            ]),
+            AnimatedSize(
+              duration: SitaraMotion.calm,
+              curve: SitaraMotion.ease,
+              child: _open
+                  ? Padding(
+                      padding: const EdgeInsets.only(top: 4),
+                      child: Text(p.line, style: SitaraType.body(13.5, color: SitaraColors.muted)),
+                    )
+                  : const SizedBox(width: double.infinity),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// "What moved today": at most three, a positive one first.
+class MovedAreasV5 extends StatelessWidget {
+  const MovedAreasV5({super.key, required this.areas, this.personName});
+  final List<MovedArea> areas;
+  final String? personName;
+
+  @override
+  Widget build(BuildContext context) {
+    if (areas.isEmpty) return const SizedBox.shrink();
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        const SectionLabel('What moved today'),
+        const SizedBox(height: 12),
+        for (final a in areas)
+          Padding(
+            padding: const EdgeInsets.only(bottom: 14),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text.rich(TextSpan(children: [
+                  TextSpan(
+                      text: personName != null && a.area == 'feel' ? 'How $personName feels' : a.name,
+                      style: SitaraType.body(15, color: SitaraColors.ink, weight: FontWeight.w600)),
+                  TextSpan(text: '  ·  ', style: SitaraType.body(15, color: SitaraColors.muted)),
+                  TextSpan(text: a.word, style: SitaraType.display(16, color: SitaraColors.inkSoft).copyWith(fontStyle: FontStyle.italic)),
+                ])),
+                const SizedBox(height: 2),
+                Text.rich(TextSpan(children: timeSpans(a.text, SitaraType.body(15)))),
+              ],
+            ),
+          ),
+      ],
+    );
+  }
+}
+
+/// One remedy, shown open, under a heading that doesn't assume the day is heavy.
+class OneRemedyV5 extends StatelessWidget {
+  const OneRemedyV5({super.key, required this.remedy});
+  final Remedy remedy;
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text('A small thing for today', style: SitaraType.display(21)),
+        const SizedBox(height: 12),
+        Container(
+          width: double.infinity,
+          padding: const EdgeInsets.all(18),
+          decoration: BoxDecoration(borderRadius: BorderRadius.circular(18), border: Border.all(color: SitaraColors.paperDeep)),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(remedy.title, style: SitaraType.display(19)),
+              const SizedBox(height: 6),
+              PlanetText(remedy.text, style: SitaraType.body(15)),
+              const SizedBox(height: 8),
+              PlanetText(remedy.why, style: SitaraType.body(13, color: SitaraColors.muted)),
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+/// "Why this reading?" content: each line tagged with what it explains, then Based on and Edit.
+class WhyTaggedV5 extends StatelessWidget {
+  const WhyTaggedV5({
+    super.key,
+    required this.why,
+    required this.sunSign,
+    required this.moonSign,
+    required this.basedOn,
+    required this.onEdit,
+    required this.timeKnown,
+  });
+  final List<TaggedWhy> why;
+  final String sunSign;
+  final String moonSign;
+  final String basedOn;
+  final VoidCallback onEdit;
+  final bool timeKnown;
+
+  @override
+  Widget build(BuildContext context) {
+    return WhyContent(
+      sunSign: sunSign,
+      moonSign: moonSign,
+      basedOn: basedOn,
+      onEdit: onEdit,
+      timeKnown: timeKnown,
+      why: [for (final w in why) WhyItem('tag', w.tag.toUpperCase(), w.text)],
+      tagged: true,
+    );
+  }
+}

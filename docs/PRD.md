@@ -153,7 +153,8 @@ vendor accuracy test (must happen before public launch).
 
 ## 10. What the current build covers
 
-v0.4.0 (2 Dec 2026): Bindu logo and wordmark, onboarding, reveal, home with time-of-opening states, the people sheet, edit
+v0.5.0 (2 Dec 2026): redesigned daily reading (time-aware, day in parts), slow motion theme, Supabase
+anonymous accounts, Bindu logo and wordmark, onboarding, reveal, home with time-of-opening states, the people sheet, edit
 details, remedies with glossary explainers, and coming soon, all driven by mocks. Android app id
 `today.sitara.app`. No backend; the only network use is font loading and "Read more" pages. Account,
 notifications, fake doors and the notification ask are UI only (stubs). Nothing is saved between

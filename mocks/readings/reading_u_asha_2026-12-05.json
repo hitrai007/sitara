@@ -87,7 +87,71 @@
   "later": {
    "headline": "Your good hour was at 8:22am. The rest of the day runs steady.",
    "summary": "Tomorrow's good hour opens at 5:51pm."
-  }
+  },
+  "theme": "Today leans towards the people around you. Conversations go further than tasks.",
+  "headlines": {
+   "before": "An ordinary day, with a better hour at 8:22am.",
+   "during": "The clearest part of your day is now, until 9:19am.",
+   "after": "A slow evening.",
+   "after_day": "A slower afternoon. Keep it light."
+  },
+  "unders": {
+   "before": "Today leans towards the people around you. Conversations go further than tasks.",
+   "during": "Today leans towards the people around you. Conversations go further than tasks.",
+   "after": "The day still leans towards the people around you.",
+   "after_day": "Today leans towards the people around you. Conversations go further than tasks."
+  },
+  "tomorrow": {
+   "label": "Tomorrow's hour",
+   "start": "2026-12-06T17:51:25+05:30",
+   "end": "2026-12-06T18:54:39+05:30",
+   "text": "Good for asking for help or advice."
+  },
+  "parts": [
+   {
+    "id": "morning",
+    "name": "Morning",
+    "range": "until 12pm",
+    "start": "2026-12-05T06:29:02+05:30",
+    "end": "2026-12-05T12:00:00+05:30",
+    "feel": "Clear, then patchy",
+    "line": "A stuck stretch from 9:19am to 10:44am. Otherwise, an ordinary start. Clear the small things."
+   },
+   {
+    "id": "afternoon",
+    "name": "Afternoon",
+    "range": "12 to 5pm",
+    "start": "2026-12-05T12:00:00+05:30",
+    "end": "2026-12-05T17:00:00+05:30",
+    "feel": "Patchy",
+    "line": "Things may take longer than you want."
+   },
+   {
+    "id": "evening",
+    "name": "Evening",
+    "range": "5 to 10pm",
+    "start": "2026-12-05T17:00:00+05:30",
+    "end": "2026-12-05T22:00:00+05:30",
+    "feel": "Slow and quiet",
+    "line": "Keep it light. Leave decisions for another day."
+   }
+  ],
+  "areas_now": [],
+  "areas_evening": [],
+  "why_tagged": [
+   {
+    "tag": "Line under",
+    "text": "Today's Moon sits in the part of your chart about partners, deals and agreements."
+   },
+   {
+    "tag": "Good hour",
+    "text": "From 8:22am the hour is ruled by Mars, a friendly planet for your Moon sign. It lasts until 9:19am."
+   },
+   {
+    "tag": "Leave empty",
+    "text": "9:19am to 10:44am is Rahu kaal in Bengaluru today, a daily stretch kept free of new starts."
+   }
+  ]
  },
  "home_third": {
   "headline": "An ordinary day, with a better hour at 8:22am.",
@@ -150,6 +214,70 @@
   "later": {
    "headline": "{name}'s good hour was at 8:22am. The rest of the day runs steady.",
    "summary": "Tomorrow's good hour opens at 5:51pm."
-  }
+  },
+  "theme": "Today leans towards the people around them. Conversations go further than tasks.",
+  "headlines": {
+   "before": "An ordinary day, with a better hour at 8:22am.",
+   "during": "The clearest part of {name}'s day is now, until 9:19am.",
+   "after": "A slow evening.",
+   "after_day": "A slower afternoon. Keep it light."
+  },
+  "unders": {
+   "before": "Today leans towards the people around them. Conversations go further than tasks.",
+   "during": "Today leans towards the people around them. Conversations go further than tasks.",
+   "after": "The day still leans towards the people around them.",
+   "after_day": "Today leans towards the people around them. Conversations go further than tasks."
+  },
+  "tomorrow": {
+   "label": "Tomorrow's hour",
+   "start": "2026-12-06T17:51:25+05:30",
+   "end": "2026-12-06T18:54:39+05:30",
+   "text": "Good for asking for help or advice."
+  },
+  "parts": [
+   {
+    "id": "morning",
+    "name": "Morning",
+    "range": "until 12pm",
+    "start": "2026-12-05T06:29:02+05:30",
+    "end": "2026-12-05T12:00:00+05:30",
+    "feel": "Clear, then patchy",
+    "line": "A stuck stretch from 9:19am to 10:44am. Otherwise, an ordinary start. Clear the small things."
+   },
+   {
+    "id": "afternoon",
+    "name": "Afternoon",
+    "range": "12 to 5pm",
+    "start": "2026-12-05T12:00:00+05:30",
+    "end": "2026-12-05T17:00:00+05:30",
+    "feel": "Patchy",
+    "line": "Things may take longer than you want."
+   },
+   {
+    "id": "evening",
+    "name": "Evening",
+    "range": "5 to 10pm",
+    "start": "2026-12-05T17:00:00+05:30",
+    "end": "2026-12-05T22:00:00+05:30",
+    "feel": "Slow and quiet",
+    "line": "Keep it light. Leave decisions for another day."
+   }
+  ],
+  "areas_now": [],
+  "areas_evening": [],
+  "why_tagged": [
+   {
+    "tag": "Line under",
+    "text": "Today's Moon sits in the part of their chart about partners, deals and agreements."
+   },
+   {
+    "tag": "Good hour",
+    "text": "From 8:22am the hour is ruled by Mars, a friendly planet for their Moon sign. It lasts until 9:19am."
+   },
+   {
+    "tag": "Leave empty",
+    "text": "9:19am to 10:44am is Rahu kaal in Bengaluru today, a daily stretch kept free of new starts."
+   }
+  ]
  }
 }

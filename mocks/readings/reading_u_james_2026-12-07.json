@@ -9,9 +9,9 @@
  "start_flag": "maintain",
  "headline_area": "mind",
  "hard": true,
- "notification": "A heavy start. If you can, keep the harder thing for 3:10pm.",
+ "notification": "A slower start. If you can, keep the harder thing for 3:10pm.",
  "home": {
-  "headline": "A heavy start, and it isn't you. It should feel lighter from 3:10pm.",
+  "headline": "A slower start, and it gets better from 3:10pm.",
   "summary": "If something has been sitting with you, 3:10pm is a kinder hour for it.",
   "chapters": [
    {
@@ -104,10 +104,106 @@
   "later": {
    "headline": "Your good hour was at 3:10pm. The rest of the day keeps its pace.",
    "summary": "Tomorrow brings a new hour."
-  }
+  },
+  "theme": "Today leans towards the people around you. Conversations go further than tasks.",
+  "headlines": {
+   "before": "A slower start, and it gets better from 3:10pm.",
+   "during": "The clearest part of your day is now, until 3:50pm.",
+   "after": "A bright evening.",
+   "after_day": "A strong afternoon. Keep the momentum going."
+  },
+  "unders": {
+   "before": "Today leans towards the people around you. Conversations go further than tasks.",
+   "during": "Today leans towards the people around you. Conversations go further than tasks.",
+   "after": "The day still leans towards the people around you, and tonight is the best of it.",
+   "after_day": "Today leans towards the people around you. Conversations go further than tasks."
+  },
+  "tomorrow": null,
+  "parts": [
+   {
+    "id": "morning",
+    "name": "Morning",
+    "range": "until 12pm",
+    "start": "2026-12-07T07:53:18+00:00",
+    "end": "2026-12-07T12:00:00+00:00",
+    "feel": "Even",
+    "line": "A stuck stretch from 8:52am to 9:52am. Otherwise, an ordinary start. Clear the small things."
+   },
+   {
+    "id": "afternoon",
+    "name": "Afternoon",
+    "range": "12 to 5pm",
+    "start": "2026-12-07T12:00:00+00:00",
+    "end": "2026-12-07T17:00:00+00:00",
+    "feel": "Clear and bright",
+    "line": "The clearest part of the day from 3:10pm. The strongest stretch of the day. Use it for what matters."
+   },
+   {
+    "id": "evening",
+    "name": "Evening",
+    "range": "5 to 10pm",
+    "start": "2026-12-07T17:00:00+00:00",
+    "end": "2026-12-07T22:00:00+00:00",
+    "feel": "Clear and bright",
+    "line": "Good for plans and people. Say yes to the invitation."
+   }
+  ],
+  "areas_now": [
+   {
+    "area": "feel",
+    "name": "How you feel",
+    "word": "bright",
+    "text": "You have energy to spare. Good for a walk or a fresh routine.",
+    "lean": true
+   },
+   {
+    "area": "work",
+    "name": "Work",
+    "word": "moving",
+    "text": "Effort lands today. Follow up on something already moving.",
+    "lean": true
+   },
+   {
+    "area": "money",
+    "name": "Money",
+    "word": "steady",
+    "text": "A good day to ask, settle or plan.",
+    "lean": true
+   }
+  ],
+  "areas_evening": [
+   {
+    "area": "feel",
+    "name": "How you feel",
+    "word": "bright",
+    "text": "Still plenty in the tank this evening.",
+    "lean": true
+   },
+   {
+    "area": "money",
+    "name": "Money",
+    "word": "steady",
+    "text": "A calm evening to look over plans.",
+    "lean": true
+   }
+  ],
+  "why_tagged": [
+   {
+    "tag": "Line under",
+    "text": "Today's Moon sits in the part of your chart about romance, children and play."
+   },
+   {
+    "tag": "Good hour",
+    "text": "From 3:10pm the hour is ruled by Sun, a friendly planet for your Moon sign. It lasts until 3:50pm."
+   },
+   {
+    "tag": "Leave empty",
+    "text": "8:52am to 9:52am is Rahu kaal in London today, a daily stretch kept free of new starts."
+   }
+  ]
  },
  "home_third": {
-  "headline": "A heavy start, and it isn't {name}. It should feel lighter from 3:10pm.",
+  "headline": "A slower start, and it gets better from 3:10pm.",
   "summary": "If something has been sitting with {name}, 3:10pm is a kinder hour for it.",
   "chapters": [
    {
@@ -191,6 +287,102 @@
   "later": {
    "headline": "{name}'s good hour was at 3:10pm. The rest of the day keeps its pace.",
    "summary": "Tomorrow brings a new hour."
-  }
+  },
+  "theme": "Today leans towards the people around them. Conversations go further than tasks.",
+  "headlines": {
+   "before": "A slower start, and it gets better from 3:10pm.",
+   "during": "The clearest part of {name}'s day is now, until 3:50pm.",
+   "after": "A bright evening.",
+   "after_day": "A strong afternoon. Keep the momentum going."
+  },
+  "unders": {
+   "before": "Today leans towards the people around them. Conversations go further than tasks.",
+   "during": "Today leans towards the people around them. Conversations go further than tasks.",
+   "after": "The day still leans towards the people around them, and tonight is the best of it.",
+   "after_day": "Today leans towards the people around them. Conversations go further than tasks."
+  },
+  "tomorrow": null,
+  "parts": [
+   {
+    "id": "morning",
+    "name": "Morning",
+    "range": "until 12pm",
+    "start": "2026-12-07T07:53:18+00:00",
+    "end": "2026-12-07T12:00:00+00:00",
+    "feel": "Even",
+    "line": "A stuck stretch from 8:52am to 9:52am. Otherwise, an ordinary start. Clear the small things."
+   },
+   {
+    "id": "afternoon",
+    "name": "Afternoon",
+    "range": "12 to 5pm",
+    "start": "2026-12-07T12:00:00+00:00",
+    "end": "2026-12-07T17:00:00+00:00",
+    "feel": "Clear and bright",
+    "line": "The clearest part of the day from 3:10pm. The strongest stretch of the day. Use it for what matters."
+   },
+   {
+    "id": "evening",
+    "name": "Evening",
+    "range": "5 to 10pm",
+    "start": "2026-12-07T17:00:00+00:00",
+    "end": "2026-12-07T22:00:00+00:00",
+    "feel": "Clear and bright",
+    "line": "Good for plans and people. Say yes to the invitation."
+   }
+  ],
+  "areas_now": [
+   {
+    "area": "feel",
+    "name": "How you feel",
+    "word": "bright",
+    "text": "You have energy to spare. Good for a walk or a fresh routine.",
+    "lean": true
+   },
+   {
+    "area": "work",
+    "name": "Work",
+    "word": "moving",
+    "text": "Effort lands today. Follow up on something already moving.",
+    "lean": true
+   },
+   {
+    "area": "money",
+    "name": "Money",
+    "word": "steady",
+    "text": "A good day to ask, settle or plan.",
+    "lean": true
+   }
+  ],
+  "areas_evening": [
+   {
+    "area": "feel",
+    "name": "How you feel",
+    "word": "bright",
+    "text": "Still plenty in the tank this evening.",
+    "lean": true
+   },
+   {
+    "area": "money",
+    "name": "Money",
+    "word": "steady",
+    "text": "A calm evening to look over plans.",
+    "lean": true
+   }
+  ],
+  "why_tagged": [
+   {
+    "tag": "Line under",
+    "text": "Today's Moon sits in the part of their chart about romance, children and play."
+   },
+   {
+    "tag": "Good hour",
+    "text": "From 3:10pm the hour is ruled by Sun, a friendly planet for their Moon sign. It lasts until 3:50pm."
+   },
+   {
+    "tag": "Leave empty",
+    "text": "8:52am to 9:52am is Rahu kaal in London today, a daily stretch kept free of new starts."
+   }
+  ]
  }
 }

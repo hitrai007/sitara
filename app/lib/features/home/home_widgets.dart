@@ -236,7 +236,9 @@ class WhyContent extends StatelessWidget {
     required this.basedOn,
     required this.onEdit,
     this.timeKnown = true,
+    this.tagged = false,
   });
+  final bool tagged; // v0.5: titles are small tags naming what each line explains
   final String sunSign;
   final String moonSign;
   final List<WhyItem> why;
@@ -270,7 +272,15 @@ class WhyContent extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(w.title, style: SitaraType.body(16, color: SitaraColors.ink, weight: FontWeight.w600)),
+                if (tagged)
+                  Container(
+                    padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 1),
+                    decoration: BoxDecoration(
+                        border: Border.all(color: SitaraColors.paperDeep), borderRadius: BorderRadius.circular(5)),
+                    child: Text(w.title, style: SitaraType.label(10)),
+                  )
+                else
+                  Text(w.title, style: SitaraType.body(16, color: SitaraColors.ink, weight: FontWeight.w600)),
                 const SizedBox(height: 4),
                 PlanetText(w.text, style: SitaraType.body(15.5)),
               ],

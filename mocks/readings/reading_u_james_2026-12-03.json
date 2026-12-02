@@ -89,7 +89,100 @@
   "later": {
    "headline": "Your good hour was at 3:11pm. The rest of the day runs steady.",
    "summary": "Tomorrow's good hour opens at 6:31pm."
-  }
+  },
+  "theme": "Today leans towards work and getting things done. Steady effort counts more than talk.",
+  "headlines": {
+   "before": "An ordinary day, with a better hour at 3:11pm.",
+   "during": "The clearest part of your day is now, until 3:52pm.",
+   "after": "A quiet evening.",
+   "after_day": "An even afternoon. Nothing needs pushing."
+  },
+  "unders": {
+   "before": "Today leans towards work and getting things done. Steady effort counts more than talk.",
+   "during": "Today leans towards work and getting things done. Steady effort counts more than talk.",
+   "after": "The day still leans towards work and getting things done.",
+   "after_day": "Today leans towards work and getting things done. Steady effort counts more than talk."
+  },
+  "tomorrow": {
+   "label": "Tomorrow's hour",
+   "start": "2026-12-04T18:31:24+00:00",
+   "end": "2026-12-04T19:51:21+00:00",
+   "text": "A kinder hour tomorrow."
+  },
+  "parts": [
+   {
+    "id": "morning",
+    "name": "Morning",
+    "range": "until 12pm",
+    "start": "2026-12-03T07:48:13+00:00",
+    "end": "2026-12-03T12:00:00+00:00",
+    "feel": "Even",
+    "line": "An ordinary start. Clear the small things."
+   },
+   {
+    "id": "afternoon",
+    "name": "Afternoon",
+    "range": "12 to 5pm",
+    "start": "2026-12-03T12:00:00+00:00",
+    "end": "2026-12-03T17:00:00+00:00",
+    "feel": "Patchy, then clear",
+    "line": "A stuck stretch from 12:50pm to 1:51pm. Then the clearest part of the day from 3:11pm."
+   },
+   {
+    "id": "evening",
+    "name": "Evening",
+    "range": "5 to 10pm",
+    "start": "2026-12-03T17:00:00+00:00",
+    "end": "2026-12-03T22:00:00+00:00",
+    "feel": "Even",
+    "line": "A quiet evening. Nothing needs pushing."
+   },
+   {
+    "id": "night",
+    "name": "Night",
+    "range": "after 10pm",
+    "start": "2026-12-03T22:00:00+00:00",
+    "end": "2026-12-04T07:49:33+00:00",
+    "feel": "Unsettled",
+    "line": "The sky shifts at 4:53am. If sleep comes late, it isn't you."
+   }
+  ],
+  "areas_now": [
+   {
+    "area": "money",
+    "name": "Money",
+    "word": "steady",
+    "text": "A good day to ask, settle or plan.",
+    "lean": true
+   }
+  ],
+  "areas_evening": [
+   {
+    "area": "money",
+    "name": "Money",
+    "word": "steady",
+    "text": "A calm evening to look over plans.",
+    "lean": true
+   }
+  ],
+  "why_tagged": [
+   {
+    "tag": "Line under",
+    "text": "Today's Moon sits in the part of your chart about messages, outreach and short trips."
+   },
+   {
+    "tag": "Good hour",
+    "text": "From 3:11pm the hour is ruled by Mercury, a friendly planet for your Moon sign. It lasts until 3:52pm."
+   },
+   {
+    "tag": "Leave empty",
+    "text": "12:50pm to 1:51pm is Rahu kaal in London today, a daily stretch kept free of new starts."
+   },
+   {
+    "tag": "Night",
+    "text": "The Moon moves on at 4:53am."
+   }
+  ]
  },
  "home_third": {
   "headline": "An ordinary day, with a better hour at 3:11pm.",
@@ -154,6 +247,99 @@
   "later": {
    "headline": "{name}'s good hour was at 3:11pm. The rest of the day runs steady.",
    "summary": "Tomorrow's good hour opens at 6:31pm."
-  }
+  },
+  "theme": "Today leans towards work and getting things done. Steady effort counts more than talk.",
+  "headlines": {
+   "before": "An ordinary day, with a better hour at 3:11pm.",
+   "during": "The clearest part of {name}'s day is now, until 3:52pm.",
+   "after": "A quiet evening.",
+   "after_day": "An even afternoon. Nothing needs pushing."
+  },
+  "unders": {
+   "before": "Today leans towards work and getting things done. Steady effort counts more than talk.",
+   "during": "Today leans towards work and getting things done. Steady effort counts more than talk.",
+   "after": "The day still leans towards work and getting things done.",
+   "after_day": "Today leans towards work and getting things done. Steady effort counts more than talk."
+  },
+  "tomorrow": {
+   "label": "Tomorrow's hour",
+   "start": "2026-12-04T18:31:24+00:00",
+   "end": "2026-12-04T19:51:21+00:00",
+   "text": "A kinder hour tomorrow."
+  },
+  "parts": [
+   {
+    "id": "morning",
+    "name": "Morning",
+    "range": "until 12pm",
+    "start": "2026-12-03T07:48:13+00:00",
+    "end": "2026-12-03T12:00:00+00:00",
+    "feel": "Even",
+    "line": "An ordinary start. Clear the small things."
+   },
+   {
+    "id": "afternoon",
+    "name": "Afternoon",
+    "range": "12 to 5pm",
+    "start": "2026-12-03T12:00:00+00:00",
+    "end": "2026-12-03T17:00:00+00:00",
+    "feel": "Patchy, then clear",
+    "line": "A stuck stretch from 12:50pm to 1:51pm. Then the clearest part of the day from 3:11pm."
+   },
+   {
+    "id": "evening",
+    "name": "Evening",
+    "range": "5 to 10pm",
+    "start": "2026-12-03T17:00:00+00:00",
+    "end": "2026-12-03T22:00:00+00:00",
+    "feel": "Even",
+    "line": "A quiet evening. Nothing needs pushing."
+   },
+   {
+    "id": "night",
+    "name": "Night",
+    "range": "after 10pm",
+    "start": "2026-12-03T22:00:00+00:00",
+    "end": "2026-12-04T07:49:33+00:00",
+    "feel": "Unsettled",
+    "line": "The sky shifts at 4:53am. If sleep comes late, it isn't {name}."
+   }
+  ],
+  "areas_now": [
+   {
+    "area": "money",
+    "name": "Money",
+    "word": "steady",
+    "text": "A good day to ask, settle or plan.",
+    "lean": true
+   }
+  ],
+  "areas_evening": [
+   {
+    "area": "money",
+    "name": "Money",
+    "word": "steady",
+    "text": "A calm evening to look over plans.",
+    "lean": true
+   }
+  ],
+  "why_tagged": [
+   {
+    "tag": "Line under",
+    "text": "Today's Moon sits in the part of their chart about messages, outreach and short trips."
+   },
+   {
+    "tag": "Good hour",
+    "text": "From 3:11pm the hour is ruled by Mercury, a friendly planet for their Moon sign. It lasts until 3:52pm."
+   },
+   {
+    "tag": "Leave empty",
+    "text": "12:50pm to 1:51pm is Rahu kaal in London today, a daily stretch kept free of new starts."
+   },
+   {
+    "tag": "Night",
+    "text": "The Moon moves on at 4:53am."
+   }
+  ]
  }
 }

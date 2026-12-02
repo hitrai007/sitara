@@ -69,6 +69,14 @@ my day be?" Then, if it helps, you say what to make of it.
 - **Intro:** describe the day, not the app's tone ("What the day ahead is like, and when it turns."),
   never "calm words" or "each morning".
 
+## Daily reading layout (v0.5.0)
+
+- Headline per time of opening: before (forecast plus the hour), during ("The clearest part of your
+  day is now, until 3:38pm."), after (how the evening feels, never a past hour).
+- The line under says what the day is about, from the engine's theme.
+- Day parts: a short feel word ("Patchy, then clear") and one line each. Night only when real.
+- No sentence twice on one screen; every section agrees with the headline.
+
 ## Never
 
 1. Give an order in the headline, or invent a task to fill the line under it.

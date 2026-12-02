@@ -101,7 +101,116 @@
   "later": {
    "headline": "Your better window was around 7 to 9am. The rest of the day stays easy.",
    "summary": "Tomorrow brings a new hour."
-  }
+  },
+  "theme": "Today leans towards work and getting things done. Steady effort counts more than talk.",
+  "headlines": {
+   "before": "A good day, at its best in the morning.",
+   "during": "Your better window is now, until 9am.",
+   "after": "A warm, easy evening.",
+   "after_day": "An easy afternoon ahead."
+  },
+  "unders": {
+   "before": "Today leans towards work and getting things done. Steady effort counts more than talk.",
+   "during": "Today leans towards work and getting things done. Steady effort counts more than talk.",
+   "after": "The day still leans towards work and getting things done, and tonight is the best of it.",
+   "after_day": "Today leans towards work and getting things done. Steady effort counts more than talk."
+  },
+  "tomorrow": null,
+  "parts": [
+   {
+    "id": "morning",
+    "name": "Morning",
+    "range": "until 12pm",
+    "start": "2026-12-01T07:04:25-08:00",
+    "end": "2026-12-01T12:00:00-08:00",
+    "feel": "Easy",
+    "line": "An easy start. Get the awkward task done early."
+   },
+   {
+    "id": "afternoon",
+    "name": "Afternoon",
+    "range": "12 to 5pm",
+    "start": "2026-12-01T12:00:00-08:00",
+    "end": "2026-12-01T17:00:00-08:00",
+    "feel": "Easy",
+    "line": "A stuck stretch from 2:22pm to 3:35pm. Otherwise, things move without forcing."
+   },
+   {
+    "id": "evening",
+    "name": "Evening",
+    "range": "5 to 10pm",
+    "start": "2026-12-01T17:00:00-08:00",
+    "end": "2026-12-01T22:00:00-08:00",
+    "feel": "Easy",
+    "line": "Good for long talks and slow dinners."
+   },
+   {
+    "id": "night",
+    "name": "Night",
+    "range": "after 10pm",
+    "start": "2026-12-01T22:00:00-08:00",
+    "end": "2026-12-02T07:05:21-08:00",
+    "feel": "Unsettled",
+    "line": "The sky shifts at 1:29am. If sleep comes late, it isn't you."
+   }
+  ],
+  "areas_now": [
+   {
+    "area": "feel",
+    "name": "How you feel",
+    "word": "bright",
+    "text": "You have energy to spare. Good for a walk or a fresh routine.",
+    "lean": true
+   },
+   {
+    "area": "work",
+    "name": "Work",
+    "word": "moving",
+    "text": "Effort lands today. Follow up on something already moving.",
+    "lean": true
+   },
+   {
+    "area": "money",
+    "name": "Money",
+    "word": "steady",
+    "text": "A good day to ask, settle or plan.",
+    "lean": true
+   }
+  ],
+  "areas_evening": [
+   {
+    "area": "feel",
+    "name": "How you feel",
+    "word": "bright",
+    "text": "Still plenty in the tank this evening.",
+    "lean": true
+   },
+   {
+    "area": "money",
+    "name": "Money",
+    "word": "steady",
+    "text": "A calm evening to look over plans.",
+    "lean": true
+   }
+  ],
+  "why_tagged": [
+   {
+    "tag": "Line under",
+    "text": "Today's Moon sits in the part of your chart about your career and how you are seen."
+   },
+   {
+    "tag": "Good hour",
+    "text": "Without a birth time we can only narrow it to a two-hour window."
+   },
+   {
+    "tag": "Leave empty",
+    "text": "2:22pm to 3:35pm is Rahu kaal in San Jose today, a daily stretch kept free of new starts."
+   },
+   {
+    "tag": "Night",
+    "text": "The Moon moves on at 1:29am."
+   }
+  ]
  },
  "home_third": {
   "headline": "A good day, at its best in the morning.",
@@ -178,6 +287,115 @@
   "later": {
    "headline": "{name}'s better window was around 7 to 9am. The rest of the day stays easy.",
    "summary": "Tomorrow brings a new hour."
-  }
+  },
+  "theme": "Today leans towards work and getting things done. Steady effort counts more than talk.",
+  "headlines": {
+   "before": "A good day, at its best in the morning.",
+   "during": "{name}'s better window is now, until 9am.",
+   "after": "A warm, easy evening.",
+   "after_day": "An easy afternoon ahead."
+  },
+  "unders": {
+   "before": "Today leans towards work and getting things done. Steady effort counts more than talk.",
+   "during": "Today leans towards work and getting things done. Steady effort counts more than talk.",
+   "after": "The day still leans towards work and getting things done, and tonight is the best of it.",
+   "after_day": "Today leans towards work and getting things done. Steady effort counts more than talk."
+  },
+  "tomorrow": null,
+  "parts": [
+   {
+    "id": "morning",
+    "name": "Morning",
+    "range": "until 12pm",
+    "start": "2026-12-01T07:04:25-08:00",
+    "end": "2026-12-01T12:00:00-08:00",
+    "feel": "Easy",
+    "line": "An easy start. Get the awkward task done early."
+   },
+   {
+    "id": "afternoon",
+    "name": "Afternoon",
+    "range": "12 to 5pm",
+    "start": "2026-12-01T12:00:00-08:00",
+    "end": "2026-12-01T17:00:00-08:00",
+    "feel": "Easy",
+    "line": "A stuck stretch from 2:22pm to 3:35pm. Otherwise, things move without forcing."
+   },
+   {
+    "id": "evening",
+    "name": "Evening",
+    "range": "5 to 10pm",
+    "start": "2026-12-01T17:00:00-08:00",
+    "end": "2026-12-01T22:00:00-08:00",
+    "feel": "Easy",
+    "line": "Good for long talks and slow dinners."
+   },
+   {
+    "id": "night",
+    "name": "Night",
+    "range": "after 10pm",
+    "start": "2026-12-01T22:00:00-08:00",
+    "end": "2026-12-02T07:05:21-08:00",
+    "feel": "Unsettled",
+    "line": "The sky shifts at 1:29am. If sleep comes late, it isn't {name}."
+   }
+  ],
+  "areas_now": [
+   {
+    "area": "feel",
+    "name": "How you feel",
+    "word": "bright",
+    "text": "You have energy to spare. Good for a walk or a fresh routine.",
+    "lean": true
+   },
+   {
+    "area": "work",
+    "name": "Work",
+    "word": "moving",
+    "text": "Effort lands today. Follow up on something already moving.",
+    "lean": true
+   },
+   {
+    "area": "money",
+    "name": "Money",
+    "word": "steady",
+    "text": "A good day to ask, settle or plan.",
+    "lean": true
+   }
+  ],
+  "areas_evening": [
+   {
+    "area": "feel",
+    "name": "How you feel",
+    "word": "bright",
+    "text": "Still plenty in the tank this evening.",
+    "lean": true
+   },
+   {
+    "area": "money",
+    "name": "Money",
+    "word": "steady",
+    "text": "A calm evening to look over plans.",
+    "lean": true
+   }
+  ],
+  "why_tagged": [
+   {
+    "tag": "Line under",
+    "text": "Today's Moon sits in the part of their chart about your career and how you are seen."
+   },
+   {
+    "tag": "Good hour",
+    "text": "Without a birth time we can only narrow it to a two-hour window."
+   },
+   {
+    "tag": "Leave empty",
+    "text": "2:22pm to 3:35pm is Rahu kaal in San Jose today, a daily stretch kept free of new starts."
+   },
+   {
+    "tag": "Night",
+    "text": "The Moon moves on at 1:29am."
+   }
+  ]
  }
 }

@@ -2,8 +2,22 @@
 
 Versions match `app/pubspec.yaml` and annotated git tags. Details for developers: `docs/HANDBOOK.md`.
 
-## Unreleased
+## v0.5.0 (2 Dec 2026)
 
+Daily reading redesign (approved mocks) and the slow motion theme.
+
+- The headline knows the time: before, during and after the good hour each get their own. A past
+  hour never leads; the evening shows tomorrow's hour instead.
+- A line under the headline says what the day is about.
+- The day in parts: Morning, Afternoon, Evening, and Night only when something happens. Now is
+  shaded, past parts fold to one dimmed line.
+- "What moved today": at most three areas, a positive one first, People included.
+- One remedy, open, under "A small thing for today". "Why this reading?" is collapsed and each line
+  is tagged with what it explains.
+- Coming soon moved off the reading into Settings. Date line says "{city} time".
+- Motion: drifting dots on intro and onboarding, dots gather on the sign reveals, converging dots
+  while loading, a day arc with the Bindu dot at now. The reading itself stays still.
+- Honest notification copy: nothing is scheduled yet, so the app says notes are almost ready.
 - Supabase anonymous accounts: every install signs in quietly on first launch and keeps the
   session. Config in a gitignored file passed with `--dart-define-from-file`. Google link pending.
 

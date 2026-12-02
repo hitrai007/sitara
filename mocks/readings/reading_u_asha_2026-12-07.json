@@ -109,7 +109,103 @@
   "later": {
    "headline": "Your good hour was at 3:01pm. The rest of the day runs steady.",
    "summary": "Tomorrow brings a new hour."
-  }
+  },
+  "theme": "Today leans towards the people around you. Conversations go further than tasks.",
+  "headlines": {
+   "before": "A strong day until about 3:48pm. Your hour is 3:01pm.",
+   "during": "The clearest part of your day is now, until 3:58pm.",
+   "after": "A quiet evening.",
+   "after_day": "A strong afternoon. Keep the momentum going."
+  },
+  "unders": {
+   "before": "Today leans towards the people around you. Conversations go further than tasks.",
+   "during": "Today leans towards the people around you. Conversations go further than tasks.",
+   "after": "The day still leans towards the people around you.",
+   "after_day": "Today leans towards the people around you. Conversations go further than tasks."
+  },
+  "tomorrow": null,
+  "parts": [
+   {
+    "id": "morning",
+    "name": "Morning",
+    "range": "until 12pm",
+    "start": "2026-12-07T06:30:07+05:30",
+    "end": "2026-12-07T12:00:00+05:30",
+    "feel": "Clear and bright",
+    "line": "A stuck stretch from 7:55am to 9:20am. Otherwise, a good start. Put the harder thing first."
+   },
+   {
+    "id": "afternoon",
+    "name": "Afternoon",
+    "range": "12 to 5pm",
+    "start": "2026-12-07T12:00:00+05:30",
+    "end": "2026-12-07T17:00:00+05:30",
+    "feel": "Easy",
+    "line": "The clearest part of the day from 3:01pm. Things move without forcing."
+   },
+   {
+    "id": "evening",
+    "name": "Evening",
+    "range": "5 to 10pm",
+    "start": "2026-12-07T17:00:00+05:30",
+    "end": "2026-12-07T22:00:00+05:30",
+    "feel": "Even",
+    "line": "A quiet evening. Nothing needs pushing."
+   }
+  ],
+  "areas_now": [
+   {
+    "area": "money",
+    "name": "Money",
+    "word": "steady",
+    "text": "A good day to ask, settle or plan.",
+    "lean": true
+   },
+   {
+    "area": "feel",
+    "name": "How you feel",
+    "word": "bright",
+    "text": "You have energy to spare. Good for a walk or a fresh routine.",
+    "lean": true
+   },
+   {
+    "area": "work",
+    "name": "Work",
+    "word": "moving",
+    "text": "Effort lands today. Follow up on something already moving.",
+    "lean": true
+   }
+  ],
+  "areas_evening": [
+   {
+    "area": "money",
+    "name": "Money",
+    "word": "steady",
+    "text": "A calm evening to look over plans.",
+    "lean": true
+   },
+   {
+    "area": "feel",
+    "name": "How you feel",
+    "word": "bright",
+    "text": "Still plenty in the tank this evening.",
+    "lean": true
+   }
+  ],
+  "why_tagged": [
+   {
+    "tag": "Line under",
+    "text": "Today's Moon sits in the part of your chart about partners, deals and agreements."
+   },
+   {
+    "tag": "Good hour",
+    "text": "From 3:01pm the hour is ruled by Jupiter, a friendly planet for your Moon sign. It lasts until 3:58pm."
+   },
+   {
+    "tag": "Leave empty",
+    "text": "7:55am to 9:20am is Rahu kaal in Bengaluru today, a daily stretch kept free of new starts."
+   }
+  ]
  },
  "home_third": {
   "headline": "A strong day until about 3:48pm. {name}'s hour is 3:01pm.",
@@ -201,6 +297,102 @@
   "later": {
    "headline": "{name}'s good hour was at 3:01pm. The rest of the day runs steady.",
    "summary": "Tomorrow brings a new hour."
-  }
+  },
+  "theme": "Today leans towards the people around them. Conversations go further than tasks.",
+  "headlines": {
+   "before": "A strong day until about 3:48pm. {name}'s hour is 3:01pm.",
+   "during": "The clearest part of {name}'s day is now, until 3:58pm.",
+   "after": "A quiet evening.",
+   "after_day": "A strong afternoon. Keep the momentum going."
+  },
+  "unders": {
+   "before": "Today leans towards the people around them. Conversations go further than tasks.",
+   "during": "Today leans towards the people around them. Conversations go further than tasks.",
+   "after": "The day still leans towards the people around them.",
+   "after_day": "Today leans towards the people around them. Conversations go further than tasks."
+  },
+  "tomorrow": null,
+  "parts": [
+   {
+    "id": "morning",
+    "name": "Morning",
+    "range": "until 12pm",
+    "start": "2026-12-07T06:30:07+05:30",
+    "end": "2026-12-07T12:00:00+05:30",
+    "feel": "Clear and bright",
+    "line": "A stuck stretch from 7:55am to 9:20am. Otherwise, a good start. Put the harder thing first."
+   },
+   {
+    "id": "afternoon",
+    "name": "Afternoon",
+    "range": "12 to 5pm",
+    "start": "2026-12-07T12:00:00+05:30",
+    "end": "2026-12-07T17:00:00+05:30",
+    "feel": "Easy",
+    "line": "The clearest part of the day from 3:01pm. Things move without forcing."
+   },
+   {
+    "id": "evening",
+    "name": "Evening",
+    "range": "5 to 10pm",
+    "start": "2026-12-07T17:00:00+05:30",
+    "end": "2026-12-07T22:00:00+05:30",
+    "feel": "Even",
+    "line": "A quiet evening. Nothing needs pushing."
+   }
+  ],
+  "areas_now": [
+   {
+    "area": "money",
+    "name": "Money",
+    "word": "steady",
+    "text": "A good day to ask, settle or plan.",
+    "lean": true
+   },
+   {
+    "area": "feel",
+    "name": "How you feel",
+    "word": "bright",
+    "text": "You have energy to spare. Good for a walk or a fresh routine.",
+    "lean": true
+   },
+   {
+    "area": "work",
+    "name": "Work",
+    "word": "moving",
+    "text": "Effort lands today. Follow up on something already moving.",
+    "lean": true
+   }
+  ],
+  "areas_evening": [
+   {
+    "area": "money",
+    "name": "Money",
+    "word": "steady",
+    "text": "A calm evening to look over plans.",
+    "lean": true
+   },
+   {
+    "area": "feel",
+    "name": "How you feel",
+    "word": "bright",
+    "text": "Still plenty in the tank this evening.",
+    "lean": true
+   }
+  ],
+  "why_tagged": [
+   {
+    "tag": "Line under",
+    "text": "Today's Moon sits in the part of their chart about partners, deals and agreements."
+   },
+   {
+    "tag": "Good hour",
+    "text": "From 3:01pm the hour is ruled by Jupiter, a friendly planet for their Moon sign. It lasts until 3:58pm."
+   },
+   {
+    "tag": "Leave empty",
+    "text": "7:55am to 9:20am is Rahu kaal in Bengaluru today, a daily stretch kept free of new starts."
+   }
+  ]
  }
 }

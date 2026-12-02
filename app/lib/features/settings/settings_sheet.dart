@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 
 import '../../core/theme.dart';
 import '../../state/profile.dart';
+import '../home/home_widgets.dart' show showFakeDoorSheet;
 
 /// A small settings sheet from the top bar: protect your readings (P4), sound (D32).
 Future<void> showSettingsSheet(BuildContext context) {
@@ -40,6 +41,24 @@ class _SettingsSheet extends StatelessWidget {
               subtitle: Text(p.auth.isLinked ? 'Signed in as ${p.auth.linkedEmail}' : 'Sign in with Google',
                   style: SitaraType.body(13, color: SitaraColors.muted)),
               onTap: p.auth.isLinked ? null : () => linkGoogleAccount(context),
+            ),
+            // Coming soon lives here now, off the reading (v0.5.0).
+            ListTile(
+              contentPadding: const EdgeInsets.symmetric(horizontal: 4),
+              leading: const Icon(Icons.event_outlined, color: SitaraColors.inkSoft),
+              title: Text('When should you do the big thing?',
+                  style: SitaraType.body(16, color: SitaraColors.ink, weight: FontWeight.w500)),
+              subtitle: Text('Coming soon', style: SitaraType.body(13, color: SitaraColors.muted)),
+              onTap: () => showFakeDoorSheet(context, id: 'muhurat', title: 'When should you do the big thing?'),
+            ),
+            ListTile(
+              contentPadding: const EdgeInsets.symmetric(horizontal: 4),
+              leading: const Icon(Icons.favorite_border_rounded, color: SitaraColors.inkSoft),
+              title: Text('What will you two be like on an ordinary Tuesday?',
+                  style: SitaraType.body(16, color: SitaraColors.ink, weight: FontWeight.w500)),
+              subtitle: Text('Coming soon', style: SitaraType.body(13, color: SitaraColors.muted)),
+              onTap: () => showFakeDoorSheet(context,
+                  id: 'compatibility', title: 'What will you two be like on an ordinary Tuesday?'),
             ),
             SwitchListTile(
               contentPadding: const EdgeInsets.symmetric(horizontal: 4),

@@ -3,7 +3,7 @@
 Everything a new developer needs to work on Sitara without asking anyone. Keep it current: **every
 commit that changes behaviour, copy rules, data shapes or setup updates this file in the same commit.**
 
-Last updated: 2 Dec 2026, app version 0.4.0 (tag `v0.4.0`).
+Last updated: 2 Dec 2026, app version 0.5.0 (tag `v0.5.0`).
 
 ---
 
@@ -138,7 +138,15 @@ decorative. Premium means space and restraint, not cards and ornaments.
   assets and set `GoogleFonts.config.allowRuntimeFetching = false`. If Hindi comes, pick a hero face
   with Devanagari (P14).
 
-**Motion** (`SitaraMotion`): `quick` 280ms, `calm` 520ms, `slow` 900ms, curve `easeOutCubic`.
+**Motion theme** (approved 2 Dec 2026): slow motion where there is no reading, stillness where
+there is. `Starfield` dots drift a few pixels per second on independent slow paths (45 to 110 second
+periods), as if through a thick liquid, on the intro and onboarding. On the Sun and Moon sign reveals
+the dots gather gently around the sign, then disperse (`gather`). Loading uses `ConvergingDots`. Home
+has the `DayArc` with the Bindu dot at now, and only a faint drift above the headline that fades on
+scroll; the reading itself never moves. Guardrails: honours Android's remove-animations setting
+(`MediaQuery.disableAnimations`), tickers stop when the app is not drawing, no new text animation.
+
+**Transitions** (`SitaraMotion`): `quick` 280ms, `calm` 520ms, `slow` 900ms, curve `easeOutCubic`.
 Every route change uses `calmRoute()` (crossfade with 2% rise). Text enters with `FadeRise`
 (staggered fade and small rise). Haptics: light impact on primary buttons, selection clicks on
 pickers and chips, medium impact on reveals. Sound is off by default with a toggle (D32); no audio is
@@ -282,58 +290,47 @@ itself with `HomeScreen(firstReading: true)`.
 Open review points: Grok suggested a shorter reveal on the paper colour and no trait lines; these
 touch D28, D29, D41, D42 and are Hitesh's call.
 
-### 8.3 Home (`features/home/`)
+### 8.3 Home (`features/home/`, layout in `reading_v5.dart`)
 
-Top to bottom:
+Approved redesign (mocks: "Sitara daily reading mocks", https://claude.ai/artifact/WvYJgVphWDRbEMZLZy3wvs,
+approved by Hitesh 2 Dec 2026). The same day reads differently before, during and after the good hour,
+by the city's clock (`cityMinutesNow`, `hourStateFor`). Top to bottom:
 
-1. **Top bar:** date ("Friday, 4 December") and city, settings icon (opens `showSettingsSheet`:
-   "Protect this if you change phones" and Sound).
-2. **Debug bar** (debug builds only): persona switcher, time-of-day override (Now, 9am, 1:30pm, 7pm),
-   and the 7 mock days.
-3. **Name** (no time of day), with a small chevron. Tap opens **"This day is for"** (see 8.4). When
-   viewing someone else it reads "{Name}'s day".
-4. **Headline** in Fraunces 34, times highlighted in dusk violet (`timeSpans`).
-5. **Line under it.**
-6. **Hour block** (`HourBlock`): the good hour with the time in violet and what it is good for, and
-   "Leave empty" while that window is still ahead. "Times in {city}" only when the phone's offset
-   differs from the city's. Polar fallback when there is no sunrise.
-7. **How the day runs** (`ChapterList`): until your hour, your hour, after that.
-8. **Areas** (`AreaList`): only the 2 or 3 that moved, under "Lean into" and "Go easy on".
-9. **What can you do** as a bridge heading from the engine ("To make the heavy part lighter" on hard
-   days, "To make the most of it" otherwise), expanding to one plain intro line that names the
-   cause, an optional callback line and the remedy cards. No planet labels on cards.
-10. **Why this prediction for you?**: Moon and Sun sign chips, 2 or 3 plain reasons, then "Based on:
-    born 15 January 1995, 7:30am, Mumbai. Edit". If birth time is unknown, also "Know your birth
-    time? Add it for sharper hours". Edit opens the details form; after saving, a snackbar says
-    "Your reading has been updated".
-11. When viewing someone else: once per person, "If this is your day, {name}, you can have it on your
-    own phone." with "Get Sitara" (opens sitara.today). It counts as seen only once it is actually
-    on screen and stays for the rest of that visit (`getSitaraShown`, `getSitaraVisibleNow`).
+1. **Top bar:** date and "{city} time", settings icon (sign-in, the two "Coming soon" items, sound).
+2. **Debug bar** (debug builds only): persona switcher, time override (Now, 9am, 1:30pm, 7pm), days.
+3. **Day arc** (`DayArc`): a thin arc from sunrise to 10pm with the lavender Bindu dot at "now",
+   moving with time (checked once a minute).
+4. **Name** with a chevron, opening "This day is for" (8.4).
+5. **Headline** (Fraunces 31), one per state from the engine: before ("A good day that gets better
+   from 2:46pm."), during ("The clearest part of your day is now, until 3:38pm."), after ("A quiet
+   evening."), or, after the hour but before 5pm, the afternoon ("A slower afternoon. Keep it light.").
+   A past hour never leads. Times in dusk violet.
+6. **The line under it:** what the day is about (the engine's theme, e.g. "Today leans towards the
+   people around you. Conversations go further than tasks."); in the evening "The day still leans...".
+7. **Hours** (`HoursBlockV5`): before, "Good hour" plus "Leave empty" if still ahead; during, the hour
+   with a thin progress bar and "N min left"; after, "Tomorrow" with tomorrow's hour.
+8. **The day in parts** (`DayPartsV5`): Morning, Afternoon, Evening, plus Night only when the Moon
+   changes sign or star after 10pm. Each has a feel word in italic Fraunces and one line. Now is
+   shaded with a NOW tag; past parts fold to one dimmed line marked "done" (tap to reopen).
+9. **What moved today** (`MovedAreasV5`): at most three areas (People, Work, Money, How you feel),
+   a positive one first, each with a short italic word and one sentence. Evening uses its own lines
+   and drops Work.
+10. **A small thing for today** (`OneRemedyV5`): one remedy, open. Planet names are tappable.
+11. **Why this reading?** (collapsed, `WhyTaggedV5`): Moon and Sun sign chips, then lines tagged with
+    what they explain (LINE UNDER, MORNING, GOOD HOUR, LEAVE EMPTY, NIGHT), then "Based on ... Edit".
+12. Someone else's day: the "Get Sitara" invite (once per person, counted only when seen).
+13. Footer wordmark. "Coming soon" is no longer on the reading; it lives in Settings.
 
-**Someone else's day** is written in the third person from the engine's `home_third` copy ("A heavy
-start, and it isn't Richa.", "Richa's good hour was at 7:46am."), with `{name}` swapped in by
-`Reading.personalised`. The Why title becomes "Why this prediction for Richa?", and the notification
-ask never appears on someone else's day.
-12. **Coming soon** (`FakeDoorTile` x2), each opening a one-question sheet then "Launching soon" with
-    "Notify me". No prices anywhere (Hitesh, 2 Dec 2026).
-13. Footer: the wordmark image, faded.
+While loading, `ConvergingDots` replaces a spinner. A faint drift of dots sits above the headline and
+fades out as soon as the user scrolls.
 
-**Time of opening** (`hourStateFor`, `cityMinutesNow`): the city's clock decides one of three states.
-Before the good hour: the normal headline and line. During: the line becomes "You're in your good
-hour now, until 1:55pm." and the label "Now". After: the headline becomes the engine's `later`
-headline ("Your good hour was at 1:03pm. The rest of the day stays slower, so keep it light."), the
-line points to tomorrow ("Tomorrow starts lighter, and its good hour opens at 5:22pm."), the label
-reads "Earlier", and a past "Leave empty" window is hidden.
+**Notification ask** (`_NotifyAsk`, D30): appears once the reader reaches the remedy divider, at most
+once per session and twice in total, never on someone else's day. Honest copy until notifications
+exist: "Daily notes are almost ready. Say yes and yours will start with your good hour, around 7am,
+as soon as they switch on." On yes: "Thank you. We'll start your daily note as soon as it's ready."
 
-**Tappable planet and sign names** (`PlanetText`): any planet or sign name or alias from the bundled
-glossary is underlined with dots and opens `showPlanetSheet`: name, short line, body, and "Read more
-on sitara.today" in a Chrome Custom Tab (`url_launcher`, `LaunchMode.inAppBrowserView`).
-
-**Notification ask** (`_NotifyAsk`, D30): appears only once the "What can you do" divider scrolls
-into the top three quarters of the screen. At most once per session and twice in total
-(`notifyAsks`, not yet persisted). Copy: "Want your good hour each day?" / "Today it is 2:46pm. A
-short note at 7am tells you tomorrow's, before the day fills up." On yes: "Done. Tomorrow's good hour
-will reach you at 7am." No real permission request or scheduling yet.
+**Someone else's day** uses the engine's `home_third` copy ("it isn't Richa", "the people around
+them"), swapped in by `Reading.personalised`; "How you feel" becomes "How Richa feels".
 
 ### 8.4 People: "This day is for" (`features/people/`)
 
@@ -402,7 +399,9 @@ What home shows: `confidence` (high|low), `tone` (strong|good|steady|careful|rou
 `headline_area`, `hard`, `notification`, and under `home`: `headline`, `summary` (the line under),
 `chapters` (label, text), `areas` (area, band, lean, text), `window_lines` (best and avoid, with
 start, end, text), `segments` (coarse Moon segments), `why` (reason id, title, text), `remedies`
-(planet, kind, title, text, why), `remedy_callback`, `remedy_heading`, `remedy_intro`, `during`
+(planet, kind, title, text, why), `remedy_callback`, `remedy_heading`, `remedy_intro`, and the v0.5
+layer: `theme`, `headlines` and `unders` (before, during, after), `tomorrow`, `parts`, `areas_now`,
+`areas_evening`, `why_tagged`; plus `home_third` for someone else's day; older fields `during`
 (line while inside the hour), `later` (headline and summary once it has passed). Every clock time in prose must exist in
 `window_lines`.
 
@@ -564,6 +563,12 @@ tappable planet and sign explainers, edit details, morning-or-night question, "T
 people sheet, account interface (stub), no prices, warm-only trait lines, application id
 `today.sitara.app`.
 
+**Built 2 Dec 2026 (v0.5.0):** the approved daily reading redesign, the slow motion theme, honest
+notification copy, Coming soon moved to Settings, and Supabase anonymous accounts.
+
+**Parked until the real engine exists** (from the redesign): "Ask about: Love, Family, Travel, Study"
+and an optional evening question "Anything on tomorrow?" that tomorrow's reading answers.
+
 **Built 2 Dec 2026 (v0.4.0, from Hitesh's phone review):** Bindu logo as the app and notification
 icon, small wordmark on the intro with "How is your day?" as the headline, footer wordmark, Edit per
 row in "This day is for", the "Get Sitara" visibility fix, third-person readings for other people.
@@ -598,5 +603,6 @@ API pick (P22 to P26); content philosophy (P27).
 | 1 Dec 2026 | v0.1.1 | After Grok's review: one story per day, type-only hour block, chapters, only moved areas, plain Why, wider window for unknown birth time, coming-soon follow-up question |
 | 1 Dec 2026 | v0.2.0 | Forecast-first voice ("It's the sky, not you, and it passes"), voice guide, what-the-hour-suits, when-it-gets-better look-ahead |
 | 1 Dec 2026 | | App named "Sitara" on the home screen; INTERNET permission for fonts; release APK side-loaded on Hitesh's phone; this handbook |
+| 2 Dec 2026 | v0.5.0 | Daily reading redesign (time-aware headline, theme line, day in parts, moved areas, one remedy, tagged Why), slow motion theme, honest notification copy, Supabase anonymous accounts |
 | 2 Dec 2026 | v0.4.0 | Bindu logo and wordmark, intro headline fix, Edit in the people sheet, Get Sitara fix, third-person readings for others |
 | 2 Dec 2026 | v0.3.0 | Phone feedback round: time-of-opening states, people sheet, edit details, morning-or-night question, remedy bridge, glossary explainers, account interface, notification ask on scroll, application id `today.sitara.app` |

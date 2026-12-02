@@ -6,8 +6,42 @@ import '../../data/models.dart';
 import '../../data/repository.dart' show TraitBank;
 import '../../state/profile.dart';
 import '../../widgets/common.dart';
+import '../../widgets/starfield.dart';
 
 /// Shared layout for the small reveals between inputs (D41).
+/// Motion theme: on a reveal, the background dots gather gently around the sign, then drift apart.
+class _GatheringDots extends StatefulWidget {
+  const _GatheringDots();
+
+  @override
+  State<_GatheringDots> createState() => _GatheringDotsState();
+}
+
+class _GatheringDotsState extends State<_GatheringDots> with SingleTickerProviderStateMixin {
+  late final AnimationController _c = AnimationController(vsync: this, duration: const Duration(milliseconds: 3600));
+  late final Animation<double> _g = TweenSequence([
+    TweenSequenceItem(tween: Tween(begin: 0.0, end: 1.0), weight: 45),
+    TweenSequenceItem(tween: ConstantTween(1.0), weight: 15),
+    TweenSequenceItem(tween: Tween(begin: 1.0, end: 0.0), weight: 40),
+  ]).animate(_c);
+
+  @override
+  void initState() {
+    super.initState();
+    _c.forward();
+  }
+
+  @override
+  void dispose() {
+    _c.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) =>
+      Starfield(color: SitaraColors.dusk, density: 0.45, seed: 31, gather: _g, gatherTo: const Alignment(-0.45, -0.18));
+}
+
 class _RevealLayout extends StatelessWidget {
   const _RevealLayout({
     required this.kicker,
@@ -33,7 +67,9 @@ class _RevealLayout extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return SafeArea(
+    return Stack(children: [
+      const Positioned.fill(child: _GatheringDots()),
+      SafeArea(
       child: LayoutBuilder(
         builder: (context, box) => SingleChildScrollView(
           child: ConstrainedBox(
@@ -42,7 +78,8 @@ class _RevealLayout extends StatelessWidget {
           ),
         ),
       ),
-    );
+    ),
+    ]);
   }
 
   Widget _column() {

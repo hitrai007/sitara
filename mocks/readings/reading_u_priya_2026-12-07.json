@@ -78,7 +78,95 @@
   "later": {
    "headline": "Your better window was around 9 to 11am. The rest of the day runs steady.",
    "summary": "Tomorrow brings a new hour."
-  }
+  },
+  "theme": "Today leans towards your body and energy. How you pace yourself shapes the day.",
+  "headlines": {
+   "before": "An ordinary day, easier in the morning.",
+   "during": "Your better window is now, until 11am.",
+   "after": "A quiet evening.",
+   "after_day": "An even afternoon. Nothing needs pushing."
+  },
+  "unders": {
+   "before": "Today leans towards your body and energy. How you pace yourself shapes the day.",
+   "during": "Today leans towards your body and energy. How you pace yourself shapes the day.",
+   "after": "The day still leans towards your body and energy.",
+   "after_day": "Today leans towards your body and energy. How you pace yourself shapes the day."
+  },
+  "tomorrow": null,
+  "parts": [
+   {
+    "id": "morning",
+    "name": "Morning",
+    "range": "until 12pm",
+    "start": "2026-12-07T07:09:47-08:00",
+    "end": "2026-12-07T12:00:00-08:00",
+    "feel": "Patchy, then clear",
+    "line": "A stuck stretch from 8:22am to 9:34am. Then the clearest part of the day from 9am."
+   },
+   {
+    "id": "afternoon",
+    "name": "Afternoon",
+    "range": "12 to 5pm",
+    "start": "2026-12-07T12:00:00-08:00",
+    "end": "2026-12-07T17:00:00-08:00",
+    "feel": "Even",
+    "line": "Even and workable."
+   },
+   {
+    "id": "evening",
+    "name": "Evening",
+    "range": "5 to 10pm",
+    "start": "2026-12-07T17:00:00-08:00",
+    "end": "2026-12-07T22:00:00-08:00",
+    "feel": "Even",
+    "line": "A quiet evening. Nothing needs pushing."
+   },
+   {
+    "id": "night",
+    "name": "Night",
+    "range": "after 10pm",
+    "start": "2026-12-07T22:00:00-08:00",
+    "end": "2026-12-08T07:10:37-08:00",
+    "feel": "Unsettled",
+    "line": "The sky shifts at 4:46am. If sleep comes late, it isn't you."
+   }
+  ],
+  "areas_now": [
+   {
+    "area": "feel",
+    "name": "How you feel",
+    "word": "bright",
+    "text": "You have energy to spare. Good for a walk or a fresh routine.",
+    "lean": true
+   }
+  ],
+  "areas_evening": [
+   {
+    "area": "feel",
+    "name": "How you feel",
+    "word": "bright",
+    "text": "Still plenty in the tank this evening.",
+    "lean": true
+   }
+  ],
+  "why_tagged": [
+   {
+    "tag": "Line under",
+    "text": "Today's Moon sits in the part of your chart about your energy and how you come across."
+   },
+   {
+    "tag": "Good hour",
+    "text": "Without a birth time we can only narrow it to a two-hour window."
+   },
+   {
+    "tag": "Leave empty",
+    "text": "8:22am to 9:34am is Rahu kaal in San Jose today, a daily stretch kept free of new starts."
+   },
+   {
+    "tag": "Night",
+    "text": "The Moon moves on at 4:46am."
+   }
+  ]
  },
  "home_third": {
   "headline": "An ordinary day, easier in the morning.",
@@ -132,6 +220,94 @@
   "later": {
    "headline": "{name}'s better window was around 9 to 11am. The rest of the day runs steady.",
    "summary": "Tomorrow brings a new hour."
-  }
+  },
+  "theme": "Today leans towards your body and energy. How you pace yourself shapes the day.",
+  "headlines": {
+   "before": "An ordinary day, easier in the morning.",
+   "during": "{name}'s better window is now, until 11am.",
+   "after": "A quiet evening.",
+   "after_day": "An even afternoon. Nothing needs pushing."
+  },
+  "unders": {
+   "before": "Today leans towards your body and energy. How you pace yourself shapes the day.",
+   "during": "Today leans towards your body and energy. How you pace yourself shapes the day.",
+   "after": "The day still leans towards your body and energy.",
+   "after_day": "Today leans towards your body and energy. How you pace yourself shapes the day."
+  },
+  "tomorrow": null,
+  "parts": [
+   {
+    "id": "morning",
+    "name": "Morning",
+    "range": "until 12pm",
+    "start": "2026-12-07T07:09:47-08:00",
+    "end": "2026-12-07T12:00:00-08:00",
+    "feel": "Patchy, then clear",
+    "line": "A stuck stretch from 8:22am to 9:34am. Then the clearest part of the day from 9am."
+   },
+   {
+    "id": "afternoon",
+    "name": "Afternoon",
+    "range": "12 to 5pm",
+    "start": "2026-12-07T12:00:00-08:00",
+    "end": "2026-12-07T17:00:00-08:00",
+    "feel": "Even",
+    "line": "Even and workable."
+   },
+   {
+    "id": "evening",
+    "name": "Evening",
+    "range": "5 to 10pm",
+    "start": "2026-12-07T17:00:00-08:00",
+    "end": "2026-12-07T22:00:00-08:00",
+    "feel": "Even",
+    "line": "A quiet evening. Nothing needs pushing."
+   },
+   {
+    "id": "night",
+    "name": "Night",
+    "range": "after 10pm",
+    "start": "2026-12-07T22:00:00-08:00",
+    "end": "2026-12-08T07:10:37-08:00",
+    "feel": "Unsettled",
+    "line": "The sky shifts at 4:46am. If sleep comes late, it isn't {name}."
+   }
+  ],
+  "areas_now": [
+   {
+    "area": "feel",
+    "name": "How you feel",
+    "word": "bright",
+    "text": "You have energy to spare. Good for a walk or a fresh routine.",
+    "lean": true
+   }
+  ],
+  "areas_evening": [
+   {
+    "area": "feel",
+    "name": "How you feel",
+    "word": "bright",
+    "text": "Still plenty in the tank this evening.",
+    "lean": true
+   }
+  ],
+  "why_tagged": [
+   {
+    "tag": "Line under",
+    "text": "Today's Moon sits in the part of their chart about your energy and how you come across."
+   },
+   {
+    "tag": "Good hour",
+    "text": "Without a birth time we can only narrow it to a two-hour window."
+   },
+   {
+    "tag": "Leave empty",
+    "text": "8:22am to 9:34am is Rahu kaal in San Jose today, a daily stretch kept free of new starts."
+   },
+   {
+    "tag": "Night",
+    "text": "The Moon moves on at 4:46am."
+   }
+  ]
  }
 }

@@ -15,6 +15,8 @@ import '../people/day_for_sheet.dart';
 import '../people/details_form.dart';
 import '../settings/settings_sheet.dart';
 import 'home_widgets.dart';
+import 'reading_v5.dart';
+import '../../widgets/starfield.dart';
 
 /// Home (D22, D23, D35): headline big, fuller reading below by scrolling, then "What can you do"
 /// and "Why this" expanding in place. One screen, one gesture.
@@ -116,10 +118,25 @@ class _HomeScreenState extends State<HomeScreen> {
                 ),
               );
             }
-            if (!snap.hasData) return const SizedBox.shrink();
+            if (!snap.hasData) return const Center(child: ConvergingDots());
             final (reading, daily, natal) = snap.data!;
             return Stack(
               children: [
+                // A faint drift above the headline only, fading as soon as reading starts.
+                Positioned(
+                  top: 0,
+                  left: 0,
+                  right: 0,
+                  height: 340,
+                  child: AnimatedBuilder(
+                    animation: _scroll,
+                    builder: (_, child) => Opacity(
+                      opacity: (1 - (_scroll.hasClients ? _scroll.offset : 0) / 160).clamp(0.0, 1.0) * 0.8,
+                      child: child,
+                    ),
+                    child: const Starfield(color: SitaraColors.dusk, density: 0.22, seed: 23),
+                  ),
+                ),
                 _ReadingView(
                   scroll: _scroll,
                   remedyKey: _remedyKey,
@@ -142,7 +159,7 @@ class _HomeScreenState extends State<HomeScreen> {
                       ScaffoldMessenger.of(context).showSnackBar(SnackBar(
                         behavior: SnackBarBehavior.floating,
                         backgroundColor: SitaraColors.ink,
-                        content: Text('Done. Tomorrow\'s good hour will reach you at 7am.',
+                        content: Text('Thank you. We\'ll start your daily note as soon as it\'s ready.',
                             style: SitaraType.body(14, color: SitaraColors.paper)),
                       ));
                     }
@@ -223,17 +240,18 @@ class _ReadingView extends StatelessWidget {
         : describeBirth(dob, person?.birthTime ?? p.birthTime, timeKnown, person?.birthPlace ?? p.birthPlace);
 
     // Three states by the city's clock: before the good hour, inside it, after it.
-    final state = daily.sunrise == null
-        ? HourState.before
-        : hourStateFor(reading, cityMinutesNow(daily.sunrise!, debugOverride: p.debugMinutes));
-    final headline =
-        state == HourState.after && reading.laterHeadline != null ? reading.laterHeadline! : reading.headline;
-    final under = switch (state) {
-      HourState.during when reading.during != null => reading.during!,
-      HourState.after when reading.laterSummary != null => reading.laterSummary!,
-      _ => reading.summary,
-    };
+    final nowMin = daily.sunrise == null ? 9 * 60 : cityMinutesNow(daily.sunrise!, debugOverride: p.debugMinutes);
+    final state = daily.sunrise == null ? HourState.before : hourStateFor(reading, nowMin);
+    final key = state.name; // before | during | after
+    // After the hour but before 5pm, speak to the rest of the afternoon rather than the evening.
+    final textKey = state == HourState.after && nowMin < 17 * 60 ? 'after_day' : key;
+    final v5 = reading.v5;
+    final headline = v5?.headlines[textKey] ?? v5?.headlines[key] ?? reading.headline;
+    final under = v5?.unders[textKey] ?? v5?.unders[key] ?? reading.summary;
     final name = person?.name ?? p.name;
+    final areas = v5 == null ? const <MovedArea>[] : (state == HourState.after ? v5.areasEvening : v5.areasNow);
+    final remedy = reading.remedies.isEmpty ? null : reading.remedies.first;
+    final sr = daily.sunrise == null ? 6 * 60 : LocalClock.fromIso(daily.sunrise!).hour * 60 + LocalClock.fromIso(daily.sunrise!).minute;
 
     return CustomScrollView(
       controller: scroll,
@@ -247,8 +265,14 @@ class _ReadingView extends StatelessWidget {
               children: [
                 _TopBar(daily: daily),
                 if (kDebugMode) _DebugBar(profile: p),
-                const SizedBox(height: 48),
-                // The name, no time of day (2 Dec 2026). Tap to see someone else's day.
+                const SizedBox(height: 18),
+                // The day as a thin arc with the Bindu dot at "now" (motion theme, 2 Dec 2026).
+                DayArc(fraction: () {
+                  final n = daily.sunrise == null ? nowMin : cityMinutesNow(daily.sunrise!, debugOverride: p.debugMinutes);
+                  return (n - sr) / (22 * 60 - sr);
+                }),
+                const SizedBox(height: 26),
+                // The name, no time of day. Tap to see someone else's day.
                 FadeRise(
                   child: GestureDetector(
                     onTap: () => showDayForSheet(context),
@@ -264,83 +288,60 @@ class _ReadingView extends StatelessWidget {
                     ),
                   ),
                 ),
-                const SizedBox(height: 14),
+                const SizedBox(height: 12),
                 FadeRise(
                   delay: const Duration(milliseconds: 250),
-                  child: Text.rich(TextSpan(children: timeSpans(headline, SitaraType.display(34)))),
+                  child: Text.rich(TextSpan(children: timeSpans(headline, SitaraType.display(31)))),
                 ),
                 const SizedBox(height: 16),
                 FadeRise(
                   delay: const Duration(milliseconds: 600),
                   child: Text.rich(
-                      TextSpan(children: timeSpans(under, SitaraType.body(17, color: SitaraColors.inkSoft)))),
+                      TextSpan(children: timeSpans(under, SitaraType.body(16, color: SitaraColors.inkSoft)))),
                 ),
-                const SizedBox(height: 56),
-                FadeRise(
-                  delay: const Duration(milliseconds: 900),
-                  child: HourBlock(
-                    best: daily.hasWindows ? reading.best : null,
-                    // A window to leave empty is only worth showing while it is still ahead.
-                    avoid: daily.hasWindows && reading.avoid != null && daily.sunrise != null &&
-                            !_isPast(reading.avoid!.window.end, cityMinutesNow(daily.sunrise!, debugOverride: p.debugMinutes))
-                        ? reading.avoid
-                        : null,
-                    cityName: daily.city.name,
-                    showCity: daily.sunrise != null && !sameOffsetAsPhone(daily.sunrise!),
-                    bestLabel: switch (state) {
-                      HourState.after => 'Earlier',
-                      HourState.during => 'Now',
-                      HourState.before => 'Best hour',
-                    },
-                  ),
-                ),
-                // Below the fold: optional, quieter.
-                const SizedBox(height: 72),
-                if (reading.chapters.isNotEmpty) ...[
-                  ChapterList(chapters: reading.chapters),
-                  const SizedBox(height: 28),
+                const SizedBox(height: 34),
+                if (daily.hasWindows)
+                  FadeRise(
+                    delay: const Duration(milliseconds: 900),
+                    child: HoursBlockV5(
+                      state: key,
+                      best: reading.best,
+                      avoid: reading.avoid,
+                      tomorrow: v5?.tomorrow,
+                      nowMinutes: nowMin,
+                      date: daily.date,
+                    ),
+                  )
+                else
+                  Text('No clear sunrise in ${daily.city.name} today, so no hours to pick. Go by how you feel.',
+                      style: SitaraType.body(15, color: SitaraColors.muted)),
+                if (v5 != null && v5.parts.isNotEmpty) ...[
+                  const SizedBox(height: 44),
+                  DayPartsV5(parts: v5.parts, nowMinutes: nowMin, date: daily.date),
                 ],
-                if (reading.areas.isNotEmpty) ...[
-                  AreaList(areas: reading.areas),
-                  const SizedBox(height: 24),
+                if (areas.isNotEmpty) ...[
+                  const SizedBox(height: 40),
+                  MovedAreasV5(areas: areas, personName: person?.name),
                 ],
+                const SizedBox(height: 30),
                 Divider(key: remedyKey, height: 1, color: SitaraColors.paperDeep),
+                if (remedy != null) ...[
+                  const SizedBox(height: 22),
+                  OneRemedyV5(remedy: remedy),
+                  const SizedBox(height: 12),
+                ],
                 ExpandSection(
-                  title: reading.remedyHeading,
-                  child: RemedyContent(
-                    remedies: reading.remedies,
-                    callback: reading.remedyCallback,
-                    intro: reading.remedyIntro,
-                  ),
-                ),
-                ExpandSection(
-                  title: person == null ? 'Why this prediction for you?' : 'Why this prediction for ${person.name}?',
-                  child: WhyContent(
+                  title: 'Why this reading?',
+                  child: WhyTaggedV5(
+                    why: v5?.why ?? const [],
                     sunSign: sunSign,
                     moonSign: moonSign,
-                    why: reading.why,
                     basedOn: basedOn,
                     onEdit: onEdit,
                     timeKnown: timeKnown,
                   ),
                 ),
                 if (person != null) _GetSitara(key: ValueKey(person.id), person: person, profile: p),
-                const SizedBox(height: 48),
-                const SectionLabel('Coming soon'),
-                const SizedBox(height: 12),
-                FakeDoorTile(
-                  id: 'muhurat',
-                  title: 'When should you do the big thing?',
-                  subtitle: 'A wedding, a move, a new job. We will tell you which day will hold it.',
-                  onTap: onFakeDoor,
-                ),
-                const SizedBox(height: 10),
-                FakeDoorTile(
-                  id: 'compatibility',
-                  title: 'What will you two be like on an ordinary Tuesday?',
-                  subtitle: 'Not destiny. How you actually get on.',
-                  onTap: onFakeDoor,
-                ),
                 const SizedBox(height: 56),
                 Center(
                   child: Opacity(
@@ -437,7 +438,7 @@ class _TopBar extends StatelessWidget {
         children: [
           Expanded(
             child: Text(
-              '${formatContractDate(daily.date)}  ·  ${daily.city.name}',
+              '${formatContractDate(daily.date)}  ·  ${daily.city.name} time',
               style: SitaraType.body(13, color: SitaraColors.muted),
             ),
           ),
@@ -546,9 +547,8 @@ class _NotifyAsk extends StatelessWidget {
                 Text('Want your good hour each day?', style: SitaraType.display(22, color: SitaraColors.paper)),
                 const SizedBox(height: 6),
                 Text(
-                  hour == null
-                      ? 'A short note at 7am, so you know it before the day fills up.'
-                      : 'Today it is $hour. A short note at 7am tells you tomorrow\'s, before the day fills up.',
+                  'Daily notes are almost ready. Say yes and yours will start with your good hour, '
+                  'around 7am, as soon as they switch on.',
                   style: SitaraType.body(14, color: SitaraColors.paper.withValues(alpha: 0.7)),
                 ),
                 const SizedBox(height: 14),

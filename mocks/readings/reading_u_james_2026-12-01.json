@@ -82,7 +82,100 @@
   "later": {
    "headline": "Your good hour was at 8:26am. The rest of the day runs steady.",
    "summary": "Tomorrow's good hour opens at 7:46am."
-  }
+  },
+  "theme": "Today leans towards money and the practical side of life. Small sums matter.",
+  "headlines": {
+   "before": "An ordinary day, with a better hour at 8:26am.",
+   "during": "The clearest part of your day is now, until 9:06am.",
+   "after": "A quiet evening.",
+   "after_day": "An even afternoon. Nothing needs pushing."
+  },
+  "unders": {
+   "before": "Today leans towards money and the practical side of life. Small sums matter.",
+   "during": "Today leans towards money and the practical side of life. Small sums matter.",
+   "after": "The day still leans towards money and the practical side of life.",
+   "after_day": "Today leans towards money and the practical side of life. Small sums matter."
+  },
+  "tomorrow": {
+   "label": "Tomorrow's hour",
+   "start": "2026-12-02T07:46:52+00:00",
+   "end": "2026-12-02T08:27:21+00:00",
+   "text": "Good for talking things through, writing and sorting things out."
+  },
+  "parts": [
+   {
+    "id": "morning",
+    "name": "Morning",
+    "range": "until 12pm",
+    "start": "2026-12-01T07:45:29+00:00",
+    "end": "2026-12-01T12:00:00+00:00",
+    "feel": "Even",
+    "line": "The clearest part of the day from 8:26am. An ordinary start. Clear the small things."
+   },
+   {
+    "id": "afternoon",
+    "name": "Afternoon",
+    "range": "12 to 5pm",
+    "start": "2026-12-01T12:00:00+00:00",
+    "end": "2026-12-01T17:00:00+00:00",
+    "feel": "Even",
+    "line": "A stuck stretch from 1:51pm to 2:52pm. Otherwise, even and workable."
+   },
+   {
+    "id": "evening",
+    "name": "Evening",
+    "range": "5 to 10pm",
+    "start": "2026-12-01T17:00:00+00:00",
+    "end": "2026-12-01T22:00:00+00:00",
+    "feel": "Even",
+    "line": "A quiet evening. Nothing needs pushing."
+   },
+   {
+    "id": "night",
+    "name": "Night",
+    "range": "after 10pm",
+    "start": "2026-12-01T22:00:00+00:00",
+    "end": "2026-12-02T07:46:52+00:00",
+    "feel": "Unsettled",
+    "line": "The sky shifts at 3:25am. If sleep comes late, it isn't you."
+   }
+  ],
+  "areas_now": [
+   {
+    "area": "feel",
+    "name": "How you feel",
+    "word": "bright",
+    "text": "You have energy to spare. Good for a walk or a fresh routine.",
+    "lean": true
+   }
+  ],
+  "areas_evening": [
+   {
+    "area": "feel",
+    "name": "How you feel",
+    "word": "bright",
+    "text": "Still plenty in the tank this evening.",
+    "lean": true
+   }
+  ],
+  "why_tagged": [
+   {
+    "tag": "Line under",
+    "text": "Today's Moon sits in the part of your chart about savings, family and the way you speak."
+   },
+   {
+    "tag": "Good hour",
+    "text": "From 8:26am the hour is ruled by Sun, a friendly planet for your Moon sign. It lasts until 9:06am."
+   },
+   {
+    "tag": "Leave empty",
+    "text": "1:51pm to 2:52pm is Rahu kaal in London today, a daily stretch kept free of new starts."
+   },
+   {
+    "tag": "Night",
+    "text": "The Moon moves on at 3:25am."
+   }
+  ]
  },
  "home_third": {
   "headline": "An ordinary day, with a better hour at 8:26am.",
@@ -140,6 +233,99 @@
   "later": {
    "headline": "{name}'s good hour was at 8:26am. The rest of the day runs steady.",
    "summary": "Tomorrow's good hour opens at 7:46am."
-  }
+  },
+  "theme": "Today leans towards money and the practical side of life. Small sums matter.",
+  "headlines": {
+   "before": "An ordinary day, with a better hour at 8:26am.",
+   "during": "The clearest part of {name}'s day is now, until 9:06am.",
+   "after": "A quiet evening.",
+   "after_day": "An even afternoon. Nothing needs pushing."
+  },
+  "unders": {
+   "before": "Today leans towards money and the practical side of life. Small sums matter.",
+   "during": "Today leans towards money and the practical side of life. Small sums matter.",
+   "after": "The day still leans towards money and the practical side of life.",
+   "after_day": "Today leans towards money and the practical side of life. Small sums matter."
+  },
+  "tomorrow": {
+   "label": "Tomorrow's hour",
+   "start": "2026-12-02T07:46:52+00:00",
+   "end": "2026-12-02T08:27:21+00:00",
+   "text": "Good for talking things through, writing and sorting things out."
+  },
+  "parts": [
+   {
+    "id": "morning",
+    "name": "Morning",
+    "range": "until 12pm",
+    "start": "2026-12-01T07:45:29+00:00",
+    "end": "2026-12-01T12:00:00+00:00",
+    "feel": "Even",
+    "line": "The clearest part of the day from 8:26am. An ordinary start. Clear the small things."
+   },
+   {
+    "id": "afternoon",
+    "name": "Afternoon",
+    "range": "12 to 5pm",
+    "start": "2026-12-01T12:00:00+00:00",
+    "end": "2026-12-01T17:00:00+00:00",
+    "feel": "Even",
+    "line": "A stuck stretch from 1:51pm to 2:52pm. Otherwise, even and workable."
+   },
+   {
+    "id": "evening",
+    "name": "Evening",
+    "range": "5 to 10pm",
+    "start": "2026-12-01T17:00:00+00:00",
+    "end": "2026-12-01T22:00:00+00:00",
+    "feel": "Even",
+    "line": "A quiet evening. Nothing needs pushing."
+   },
+   {
+    "id": "night",
+    "name": "Night",
+    "range": "after 10pm",
+    "start": "2026-12-01T22:00:00+00:00",
+    "end": "2026-12-02T07:46:52+00:00",
+    "feel": "Unsettled",
+    "line": "The sky shifts at 3:25am. If sleep comes late, it isn't {name}."
+   }
+  ],
+  "areas_now": [
+   {
+    "area": "feel",
+    "name": "How you feel",
+    "word": "bright",
+    "text": "You have energy to spare. Good for a walk or a fresh routine.",
+    "lean": true
+   }
+  ],
+  "areas_evening": [
+   {
+    "area": "feel",
+    "name": "How you feel",
+    "word": "bright",
+    "text": "Still plenty in the tank this evening.",
+    "lean": true
+   }
+  ],
+  "why_tagged": [
+   {
+    "tag": "Line under",
+    "text": "Today's Moon sits in the part of their chart about savings, family and the way you speak."
+   },
+   {
+    "tag": "Good hour",
+    "text": "From 8:26am the hour is ruled by Sun, a friendly planet for their Moon sign. It lasts until 9:06am."
+   },
+   {
+    "tag": "Leave empty",
+    "text": "1:51pm to 2:52pm is Rahu kaal in London today, a daily stretch kept free of new starts."
+   },
+   {
+    "tag": "Night",
+    "text": "The Moon moves on at 3:25am."
+   }
+  ]
  }
 }

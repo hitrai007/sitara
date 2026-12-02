@@ -92,7 +92,92 @@
   "later": {
    "headline": "Your good hour was at 7:52am. The rest of the day runs steady.",
    "summary": "Tomorrow's good hour opens at 3:10pm."
-  }
+  },
+  "theme": "Today leans towards the people around you. Conversations go further than tasks.",
+  "headlines": {
+   "before": "A strong day until about 8:08am. Your hour is 7:52am.",
+   "during": "The clearest part of your day is now, until 8:31am.",
+   "after": "A quiet evening.",
+   "after_day": "An even afternoon. Nothing needs pushing."
+  },
+  "unders": {
+   "before": "Today leans towards the people around you. Conversations go further than tasks.",
+   "during": "Today leans towards the people around you. Conversations go further than tasks.",
+   "after": "The day still leans towards the people around you.",
+   "after_day": "Today leans towards the people around you. Conversations go further than tasks."
+  },
+  "tomorrow": {
+   "label": "Tomorrow's hour",
+   "start": "2026-12-07T15:10:35+00:00",
+   "end": "2026-12-07T15:50:20+00:00",
+   "text": "Good for speaking up for yourself."
+  },
+  "parts": [
+   {
+    "id": "morning",
+    "name": "Morning",
+    "range": "until 12pm",
+    "start": "2026-12-06T07:52:05+00:00",
+    "end": "2026-12-06T12:00:00+00:00",
+    "feel": "Even",
+    "line": "The clearest part of the day from 7:52am. An ordinary start. Clear the small things."
+   },
+   {
+    "id": "afternoon",
+    "name": "Afternoon",
+    "range": "12 to 5pm",
+    "start": "2026-12-06T12:00:00+00:00",
+    "end": "2026-12-06T17:00:00+00:00",
+    "feel": "Even",
+    "line": "A stuck stretch from 2:50pm to 3:50pm. Otherwise, even and workable."
+   },
+   {
+    "id": "evening",
+    "name": "Evening",
+    "range": "5 to 10pm",
+    "start": "2026-12-06T17:00:00+00:00",
+    "end": "2026-12-06T22:00:00+00:00",
+    "feel": "Even",
+    "line": "A quiet evening. Nothing needs pushing."
+   },
+   {
+    "id": "night",
+    "name": "Night",
+    "range": "after 10pm",
+    "start": "2026-12-06T22:00:00+00:00",
+    "end": "2026-12-07T07:53:18+00:00",
+    "feel": "Unsettled",
+    "line": "The sky shifts at 3:44am. If sleep comes late, it isn't you."
+   }
+  ],
+  "areas_now": [
+   {
+    "area": "work",
+    "name": "Work",
+    "word": "moving",
+    "text": "Effort lands today. Follow up on something already moving.",
+    "lean": true
+   }
+  ],
+  "areas_evening": [],
+  "why_tagged": [
+   {
+    "tag": "Line under",
+    "text": "Today's Moon sits in the part of your chart about home, family and comfort."
+   },
+   {
+    "tag": "Good hour",
+    "text": "From 7:52am the hour is ruled by Sun, a friendly planet for your Moon sign. It lasts until 8:31am."
+   },
+   {
+    "tag": "Leave empty",
+    "text": "2:50pm to 3:50pm is Rahu kaal in London today, a daily stretch kept free of new starts."
+   },
+   {
+    "tag": "Night",
+    "text": "The Moon moves on at 3:44am."
+   }
+  ]
  },
  "home_third": {
   "headline": "A strong day until about 8:08am. {name}'s hour is 7:52am.",
@@ -160,6 +245,91 @@
   "later": {
    "headline": "{name}'s good hour was at 7:52am. The rest of the day runs steady.",
    "summary": "Tomorrow's good hour opens at 3:10pm."
-  }
+  },
+  "theme": "Today leans towards the people around them. Conversations go further than tasks.",
+  "headlines": {
+   "before": "A strong day until about 8:08am. {name}'s hour is 7:52am.",
+   "during": "The clearest part of {name}'s day is now, until 8:31am.",
+   "after": "A quiet evening.",
+   "after_day": "An even afternoon. Nothing needs pushing."
+  },
+  "unders": {
+   "before": "Today leans towards the people around them. Conversations go further than tasks.",
+   "during": "Today leans towards the people around them. Conversations go further than tasks.",
+   "after": "The day still leans towards the people around them.",
+   "after_day": "Today leans towards the people around them. Conversations go further than tasks."
+  },
+  "tomorrow": {
+   "label": "Tomorrow's hour",
+   "start": "2026-12-07T15:10:35+00:00",
+   "end": "2026-12-07T15:50:20+00:00",
+   "text": "Good for speaking up for yourself."
+  },
+  "parts": [
+   {
+    "id": "morning",
+    "name": "Morning",
+    "range": "until 12pm",
+    "start": "2026-12-06T07:52:05+00:00",
+    "end": "2026-12-06T12:00:00+00:00",
+    "feel": "Even",
+    "line": "The clearest part of the day from 7:52am. An ordinary start. Clear the small things."
+   },
+   {
+    "id": "afternoon",
+    "name": "Afternoon",
+    "range": "12 to 5pm",
+    "start": "2026-12-06T12:00:00+00:00",
+    "end": "2026-12-06T17:00:00+00:00",
+    "feel": "Even",
+    "line": "A stuck stretch from 2:50pm to 3:50pm. Otherwise, even and workable."
+   },
+   {
+    "id": "evening",
+    "name": "Evening",
+    "range": "5 to 10pm",
+    "start": "2026-12-06T17:00:00+00:00",
+    "end": "2026-12-06T22:00:00+00:00",
+    "feel": "Even",
+    "line": "A quiet evening. Nothing needs pushing."
+   },
+   {
+    "id": "night",
+    "name": "Night",
+    "range": "after 10pm",
+    "start": "2026-12-06T22:00:00+00:00",
+    "end": "2026-12-07T07:53:18+00:00",
+    "feel": "Unsettled",
+    "line": "The sky shifts at 3:44am. If sleep comes late, it isn't {name}."
+   }
+  ],
+  "areas_now": [
+   {
+    "area": "work",
+    "name": "Work",
+    "word": "moving",
+    "text": "Effort lands today. Follow up on something already moving.",
+    "lean": true
+   }
+  ],
+  "areas_evening": [],
+  "why_tagged": [
+   {
+    "tag": "Line under",
+    "text": "Today's Moon sits in the part of their chart about home, family and comfort."
+   },
+   {
+    "tag": "Good hour",
+    "text": "From 7:52am the hour is ruled by Sun, a friendly planet for their Moon sign. It lasts until 8:31am."
+   },
+   {
+    "tag": "Leave empty",
+    "text": "2:50pm to 3:50pm is Rahu kaal in London today, a daily stretch kept free of new starts."
+   },
+   {
+    "tag": "Night",
+    "text": "The Moon moves on at 3:44am."
+   }
+  ]
  }
 }

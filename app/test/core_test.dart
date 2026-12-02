@@ -90,4 +90,26 @@ void main() {
       expect(r.during, contains('1:55pm'));
     });
   });
+
+  group('v0.5.0 reading layer', () {
+    final files = Directory('assets/mocks/readings').listSync().whereType<File>().toList();
+    test('every reading has headlines for all three times, parts and at most three areas', () {
+      for (final f in files) {
+        final r = Reading.fromJson(jsonDecode(f.readAsStringSync()) as Json);
+        final v = r.v5!;
+        expect(v.headlines.keys.toSet(), {'before', 'during', 'after', 'after_day'}, reason: f.path);
+        expect(v.parts.length, inInclusiveRange(3, 4), reason: f.path);
+        expect(v.areasNow.length, lessThanOrEqualTo(3), reason: f.path);
+        // The evening headline never leads with a past hour.
+        expect(v.headlines['after']!.contains('was at'), isFalse, reason: f.path);
+        if (v.areasNow.any((a) => a.lean)) expect(v.areasNow.first.lean, isTrue, reason: '${f.path}: positive first');
+      }
+    });
+    test('someone else\'s reading is written about them', () {
+      final j = jsonDecode(File('assets/mocks/readings/reading_u_meera_2026-12-04.json').readAsStringSync()) as Json;
+      final r = Reading.fromJson(j, thirdPerson: true).personalised('Richa');
+      expect(r.v5!.headlines['before'], contains('Richa'));
+      expect(r.v5!.headlines['before']!.contains('{name}'), isFalse);
+    });
+  });
 }

@@ -202,6 +202,7 @@ class Reading {
   final String? during; // shown while the user is inside the good hour
   final String? laterHeadline; // shown once the good hour has passed
   final String? laterSummary;
+  final ReadingV5? v5; // the time-aware layout layer, when the engine provides it
 
   const Reading({
     required this.userId,
@@ -227,6 +228,7 @@ class Reading {
     this.during,
     this.laterHeadline,
     this.laterSummary,
+    this.v5,
   });
 
   /// `thirdPerson`: use the `home_third` copy, written about someone else ("it isn't {name}").
@@ -276,6 +278,7 @@ class Reading {
       during: h['during'] as String?,
       laterHeadline: (h['later'] as Json?)?['headline'] as String?,
       laterSummary: (h['later'] as Json?)?['summary'] as String?,
+      v5: h['parts'] is List ? ReadingV5.fromHome(h) : null,
     );
   }
 
@@ -310,6 +313,7 @@ class Reading {
       during: during == null ? null : swap(during!),
       laterHeadline: laterHeadline == null ? null : swap(laterHeadline!),
       laterSummary: laterSummary == null ? null : swap(laterSummary!),
+      v5: v5?.mapText(swap),
     );
   }
 }
@@ -322,3 +326,80 @@ const areaLabel = {
   'mind': 'Mind and mood',
   'feel': 'How you feel',
 };
+
+// ---- v0.5.0 reading layout (approved mocks, 2 Dec 2026) ----
+
+/// One part of the day: Morning, Afternoon, Evening, and Night only when something happens.
+class DayPart {
+  final String id;
+  final String name;
+  final String range; // "12 to 5pm"
+  final String start; // ISO, city offset
+  final String end;
+  final String feel; // "Patchy, then clear"
+  final String line;
+  const DayPart(this.id, this.name, this.range, this.start, this.end, this.feel, this.line);
+}
+
+/// An area that moved today: name, a short italic word, one sentence.
+class MovedArea {
+  final String area;
+  final String name; // People, Work, Money, How you feel
+  final String word; // warm, slow start
+  final String text;
+  final bool lean;
+  const MovedArea(this.area, this.name, this.word, this.text, this.lean);
+}
+
+/// A "Why this" line, tagged with the part of the reading it explains.
+class TaggedWhy {
+  final String tag;
+  final String text;
+  const TaggedWhy(this.tag, this.text);
+}
+
+/// The time-aware layer of a reading. Parsed from the same `home` object.
+class ReadingV5 {
+  final String theme;
+  final Map<String, String> headlines; // before | during | after
+  final Map<String, String> unders;
+  final WindowLine? tomorrow;
+  final List<DayPart> parts;
+  final List<MovedArea> areasNow;
+  final List<MovedArea> areasEvening;
+  final List<TaggedWhy> why;
+  const ReadingV5(this.theme, this.headlines, this.unders, this.tomorrow, this.parts, this.areasNow,
+      this.areasEvening, this.why);
+
+  static List<MovedArea> _areas(Object? l) => [
+        for (final a in (l as List? ?? const []).cast<Json>())
+          MovedArea(a['area'] as String, a['name'] as String, a['word'] as String, a['text'] as String,
+              a['lean'] as bool? ?? true),
+      ];
+
+  factory ReadingV5.fromHome(Json h) => ReadingV5(
+        h['theme'] as String? ?? '',
+        ((h['headlines'] as Json?) ?? const {}).cast<String, String>(),
+        ((h['unders'] as Json?) ?? const {}).cast<String, String>(),
+        WindowLine.maybe(h['tomorrow']),
+        [
+          for (final p in (h['parts'] as List? ?? const []).cast<Json>())
+            DayPart(p['id'] as String, p['name'] as String, p['range'] as String, p['start'] as String,
+                p['end'] as String, p['feel'] as String, p['line'] as String),
+        ],
+        _areas(h['areas_now']),
+        _areas(h['areas_evening']),
+        [for (final w in (h['why_tagged'] as List? ?? const []).cast<Json>()) TaggedWhy(w['tag'] as String, w['text'] as String)],
+      );
+
+  ReadingV5 mapText(String Function(String) f) => ReadingV5(
+        f(theme),
+        headlines.map((k, v) => MapEntry(k, f(v))),
+        unders.map((k, v) => MapEntry(k, f(v))),
+        tomorrow,
+        [for (final p in parts) DayPart(p.id, p.name, p.range, p.start, p.end, f(p.feel), f(p.line))],
+        [for (final a in areasNow) MovedArea(a.area, a.name, a.word, f(a.text), a.lean)],
+        [for (final a in areasEvening) MovedArea(a.area, a.name, a.word, f(a.text), a.lean)],
+        [for (final w in why) TaggedWhy(w.tag, f(w.text))],
+      );
+}
