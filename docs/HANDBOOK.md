@@ -530,6 +530,11 @@ tappable planet and sign explainers, edit details, morning-or-night question, "T
 people sheet, account interface (stub), no prices, warm-only trait lines, application id
 `today.sitara.app`.
 
+**Queued for the next batch (waiting for Hitesh's go):** wire in the **Bindu** logo Hitesh chose on
+2 Dec 2026 (assets in the project library under `logo/concepts/bindu/`: adaptive icon layers,
+themed and notification icon, 512px Play icon, wordmark for the splash), replacing the Flutter
+default icon.
+
 **Still to decide or do:** wire Supabase auth (setup steps in 8.5); persist the profile and the
 notification ask count; the in-depth remedies review with Hitesh; whether readings for other people
 should use third person ("it isn't her") instead of "you".
