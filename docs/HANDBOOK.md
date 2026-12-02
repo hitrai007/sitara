@@ -196,10 +196,11 @@ macOS Gatekeeper may block Flutter's own binaries (`gen_snapshot`, analyzer). Fi
 | Task | Command |
 | --- | --- |
 | Get packages | `flutter pub get` |
+| Run with Supabase | `flutter run --dart-define-from-file=config/supabase.json` |
 | Unit tests | `flutter test` |
 | Run on emulator or phone | `flutter run` (press `r` to hot reload, `q` to quit) |
 | Debug APK | `flutter build apk --debug` |
-| Release APKs (small, per CPU) | `flutter build apk --release --split-per-abi` (use `app-arm64-v8a-release.apk` for phones) |
+| Release APKs (small, per CPU) | `flutter build apk --release --split-per-abi --dart-define-from-file=config/supabase.json` (use `app-arm64-v8a-release.apk` for phones) |
 | Static analysis | `flutter analyze` (may need the xattr fix above) |
 | Regenerate reading mocks | `python3 tools/make_readings.py` (from repo root, stdlib only) |
 
@@ -347,17 +348,33 @@ own or a person's details from Why this. `describeBirth` builds the "Based on" l
 
 ### 8.5 Settings and account (`features/settings/`, `services/auth.dart`)
 
-`AuthService` (P4 accepted 2 Dec 2026): anonymous user by default, `linkGoogle()` to protect the
-profile across phones. Never say "nothing is lost". Today `LocalAuthService` is a stub (link returns
-false and shows "Google sign-in arrives in a coming build."). To make it real:
+`AuthService` (P4 accepted 2 Dec 2026): every install is an anonymous account, with optional
+Google sign-in later so readings survive a new phone. Never say "nothing is lost".
 
-1. Create a Supabase project; enable Anonymous sign-ins and the Google provider.
-2. Create a Google Cloud OAuth client for Android with package `today.sitara.app` and the SHA-1 of
-   the signing key (debug and upload keys), plus a Web client ID for Supabase.
-3. Add `supabase_flutter` and `google_sign_in`, implement `SupabaseAuthService` with
-   `signInAnonymously()` and `linkIdentity(OAuthProvider.google)` (or native Google ID token sign-in
-   then link), and pass it to `ProfileController(..., auth: SupabaseAuthService())` in `main.dart`.
-4. Keep the Supabase URL and anon key out of git (`--dart-define` or a gitignored config).
+**Status (2 Dec 2026): anonymous accounts are live.** Supabase project `kjnpvzagetqrtottsiql`
+(https://kjnpvzagetqrtottsiql.supabase.co). `SupabaseAuthService` calls `signInAnonymously()` on
+first launch in the background (never blocking the first screen); the session is kept on the phone
+by `supabase_flutter`, so later launches reuse the same user. If offline or misconfigured the app
+carries on locally and retries next launch. Only the session is sent; birth details stay on the
+phone until sync is built (D12). "Allow anonymous sign-ins" is enabled in the dashboard (verified
+on the emulator: "anonymous session ready", and no new user on relaunch).
+
+**Config:** the URL and publishable key live in `app/config/supabase.json` (gitignored; copy
+`app/config/supabase.example.json`). Pass them at build time:
+`flutter run --dart-define-from-file=config/supabase.json` (same flag for `flutter build apk`). Without
+the flag the app falls back to `LocalAuthService`. The publishable key is safe in an app, but keep
+it out of git anyway; never put the secret or service-role key in the app.
+
+**Still to do for Google sign-in:**
+1. Google Cloud: an OAuth client for Android (package `today.sitara.app`, SHA-1 of the debug and
+   upload keys) and a Web client ID.
+2. Supabase: enable the Google provider with the Web client ID and secret; add the app's redirect
+   (`today.sitara.app://login-callback`) to the allowed redirect URLs.
+3. App: add `google_sign_in`, get an ID token natively, then `linkIdentity` / `signInWithIdToken`
+   so the anonymous user becomes a Google user; implement `SupabaseAuthService.linkGoogle()`.
+
+**Next for data:** tables for profiles, people and remedy history with row-level security (each
+user sees only their own rows), then sync from the phone. Needs Hitesh's go (D12 consent copy).
 
 ## 9. Data contracts
 
@@ -434,7 +451,7 @@ Nothing below is built. The app makes no network calls except font fetching.
 | Piece | Plan | Status |
 | --- | --- | --- |
 | Backend and DB | Supabase (free tier in dev, Pro before real users) | planned |
-| Auth | No login at first open (D16). Anonymous auth under the hood is proposed (P4) | open |
+| Auth | No login at first open (D16). Supabase anonymous accounts (P4) | **live**; Google link pending |
 | Push | Firebase Cloud Messaging, scheduled at the user's local 7am | planned |
 | Calculations | Astrology API with an adapter to chart contract v1. Proposed DivineAPI (about $19/mo) with RoxyAPI as backup (P22). Call it only at signup (natal chart and full dasha table) plus once a day globally; compute sunrise, hora, rahu kaal, choghadiya and tithi in our own code (P23). Validate against Jagannatha Hora first (D8); live vendor test is parked until the UI is ready. Self-host Swiss Ephemeris later if needed (D6, D7: AGPL or CHF 700 licence). | parked |
 | Birth place | Bundled GeoNames list + IANA tz database (D11), plus a historical override table for Bombay Time and Calcutta Time and a "before or after the clocks changed?" question for DST hours (P24) | planned |
@@ -490,7 +507,8 @@ times with the city. `greetingFor(hour)`.
 (21 entries: 9 planets, 12 signs; id, kind, name, aliases, line, body, url) and exposes `byTerm`.
 The file comes from the website project so app and site say the same thing.
 
-**`services/auth.dart`**: `AuthService`, `LocalAuthService` (stub).
+**`services/auth.dart`**: `AuthService`, `LocalAuthService` (offline fallback), `SupabaseAuthService`
+(anonymous sign-in; `linkGoogle` pending). `main.dart` picks one from the `--dart-define` config.
 
 **`features/people/`**: `details_form.dart` (`BirthDetails`, `openDetailsForm`, `describeBirth`),
 `day_for_sheet.dart` (`showDayForSheet`, `showProtectPrompt`).

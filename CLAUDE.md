@@ -74,6 +74,7 @@ disagree, the log wins; fix the PRD.
 
 Current version 0.4.0 (tag `v0.4.0`), Android application id `today.sitara.app` (permanent once on
 Play; matches sitara.today's assetlinks.json). Flutter (Homebrew) and Android Studio are installed on
-Hitesh's Mac (1 Dec 2026), with an emulator `Medium_Phone_API_37.0`. From `app/`: `flutter test`, `flutter run`. See `app/README.md`.
+Hitesh's Mac (1 Dec 2026), with an emulator `Medium_Phone_API_37.0`. From `app/`: `flutter test`, `flutter run --dart-define-from-file=config/supabase.json` (config is gitignored;
+copy `config/supabase.example.json`). See `app/README.md`.
 `flutter analyze` currently fails to start on this Mac (macOS blocks the analyzer snapshot); use
 `flutter test` and `flutter build apk --debug` to catch errors.

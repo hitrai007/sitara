@@ -14,6 +14,8 @@ dependencies:
   google_fonts: ^6.2.1
   # Opens "Read more" pages on sitara.today in a Chrome Custom Tab.
   url_launcher: ^6.3.0
+  # Accounts (P4): anonymous sign-in now, Google link later.
+  supabase_flutter: ^2.8.0
 
 dev_dependencies:
   flutter_test:

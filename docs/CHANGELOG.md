@@ -2,6 +2,11 @@
 
 Versions match `app/pubspec.yaml` and annotated git tags. Details for developers: `docs/HANDBOOK.md`.
 
+## Unreleased
+
+- Supabase anonymous accounts: every install signs in quietly on first launch and keeps the
+  session. Config in a gitignored file passed with `--dart-define-from-file`. Google link pending.
+
 ## v0.4.0 (2 Dec 2026)
 
 From Hitesh's phone review of v0.3.0.
