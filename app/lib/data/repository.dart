@@ -9,7 +9,7 @@ import 'models.dart';
 abstract class SitaraRepository {
   Future<NatalChart> natalChart(String userId);
   Future<DailyContext> dailyContext(String userId, String date);
-  Future<Reading> reading(String userId, String date);
+  Future<Reading> reading(String userId, String date, {bool thirdPerson = false});
   Future<List<Place>> cities();
   Future<TraitBank> traits();
 }
@@ -44,8 +44,8 @@ class MockRepository implements SitaraRepository {
       DailyContext.fromJson(await _load('assets/mocks/daily_${userId}_$date.json'));
 
   @override
-  Future<Reading> reading(String userId, String date) async =>
-      Reading.fromJson(await _load('assets/mocks/readings/reading_${userId}_$date.json'));
+  Future<Reading> reading(String userId, String date, {bool thirdPerson = false}) async =>
+      Reading.fromJson(await _load('assets/mocks/readings/reading_${userId}_$date.json'), thirdPerson: thirdPerson);
 
   @override
   Future<List<Place>> cities() async {

@@ -1,7 +1,7 @@
 name: sitara
 description: "Sitara: How is your day? A calm daily reading, Vedic engine underneath."
 publish_to: "none"
-version: 0.3.0+3
+version: 0.4.0+4
 
 environment:
   sdk: ">=3.5.0 <4.0.0"
@@ -24,6 +24,7 @@ flutter:
   uses-material-design: true
   assets:
     - assets/content/
+    - assets/brand/
     # Symlink to ../../mocks (chart contract v1) and its readings folder.
     - assets/mocks/
     - assets/mocks/readings/

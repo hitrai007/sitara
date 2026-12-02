@@ -98,5 +98,78 @@
    "headline": "Your good hour was at 2:46pm. The rest of the day runs steady.",
    "summary": "Tomorrow starts lighter, and its good hour opens at 8:42am."
   }
+ },
+ "home_third": {
+  "headline": "A heavy start, and it isn't {name}. It should feel lighter from 2:46pm.",
+  "summary": "If something has been sitting with {name}, 2:46pm is a kinder hour for it. Tomorrow starts lighter.",
+  "chapters": [
+   {
+    "label": "Until 2:46pm",
+    "text": "Ordinary pace. Clear the small things."
+   },
+   {
+    "label": "2:46 to 3:38pm",
+    "text": "{name}'s kinder hour. Keep it for the thing that matters most."
+   },
+   {
+    "label": "After that",
+    "text": "Keep it light. Tomorrow starts lighter."
+   }
+  ],
+  "areas": [],
+  "window_lines": {
+   "best": {
+    "start": "2026-12-02T14:46:32+05:30",
+    "end": "2026-12-02T15:38:35+05:30",
+    "text": "Good for steady, careful work."
+   },
+   "avoid": {
+    "start": "2026-12-02T12:10:23+05:30",
+    "end": "2026-12-02T13:28:27+05:30",
+    "text": "No fresh starts. No big decisions."
+   }
+  },
+  "segments": [
+   {
+    "start": "2026-12-02T06:00:00+05:30",
+    "end": "2026-12-02T08:55:24+05:30",
+    "band": "steady"
+   },
+   {
+    "start": "2026-12-02T08:55:24+05:30",
+    "end": "2026-12-02T14:59:27+05:30",
+    "band": "strong"
+   },
+   {
+    "start": "2026-12-02T14:59:27+05:30",
+    "end": "2026-12-02T23:00:00+05:30",
+    "band": "steady"
+   }
+  ],
+  "why": [
+   {
+    "reason_id": "moon",
+    "title": "{name}'s Moon sign is Aquarius",
+    "text": "{name} was born with the Moon in Aquarius. Today the Moon is in a spot where their attention goes to partners and the people you deal with."
+   },
+   {
+    "reason_id": "turn",
+    "title": "Why the day changes",
+    "text": "The Moon moves to a kinder place for {name} later today, which is why the morning is the hard part."
+   },
+   {
+    "reason_id": "hour",
+    "title": "Why 2:46pm",
+    "text": "2:46 to 3:38pm is the hour that works best with {name}'s chart today, and it stays clear of the day's slower windows."
+   }
+  ],
+  "remedy_callback": null,
+  "remedy_heading": "To make the heavy part lighter",
+  "remedy_intro": "Today's slower pace comes from where the Moon is, not from {name}. These small things help soften it.",
+  "during": "{name} is in their good hour now, until 3:38pm.",
+  "later": {
+   "headline": "{name}'s good hour was at 2:46pm. The rest of the day runs steady.",
+   "summary": "Tomorrow starts lighter, and its good hour opens at 8:42am."
+  }
  }
 }

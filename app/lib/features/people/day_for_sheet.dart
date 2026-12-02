@@ -17,12 +17,13 @@ Future<void> showDayForSheet(BuildContext context) {
     showDragHandle: true,
     isScrollControlled: true,
     shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(28))),
-    builder: (_) => const _DayForSheet(),
+    builder: (_) => _DayForSheet(host: context),
   );
 }
 
 class _DayForSheet extends StatelessWidget {
-  const _DayForSheet();
+  const _DayForSheet({required this.host});
+  final BuildContext host; // the home screen, which outlives this sheet
 
   Future<void> _add(BuildContext context) async {
     final p = ProfileScope.read(context);
@@ -59,11 +60,29 @@ class _DayForSheet extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final p = ProfileScope.of(context);
-    Widget row(String title, String? subtitle, bool selected, VoidCallback onTap) => ListTile(
+    // Tap a row to switch the day; "Edit" on the right changes that person's details (2 Dec 2026).
+    Widget row(String title, String? subtitle, bool selected, VoidCallback onTap, Person? person) => ListTile(
           contentPadding: const EdgeInsets.symmetric(horizontal: 4),
-          title: Text(title, style: SitaraType.body(17, color: SitaraColors.ink, weight: FontWeight.w500)),
+          title: Row(
+            children: [
+              Flexible(
+                child: Text(title, style: SitaraType.body(17, color: SitaraColors.ink, weight: FontWeight.w500)),
+              ),
+              if (selected) ...[
+                const SizedBox(width: 8),
+                const Icon(Icons.check_rounded, size: 18, color: SitaraColors.ink),
+              ],
+            ],
+          ),
           subtitle: subtitle == null ? null : Text(subtitle, style: SitaraType.body(13, color: SitaraColors.muted)),
-          trailing: selected ? const Icon(Icons.check_rounded, color: SitaraColors.ink) : null,
+          trailing: QuietButton(
+            label: 'Edit',
+            color: SitaraColors.dusk,
+            onPressed: () {
+              Navigator.of(context).pop();
+              editDetailsFor(host, person);
+            },
+          ),
           onTap: () {
             HapticFeedback.selectionClick();
             onTap();
@@ -81,14 +100,20 @@ class _DayForSheet extends StatelessWidget {
               child: Text('This day is for', style: SitaraType.display(24)),
             ),
             row(p.name.isEmpty ? 'You' : p.name, 'You', p.activePersonId == null, () {
-              p.update((p) => p.activePersonId = null);
+              p.update((p) {
+                p.activePersonId = null;
+                p.getSitaraVisibleNow = null;
+              });
               Navigator.of(context).pop();
-            }),
+            }, null),
             for (final person in p.people)
               row(person.name, null, p.activePersonId == person.id, () {
-                p.update((p) => p.activePersonId = person.id);
+                p.update((p) {
+                  p.activePersonId = person.id;
+                  p.getSitaraVisibleNow = null;
+                });
                 Navigator.of(context).pop();
-              }),
+              }, person),
             const Divider(height: 24, color: SitaraColors.paperDeep),
             ListTile(
               contentPadding: const EdgeInsets.symmetric(horizontal: 4),
@@ -101,6 +126,54 @@ class _DayForSheet extends StatelessWidget {
       ),
     );
   }
+}
+
+/// Edit the details a reading is built on, for you (`person` null) or someone you added.
+Future<void> editDetailsFor(BuildContext context, Person? person) async {
+  final p = ProfileScope.read(context);
+  final details = await openDetailsForm(
+    context,
+    title: person == null ? 'Your details' : '${person.name}\'s details',
+    askName: person != null,
+    initial: person == null
+        ? BirthDetails(
+            name: p.name,
+            dob: p.dob ?? DateTime(1995, 1, 15),
+            timeKnown: p.timeKnown,
+            time: p.birthTime,
+            place: p.birthPlace)
+        : BirthDetails(
+            name: person.name,
+            dob: person.dob,
+            timeKnown: person.timeKnown(),
+            time: person.birthTime,
+            place: person.birthPlace),
+  );
+  if (details == null || !context.mounted) return;
+  p.update((p) {
+    final persona = MockRepository.personaFor(dob: details.dob, timeKnown: details.timeKnown);
+    if (person == null) {
+      p.dob = details.dob;
+      p.timeMode = details.timeKnown ? BirthTimeMode.exact : BirthTimeMode.unknown;
+      p.birthTime = details.time;
+      p.birthPlace = details.place;
+      p.personaId = persona;
+      p.moonSign = null;
+    } else {
+      person
+        ..name = details.name.isEmpty ? person.name : details.name
+        ..dob = details.dob
+        ..timeMode = details.timeKnown ? BirthTimeMode.exact : BirthTimeMode.unknown
+        ..birthTime = details.time
+        ..birthPlace = details.place
+        ..personaId = persona;
+    }
+  });
+  ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+    behavior: SnackBarBehavior.floating,
+    backgroundColor: SitaraColors.ink,
+    content: Text('Your reading has been updated.', style: SitaraType.body(14, color: SitaraColors.paper)),
+  ));
 }
 
 /// Mock wiring only: give an added person a different persona from the user's, so their day reads

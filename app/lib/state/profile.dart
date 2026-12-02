@@ -84,7 +84,8 @@ class ProfileController extends ChangeNotifier {
   /// Other people whose day the user follows. `activePersonId` null means the user's own day.
   final people = <Person>[];
   String? activePersonId;
-  final getSitaraShown = <String>{}; // "Get Sitara" invite shown once per added person
+  final getSitaraShown = <String>{}; // "Get Sitara" invite seen, once per added person
+  String? getSitaraVisibleNow; // keeps it on screen for the rest of the visit it was first seen in
   bool protectPromptShown = false; // one-time sign-in prompt after adding a second person
 
   /// Debug only: pretend it is this many minutes past midnight in the city, to test time states.

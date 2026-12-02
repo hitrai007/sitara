@@ -52,7 +52,10 @@ class _HomeScreenState extends State<HomeScreen> {
   /// once per session, and at most twice ever (TODO: persist the count across launches).
   void _maybeAskForNotifications() {
     final p = ProfileScope.read(context);
-    if (_showNotifyAsk || p.notificationsAccepted == true || p.notifyAskedThisSession || p.notifyAsks >= 2) return;
+    if (_showNotifyAsk || p.activePerson != null || p.notificationsAccepted == true || p.notifyAskedThisSession ||
+        p.notifyAsks >= 2) {
+      return;
+    }
     final box = _remedyKey.currentContext?.findRenderObject() as RenderBox?;
     if (box == null || !box.attached) return;
     final top = box.localToGlobal(Offset.zero).dy;
@@ -70,7 +73,7 @@ class _HomeScreenState extends State<HomeScreen> {
     final persona = person?.personaId ?? p.personaId ?? MockRepository.personasWithTime.first;
     final date = p.mockDate ?? MockRepository.mockDateFor(DateTime.now());
     final results = await Future.wait([
-      p.repo.reading(persona, date),
+      p.repo.reading(persona, date, thirdPerson: person != null),
       p.repo.dailyContext(persona, date),
       p.repo.natalChart(persona),
     ]);
@@ -83,54 +86,7 @@ class _HomeScreenState extends State<HomeScreen> {
 
   void _openFakeDoor(String id, String title) => showFakeDoorSheet(context, id: id, title: title);
 
-  /// Edit the details the reading is built on, for you or for the person being viewed.
-  Future<void> _editDetails() async {
-    final p = ProfileScope.read(context);
-    final person = p.activePerson;
-    final details = await openDetailsForm(
-      context,
-      title: person == null ? 'Your details' : '${person.name}\'s details',
-      askName: person != null,
-      initial: person == null
-          ? BirthDetails(
-              name: p.name,
-              dob: p.dob ?? DateTime(1995, 1, 15),
-              timeKnown: p.timeKnown,
-              time: p.birthTime,
-              place: p.birthPlace)
-          : BirthDetails(
-              name: person.name,
-              dob: person.dob,
-              timeKnown: person.timeKnown(),
-              time: person.birthTime,
-              place: person.birthPlace),
-    );
-    if (details == null || !mounted) return;
-    p.update((p) {
-      final persona = MockRepository.personaFor(dob: details.dob, timeKnown: details.timeKnown);
-      if (person == null) {
-        p.dob = details.dob;
-        p.timeMode = details.timeKnown ? BirthTimeMode.exact : BirthTimeMode.unknown;
-        p.birthTime = details.time;
-        p.birthPlace = details.place;
-        p.personaId = persona;
-        p.moonSign = null;
-      } else {
-        person
-          ..name = details.name.isEmpty ? person.name : details.name
-          ..dob = details.dob
-          ..timeMode = details.timeKnown ? BirthTimeMode.exact : BirthTimeMode.unknown
-          ..birthTime = details.time
-          ..birthPlace = details.place
-          ..personaId = persona;
-      }
-    });
-    ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-      behavior: SnackBarBehavior.floating,
-      backgroundColor: SitaraColors.ink,
-      content: Text('Your reading has been updated.', style: SitaraType.body(14, color: SitaraColors.paper)),
-    ));
-  }
+  Future<void> _editDetails() => editDetailsFor(context, ProfileScope.read(context).activePerson);
 
   @override
   Widget build(BuildContext context) {
@@ -358,7 +314,7 @@ class _ReadingView extends StatelessWidget {
                   ),
                 ),
                 ExpandSection(
-                  title: 'Why this prediction for you?',
+                  title: person == null ? 'Why this prediction for you?' : 'Why this prediction for ${person.name}?',
                   child: WhyContent(
                     sunSign: sunSign,
                     moonSign: moonSign,
@@ -387,8 +343,10 @@ class _ReadingView extends StatelessWidget {
                 ),
                 const SizedBox(height: 56),
                 Center(
-                  child: Text('Sitara',
-                      style: SitaraType.display(18, color: SitaraColors.muted, weight: FontWeight.w300)),
+                  child: Opacity(
+                    opacity: 0.45,
+                    child: Image.asset('assets/brand/wordmark.png', height: 22, semanticLabel: 'Sitara'),
+                  ),
                 ),
                 const SizedBox(height: 40),
               ],
@@ -411,12 +369,38 @@ class _GetSitara extends StatefulWidget {
 }
 
 class _GetSitaraState extends State<_GetSitara> {
-  late final bool _show = !widget.profile.getSitaraShown.contains(widget.person.id);
+  // Shown once per added person. It counts as seen only when it is actually on screen, and it
+  // stays for the rest of that visit (Flutter builds list rows a little before they scroll in).
+  late final bool _show = !widget.profile.getSitaraShown.contains(widget.person.id) ||
+      widget.profile.getSitaraVisibleNow == widget.person.id;
+  ScrollPosition? _position;
 
   @override
-  void initState() {
-    super.initState();
-    if (_show) widget.profile.getSitaraShown.add(widget.person.id);
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _position?.removeListener(_check);
+    _position = Scrollable.maybeOf(context)?.position;
+    _position?.addListener(_check);
+    WidgetsBinding.instance.addPostFrameCallback((_) => _check());
+  }
+
+  void _check() {
+    if (!_show || !mounted) return;
+    final box = context.findRenderObject() as RenderBox?;
+    if (box == null || !box.attached) return;
+    final top = box.localToGlobal(Offset.zero).dy;
+    if (top < MediaQuery.sizeOf(context).height) {
+      widget.profile.getSitaraShown.add(widget.person.id);
+      widget.profile.getSitaraVisibleNow = widget.person.id;
+      _position?.removeListener(_check);
+      _position = null;
+    }
+  }
+
+  @override
+  void dispose() {
+    _position?.removeListener(_check);
+    super.dispose();
   }
 
   @override

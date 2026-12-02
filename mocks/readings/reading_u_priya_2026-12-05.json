@@ -102,5 +102,82 @@
    "headline": "Your better window was around 6 to 8pm. The rest of the day stays slower, so keep it light.",
    "summary": "Monday looks lighter."
   }
+ },
+ "home_third": {
+  "headline": "A slower day, easier in the evening.",
+  "summary": "The better window is around 6 to 8pm. If something can wait, wait for then.",
+  "chapters": [
+   {
+    "label": "Until 6pm",
+    "text": "Go slow. Finish things rather than start new ones."
+   },
+   {
+    "label": "6 to 8pm",
+    "text": "{name}'s kinder hour. Keep it for the thing that matters most."
+   },
+   {
+    "label": "After that",
+    "text": "Keep the evening light and sleep a little earlier. Monday looks lighter."
+   }
+  ],
+  "areas": [
+   {
+    "area": "feel",
+    "band": "careful",
+    "lean": false,
+    "text": "Energy is lower. Plan fewer things today."
+   },
+   {
+    "area": "work",
+    "band": "careful",
+    "lean": false,
+    "text": "Finish what you started."
+   },
+   {
+    "area": "money",
+    "band": "careful",
+    "lean": false,
+    "text": "Wait a day on anything you don't need."
+   }
+  ],
+  "window_lines": {
+   "best": {
+    "start": "2026-12-05T18:00:00-08:00",
+    "end": "2026-12-05T20:00:00-08:00",
+    "text": "Good for family and things close to home."
+   },
+   "avoid": {
+    "start": "2026-12-05T09:33:07-08:00",
+    "end": "2026-12-05T10:45:39-08:00",
+    "text": "No fresh starts. No big decisions."
+   }
+  },
+  "segments": [
+   {
+    "start": "2026-12-05T06:00:00-08:00",
+    "end": "2026-12-05T23:00:00-08:00",
+    "band": "careful"
+   }
+  ],
+  "why": [
+   {
+    "reason_id": "moon",
+    "title": "{name}'s Moon sign is Scorpio",
+    "text": "{name} was born with the Moon in Scorpio. Today the Moon is in a spot where you need rest and quiet, and spending comes more easily."
+   },
+   {
+    "reason_id": "hour",
+    "title": "Why 6pm",
+    "text": "Without a birth time we can only narrow it down to a two-hour window. Add even a rough birth time to sharpen it."
+   }
+  ],
+  "remedy_callback": null,
+  "remedy_heading": "To make the heavy part lighter",
+  "remedy_intro": "Today's slower pace comes from where the Moon is, not from {name}. These small things help soften it.",
+  "during": "{name} is in their good hour now, until 8pm.",
+  "later": {
+   "headline": "{name}'s better window was around 6 to 8pm. The rest of the day stays slower, so keep it light.",
+   "summary": "Monday looks lighter."
+  }
  }
 }

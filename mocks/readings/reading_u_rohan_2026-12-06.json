@@ -93,5 +93,73 @@
    "headline": "Your good hour was at 7:52am. The rest of the day runs steady.",
    "summary": "Tomorrow's good hour opens at 3:10pm."
   }
+ },
+ "home_third": {
+  "headline": "A strong day until about 8:08am. {name}'s hour is 7:52am.",
+  "summary": "It's a good hour for speaking up for yourself.",
+  "chapters": [
+   {
+    "label": "Until 7:52am",
+    "text": "Steady work. Save the bigger thing for {name}'s hour."
+   },
+   {
+    "label": "7:52 to 8:31am",
+    "text": "{name}'s better hour. Use it if something needs it."
+   },
+   {
+    "label": "After that",
+    "text": "Keep it light."
+   }
+  ],
+  "areas": [],
+  "window_lines": {
+   "best": {
+    "start": "2026-12-06T07:52:05+00:00",
+    "end": "2026-12-06T08:31:58+00:00",
+    "text": "Good for speaking up for yourself."
+   },
+   "avoid": {
+    "start": "2026-12-06T14:50:51+00:00",
+    "end": "2026-12-06T15:50:40+00:00",
+    "text": "No fresh starts. No big decisions."
+   }
+  },
+  "segments": [
+   {
+    "start": "2026-12-06T06:00:00+00:00",
+    "end": "2026-12-06T08:08:27+00:00",
+    "band": "strong"
+   },
+   {
+    "start": "2026-12-06T08:08:27+00:00",
+    "end": "2026-12-06T23:00:00+00:00",
+    "band": "steady"
+   }
+  ],
+  "why": [
+   {
+    "reason_id": "moon",
+    "title": "{name}'s Moon sign is Leo",
+    "text": "{name} was born with the Moon in Leo. Today the Moon is in a spot where you have more courage than usual to start and follow through."
+   },
+   {
+    "reason_id": "turn",
+    "title": "Why the day changes",
+    "text": "The Moon moves somewhere quieter for {name} later today, which is why the early hours are your best."
+   },
+   {
+    "reason_id": "hour",
+    "title": "Why 7:52am",
+    "text": "7:52 to 8:31am is the hour that works best with {name}'s chart today, and it stays clear of the day's slower windows."
+   }
+  ],
+  "remedy_callback": null,
+  "remedy_heading": "To make the most of it",
+  "remedy_intro": "The sky is on your side today. A small ritual helps you keep it that way.",
+  "during": "{name} is in their good hour now, until 8:31am.",
+  "later": {
+   "headline": "{name}'s good hour was at 7:52am. The rest of the day runs steady.",
+   "summary": "Tomorrow's good hour opens at 3:10pm."
+  }
  }
 }

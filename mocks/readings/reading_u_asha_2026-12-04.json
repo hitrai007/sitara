@@ -88,5 +88,75 @@
    "headline": "Your good hour was at 12:09pm. The rest of the day runs steady.",
    "summary": "Tomorrow starts lighter, and its good hour opens at 8:22am."
   }
+ },
+ "home_third": {
+  "headline": "Another slower one, but {name}'s kinder hour comes later, at 12:09pm.",
+  "summary": "Keep today small. Tomorrow starts lighter.",
+  "chapters": [
+   {
+    "label": "Until 12:09pm",
+    "text": "Go slow. Finish things rather than start new ones."
+   },
+   {
+    "label": "12:09 to 1:06pm",
+    "text": "{name}'s kinder hour. Keep it for the thing that matters most."
+   },
+   {
+    "label": "After that",
+    "text": "Keep it light. Tomorrow starts lighter."
+   }
+  ],
+  "areas": [
+   {
+    "area": "feel",
+    "band": "careful",
+    "lean": false,
+    "text": "Energy is lower. Plan fewer things today."
+   }
+  ],
+  "window_lines": {
+   "best": {
+    "start": "2026-12-04T12:09:40+05:30",
+    "end": "2026-12-04T13:06:32+05:30",
+    "text": "Good for speaking up for yourself."
+   },
+   "avoid": {
+    "start": "2026-12-04T10:44:22+05:30",
+    "end": "2026-12-04T12:09:40+05:30",
+    "text": "No fresh starts. No big decisions."
+   }
+  },
+  "segments": [
+   {
+    "start": "2026-12-04T06:00:00+05:30",
+    "end": "2026-12-04T10:23:03+05:30",
+    "band": "careful"
+   },
+   {
+    "start": "2026-12-04T10:23:03+05:30",
+    "end": "2026-12-04T23:00:00+05:30",
+    "band": "steady"
+   }
+  ],
+  "why": [
+   {
+    "reason_id": "moon",
+    "title": "{name}'s Moon sign is Aquarius",
+    "text": "{name} was born with the Moon in Aquarius. Today the Moon is in a spot where energy and mood run lower than usual."
+   },
+   {
+    "reason_id": "hour",
+    "title": "Why 12:09pm",
+    "text": "12:09 to 1:06pm is the hour that works best with {name}'s chart today, and it stays clear of the day's slower windows."
+   }
+  ],
+  "remedy_callback": null,
+  "remedy_heading": "To make the heavy part lighter",
+  "remedy_intro": "Today's slower pace comes from where the Moon is, not from {name}. These small things help soften it.",
+  "during": "{name} is in their good hour now, until 1:06pm.",
+  "later": {
+   "headline": "{name}'s good hour was at 12:09pm. The rest of the day runs steady.",
+   "summary": "Tomorrow starts lighter, and its good hour opens at 8:22am."
+  }
  }
 }

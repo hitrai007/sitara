@@ -105,5 +105,92 @@
    "headline": "Your good hour was at 1:03pm. The rest of the day stays slower, so keep it light.",
    "summary": "Tomorrow starts lighter, and its good hour opens at 5:22pm."
   }
+ },
+ "home_third": {
+  "headline": "A heavy start, and it isn't {name}. It should feel lighter from 1:03pm.",
+  "summary": "If something has been sitting with {name}, 1:03pm is a kinder hour for it. Tomorrow starts lighter.",
+  "chapters": [
+   {
+    "label": "Until 1:03pm",
+    "text": "Go slow. Finish things rather than start new ones."
+   },
+   {
+    "label": "1:03 to 1:55pm",
+    "text": "{name}'s kinder hour. Keep it for the thing that matters most."
+   },
+   {
+    "label": "After that",
+    "text": "Keep the evening light and sleep a little earlier. Tomorrow starts lighter."
+   }
+  ],
+  "areas": [
+   {
+    "area": "feel",
+    "band": "rough",
+    "lean": false,
+    "text": "Energy is lower. Plan fewer things today."
+   },
+   {
+    "area": "work",
+    "band": "careful",
+    "lean": false,
+    "text": "Finish what you started. Don't open anything new before 1:03pm."
+   },
+   {
+    "area": "money",
+    "band": "careful",
+    "lean": false,
+    "text": "Wait a day on anything you don't need."
+   }
+  ],
+  "window_lines": {
+   "best": {
+    "start": "2026-12-04T13:03:06+05:30",
+    "end": "2026-12-04T13:55:02+05:30",
+    "text": "Good for the people you care about."
+   },
+   "avoid": {
+    "start": "2026-12-04T10:53:16+05:30",
+    "end": "2026-12-04T12:11:10+05:30",
+    "text": "No fresh starts. No big decisions."
+   }
+  },
+  "segments": [
+   {
+    "start": "2026-12-04T06:00:00+05:30",
+    "end": "2026-12-04T10:23:03+05:30",
+    "band": "rough"
+   },
+   {
+    "start": "2026-12-04T10:23:03+05:30",
+    "end": "2026-12-04T23:00:00+05:30",
+    "band": "careful"
+   }
+  ],
+  "why": [
+   {
+    "reason_id": "moon",
+    "title": "{name}'s Moon sign is Aquarius",
+    "text": "{name} was born with the Moon in Aquarius. Today the Moon is in a spot where energy and mood run lower than usual."
+   },
+   {
+    "reason_id": "turn",
+    "title": "Why the day changes",
+    "text": "The Moon moves to a kinder place for {name} later today, which is why the morning is the hard part."
+   },
+   {
+    "reason_id": "hour",
+    "title": "Why 1:03pm",
+    "text": "1:03 to 1:55pm is the hour that works best with {name}'s chart today, and it stays clear of the day's slower windows."
+   }
+  ],
+  "remedy_callback": null,
+  "remedy_heading": "To make the heavy part lighter",
+  "remedy_intro": "Today's slower pace comes from where the Moon is, not from {name}. These small things help soften it.",
+  "during": "{name} is in their good hour now, until 1:55pm.",
+  "later": {
+   "headline": "{name}'s good hour was at 1:03pm. The rest of the day stays slower, so keep it light.",
+   "summary": "Tomorrow starts lighter, and its good hour opens at 5:22pm."
+  }
  }
 }

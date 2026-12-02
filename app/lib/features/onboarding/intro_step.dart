@@ -20,16 +20,15 @@ class IntroStep extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
+                // The brand sits small at the top, so the question reads as the headline and nothing
+                // looks like the user's name (Hitesh, 2 Dec 2026).
+                FadeRise(child: Image.asset('assets/brand/wordmark.png', height: 30, semanticLabel: 'Sitara')),
                 const Spacer(flex: 3),
                 FadeRise(
-                  child: Text('Sitara', style: SitaraType.display(56, weight: FontWeight.w300)),
-                ),
-                const SizedBox(height: 12),
-                FadeRise(
                   delay: const Duration(milliseconds: 300),
-                  child: Text('How is your day?', style: SitaraType.display(26, color: SitaraColors.inkSoft)),
+                  child: Text('How is your day?', style: SitaraType.display(44)),
                 ),
-                const SizedBox(height: 24),
+                const SizedBox(height: 18),
                 FadeRise(
                   delay: const Duration(milliseconds: 600),
                   child: Text(

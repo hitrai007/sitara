@@ -610,6 +610,41 @@ def make(natal, daily, prev, lighter_next=None, next_hour=None):
     }
 
 
+# Third person, for reading someone else's day (2 Dec 2026). The app swaps {name} for their name.
+# The cause stays the sky, never them. Templates are known, so targeted swaps are safe here; the
+# real writer will get the subject as an input instead.
+THIRD = [
+    ("You're in your good hour now", "{name} is in their good hour now"),
+    ("and it isn't you", "and it isn't {name}"),
+    ("not from you", "not from {name}"),
+    ("sitting with you,", "sitting with {name},"),
+    ("asks something of you", "asks something of {name}"),
+    ("You were born with the Moon in", "{name} was born with the Moon in"),
+    ("We don't have your birth time", "We don't have {name}'s birth time"),
+    ("Your good hour", "{name}'s good hour"), ("your good hour", "{name}'s good hour"),
+    ("Your better window", "{name}'s better window"),
+    ("your kinder hour", "{name}'s kinder hour"), ("Your kinder hour", "{name}'s kinder hour"),
+    ("Your better hour", "{name}'s better hour"), ("your best hour", "{name}'s best hour"),
+    ("Your hour is", "{name}'s hour is"), ("by your hour", "by {name}'s hour"),
+    ("up to your hour", "up to {name}'s hour"), ("for your hour", "for {name}'s hour"),
+    ("with your chart", "with {name}'s chart"), ("for you later today", "for {name} later today"),
+    ("Your Moon sign is", "{name}'s Moon sign is"), ("spot where your", "spot where their"),
+    ("Your energy", "Their energy"), ("for you.", "for them."),
+]
+
+
+def third_person(obj):
+    if isinstance(obj, str):
+        for a, b in THIRD:
+            obj = obj.replace(a, b)
+        return obj
+    if isinstance(obj, list):
+        return [third_person(x) for x in obj]
+    if isinstance(obj, dict):
+        return {k: third_person(v) for k, v in obj.items()}
+    return obj
+
+
 def main():
     os.makedirs(OUT, exist_ok=True)
     n = 0
@@ -629,6 +664,7 @@ def main():
                 lighter_next = "tomorrow" if nxt == i + 1 else datetime.fromisoformat(dailies[nxt]["date"]).strftime("%A")
             nh = clock(hours[i + 1]) if i + 1 < len(dailies) and hours[i + 1] else None
             r = make(natal, daily, prev, lighter_next, nh)
+            r["home_third"] = third_person({k: v for k, v in r["home"].items() if k not in ("remedies",)})
             with open(os.path.join(OUT, f"reading_{uid}_{daily['date']}.json"), "w") as f:
                 json.dump(r, f, indent=1, ensure_ascii=False)
             prev = r

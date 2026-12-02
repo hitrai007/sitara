@@ -88,5 +88,68 @@
    "headline": "Your good hour was at 5:51pm. The rest of the day runs steady.",
    "summary": "Tomorrow's good hour opens at 9:20am."
   }
+ },
+ "home_third": {
+  "headline": "An ordinary day, with a better hour at 5:51pm.",
+  "summary": "It's a good hour for asking for help or advice. If nothing needs it, that's fine too.",
+  "chapters": [
+   {
+    "label": "Until 5:51pm",
+    "text": "Go slow. Finish things rather than start new ones."
+   },
+   {
+    "label": "5:51 to 6:54pm",
+    "text": "{name}'s better hour. Use it if something needs it."
+   },
+   {
+    "label": "After that",
+    "text": "Keep it light."
+   }
+  ],
+  "areas": [],
+  "window_lines": {
+   "best": {
+    "start": "2026-12-06T17:51:25+05:30",
+    "end": "2026-12-06T18:54:39+05:30",
+    "text": "Good for asking for help or advice."
+   },
+   "avoid": {
+    "start": "2026-12-06T16:26:12+05:30",
+    "end": "2026-12-06T17:51:25+05:30",
+    "text": "No fresh starts. No big decisions."
+   }
+  },
+  "segments": [
+   {
+    "start": "2026-12-06T06:00:00+05:30",
+    "end": "2026-12-06T13:38:27+05:30",
+    "band": "careful"
+   },
+   {
+    "start": "2026-12-06T13:38:27+05:30",
+    "end": "2026-12-06T23:00:00+05:30",
+    "band": "steady"
+   }
+  ],
+  "why": [
+   {
+    "reason_id": "moon",
+    "title": "{name}'s Moon sign is Aquarius",
+    "text": "{name} was born with the Moon in Aquarius. Today the Moon is in a spot where you look for meaning, advice and a bigger picture."
+   },
+   {
+    "reason_id": "hour",
+    "title": "Why 5:51pm",
+    "text": "5:51 to 6:54pm is the hour that works best with {name}'s chart today, and it stays clear of the day's slower windows."
+   }
+  ],
+  "remedy_callback": null,
+  "remedy_heading": "To make the most of it",
+  "remedy_intro": "The sky is on your side today. A small ritual helps you keep it that way.",
+  "during": "{name} is in their good hour now, until 6:54pm.",
+  "later": {
+   "headline": "{name}'s good hour was at 5:51pm. The rest of the day runs steady.",
+   "summary": "Tomorrow's good hour opens at 9:20am."
+  }
  }
 }

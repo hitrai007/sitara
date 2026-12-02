@@ -88,5 +88,68 @@
    "headline": "Your good hour was at 5:22pm. The rest of the day runs steady.",
    "summary": "Tomorrow's good hour opens at 10:28am."
   }
+ },
+ "home_third": {
+  "headline": "An ordinary day, with a better hour at 5:22pm.",
+  "summary": "It's a good hour for talking things through, writing and sorting things out. If nothing needs it, that's fine too.",
+  "chapters": [
+   {
+    "label": "Until 5:22pm",
+    "text": "Ordinary pace. Clear the small things."
+   },
+   {
+    "label": "5:22 to 6:31pm",
+    "text": "{name}'s better hour. Use it if something needs it."
+   },
+   {
+    "label": "After that",
+    "text": "Keep it light."
+   }
+  ],
+  "areas": [],
+  "window_lines": {
+   "best": {
+    "start": "2026-12-05T17:22:51+05:30",
+    "end": "2026-12-05T18:31:02+05:30",
+    "text": "Good for talking things through, writing and sorting things out."
+   },
+   "avoid": {
+    "start": "2026-12-05T09:35:57+05:30",
+    "end": "2026-12-05T10:53:46+05:30",
+    "text": "No fresh starts. No big decisions."
+   }
+  },
+  "segments": [
+   {
+    "start": "2026-12-05T06:00:00+05:30",
+    "end": "2026-12-05T11:49:05+05:30",
+    "band": "steady"
+   },
+   {
+    "start": "2026-12-05T11:49:05+05:30",
+    "end": "2026-12-05T23:00:00+05:30",
+    "band": "steady"
+   }
+  ],
+  "why": [
+   {
+    "reason_id": "moon",
+    "title": "{name}'s Moon sign is Aquarius",
+    "text": "{name} was born with the Moon in Aquarius. Today the Moon is in a spot where you look for meaning, advice and a bigger picture."
+   },
+   {
+    "reason_id": "hour",
+    "title": "Why 5:22pm",
+    "text": "5:22 to 6:31pm is the hour that works best with {name}'s chart today, and it stays clear of the day's slower windows."
+   }
+  ],
+  "remedy_callback": null,
+  "remedy_heading": "To make the most of it",
+  "remedy_intro": "The sky is on your side today. A small ritual helps you keep it that way.",
+  "during": "{name} is in their good hour now, until 6:31pm.",
+  "later": {
+   "headline": "{name}'s good hour was at 5:22pm. The rest of the day runs steady.",
+   "summary": "Tomorrow's good hour opens at 10:28am."
+  }
  }
 }

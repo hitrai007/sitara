@@ -112,5 +112,92 @@
    "headline": "Your good hour was at 9:18am. The rest of the day stays slower, so keep it light.",
    "summary": "Tomorrow's good hour opens at 2:59pm. Saturday looks lighter."
   }
+ },
+ "home_third": {
+  "headline": "Another slower one, but {name}'s kinder hour comes early, at 9:18am.",
+  "summary": "Keep today small. Saturday looks lighter.",
+  "chapters": [
+   {
+    "label": "Until 9:18am",
+    "text": "Steady work. Save the bigger thing for {name}'s hour."
+   },
+   {
+    "label": "9:18 to 10:15am",
+    "text": "{name}'s kinder hour. Keep it for the thing that matters most."
+   },
+   {
+    "label": "After that",
+    "text": "Keep the evening light and sleep a little earlier. Saturday looks lighter."
+   }
+  ],
+  "areas": [
+   {
+    "area": "feel",
+    "band": "rough",
+    "lean": false,
+    "text": "Energy is lower. Plan fewer things today."
+   },
+   {
+    "area": "money",
+    "band": "careful",
+    "lean": false,
+    "text": "Wait a day on anything you don't need."
+   },
+   {
+    "area": "love",
+    "band": "careful",
+    "lean": false,
+    "text": "Listen first. Keep plans at home light."
+   }
+  ],
+  "window_lines": {
+   "best": {
+    "start": "2026-12-02T09:18:08+05:30",
+    "end": "2026-12-02T10:15:03+05:30",
+    "text": "Good for asking for help or advice."
+   },
+   "avoid": {
+    "start": "2026-12-02T12:08:53+05:30",
+    "end": "2026-12-02T13:34:15+05:30",
+    "text": "No fresh starts. No big decisions."
+   }
+  },
+  "segments": [
+   {
+    "start": "2026-12-02T06:00:00+05:30",
+    "end": "2026-12-02T08:55:24+05:30",
+    "band": "strong"
+   },
+   {
+    "start": "2026-12-02T08:55:24+05:30",
+    "end": "2026-12-02T14:59:27+05:30",
+    "band": "careful"
+   },
+   {
+    "start": "2026-12-02T14:59:27+05:30",
+    "end": "2026-12-02T23:00:00+05:30",
+    "band": "rough"
+   }
+  ],
+  "why": [
+   {
+    "reason_id": "moon",
+    "title": "{name}'s Moon sign is Aquarius",
+    "text": "{name} was born with the Moon in Aquarius. Today the Moon is in a spot where their attention goes to partners and the people you deal with."
+   },
+   {
+    "reason_id": "hour",
+    "title": "Why 9:18am",
+    "text": "9:18 to 10:15am is the hour that works best with {name}'s chart today, and it stays clear of the day's slower windows."
+   }
+  ],
+  "remedy_callback": null,
+  "remedy_heading": "To make the heavy part lighter",
+  "remedy_intro": "Today's slower pace comes from where the Moon is, not from {name}. These small things help soften it.",
+  "during": "{name} is in their good hour now, until 10:15am.",
+  "later": {
+   "headline": "{name}'s good hour was at 9:18am. The rest of the day stays slower, so keep it light.",
+   "summary": "Tomorrow's good hour opens at 2:59pm. Saturday looks lighter."
+  }
  }
 }

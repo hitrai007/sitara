@@ -102,5 +102,82 @@
    "headline": "Your good hour was at 8:26am. The rest of the day keeps its pace.",
    "summary": "Tomorrow's good hour opens at 7:46am."
   }
+ },
+ "home_third": {
+  "headline": "A strong morning ahead, at its best at 8:26am.",
+  "summary": "It's a good hour for speaking up for yourself.",
+  "chapters": [
+   {
+    "label": "Until 8:26am",
+    "text": "Steady work. Save the bigger thing for {name}'s hour."
+   },
+   {
+    "label": "8:26 to 9:06am",
+    "text": "{name}'s better hour. Use it if something needs it."
+   },
+   {
+    "label": "After that",
+    "text": "Keep going on what you started."
+   }
+  ],
+  "areas": [
+   {
+    "area": "money",
+    "band": "strong",
+    "lean": true,
+    "text": "Money should be the easier subject today. If something needs asking or settling, 8:26am is the hour."
+   },
+   {
+    "area": "feel",
+    "band": "strong",
+    "lean": true,
+    "text": "You have energy to spare. Good for a workout or a fresh routine."
+   },
+   {
+    "area": "work",
+    "band": "good",
+    "lean": true,
+    "text": "Follow up on something already moving. Effort lands today."
+   }
+  ],
+  "window_lines": {
+   "best": {
+    "start": "2026-12-01T08:26:08+00:00",
+    "end": "2026-12-01T09:06:46+00:00",
+    "text": "Good for speaking up for yourself."
+   },
+   "avoid": {
+    "start": "2026-12-01T13:51:16+00:00",
+    "end": "2026-12-01T14:52:13+00:00",
+    "text": "No fresh starts. No big decisions."
+   }
+  },
+  "segments": [
+   {
+    "start": "2026-12-01T06:00:00+00:00",
+    "end": "2026-12-01T23:00:00+00:00",
+    "band": "strong"
+   }
+  ],
+  "why": [
+   {
+    "reason_id": "moon",
+    "title": "{name}'s Moon sign is Leo",
+    "text": "{name} was born with the Moon in Leo. Today the Moon is in a spot where you feel things more strongly than usual."
+   },
+   {
+    "reason_id": "hour",
+    "title": "Why 8:26am",
+    "text": "8:26 to 9:06am is the hour that works best with {name}'s chart today, and it stays clear of the day's slower windows."
+   }
+  ],
+  "remedy_callback": null,
+  "remedy_heading": "To make the most of it",
+  "remedy_intro": "The sky is on your side today. A small ritual helps you keep it that way.",
+  "during": "{name} is in their good hour now, until 9:06am.",
+  "later": {
+   "headline": "{name}'s good hour was at 8:26am. The rest of the day keeps its pace.",
+   "summary": "Tomorrow's good hour opens at 7:46am."
+  }
  }
 }

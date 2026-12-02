@@ -103,6 +103,10 @@ One screen, one gesture.
 
 ## 5. Look and feel (D14, D32)
 
+Logo: **Bindu on paper** (chosen 2 Dec 2026), a serif "s" with a lavender dot on a cream tile; the
+lowercase "sitara" wordmark sits small, never as a big title. Sources in `design/`.
+
+
 Polished, soft, minimal colour, fluid animations and transitions. Text, its movement and the font
 are the hero; nothing else. Background music off by default with a subtle sound toggle; haptics and
 motion carry the soothing feel. No em dashes in any copy.
@@ -149,7 +153,7 @@ vendor accuracy test (must happen before public launch).
 
 ## 10. What the current build covers
 
-v0.3.0 (2 Dec 2026): onboarding, reveal, home with time-of-opening states, the people sheet, edit
+v0.4.0 (2 Dec 2026): Bindu logo and wordmark, onboarding, reveal, home with time-of-opening states, the people sheet, edit
 details, remedies with glossary explainers, and coming soon, all driven by mocks. Android app id
 `today.sitara.app`. No backend; the only network use is font loading and "Read more" pages. Account,
 notifications, fake doors and the notification ask are UI only (stubs). Nothing is saved between

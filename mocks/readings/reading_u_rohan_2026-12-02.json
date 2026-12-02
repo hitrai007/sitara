@@ -107,5 +107,87 @@
    "headline": "Your good hour was at 7:46am. The rest of the day runs steady.",
    "summary": "Tomorrow starts lighter, and its good hour opens at 3:11pm."
   }
+ },
+ "home_third": {
+  "headline": "A slower day, and it isn't {name}. {name}'s kinder hour is 7:46am.",
+  "summary": "If something has been sitting with {name}, 7:46am is a kinder hour for it. Tomorrow starts lighter.",
+  "chapters": [
+   {
+    "label": "Until 7:46am",
+    "text": "Ordinary pace. Clear the small things."
+   },
+   {
+    "label": "7:46 to 8:27am",
+    "text": "{name}'s kinder hour. Keep it for the thing that matters most."
+   },
+   {
+    "label": "After that",
+    "text": "Keep it light. Tomorrow starts lighter."
+   }
+  ],
+  "areas": [
+   {
+    "area": "feel",
+    "band": "careful",
+    "lean": false,
+    "text": "Energy is lower. Plan fewer things today."
+   },
+   {
+    "area": "work",
+    "band": "careful",
+    "lean": false,
+    "text": "Finish what you started. Don't open anything new before 7:46am."
+   },
+   {
+    "area": "money",
+    "band": "careful",
+    "lean": false,
+    "text": "Wait a day on anything you don't need."
+   }
+  ],
+  "window_lines": {
+   "best": {
+    "start": "2026-12-02T07:46:52+00:00",
+    "end": "2026-12-02T08:27:21+00:00",
+    "text": "Good for talking things through, writing and sorting things out."
+   },
+   "avoid": {
+    "start": "2026-12-02T11:49:43+00:00",
+    "end": "2026-12-02T12:50:26+00:00",
+    "text": "No fresh starts. No big decisions."
+   }
+  },
+  "segments": [
+   {
+    "start": "2026-12-02T06:00:00+00:00",
+    "end": "2026-12-02T09:29:27+00:00",
+    "band": "steady"
+   },
+   {
+    "start": "2026-12-02T09:29:27+00:00",
+    "end": "2026-12-02T23:00:00+00:00",
+    "band": "rough"
+   }
+  ],
+  "why": [
+   {
+    "reason_id": "moon",
+    "title": "{name}'s Moon sign is Leo",
+    "text": "{name} was born with the Moon in Leo. Today the Moon is in a spot where you feel things more strongly than usual."
+   },
+   {
+    "reason_id": "hour",
+    "title": "Why 7:46am",
+    "text": "7:46 to 8:27am is the hour that works best with {name}'s chart today, and it stays clear of the day's slower windows."
+   }
+  ],
+  "remedy_callback": null,
+  "remedy_heading": "To make the heavy part lighter",
+  "remedy_intro": "Today's slower pace comes from where the Moon is, not from {name}. These small things help soften it.",
+  "during": "{name} is in their good hour now, until 8:27am.",
+  "later": {
+   "headline": "{name}'s good hour was at 7:46am. The rest of the day runs steady.",
+   "summary": "Tomorrow starts lighter, and its good hour opens at 3:11pm."
+  }
  }
 }

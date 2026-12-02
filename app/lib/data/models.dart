@@ -229,8 +229,11 @@ class Reading {
     this.laterSummary,
   });
 
-  factory Reading.fromJson(Json j) {
-    final h = j['home'] as Json;
+  /// `thirdPerson`: use the `home_third` copy, written about someone else ("it isn't {name}").
+  factory Reading.fromJson(Json j, {bool thirdPerson = false}) {
+    final h = thirdPerson && j['home_third'] is Json
+        ? {...(j['home'] as Json), ...(j['home_third'] as Json)}
+        : j['home'] as Json;
     final windows = (h['window_lines'] as Json? ?? const {});
     return Reading(
       userId: j['user_id'] as String,
@@ -278,7 +281,11 @@ class Reading {
 
   /// Mocks are written for a persona; put the user's own name in (D38).
   Reading personalised(String name) {
-    String swap(String s) => firstName.isEmpty || name.isEmpty ? s : s.replaceAll(firstName, name);
+    String swap(String s) {
+      var out = s.replaceAll('{name}', name.isEmpty ? 'they' : name);
+      if (firstName.isNotEmpty && name.isNotEmpty) out = out.replaceAll(firstName, name);
+      return out;
+    }
     return Reading(
       userId: userId,
       firstName: name,
@@ -289,20 +296,20 @@ class Reading {
       notification: swap(notification),
       headline: swap(headline),
       summary: swap(summary),
-      chapters: chapters,
+      chapters: [for (final c in chapters) Chapter(c.label, swap(c.text))],
       areas: areas,
       best: best,
       avoid: avoid,
       segments: segments,
       dayShape: dayShape,
-      why: why,
+      why: [for (final w in why) WhyItem(w.reasonId, swap(w.title), swap(w.text))],
       remedies: remedies,
       remedyCallback: remedyCallback,
       remedyHeading: remedyHeading,
-      remedyIntro: remedyIntro,
-      during: during,
-      laterHeadline: laterHeadline,
-      laterSummary: laterSummary,
+      remedyIntro: swap(remedyIntro),
+      during: during == null ? null : swap(during!),
+      laterHeadline: laterHeadline == null ? null : swap(laterHeadline!),
+      laterSummary: laterSummary == null ? null : swap(laterSummary!),
     );
   }
 }

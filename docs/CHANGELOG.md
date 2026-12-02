@@ -2,6 +2,20 @@
 
 Versions match `app/pubspec.yaml` and annotated git tags. Details for developers: `docs/HANDBOOK.md`.
 
+## v0.4.0 (2 Dec 2026)
+
+From Hitesh's phone review of v0.3.0.
+
+- Logo: Bindu on paper is the launcher icon (adaptive, with a themed layer) and the notification
+  icon. Sources and mockups in `design/`.
+- Intro: small "sitara" wordmark at the top; "How is your day?" is the headline, so the brand no
+  longer reads like the user's name.
+- Footer uses the faded wordmark.
+- "This day is for": "Edit" on every row, tick beside the selected name.
+- "Get Sitara" on someone else's day now appears reliably (it was marked seen before it was shown).
+- Someone else's day is written about them by name ("it isn't Richa"), and the notification ask
+  stays off their day.
+
 ## v0.3.0 (2 Dec 2026)
 
 Phone feedback round, built from Hitesh's go on D47 to D53.
