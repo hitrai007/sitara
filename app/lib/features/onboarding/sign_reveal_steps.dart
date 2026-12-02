@@ -6,42 +6,10 @@ import '../../data/models.dart';
 import '../../data/repository.dart' show TraitBank;
 import '../../state/profile.dart';
 import '../../widgets/common.dart';
+import '../../widgets/constellation.dart';
 import '../../widgets/starfield.dart';
 
 /// Shared layout for the small reveals between inputs (D41).
-/// Motion theme: on a reveal, the background dots gather gently around the sign, then drift apart.
-class _GatheringDots extends StatefulWidget {
-  const _GatheringDots();
-
-  @override
-  State<_GatheringDots> createState() => _GatheringDotsState();
-}
-
-class _GatheringDotsState extends State<_GatheringDots> with SingleTickerProviderStateMixin {
-  late final AnimationController _c = AnimationController(vsync: this, duration: const Duration(milliseconds: 3600));
-  late final Animation<double> _g = TweenSequence([
-    TweenSequenceItem(tween: Tween(begin: 0.0, end: 1.0), weight: 45),
-    TweenSequenceItem(tween: ConstantTween(1.0), weight: 15),
-    TweenSequenceItem(tween: Tween(begin: 1.0, end: 0.0), weight: 40),
-  ]).animate(_c);
-
-  @override
-  void initState() {
-    super.initState();
-    _c.forward();
-  }
-
-  @override
-  void dispose() {
-    _c.dispose();
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) =>
-      Starfield(color: SitaraColors.dusk, density: 0.45, seed: 31, gather: _g, gatherTo: const Alignment(-0.45, -0.18));
-}
-
 class _RevealLayout extends StatelessWidget {
   const _RevealLayout({
     required this.kicker,
@@ -68,7 +36,7 @@ class _RevealLayout extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Stack(children: [
-      const Positioned.fill(child: _GatheringDots()),
+      const Positioned.fill(child: Starfield(color: SitaraColors.dusk, density: 0.4, seed: 31)),
       SafeArea(
       child: LayoutBuilder(
         builder: (context, box) => SingleChildScrollView(
@@ -97,6 +65,15 @@ class _RevealLayout extends StatelessWidget {
               ),
             ),
             const Spacer(flex: 2),
+            // The sign's constellation forms in the open space right above the word (v0.6.0).
+            Builder(builder: (context) {
+              final tp = TextPainter(
+                text: TextSpan(text: sign, style: SitaraType.display(52, weight: FontWeight.w300)),
+                textDirection: TextDirection.ltr,
+              )..layout();
+              return Constellation(sign: sign, width: tp.width.clamp(150.0, 280.0));
+            }),
+            const SizedBox(height: 18),
             FadeRise(child: Text(kicker.toUpperCase(), style: SitaraType.label(12))),
             const SizedBox(height: 16),
             FadeRise(

@@ -2,6 +2,19 @@
 
 Versions match `app/pubspec.yaml` and annotated git tags. Details for developers: `docs/HANDBOOK.md`.
 
+## v0.6.0 (2 Dec 2026)
+
+From Hitesh's v0.5.0 review.
+
+- Intro and onboarding dots drift about 40% faster, still calm.
+- Sign reveals: the dots form the sign's constellation, centred in the space just above the sign
+  word, link up, hold, then soften. No more loose cluster off to one side.
+- Notification ask never appears on the first visit. Later visits only, after scrolling past Now, on
+  a day with something still ahead.
+- The day arc is tappable: now, today's good hour and tomorrow's. A faint "your day" label shows the
+  first time.
+- Settings: Daily note time (stored, notes not switched on yet). Long-press "Settings" to reset hints.
+
 ## v0.5.0 (2 Dec 2026)
 
 Daily reading redesign (approved mocks) and the slow motion theme.

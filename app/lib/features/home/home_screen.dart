@@ -16,6 +16,7 @@ import '../people/details_form.dart';
 import '../settings/settings_sheet.dart';
 import 'home_widgets.dart';
 import 'reading_v5.dart';
+import '../../services/local_store.dart';
 import '../../widgets/starfield.dart';
 
 /// Home (D22, D23, D35): headline big, fuller reading below by scrolling, then "What can you do"
@@ -52,20 +53,24 @@ class _HomeScreenState extends State<HomeScreen> {
 
   /// D30, revised 2 Dec 2026: ask only once someone has read down to "What can you do". At most
   /// once per session, and at most twice ever (TODO: persist the count across launches).
+  /// v0.6.0 (Hitesh, 2 Dec 2026): the first visit is about a good first impression, so never ask
+  /// then. On a later visit, ask only once the reader is past "Now" on a day with something still
+  /// ahead (not after the good hour), at most once per session and twice in total.
+  HourState _state = HourState.before;
+
   void _maybeAskForNotifications() {
     final p = ProfileScope.read(context);
+    final store = LocalStore.instance;
     if (_showNotifyAsk || p.activePerson != null || p.notificationsAccepted == true || p.notifyAskedThisSession ||
-        p.notifyAsks >= 2) {
+        store.visits < 2 || store.notifyAsks >= 2 || _state == HourState.after) {
       return;
     }
     final box = _remedyKey.currentContext?.findRenderObject() as RenderBox?;
     if (box == null || !box.attached) return;
     final top = box.localToGlobal(Offset.zero).dy;
     if (top < MediaQuery.sizeOf(context).height * 0.75) {
-      p.update((p) {
-        p.notifyAskedThisSession = true;
-        p.notifyAsks++;
-      });
+      p.update((p) => p.notifyAskedThisSession = true);
+      store.notifyAsks = store.notifyAsks + 1;
       setState(() => _showNotifyAsk = true);
     }
   }
@@ -146,6 +151,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   profile: p,
                   onFakeDoor: _openFakeDoor,
                   onEdit: _editDetails,
+                  onState: (s) => _state = s,
                 ),
                 _NotifyAsk(
                   visible: _showNotifyAsk,
@@ -216,8 +222,10 @@ class _ReadingView extends StatelessWidget {
     required this.profile,
     required this.onFakeDoor,
     required this.onEdit,
+    required this.onState,
   });
 
+  final ValueChanged<HourState> onState;
   final ScrollController scroll;
   final GlobalKey remedyKey;
   final Reading reading;
@@ -242,6 +250,7 @@ class _ReadingView extends StatelessWidget {
     // Three states by the city's clock: before the good hour, inside it, after it.
     final nowMin = daily.sunrise == null ? 9 * 60 : cityMinutesNow(daily.sunrise!, debugOverride: p.debugMinutes);
     final state = daily.sunrise == null ? HourState.before : hourStateFor(reading, nowMin);
+    onState(state);
     final key = state.name; // before | during | after
     // After the hour but before 5pm, speak to the rest of the afternoon rather than the evening.
     final textKey = state == HourState.after && nowMin < 17 * 60 ? 'after_day' : key;
@@ -267,10 +276,23 @@ class _ReadingView extends StatelessWidget {
                 if (kDebugMode) _DebugBar(profile: p),
                 const SizedBox(height: 18),
                 // The day as a thin arc with the Bindu dot at "now" (motion theme, 2 Dec 2026).
-                DayArc(fraction: () {
-                  final n = daily.sunrise == null ? nowMin : cityMinutesNow(daily.sunrise!, debugOverride: p.debugMinutes);
-                  return (n - sr) / (22 * 60 - sr);
-                }),
+                // Tap it for the day's hours. A faint "your day" label shows the first time only.
+                GestureDetector(
+                  behavior: HitTestBehavior.opaque,
+                  onTap: () {
+                    HapticFeedback.selectionClick();
+                    LocalStore.instance.arcHintSeen = true;
+                    showDayArcSheet(context,
+                        daily: daily, reading: reading, nowMinutes: nowMin, state: state, tomorrow: v5?.tomorrow);
+                  },
+                  child: Column(children: [
+                    DayArc(fraction: () {
+                      final n = daily.sunrise == null ? nowMin : cityMinutesNow(daily.sunrise!, debugOverride: p.debugMinutes);
+                      return (n - sr) / (22 * 60 - sr);
+                    }),
+                    if (!LocalStore.instance.arcHintSeen) const _ArcHint(),
+                  ]),
+                ),
                 const SizedBox(height: 26),
                 // The name, no time of day. Tap to see someone else's day.
                 FadeRise(
@@ -570,4 +592,76 @@ class _NotifyAsk extends StatelessWidget {
       ),
     );
   }
+}
+
+/// The first time, a faint "your day" label fades in under the arc, then stays until tapped.
+class _ArcHint extends StatelessWidget {
+  const _ArcHint();
+
+  @override
+  Widget build(BuildContext context) {
+    return TweenAnimationBuilder<double>(
+      tween: Tween(begin: 0, end: 1),
+      duration: const Duration(milliseconds: 1600),
+      curve: Curves.easeOut,
+      builder: (_, o, child) => Opacity(opacity: o * 0.7, child: child),
+      child: Padding(
+        padding: const EdgeInsets.only(top: 2),
+        child: Text('your day', style: SitaraType.body(11.5, color: SitaraColors.muted)),
+      ),
+    );
+  }
+}
+
+/// Tapping the day arc: where you are in the day, today's good hour (ahead or past), tomorrow's.
+Future<void> showDayArcSheet(BuildContext context,
+    {required DailyContext daily,
+    required Reading reading,
+    required int nowMinutes,
+    required HourState state,
+    WindowLine? tomorrow}) {
+  final h = nowMinutes ~/ 60 % 24, m = nowMinutes % 60;
+  final now = LocalClock(h, m).format();
+  Widget row(String label, String time, String note, {bool accent = true}) => Padding(
+        padding: const EdgeInsets.only(bottom: 18),
+        child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          SizedBox(width: 110, child: Padding(
+            padding: const EdgeInsets.only(top: 6),
+            child: Text(label, style: SitaraType.body(13.5, color: SitaraColors.muted)),
+          )),
+          Expanded(
+            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Text(time, style: SitaraType.display(22, color: accent ? SitaraColors.dusk : SitaraColors.ink)),
+              if (note.isNotEmpty) Text(note, style: SitaraType.body(14)),
+            ]),
+          ),
+        ]),
+      );
+  final best = reading.best;
+  return showModalBottomSheet<void>(
+    context: context,
+    backgroundColor: SitaraColors.paper,
+    showDragHandle: true,
+    shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(28))),
+    builder: (_) => SafeArea(
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(28, 0, 28, 20),
+        child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Text('Your day', style: SitaraType.display(24)),
+          const SizedBox(height: 6),
+          Text('The dot shows where you are in the day, from sunrise to night.',
+              style: SitaraType.body(14, color: SitaraColors.muted)),
+          const SizedBox(height: 20),
+          row('Now', now, '${daily.city.name} time', accent: false),
+          if (best != null)
+            row(
+              state == HourState.after ? 'Good hour, earlier' : (state == HourState.during ? 'Good hour, now' : 'Good hour'),
+              formatSpan(best.window.start, best.window.end),
+              best.text,
+            ),
+          if (tomorrow != null) row('Tomorrow', formatSpan(tomorrow.window.start, tomorrow.window.end), tomorrow.text),
+        ]),
+      ),
+    ),
+  );
 }

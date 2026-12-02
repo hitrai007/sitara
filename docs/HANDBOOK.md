@@ -3,7 +3,7 @@
 Everything a new developer needs to work on Sitara without asking anyone. Keep it current: **every
 commit that changes behaviour, copy rules, data shapes or setup updates this file in the same commit.**
 
-Last updated: 2 Dec 2026, app version 0.5.0 (tag `v0.5.0`).
+Last updated: 2 Dec 2026, app version 0.6.0 (tag `v0.6.0`).
 
 ---
 
@@ -140,8 +140,10 @@ decorative. Premium means space and restraint, not cards and ornaments.
 
 **Motion theme** (approved 2 Dec 2026): slow motion where there is no reading, stillness where
 there is. `Starfield` dots drift a few pixels per second on independent slow paths (45 to 110 second
-periods), as if through a thick liquid, on the intro and onboarding. On the Sun and Moon sign reveals
-the dots gather gently around the sign, then disperse (`gather`). Loading uses `ConvergingDots`. Home
+periods since v0.6.0, about 40% quicker than v0.5.0), as if through a thick liquid, on the intro and
+onboarding. On the Sun and Moon sign reveals the dots form that sign's constellation (`Constellation`,
+simplified real star patterns in `widgets/constellation.dart`), centred in the open space directly
+above the sign word: they drift in, settle, link up, hold a beat, then soften. The text stays clean. Loading uses `ConvergingDots`. Home
 has the `DayArc` with the Bindu dot at now, and only a faint drift above the headline that fades on
 scroll; the reading itself never moves. Guardrails: honours Android's remove-animations setting
 (`MediaQuery.disableAnimations`), tickers stop when the app is not drawing, no new text animation.
@@ -299,7 +301,9 @@ by the city's clock (`cityMinutesNow`, `hourStateFor`). Top to bottom:
 1. **Top bar:** date and "{city} time", settings icon (sign-in, the two "Coming soon" items, sound).
 2. **Debug bar** (debug builds only): persona switcher, time override (Now, 9am, 1:30pm, 7pm), days.
 3. **Day arc** (`DayArc`): a thin arc from sunrise to 10pm with the lavender Bindu dot at "now",
-   moving with time (checked once a minute).
+   moving with time (checked once a minute). Tap it for `showDayArcSheet`: the time now (city time),
+   today's good hour (ahead, now or earlier) and tomorrow's. The first time only, a faint "your day"
+   label fades in under the arc until it is tapped.
 4. **Name** with a chevron, opening "This day is for" (8.4).
 5. **Headline** (Fraunces 31), one per state from the engine: before ("A good day that gets better
    from 2:46pm."), during ("The clearest part of your day is now, until 3:38pm."), after ("A quiet
@@ -324,8 +328,10 @@ by the city's clock (`cityMinutesNow`, `hourStateFor`). Top to bottom:
 While loading, `ConvergingDots` replaces a spinner. A faint drift of dots sits above the headline and
 fades out as soon as the user scrolls.
 
-**Notification ask** (`_NotifyAsk`, D30): appears once the reader reaches the remedy divider, at most
-once per session and twice in total, never on someone else's day. Honest copy until notifications
+**Notification ask** (`_NotifyAsk`, D30, revised 2 Dec 2026): never on the first visit, which is
+about a good first impression. On a later visit it appears once the reader scrolls past "Now" to the
+remedy divider, only on a day with something still ahead (not after the good hour), at most once per
+session and twice in total, never on someone else's day. Honest copy until notifications
 exist: "Daily notes are almost ready. Say yes and yours will start with your good hour, around 7am,
 as soon as they switch on." On yes: "Thank you. We'll start your daily note as soon as it's ready."
 
@@ -506,6 +512,11 @@ times with the city. `greetingFor(hour)`.
 (21 entries: 9 planets, 12 signs; id, kind, name, aliases, line, body, url) and exposes `byTerm`.
 The file comes from the website project so app and site say the same thing.
 
+**`services/local_store.dart`**: `LocalStore` (shared_preferences): visit count, notification asks,
+arc hint seen, daily note time, `resetHints()`. Loaded in `main`.
+
+**`widgets/constellation.dart`**: `Constellation`, the 12 sign patterns.
+
 **`services/auth.dart`**: `AuthService`, `LocalAuthService` (offline fallback), `SupabaseAuthService`
 (anonymous sign-in; `linkGoogle` pending). `main.dart` picks one from the `--dart-define` config.
 
@@ -578,7 +589,8 @@ notification ask count; the in-depth remedies review with Hitesh; the "How you f
 (still second person).
 
 **Engineering debt:**
-- No persistence: the profile and added people are lost when the app closes.
+- Partial persistence: small flags (visits, hints, daily note time) are kept; the profile and added
+  people are still lost when the app closes.
 - Fonts fetched at runtime; bundle them before release.
 - Release signing not configured.
 - Real notification permission and scheduling not built.
@@ -603,6 +615,7 @@ API pick (P22 to P26); content philosophy (P27).
 | 1 Dec 2026 | v0.1.1 | After Grok's review: one story per day, type-only hour block, chapters, only moved areas, plain Why, wider window for unknown birth time, coming-soon follow-up question |
 | 1 Dec 2026 | v0.2.0 | Forecast-first voice ("It's the sky, not you, and it passes"), voice guide, what-the-hour-suits, when-it-gets-better look-ahead |
 | 1 Dec 2026 | | App named "Sitara" on the home screen; INTERNET permission for fonts; release APK side-loaded on Hitesh's phone; this handbook |
+| 2 Dec 2026 | v0.6.0 | Faster drift, constellation on sign reveals, nudge never on first visit, tappable day arc, Daily note time and reset hints in Settings |
 | 2 Dec 2026 | v0.5.0 | Daily reading redesign (time-aware headline, theme line, day in parts, moved areas, one remedy, tagged Why), slow motion theme, honest notification copy, Supabase anonymous accounts |
 | 2 Dec 2026 | v0.4.0 | Bindu logo and wordmark, intro headline fix, Edit in the people sheet, Get Sitara fix, third-person readings for others |
 | 2 Dec 2026 | v0.3.0 | Phone feedback round: time-of-opening states, people sheet, edit details, morning-or-night question, remedy bridge, glossary explainers, account interface, notification ask on scroll, application id `today.sitara.app` |

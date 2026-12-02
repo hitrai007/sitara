@@ -49,8 +49,8 @@ class _StarfieldState extends State<Starfield> with SingleTickerProviderStateMix
         phase: r.nextDouble() * 2 * pi,
         ax: 6 + r.nextDouble() * 10, // drift amplitude in px
         ay: 6 + r.nextDouble() * 10,
-        px: 45 + r.nextDouble() * 50, // period in seconds: slow and uneven
-        py: 55 + r.nextDouble() * 60,
+        px: 27 + r.nextDouble() * 30, // period in seconds: slow and uneven (about 40% quicker, v0.6.0)
+        py: 33 + r.nextDouble() * 36,
       );
     });
   }

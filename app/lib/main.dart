@@ -8,12 +8,14 @@ import 'core/theme.dart';
 import 'data/repository.dart';
 import 'features/onboarding/onboarding_flow.dart';
 import 'services/auth.dart';
+import 'services/local_store.dart';
 import 'state/profile.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await Glossary.load();
+  await LocalStore.load();
   SystemChrome.setSystemUIOverlayStyle(const SystemUiOverlayStyle(
     statusBarColor: Colors.transparent,
     statusBarIconBrightness: Brightness.dark,
