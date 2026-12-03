@@ -323,8 +323,8 @@ by the city's clock (`cityMinutesNow`, `hourStateFor`). Top to bottom:
 11. **Why this reading?** (collapsed, `WhyTaggedV5`): Moon and Sun sign chips, then lines tagged with
     what they explain (LINE UNDER, MORNING, GOOD HOUR, LEAVE EMPTY, NIGHT), then "Based on ... Edit".
 12. Someone else's day: the "Get Sitara" invite (once per person, counted only when seen).
-13. **Coming soon** (v0.7.0, back on the reading in simpler words): "Planning something big? Find the
-    best day for it." (fake door) and "See your day with someone you love", which opens 8.4.
+13. **"See your day with someone you love"** (opens 8.4), then **Coming soon** with "Planning
+    something big? Find the best day for it." (fake door). Both back on the reading in v0.7.0.
 14. Footer wordmark.
 
 Also from v0.7.0: a share icon beside the name (own day only) opens `showShareCard`

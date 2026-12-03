@@ -420,8 +420,14 @@ class _ReadingView extends StatelessWidget {
                 ),
                 if (person != null) _GetSitara(key: ValueKey(person.id), person: person, profile: p),
                 const SizedBox(height: 40),
-                // Coming soon, back in the feed with simpler words (v0.7.0). The pair one lives on
-                // each friend's screen.
+                // Live since v0.7.0, so it sits above Coming soon (Hitesh, 3 Dec 2026).
+                FakeDoorTile(
+                  id: 'pair_entry',
+                  title: 'See your day with someone you love',
+                  subtitle: 'Add a partner, family or a friend and see the hours you share.',
+                  onTap: (id, title) => showDayForSheet(context),
+                ),
+                const SizedBox(height: 32),
                 const SectionLabel('Coming soon'),
                 const SizedBox(height: 12),
                 FakeDoorTile(
@@ -429,13 +435,6 @@ class _ReadingView extends StatelessWidget {
                   title: 'Planning something big?',
                   subtitle: 'Find the best day for it.',
                   onTap: onFakeDoor,
-                ),
-                const SizedBox(height: 10),
-                FakeDoorTile(
-                  id: 'pair_entry',
-                  title: 'See your day with someone you love',
-                  subtitle: 'Add a partner, family or a friend and see the hours you share.',
-                  onTap: (id, title) => showDayForSheet(context),
                 ),
                 const SizedBox(height: 56),
                 Center(
