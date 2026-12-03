@@ -10,7 +10,11 @@ Versions match `app/pubspec.yaml` and annotated git tags. Details for developers
   reading), which also fixes the sheet overflowing on smaller screens.
 - "See your day with someone you love" sits above Coming soon.
 - Invites made while offline reach the server the next time you tap Ask.
-- Supabase: `0002_grants.sql` gives signed-in users access to the friend tables.
+- Supabase: `0002_grants.sql` gives signed-in users access to the friend tables. Invite and join
+  tested end to end on the emulator with two accounts.
+- The consent sheet from a pasted invite no longer hides behind Settings.
+- "Ask" is gone once a friend has joined.
+- Release builds sign with the Play upload key when `android/key.properties` exists.
 
 ## v0.7.0 (3 Dec 2026)
 

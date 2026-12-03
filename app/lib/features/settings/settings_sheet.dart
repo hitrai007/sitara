@@ -169,5 +169,9 @@ Future<void> _pasteInvite(BuildContext context) async {
     ));
     return;
   }
-  await showInviteConsent(context, inv.code, inv.from);
+  // Close Settings first so the consent sheet and its confirmation sit on the reading, not behind.
+  final nav = Navigator.of(context);
+  final root = nav.context;
+  nav.pop();
+  await showInviteConsent(root, inv.code, inv.from);
 }

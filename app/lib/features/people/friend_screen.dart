@@ -124,11 +124,14 @@ class _FriendScreenState extends State<FriendScreen> {
                     )))
                   else ...[
                     Text(s.partLine, style: SitaraType.display(24)),
-                    const SizedBox(height: 14),
-                    Text("With ${f.name}'s birth time, Sitara can find the exact hour you share today.",
-                        style: SitaraType.body(15, color: SitaraColors.muted)),
-                    const SizedBox(height: 14),
-                    SitaraButton(label: 'Ask ${f.name}', onPressed: () => askFriend(context, f, s)),
+                    // Ask only while their birth time is missing; once they joined there is nothing to ask.
+                    if (!f.joined && !f.timeKnown()) ...[
+                      const SizedBox(height: 14),
+                      Text("With ${f.name}'s birth time, Sitara can find the exact hour you share today.",
+                          style: SitaraType.body(15, color: SitaraColors.muted)),
+                      const SizedBox(height: 14),
+                      SitaraButton(label: 'Ask ${f.name}', onPressed: () => askFriend(context, f, s)),
+                    ],
                   ],
                   const SizedBox(height: 14),
                   Center(

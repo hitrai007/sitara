@@ -1,0 +1,6 @@
+# Copy to android/key.properties (gitignored) after creating the upload keystore.
+# Fill in the passwords you chose; never commit the real file.
+storePassword=YOUR_STORE_PASSWORD
+keyPassword=YOUR_KEY_PASSWORD
+keyAlias=upload
+storeFile=/Users/hitesh/.sitara/sitara-upload.jks

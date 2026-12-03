@@ -224,9 +224,19 @@ screen (tap to cycle personas) and chips for 1 to 7 Dec (tap to switch day). Hid
 milestones (`v0.1.0`, `v0.1.1`, `v0.2.0`). Tag with `git tag -a vX.Y.Z -m "..."`, push with
 `git push origin main --follow-tags`, only after Hitesh's OK.
 
-**Release signing:** not set up. Release builds currently use the debug key (fine for side-loading,
-not for the Play Store). Before the store: create an upload keystore, `android/key.properties`
-(gitignored), and configure `signingConfigs` in `android/app/build.gradle`.
+**Releasing to Google Play** (set up 3 Dec 2026, Play App Signing on):
+- Google keeps the app signing key. We sign uploads with our own **upload key**:
+  `~/.sitara/sitara-upload.jks` on Hitesh's Mac, alias `upload`, outside the repo. Back it up (a
+  password manager plus an offline copy). If it is lost, Google can reset it, but that takes a
+  support request and days.
+- `android/key.properties` (gitignored; template `android/key.properties.example`) holds the
+  keystore path and passwords. `android/app/build.gradle.kts` signs release builds with it, and falls
+  back to the debug key when the file is missing (fine for side-loading, rejected by Play).
+- Build: `flutter build appbundle --release --dart-define-from-file=config/supabase.json` gives
+  `build/app/outputs/bundle/release/app-release.aab`. Every upload needs a higher `versionCode` (the
+  number after `+` in `pubspec.yaml`).
+- Target SDK 36, min SDK 24 (Flutter defaults). The Play Install Referrer carries invites through
+  install (8.4); it only works for installs from Play, so test the invite on the closed track.
 
 ## 7. App architecture
 
