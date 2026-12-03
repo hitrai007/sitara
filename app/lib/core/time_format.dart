@@ -67,3 +67,26 @@ String greetingFor(int cityHour) {
   if (cityHour < 17) return 'Good afternoon';
   return 'Good evening';
 }
+
+/// The weekday of a contract date ("Friday").
+String weekdayOf(String yyyyMmDd) {
+  final d = DateTime.utc(int.parse(yyyyMmDd.substring(0, 4)), int.parse(yyyyMmDd.substring(5, 7)),
+      int.parse(yyyyMmDd.substring(8, 10)));
+  return _weekdays[d.weekday - 1];
+}
+
+/// A contract date moved by whole days ("2026-12-03", 1 gives "2026-12-04").
+String shiftContractDate(String yyyyMmDd, int days) {
+  final d = DateTime.utc(int.parse(yyyyMmDd.substring(0, 4)), int.parse(yyyyMmDd.substring(5, 7)),
+          int.parse(yyyyMmDd.substring(8, 10)))
+      .add(Duration(days: days));
+  String two(int n) => n.toString().padLeft(2, '0');
+  return '${d.year}-${two(d.month)}-${two(d.day)}';
+}
+
+/// "Today leans towards the people around you. ..." becomes "It leaned towards the people around
+/// you." for the Yesterday view. Anything else is left out rather than guessed at.
+String? pastTheme(String theme) {
+  final m = RegExp(r'^Today leans towards ([^.]+)\.').firstMatch(theme);
+  return m == null ? null : 'It leaned towards ${m.group(1)}.';
+}

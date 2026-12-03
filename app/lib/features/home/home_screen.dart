@@ -16,6 +16,7 @@ import '../people/details_form.dart';
 import '../settings/settings_sheet.dart';
 import 'home_widgets.dart';
 import 'reading_v5.dart';
+import 'ask_sitara.dart';
 import 'share_card.dart';
 import '../people/friend_screen.dart';
 import '../../services/invites.dart';
@@ -42,6 +43,27 @@ class _HomeScreenState extends State<HomeScreen> {
   Future<(Reading, DailyContext, NatalChart)>? _data;
   String? _loadedKey;
   bool _showNotifyAsk = false;
+  // Yesterday (-1), today (0) or tomorrow (1). Nothing further either way (Hitesh, 3 Dec 2026).
+  int _day = 0;
+
+  String _baseDate(ProfileController p) => p.mockDate ?? MockRepository.mockDateFor(DateTime.now());
+
+  /// The date for a day offset, or null when there is no reading for it (mocks cover 1 to 7 Dec).
+  String? _dateAt(ProfileController p, int d) {
+    final date = shiftContractDate(_baseDate(p), d);
+    return MockRepository.mockDates.contains(date) ? date : null;
+  }
+
+  void _setDay(int d) {
+    if (d < -1 || d > 1 || d == _day) return;
+    if (_dateAt(ProfileScope.read(context), d) == null) return;
+    HapticFeedback.selectionClick();
+    if (_scroll.hasClients) _scroll.jumpTo(0);
+    setState(() {
+      _day = d;
+      _showNotifyAsk = false;
+    });
+  }
 
   @override
   void initState() {
@@ -101,7 +123,7 @@ class _HomeScreenState extends State<HomeScreen> {
   void _maybeAskForNotifications() {
     final p = ProfileScope.read(context);
     final store = LocalStore.instance;
-    if (_showNotifyAsk || p.activePerson != null || p.notificationsAccepted == true || p.notifyAskedThisSession ||
+    if (_day != 0 || _showNotifyAsk || p.activePerson != null || p.notificationsAccepted == true || p.notifyAskedThisSession ||
         store.visits < 2 || store.notifyAsks >= 2 || _state == HourState.after) {
       return;
     }
@@ -118,7 +140,7 @@ class _HomeScreenState extends State<HomeScreen> {
   Future<(Reading, DailyContext, NatalChart)> _load(ProfileController p) async {
     final person = p.activePerson;
     final persona = person?.personaId ?? p.personaId ?? MockRepository.personasWithTime.first;
-    final date = p.mockDate ?? MockRepository.mockDateFor(DateTime.now());
+    final date = _dateAt(p, _day) ?? _baseDate(p);
     final results = await Future.wait([
       p.repo.reading(persona, date, thirdPerson: person != null),
       p.repo.dailyContext(persona, date),
@@ -139,7 +161,7 @@ class _HomeScreenState extends State<HomeScreen> {
   Widget build(BuildContext context) {
     final p = ProfileScope.of(context);
     final person = p.activePerson;
-    final key = '${person?.personaId ?? p.personaId}|${p.mockDate}|${person?.name ?? p.name}|${person?.id}';
+    final key = '${person?.personaId ?? p.personaId}|${p.mockDate}|$_day|${person?.name ?? p.name}|${person?.id}';
     if (_loadedKey != key) {
       _loadedKey = key;
       _data = _load(p);
@@ -182,7 +204,25 @@ class _HomeScreenState extends State<HomeScreen> {
                     child: const Starfield(color: SitaraColors.dusk, density: 0.22, seed: 23),
                   ),
                 ),
-                _ReadingView(
+                // Swipe sideways, or tap the words at the top, to move between yesterday, today and
+                // tomorrow. The new day fades in; the old one stays until it is ready.
+                GestureDetector(
+                  behavior: HitTestBehavior.translucent,
+                  onHorizontalDragEnd: (d) {
+                    final v = d.primaryVelocity ?? 0;
+                    if (v < -250) _setDay(_day + 1);
+                    if (v > 250) _setDay(_day - 1);
+                  },
+                  child: TweenAnimationBuilder<double>(
+                    key: ValueKey(daily.date),
+                    tween: Tween(begin: 0, end: 1),
+                    duration: const Duration(milliseconds: 520),
+                    curve: Curves.easeOutCubic,
+                    builder: (_, t, child) => Opacity(opacity: t, child: child),
+                    child: _ReadingView(
+                  day: _day,
+                  onDay: _setDay,
+                  hasDay: (d) => _dateAt(p, d) != null,
                   scroll: _scroll,
                   remedyKey: _remedyKey,
                   reading: reading,
@@ -192,6 +232,8 @@ class _HomeScreenState extends State<HomeScreen> {
                   onFakeDoor: _openFakeDoor,
                   onEdit: _editDetails,
                   onState: (s) => _state = s,
+                    ),
+                  ),
                 ),
                 _NotifyAsk(
                   visible: _showNotifyAsk,
@@ -254,6 +296,9 @@ HourState hourStateFor(Reading r, int nowMinutes) {
 
 class _ReadingView extends StatelessWidget {
   const _ReadingView({
+    required this.day,
+    required this.onDay,
+    required this.hasDay,
     required this.scroll,
     required this.remedyKey,
     required this.reading,
@@ -265,6 +310,9 @@ class _ReadingView extends StatelessWidget {
     required this.onState,
   });
 
+  final int day; // -1 yesterday, 0 today, 1 tomorrow
+  final ValueChanged<int> onDay;
+  final bool Function(int) hasDay;
   final ValueChanged<HourState> onState;
   final ScrollController scroll;
   final GlobalKey remedyKey;
@@ -288,16 +336,27 @@ class _ReadingView extends StatelessWidget {
         : describeBirth(dob, person?.birthTime ?? p.birthTime, timeKnown, person?.birthPlace ?? p.birthPlace);
 
     // Three states by the city's clock: before the good hour, inside it, after it.
-    final nowMin = daily.sunrise == null ? 9 * 60 : cityMinutesNow(daily.sunrise!, debugOverride: p.debugMinutes);
-    final state = daily.sunrise == null ? HourState.before : hourStateFor(reading, nowMin);
-    onState(state);
+    // Tomorrow reads as if the day has not started; yesterday as if it is over.
+    final todayMin = daily.sunrise == null ? 9 * 60 : cityMinutesNow(daily.sunrise!, debugOverride: p.debugMinutes);
+    final nowMin = day > 0 ? 0 : (day < 0 ? 24 * 60 : todayMin);
+    final state = day > 0
+        ? HourState.before
+        : day < 0
+            ? HourState.after
+            : (daily.sunrise == null ? HourState.before : hourStateFor(reading, nowMin));
+    if (day == 0) onState(state);
     final key = state.name; // before | during | after
     // After the hour but before 5pm, speak to the rest of the afternoon rather than the evening.
     final textKey = state == HourState.after && nowMin < 17 * 60 ? 'after_day' : key;
     final v5 = reading.v5;
-    final headline = v5?.headlines[textKey] ?? v5?.headlines[key] ?? reading.headline;
-    final under = v5?.unders[textKey] ?? v5?.unders[key] ?? reading.summary;
     final name = person?.name ?? p.name;
+    final headline = day < 0
+        ? (person == null ? 'How did yesterday go?' : 'How did yesterday go for $name?')
+        : v5?.headlines[textKey] ?? v5?.headlines[key] ?? reading.headline;
+    final under = day < 0
+        ? (pastTheme(v5?.theme ?? '') ?? '')
+        : (v5?.unders[textKey] ?? v5?.unders[key] ?? reading.summary)
+            .replaceFirst(RegExp(r'^Today '), day > 0 ? 'Tomorrow ' : 'Today ');
     final areas = v5 == null ? const <MovedArea>[] : (state == HourState.after ? v5.areasEvening : v5.areasNow);
     final remedy = reading.remedies.isEmpty ? null : reading.remedies.first;
     final sr = daily.sunrise == null ? 6 * 60 : LocalClock.fromIso(daily.sunrise!).hour * 60 + LocalClock.fromIso(daily.sunrise!).minute;
@@ -312,14 +371,14 @@ class _ReadingView extends StatelessWidget {
             padding: const EdgeInsets.symmetric(horizontal: 28),
             sliver: SliverList.list(
               children: [
-                _TopBar(daily: daily),
+                _TopBar(daily: daily, day: day, onDay: onDay, hasDay: hasDay),
                 if (kDebugMode) _DebugBar(profile: p),
                 const SizedBox(height: 18),
                 // The day as a thin arc with the Bindu dot at "now" (motion theme, 2 Dec 2026).
                 // Tap it for the day's hours. A faint "your day" label shows the first time only.
                 GestureDetector(
                   behavior: HitTestBehavior.opaque,
-                  onTap: () {
+                  onTap: day != 0 ? null : () {
                     HapticFeedback.selectionClick();
                     LocalStore.instance.arcHintSeen = true;
                     showDayArcSheet(context,
@@ -327,10 +386,11 @@ class _ReadingView extends StatelessWidget {
                   },
                   child: Column(children: [
                     DayArc(fraction: () {
+                      if (day != 0) return day < 0 ? 1.0 : 0.0;
                       final n = daily.sunrise == null ? nowMin : cityMinutesNow(daily.sunrise!, debugOverride: p.debugMinutes);
                       return (n - sr) / (22 * 60 - sr);
                     }),
-                    if (!LocalStore.instance.arcHintSeen) const _ArcHint(),
+                    if (day == 0 && !LocalStore.instance.arcHintSeen) const _ArcHint(),
                   ]),
                 ),
                 const SizedBox(height: 26),
@@ -352,7 +412,7 @@ class _ReadingView extends StatelessWidget {
                     ),
                     const Spacer(),
                     // Share today's headline as a Status card. Your own day only.
-                    if (person == null)
+                    if (person == null && day == 0)
                       IconButton(
                         tooltip: 'Share today',
                         visualDensity: VisualDensity.compact,
@@ -361,23 +421,37 @@ class _ReadingView extends StatelessWidget {
                       ),
                   ]),
                 ),
+                if (day != 0) ...[
+                  const SizedBox(height: 10),
+                  // So tomorrow is never mistaken for today.
+                  Text('${day > 0 ? 'TOMORROW' : 'YESTERDAY'}, ${weekdayOf(daily.date).toUpperCase()}',
+                      style: SitaraType.label(11, color: SitaraColors.dusk)),
+                ],
                 const SizedBox(height: 12),
                 FadeRise(
                   delay: const Duration(milliseconds: 250),
                   child: Text.rich(TextSpan(children: timeSpans(headline, SitaraType.display(31)))),
                 ),
-                const SizedBox(height: 16),
-                FadeRise(
-                  delay: const Duration(milliseconds: 600),
-                  child: Text.rich(
-                      TextSpan(children: timeSpans(under, SitaraType.body(16, color: SitaraColors.inkSoft)))),
-                ),
-                if (person == null && p.people.isNotEmpty) ...[
+                if (under.isNotEmpty) ...[
+                  const SizedBox(height: 16),
+                  FadeRise(
+                    delay: const Duration(milliseconds: 600),
+                    child: Text.rich(
+                        TextSpan(children: timeSpans(under, SitaraType.body(16, color: SitaraColors.inkSoft)))),
+                  ),
+                ],
+                if (day < 0 && person == null) ...[
+                  const SizedBox(height: 22),
+                  _YesterdayCheck(date: daily.date),
+                ],
+                if (day == 0 && person == null && p.people.isNotEmpty) ...[
                   const SizedBox(height: 12),
                   SharedHoursLine(profile: p),
                 ],
                 const SizedBox(height: 34),
-                if (daily.hasWindows)
+                if (day < 0)
+                  const SizedBox.shrink()
+                else if (daily.hasWindows)
                   FadeRise(
                     delay: const Duration(milliseconds: 900),
                     child: HoursBlockV5(
@@ -396,18 +470,18 @@ class _ReadingView extends StatelessWidget {
                   const SizedBox(height: 44),
                   DayPartsV5(parts: v5.parts, nowMinutes: nowMin, date: daily.date),
                 ],
-                if (areas.isNotEmpty) ...[
+                if (day >= 0 && areas.isNotEmpty) ...[
                   const SizedBox(height: 40),
                   MovedAreasV5(areas: areas, personName: person?.name),
                 ],
                 const SizedBox(height: 30),
                 Divider(key: remedyKey, height: 1, color: SitaraColors.paperDeep),
-                if (remedy != null) ...[
+                if (day >= 0 && remedy != null) ...[
                   const SizedBox(height: 22),
                   OneRemedyV5(remedy: remedy),
                   const SizedBox(height: 12),
                 ],
-                ExpandSection(
+                if (day >= 0) ExpandSection(
                   title: 'Why this reading?',
                   child: WhyTaggedV5(
                     why: v5?.why ?? const [],
@@ -420,6 +494,10 @@ class _ReadingView extends StatelessWidget {
                 ),
                 if (person != null) _GetSitara(key: ValueKey(person.id), person: person, profile: p),
                 const SizedBox(height: 40),
+                if (person == null) ...[
+                  const AskSitaraTile(),
+                  const SizedBox(height: 12),
+                ],
                 // Live since v0.7.0, so it sits above Coming soon (Hitesh, 3 Dec 2026).
                 FakeDoorTile(
                   id: 'pair_entry',
@@ -529,19 +607,48 @@ String cityLabel(ProfileController p, DailyContext daily) {
 }
 
 class _TopBar extends StatelessWidget {
-  const _TopBar({required this.daily});
+  const _TopBar({required this.daily, required this.day, required this.onDay, required this.hasDay});
   final DailyContext daily;
+  final int day;
+  final ValueChanged<int> onDay;
+  final bool Function(int) hasDay;
 
   @override
   Widget build(BuildContext context) {
+    Widget word(String label, int d) {
+      final on = d == day;
+      final there = hasDay(d);
+      return GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTap: there ? () => onDay(d) : null,
+        child: Padding(
+          padding: const EdgeInsets.symmetric(vertical: 6),
+          child: AnimatedDefaultTextStyle(
+            duration: SitaraMotion.quick,
+            style: SitaraType.body(14.5,
+                color: on ? SitaraColors.ink : SitaraColors.muted.withValues(alpha: there ? 0.85 : 0.3),
+                weight: on ? FontWeight.w600 : FontWeight.w400),
+            child: Text(label),
+          ),
+        ),
+      );
+    }
+
+    final dot = Text('  ·  ', style: SitaraType.body(14, color: SitaraColors.paperDeep));
     return Padding(
       padding: const EdgeInsets.only(top: 8),
       child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Expanded(
-            child: Text(
-              '${formatContractDate(daily.date)}  ·  ${cityLabel(ProfileScope.of(context), daily)} time',
-              style: SitaraType.body(13, color: SitaraColors.muted),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                // Yesterday · Today · Tomorrow, in the line the date used to have to itself.
+                Row(children: [word('Yesterday', -1), dot, word('Today', 0), dot, word('Tomorrow', 1)]),
+                Text('${formatContractDate(daily.date)}  ·  ${cityLabel(ProfileScope.of(context), daily)} time',
+                    style: SitaraType.body(12.5, color: SitaraColors.muted)),
+              ],
             ),
           ),
           IconButton(
@@ -555,6 +662,57 @@ class _TopBar extends StatelessWidget {
         ],
       ),
     );
+  }
+}
+
+/// "How did yesterday go?" Three quiet answers, kept on the phone.
+class _YesterdayCheck extends StatefulWidget {
+  const _YesterdayCheck({required this.date});
+  final String date;
+
+  @override
+  State<_YesterdayCheck> createState() => _YesterdayCheckState();
+}
+
+class _YesterdayCheckState extends State<_YesterdayCheck> {
+  late String? _pick = LocalStore.instance.checkIn(widget.date);
+
+  @override
+  Widget build(BuildContext context) {
+    Widget chip(String id, String label) {
+      final on = _pick == id;
+      return Padding(
+        padding: const EdgeInsets.only(right: 10),
+        child: ChoiceChip(
+          label: Text(label),
+          selected: on,
+          showCheckmark: false,
+          labelStyle: SitaraType.body(14, color: on ? SitaraColors.paper : SitaraColors.inkSoft),
+          selectedColor: SitaraColors.ink,
+          backgroundColor: SitaraColors.ink.withValues(alpha: 0.04),
+          side: BorderSide.none,
+          shape: const StadiumBorder(),
+          onSelected: (_) {
+            HapticFeedback.selectionClick();
+            LocalStore.instance.setCheckIn(widget.date, id);
+            setState(() => _pick = id);
+          },
+        ),
+      );
+    }
+
+    return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+      Row(children: [chip('easy', 'Easy'), chip('mixed', 'Mixed'), chip('hard', 'Hard')]),
+      AnimatedSize(
+        duration: SitaraMotion.calm,
+        child: _pick == null
+            ? const SizedBox(width: double.infinity)
+            : Padding(
+                padding: const EdgeInsets.only(top: 10),
+                child: Text('Thank you. Today is a new one.', style: SitaraType.body(13.5, color: SitaraColors.muted)),
+              ),
+      ),
+    ]);
   }
 }
 

@@ -308,7 +308,18 @@ Approved redesign (mocks: "Sitara daily reading mocks", https://claude.ai/artifa
 approved by Hitesh 2 Dec 2026). The same day reads differently before, during and after the good hour,
 by the city's clock (`cityMinutesNow`, `hourStateFor`). Top to bottom:
 
-1. **Top bar:** date and "{city} time" (your picked city, `cityLabel`), settings icon (daily note, sign-in, invite link, sound, Licences).
+1. **Top bar:** three words, Yesterday · Today · Tomorrow (the chosen one in ink, the others soft grey;
+   a word fades further and stops responding when that day has no mock), then the date and "{city}
+   time" (your picked city, `cityLabel`), settings icon (daily note, sign-in, invite link, sound, Licences).
+   Tapping a word or swiping the reading sideways (fling over 250 px/s) changes the day with a 520 ms
+   cross-fade, never a slide. Nothing before yesterday or after tomorrow (next build, approved by Hitesh 3 Dec 2026).
+   - **Tomorrow:** the full reading as it reads before the good hour, with "TOMORROW, FRIDAY" above the
+     headline and "Today leans..." turned into "Tomorrow leans...". No share icon, shared hours or arc sheet.
+   - **Yesterday:** shorter and past tense. "YESTERDAY, WEDNESDAY", the headline "How did yesterday go?"
+     ("...go for Riya?" on someone else's day), the theme in past tense (`pastTheme`: "It leaned
+     towards..."), then Easy, Mixed, Hard (own day only, `_YesterdayCheck`, saved as `checkin_<date>`,
+     then "Thank you. Today is a new one."). Parts are folded; no hours, areas, remedy or Why.
+   - The notification ask shows only on Today.
 2. **Debug bar** (debug builds only): persona switcher, time override (Now, 9am, 1:30pm, 7pm), days.
 3. **Day arc** (`DayArc`): a thin arc from sunrise to 10pm with the lavender Bindu dot at "now",
    moving with time (checked once a minute). Tap it for `showDayArcSheet`: the time now (city time),
@@ -333,7 +344,10 @@ by the city's clock (`cityMinutesNow`, `hourStateFor`). Top to bottom:
 11. **Why this reading?** (collapsed, `WhyTaggedV5`): Moon and Sun sign chips, then lines tagged with
     what they explain (THE DAY, MORNING, GOOD HOUR, LEAVE EMPTY, NIGHT; tags name what the reader sees, never an internal slot), then "Based on ... Edit".
 12. Someone else's day: the "Get Sitara" invite (once per person, counted only when seen).
-13. **"See your day with someone you love"** (opens 8.4), then **Coming soon** with "Planning
+13. **Ask Sitara** (`ask_sitara.dart`, own day only): a soft tile, "What would you like to ask?".
+    Sending keeps the question on the phone (`ask_questions`, D12) and opens an "Almost here." sheet
+    (placeholder copy until the final lines from Grok). A coming-soon door, no price.
+    Then **"See your day with someone you love"** (opens 8.4), then **Coming soon** with "Planning
     something big? Find the best day for it." (fake door). Both back on the reading in v0.7.0.
 14. Footer wordmark.
 
@@ -531,7 +545,8 @@ styles), `buildSitaraTheme()` (Material 3 theme), `calmRoute(page)` (fade and ri
 **`core/time_format.dart`**: `LocalClock.fromIso(iso)` reads hour and minute from the string;
 `format()` gives "4:05pm" or "4pm". `formatSpan(start, end)` gives "4:05 to 5pm". `formatContractDate`
 gives "Tuesday, 1 December". `formatBirthDate`. `sameOffsetAsPhone(iso)` decides whether to label
-times with the city. `greetingFor(hour)`.
+times with the city. `greetingFor(hour)`. `weekdayOf(date)`, `shiftContractDate(date, days)`,
+`pastTheme(theme)` ("Today leans towards X." to "It leaned towards X.", else null).
 
 **`core/zodiac.dart`**: `tropicalSunSign(dob)`, `signElement` (fire, earth, air, water),
 `signGlyph` (unused now; glyphs rendered as emoji on Android, replaced by a gold star).
@@ -562,7 +577,8 @@ times with the city. `greetingFor(hour)`.
 The file comes from the website project so app and site say the same thing.
 
 **`services/local_store.dart`**: `LocalStore` (shared_preferences): visit count, notification asks,
-arc hint seen, daily note time, `resetHints()`. Loaded in `main`.
+arc hint seen, daily note time, `resetHints()`, yesterday check-ins (`checkIn`, `setCheckIn`),
+Ask Sitara questions (`askQuestions`, `addAskQuestion`). Loaded in `main`.
 
 **`widgets/constellation.dart`**: `Constellation`, the 12 sign patterns.
 
@@ -596,7 +612,10 @@ stack, `_afterTime` picks persona and loads the natal chart, `_finish` goes to t
 
 **`features/home/home_screen.dart`**: `HomeScreen` (loads the active person's reading, daily and natal
 chart; notification ask on scroll; edit details), `HourState`, `cityMinutesNow`, `hourStateFor`,
-`_ReadingView` (the layout in 8.3), `_GetSitara`, `_TopBar`, `_DebugBar`, `_NotifyAsk`.
+`_ReadingView` (the layout in 8.3, with `day` -1, 0 or 1), `_GetSitara`, `_TopBar` (day words), `_YesterdayCheck`,
+`_DebugBar`, `_NotifyAsk`.
+
+**`features/home/ask_sitara.dart`**: `AskSitaraTile`, the Ask Sitara door and its sheet.
 
 **`features/home/home_widgets.dart`**: `bandColor`, `SectionLabel`, `timeSpans` (violet times),
 `HourBlock`, `ChapterList`, `AreaList`, `ExpandSection`, `WhyContent`, `RemedyContent`,
@@ -673,6 +692,7 @@ API pick (P22 to P26); content philosophy (P27).
 | 1 Dec 2026 | v0.1.1 | After Grok's review: one story per day, type-only hour block, chapters, only moved areas, plain Why, wider window for unknown birth time, coming-soon follow-up question |
 | 1 Dec 2026 | v0.2.0 | Forecast-first voice ("It's the sky, not you, and it passes"), voice guide, what-the-hour-suits, when-it-gets-better look-ahead |
 | 1 Dec 2026 | | App named "Sitara" on the home screen; INTERNET permission for fonts; release APK side-loaded on Hitesh's phone; this handbook |
+| 3 Dec 2026 | next | Yesterday · Today · Tomorrow on home, yesterday check-in, Ask Sitara door, "The day" tag |
 | 3 Dec 2026 | v0.7.1 | GeoNames city search, your city in the header, Licences, grants SQL, Settings tidy |
 | 3 Dec 2026 | v0.7.0 | Friend loop (add a friend, You and Riya, Ask on WhatsApp, invite and consent, shared hours), saved profile, share card, Coming soon back on the reading |
 | 2 Dec 2026 | v0.6.0 | Faster drift, constellation on sign reveals, nudge never on first visit, tappable day arc, Daily note time and reset hints in Settings |

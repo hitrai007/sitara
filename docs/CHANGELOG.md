@@ -4,6 +4,11 @@ Versions match `app/pubspec.yaml` and annotated git tags. Details for developers
 
 ## Next build (queued)
 
+- Home: Yesterday · Today · Tomorrow at the top. Tap a word or swipe the reading sideways; the day
+  fades over slowly. Tomorrow is the full reading under "TOMORROW, FRIDAY". Yesterday asks "How did
+  yesterday go?" with Easy, Mixed or Hard (kept on the phone), past-tense theme, parts folded, no remedy.
+- Ask Sitara: a coming-soon door near the end of the reading. Your question stays on the phone and
+  a sheet says what is coming (placeholder copy).
 - Why this reading: the first tag reads "The day" instead of the internal "Line under" (Hitesh, 3 Dec 2026).
 
 ## v0.7.1 (3 Dec 2026)

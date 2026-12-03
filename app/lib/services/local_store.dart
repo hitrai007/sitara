@@ -43,6 +43,16 @@ class LocalStore {
   String? get pendingInvite => _p?.getString('pending_invite');
   set pendingInvite(String? v) => v == null ? _p?.remove('pending_invite') : _p?.setString('pending_invite', v);
 
+  /// "How did yesterday go?" answers by date (easy, mixed, hard). Kept on the phone only; later a
+  /// way to check the engine against how days actually felt.
+  String? checkIn(String date) => _p?.getString('checkin_$date');
+  void setCheckIn(String date, String v) => _p?.setString('checkin_$date', v);
+
+  /// Questions typed into the Ask Sitara door (coming soon). On the phone only (D12), as a demand
+  /// signal for when analytics exist.
+  List<String> get askQuestions => _p?.getStringList('ask_questions') ?? const [];
+  void addAskQuestion(String q) => _p?.setStringList('ask_questions', [...askQuestions, q]);
+
   /// Testing aid, hidden in Settings: show the hints again and treat the next launch as a return visit.
   Future<void> resetHints() async {
     await _p?.setBool('arc_hint_seen', false);
