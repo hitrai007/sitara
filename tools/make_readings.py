@@ -693,7 +693,7 @@ def make(natal, daily, prev, lighter_next=None, next_hour=None):
                       "lean": s2[a] > 0} for a in moved2 if a != "work"]
 
     # Why, tagged by the part of the reading each line explains.
-    why_tagged = [{"tag": "Line under", "text": f"Today's Moon sits in the part of your chart about {topic_flavour}."}]
+    why_tagged = [{"tag": "The day", "text": f"Today's Moon sits in the part of your chart about {topic_flavour}."}]
     if parts[0]["feel"] in ("Slow to get going", "Low and slow"):
         why_tagged.append({"tag": "Morning", "text": "Until later in the day the Moon is at a weak angle to your birth Moon, which slows the start."})
     if best and known:

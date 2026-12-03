@@ -2,6 +2,10 @@
 
 Versions match `app/pubspec.yaml` and annotated git tags. Details for developers: `docs/HANDBOOK.md`.
 
+## Next build (queued)
+
+- Why this reading: the first tag reads "The day" instead of the internal "Line under" (Hitesh, 3 Dec 2026).
+
 ## v0.7.1 (3 Dec 2026)
 
 - Full city search: 34,258 cities from GeoNames. Pune shows "Pune time". Old names work (Bombay,

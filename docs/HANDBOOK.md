@@ -331,7 +331,7 @@ by the city's clock (`cityMinutesNow`, `hourStateFor`). Top to bottom:
    and drops Work.
 10. **A small thing for today** (`OneRemedyV5`): one remedy, open. Planet names are tappable.
 11. **Why this reading?** (collapsed, `WhyTaggedV5`): Moon and Sun sign chips, then lines tagged with
-    what they explain (LINE UNDER, MORNING, GOOD HOUR, LEAVE EMPTY, NIGHT), then "Based on ... Edit".
+    what they explain (THE DAY, MORNING, GOOD HOUR, LEAVE EMPTY, NIGHT; tags name what the reader sees, never an internal slot), then "Based on ... Edit".
 12. Someone else's day: the "Get Sitara" invite (once per person, counted only when seen).
 13. **"See your day with someone you love"** (opens 8.4), then **Coming soon** with "Planning
     something big? Find the best day for it." (fake door). Both back on the reading in v0.7.0.
