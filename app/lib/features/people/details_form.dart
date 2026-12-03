@@ -4,6 +4,7 @@ import 'package:flutter/services.dart';
 
 import '../../core/theme.dart';
 import '../../core/time_format.dart';
+import '../../data/cities.dart';
 import '../../data/models.dart';
 import '../../state/profile.dart';
 import '../../widgets/common.dart';
@@ -68,12 +69,12 @@ class _DetailsFormState extends State<_DetailsForm> {
   late TimeOfDay _time = widget.initial?.time ?? const TimeOfDay(hour: 7, minute: 30);
   late Place? _place = widget.initial?.place;
   final _search = TextEditingController();
-  List<Place> _cities = const [];
+  List<City> _cities = const [];
 
   @override
   void initState() {
     super.initState();
-    ProfileScope.read(context).repo.cities().then((c) {
+    loadCities().then((c) {
       if (mounted) setState(() => _cities = c);
     });
   }
@@ -92,7 +93,7 @@ class _DetailsFormState extends State<_DetailsForm> {
   /// A small city search, used for "Where is Riya these days?".
   Widget _cityPicker(TextEditingController c, ValueChanged<Place> onPick) {
     final q = c.text.trim().toLowerCase();
-    final m = q.isEmpty ? const <Place>[] : _cities.where((x) => x.name.toLowerCase().contains(q)).take(5).toList();
+    final m = q.isEmpty ? const <Place>[] : searchCities(_cities, q, limit: 5, prefer: countryOf(ProfileScope.read(context).currentPlace));
     return Column(children: [
       TextField(
         controller: c,
@@ -137,7 +138,7 @@ class _DetailsFormState extends State<_DetailsForm> {
   Widget build(BuildContext context) {
     final now = DateTime.now();
     final q = _search.text.trim().toLowerCase();
-    final matches = q.isEmpty ? const <Place>[] : _cities.where((c) => c.name.toLowerCase().contains(q)).take(6).toList();
+    final matches = q.isEmpty ? const <Place>[] : searchCities(_cities, q, limit: 6, prefer: countryOf(ProfileScope.read(context).currentPlace));
     return Scaffold(
       body: SafeArea(
         child: Column(

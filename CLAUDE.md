@@ -36,6 +36,7 @@ disagree, the log wins; fix the PRD.
 | `mocks/` | Chart contract v1 mocks: 5 users, 1 to 7 Dec 2026, real Swiss Ephemeris values |
 | `mocks/readings/` | Reading mocks generated from the chart mocks by `tools/make_readings.py` |
 | `tools/api-eval/` | Accuracy kit: 53 test charts, Swiss Ephemeris baseline, compare script |
+| `tools/make_cities.py` | Builds `app/assets/content/cities.tsv` from GeoNames |
 | `tools/make_readings.py` | Templated stand-in for the rules layer plus LLM, used only to make mocks |
 | `design/` | Logo sources (Bindu on paper), mockups and usage notes |
 | `app/` | The Flutter app |
@@ -74,7 +75,7 @@ disagree, the log wins; fix the PRD.
 
 ## Running the app
 
-Current version 0.7.0 (tag `v0.7.0`), Android application id `today.sitara.app` (permanent once on
+Current version 0.7.1 (tag `v0.7.1`), Android application id `today.sitara.app` (permanent once on
 Play; matches sitara.today's assetlinks.json). Flutter (Homebrew) and Android Studio are installed on
 Hitesh's Mac (1 Dec 2026), with an emulator `Medium_Phone_API_37.0`. From `app/`: `flutter test`, `flutter run --dart-define-from-file=config/supabase.json` (config is gitignored;
 copy `config/supabase.example.json`). See `app/README.md`.

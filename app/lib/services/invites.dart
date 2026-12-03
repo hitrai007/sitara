@@ -58,7 +58,12 @@ class InviteService {
     final db = _db;
     if (db == null) return false;
     try {
-      await db.from('invites').insert({'code': code, 'inviter_name': inviterName, 'inviter_details': inviterDetails});
+      // Safe to repeat: a code that is already stored is left as it is.
+      await db.from('invites').upsert(
+        {'code': code, 'inviter_name': inviterName, 'inviter_details': inviterDetails},
+        onConflict: 'code',
+        ignoreDuplicates: true,
+      );
       return true;
     } catch (e) {
       debugPrint('Sitara: invite not stored ($e)');

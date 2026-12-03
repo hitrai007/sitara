@@ -26,6 +26,10 @@ create table if not exists public.friend_links (
   joined_at timestamptz not null default now()
 );
 
+-- Table access for signed-in users; the policies below still limit them to their own rows.
+grant select, insert, delete on public.invites to authenticated;
+grant select, delete on public.friend_links to authenticated;
+
 alter table public.invites enable row level security;
 alter table public.friend_links enable row level security;
 

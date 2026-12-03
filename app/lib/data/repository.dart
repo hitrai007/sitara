@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:flutter/services.dart';
 
+import 'cities.dart';
 import 'models.dart';
 
 /// Where the app gets charts and readings. Today: bundled mocks. Later: Supabase plus a vendor
@@ -48,18 +49,7 @@ class MockRepository implements SitaraRepository {
       Reading.fromJson(await _load('assets/mocks/readings/reading_${userId}_$date.json'), thirdPerson: thirdPerson);
 
   @override
-  Future<List<Place>> cities() async {
-    final j = await _load('assets/content/cities.json');
-    return [
-      for (final c in (j['cities'] as List).cast<Json>())
-        Place(
-          name: '${c['name']}, ${c['country']}',
-          lat: (c['lat'] as num).toDouble(),
-          lon: (c['lon'] as num).toDouble(),
-          tz: c['tz'] as String,
-        ),
-    ];
-  }
+  Future<List<Place>> cities() async => [for (final c in await loadCities()) c.place];
 
   @override
   Future<TraitBank> traits() async {

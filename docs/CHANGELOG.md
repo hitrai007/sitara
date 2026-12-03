@@ -2,6 +2,16 @@
 
 Versions match `app/pubspec.yaml` and annotated git tags. Details for developers: `docs/HANDBOOK.md`.
 
+## v0.7.1 (3 Dec 2026)
+
+- Full city search: 34,258 cities from GeoNames. Pune shows "Pune time". Old names work (Bombay,
+  Bangalore), and your home country comes first.
+- Settings: Licences (GeoNames credit). The two Coming soon rows left Settings (they are on the
+  reading), which also fixes the sheet overflowing on smaller screens.
+- "See your day with someone you love" sits above Coming soon.
+- Invites made while offline reach the server the next time you tap Ask.
+- Supabase: `0002_grants.sql` gives signed-in users access to the friend tables.
+
 ## v0.7.0 (3 Dec 2026)
 
 The friend loop, a launch feature (approved by Hitesh, 3 Dec 2026). In the app only, nothing on the

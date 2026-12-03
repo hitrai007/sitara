@@ -2,8 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../../core/theme.dart';
+import '../../data/cities.dart' show citiesCredit;
 import '../../state/profile.dart';
-import '../home/home_widgets.dart' show showFakeDoorSheet;
 import '../../core/time_format.dart';
 import '../../services/local_store.dart';
 import '../../services/invites.dart';
@@ -16,6 +16,7 @@ Future<void> showSettingsSheet(BuildContext context) {
     backgroundColor: SitaraColors.paper,
     showDragHandle: true,
     shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(28))),
+    isScrollControlled: true, // tall enough for every row; scrolls on small phones
     builder: (_) => const _SettingsSheet(),
   );
 }
@@ -27,7 +28,7 @@ class _SettingsSheet extends StatelessWidget {
   Widget build(BuildContext context) {
     final p = ProfileScope.of(context);
     return SafeArea(
-      child: Padding(
+      child: SingleChildScrollView(
         padding: const EdgeInsets.fromLTRB(24, 0, 24, 20),
         child: Column(
           mainAxisSize: MainAxisSize.min,
@@ -63,24 +64,7 @@ class _SettingsSheet extends StatelessWidget {
                   style: SitaraType.body(13, color: SitaraColors.muted)),
               onTap: p.auth.isLinked ? null : () => linkGoogleAccount(context),
             ),
-            // Coming soon lives here now, off the reading (v0.5.0).
-            ListTile(
-              contentPadding: const EdgeInsets.symmetric(horizontal: 4),
-              leading: const Icon(Icons.event_outlined, color: SitaraColors.inkSoft),
-              title: Text('When should you do the big thing?',
-                  style: SitaraType.body(16, color: SitaraColors.ink, weight: FontWeight.w500)),
-              subtitle: Text('Coming soon', style: SitaraType.body(13, color: SitaraColors.muted)),
-              onTap: () => showFakeDoorSheet(context, id: 'muhurat', title: 'When should you do the big thing?'),
-            ),
-            ListTile(
-              contentPadding: const EdgeInsets.symmetric(horizontal: 4),
-              leading: const Icon(Icons.favorite_border_rounded, color: SitaraColors.inkSoft),
-              title: Text('What will you two be like on an ordinary Tuesday?',
-                  style: SitaraType.body(16, color: SitaraColors.ink, weight: FontWeight.w500)),
-              subtitle: Text('Coming soon', style: SitaraType.body(13, color: SitaraColors.muted)),
-              onTap: () => showFakeDoorSheet(context,
-                  id: 'compatibility', title: 'What will you two be like on an ordinary Tuesday?'),
-            ),
+            // Coming soon moved back to the reading in v0.7.0, so it is not repeated here.
             // For links opened outside the Play Store (side-loaded test builds), paste the message.
             ListTile(
               contentPadding: const EdgeInsets.symmetric(horizontal: 4),
@@ -99,6 +83,14 @@ class _SettingsSheet extends StatelessWidget {
                 HapticFeedback.selectionClick();
                 p.update((p) => p.soundOn = v);
               },
+            ),
+            // Credits for open data and packages; GeoNames asks for attribution (CC BY 4.0).
+            ListTile(
+              contentPadding: const EdgeInsets.symmetric(horizontal: 4),
+              leading: const Icon(Icons.info_outline_rounded, color: SitaraColors.inkSoft),
+              title: Text('Licences', style: SitaraType.body(16, color: SitaraColors.ink, weight: FontWeight.w500)),
+              subtitle: Text(citiesCredit, style: SitaraType.body(13, color: SitaraColors.muted)),
+              onTap: () => showLicensePage(context: context, applicationName: 'Sitara'),
             ),
           ],
         ),

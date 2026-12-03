@@ -170,11 +170,10 @@ class _FriendScreenState extends State<FriendScreen> {
 Future<void> askFriend(BuildContext context, Person f, SharedDay? s) async {
   final p = ProfileScope.read(context);
   final code = f.inviteCode ?? InviteService.newCode();
-  if (f.inviteCode == null) {
-    p.update((_) => f.inviteCode = code);
-    // Your name and details go with the invite, so Riya sees your shared hours when she joins.
-    await InviteService.create(code, p.name, inviterDetails(p));
-  }
+  if (f.inviteCode == null) p.update((_) => f.inviteCode = code);
+  // Your name and details go with the invite, so the friend sees your shared hours when they join.
+  // Sent on every tap, so an invite made while offline still reaches the server later.
+  await InviteService.create(code, p.name, inviterDetails(p));
   final link = InviteService.playLink(code, p.name);
   final opener = s?.part != null
       ? 'Apparently we both have an easier ${s!.part} today \u{1F604}'

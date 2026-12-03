@@ -390,7 +390,7 @@ class _ReadingView extends StatelessWidget {
                     ),
                   )
                 else
-                  Text('No clear sunrise in ${daily.city.name} today, so no hours to pick. Go by how you feel.',
+                  Text('No clear sunrise in ${cityLabel(p, daily)} today, so no hours to pick. Go by how you feel.',
                       style: SitaraType.body(15, color: SitaraColors.muted)),
                 if (v5 != null && v5.parts.isNotEmpty) ...[
                   const SizedBox(height: 44),
@@ -520,6 +520,14 @@ class _GetSitaraState extends State<_GetSitara> {
   }
 }
 
+/// The city the reader picked ("Pune time"), not the mock's city. The mock's times are in its own
+/// zone, so the picked name is used only when the zone matches; otherwise the mock city stays.
+String cityLabel(ProfileController p, DailyContext daily) {
+  final place = p.activePerson?.currentPlace ?? (p.activePerson == null ? p.currentPlace : null);
+  if (place == null || place.tz != daily.city.tz) return daily.city.name;
+  return place.name.split(', ').first;
+}
+
 class _TopBar extends StatelessWidget {
   const _TopBar({required this.daily});
   final DailyContext daily;
@@ -532,7 +540,7 @@ class _TopBar extends StatelessWidget {
         children: [
           Expanded(
             child: Text(
-              '${formatContractDate(daily.date)}  ·  ${daily.city.name} time',
+              '${formatContractDate(daily.date)}  ·  ${cityLabel(ProfileScope.of(context), daily)} time',
               style: SitaraType.body(13, color: SitaraColors.muted),
             ),
           ),
@@ -724,7 +732,7 @@ Future<void> showDayArcSheet(BuildContext context,
           Text('The dot shows where you are in the day, from sunrise to night.',
               style: SitaraType.body(14, color: SitaraColors.muted)),
           const SizedBox(height: 20),
-          row('Now', now, '${daily.city.name} time', accent: false),
+          row('Now', now, '${cityLabel(ProfileScope.read(context), daily)} time', accent: false),
           if (best != null)
             row(
               state == HourState.after ? 'Good hour, earlier' : (state == HourState.during ? 'Good hour, now' : 'Good hour'),

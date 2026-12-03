@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
@@ -18,6 +19,11 @@ Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await Glossary.load();
   await LocalStore.load();
+  LicenseRegistry.addLicense(() async* {
+    yield const LicenseEntryWithLineBreaks(['GeoNames'],
+        'City names, coordinates and time zones from GeoNames (https://www.geonames.org), '
+        'licensed under Creative Commons Attribution 4.0 (https://creativecommons.org/licenses/by/4.0/).');
+  });
   // An invite that came with a Play Store install is kept until the new user answers it.
   if (LocalStore.instance.visits <= 1 && LocalStore.instance.pendingInvite == null) {
     final r = await InviteService.readInstallReferrer();

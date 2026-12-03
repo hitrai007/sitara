@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../../core/theme.dart';
+import '../../data/cities.dart';
 import '../../data/models.dart';
 import '../../state/profile.dart';
 import '../../widgets/common.dart';
@@ -248,7 +249,7 @@ class PlaceStep extends StatefulWidget {
 
 class _PlaceStepState extends State<PlaceStep> {
   final _search = TextEditingController();
-  List<Place> _all = const [];
+  List<City> _all = const [];
   Place? _selected;
 
   @override
@@ -256,7 +257,7 @@ class _PlaceStepState extends State<PlaceStep> {
     super.initState();
     final p = ProfileScope.read(context);
     _selected = widget.isBirth ? p.birthPlace : p.currentPlace;
-    p.repo.cities().then((c) {
+    loadCities().then((c) {
       if (mounted) setState(() => _all = c);
     });
   }
@@ -269,8 +270,9 @@ class _PlaceStepState extends State<PlaceStep> {
 
   List<Place> get _matches {
     final q = _search.text.trim().toLowerCase();
-    if (q.isEmpty) return _all.take(8).toList();
-    return _all.where((c) => c.name.toLowerCase().contains(q)).take(12).toList();
+    // Empty search shows only the current pick: no list of the world's biggest cities.
+    if (q.isEmpty) return [if (_selected != null && _selected!.name != ProfileScope.read(context).birthPlace?.name) _selected!];
+    return searchCities(_all, q, prefer: countryOf(ProfileScope.read(context).birthPlace));
   }
 
   void _choose(Place place) {
