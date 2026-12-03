@@ -2,6 +2,32 @@
 
 Versions match `app/pubspec.yaml` and annotated git tags. Details for developers: `docs/HANDBOOK.md`.
 
+## v0.7.0 (3 Dec 2026)
+
+The friend loop, a launch feature (approved by Hitesh, 3 Dec 2026). In the app only, nothing on the
+website.
+
+- Your profile and the people you add are now saved on the phone. Relaunching opens straight to home.
+- "Add a friend": name and birthday are enough. Time of birth starts as unknown with the nudge "Don't
+  know it? Ask Riya, or skip for now." Place of birth is optional. "Where is Riya these days?"
+  defaults to your city.
+- "You and Riya": how you two feel together from your Moon signs (warm or neutral only), both Moon
+  signs (shown as "likely" when the time is unknown), and what you share today. Without Riya's time
+  it says which part of the day is easier for you both; with it, the exact hour. Only parts and hours
+  still ahead are shown.
+- "Ask Riya" opens WhatsApp with a message you can edit. Nothing is sent on its own. The link goes
+  to the Play Store and carries the invite through install.
+- The friend who installs from the link sees "Hitesh added you" on the intro, and after onboarding
+  is asked once: "Share your easy hours with Hitesh?" On yes, each of you appears in the other's list
+  as joined. Remove anyone with one tap; that also removes the link from the server.
+- Home: "Shared hours today: Riya 6:10pm" under the day's theme, when something shared is left.
+- Share today's headline as a 9:16 card for WhatsApp Status and Stories (own day only).
+- Coming soon is back on the reading, in simpler words: "Planning something big? Find the best day
+  for it." and "See your day with someone you love", which opens the people sheet.
+- Settings: "Got an invite link?" for pasting a link by hand.
+- The day arc sheet no longer repeats the same line for today and tomorrow.
+- Paid fake door on "You and Riya": "How you two really are together" (no price, D3).
+
 ## v0.6.0 (2 Dec 2026)
 
 From Hitesh's v0.5.0 review.

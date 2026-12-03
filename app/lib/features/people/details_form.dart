@@ -11,7 +11,8 @@ import '../../widgets/common.dart';
 /// Birth details, as entered in one short form. Used to edit your own details and to add someone
 /// else. No reveals here: this is the quick path.
 class BirthDetails {
-  BirthDetails({required this.name, required this.dob, required this.timeKnown, this.time, this.place});
+  BirthDetails({required this.name, required this.dob, required this.timeKnown, this.time, this.place, this.currentPlace});
+  final Place? currentPlace; // friend mode: "Where is Riya these days?" (null means same as you)
   final String name;
   final DateTime dob;
   final bool timeKnown;
@@ -27,9 +28,12 @@ Future<BirthDetails?> openDetailsForm(
   bool askName = false,
   bool showConsent = false,
   String saveLabel = 'Save',
+  bool friendMode = false,
 }) {
   return Navigator.of(context).push<BirthDetails>(calmRoute(
-    _DetailsForm(title: title, initial: initial, askName: askName, showConsent: showConsent, saveLabel: saveLabel),
+    _DetailsForm(
+        title: title, initial: initial, askName: askName, showConsent: showConsent, saveLabel: saveLabel,
+        friendMode: friendMode),
     duration: SitaraMotion.calm,
   ));
 }
@@ -41,7 +45,9 @@ class _DetailsForm extends StatefulWidget {
     required this.askName,
     required this.showConsent,
     required this.saveLabel,
+    this.friendMode = false,
   });
+  final bool friendMode; // adding someone you know: time and birthplace optional, plus where they are now
   final String title;
   final BirthDetails? initial;
   final bool askName;
@@ -55,7 +61,10 @@ class _DetailsForm extends StatefulWidget {
 class _DetailsFormState extends State<_DetailsForm> {
   late final _name = TextEditingController(text: widget.initial?.name ?? '');
   late DateTime _dob = widget.initial?.dob ?? DateTime(1995, 1, 15);
-  late bool _timeKnown = widget.initial?.timeKnown ?? true;
+  late bool _timeKnown = widget.initial?.timeKnown ?? !widget.friendMode;
+  late Place? _now = widget.initial?.currentPlace;
+  final _nowSearch = TextEditingController();
+  String get _who => _name.text.trim().isEmpty ? 'them' : _name.text.trim();
   late TimeOfDay _time = widget.initial?.time ?? const TimeOfDay(hour: 7, minute: 30);
   late Place? _place = widget.initial?.place;
   final _search = TextEditingController();
@@ -73,10 +82,43 @@ class _DetailsFormState extends State<_DetailsForm> {
   void dispose() {
     _name.dispose();
     _search.dispose();
+    _nowSearch.dispose();
     super.dispose();
   }
 
-  bool get _valid => (!widget.askName || _name.text.trim().isNotEmpty) && _place != null;
+  bool get _valid =>
+      (!widget.askName || _name.text.trim().isNotEmpty) && (widget.friendMode || _place != null);
+
+  /// A small city search, used for "Where is Riya these days?".
+  Widget _cityPicker(TextEditingController c, ValueChanged<Place> onPick) {
+    final q = c.text.trim().toLowerCase();
+    final m = q.isEmpty ? const <Place>[] : _cities.where((x) => x.name.toLowerCase().contains(q)).take(5).toList();
+    return Column(children: [
+      TextField(
+        controller: c,
+        onChanged: (_) => setState(() {}),
+        style: SitaraType.body(16, color: SitaraColors.ink),
+        decoration: InputDecoration(
+          prefixIcon: const Icon(Icons.search_rounded, color: SitaraColors.muted),
+          hintText: 'Search a city',
+          hintStyle: SitaraType.body(16, color: SitaraColors.muted),
+          filled: true,
+          fillColor: SitaraColors.paperDeep.withValues(alpha: 0.6),
+          border: OutlineInputBorder(borderRadius: BorderRadius.circular(16), borderSide: BorderSide.none),
+        ),
+      ),
+      for (final x in m)
+        ListTile(
+          contentPadding: const EdgeInsets.symmetric(horizontal: 4),
+          title: Text(x.name, style: SitaraType.body(15, color: SitaraColors.ink)),
+          onTap: () {
+            FocusScope.of(context).unfocus();
+            c.clear();
+            onPick(x);
+          },
+        ),
+    ]);
+  }
 
   Widget _label(String t) => Padding(
         padding: const EdgeInsets.only(top: 28, bottom: 10),
@@ -147,6 +189,9 @@ class _DetailsFormState extends State<_DetailsForm> {
                       initialDateTime: DateTime(2000, 1, 1, _time.hour, _time.minute),
                       onDateTimeChanged: (d) => setState(() => _time = TimeOfDay(hour: d.hour, minute: d.minute)),
                     ))
+                  else if (widget.friendMode)
+                    // Field-level nudge (v0.7.0): never opens WhatsApp by itself.
+                    Text("Don't know it? Ask $_who, or skip for now.", style: SitaraType.body(15))
                   else
                     Text('Not known. The reading uses a wider window.', style: SitaraType.body(15)),
                   Align(
@@ -157,7 +202,7 @@ class _DetailsFormState extends State<_DetailsForm> {
                       onPressed: () => setState(() => _timeKnown = !_timeKnown),
                     ),
                   ),
-                  _label('Place of birth'),
+                  _label(widget.friendMode ? 'Place of birth (if you know it)' : 'Place of birth'),
                   if (_place != null)
                     Row(
                       children: [
@@ -193,6 +238,26 @@ class _DetailsFormState extends State<_DetailsForm> {
                         },
                       ),
                   ],
+                  if (widget.friendMode) ...[
+                    _label('Where is $_who these days?'),
+                    if (_now == null && _nowSearch.text.isEmpty)
+                      Row(children: [
+                        Expanded(
+                          child: Text(
+                            'Same city as you${ProfileScope.read(context).currentPlace == null ? '' : ', ${ProfileScope.read(context).currentPlace!.name.split(', ').first}'}',
+                            style: SitaraType.body(16, color: SitaraColors.ink),
+                          ),
+                        ),
+                        QuietButton(label: 'Change', onPressed: () => setState(() => _nowSearch.text = ' ')),
+                      ])
+                    else if (_now != null)
+                      Row(children: [
+                        Expanded(child: Text(_now!.name, style: SitaraType.body(16, color: SitaraColors.ink))),
+                        QuietButton(label: 'Change', onPressed: () => setState(() => _now = null)),
+                      ])
+                    else
+                      _cityPicker(_nowSearch, (x) => setState(() => _now = x)),
+                  ],
                   if (widget.showConsent) ...[
                     const SizedBox(height: 24),
                     // DPDP: adding someone else's birth details needs their say-so.
@@ -218,6 +283,7 @@ class _DetailsFormState extends State<_DetailsForm> {
                           timeKnown: _timeKnown,
                           time: _timeKnown ? _time : null,
                           place: _place,
+                          currentPlace: _now,
                         ))
                     : null,
               ),

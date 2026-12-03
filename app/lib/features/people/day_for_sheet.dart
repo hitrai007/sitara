@@ -7,6 +7,8 @@ import '../../state/profile.dart';
 import '../../widgets/common.dart';
 import '../settings/settings_sheet.dart';
 import 'details_form.dart';
+import 'friend_screen.dart';
+import '../../services/invites.dart';
 
 /// "This day is for": tap the name on home to see your own day or someone else's.
 /// Rows: you, people you added, and "Someone else".
@@ -29,10 +31,11 @@ class _DayForSheet extends StatelessWidget {
     final p = ProfileScope.read(context);
     final details = await openDetailsForm(
       context,
-      title: 'Add someone',
+      title: 'Add a friend',
       askName: true,
       showConsent: true,
-      saveLabel: 'Show their day',
+      saveLabel: 'See you two',
+      friendMode: true,
     );
     if (details == null) return;
     final person = Person(
@@ -43,13 +46,13 @@ class _DayForSheet extends StatelessWidget {
       birthTime: details.time,
       birthPlace: details.place,
       personaId: _distinctPersona(p, details),
+      currentPlace: details.currentPlace,
     );
-    p.update((p) {
-      p.people.add(person);
-      p.activePersonId = person.id;
-    });
+    p.update((p) => p.people.add(person));
     if (!context.mounted) return;
     Navigator.of(context).pop();
+    // Straight to "You and Riya" (v0.7.0).
+    Navigator.of(host).push(calmRoute(FriendScreen(personId: person.id), duration: SitaraMotion.calm));
     // P4: after adding a second person, offer once to protect these readings with an account.
     if (p.people.length >= 2 && !p.protectPromptShown && !p.auth.isLinked) {
       p.update((p) => p.protectPromptShown = true);
@@ -62,6 +65,14 @@ class _DayForSheet extends StatelessWidget {
     final p = ProfileScope.of(context);
     // Tap a row to switch the day; "Edit" on the right changes that person's details (2 Dec 2026).
     Widget row(String title, String? subtitle, bool selected, VoidCallback onTap, Person? person) => ListTile(
+          leading: person == null
+              ? null
+              : CircleAvatar(
+                  radius: 16,
+                  backgroundColor: person.joined ? SitaraColors.dusk : SitaraColors.paperDeep,
+                  child: Text(person.name.isEmpty ? '?' : person.name[0].toUpperCase(),
+                      style: SitaraType.body(14, color: person.joined ? SitaraColors.paper : SitaraColors.inkSoft)),
+                ),
           contentPadding: const EdgeInsets.symmetric(horizontal: 4),
           title: Row(
             children: [
@@ -75,14 +86,30 @@ class _DayForSheet extends StatelessWidget {
             ],
           ),
           subtitle: subtitle == null ? null : Text(subtitle, style: SitaraType.body(13, color: SitaraColors.muted)),
-          trailing: QuietButton(
-            label: 'Edit',
-            color: SitaraColors.dusk,
-            onPressed: () {
-              Navigator.of(context).pop();
-              editDetailsFor(host, person);
-            },
-          ),
+          trailing: Row(mainAxisSize: MainAxisSize.min, children: [
+            QuietButton(
+              label: 'Edit',
+              color: SitaraColors.dusk,
+              onPressed: () {
+                Navigator.of(context).pop();
+                editDetailsFor(host, person);
+              },
+            ),
+            if (person != null)
+              IconButton(
+                tooltip: 'Remove ${person.name}',
+                icon: const Icon(Icons.close_rounded, size: 18, color: SitaraColors.muted),
+                onPressed: () {
+                  HapticFeedback.selectionClick();
+                  final code = person.inviteCode;
+                  p.update((p) {
+                    p.people.removeWhere((x) => x.id == person.id);
+                    if (p.activePersonId == person.id) p.activePersonId = null;
+                  });
+                  if (code != null) InviteService.forget(code);
+                },
+              ),
+          ]),
           onTap: () {
             HapticFeedback.selectionClick();
             onTap();
@@ -99,6 +126,12 @@ class _DayForSheet extends StatelessWidget {
               padding: const EdgeInsets.only(left: 4, bottom: 8),
               child: Text('This day is for', style: SitaraType.display(24)),
             ),
+            if (p.people.isNotEmpty)
+              Padding(
+                padding: const EdgeInsets.only(left: 4, bottom: 4),
+                child: Text('Tap a friend to see you two. Edit or remove anytime.',
+                    style: SitaraType.body(13, color: SitaraColors.muted)),
+              ),
             row(p.name.isEmpty ? 'You' : p.name, 'You', p.activePersonId == null, () {
               p.update((p) {
                 p.activePersonId = null;
@@ -107,18 +140,16 @@ class _DayForSheet extends StatelessWidget {
               Navigator.of(context).pop();
             }, null),
             for (final person in p.people)
-              row(person.name, null, p.activePersonId == person.id, () {
-                p.update((p) {
-                  p.activePersonId = person.id;
-                  p.getSitaraVisibleNow = null;
-                });
+              row(person.name, person.joined ? 'Joined' : 'Added by you, only on this phone',
+                  p.activePersonId == person.id, () {
                 Navigator.of(context).pop();
+                Navigator.of(host).push(calmRoute(FriendScreen(personId: person.id), duration: SitaraMotion.calm));
               }, person),
             const Divider(height: 24, color: SitaraColors.paperDeep),
             ListTile(
               contentPadding: const EdgeInsets.symmetric(horizontal: 4),
               leading: const Icon(Icons.add_rounded, color: SitaraColors.dusk),
-              title: Text('Someone else', style: SitaraType.body(17, color: SitaraColors.dusk, weight: FontWeight.w500)),
+              title: Text('Add a friend', style: SitaraType.body(17, color: SitaraColors.dusk, weight: FontWeight.w500)),
               onTap: () => _add(context),
             ),
           ],

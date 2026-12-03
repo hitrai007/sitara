@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:shared_preferences/shared_preferences.dart';
 
 /// Small flags kept on the phone between launches (v0.6.0). Not the profile itself, which is
@@ -27,6 +29,19 @@ class LocalStore {
   /// Daily note time in minutes after midnight (default 7am). Stored only; nothing is scheduled yet.
   int get dailyNoteMinutes => _p?.getInt('daily_note_minutes') ?? 7 * 60;
   set dailyNoteMinutes(int v) => _p?.setInt('daily_note_minutes', v);
+
+  Map<String, dynamic>? loadProfile() {
+    final s = _p?.getString('profile');
+    return s == null ? null : jsonDecode(s) as Map<String, dynamic>;
+  }
+
+  void saveProfile(Map<String, dynamic> j) => _p?.setString('profile', jsonEncode(j));
+
+  Future<void> clearProfile() async => _p?.remove('profile');
+
+  /// An invite that arrived with this install (Play Install Referrer or test link), until used.
+  String? get pendingInvite => _p?.getString('pending_invite');
+  set pendingInvite(String? v) => v == null ? _p?.remove('pending_invite') : _p?.setString('pending_invite', v);
 
   /// Testing aid, hidden in Settings: show the hints again and treat the next launch as a return visit.
   Future<void> resetHints() async {

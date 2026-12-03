@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../data/models.dart';
 import '../data/repository.dart';
 import '../services/auth.dart';
+import '../services/local_store.dart';
 
 enum BirthTimeMode { exact, range, unknown }
 
@@ -34,8 +35,14 @@ class Person {
     this.birthTime,
     this.birthPlace,
     required this.personaId,
+    this.currentPlace,
+    this.joined = false,
+    this.inviteCode,
   });
   final String id;
+  Place? currentPlace; // "Where is Riya these days?", defaults to your city
+  bool joined; // false: added by you, details on this phone only. true: they joined from your link.
+  String? inviteCode; // set once you send them a link
   String name;
   DateTime dob;
   BirthTimeMode timeMode;
@@ -43,6 +50,32 @@ class Person {
   Place? birthPlace;
   String personaId; // mock wiring; a real chart id later
   bool timeKnown() => timeMode != BirthTimeMode.unknown;
+
+  Json toJson() => {
+        'id': id,
+        'name': name,
+        'dob': dob.toIso8601String(),
+        'timeMode': timeMode.name,
+        'time': birthTime == null ? null : birthTime!.hour * 60 + birthTime!.minute,
+        'birthPlace': birthPlace?.toJson(),
+        'currentPlace': currentPlace?.toJson(),
+        'personaId': personaId,
+        'joined': joined,
+        'inviteCode': inviteCode,
+      };
+
+  static Person fromJson(Json j) => Person(
+        id: j['id'] as String,
+        name: j['name'] as String,
+        dob: DateTime.parse(j['dob'] as String),
+        timeMode: BirthTimeMode.values.byName(j['timeMode'] as String? ?? 'unknown'),
+        birthTime: j['time'] == null ? null : TimeOfDay(hour: (j['time'] as int) ~/ 60, minute: (j['time'] as int) % 60),
+        birthPlace: j['birthPlace'] == null ? null : Place.fromJson(j['birthPlace'] as Json),
+        currentPlace: j['currentPlace'] == null ? null : Place.fromJson(j['currentPlace'] as Json),
+        personaId: j['personaId'] as String,
+        joined: j['joined'] as bool? ?? false,
+        inviteCode: j['inviteCode'] as String?,
+      );
 }
 
 /// Everything onboarding collects. Lives in memory for the mock build; nothing leaves the device.
@@ -103,6 +136,54 @@ class ProfileController extends ChangeNotifier {
   void update(void Function(ProfileController p) change) {
     change(this);
     notifyListeners();
+    save();
+  }
+
+  /// The profile and friends are kept on this phone (v0.7.0), so the app opens straight to the day
+  /// and a friend's join can land on a later launch. Nothing here is sent anywhere.
+  void save() {
+    if (!onboarded) return;
+    LocalStore.instance.saveProfile({
+      'name': name,
+      'dob': dob?.toIso8601String(),
+      'timeMode': timeMode.name,
+      'time': birthTime == null ? null : birthTime!.hour * 60 + birthTime!.minute,
+      'birthPlace': birthPlace?.toJson(),
+      'currentPlace': currentPlace?.toJson(),
+      'moonSign': moonSign,
+      'personaId': personaId,
+      'notificationsAccepted': notificationsAccepted,
+      'soundOn': soundOn,
+      'people': [for (final x in people) x.toJson()],
+      'getSitaraShown': getSitaraShown.toList(),
+    });
+  }
+
+  /// Restore a saved profile. Returns true when there was one.
+  bool restore() {
+    final j = LocalStore.instance.loadProfile();
+    if (j == null) return false;
+    try {
+      name = j['name'] as String? ?? '';
+      dob = j['dob'] == null ? null : DateTime.parse(j['dob'] as String);
+      timeMode = BirthTimeMode.values.byName(j['timeMode'] as String? ?? 'exact');
+      final t = j['time'] as int?;
+      birthTime = t == null ? null : TimeOfDay(hour: t ~/ 60, minute: t % 60);
+      birthPlace = j['birthPlace'] == null ? null : Place.fromJson(j['birthPlace'] as Json);
+      currentPlace = j['currentPlace'] == null ? null : Place.fromJson(j['currentPlace'] as Json);
+      moonSign = j['moonSign'] as String?;
+      personaId = j['personaId'] as String?;
+      notificationsAccepted = j['notificationsAccepted'] as bool?;
+      soundOn = j['soundOn'] as bool? ?? false;
+      people
+        ..clear()
+        ..addAll([for (final x in (j['people'] as List? ?? const []).cast<Json>()) Person.fromJson(x)]);
+      getSitaraShown.addAll(((j['getSitaraShown'] as List?) ?? const []).cast<String>());
+      onboarded = true;
+      return true;
+    } catch (_) {
+      return false;
+    }
   }
 
   bool get timeKnown => timeMode != BirthTimeMode.unknown;

@@ -3,7 +3,15 @@ import 'package:flutter/material.dart';
 import '../../core/theme.dart';
 import '../../state/profile.dart';
 import '../../widgets/common.dart';
+import '../../services/invites.dart';
+import '../../services/local_store.dart';
 import '../../widgets/starfield.dart';
+
+/// The name on an invite this install arrived with (v0.7.0 friend loop).
+String? _inviter() {
+  final r = LocalStore.instance.pendingInvite;
+  return r == null ? null : InviteService.parse(r)?.from;
+}
 
 class IntroStep extends StatelessWidget {
   const IntroStep({super.key, required this.onBegin});
@@ -24,6 +32,13 @@ class IntroStep extends StatelessWidget {
                 // looks like the user's name (Hitesh, 2 Dec 2026).
                 FadeRise(child: Image.asset('assets/brand/wordmark.png', height: 30, semanticLabel: 'Sitara')),
                 const Spacer(flex: 3),
+                if (_inviter() != null) ...[
+                  FadeRise(
+                    delay: const Duration(milliseconds: 150),
+                    child: Text('${_inviter()} added you', style: SitaraType.body(15, color: SitaraColors.dusk)),
+                  ),
+                  const SizedBox(height: 10),
+                ],
                 FadeRise(
                   delay: const Duration(milliseconds: 300),
                   child: Text('How is your day?', style: SitaraType.display(44)),

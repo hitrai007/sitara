@@ -86,8 +86,15 @@ One screen, one gesture.
   Easy, free remedies (mantra, water, colour), each with a short explanation, in a gentle,
   story-like voice (D25). Deeper content review pending with Hitesh. Variation comes from the engine with a
   reason, never from the AI (D36, D37). Past remedies are referred to conversationally (D26).
-- **Coming soon** at the bottom: "When should you do the big thing?" and "What will you two be like
-  on an ordinary Tuesday?", each asking one question before "Launching soon" (D3). No prices.
+- **Coming soon** at the bottom: "Planning something big? Find the best day for it." (fake door, D3,
+  no price) and "See your day with someone you love", which opens the people sheet.
+- **Friends (D62, launch feature, in the app only):** add a friend with what you know; "You and
+  Riya" shows how you feel together (Moon signs, warm or neutral), both Moon signs and the part of
+  today you both find easier. Their birth time unlocks the exact shared hour. "Ask Riya" opens
+  WhatsApp with an editable message and a Play Store link; the friend is asked once, after
+  onboarding, to share their easy hours, and both then appear as joined. Home shows "Shared hours
+  today". Share today's headline as a 9:16 card. Never: contacts upload, "friend is having a bad
+  day", percentages, streaks, invite-to-unlock.
 
 ## 4. Readings and tone
 
@@ -153,9 +160,8 @@ vendor accuracy test (must happen before public launch).
 
 ## 10. What the current build covers
 
-v0.5.0 (2 Dec 2026): redesigned daily reading (time-aware, day in parts), slow motion theme, Supabase
-anonymous accounts, Bindu logo and wordmark, onboarding, reveal, home with time-of-opening states, the people sheet, edit
-details, remedies with glossary explainers, and coming soon, all driven by mocks. Android app id
-`today.sitara.app`. No backend; the only network use is font loading and "Read more" pages. Account,
-notifications, fake doors and the notification ask are UI only (stubs). Nothing is saved between
-launches yet. Developer detail: `docs/HANDBOOK.md`.
+v0.7.0 (3 Dec 2026): everything in v0.5.0 and v0.6.0 plus the friend loop (D62), the share card and
+a saved profile (kept on the phone between launches). Readings, remedies and pair lines are still
+driven by mocks. Supabase holds anonymous accounts and invites only; details a user adds about a
+friend never leave the phone. Notifications and fake doors are still UI only. Android app id
+`today.sitara.app`. Developer detail: `docs/HANDBOOK.md`.

@@ -6,8 +6,10 @@ import 'package:flutter/services.dart';
 import 'content/planets.dart';
 import 'core/theme.dart';
 import 'data/repository.dart';
+import 'features/home/home_screen.dart';
 import 'features/onboarding/onboarding_flow.dart';
 import 'services/auth.dart';
+import 'services/invites.dart';
 import 'services/local_store.dart';
 import 'state/profile.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
@@ -16,6 +18,11 @@ Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await Glossary.load();
   await LocalStore.load();
+  // An invite that came with a Play Store install is kept until the new user answers it.
+  if (LocalStore.instance.visits <= 1 && LocalStore.instance.pendingInvite == null) {
+    final r = await InviteService.readInstallReferrer();
+    if (r != null) LocalStore.instance.pendingInvite = r;
+  }
   SystemChrome.setSystemUIOverlayStyle(const SystemUiOverlayStyle(
     statusBarColor: Colors.transparent,
     statusBarIconBrightness: Brightness.dark,
@@ -52,7 +59,8 @@ class SitaraApp extends StatelessWidget {
         title: 'Sitara',
         debugShowCheckedModeBanner: false,
         theme: buildSitaraTheme(),
-        home: const OnboardingFlow(),
+        // A saved profile opens straight to the day (v0.7.0).
+        home: controller.restore() ? const HomeScreen() : const OnboardingFlow(),
       ),
     );
   }

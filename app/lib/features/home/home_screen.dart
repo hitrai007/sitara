@@ -16,6 +16,10 @@ import '../people/details_form.dart';
 import '../settings/settings_sheet.dart';
 import 'home_widgets.dart';
 import 'reading_v5.dart';
+import 'share_card.dart';
+import '../people/friend_screen.dart';
+import '../../services/invites.dart';
+import '../people/invite_consent.dart';
 import '../../services/local_store.dart';
 import '../../widgets/starfield.dart';
 
@@ -43,6 +47,42 @@ class _HomeScreenState extends State<HomeScreen> {
   void initState() {
     super.initState();
     _scroll.addListener(_maybeAskForNotifications);
+    WidgetsBinding.instance.addPostFrameCallback((_) => _friendLoop());
+  }
+
+  /// v0.7.0 friend loop, on opening the day:
+  /// 1. Arrived from someone's link: ask once whether to share easy hours with them.
+  /// 2. Someone joined from your link: their real details replace the ones you typed.
+  Future<void> _friendLoop() async {
+    final p = ProfileScope.read(context);
+    final store = LocalStore.instance;
+    final pending = store.pendingInvite;
+    if (pending != null) {
+      final inv = InviteService.parse(pending);
+      if (inv != null) await showInviteConsent(context, inv.code, inv.from);
+      store.pendingInvite = null;
+    }
+    final links = await InviteService.joined();
+    if (!mounted || links.isEmpty) return;
+    final newly = <String>[];
+    p.update((p) {
+      for (final l in links) {
+        final f = p.people.where((x) => x.inviteCode == l['code']).firstOrNull;
+        if (f == null || f.joined) continue;
+        applyDetails(f, l['invitee_name'] as String, (l['invitee_details'] as Map).cast<String, dynamic>());
+        f.joined = true;
+        newly.add(f.name);
+      }
+    });
+    if (newly.isNotEmpty && mounted) {
+      // A soft note in place of a push until notifications exist.
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+        behavior: SnackBarBehavior.floating,
+        backgroundColor: SitaraColors.ink,
+        content: Text('${newly.join(' and ')} joined. Your shared hours are sharper now.',
+            style: SitaraType.body(14, color: SitaraColors.paper)),
+      ));
+    }
   }
 
   @override
@@ -296,19 +336,30 @@ class _ReadingView extends StatelessWidget {
                 const SizedBox(height: 26),
                 // The name, no time of day. Tap to see someone else's day.
                 FadeRise(
-                  child: GestureDetector(
-                    onTap: () => showDayForSheet(context),
-                    behavior: HitTestBehavior.opaque,
-                    child: Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Text(person == null ? (name.isEmpty ? 'Your day' : name) : '$name\'s day',
-                            style: SitaraType.body(15, color: SitaraColors.muted)),
-                        const SizedBox(width: 4),
-                        const Icon(Icons.expand_more_rounded, size: 18, color: SitaraColors.muted),
-                      ],
+                  child: Row(children: [
+                    GestureDetector(
+                      onTap: () => showDayForSheet(context),
+                      behavior: HitTestBehavior.opaque,
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Text(person == null ? (name.isEmpty ? 'Your day' : name) : '$name\'s day',
+                              style: SitaraType.body(15, color: SitaraColors.muted)),
+                          const SizedBox(width: 4),
+                          const Icon(Icons.expand_more_rounded, size: 18, color: SitaraColors.muted),
+                        ],
+                      ),
                     ),
-                  ),
+                    const Spacer(),
+                    // Share today's headline as a Status card. Your own day only.
+                    if (person == null)
+                      IconButton(
+                        tooltip: 'Share today',
+                        visualDensity: VisualDensity.compact,
+                        onPressed: () => showShareCard(context, headline),
+                        icon: const Icon(Icons.ios_share_rounded, size: 20, color: SitaraColors.muted),
+                      ),
+                  ]),
                 ),
                 const SizedBox(height: 12),
                 FadeRise(
@@ -321,6 +372,10 @@ class _ReadingView extends StatelessWidget {
                   child: Text.rich(
                       TextSpan(children: timeSpans(under, SitaraType.body(16, color: SitaraColors.inkSoft)))),
                 ),
+                if (person == null && p.people.isNotEmpty) ...[
+                  const SizedBox(height: 12),
+                  SharedHoursLine(profile: p),
+                ],
                 const SizedBox(height: 34),
                 if (daily.hasWindows)
                   FadeRise(
@@ -364,6 +419,24 @@ class _ReadingView extends StatelessWidget {
                   ),
                 ),
                 if (person != null) _GetSitara(key: ValueKey(person.id), person: person, profile: p),
+                const SizedBox(height: 40),
+                // Coming soon, back in the feed with simpler words (v0.7.0). The pair one lives on
+                // each friend's screen.
+                const SectionLabel('Coming soon'),
+                const SizedBox(height: 12),
+                FakeDoorTile(
+                  id: 'muhurat',
+                  title: 'Planning something big?',
+                  subtitle: 'Find the best day for it.',
+                  onTap: onFakeDoor,
+                ),
+                const SizedBox(height: 10),
+                FakeDoorTile(
+                  id: 'pair_entry',
+                  title: 'See your day with someone you love',
+                  subtitle: 'Add a partner, family or a friend and see the hours you share.',
+                  onTap: (id, title) => showDayForSheet(context),
+                ),
                 const SizedBox(height: 56),
                 Center(
                   child: Opacity(
@@ -659,9 +732,59 @@ Future<void> showDayArcSheet(BuildContext context,
               formatSpan(best.window.start, best.window.end),
               best.text,
             ),
-          if (tomorrow != null) row('Tomorrow', formatSpan(tomorrow.window.start, tomorrow.window.end), tomorrow.text),
+          // Never the same line twice: if tomorrow's hour suits the same thing, say so briefly.
+          if (tomorrow != null)
+            row('Tomorrow', formatSpan(tomorrow.window.start, tomorrow.window.end),
+                best != null && tomorrow.text == best.text ? 'Good for the same kind of thing.' : tomorrow.text),
         ]),
       ),
     ),
   );
+}
+
+/// "Shared hours today: Riya 6:10pm · Mom easier evening" (v0.7.0). Exact hours only for friends
+/// whose birth time Sitara knows; the rest stay broad.
+class SharedHoursLine extends StatefulWidget {
+  const SharedHoursLine({super.key, required this.profile});
+  final ProfileController profile;
+
+  @override
+  State<SharedHoursLine> createState() => _SharedHoursLineState();
+}
+
+class _SharedHoursLineState extends State<SharedHoursLine> {
+  late Future<List<String>> _items = _load();
+  int _count = 0;
+
+  Future<List<String>> _load() async {
+    final out = <String>[];
+    for (final f in widget.profile.people.take(4)) {
+      final s = await sharedDayFor(widget.profile, f);
+      if (s == null || (s.hour == null && s.part == null)) continue; // nothing shared left today
+      out.add(s.hour != null ? '${f.name} ${LocalClock.fromIso(s.hour!).format()}' : '${f.name}, ${s.part}');
+    }
+    return out;
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    if (_count != widget.profile.people.length) {
+      _count = widget.profile.people.length;
+      _items = _load();
+    }
+    return FutureBuilder<List<String>>(
+      future: _items,
+      builder: (context, snap) {
+        final items = snap.data ?? const [];
+        if (items.isEmpty) return const SizedBox.shrink();
+        return GestureDetector(
+          onTap: () => showDayForSheet(context),
+          child: Text.rich(TextSpan(children: [
+            TextSpan(text: 'Shared hours today: ', style: SitaraType.body(13.5, color: SitaraColors.muted)),
+            ...timeSpans(items.join('  \u00B7  '), SitaraType.body(13.5, color: SitaraColors.inkSoft)),
+          ])),
+        );
+      },
+    );
+  }
 }

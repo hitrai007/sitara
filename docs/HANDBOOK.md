@@ -323,7 +323,15 @@ by the city's clock (`cityMinutesNow`, `hourStateFor`). Top to bottom:
 11. **Why this reading?** (collapsed, `WhyTaggedV5`): Moon and Sun sign chips, then lines tagged with
     what they explain (LINE UNDER, MORNING, GOOD HOUR, LEAVE EMPTY, NIGHT), then "Based on ... Edit".
 12. Someone else's day: the "Get Sitara" invite (once per person, counted only when seen).
-13. Footer wordmark. "Coming soon" is no longer on the reading; it lives in Settings.
+13. **Coming soon** (v0.7.0, back on the reading in simpler words): "Planning something big? Find the
+    best day for it." (fake door) and "See your day with someone you love", which opens 8.4.
+14. Footer wordmark.
+
+Also from v0.7.0: a share icon beside the name (own day only) opens `showShareCard`
+(`share_card.dart`), today's headline on a 9:16 paper card shared as a PNG. `SharedHoursLine` under
+the theme line: "Shared hours today: Riya 6:10pm", built from `sharedDayFor`, hidden when nothing
+shared is left today. The day arc sheet says "Good for the same kind of thing." when tomorrow's line
+would repeat today's.
 
 While loading, `ConvergingDots` replaces a spinner. A faint drift of dots sits above the headline and
 fades out as soon as the user scrolls.
@@ -338,16 +346,46 @@ as soon as they switch on." On yes: "Thank you. We'll start your daily note as s
 **Someone else's day** uses the engine's `home_third` copy ("it isn't Richa", "the people around
 them"), swapped in by `Reading.personalised`; "How you feel" becomes "How Richa feels".
 
-### 8.4 People: "This day is for" (`features/people/`)
+### 8.4 People and the friend loop (`features/people/`, v0.7.0)
 
-`showDayForSheet`: rows for you (labelled "You"), each added person, and "Someone else". The
-selected row has a tick beside the name; each row has "Edit" on the right (`editDetailsFor`), and
-tapping the row switches the day. Adding opens
-`openDetailsForm` (name, date wheel, time wheel or "I don't know the time", city search) with a DPDP
-consent line: "Only add someone who is happy for you to. Their details stay private, on this phone,
-and are used only to write their readings." No reveals in this path. After adding a second person,
-`showProtectPrompt` offers Google sign-in once ("Keep these readings safe"). The same form edits your
-own or a person's details from Why this. `describeBirth` builds the "Based on" line.
+`showDayForSheet`: rows for you (labelled "You"), then each friend with an avatar and "Joined" or
+"Added by you, only on this phone". Tapping a friend opens `FriendScreen`; Edit and a one-tap
+remove (X) sit beside it. Remove also calls `InviteService.forget`. The last row is "Add a friend".
+
+**Adding** (`openDetailsForm(friendMode: true)`): name, date wheel, time starting as unknown with the
+nudge "Don't know it? Ask <name>, or skip for now.", optional place of birth, and "Where is <name>
+these days?" (default "Same city as you"). DPDP line: "Only add someone who is happy for you to.
+Their details stay private, on this phone, and are used only to write their readings." Save is
+"See you two", which opens `FriendScreen`. `showProtectPrompt` still offers sign-in once after the
+second person.
+
+**`FriendScreen`** ("You and Riya"): JOINED or ADDED BY YOU, `pairLine` (`content/pairs.dart`, by
+element pair, warm or neutral, hard pairs as "Different rhythms"), Moon sign chips ("likely" when
+unsure), then TODAY, TOGETHER from `sharedDayFor`: an exact easy hour when the friend's time is known
+or they joined, otherwise the first part of the day still ahead where neither feels low ("An easier
+evening for you both."), or "Most of today is done. Check back tomorrow." Below: "Ask Riya" (only
+without the exact hour), "See Riya's day", the `pair_deep` fake door, and "Only you can see this.
+Riya isn't told unless you send the link." Pair scoring is mock until the engine lands.
+
+**Ask** (`askFriend`): makes a 12-character code, stores your name and details with it
+(`InviteService.create`), and opens WhatsApp (`whatsapp://send`, falling back to `wa.me`) with an
+editable draft and a Play Store link whose `referrer` is `invite=CODE&from=NAME`. Never sends itself.
+
+**Joining:** on first launch `main.dart` reads the Play Install Referrer into
+`LocalStore.pendingInvite`; the intro shows "<from> added you". After onboarding, home's
+`_friendLoop` shows `showInviteConsent` once ("Share your easy hours with Hitesh?"). On yes,
+`accept_invite` stores the friend's details for the inviter and the inviter is added on this phone as
+joined. If the server can't be reached it says "Couldn't connect just now" and adds nothing. The
+inviter's app syncs `friend_links` on each open and turns the friend into JOINED with a snackbar.
+Settings has "Got an invite link?" to paste a link by hand (side-loaded installs have no referrer).
+
+**Server:** `supabase/0001_friend_links.sql` (run it once in the Supabase SQL Editor): tables
+`invites` and `friend_links` with row-level security (each side reads only its own rows), plus
+security-definer `get_invite` and `accept_invite`. Every call is best effort (`services/invites.dart`).
+
+**Privacy:** details you add stay on the phone. Your own details go to the server only when you send
+an invite; a friend's go only when they say yes. No contacts upload, no "friend is having a bad day",
+no percentages, no streaks, no invite-to-unlock.
 
 ### 8.5 Settings and account (`features/settings/`, `services/auth.dart`)
 
@@ -451,12 +489,13 @@ parses, has at most 3 areas, 0 or 3 chapters, and that the push and headline sha
 
 ## 11. Backend and APIs (planned)
 
-Nothing below is built. The app makes no network calls except font fetching.
+Most of this is not built yet. Network calls today: fonts, Supabase auth and the friend loop.
 
 | Piece | Plan | Status |
 | --- | --- | --- |
 | Backend and DB | Supabase (free tier in dev, Pro before real users) | planned |
 | Auth | No login at first open (D16). Supabase anonymous accounts (P4) | **live**; Google link pending |
+| Friend links | `invites` and `friend_links` tables with RLS (`supabase/0001_friend_links.sql`) | **built**; SQL to run once |
 | Push | Firebase Cloud Messaging, scheduled at the user's local 7am | planned |
 | Calculations | Astrology API with an adapter to chart contract v1. Proposed DivineAPI (about $19/mo) with RoxyAPI as backup (P22). Call it only at signup (natal chart and full dasha table) plus once a day globally; compute sunrise, hora, rahu kaal, choghadiya and tithi in our own code (P23). Validate against Jagannatha Hora first (D8); live vendor test is parked until the UI is ready. Self-host Swiss Ephemeris later if needed (D6, D7: AGPL or CHF 700 licence). | parked |
 | Birth place | Bundled GeoNames list + IANA tz database (D11), plus a historical override table for Bombay Time and Calcutta Time and a "before or after the clocks changed?" question for DST hours (P24) | planned |
@@ -516,6 +555,16 @@ The file comes from the website project so app and site say the same thing.
 arc hint seen, daily note time, `resetHints()`. Loaded in `main`.
 
 **`widgets/constellation.dart`**: `Constellation`, the 12 sign patterns.
+
+**`services/invites.dart`** (v0.7.0): `InviteService`: `readInstallReferrer`, `newCode`, `playLink`,
+`parse`, and best-effort `create`, `get`, `accept`, `joined`, `forget` against `supabase/0001_friend_links.sql`.
+`LocalStore` also keeps the profile (`loadProfile`, `saveProfile`, `clearProfile`) and `pendingInvite`.
+
+**`content/pairs.dart`** (v0.7.0): `pairLine(moonA, moonB)`, one line per element pair.
+
+**`features/people/friend_screen.dart`** (v0.7.0): `FriendScreen`, `SharedDay`, `sharedDayFor`,
+`askFriend`, `inviterDetails`. **`invite_consent.dart`**: `applyDetails`, `showInviteConsent`.
+**`features/home/share_card.dart`**: `showShareCard`.
 
 **`services/auth.dart`**: `AuthService`, `LocalAuthService` (offline fallback), `SupabaseAuthService`
 (anonymous sign-in; `linkGoogle` pending). `main.dart` picks one from the `--dart-define` config.
@@ -584,13 +633,12 @@ and an optional evening question "Anything on tomorrow?" that tomorrow's reading
 icon, small wordmark on the intro with "How is your day?" as the headline, footer wordmark, Edit per
 row in "This day is for", the "Get Sitara" visibility fix, third-person readings for other people.
 
-**Still to decide or do:** wire Supabase auth (setup steps in 8.5); persist the profile and the
-notification ask count; the in-depth remedies review with Hitesh; the "How you feel" area label on someone else's day
+**Still to decide or do:** wire Supabase auth (setup steps in 8.5);  the in-depth remedies review with Hitesh; the "How you feel" area label on someone else's day
 (still second person).
 
 **Engineering debt:**
-- Partial persistence: small flags (visits, hints, daily note time) are kept; the profile and added
-  people are still lost when the app closes.
+- The profile and people are kept on the phone (v0.7.0) but not synced; a new phone starts over.
+- The inviter learns a friend joined only on their next open (snackbar); push needs FCM.
 - Fonts fetched at runtime; bundle them before release.
 - Release signing not configured.
 - Real notification permission and scheduling not built.
@@ -615,6 +663,7 @@ API pick (P22 to P26); content philosophy (P27).
 | 1 Dec 2026 | v0.1.1 | After Grok's review: one story per day, type-only hour block, chapters, only moved areas, plain Why, wider window for unknown birth time, coming-soon follow-up question |
 | 1 Dec 2026 | v0.2.0 | Forecast-first voice ("It's the sky, not you, and it passes"), voice guide, what-the-hour-suits, when-it-gets-better look-ahead |
 | 1 Dec 2026 | | App named "Sitara" on the home screen; INTERNET permission for fonts; release APK side-loaded on Hitesh's phone; this handbook |
+| 3 Dec 2026 | v0.7.0 | Friend loop (add a friend, You and Riya, Ask on WhatsApp, invite and consent, shared hours), saved profile, share card, Coming soon back on the reading |
 | 2 Dec 2026 | v0.6.0 | Faster drift, constellation on sign reveals, nudge never on first visit, tappable day arc, Daily note time and reset hints in Settings |
 | 2 Dec 2026 | v0.5.0 | Daily reading redesign (time-aware headline, theme line, day in parts, moved areas, one remedy, tagged Why), slow motion theme, honest notification copy, Supabase anonymous accounts |
 | 2 Dec 2026 | v0.4.0 | Bindu logo and wordmark, intro headline fix, Edit in the people sheet, Get Sitara fix, third-person readings for others |

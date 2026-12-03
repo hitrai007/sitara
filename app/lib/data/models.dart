@@ -21,6 +21,8 @@ class Place {
   final String tz;
   const Place({required this.name, required this.lat, required this.lon, required this.tz});
 
+  Json toJson() => {'name': name, 'lat': lat, 'lon': lon, 'tz': tz};
+
   factory Place.fromJson(Json j) => Place(
         name: j['name'] as String,
         lat: (j['lat'] as num).toDouble(),
