@@ -5,7 +5,7 @@ import '../../state/profile.dart';
 import '../../widgets/common.dart';
 import '../../services/invites.dart';
 import '../../services/local_store.dart';
-import '../../widgets/starfield.dart';
+import '../../widgets/intro_stars.dart';
 
 /// The name on an invite this install arrived with (v0.7.0 friend loop).
 String? _inviter() {
@@ -13,15 +13,23 @@ String? _inviter() {
   return r == null ? null : InviteService.parse(r)?.from;
 }
 
-class IntroStep extends StatelessWidget {
+class IntroStep extends StatefulWidget {
   const IntroStep({super.key, required this.onBegin});
   final VoidCallback onBegin;
 
   @override
+  State<IntroStep> createState() => _IntroStepState();
+}
+
+class _IntroStepState extends State<IntroStep> {
+  final _bindu = GlobalKey();
+
+  @override
   Widget build(BuildContext context) {
+    final onBegin = widget.onBegin;
     return Stack(
       children: [
-        const Positioned.fill(child: Starfield(color: SitaraColors.dusk, density: 0.5)),
+        Positioned.fill(child: IntroStars(target: _bindu, color: SitaraColors.dusk)),
         SafeArea(
           child: Padding(
             padding: const EdgeInsets.fromLTRB(28, 24, 28, 20),
@@ -32,6 +40,9 @@ class IntroStep extends StatelessWidget {
                 // looks like the user's name (Hitesh, 2 Dec 2026).
                 FadeRise(child: Image.asset('assets/brand/wordmark.png', height: 30, semanticLabel: 'Sitara')),
                 const Spacer(flex: 3),
+                // Where the stars gather into the Bindu (drawn by IntroStars).
+                SizedBox(key: _bindu, height: 12, width: double.infinity),
+                const SizedBox(height: 22),
                 if (_inviter() != null) ...[
                   FadeRise(
                     delay: const Duration(milliseconds: 150),

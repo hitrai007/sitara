@@ -9,6 +9,9 @@ Versions match `app/pubspec.yaml` and annotated git tags. Details for developers
   yesterday go?" with Easy, Mixed or Hard (kept on the phone), past-tense theme, parts folded, no remedy.
 - Ask Sitara: a coming-soon door near the end of the reading. Your question stays on the phone and
   a sheet says what is coming (placeholder copy).
+- Intro: a few soft stars twinkle in, then gather into the lavender Bindu above "How is your day?",
+  which breathes slowly. Replaces the faint drift that read as dirt on the screen. Still with
+  "remove animations" on.
 - Why this reading: the first tag reads "The day" instead of the internal "Line under" (Hitesh, 3 Dec 2026).
 
 ## v0.7.1 (3 Dec 2026)

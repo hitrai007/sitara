@@ -140,8 +140,12 @@ decorative. Premium means space and restraint, not cards and ornaments.
 
 **Motion theme** (approved 2 Dec 2026): slow motion where there is no reading, stillness where
 there is. `Starfield` dots drift a few pixels per second on independent slow paths (45 to 110 second
-periods since v0.6.0, about 40% quicker than v0.5.0), as if through a thick liquid, on the intro and
-onboarding. On the Sun and Moon sign reveals the dots form that sign's constellation (`Constellation`,
+periods since v0.6.0, about 40% quicker than v0.5.0), as if through a thick liquid, on
+onboarding. **The intro** (next build, approved by Hitesh 3 Dec 2026, after Richa read the old drift
+as dirt on the screen) uses `IntroStars` instead: 16 soft dots with a faint glow, only above the
+headline, twinkle in at staggered times from the first fraction of a second (2.6 s), then glide on a
+gentle curve into one lavender point, the Bindu, just above "How is your day?" (2.4 s), which then
+breathes on a 4.5 s cycle. With "remove animations" on, only the still Bindu shows. On the Sun and Moon sign reveals the dots form that sign's constellation (`Constellation`,
 simplified real star patterns in `widgets/constellation.dart`), centred in the open space directly
 above the sign word: they drift in, settle, link up, hold a beat, then soften. The text stays clean. Loading uses `ConvergingDots`. Home
 has the `DayArc` with the Bindu dot at now, and only a faint drift above the headline that fades on
@@ -602,6 +606,8 @@ Ask Sitara questions (`askQuestions`, `addAskQuestion`). Loaded in `main`.
 
 **`widgets/starfield.dart`**: `Starfield` (sparse twinkling points, `CustomPainter`).
 
+**`widgets/intro_stars.dart`**: `IntroStars(target, color)`, the intro's twinkle-then-gather into the Bindu at `target`.
+
 **`features/onboarding/`**: `onboarding_flow.dart` (`OnboardingStep`, `OnboardingFlow` with history
 stack, `_afterTime` picks persona and loads the natal chart, `_finish` goes to the reveal);
 `intro_step.dart` (`IntroStep`, `NameStep`); `birth_steps.dart` (`DobStep`, `TimeStep`,
@@ -692,7 +698,7 @@ API pick (P22 to P26); content philosophy (P27).
 | 1 Dec 2026 | v0.1.1 | After Grok's review: one story per day, type-only hour block, chapters, only moved areas, plain Why, wider window for unknown birth time, coming-soon follow-up question |
 | 1 Dec 2026 | v0.2.0 | Forecast-first voice ("It's the sky, not you, and it passes"), voice guide, what-the-hour-suits, when-it-gets-better look-ahead |
 | 1 Dec 2026 | | App named "Sitara" on the home screen; INTERNET permission for fonts; release APK side-loaded on Hitesh's phone; this handbook |
-| 3 Dec 2026 | next | Yesterday · Today · Tomorrow on home, yesterday check-in, Ask Sitara door, "The day" tag |
+| 3 Dec 2026 | next | Yesterday · Today · Tomorrow on home, yesterday check-in, Ask Sitara door, "The day" tag, intro stars gather into the Bindu |
 | 3 Dec 2026 | v0.7.1 | GeoNames city search, your city in the header, Licences, grants SQL, Settings tidy |
 | 3 Dec 2026 | v0.7.0 | Friend loop (add a friend, You and Riya, Ask on WhatsApp, invite and consent, shared hours), saved profile, share card, Coming soon back on the reading |
 | 2 Dec 2026 | v0.6.0 | Faster drift, constellation on sign reveals, nudge never on first visit, tappable day arc, Daily note time and reset hints in Settings |
