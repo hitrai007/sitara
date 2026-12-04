@@ -9,8 +9,8 @@ Plan and design: https://claude.ai/artifact/HaC6XWy2AeoHgM3zSozwsy
 | Step | What | State |
 | --- | --- | --- |
 | 1 | Natal chart (contract v1), Vimshottari dasha, birth time to UTC with overrides | built, 8 tests pass |
-| 2 | Day facts (DailyContext): sunrise, horas, kaals, choghadiya, panchang, Moon change times | next |
-| 3 | Rules v1 and backtest | |
+| 2 | Day facts (DailyContext): sunrise, horas, kaals, choghadiya, panchang, Moon change times | built, matches the 35 Swiss mocks |
+| 3 | Rules v1 and backtest | next |
 | 4 | Writer (LLM), validator, blind test | |
 | 5 | Supabase tables and edge functions | after Hitesh's go |
 
@@ -26,6 +26,13 @@ eastern-intersection rule, like Swiss Ephemeris.
 - 0 differences in sign, nakshatra, pada or retrograde flag
 - Dasha balance within 0.001 years, every maha and antar date within 1 day
 - UTC and DST flags identical
+
+## Day facts (test/daily.test.ts against the 35 Swiss-generated mocks)
+
+Sunrise and sunset use the disc centre with refraction (Sun centre at -34 arcminutes), within 23
+seconds of Swiss. Moon nakshatra and sign change times within 6 seconds. Rahu Kaal, Yamaganda,
+Gulika, Abhijit, all 24 horas and 16 choghadiyas, panchang names, transits, current dasha and tara
+all match. No sunrise (polar) gives empty windows.
 
 ## Birth time handling
 
