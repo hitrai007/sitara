@@ -75,8 +75,9 @@ yes to the invitation", "kinder hour", "ask, settle or plan") were kept out of e
    blocks www.gstatic.com.
 2. Serve it: `cd build/web && python3 -m http.server 8765`.
 3. From `tools/store-screens/` in this repo (needs Node, Playwright with Chromium, and Python with Pillow):
-   `MOCKS=../../mocks node capture.js spec.json`, then `python3 crop.py`, then
-   `node frame.js ../../store/play/screenshots`.
+   `MOCKS=../../mocks node capture.js spec.json`, then `python3 crop.py play`, then
+   `node frame.js play ../../store/play/screenshots`. (The App Store set uses the preset `ios`;
+   see `store/appstore/README.md`.)
 
 `capture.js` writes a saved profile into the web app's storage (a mock persona, a city, a friend
 "Riya" who joined), sets the browser clock and time zone to the city's, and taps through to each
