@@ -7,7 +7,7 @@ If the listing changes in the Console, change it here too, so this folder is alw
 | Console field | File | Limits Play sets |
 | --- | --- | --- |
 | App name | (typed) `Sitara: How is your day?` | 30 characters (24 used) |
-| Short description | `short-description.txt` | 80 characters (79 used) |
+| Short description | `short-description.txt` | 80 characters (59 used) |
 | Full description | `full-description.txt` | 4,000 characters (about 1,150 used; kept short on purpose, Hitesh 4 Dec 2026: calm and premium, no jargon) |
 | App icon | `app-icon-512.png` (source `app-icon-512.svg`) | 512x512 PNG, up to 1 MB (11 KB) |
 | Feature graphic | `feature-graphic-1024x500.png` | 1024x500 PNG or JPEG, up to 15 MB |
