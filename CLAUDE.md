@@ -65,6 +65,7 @@ disagree, the log wins; fix the PRD.
 
 - Small, focused commits. Ask Hitesh before pushing to GitHub and before anything destructive.
 - **Update `docs/HANDBOOK.md` in the same commit** as any change to behaviour, copy rules, data shapes or setup.
+  Write docs so a new developer, or the CEO, understands what was built and why with no one explaining it (Hitesh, 4 Dec 2026).
 - Discuss copy, design and flow changes with Hitesh before coding them; he reviews on a real phone.
 - When a product decision changes, update the decisions log first, then `docs/PRD.md`.
 - Readings run fully on mocks. Supabase holds anonymous accounts and the friend loop's invites

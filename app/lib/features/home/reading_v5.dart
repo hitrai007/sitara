@@ -32,8 +32,12 @@ class HoursBlockV5 extends StatelessWidget {
     required this.tomorrow,
     required this.nowMinutes,
     required this.date,
+    this.tomorrowDay,
+    this.onTomorrow,
   });
   final String state; // before | during | after
+  final String? tomorrowDay; // "Friday", under "Tomorrow's easy hour" in the evening
+  final VoidCallback? onTomorrow; // tapping tomorrow's hour opens the Tomorrow tab
   final WindowLine? best;
   final WindowLine? avoid;
   final WindowLine? tomorrow;
@@ -44,7 +48,19 @@ class HoursBlockV5 extends StatelessWidget {
   Widget build(BuildContext context) {
     final rows = <Widget>[];
     if (state == 'after') {
-      if (tomorrow != null) rows.add(_row('Tomorrow', tomorrow!, true));
+      // Named in full so it never reads as today's hour (home declutter, 4 Dec 2026).
+      if (tomorrow != null) {
+        rows.add(GestureDetector(
+          behavior: HitTestBehavior.opaque,
+          onTap: onTomorrow == null
+              ? null
+              : () {
+                  HapticFeedback.selectionClick();
+                  onTomorrow!();
+                },
+          child: _row("Tomorrow's easy hour", tomorrow!, true, sub: tomorrowDay),
+        ));
+      }
     } else {
       if (best != null) rows.add(_row('Good hour', best!, true, live: state == 'during'));
       if (state == 'before' && avoid != null && minutesOnDay(avoid!.window.end, date) > nowMinutes) {
@@ -57,7 +73,7 @@ class HoursBlockV5 extends StatelessWidget {
     ]);
   }
 
-  Widget _row(String label, WindowLine w, bool accent, {bool live = false}) {
+  Widget _row(String label, WindowLine w, bool accent, {bool live = false, String? sub}) {
     Widget? liveRow;
     if (live) {
       final s = minutesOnDay(w.window.start, date), e = minutesOnDay(w.window.end, date);
@@ -91,7 +107,12 @@ class HoursBlockV5 extends StatelessWidget {
           width: 112,
           child: Padding(
             padding: const EdgeInsets.only(top: 7, right: 8),
-            child: Text(label, style: SitaraType.body(13.5, color: SitaraColors.muted)),
+            child: sub == null
+                ? Text(label, style: SitaraType.body(13.5, color: SitaraColors.muted))
+                : Text.rich(TextSpan(children: [
+                    TextSpan(text: '$label\n', style: SitaraType.body(13.5, color: SitaraColors.inkSoft, weight: FontWeight.w500)),
+                    TextSpan(text: sub, style: SitaraType.body(13.5, color: SitaraColors.muted)),
+                  ])),
           ),
         ),
         Expanded(

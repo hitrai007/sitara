@@ -90,3 +90,10 @@ String? pastTheme(String theme) {
   final m = RegExp(r'^Today leans towards ([^.]+)\.').firstMatch(theme);
   return m == null ? null : 'It leaned towards ${m.group(1)}.';
 }
+
+/// Yesterday's line under the question: what we read, in past tense ("We read it as a day that
+/// leaned towards the people around you."). Empty when the theme has no clear lean.
+String ourReadOfYesterday(String theme) {
+  final m = RegExp(r'^Today leans towards ([^.]+)\.').firstMatch(theme);
+  return m == null ? '' : 'We read it as a day that leaned towards ${m.group(1)}.';
+}

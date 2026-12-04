@@ -4,11 +4,20 @@ Versions match `app/pubspec.yaml` and annotated git tags. Details for developers
 
 ## Next build (queued)
 
-- Home: Yesterday · Today · Tomorrow at the top. Tap a word or swipe the reading sideways; the day
-  fades over slowly. Tomorrow is the full reading under "TOMORROW, FRIDAY". Yesterday asks "How did
-  yesterday go?" with Easy, Mixed or Hard (kept on the phone), past-tense theme, parts folded, no remedy.
-- Ask Sitara: a coming-soon door near the end of the reading. Your question stays on the phone and
-  a sheet says what is coming (placeholder copy).
+- Home: Yesterday, Today, Tomorrow as one filled pill at the top. Tap a day or swipe the reading;
+  the day fades over slowly. On the first three opens a soft light passes over "Tomorrow" once.
+- The date moved into the small label above the headline. "Pune time" and the arc's "your day" are
+  gone; the city shows only when your phone is in another time zone.
+- In the evening, tomorrow's hour is labelled "Tomorrow's easy hour" with the weekday, and opens
+  Tomorrow when tapped.
+- No drifting dots on the reading screens (home, Yesterday, Tomorrow).
+- Tomorrow is the full reading ("Tomorrow leans towards...").
+- Yesterday asks "How did yesterday feel to you?", says what we read, and answers each tap warmly
+  (Easy, Mixed, Hard, kept on the phone), with a link back to today.
+- Ask Sitara now sits right after "The day in parts", with an "Early access" pill, a line on what you
+  can ask, and example questions that type themselves from your reading. Sending saves the question
+  on the phone and says honestly that answers are opening to a few people first.
+- "Add a friend" is now "Add someone close: Partner, family or a friend".
 - Intro: a few soft stars twinkle in, then gather into the lavender Bindu above "How is your day?",
   which breathes slowly. Replaces the faint drift that read as dirt on the screen. Still with
   "remove animations" on.

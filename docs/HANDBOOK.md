@@ -148,8 +148,8 @@ gentle curve into one lavender point, the Bindu, just above "How is your day?" (
 breathes on a 4.5 s cycle. With "remove animations" on, only the still Bindu shows. On the Sun and Moon sign reveals the dots form that sign's constellation (`Constellation`,
 simplified real star patterns in `widgets/constellation.dart`), centred in the open space directly
 above the sign word: they drift in, settle, link up, hold a beat, then soften. The text stays clean. Loading uses `ConvergingDots`. Home
-has the `DayArc` with the Bindu dot at now, and only a faint drift above the headline that fades on
-scroll; the reading itself never moves. Guardrails: honours Android's remove-animations setting
+has the `DayArc` with the Bindu dot at now and no drifting dots at all (removed 4 Dec 2026: on
+Hitesh's phone they drifted over the headline, which breaks D60); the reading itself never moves. Guardrails: honours Android's remove-animations setting
 (`MediaQuery.disableAnimations`), tickers stop when the app is not drawing, no new text animation.
 
 **Transitions** (`SitaraMotion`): `quick` 280ms, `calm` 520ms, `slow` 900ms, curve `easeOutCubic`.
@@ -312,23 +312,35 @@ Approved redesign (mocks: "Sitara daily reading mocks", https://claude.ai/artifa
 approved by Hitesh 2 Dec 2026). The same day reads differently before, during and after the good hour,
 by the city's clock (`cityMinutesNow`, `hourStateFor`). Top to bottom:
 
-1. **Top bar:** three words, Yesterday · Today · Tomorrow (the chosen one in ink, the others soft grey;
-   a word fades further and stops responding when that day has no mock), then the date and "{city}
-   time" (your picked city, `cityLabel`), settings icon (daily note, sign-in, invite link, sound, Licences).
+1. **Top bar** (home declutter, mockup https://claude.ai/artifact/5t2hvpe8oYsh2MaaXSbdpn, approved by
+   Hitesh 4 Dec 2026): `DaySwitch`, one filled pill with Yesterday, Today, Tomorrow. The chosen day sits on
+   a raised paper chip that glides between them (520 ms); a day with no data is faded and does nothing.
+   On the first three opens a soft lavender light passes once over "Tomorrow" (1.4 s after load), so
+   people find it. Settings icon to the right (daily note, sign-in, invite link, sound, Licences).
    Tapping a word or swiping the reading sideways (fling over 250 px/s) changes the day with a 520 ms
-   cross-fade, never a slide. Nothing before yesterday or after tomorrow (next build, approved by Hitesh 3 Dec 2026).
-   - **Tomorrow:** the full reading as it reads before the good hour, with "TOMORROW, FRIDAY" above the
-     headline and "Today leans..." turned into "Tomorrow leans...". No share icon, shared hours or arc sheet.
-   - **Yesterday:** shorter and past tense. "YESTERDAY, WEDNESDAY", the headline "How did yesterday go?"
-     ("...go for Riya?" on someone else's day), the theme in past tense (`pastTheme`: "It leaned
-     towards..."), then Easy, Mixed, Hard (own day only, `_YesterdayCheck`, saved as `checkin_<date>`,
-     then "Thank you. Today is a new one."). Parts are folded; no hours, areas, remedy or Why.
+   cross-fade, never a slide. Nothing before yesterday or after tomorrow.
+   - **The date** is the small violet label above the headline on all three days ("FRIDAY, 4 DECEMBER").
+     The city's name joins it only when the phone is in another zone than the reading's city
+     ("... · LONDON TIME", `sameOffsetAsPhone`). There is no separate date or "{city} time" line any more.
+   - **Tomorrow:** the full reading as it reads before the good hour, with "Today leans..." turned into
+     "Tomorrow leans...". No share icon, shared hours or arc sheet.
+   - **Yesterday:** a check-in, not a reading. The headline asks "How did yesterday feel to you?"
+     ("How did yesterday go for Riya?" on someone else's day), the line under says what we read
+     (`ourReadOfYesterday`: "We read it as a day that leaned towards the people around you."), then
+     Easy, Mixed, Hard as three equal pills (own day only, `_YesterdayCheck`, saved as `checkin_<date>`).
+     Before a tap: "One tap helps Sitara learn how your days really go. Only you see your answers."
+     After a tap, a warm reply card (`checkInReply`, using the engine's `tone` for that day): "Hard" on a
+     day we read as rough or careful says "Sorry it was a hard one. The heavy part was the sky, not you.";
+     "Easy" on such a day says "Easier than we read it. Good."; never an argument, never guilt. Then
+     "Today is a new one." and "See today →". Parts are folded; no hours, areas, remedy, Ask or Why.
+     **Not built yet, on purpose:** the "trust mirror" (how many of your last five days Sitara matched).
+     It waits for the real engine, so a mock can never show a misleading score.
    - The notification ask shows only on Today.
 2. **Debug bar** (debug builds only): persona switcher, time override (Now, 9am, 1:30pm, 7pm), days.
 3. **Day arc** (`DayArc`): a thin arc from sunrise to 10pm with the lavender Bindu dot at "now",
    moving with time (checked once a minute). Tap it for `showDayArcSheet`: the time now (city time),
-   today's good hour (ahead, now or earlier) and tomorrow's. The first time only, a faint "your day"
-   label fades in under the arc until it is tapped.
+   today's good hour (ahead, now or earlier) and tomorrow's. No caption under it (the old "your day"
+   hint went in the declutter).
 4. **Name** with a chevron, opening "This day is for" (8.4).
 5. **Headline** (Fraunces 31), one per state from the engine: before ("A good day that gets better
    from 2:46pm."), during ("The clearest part of your day is now, until 3:38pm."), after ("A quiet
@@ -337,10 +349,23 @@ by the city's clock (`cityMinutesNow`, `hourStateFor`). Top to bottom:
 6. **The line under it:** what the day is about (the engine's theme, e.g. "Today leans towards the
    people around you. Conversations go further than tasks."); in the evening "The day still leans...".
 7. **Hours** (`HoursBlockV5`): before, "Good hour" plus "Leave empty" if still ahead; during, the hour
-   with a thin progress bar and "N min left"; after, "Tomorrow" with tomorrow's hour.
+   with a thin progress bar and "N min left"; after, "Tomorrow's easy hour" with the weekday under it
+   ("Friday"), so it never reads as today's hour. Tapping it opens the Tomorrow tab.
 8. **The day in parts** (`DayPartsV5`): Morning, Afternoon, Evening, plus Night only when the Moon
    changes sign or star after 10pm. Each has a feel word in italic Fraunces and one line. Now is
    shaded with a NOW tag; past parts fold to one dimmed line marked "done" (tap to reopen).
+8b. **Ask Sitara** (`ask_sitara.dart`, own day, Today and Tomorrow): right after the day, where a
+   question is most likely. "Ask Sitara" in Fraunces with an "EARLY ACCESS" pill ("Early access", not
+   "Beta": it says you got in first, not that it is broken), the line "Talk through your day, the
+   people in it, or your home.", and a field whose placeholder types example questions built from the
+   reading (`askExamples`): one from the slowest part of the day ("Why does my morning feel low?"), one
+   about the first person on your list ("Is tonight good to talk to Riya?"), "Should I speak up
+   tomorrow?" and "Where should my desk face?". It types, holds 1.8 s, erases, and stops while the field
+   has focus or text; with remove-animations on, whole questions swap every 3.5 s. Sending (arrow or the
+   keyboard's send key) keeps the question on the phone (`ask_questions`, D12) and opens an honest
+   sheet: the question, then "We're opening this to a few people first." and "We've saved your question
+   and will reply here." No price. Answers are not built yet; when they are, the saved questions get
+   answered first.
 9. **What moved today** (`MovedAreasV5`): at most three areas (People, Work, Money, How you feel),
    a positive one first, each with a short italic word and one sentence. Evening uses its own lines
    and drops Work.
@@ -348,10 +373,7 @@ by the city's clock (`cityMinutesNow`, `hourStateFor`). Top to bottom:
 11. **Why this reading?** (collapsed, `WhyTaggedV5`): Moon and Sun sign chips, then lines tagged with
     what they explain (THE DAY, MORNING, GOOD HOUR, LEAVE EMPTY, NIGHT; tags name what the reader sees, never an internal slot), then "Based on ... Edit".
 12. Someone else's day: the "Get Sitara" invite (once per person, counted only when seen).
-13. **Ask Sitara** (`ask_sitara.dart`, own day only): a soft tile, "What would you like to ask?".
-    Sending keeps the question on the phone (`ask_questions`, D12) and opens an "Almost here." sheet
-    (placeholder copy until the final lines from Grok). A coming-soon door, no price.
-    Then **"See your day with someone you love"** (opens 8.4), then **Coming soon** with "Planning
+13. **"See your day with someone you love"** (opens 8.4), then **Coming soon** with "Planning
     something big? Find the best day for it." (fake door). Both back on the reading in v0.7.0.
 14. Footer wordmark.
 
@@ -378,7 +400,7 @@ them"), swapped in by `Reading.personalised`; "How you feel" becomes "How Richa 
 
 `showDayForSheet`: rows for you (labelled "You"), then each friend with an avatar and "Joined" or
 "Added by you, only on this phone". Tapping a friend opens `FriendScreen`; Edit and a one-tap
-remove (X) sit beside it. Remove also calls `InviteService.forget`. The last row is "Add a friend".
+remove (X) sit beside it. Remove also calls `InviteService.forget`. The last row is "Add someone close" with the grey line "Partner, family or a friend" (4 Dec 2026), which matches the home card's "Add a partner, family or a friend".
 
 **Adding** (`openDetailsForm(friendMode: true)`): name, date wheel, time starting as unknown with the
 nudge "Don't know it? Ask <name>, or skip for now.", optional place of birth, and "Where is <name>
@@ -550,7 +572,7 @@ styles), `buildSitaraTheme()` (Material 3 theme), `calmRoute(page)` (fade and ri
 `format()` gives "4:05pm" or "4pm". `formatSpan(start, end)` gives "4:05 to 5pm". `formatContractDate`
 gives "Tuesday, 1 December". `formatBirthDate`. `sameOffsetAsPhone(iso)` decides whether to label
 times with the city. `greetingFor(hour)`. `weekdayOf(date)`, `shiftContractDate(date, days)`,
-`pastTheme(theme)` ("Today leans towards X." to "It leaned towards X.", else null).
+`ourReadOfYesterday(theme)` ("We read it as a day that leaned towards X."), `pastTheme(theme)` ("Today leans towards X." to "It leaned towards X.", else null).
 
 **`core/zodiac.dart`**: `tropicalSunSign(dob)`, `signElement` (fire, earth, air, water),
 `signGlyph` (unused now; glyphs rendered as emoji on Android, replaced by a gold star).
@@ -618,10 +640,10 @@ stack, `_afterTime` picks persona and loads the natal chart, `_finish` goes to t
 
 **`features/home/home_screen.dart`**: `HomeScreen` (loads the active person's reading, daily and natal
 chart; notification ask on scroll; edit details), `HourState`, `cityMinutesNow`, `hourStateFor`,
-`_ReadingView` (the layout in 8.3, with `day` -1, 0 or 1), `_GetSitara`, `_TopBar` (day words), `_YesterdayCheck`,
+`_ReadingView` (the layout in 8.3, with `day` -1, 0 or 1), `_GetSitara`, `_TopBar`, `DaySwitch` (the Yesterday, Today, Tomorrow pill), `_YesterdayCheck`, `checkInReply`,
 `_DebugBar`, `_NotifyAsk`.
 
-**`features/home/ask_sitara.dart`**: `AskSitaraTile`, the Ask Sitara door and its sheet.
+**`features/home/ask_sitara.dart`**: `AskSitaraTile(questions)`, the Ask Sitara door, its typing placeholder and its sheet; `askExamples(v5, friends, nowMinutes)`.
 
 **`features/home/home_widgets.dart`**: `bandColor`, `SectionLabel`, `timeSpans` (violet times),
 `HourBlock`, `ChapterList`, `AreaList`, `ExpandSection`, `WhyContent`, `RemedyContent`,
@@ -698,7 +720,7 @@ API pick (P22 to P26); content philosophy (P27).
 | 1 Dec 2026 | v0.1.1 | After Grok's review: one story per day, type-only hour block, chapters, only moved areas, plain Why, wider window for unknown birth time, coming-soon follow-up question |
 | 1 Dec 2026 | v0.2.0 | Forecast-first voice ("It's the sky, not you, and it passes"), voice guide, what-the-hour-suits, when-it-gets-better look-ahead |
 | 1 Dec 2026 | | App named "Sitara" on the home screen; INTERNET permission for fonts; release APK side-loaded on Hitesh's phone; this handbook |
-| 3 Dec 2026 | next | Yesterday · Today · Tomorrow on home, yesterday check-in, Ask Sitara door, "The day" tag, intro stars gather into the Bindu |
+| 3 Dec 2026 | next | Yesterday · Today · Tomorrow on home, yesterday check-in, Ask Sitara door, "The day" tag, intro stars gather into the Bindu, then the home declutter (day pill, date above the headline, no drift on reading screens, Ask Sitara after the day, reworked check-in, "Add someone close") |
 | 3 Dec 2026 | v0.7.1 | GeoNames city search, your city in the header, Licences, grants SQL, Settings tidy |
 | 3 Dec 2026 | v0.7.0 | Friend loop (add a friend, You and Riya, Ask on WhatsApp, invite and consent, shared hours), saved profile, share card, Coming soon back on the reading |
 | 2 Dec 2026 | v0.6.0 | Faster drift, constellation on sign reveals, nudge never on first visit, tappable day arc, Daily note time and reset hints in Settings |

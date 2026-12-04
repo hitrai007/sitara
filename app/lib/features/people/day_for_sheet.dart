@@ -31,7 +31,7 @@ class _DayForSheet extends StatelessWidget {
     final p = ProfileScope.read(context);
     final details = await openDetailsForm(
       context,
-      title: 'Add a friend',
+      title: 'Add someone close',
       askName: true,
       showConsent: true,
       saveLabel: 'See you two',
@@ -149,7 +149,8 @@ class _DayForSheet extends StatelessWidget {
             ListTile(
               contentPadding: const EdgeInsets.symmetric(horizontal: 4),
               leading: const Icon(Icons.add_rounded, color: SitaraColors.dusk),
-              title: Text('Add a friend', style: SitaraType.body(17, color: SitaraColors.dusk, weight: FontWeight.w500)),
+              title: Text('Add someone close', style: SitaraType.body(17, color: SitaraColors.dusk, weight: FontWeight.w500)),
+              subtitle: Text('Partner, family or a friend', style: SitaraType.body(13, color: SitaraColors.muted)),
               onTap: () => _add(context),
             ),
           ],
