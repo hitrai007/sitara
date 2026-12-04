@@ -13,6 +13,7 @@
  "lines_used": [
   "Energy is up today. A good day to get moving.",
   "A good day for work that's already in motion.",
+  "A warm, easy evening.",
   "More energy than usual, which suits something active.",
   "Effort goes further today, good for following up on something already moving."
  ],
@@ -148,7 +149,7 @@
     "start": "2026-12-01T17:00:00-08:00",
     "end": "2026-12-01T22:00:00-08:00",
     "feel": "Easy",
-    "line": "Good for long talks and slow dinners."
+    "line": "Good for unhurried time with people."
    },
    {
     "id": "night",
@@ -157,7 +158,7 @@
     "start": "2026-12-01T22:00:00-08:00",
     "end": "2026-12-02T07:05:21-08:00",
     "feel": "A turning point",
-    "line": "The Moon moves into a new sign at 1:29am, so tomorrow may feel different."
+    "line": "The Moon moves into a new sign overnight, at 1:29am, so tomorrow may feel different."
    }
   ],
   "areas_now": [
@@ -334,7 +335,7 @@
     "start": "2026-12-01T17:00:00-08:00",
     "end": "2026-12-01T22:00:00-08:00",
     "feel": "Easy",
-    "line": "Good for long talks and slow dinners."
+    "line": "Good for unhurried time with people."
    },
    {
     "id": "night",
@@ -343,7 +344,7 @@
     "start": "2026-12-01T22:00:00-08:00",
     "end": "2026-12-02T07:05:21-08:00",
     "feel": "A turning point",
-    "line": "The Moon moves into a new sign at 1:29am, so tomorrow may feel different."
+    "line": "The Moon moves into a new sign overnight, at 1:29am, so tomorrow may feel different."
    }
   ],
   "areas_now": [

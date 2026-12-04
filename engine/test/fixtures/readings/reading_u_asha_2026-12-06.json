@@ -15,7 +15,8 @@
   "An ordinary start, good for small jobs.",
   "A smooth afternoon, fine for routine work.",
   "An even evening that asks little of you.",
-  "Right now is the clearest it gets today, until {t}."
+  "Right now is the clearest it gets today, until {t}.",
+  "An ordinary evening."
  ],
  "home": {
   "headline": "A steady day, with its best hour at 5:51pm.",
@@ -99,8 +100,8 @@
   "headlines": {
    "before": "A steady day, with its best hour at 5:51pm.",
    "during": "Right now is the clearest it gets today, until 6:54pm.",
-   "after": "A quiet evening.",
-   "after_day": "An even afternoon, with nothing pressing."
+   "after": "An ordinary evening.",
+   "after_day": "An even afternoon ahead."
   },
   "unders": {
    "before": "Today leans towards the people around you. Conversations go further than tasks.",
@@ -112,7 +113,7 @@
    "label": "Tomorrow's hour",
    "start": "2026-12-07T09:20:32+05:30",
    "end": "2026-12-07T10:17:20+05:30",
-   "text": "Good for clearing the air, if anything needs it."
+   "text": "Good for doing something active with someone."
   },
   "parts": [
    {
@@ -131,7 +132,7 @@
     "start": "2026-12-06T12:00:00+05:30",
     "end": "2026-12-06T17:00:00+05:30",
     "feel": "Even",
-    "line": "A stuck stretch from 4:26pm to 5:51pm. Otherwise, a smooth afternoon, fine for routine work."
+    "line": "A smooth afternoon, fine for routine work."
    },
    {
     "id": "evening",
@@ -139,8 +140,8 @@
     "range": "5 to 10pm",
     "start": "2026-12-06T17:00:00+05:30",
     "end": "2026-12-06T22:00:00+05:30",
-    "feel": "Even",
-    "line": "The clearest part of the day from 5:51pm. An even evening that asks little of you."
+    "feel": "Patchy, then clear",
+    "line": "A stuck stretch from 4:26pm to 5:51pm. Then the clearest part of the day from 5:51pm."
    }
   ],
   "areas_now": [],
@@ -226,8 +227,8 @@
   "headlines": {
    "before": "A steady day, with its best hour at 5:51pm.",
    "during": "Right now is the clearest it gets today, until 6:54pm.",
-   "after": "A quiet evening.",
-   "after_day": "An even afternoon, with nothing pressing."
+   "after": "An ordinary evening.",
+   "after_day": "An even afternoon ahead."
   },
   "unders": {
    "before": "Today leans towards the people around them. Conversations go further than tasks.",
@@ -239,7 +240,7 @@
    "label": "Tomorrow's hour",
    "start": "2026-12-07T09:20:32+05:30",
    "end": "2026-12-07T10:17:20+05:30",
-   "text": "Good for clearing the air, if anything needs it."
+   "text": "Good for doing something active with someone."
   },
   "parts": [
    {
@@ -258,7 +259,7 @@
     "start": "2026-12-06T12:00:00+05:30",
     "end": "2026-12-06T17:00:00+05:30",
     "feel": "Even",
-    "line": "A stuck stretch from 4:26pm to 5:51pm. Otherwise, a smooth afternoon, fine for routine work."
+    "line": "A smooth afternoon, fine for routine work."
    },
    {
     "id": "evening",
@@ -266,8 +267,8 @@
     "range": "5 to 10pm",
     "start": "2026-12-06T17:00:00+05:30",
     "end": "2026-12-06T22:00:00+05:30",
-    "feel": "Even",
-    "line": "The clearest part of the day from 5:51pm. An even evening that asks little of {name}."
+    "feel": "Patchy, then clear",
+    "line": "A stuck stretch from 4:26pm to 5:51pm. Then the clearest part of the day from 5:51pm."
    }
   ],
   "areas_now": [],

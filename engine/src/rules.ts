@@ -267,8 +267,9 @@ export function scoreDay(natal: any, daily: any, prev: PrevDay | null = null): D
   const part = (id: PartBrief["id"], s: string, e: string): PartBrief => {
     const S = T(s), E = T(e);
     const v = (vAt(S) + vAt(E - (E - S) / 2) + vAt(E - (E - S) / 10)) / 3;
-    const bS = hourStart ? T(hourStart) : null, rS = rk ? T(rk.start) : null;
-    return { id, start: s, end: e, band: band(v), has_best: !!best && bS !== null && S <= bS && bS < E, has_rk: rS !== null && S <= rS && rS < E };
+    // The stuck stretch belongs to the part holding most of it (11:49am to 12:50pm is afternoon).
+    const bS = hourStart ? T(hourStart) : null, rM = rk ? (T(rk.start) + T(rk.end)) / 2 : null;
+    return { id, start: s, end: e, band: band(v), has_best: !!best && bS !== null && S <= bS && bS < E, has_rk: rM !== null && S <= rM && rM < E };
   };
   const parts = [part("morning", morningStart, noon), part("afternoon", noon, five), part("evening", five, ten)];
 

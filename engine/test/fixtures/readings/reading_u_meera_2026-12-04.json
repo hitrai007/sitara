@@ -22,7 +22,7 @@
  ],
  "home": {
   "headline": "A heavy start, and that's the day, not you. It should feel lighter from 1:03pm.",
-  "summary": "1:03pm suits choosing a gift, if you feel up to it. Tomorrow starts lighter.",
+  "summary": "1:03pm suits choosing a gift, if you feel like it. Tomorrow starts lighter.",
   "chapters": [
    {
     "label": "Until 1:03pm",
@@ -120,7 +120,7 @@
    "before": "A heavy start, and that's the day, not you. It should feel lighter from 1:03pm.",
    "during": "The day is at its easiest now, until 1:55pm.",
    "after": "A quiet evening, steady until 11:02pm.",
-   "after_day": "An even afternoon, with nothing pressing."
+   "after_day": "An even afternoon ahead."
   },
   "unders": {
    "before": "Today leans towards the people around you. Conversations go further than tasks.",
@@ -169,7 +169,7 @@
     "start": "2026-12-04T22:00:00+05:30",
     "end": "2026-12-05T07:00:19+05:30",
     "feel": "A turning point",
-    "line": "The Moon moves into a new sign at 11:02pm, so tomorrow may feel different."
+    "line": "The Moon moves into a new sign tonight, at 11:02pm, so tomorrow may feel different."
    }
   ],
   "areas_now": [
@@ -236,7 +236,7 @@
  },
  "home_third": {
   "headline": "A heavy start, and that's the day, not {name}. It should feel lighter from 1:03pm.",
-  "summary": "1:03pm suits choosing a gift, if {name} feels up to it. Tomorrow starts lighter.",
+  "summary": "1:03pm suits choosing a gift, if {name} feels like it. Tomorrow starts lighter.",
   "chapters": [
    {
     "label": "Until 1:03pm",
@@ -325,7 +325,7 @@
    "before": "A heavy start, and that's the day, not {name}. It should feel lighter from 1:03pm.",
    "during": "The day is at its easiest now, until 1:55pm.",
    "after": "A quiet evening, steady until 11:02pm.",
-   "after_day": "An even afternoon, with nothing pressing."
+   "after_day": "An even afternoon ahead."
   },
   "unders": {
    "before": "Today leans towards the people around them. Conversations go further than tasks.",
@@ -374,7 +374,7 @@
     "start": "2026-12-04T22:00:00+05:30",
     "end": "2026-12-05T07:00:19+05:30",
     "feel": "A turning point",
-    "line": "The Moon moves into a new sign at 11:02pm, so tomorrow may feel different."
+    "line": "The Moon moves into a new sign tonight, at 11:02pm, so tomorrow may feel different."
    }
   ],
   "areas_now": [

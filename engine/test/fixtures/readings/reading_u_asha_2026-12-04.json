@@ -101,7 +101,7 @@
    "before": "A steady day, with its best hour at 12:09pm.",
    "during": "The day is at its easiest now, until 1:06pm.",
    "after": "A quiet evening, steady until 11:02pm.",
-   "after_day": "An even afternoon, with nothing pressing."
+   "after_day": "An even afternoon ahead."
   },
   "unders": {
    "before": "Today leans towards work and getting things done. Steady effort counts more than talk.",
@@ -113,7 +113,7 @@
    "label": "Tomorrow's hour",
    "start": "2026-12-05T08:22:43+05:30",
    "end": "2026-12-05T09:19:33+05:30",
-   "text": "Good for clearing the air, if anything needs it."
+   "text": "Good for doing something active with someone."
   },
   "parts": [
    {
@@ -150,7 +150,7 @@
     "start": "2026-12-04T22:00:00+05:30",
     "end": "2026-12-05T06:29:02+05:30",
     "feel": "A turning point",
-    "line": "The Moon moves into a new sign at 11:02pm, so tomorrow may feel different."
+    "line": "The Moon moves into a new sign tonight, at 11:02pm, so tomorrow may feel different."
    }
   ],
   "areas_now": [
@@ -264,7 +264,7 @@
    "before": "A steady day, with its best hour at 12:09pm.",
    "during": "The day is at its easiest now, until 1:06pm.",
    "after": "A quiet evening, steady until 11:02pm.",
-   "after_day": "An even afternoon, with nothing pressing."
+   "after_day": "An even afternoon ahead."
   },
   "unders": {
    "before": "Today leans towards work and getting things done. Steady effort counts more than talk.",
@@ -276,7 +276,7 @@
    "label": "Tomorrow's hour",
    "start": "2026-12-05T08:22:43+05:30",
    "end": "2026-12-05T09:19:33+05:30",
-   "text": "Good for clearing the air, if anything needs it."
+   "text": "Good for doing something active with someone."
   },
   "parts": [
    {
@@ -313,7 +313,7 @@
     "start": "2026-12-04T22:00:00+05:30",
     "end": "2026-12-05T06:29:02+05:30",
     "feel": "A turning point",
-    "line": "The Moon moves into a new sign at 11:02pm, so tomorrow may feel different."
+    "line": "The Moon moves into a new sign tonight, at 11:02pm, so tomorrow may feel different."
    }
   ],
   "areas_now": [

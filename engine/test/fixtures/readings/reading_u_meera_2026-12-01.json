@@ -15,7 +15,8 @@
   "A plain start, fine for the everyday list.",
   "An ordinary afternoon, easy to work through.",
   "A plain evening, good for winding down.",
-  "This is the easiest stretch of your day, until {t}."
+  "This is the easiest stretch of your day, until {t}.",
+  "An even evening."
  ],
  "home": {
   "headline": "A steady day, with its best hour at 8:41am.",
@@ -99,8 +100,8 @@
   "headlines": {
    "before": "A steady day, with its best hour at 8:41am.",
    "during": "This is the easiest stretch of your day, until 9:33am.",
-   "after": "A quiet evening.",
-   "after_day": "An even afternoon, with nothing pressing."
+   "after": "An even evening.",
+   "after_day": "An even afternoon ahead."
   },
   "unders": {
    "before": "Today leans towards the people around you. Conversations go further than tasks.",
@@ -226,8 +227,8 @@
   "headlines": {
    "before": "A steady day, with its best hour at 8:41am.",
    "during": "This is the easiest stretch of {name}'s day, until 9:33am.",
-   "after": "A quiet evening.",
-   "after_day": "An even afternoon, with nothing pressing."
+   "after": "An even evening.",
+   "after_day": "An even afternoon ahead."
   },
   "unders": {
    "before": "Today leans towards the people around them. Conversations go further than tasks.",

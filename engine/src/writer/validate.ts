@@ -44,6 +44,7 @@ const PHRASES: [string, RegExp][] = [
   ["been meaning to", /\bbeen meaning to\b/i], ["landing at", /\blanding at\b/i], ["starting at", /\bstarting at\b/i],
   ["a better hour", /\ba better hour\b/i], ["sitting with you", /\bsitting with you\b/i],
   ["harder conversation", /\bharder conversations?\b/i], ["ask, settle or plan", /\bask, settle or plan\b/i],
+  ["keep it open", /\bkeep it open\b/i], ["worth going", /\bworth going\b/i], ["yours to spend", /\byours to spend\b/i],
   ["clearing the air without an if", /\bclearing the air\b(?!,? if\b)/i],
 ];
 /** Streak words, checked only in the headline, the line under it and the push. */

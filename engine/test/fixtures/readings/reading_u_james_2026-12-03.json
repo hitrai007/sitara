@@ -15,7 +15,8 @@
   "An unhurried start, which suits routine work.",
   "A smooth afternoon, fine for routine work.",
   "A calm evening, fine at your own pace.",
-  "The day is at its easiest now, until {t}."
+  "The day is at its easiest now, until {t}.",
+  "A plain, steady evening."
  ],
  "home": {
   "headline": "A steady day, with its best hour at 3:11pm.",
@@ -101,8 +102,8 @@
   "headlines": {
    "before": "A steady day, with its best hour at 3:11pm.",
    "during": "The day is at its easiest now, until 3:52pm.",
-   "after": "A quiet evening.",
-   "after_day": "An even afternoon, with nothing pressing."
+   "after": "A plain, steady evening.",
+   "after_day": "An even afternoon ahead."
   },
   "unders": {
    "before": "Today leans towards work and getting things done. Steady effort counts more than talk.",
@@ -246,8 +247,8 @@
   "headlines": {
    "before": "A steady day, with its best hour at 3:11pm.",
    "during": "The day is at its easiest now, until 3:52pm.",
-   "after": "A quiet evening.",
-   "after_day": "An even afternoon, with nothing pressing."
+   "after": "A plain, steady evening.",
+   "after_day": "An even afternoon ahead."
   },
   "unders": {
    "before": "Today leans towards work and getting things done. Steady effort counts more than talk.",

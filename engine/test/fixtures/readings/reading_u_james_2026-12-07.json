@@ -16,12 +16,13 @@
   "Effort goes further today, good for following up on something already moving.",
   "An even start. Small tasks go quickly.",
   "You're in the best part of today, until {t}.",
+  "An evening with energy left in it.",
   "You have energy to spare, good for a walk or a fresh routine.",
   "Work moves well today. A good day for the follow-up."
  ],
  "home": {
   "headline": "A slow start that should feel easier from 3:10pm.",
-  "summary": "3:10pm suits time with someone you look up to, if you feel up to it.",
+  "summary": "3:10pm suits time with someone you look up to, if you feel like it.",
   "chapters": [
    {
     "label": "Until 3:10pm",
@@ -118,7 +119,7 @@
   "headlines": {
    "before": "A slow start that should feel easier from 3:10pm.",
    "during": "You're in the best part of today, until 3:50pm.",
-   "after": "A bright evening.",
+   "after": "An evening with energy left in it.",
    "after_day": "A strong afternoon, with momentum on your side."
   },
   "unders": {
@@ -145,7 +146,7 @@
     "start": "2026-12-07T12:00:00+00:00",
     "end": "2026-12-07T17:00:00+00:00",
     "feel": "Clear and bright",
-    "line": "The clearest part of the day from 3:10pm. The strongest stretch of the day, good for what matters most."
+    "line": "The clearest part of the day from 3:10pm. A strong stretch, good for what matters most."
    },
    {
     "id": "evening",
@@ -213,7 +214,7 @@
  },
  "home_third": {
   "headline": "A slow start that should feel easier from 3:10pm.",
-  "summary": "3:10pm suits time with someone you look up to, if {name} feels up to it.",
+  "summary": "3:10pm suits time with someone you look up to, if {name} feels like it.",
   "chapters": [
    {
     "label": "Until 3:10pm",
@@ -301,7 +302,7 @@
   "headlines": {
    "before": "A slow start that should feel easier from 3:10pm.",
    "during": "{name} is in the best part of today, until 3:50pm.",
-   "after": "A bright evening.",
+   "after": "An evening with energy left in it.",
    "after_day": "A strong afternoon, with momentum on their side."
   },
   "unders": {
@@ -328,7 +329,7 @@
     "start": "2026-12-07T12:00:00+00:00",
     "end": "2026-12-07T17:00:00+00:00",
     "feel": "Clear and bright",
-    "line": "The clearest part of the day from 3:10pm. The strongest stretch of the day, good for what matters most."
+    "line": "The clearest part of the day from 3:10pm. A strong stretch, good for what matters most."
    },
    {
     "id": "evening",

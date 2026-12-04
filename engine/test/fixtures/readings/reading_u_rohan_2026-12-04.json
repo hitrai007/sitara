@@ -15,6 +15,7 @@
   "A day to keep money things simple.",
   "A gentle evening, with no rush in it.",
   "The day is at its easiest now, until {t}.",
+  "A plain, steady evening.",
   "Energy runs a little low today, so a gentler pace suits it.",
   "Not a day for new starts at work. Wrapping up suits it.",
   "Money matters can keep for now."
@@ -120,7 +121,7 @@
   "headlines": {
    "before": "A heavy morning, and it's the sky, not you. It should feel lighter from 6:31pm.",
    "during": "The day is at its easiest now, until 7:51pm.",
-   "after": "A quiet evening.",
+   "after": "A plain, steady evening.",
    "after_day": "A slower afternoon, better kept light."
   },
   "unders": {
@@ -307,7 +308,7 @@
   "headlines": {
    "before": "A heavy morning, and it's the sky, not {name}. It should feel lighter from 6:31pm.",
    "during": "The day is at its easiest now, until 7:51pm.",
-   "after": "A quiet evening.",
+   "after": "A plain, steady evening.",
    "after_day": "A slower afternoon, better kept light."
   },
   "unders": {

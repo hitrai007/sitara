@@ -15,6 +15,7 @@
   "An ordinary start, good for small jobs.",
   "Even and workable.",
   "A quiet evening, with nothing pressing.",
+  "An ordinary evening.",
   "Energy is lower than usual. Small breaks help.",
   "A slower work day, better for loose ends.",
   "Money matters can keep for now."
@@ -115,8 +116,8 @@
   "headlines": {
    "before": "An ordinary day, easier in the morning.",
    "during": "Your good window is now, until 1pm.",
-   "after": "A quiet evening.",
-   "after_day": "An even afternoon, with nothing pressing."
+   "after": "An ordinary evening.",
+   "after_day": "An even afternoon ahead."
   },
   "unders": {
    "before": "Today leans towards money and the practical side of life. Small sums matter.",
@@ -288,8 +289,8 @@
   "headlines": {
    "before": "An ordinary day, easier in the morning.",
    "during": "{name}'s good window is now, until 1pm.",
-   "after": "A quiet evening.",
-   "after_day": "An even afternoon, with nothing pressing."
+   "after": "An ordinary evening.",
+   "after_day": "An even afternoon ahead."
   },
   "unders": {
    "before": "Today leans towards money and the practical side of life. Small sums matter.",

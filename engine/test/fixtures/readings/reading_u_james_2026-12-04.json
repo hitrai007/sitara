@@ -15,6 +15,7 @@
   "Money matters can keep for now.",
   "A quiet evening, with nothing pressing.",
   "The clearest part of your day is now, until {t}.",
+  "An ordinary evening.",
   "A lower-energy day, better for steady than fast.",
   "Not a day for new starts at work. Wrapping up suits it.",
   "Anything you don't need can wait a day."
@@ -120,7 +121,7 @@
   "headlines": {
    "before": "A heavy morning, and that's the day, not you. It should feel lighter from 6:31pm.",
    "during": "The clearest part of your day is now, until 7:51pm.",
-   "after": "A quiet evening.",
+   "after": "An ordinary evening.",
    "after_day": "A slower afternoon, better kept light."
   },
   "unders": {
@@ -307,7 +308,7 @@
   "headlines": {
    "before": "A heavy morning, and that's the day, not {name}. It should feel lighter from 6:31pm.",
    "during": "The clearest part of {name}'s day is now, until 7:51pm.",
-   "after": "A quiet evening.",
+   "after": "An ordinary evening.",
    "after_day": "A slower afternoon, better kept light."
   },
   "unders": {

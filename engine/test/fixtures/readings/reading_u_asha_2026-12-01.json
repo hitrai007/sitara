@@ -9,18 +9,19 @@
  "start_flag": "maintain",
  "headline_area": "love",
  "hard": true,
- "notification": "A slow start. It should feel easier from 4:53pm.",
+ "notification": "A good day. 4:53pm is a good hour for family and the people closest to you.",
  "lines_used": [
-  "and it passes",
+  "That hour suits {use}.",
   "Energy is up today. A good day to get moving.",
   "Things you've started move more easily today.",
   "Right now is the clearest it gets today, until {t}.",
+  "An evening with energy left in it.",
   "More energy than usual, which suits something active.",
   "A good day for work that's already in motion."
  ],
  "home": {
-  "headline": "A slow start that should feel easier from 4:53pm.",
-  "summary": "4:53pm suits family and the people closest to you, if you feel up to it. Friday looks lighter.",
+  "headline": "A good day, at its best from 4:53pm.",
+  "summary": "That hour suits family and the people closest to you.",
   "chapters": [
    {
     "label": "Until 4:53pm",
@@ -32,7 +33,7 @@
    },
    {
     "label": "After that",
-    "text": "Good for carrying on with what you started. Friday looks lighter."
+    "text": "Good for carrying on with what you started."
    }
   ],
   "areas": [
@@ -118,13 +119,13 @@
   "during": "You're in your good hour now, until 5:50pm.",
   "later": {
    "headline": "Your good hour was at 4:53pm. The rest of the day keeps its pace.",
-   "summary": "Tomorrow's good hour opens at 2:02pm. Friday looks lighter."
+   "summary": "Tomorrow's good hour opens at 2:02pm."
   },
   "theme": "Today leans towards the people around you. Conversations go further than tasks.",
   "headlines": {
    "before": "A good day, at its best from 4:53pm.",
    "during": "Right now is the clearest it gets today, until 5:50pm.",
-   "after": "A bright evening.",
+   "after": "An evening with energy left in it.",
    "after_day": "A strong afternoon, with momentum on your side."
   },
   "unders": {
@@ -223,8 +224,8 @@
   ]
  },
  "home_third": {
-  "headline": "A slow start that should feel easier from 4:53pm.",
-  "summary": "4:53pm suits family and the people closest to you, if {name} feels up to it. Friday looks lighter.",
+  "headline": "A good day, at its best from 4:53pm.",
+  "summary": "That hour suits family and the people closest to you.",
   "chapters": [
    {
     "label": "Until 4:53pm",
@@ -236,7 +237,7 @@
    },
    {
     "label": "After that",
-    "text": "Good for carrying on with what they started. Friday looks lighter."
+    "text": "Good for carrying on with what they started."
    }
   ],
   "areas": [
@@ -306,13 +307,13 @@
   "during": "{name} is in their good hour now, until 5:50pm.",
   "later": {
    "headline": "{name}'s good hour was at 4:53pm. The rest of the day keeps its pace.",
-   "summary": "Tomorrow's good hour opens at 2:02pm. Friday looks lighter."
+   "summary": "Tomorrow's good hour opens at 2:02pm."
   },
   "theme": "Today leans towards the people around them. Conversations go further than tasks.",
   "headlines": {
    "before": "A good day, at its best from 4:53pm.",
    "during": "Right now is the clearest it gets today, until 5:50pm.",
-   "after": "A bright evening.",
+   "after": "An evening with energy left in it.",
    "after_day": "A strong afternoon, with momentum on their side."
   },
   "unders": {

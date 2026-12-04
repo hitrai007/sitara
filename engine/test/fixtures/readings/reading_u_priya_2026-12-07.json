@@ -14,6 +14,7 @@
   "An even start. Small tasks go quickly.",
   "An unremarkable afternoon, easy to get through.",
   "An even evening that asks little of you.",
+  "A calm end to the day.",
   "A lively day, good for a workout or a long walk."
  ],
  "home": {
@@ -89,8 +90,8 @@
   "headlines": {
    "before": "An ordinary day, easier in the morning.",
    "during": "Your good window is now, until 11am.",
-   "after": "A quiet evening.",
-   "after_day": "An even afternoon, with nothing pressing."
+   "after": "A calm end to the day.",
+   "after_day": "An even afternoon ahead."
   },
   "unders": {
    "before": "Today leans towards your body and energy. How you pace yourself shapes the day.",
@@ -107,7 +108,7 @@
     "start": "2026-12-07T07:09:47-08:00",
     "end": "2026-12-07T12:00:00-08:00",
     "feel": "Patchy, then clear",
-    "line": "A stuck stretch from 8:22am to 9:34am. Then the clearest part of the day from 9am."
+    "line": "A stuck stretch from 8:22am to 9:34am. Then the clearest part of the day from 9:34am."
    },
    {
     "id": "afternoon",
@@ -218,8 +219,8 @@
   "headlines": {
    "before": "An ordinary day, easier in the morning.",
    "during": "{name}'s good window is now, until 11am.",
-   "after": "A quiet evening.",
-   "after_day": "An even afternoon, with nothing pressing."
+   "after": "A calm end to the day.",
+   "after_day": "An even afternoon ahead."
   },
   "unders": {
    "before": "Today leans towards your body and energy. How you pace yourself shapes the day.",
@@ -236,7 +237,7 @@
     "start": "2026-12-07T07:09:47-08:00",
     "end": "2026-12-07T12:00:00-08:00",
     "feel": "Patchy, then clear",
-    "line": "A stuck stretch from 8:22am to 9:34am. Then the clearest part of the day from 9am."
+    "line": "A stuck stretch from 8:22am to 9:34am. Then the clearest part of the day from 9:34am."
    },
    {
     "id": "afternoon",

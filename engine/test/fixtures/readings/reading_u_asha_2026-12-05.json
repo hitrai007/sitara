@@ -9,17 +9,18 @@
  "start_flag": "maintain",
  "headline_area": "love",
  "hard": false,
- "notification": "A steady day. 8:22am is a good hour for clearing the air, if anything needs it.",
+ "notification": "A steady day. 8:22am is a good hour for doing something active with someone.",
  "lines_used": [
   "It's a good hour for {use}.",
   "A regular morning, good for getting small things out of the way.",
   "An unremarkable afternoon, easy to get through.",
   "A quiet evening, with nothing pressing.",
-  "You're in the best part of today, until {t}."
+  "You're in the best part of today, until {t}.",
+  "An even evening."
  ],
  "home": {
   "headline": "A steady day, with its best hour at 8:22am.",
-  "summary": "It's a good hour for clearing the air, if anything needs it.",
+  "summary": "It's a good hour for doing something active with someone.",
   "chapters": [
    {
     "label": "Until 8:22am",
@@ -39,7 +40,7 @@
    "best": {
     "start": "2026-12-05T08:22:43+05:30",
     "end": "2026-12-05T09:19:33+05:30",
-    "text": "Good for clearing the air, if anything needs it."
+    "text": "Good for doing something active with someone."
    },
    "avoid": {
     "start": "2026-12-05T09:19:33+05:30",
@@ -99,8 +100,8 @@
   "headlines": {
    "before": "A steady day, with its best hour at 8:22am.",
    "during": "You're in the best part of today, until 9:19am.",
-   "after": "A quiet evening.",
-   "after_day": "An even afternoon, with nothing pressing."
+   "after": "An even evening.",
+   "after_day": "An even afternoon ahead."
   },
   "unders": {
    "before": "Today leans towards the people around you. Conversations go further than tasks.",
@@ -162,7 +163,7 @@
  },
  "home_third": {
   "headline": "A steady day, with its best hour at 8:22am.",
-  "summary": "It's a good hour for clearing the air, if anything needs it.",
+  "summary": "It's a good hour for doing something active with someone.",
   "chapters": [
    {
     "label": "Until 8:22am",
@@ -182,7 +183,7 @@
    "best": {
     "start": "2026-12-05T08:22:43+05:30",
     "end": "2026-12-05T09:19:33+05:30",
-    "text": "Good for clearing the air, if anything needs it."
+    "text": "Good for doing something active with someone."
    },
    "avoid": {
     "start": "2026-12-05T09:19:33+05:30",
@@ -226,8 +227,8 @@
   "headlines": {
    "before": "A steady day, with its best hour at 8:22am.",
    "during": "{name} is in the best part of today, until 9:19am.",
-   "after": "A quiet evening.",
-   "after_day": "An even afternoon, with nothing pressing."
+   "after": "An even evening.",
+   "after_day": "An even afternoon ahead."
   },
   "unders": {
    "before": "Today leans towards the people around them. Conversations go further than tasks.",

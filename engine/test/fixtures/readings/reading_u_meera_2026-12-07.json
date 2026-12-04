@@ -11,17 +11,18 @@
  "hard": false,
  "notification": "A good day. 5:23pm is a good hour for work that needs a good eye.",
  "lines_used": [
-  "It's a good hour for {use}.",
+  "That hour suits {use}.",
   "A lively day, good for a workout or a long walk.",
   "Work moves well today. A good day for the follow-up.",
   "An ordinary start, good for small jobs.",
   "You're in the best part of today, until {t}.",
+  "The evening keeps its pace.",
   "More energy than usual, which suits something active.",
   "A productive day, good for moving something already started forward."
  ],
  "home": {
   "headline": "A good day, with your best hour at 5:23pm.",
-  "summary": "It's a good hour for work that needs a good eye.",
+  "summary": "That hour suits work that needs a good eye.",
   "chapters": [
    {
     "label": "Until 5:23pm",
@@ -118,8 +119,8 @@
   "headlines": {
    "before": "A good day, with your best hour at 5:23pm.",
    "during": "You're in the best part of today, until 6:31pm.",
-   "after": "A bright evening.",
-   "after_day": "An even afternoon, with nothing pressing."
+   "after": "The evening keeps its pace.",
+   "after_day": "An even afternoon ahead."
   },
   "unders": {
    "before": "Today leans towards work and getting things done. Steady effort counts more than talk.",
@@ -213,7 +214,7 @@
  },
  "home_third": {
   "headline": "A good day, with {name}'s best hour at 5:23pm.",
-  "summary": "It's a good hour for work that needs a good eye.",
+  "summary": "That hour suits work that needs a good eye.",
   "chapters": [
    {
     "label": "Until 5:23pm",
@@ -301,8 +302,8 @@
   "headlines": {
    "before": "A good day, with {name}'s best hour at 5:23pm.",
    "during": "{name} is in the best part of today, until 6:31pm.",
-   "after": "A bright evening.",
-   "after_day": "An even afternoon, with nothing pressing."
+   "after": "The evening keeps its pace.",
+   "after_day": "An even afternoon ahead."
   },
   "unders": {
    "before": "Today leans towards work and getting things done. Steady effort counts more than talk.",

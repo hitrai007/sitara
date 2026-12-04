@@ -16,6 +16,7 @@
   "An unremarkable afternoon, easy to get through.",
   "A quiet evening, with nothing pressing.",
   "Right now is the clearest it gets today, until {t}.",
+  "A calm end to the day.",
   "Things you've started move more easily today."
  ],
  "home": {
@@ -105,8 +106,8 @@
   "headlines": {
    "before": "A strong start, with its best hour at 7:52am.",
    "during": "Right now is the clearest it gets today, until 8:31am.",
-   "after": "A quiet evening.",
-   "after_day": "An even afternoon, with nothing pressing."
+   "after": "A calm end to the day.",
+   "after_day": "An even afternoon ahead."
   },
   "unders": {
    "before": "Today leans towards the people around you. Conversations go further than tasks.",
@@ -155,7 +156,7 @@
     "start": "2026-12-06T22:00:00+00:00",
     "end": "2026-12-07T07:53:18+00:00",
     "feel": "A turning point",
-    "line": "The Moon moves into a new sign at 3:44am, so tomorrow may feel different."
+    "line": "The Moon moves into a new sign overnight, at 3:44am, so tomorrow may feel different."
    }
   ],
   "areas_now": [
@@ -258,8 +259,8 @@
   "headlines": {
    "before": "A strong start, with its best hour at 7:52am.",
    "during": "Right now is the clearest it gets today, until 8:31am.",
-   "after": "A quiet evening.",
-   "after_day": "An even afternoon, with nothing pressing."
+   "after": "A calm end to the day.",
+   "after_day": "An even afternoon ahead."
   },
   "unders": {
    "before": "Today leans towards the people around them. Conversations go further than tasks.",
@@ -308,7 +309,7 @@
     "start": "2026-12-06T22:00:00+00:00",
     "end": "2026-12-07T07:53:18+00:00",
     "feel": "A turning point",
-    "line": "The Moon moves into a new sign at 3:44am, so tomorrow may feel different."
+    "line": "The Moon moves into a new sign overnight, at 3:44am, so tomorrow may feel different."
    }
   ],
   "areas_now": [

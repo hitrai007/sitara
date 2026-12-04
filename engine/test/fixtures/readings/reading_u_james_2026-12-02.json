@@ -17,6 +17,7 @@
   "An unremarkable afternoon, easy to get through.",
   "A plain evening, good for winding down.",
   "You're in the best part of today, until {t}.",
+  "A settled evening.",
   "Energy is lower than usual, and the first hours may not tell the whole story.",
   "Work moves slower, so finishing suits it more than starting.",
   "A day to keep money things simple."
@@ -122,8 +123,8 @@
   "headlines": {
    "before": "A steady day, with its best hour at 7:46am.",
    "during": "You're in the best part of today, until 8:27am.",
-   "after": "A quiet evening.",
-   "after_day": "An even afternoon, with nothing pressing."
+   "after": "A settled evening.",
+   "after_day": "An even afternoon ahead."
   },
   "unders": {
    "before": "Today leans towards money and the practical side of life. Small sums matter.",
@@ -144,8 +145,8 @@
     "range": "until 12pm",
     "start": "2026-12-02T07:46:52+00:00",
     "end": "2026-12-02T12:00:00+00:00",
-    "feel": "Clear, then patchy",
-    "line": "A stuck stretch from 11:49am to 12:50pm. Otherwise, a regular morning, good for getting small things out of the way."
+    "feel": "Even",
+    "line": "The clearest part of the day from 7:46am. A regular morning, good for getting small things out of the way."
    },
    {
     "id": "afternoon",
@@ -154,7 +155,7 @@
     "start": "2026-12-02T12:00:00+00:00",
     "end": "2026-12-02T17:00:00+00:00",
     "feel": "Even",
-    "line": "An unremarkable afternoon, easy to get through."
+    "line": "A stuck stretch from 11:49am to 12:50pm. Otherwise, an unremarkable afternoon, easy to get through."
    },
    {
     "id": "evening",
@@ -305,8 +306,8 @@
   "headlines": {
    "before": "A steady day, with its best hour at 7:46am.",
    "during": "{name} is in the best part of today, until 8:27am.",
-   "after": "A quiet evening.",
-   "after_day": "An even afternoon, with nothing pressing."
+   "after": "A settled evening.",
+   "after_day": "An even afternoon ahead."
   },
   "unders": {
    "before": "Today leans towards money and the practical side of life. Small sums matter.",
@@ -327,8 +328,8 @@
     "range": "until 12pm",
     "start": "2026-12-02T07:46:52+00:00",
     "end": "2026-12-02T12:00:00+00:00",
-    "feel": "Clear, then patchy",
-    "line": "A stuck stretch from 11:49am to 12:50pm. Otherwise, a regular morning, good for getting small things out of the way."
+    "feel": "Even",
+    "line": "The clearest part of the day from 7:46am. A regular morning, good for getting small things out of the way."
    },
    {
     "id": "afternoon",
@@ -337,7 +338,7 @@
     "start": "2026-12-02T12:00:00+00:00",
     "end": "2026-12-02T17:00:00+00:00",
     "feel": "Even",
-    "line": "An unremarkable afternoon, easy to get through."
+    "line": "A stuck stretch from 11:49am to 12:50pm. Otherwise, an unremarkable afternoon, easy to get through."
    },
    {
     "id": "evening",

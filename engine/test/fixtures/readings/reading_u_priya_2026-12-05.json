@@ -15,6 +15,7 @@
   "An unhurried start, which suits routine work.",
   "A smooth afternoon, fine for routine work.",
   "A plain evening, good for winding down.",
+  "A plain, steady evening.",
   "A lower-energy day, better for steady than fast.",
   "A day for wrapping things up rather than opening new ones.",
   "Money can stay in the background today."
@@ -115,8 +116,8 @@
   "headlines": {
    "before": "An ordinary day, easier in the evening.",
    "during": "Your good window is now, until 8pm.",
-   "after": "A quiet evening.",
-   "after_day": "An even afternoon, with nothing pressing."
+   "after": "A plain, steady evening.",
+   "after_day": "An even afternoon ahead."
   },
   "unders": {
    "before": "Today leans towards money and the practical side of life. Small sums matter.",
@@ -288,8 +289,8 @@
   "headlines": {
    "before": "An ordinary day, easier in the evening.",
    "during": "{name}'s good window is now, until 8pm.",
-   "after": "A quiet evening.",
-   "after_day": "An even afternoon, with nothing pressing."
+   "after": "A plain, steady evening.",
+   "after_day": "An even afternoon ahead."
   },
   "unders": {
    "before": "Today leans towards money and the practical side of life. Small sums matter.",

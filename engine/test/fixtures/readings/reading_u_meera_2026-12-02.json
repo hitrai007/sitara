@@ -9,16 +9,17 @@
  "start_flag": "maintain",
  "headline_area": "love",
  "hard": true,
- "notification": "A slow start. It should feel easier from 2:46pm.",
+ "notification": "A good day. 2:46pm is a good hour for keeping a promise.",
  "lines_used": [
-  "and it's the sky, not you",
+  "That hour suits {use}.",
   "A gentle evening, with no rush in it.",
   "You're in the best part of today, until {t}.",
+  "A calm end to the day.",
   "You have energy to spare, good for a walk or a fresh routine."
  ],
  "home": {
-  "headline": "A slow start that should feel easier from 2:46pm.",
-  "summary": "2:46pm suits keeping a promise, if you feel up to it. Tomorrow starts lighter.",
+  "headline": "A good day, at its best from 2:46pm.",
+  "summary": "That hour suits keeping a promise.",
   "chapters": [
    {
     "label": "Until 2:46pm",
@@ -30,7 +31,7 @@
    },
    {
     "label": "After that",
-    "text": "A light pace suits it. Tomorrow starts lighter."
+    "text": "A light pace suits it."
    }
   ],
   "areas": [],
@@ -102,13 +103,13 @@
   "during": "You're in your good hour now, until 3:38pm.",
   "later": {
    "headline": "Your good hour was at 2:46pm. The rest of the day runs steady.",
-   "summary": "Tomorrow starts lighter, and its good hour opens at 8:42am."
+   "summary": "Tomorrow's good hour opens at 8:42am."
   },
   "theme": "Today leans towards the people around you. Conversations go further than tasks.",
   "headlines": {
    "before": "A good day, at its best from 2:46pm.",
    "during": "You're in the best part of today, until 3:38pm.",
-   "after": "A quiet evening.",
+   "after": "A calm end to the day.",
    "after_day": "A strong afternoon, with momentum on your side."
   },
   "unders": {
@@ -186,8 +187,8 @@
   ]
  },
  "home_third": {
-  "headline": "A slow start that should feel easier from 2:46pm.",
-  "summary": "2:46pm suits keeping a promise, if {name} feels up to it. Tomorrow starts lighter.",
+  "headline": "A good day, at its best from 2:46pm.",
+  "summary": "That hour suits keeping a promise.",
   "chapters": [
    {
     "label": "Until 2:46pm",
@@ -199,7 +200,7 @@
    },
    {
     "label": "After that",
-    "text": "A light pace suits it. Tomorrow starts lighter."
+    "text": "A light pace suits it."
    }
   ],
   "areas": [],
@@ -255,13 +256,13 @@
   "during": "{name} is in their good hour now, until 3:38pm.",
   "later": {
    "headline": "{name}'s good hour was at 2:46pm. The rest of the day runs steady.",
-   "summary": "Tomorrow starts lighter, and its good hour opens at 8:42am."
+   "summary": "Tomorrow's good hour opens at 8:42am."
   },
   "theme": "Today leans towards the people around them. Conversations go further than tasks.",
   "headlines": {
    "before": "A good day, at its best from 2:46pm.",
    "during": "{name} is in the best part of today, until 3:38pm.",
-   "after": "A quiet evening.",
+   "after": "A calm end to the day.",
    "after_day": "A strong afternoon, with momentum on their side."
   },
   "unders": {

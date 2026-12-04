@@ -13,6 +13,7 @@
  "lines_used": [
   "You have energy to spare, good for a walk or a fresh routine.",
   "A productive day, good for moving something already started forward.",
+  "The evening keeps its pace.",
   "Energy is up today. A good day to get moving.",
   "A good day for work that's already in motion."
  ],
@@ -112,7 +113,7 @@
   "headlines": {
    "before": "A bright day, at its best in the afternoon.",
    "during": "Your good window is now, until 6pm.",
-   "after": "A bright evening.",
+   "after": "The evening keeps its pace.",
    "after_day": "A strong afternoon, with momentum on your side."
   },
   "unders": {
@@ -285,7 +286,7 @@
   "headlines": {
    "before": "A bright day, at its best in the afternoon.",
    "during": "{name}'s good window is now, until 6pm.",
-   "after": "A bright evening.",
+   "after": "The evening keeps its pace.",
    "after_day": "A strong afternoon, with momentum on their side."
   },
   "unders": {

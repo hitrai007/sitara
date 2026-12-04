@@ -566,7 +566,7 @@ guesses and are expected to change with real use.
    `test/rules.test.ts` checks the time and no-repeat rules over 120 London winter days.
 9. **Leave empty.** Rahu Kaal, shown only if it starts after 07:30 and does not overlap the hour.
 10. **Night.** If the Moon changes sign between 22:00 and the next sunrise (about 1 night in 7), the
-    reading gets a Night part: "A turning point. The Moon moves into a new sign at 1:12am, so
+    reading gets a Night part: "A turning point. The Moon moves into a new sign overnight, at 1:12am, so
     tomorrow may feel different." Until 4 Dec 2026 it also fired on nakshatra changes (43 percent of
     days) and said "Unsettled"; Hitesh approved the quieter version after the backtest.
 11. **The day in parts.** Morning, afternoon and evening are each banded from three samples.
@@ -597,6 +597,28 @@ lines changed with it: "the task you've been putting off" is now "a task that's 
 carries one time only ("A strong start, with its best hour at 7:52am"; it used to add "until about
 8:08am", which both models kept dropping), and the no-birth-time line under the headline is just
 "Your good window is around 7 to 9am" (the "if anything can wait until then" tail read badly).
+**Fixes after the second blind test (4 Dec 2026, approved by Hitesh from Grok's review).** Errors that
+showed up in both models' readings came from the engine, so they were fixed here:
+- the "clearest part of the day" never starts inside the stuck stretch (a no-birth-time window can
+  overlap it; the line then says the clearest part starts when the stuck stretch ends);
+- a split day whose morning still bands easy gets "A good day, at its best from 4:53pm", never
+  "A slow start" above "An easy start";
+- a slower part that holds the good hour says "Slower after that, so a light pace suits it", never
+  "A slow start" next to "the clearest part of the day";
+- a stuck stretch belongs to the part that holds most of it (11:49am to 12:50pm is afternoon);
+- the strong afternoon line is "A strong stretch", not "the strongest stretch of the day" (the best
+  hour may be in the morning);
+- the evening headline after the hour rotates (pools after_strong, after_good, after_steady) instead
+  of "A bright evening." every time;
+- stock phrases no longer double up: the hard-day tail is "if you feel like it" (it read "look up
+  to, if you feel up to it"), "nothing pressing" and "asks little of you" each live in one pool;
+- the Mars people-theme hour line "clearing the air, if anything needs it" is replaced by "doing
+  something active with someone" (a push nudging towards conflict at 8am is wrong even with an
+  "if"); "Good for long talks and slow dinners" is now "Good for unhurried time with people";
+- the Night line says "tonight" or "overnight" before the time, so "at 3:44am, so tomorrow may
+  feel different" reads clearly. The astrology wording stays: the Night line is the one place it is
+  allowed (decided with the quieter Night part).
+`test/reading.test.ts` checks the first four and the Mars line across all 35 fixtures.
 Labels use "good hour" (and "good window" without a birth time)
 everywhere, matching the app's standard from v0.8.0 ("Tomorrow's good hour"); headlines may still
 describe the day's "best hour".
@@ -676,8 +698,10 @@ headline, the line under it, push notification, the during, after and after-day 
 per part of the day and one per area. Everything else (times, windows, why, remedies, chapters,
 structure) is never touched by the model. `applyDraft` puts the rewritten lines back.
 
-**The prompt** (`prompt.ts`, version `writer-v2`, 4 Dec 2026; the blind test's first run used
-`writer-v1`): the voice guide's philosophy and rules (`docs/voice-guide.md`), plus: keep every time
+**The prompt** (`prompt.ts`, version `writer-v3`, 4 Dec 2026; the blind test's first run used
+`writer-v1`, the second `writer-v2`; v3 adds: never a "so..." add-on after what the hour suits, never
+an object, fact or feeling the draft lacks, no coaching, and the engine's "stuck stretch" stays
+"stuck"): the voice guide's philosophy and rules (`docs/voice-guide.md`), plus: keep every time
 exactly as written, add no times, keep the "if" in unplanned things, never two "if"s in a sentence,
 keep each line's length and purpose, no sentence twice, no order at the start of the line under the
 headline or the push, no assumptions about the person's life, no nudge towards conflict, no filler.
@@ -703,7 +727,7 @@ changes between readings, so it can be cached; facts and draft go in the user me
 - banned phrases, matched as whole phrases and never as single words (so "asking for what you
   need" passes): "kinder hour", "say yes", "putting off", "been meaning to", "landing at",
   "starting at", "a better hour", "sitting with you", "harder conversation", "ask, settle or plan",
-  "lands at", "lands between" and similar, and "clearing the air" unless an "if" follows;
+  "lands at", "lands between" and similar, "keep it open", "worth going", "yours to spend", and "clearing the air" unless an "if" follows;
 - in the headline, the line under it and the push only: no streak words (another, again, still,
   finally) and no order as the first word (Use, Spend, Keep, Let, Make, Save, Try and others);
 - every ban allows a word or phrase the engine's own template line for that field already uses, so

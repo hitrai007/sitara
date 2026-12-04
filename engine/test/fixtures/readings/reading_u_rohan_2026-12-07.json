@@ -15,11 +15,12 @@
   "A smooth afternoon, fine for routine work.",
   "A plain evening, good for winding down.",
   "The clearest part of your day is now, until {t}.",
+  "An even evening.",
   "Energy is lower than usual. Small breaks help."
  ],
  "home": {
   "headline": "A heavy start, and it passes. It should feel lighter from 3:10pm.",
-  "summary": "3:10pm suits speaking up for yourself, if you feel up to it.",
+  "summary": "3:10pm suits speaking up for yourself, if you feel like it.",
   "chapters": [
    {
     "label": "Until 3:10pm",
@@ -111,8 +112,8 @@
   "headlines": {
    "before": "A heavy start, and it passes. It should feel lighter from 3:10pm.",
    "during": "The clearest part of your day is now, until 3:50pm.",
-   "after": "A quiet evening.",
-   "after_day": "An even afternoon, with nothing pressing."
+   "after": "An even evening.",
+   "after_day": "An even afternoon ahead."
   },
   "unders": {
    "before": "Today leans towards the people around you. Conversations go further than tasks.",
@@ -189,7 +190,7 @@
  },
  "home_third": {
   "headline": "A heavy start, and it passes. It should feel lighter from 3:10pm.",
-  "summary": "3:10pm suits speaking up for yourself, if {name} feels up to it.",
+  "summary": "3:10pm suits speaking up for yourself, if {name} feels like it.",
   "chapters": [
    {
     "label": "Until 3:10pm",
@@ -265,8 +266,8 @@
   "headlines": {
    "before": "A heavy start, and it passes. It should feel lighter from 3:10pm.",
    "during": "The clearest part of {name}'s day is now, until 3:50pm.",
-   "after": "A quiet evening.",
-   "after_day": "An even afternoon, with nothing pressing."
+   "after": "An even evening.",
+   "after_day": "An even afternoon ahead."
   },
   "unders": {
    "before": "Today leans towards the people around them. Conversations go further than tasks.",

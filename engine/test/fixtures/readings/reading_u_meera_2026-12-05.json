@@ -11,16 +11,17 @@
  "hard": false,
  "notification": "A steady day. 5:22pm is a good hour for emails, calls and paperwork.",
  "lines_used": [
-  "That hour suits {use}.",
+  "A good hour for {use}.",
   "A regular morning, good for getting small things out of the way.",
   "Even and workable.",
   "A calm evening, fine at your own pace.",
   "The clearest part of your day is now, until {t}.",
+  "A plain, steady evening.",
   "Energy is up today. A good day to get moving."
  ],
  "home": {
   "headline": "A steady day, with its best hour at 5:22pm.",
-  "summary": "That hour suits emails, calls and paperwork.",
+  "summary": "A good hour for emails, calls and paperwork.",
   "chapters": [
    {
     "label": "Until 5:22pm",
@@ -100,8 +101,8 @@
   "headlines": {
    "before": "A steady day, with its best hour at 5:22pm.",
    "during": "The clearest part of your day is now, until 6:31pm.",
-   "after": "A quiet evening.",
-   "after_day": "An even afternoon, with nothing pressing."
+   "after": "A plain, steady evening.",
+   "after_day": "An even afternoon ahead."
   },
   "unders": {
    "before": "Today leans towards work and getting things done. Steady effort counts more than talk.",
@@ -179,7 +180,7 @@
  },
  "home_third": {
   "headline": "A steady day, with its best hour at 5:22pm.",
-  "summary": "That hour suits emails, calls and paperwork.",
+  "summary": "A good hour for emails, calls and paperwork.",
   "chapters": [
    {
     "label": "Until 5:22pm",
@@ -243,8 +244,8 @@
   "headlines": {
    "before": "A steady day, with its best hour at 5:22pm.",
    "during": "The clearest part of {name}'s day is now, until 6:31pm.",
-   "after": "A quiet evening.",
-   "after_day": "An even afternoon, with nothing pressing."
+   "after": "A plain, steady evening.",
+   "after_day": "An even afternoon ahead."
   },
   "unders": {
    "before": "Today leans towards work and getting things done. Steady effort counts more than talk.",

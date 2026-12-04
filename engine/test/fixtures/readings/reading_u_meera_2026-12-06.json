@@ -11,15 +11,16 @@
  "hard": false,
  "notification": "A steady day. 10:28am is a good hour for steady, careful work.",
  "lines_used": [
-  "A good hour for {use}.",
+  "It's a good hour for {use}.",
   "An unhurried start, which suits routine work.",
   "A steady afternoon, nothing out of the ordinary.",
   "A quiet evening, with nothing pressing.",
-  "This is the easiest stretch of your day, until {t}."
+  "This is the easiest stretch of your day, until {t}.",
+  "An ordinary evening."
  ],
  "home": {
   "headline": "A steady day, with its best hour at 10:28am.",
-  "summary": "A good hour for steady, careful work.",
+  "summary": "It's a good hour for steady, careful work.",
   "chapters": [
    {
     "label": "Until 10:28am",
@@ -99,8 +100,8 @@
   "headlines": {
    "before": "A steady day, with its best hour at 10:28am.",
    "during": "This is the easiest stretch of your day, until 11:20am.",
-   "after": "A quiet evening.",
-   "after_day": "An even afternoon, with nothing pressing."
+   "after": "An ordinary evening.",
+   "after_day": "An even afternoon ahead."
   },
   "unders": {
    "before": "Today leans towards work and getting things done. Steady effort counts more than talk.",
@@ -162,7 +163,7 @@
  },
  "home_third": {
   "headline": "A steady day, with its best hour at 10:28am.",
-  "summary": "A good hour for steady, careful work.",
+  "summary": "It's a good hour for steady, careful work.",
   "chapters": [
    {
     "label": "Until 10:28am",
@@ -226,8 +227,8 @@
   "headlines": {
    "before": "A steady day, with its best hour at 10:28am.",
    "during": "This is the easiest stretch of {name}'s day, until 11:20am.",
-   "after": "A quiet evening.",
-   "after_day": "An even afternoon, with nothing pressing."
+   "after": "An ordinary evening.",
+   "after_day": "An even afternoon ahead."
   },
   "unders": {
    "before": "Today leans towards work and getting things done. Steady effort counts more than talk.",

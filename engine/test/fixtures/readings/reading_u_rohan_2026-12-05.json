@@ -15,6 +15,7 @@
   "A good day for work that's already in motion.",
   "A lively day, good for a workout or a long walk.",
   "You're in the best part of today, until {t}.",
+  "A good evening to round things off.",
   "A productive day, good for moving something already started forward.",
   "You have energy to spare, good for a walk or a fresh routine."
  ],
@@ -114,7 +115,7 @@
   "headlines": {
    "before": "A strong evening, with its best hour at 5:11pm.",
    "during": "You're in the best part of today, until 6:31pm.",
-   "after": "A bright evening.",
+   "after": "A good evening to round things off.",
    "after_day": "A strong afternoon, with momentum on your side."
   },
   "unders": {
@@ -146,7 +147,7 @@
     "start": "2026-12-05T12:00:00+00:00",
     "end": "2026-12-05T17:00:00+00:00",
     "feel": "Clear and bright",
-    "line": "The strongest stretch of the day, good for what matters most."
+    "line": "A strong stretch, good for what matters most."
    },
    {
     "id": "evening",
@@ -292,7 +293,7 @@
   "headlines": {
    "before": "A strong evening, with its best hour at 5:11pm.",
    "during": "{name} is in the best part of today, until 6:31pm.",
-   "after": "A bright evening.",
+   "after": "A good evening to round things off.",
    "after_day": "A strong afternoon, with momentum on their side."
   },
   "unders": {
@@ -324,7 +325,7 @@
     "start": "2026-12-05T12:00:00+00:00",
     "end": "2026-12-05T17:00:00+00:00",
     "feel": "Clear and bright",
-    "line": "The strongest stretch of the day, good for what matters most."
+    "line": "A strong stretch, good for what matters most."
    },
    {
     "id": "evening",

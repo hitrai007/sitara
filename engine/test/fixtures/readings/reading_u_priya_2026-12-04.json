@@ -13,6 +13,7 @@
  "lines_used": [
   "More energy than usual, which suits something active.",
   "Effort goes further today, good for following up on something already moving.",
+  "A good evening to round things off.",
   "Energy is good today, and it suits something active.",
   "Things you've started move more easily today."
  ],
@@ -108,7 +109,7 @@
   "headlines": {
    "before": "A bright day, at its best in the morning.",
    "during": "Your good window is now, until 1pm.",
-   "after": "A bright evening.",
+   "after": "A good evening to round things off.",
    "after_day": "A strong afternoon, with momentum on your side."
   },
   "unders": {
@@ -126,7 +127,7 @@
     "start": "2026-12-04T07:07:11-08:00",
     "end": "2026-12-04T12:00:00-08:00",
     "feel": "Patchy, then clear",
-    "line": "A stuck stretch from 10:45am to 11:57am. Then the clearest part of the day from 11am."
+    "line": "A stuck stretch from 10:45am to 11:57am. Then the clearest part of the day from 11:57am."
    },
    {
     "id": "afternoon",
@@ -135,7 +136,7 @@
     "start": "2026-12-04T12:00:00-08:00",
     "end": "2026-12-04T17:00:00-08:00",
     "feel": "Clear and bright",
-    "line": "The strongest stretch of the day, good for what matters most."
+    "line": "A strong stretch, good for what matters most."
    },
    {
     "id": "evening",
@@ -277,7 +278,7 @@
   "headlines": {
    "before": "A bright day, at its best in the morning.",
    "during": "{name}'s good window is now, until 1pm.",
-   "after": "A bright evening.",
+   "after": "A good evening to round things off.",
    "after_day": "A strong afternoon, with momentum on their side."
   },
   "unders": {
@@ -295,7 +296,7 @@
     "start": "2026-12-04T07:07:11-08:00",
     "end": "2026-12-04T12:00:00-08:00",
     "feel": "Patchy, then clear",
-    "line": "A stuck stretch from 10:45am to 11:57am. Then the clearest part of the day from 11am."
+    "line": "A stuck stretch from 10:45am to 11:57am. Then the clearest part of the day from 11:57am."
    },
    {
     "id": "afternoon",
@@ -304,7 +305,7 @@
     "start": "2026-12-04T12:00:00-08:00",
     "end": "2026-12-04T17:00:00-08:00",
     "feel": "Clear and bright",
-    "line": "The strongest stretch of the day, good for what matters most."
+    "line": "A strong stretch, good for what matters most."
    },
    {
     "id": "evening",

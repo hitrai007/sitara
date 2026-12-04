@@ -15,6 +15,7 @@
   "A lively day, good for a workout or a long walk.",
   "Things you've started move more easily today.",
   "Right now is the clearest it gets today, until {t}.",
+  "A bright evening.",
   "Energy is up today. A good day to get moving.",
   "A good day for work that's already in motion."
  ],
@@ -146,7 +147,7 @@
     "start": "2026-12-05T12:00:00+00:00",
     "end": "2026-12-05T17:00:00+00:00",
     "feel": "Clear and bright",
-    "line": "The strongest stretch of the day, good for what matters most."
+    "line": "A strong stretch, good for what matters most."
    },
    {
     "id": "evening",
@@ -324,7 +325,7 @@
     "start": "2026-12-05T12:00:00+00:00",
     "end": "2026-12-05T17:00:00+00:00",
     "feel": "Clear and bright",
-    "line": "The strongest stretch of the day, good for what matters most."
+    "line": "A strong stretch, good for what matters most."
    },
    {
     "id": "evening",

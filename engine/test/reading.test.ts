@@ -52,3 +52,19 @@ test("rotating lines never repeat within 7 days when the pool allows, and never 
     assert.ok(r.notification.length <= 90, `${r.date} push ${r.notification.length}`);
   });
 });
+
+test("no contradictions inside a reading (Grok round 2 review)", () => {
+  const rd = new URL("./fixtures/readings/", import.meta.url);
+  const toMin = (c: string) => { const m = c.match(/(\d+)(?::(\d\d))?(am|pm)/)!; return (Number(m[1]) % 12 + (m[3] === "pm" ? 12 : 0)) * 60 + Number(m[2] ?? 0); };
+  for (const f of readdirSync(rd)) {
+    const r = JSON.parse(readFileSync(new URL(f, rd), "utf8"));
+    for (const p of r.home.parts) {
+      const stuck = p.line.match(/stuck stretch from (\S+) to (\S+?)\./);
+      const clear = p.line.match(/clearest part of the day from (\S+?)\./);
+      if (stuck && clear) assert.ok(!(toMin(clear[1]) >= toMin(stuck[1]) && toMin(clear[1]) < toMin(stuck[2])), `${f}: clearest inside stuck`);
+      if (clear) assert.ok(!/slow start/i.test(p.line), `${f}: clearest part next to slow start`);
+    }
+    if (/slow start|heavy start/i.test(r.home.headline)) assert.ok(!["Easy", "Clear and bright"].includes(r.home.parts[0].feel), `${f}: slow headline over easy morning`);
+    assert.ok(!/clearing the air/.test(JSON.stringify(r)), `${f}: clearing the air`);
+  }
+});

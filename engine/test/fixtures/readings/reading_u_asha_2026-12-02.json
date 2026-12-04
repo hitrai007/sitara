@@ -125,7 +125,7 @@
    "before": "A slower day, and that's the day, not you. Your good hour is 9:18am.",
    "during": "The clearest part of your day is now, until 10:15am.",
    "after": "A low-key evening.",
-   "after_day": "An even afternoon, with nothing pressing."
+   "after_day": "An even afternoon ahead."
   },
   "unders": {
    "before": "Today leans towards the people around you. Conversations go further than tasks.",
@@ -320,7 +320,7 @@
    "before": "A slower day, and that's the day, not {name}. {name}'s good hour is 9:18am.",
    "during": "The clearest part of {name}'s day is now, until 10:15am.",
    "after": "A low-key evening.",
-   "after_day": "An even afternoon, with nothing pressing."
+   "after_day": "An even afternoon ahead."
   },
   "unders": {
    "before": "Today leans towards the people around them. Conversations go further than tasks.",

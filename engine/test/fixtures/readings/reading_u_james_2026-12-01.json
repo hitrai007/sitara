@@ -16,6 +16,7 @@
   "An ordinary afternoon, easy to work through.",
   "A gentle evening, with no rush in it.",
   "This is the easiest stretch of your day, until {t}.",
+  "An even evening.",
   "You have energy to spare, good for a walk or a fresh routine."
  ],
  "home": {
@@ -95,8 +96,8 @@
   "headlines": {
    "before": "A steady day, with its best hour at 8:26am.",
    "during": "This is the easiest stretch of your day, until 9:06am.",
-   "after": "A quiet evening.",
-   "after_day": "An even afternoon, with nothing pressing."
+   "after": "An even evening.",
+   "after_day": "An even afternoon ahead."
   },
   "unders": {
    "before": "Today leans towards money and the practical side of life. Small sums matter.",
@@ -233,8 +234,8 @@
   "headlines": {
    "before": "A steady day, with its best hour at 8:26am.",
    "during": "This is the easiest stretch of {name}'s day, until 9:06am.",
-   "after": "A quiet evening.",
-   "after_day": "An even afternoon, with nothing pressing."
+   "after": "An even evening.",
+   "after_day": "An even afternoon ahead."
   },
   "unders": {
    "before": "Today leans towards money and the practical side of life. Small sums matter.",

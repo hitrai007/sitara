@@ -16,6 +16,7 @@
   "A productive day, good for moving something already started forward.",
   "A plain evening, good for winding down.",
   "The clearest part of your day is now, until {t}.",
+  "A calm end to the day.",
   "You have energy to spare, good for a walk or a fresh routine.",
   "Effort goes further today, good for following up on something already moving."
  ],
@@ -123,7 +124,7 @@
   "headlines": {
    "before": "A strong start, with its best hour at 3:01pm.",
    "during": "The clearest part of your day is now, until 3:58pm.",
-   "after": "A quiet evening.",
+   "after": "A calm end to the day.",
    "after_day": "A strong afternoon, with momentum on your side."
   },
   "unders": {
@@ -311,7 +312,7 @@
   "headlines": {
    "before": "A strong start, with its best hour at 3:01pm.",
    "during": "The clearest part of {name}'s day is now, until 3:58pm.",
-   "after": "A quiet evening.",
+   "after": "A calm end to the day.",
    "after_day": "A strong afternoon, with momentum on their side."
   },
   "unders": {
