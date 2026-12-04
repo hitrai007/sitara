@@ -13,7 +13,6 @@
  "lines_used": [
   "and it's the sky, not you",
   "A day to keep money things simple.",
-  "A gentle evening, with no rush in it.",
   "The day is at its easiest now, until {t}.",
   "A plain, steady evening.",
   "Energy runs a little low today, so a gentler pace suits it.",
@@ -66,7 +65,7 @@
    "avoid": {
     "start": "2026-12-04T10:50:17+00:00",
     "end": "2026-12-04T11:50:32+00:00",
-    "text": "No fresh starts. No big decisions."
+    "text": "Better to hold fresh starts and big decisions until after."
    }
   },
   "segments": [
@@ -161,10 +160,11 @@
     "range": "5 to 10pm",
     "start": "2026-12-04T17:00:00+00:00",
     "end": "2026-12-04T22:00:00+00:00",
-    "feel": "Even",
-    "line": "The clearest part of the day from 6:31pm. A gentle evening, with no rush in it."
+    "feel": "Easy",
+    "line": "The clearest part of the day from 6:31pm. Good for unhurried time with people."
    }
   ],
+  "parts_summary": null,
   "areas_now": [
    {
     "area": "feel",
@@ -269,7 +269,7 @@
    "avoid": {
     "start": "2026-12-04T10:50:17+00:00",
     "end": "2026-12-04T11:50:32+00:00",
-    "text": "No fresh starts. No big decisions."
+    "text": "Better to hold fresh starts and big decisions until after."
    }
   },
   "segments": [
@@ -348,10 +348,11 @@
     "range": "5 to 10pm",
     "start": "2026-12-04T17:00:00+00:00",
     "end": "2026-12-04T22:00:00+00:00",
-    "feel": "Even",
-    "line": "The clearest part of the day from 6:31pm. A gentle evening, with no rush in it."
+    "feel": "Easy",
+    "line": "The clearest part of the day from 6:31pm. Good for unhurried time with people."
    }
   ],
+  "parts_summary": null,
   "areas_now": [
    {
     "area": "feel",

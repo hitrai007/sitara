@@ -269,7 +269,14 @@ export function scoreDay(natal: any, daily: any, prev: PrevDay | null = null): D
     const v = (vAt(S) + vAt(E - (E - S) / 2) + vAt(E - (E - S) / 10)) / 3;
     // The stuck stretch belongs to the part holding most of it (11:49am to 12:50pm is afternoon).
     const bS = hourStart ? T(hourStart) : null, rM = rk ? (T(rk.start) + T(rk.end)) / 2 : null;
-    return { id, start: s, end: e, band: band(v), has_best: !!best && bS !== null && S <= bS && bS < E, has_rk: rM !== null && S <= rM && rM < E };
+    const has_best = !!best && bS !== null && S <= bS && bS < E, has_rk = rM !== null && S <= rM && rM < E;
+    // The label describes what is inside the part (Hitesh, 4 Dec 2026): the part holding the good
+    // hour is at least "Easy", and a part holding only the stuck stretch is never above "Even".
+    // Slower parts that hold the good hour keep their band and read "Clearer" (reading.ts).
+    let bd = band(v);
+    if (has_best && !has_rk && bd === "steady") bd = "good";
+    if (has_rk && !has_best && (bd === "good" || bd === "strong")) bd = "steady";
+    return { id, start: s, end: e, band: bd, has_best, has_rk };
   };
   const parts = [part("morning", morningStart, noon), part("afternoon", noon, five), part("evening", five, ten)];
 

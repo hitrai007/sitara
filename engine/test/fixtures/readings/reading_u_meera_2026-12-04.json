@@ -13,7 +13,6 @@
  "lines_used": [
   "and that's the day, not you",
   "A day to keep money things simple.",
-  "An unremarkable afternoon, easy to get through.",
   "An even evening that asks little of you.",
   "The day is at its easiest now, until {t}.",
   "Energy is lower than usual. Small breaks help.",
@@ -66,7 +65,7 @@
    "avoid": {
     "start": "2026-12-04T10:53:16+05:30",
     "end": "2026-12-04T12:11:10+05:30",
-    "text": "No fresh starts. No big decisions."
+    "text": "Better to hold fresh starts and big decisions until after."
    }
   },
   "segments": [
@@ -150,8 +149,8 @@
     "range": "12 to 5pm",
     "start": "2026-12-04T12:00:00+05:30",
     "end": "2026-12-04T17:00:00+05:30",
-    "feel": "Even",
-    "line": "The clearest part of the day from 1:03pm. An unremarkable afternoon, easy to get through."
+    "feel": "Easy",
+    "line": "The clearest part of the day from 1:03pm. Things move without forcing."
    },
    {
     "id": "evening",
@@ -172,6 +171,7 @@
     "line": "The Moon moves into a new sign tonight, at 11:02pm, so tomorrow may feel different."
    }
   ],
+  "parts_summary": null,
   "areas_now": [
    {
     "area": "feel",
@@ -280,7 +280,7 @@
    "avoid": {
     "start": "2026-12-04T10:53:16+05:30",
     "end": "2026-12-04T12:11:10+05:30",
-    "text": "No fresh starts. No big decisions."
+    "text": "Better to hold fresh starts and big decisions until after."
    }
   },
   "segments": [
@@ -355,8 +355,8 @@
     "range": "12 to 5pm",
     "start": "2026-12-04T12:00:00+05:30",
     "end": "2026-12-04T17:00:00+05:30",
-    "feel": "Even",
-    "line": "The clearest part of the day from 1:03pm. An unremarkable afternoon, easy to get through."
+    "feel": "Easy",
+    "line": "The clearest part of the day from 1:03pm. Things move without forcing."
    },
    {
     "id": "evening",
@@ -377,6 +377,7 @@
     "line": "The Moon moves into a new sign tonight, at 11:02pm, so tomorrow may feel different."
    }
   ],
+  "parts_summary": null,
   "areas_now": [
    {
     "area": "feel",

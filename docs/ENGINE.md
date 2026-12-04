@@ -585,7 +585,14 @@ guesses and are expected to change with real use.
     reading gets a Night part: "A turning point. The Moon moves into a new sign overnight, at 1:12am, so
     tomorrow may feel different." Until 4 Dec 2026 it also fired on nakshatra changes (43 percent of
     days) and said "Unsettled"; Hitesh approved the quieter version after the backtest.
-11. **The day in parts.** Morning, afternoon and evening are each banded from three samples.
+11. **The day in parts.** Morning, afternoon and evening are each banded from three samples. Then
+    the band follows what is inside the part (Hitesh, 4 Dec 2026, after "Even, Even, Even" on his
+    Saturday): the part holding the good hour is lifted from steady to good ("Easy"), and a part
+    holding only the stuck stretch is capped at steady and labelled "A slow patch". Before this, all
+    three parts shared one label on 57% of known-time days and on every unknown-time day; after it,
+    on none in the same 300-person, 120-day sample (`scripts/parts_stats.ts`). If all three still
+    match, `home.parts_summary` says it once ("Even all day"). The stuck-stretch card reads "Better
+    to hold fresh starts and big decisions until after." (was "No fresh starts. No big decisions.").
 12. **Remedies.** The Moon on a weaker day (average below +1), otherwise the first natural ruler of
     the headline area; plus the ruler of today's Moon nakshatra. One remedy per planet from
     `content.ts`, chosen by a hash of person, date and planet, so it is stable and varied.
@@ -892,6 +899,10 @@ Control session when he says go). From the repo root:
    next `engine_runs` row after the 6pm slot.
 7. Only after the consent line, Delete my data and the privacy policy are live: the app starts
    syncing real users' details (app thread).
+
+On the first `refresh` for a person (no readings yet), yesterday is written too: the template
+version at once, then the AI version in the background after the response (about US$0.009, once per
+person), so the Yesterday tab works from the first open.
 
 How the app calls the server (tables, `refresh`, readings, deletion): `docs/server-api.md`.
 

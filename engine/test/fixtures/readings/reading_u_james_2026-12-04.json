@@ -13,7 +13,6 @@
  "lines_used": [
   "and that's the day, not you",
   "Money matters can keep for now.",
-  "A quiet evening, with nothing pressing.",
   "The clearest part of your day is now, until {t}.",
   "An ordinary evening.",
   "A lower-energy day, better for steady than fast.",
@@ -66,7 +65,7 @@
    "avoid": {
     "start": "2026-12-04T10:50:17+00:00",
     "end": "2026-12-04T11:50:32+00:00",
-    "text": "No fresh starts. No big decisions."
+    "text": "Better to hold fresh starts and big decisions until after."
    }
   },
   "segments": [
@@ -161,10 +160,11 @@
     "range": "5 to 10pm",
     "start": "2026-12-04T17:00:00+00:00",
     "end": "2026-12-04T22:00:00+00:00",
-    "feel": "Even",
-    "line": "The clearest part of the day from 6:31pm. A quiet evening, with nothing pressing."
+    "feel": "Easy",
+    "line": "The clearest part of the day from 6:31pm. Good for unhurried time with people."
    }
   ],
+  "parts_summary": null,
   "areas_now": [
    {
     "area": "feel",
@@ -269,7 +269,7 @@
    "avoid": {
     "start": "2026-12-04T10:50:17+00:00",
     "end": "2026-12-04T11:50:32+00:00",
-    "text": "No fresh starts. No big decisions."
+    "text": "Better to hold fresh starts and big decisions until after."
    }
   },
   "segments": [
@@ -348,10 +348,11 @@
     "range": "5 to 10pm",
     "start": "2026-12-04T17:00:00+00:00",
     "end": "2026-12-04T22:00:00+00:00",
-    "feel": "Even",
-    "line": "The clearest part of the day from 6:31pm. A quiet evening, with nothing pressing."
+    "feel": "Easy",
+    "line": "The clearest part of the day from 6:31pm. Good for unhurried time with people."
    }
   ],
+  "parts_summary": null,
   "areas_now": [
    {
     "area": "feel",

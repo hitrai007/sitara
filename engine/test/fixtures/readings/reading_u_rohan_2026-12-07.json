@@ -12,8 +12,7 @@
  "notification": "A heavy start. It should feel easier from 3:10pm.",
  "lines_used": [
   "and it passes",
-  "A smooth afternoon, fine for routine work.",
-  "A plain evening, good for winding down.",
+  "A gentle evening, with no rush in it.",
   "The clearest part of your day is now, until {t}.",
   "An even evening.",
   "Energy is lower than usual. Small breaks help."
@@ -52,7 +51,7 @@
    "avoid": {
     "start": "2026-12-07T08:52:55+00:00",
     "end": "2026-12-07T09:52:33+00:00",
-    "text": "No fresh starts. No big decisions."
+    "text": "Better to hold fresh starts and big decisions until after."
    }
   },
   "segments": [
@@ -138,8 +137,8 @@
     "range": "12 to 5pm",
     "start": "2026-12-07T12:00:00+00:00",
     "end": "2026-12-07T17:00:00+00:00",
-    "feel": "Even",
-    "line": "The clearest part of the day from 3:10pm. A smooth afternoon, fine for routine work."
+    "feel": "Easy",
+    "line": "The clearest part of the day from 3:10pm. Things move without forcing."
    },
    {
     "id": "evening",
@@ -148,9 +147,10 @@
     "start": "2026-12-07T17:00:00+00:00",
     "end": "2026-12-07T22:00:00+00:00",
     "feel": "Even",
-    "line": "A plain evening, good for winding down."
+    "line": "A gentle evening, with no rush in it."
    }
   ],
+  "parts_summary": null,
   "areas_now": [
    {
     "area": "feel",
@@ -222,7 +222,7 @@
    "avoid": {
     "start": "2026-12-07T08:52:55+00:00",
     "end": "2026-12-07T09:52:33+00:00",
-    "text": "No fresh starts. No big decisions."
+    "text": "Better to hold fresh starts and big decisions until after."
    }
   },
   "segments": [
@@ -292,8 +292,8 @@
     "range": "12 to 5pm",
     "start": "2026-12-07T12:00:00+00:00",
     "end": "2026-12-07T17:00:00+00:00",
-    "feel": "Even",
-    "line": "The clearest part of the day from 3:10pm. A smooth afternoon, fine for routine work."
+    "feel": "Easy",
+    "line": "The clearest part of the day from 3:10pm. Things move without forcing."
    },
    {
     "id": "evening",
@@ -302,9 +302,10 @@
     "start": "2026-12-07T17:00:00+00:00",
     "end": "2026-12-07T22:00:00+00:00",
     "feel": "Even",
-    "line": "A plain evening, good for winding down."
+    "line": "A gentle evening, with no rush in it."
    }
   ],
+  "parts_summary": null,
   "areas_now": [
    {
     "area": "feel",

@@ -13,7 +13,6 @@
  "lines_used": [
   "A good hour for {use}.",
   "An even start. Small tasks go quickly.",
-  "A steady afternoon, nothing out of the ordinary.",
   "A gentle evening, with no rush in it.",
   "The day is at its easiest now, until {t}.",
   "Energy runs a little low today, so a gentler pace suits it."
@@ -52,7 +51,7 @@
    "avoid": {
     "start": "2026-12-04T10:44:22+05:30",
     "end": "2026-12-04T12:09:40+05:30",
-    "text": "No fresh starts. No big decisions."
+    "text": "Better to hold fresh starts and big decisions until after."
    }
   },
   "segments": [
@@ -122,7 +121,7 @@
     "range": "until 12pm",
     "start": "2026-12-04T06:28:29+05:30",
     "end": "2026-12-04T12:00:00+05:30",
-    "feel": "Even",
+    "feel": "A slow patch",
     "line": "A stuck stretch from 10:44am to 12:09pm. Otherwise, an even start. Small tasks go quickly."
    },
    {
@@ -131,8 +130,8 @@
     "range": "12 to 5pm",
     "start": "2026-12-04T12:00:00+05:30",
     "end": "2026-12-04T17:00:00+05:30",
-    "feel": "Even",
-    "line": "The clearest part of the day from 12:09pm. A steady afternoon, nothing out of the ordinary."
+    "feel": "Easy",
+    "line": "The clearest part of the day from 12:09pm. Things move without forcing."
    },
    {
     "id": "evening",
@@ -153,6 +152,7 @@
     "line": "The Moon moves into a new sign tonight, at 11:02pm, so tomorrow may feel different."
    }
   ],
+  "parts_summary": null,
   "areas_now": [
    {
     "area": "feel",
@@ -224,7 +224,7 @@
    "avoid": {
     "start": "2026-12-04T10:44:22+05:30",
     "end": "2026-12-04T12:09:40+05:30",
-    "text": "No fresh starts. No big decisions."
+    "text": "Better to hold fresh starts and big decisions until after."
    }
   },
   "segments": [
@@ -285,7 +285,7 @@
     "range": "until 12pm",
     "start": "2026-12-04T06:28:29+05:30",
     "end": "2026-12-04T12:00:00+05:30",
-    "feel": "Even",
+    "feel": "A slow patch",
     "line": "A stuck stretch from 10:44am to 12:09pm. Otherwise, an even start. Small tasks go quickly."
    },
    {
@@ -294,8 +294,8 @@
     "range": "12 to 5pm",
     "start": "2026-12-04T12:00:00+05:30",
     "end": "2026-12-04T17:00:00+05:30",
-    "feel": "Even",
-    "line": "The clearest part of the day from 12:09pm. A steady afternoon, nothing out of the ordinary."
+    "feel": "Easy",
+    "line": "The clearest part of the day from 12:09pm. Things move without forcing."
    },
    {
     "id": "evening",
@@ -316,6 +316,7 @@
     "line": "The Moon moves into a new sign tonight, at 11:02pm, so tomorrow may feel different."
    }
   ],
+  "parts_summary": null,
   "areas_now": [
    {
     "area": "feel",

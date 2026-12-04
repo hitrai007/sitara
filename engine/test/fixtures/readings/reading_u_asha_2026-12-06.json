@@ -12,7 +12,7 @@
  "notification": "A steady day. 5:51pm is a good hour for planning a family occasion.",
  "lines_used": [
   "That hour suits {use}.",
-  "An ordinary start, good for small jobs.",
+  "An unhurried start, which suits routine work.",
   "A smooth afternoon, fine for routine work.",
   "An even evening that asks little of you.",
   "Right now is the clearest it gets today, until {t}.",
@@ -45,7 +45,7 @@
    "avoid": {
     "start": "2026-12-06T16:26:12+05:30",
     "end": "2026-12-06T17:51:25+05:30",
-    "text": "No fresh starts. No big decisions."
+    "text": "Better to hold fresh starts and big decisions until after."
    }
   },
   "segments": [
@@ -123,7 +123,7 @@
     "start": "2026-12-06T06:29:34+05:30",
     "end": "2026-12-06T12:00:00+05:30",
     "feel": "Even",
-    "line": "An ordinary start, good for small jobs."
+    "line": "An unhurried start, which suits routine work."
    },
    {
     "id": "afternoon",
@@ -144,6 +144,7 @@
     "line": "A stuck stretch from 4:26pm to 5:51pm. Then the clearest part of the day from 5:51pm."
    }
   ],
+  "parts_summary": null,
   "areas_now": [],
   "areas_evening": [],
   "why_tagged": [
@@ -188,7 +189,7 @@
    "avoid": {
     "start": "2026-12-06T16:26:12+05:30",
     "end": "2026-12-06T17:51:25+05:30",
-    "text": "No fresh starts. No big decisions."
+    "text": "Better to hold fresh starts and big decisions until after."
    }
   },
   "segments": [
@@ -250,7 +251,7 @@
     "start": "2026-12-06T06:29:34+05:30",
     "end": "2026-12-06T12:00:00+05:30",
     "feel": "Even",
-    "line": "An ordinary start, good for small jobs."
+    "line": "An unhurried start, which suits routine work."
    },
    {
     "id": "afternoon",
@@ -271,6 +272,7 @@
     "line": "A stuck stretch from 4:26pm to 5:51pm. Then the clearest part of the day from 5:51pm."
    }
   ],
+  "parts_summary": null,
   "areas_now": [],
   "areas_evening": [],
   "why_tagged": [

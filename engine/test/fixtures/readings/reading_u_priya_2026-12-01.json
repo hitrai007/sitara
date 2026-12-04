@@ -13,6 +13,7 @@
  "lines_used": [
   "Energy is up today. A good day to get moving.",
   "A good day for work that's already in motion.",
+  "An ordinary afternoon, easy to work through.",
   "A warm, easy evening.",
   "More energy than usual, which suits something active.",
   "Effort goes further today, good for following up on something already moving."
@@ -63,7 +64,7 @@
    "avoid": {
     "start": "2026-12-01T14:22:37-08:00",
     "end": "2026-12-01T15:35:39-08:00",
-    "text": "No fresh starts. No big decisions."
+    "text": "Better to hold fresh starts and big decisions until after."
    }
   },
   "segments": [
@@ -139,8 +140,8 @@
     "range": "12 to 5pm",
     "start": "2026-12-01T12:00:00-08:00",
     "end": "2026-12-01T17:00:00-08:00",
-    "feel": "Easy",
-    "line": "A stuck stretch from 2:22pm to 3:35pm. Otherwise, things move without forcing."
+    "feel": "A slow patch",
+    "line": "A stuck stretch from 2:22pm to 3:35pm. Otherwise, an ordinary afternoon, easy to work through."
    },
    {
     "id": "evening",
@@ -161,6 +162,7 @@
     "line": "The Moon moves into a new sign overnight, at 1:29am, so tomorrow may feel different."
    }
   ],
+  "parts_summary": null,
   "areas_now": [
    {
     "area": "feel",
@@ -265,7 +267,7 @@
    "avoid": {
     "start": "2026-12-01T14:22:37-08:00",
     "end": "2026-12-01T15:35:39-08:00",
-    "text": "No fresh starts. No big decisions."
+    "text": "Better to hold fresh starts and big decisions until after."
    }
   },
   "segments": [
@@ -325,8 +327,8 @@
     "range": "12 to 5pm",
     "start": "2026-12-01T12:00:00-08:00",
     "end": "2026-12-01T17:00:00-08:00",
-    "feel": "Easy",
-    "line": "A stuck stretch from 2:22pm to 3:35pm. Otherwise, things move without forcing."
+    "feel": "A slow patch",
+    "line": "A stuck stretch from 2:22pm to 3:35pm. Otherwise, an ordinary afternoon, easy to work through."
    },
    {
     "id": "evening",
@@ -347,6 +349,7 @@
     "line": "The Moon moves into a new sign overnight, at 1:29am, so tomorrow may feel different."
    }
   ],
+  "parts_summary": null,
   "areas_now": [
    {
     "area": "feel",

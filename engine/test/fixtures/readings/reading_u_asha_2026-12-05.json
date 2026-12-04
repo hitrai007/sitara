@@ -45,7 +45,7 @@
    "avoid": {
     "start": "2026-12-05T09:19:33+05:30",
     "end": "2026-12-05T10:44:49+05:30",
-    "text": "No fresh starts. No big decisions."
+    "text": "Better to hold fresh starts and big decisions until after."
    }
   },
   "segments": [
@@ -144,6 +144,7 @@
     "line": "A quiet evening, with nothing pressing."
    }
   ],
+  "parts_summary": null,
   "areas_now": [],
   "areas_evening": [],
   "why_tagged": [
@@ -188,7 +189,7 @@
    "avoid": {
     "start": "2026-12-05T09:19:33+05:30",
     "end": "2026-12-05T10:44:49+05:30",
-    "text": "No fresh starts. No big decisions."
+    "text": "Better to hold fresh starts and big decisions until after."
    }
   },
   "segments": [
@@ -271,6 +272,7 @@
     "line": "A quiet evening, with nothing pressing."
    }
   ],
+  "parts_summary": null,
   "areas_now": [],
   "areas_evening": [],
   "why_tagged": [

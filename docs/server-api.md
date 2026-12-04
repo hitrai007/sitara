@@ -75,7 +75,10 @@ supabase.from('readings').select('date, reading, status')
 - Tomorrow's reading appears after the nightly run (from 6pm in the city, written and collected
   within roughly the next hour or two). Before that, Tomorrow has no row: hide it or show the
   existing "not ready yet" state.
-- Yesterday exists only if the person was signed up yesterday. New users: Yesterday has no row.
+- Yesterday: the first `refresh` for a new person also writes yesterday (template at once, AI
+  version shortly after), so it is there from the first open. `written` in the response lists it.
+- `home.parts_summary`: when not null (rare), show that one line above the parts and hide each
+  part's `feel` label. See `docs/reading-contract-v0.md`.
 - Read-only for the app. Only the server writes readings.
 
 ## 4. Delete my data

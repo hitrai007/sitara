@@ -12,7 +12,6 @@
  "notification": "A steady day. 10:28am is a good hour for steady, careful work.",
  "lines_used": [
   "It's a good hour for {use}.",
-  "An unhurried start, which suits routine work.",
   "A steady afternoon, nothing out of the ordinary.",
   "A quiet evening, with nothing pressing.",
   "This is the easiest stretch of your day, until {t}.",
@@ -45,7 +44,7 @@
    "avoid": {
     "start": "2026-12-06T16:05:13+05:30",
     "end": "2026-12-06T17:22:57+05:30",
-    "text": "No fresh starts. No big decisions."
+    "text": "Better to hold fresh starts and big decisions until after."
    }
   },
   "segments": [
@@ -122,8 +121,8 @@
     "range": "until 12pm",
     "start": "2026-12-06T07:01:04+05:30",
     "end": "2026-12-06T12:00:00+05:30",
-    "feel": "Even",
-    "line": "The clearest part of the day from 10:28am. An unhurried start, which suits routine work."
+    "feel": "Easy",
+    "line": "The clearest part of the day from 10:28am. An easy start. The awkward task feels lighter early on."
    },
    {
     "id": "afternoon",
@@ -131,7 +130,7 @@
     "range": "12 to 5pm",
     "start": "2026-12-06T12:00:00+05:30",
     "end": "2026-12-06T17:00:00+05:30",
-    "feel": "Even",
+    "feel": "A slow patch",
     "line": "A stuck stretch from 4:05pm to 5:22pm. Otherwise, a steady afternoon, nothing out of the ordinary."
    },
    {
@@ -144,6 +143,7 @@
     "line": "A quiet evening, with nothing pressing."
    }
   ],
+  "parts_summary": null,
   "areas_now": [],
   "areas_evening": [],
   "why_tagged": [
@@ -188,7 +188,7 @@
    "avoid": {
     "start": "2026-12-06T16:05:13+05:30",
     "end": "2026-12-06T17:22:57+05:30",
-    "text": "No fresh starts. No big decisions."
+    "text": "Better to hold fresh starts and big decisions until after."
    }
   },
   "segments": [
@@ -249,8 +249,8 @@
     "range": "until 12pm",
     "start": "2026-12-06T07:01:04+05:30",
     "end": "2026-12-06T12:00:00+05:30",
-    "feel": "Even",
-    "line": "The clearest part of the day from 10:28am. An unhurried start, which suits routine work."
+    "feel": "Easy",
+    "line": "The clearest part of the day from 10:28am. An easy start. The awkward task feels lighter early on."
    },
    {
     "id": "afternoon",
@@ -258,7 +258,7 @@
     "range": "12 to 5pm",
     "start": "2026-12-06T12:00:00+05:30",
     "end": "2026-12-06T17:00:00+05:30",
-    "feel": "Even",
+    "feel": "A slow patch",
     "line": "A stuck stretch from 4:05pm to 5:22pm. Otherwise, a steady afternoon, nothing out of the ordinary."
    },
    {
@@ -271,6 +271,7 @@
     "line": "A quiet evening, with nothing pressing."
    }
   ],
+  "parts_summary": null,
   "areas_now": [],
   "areas_evening": [],
   "why_tagged": [

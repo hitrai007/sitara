@@ -62,7 +62,7 @@
    "avoid": {
     "start": "2026-12-03T13:28:45+05:30",
     "end": "2026-12-03T14:46:45+05:30",
-    "text": "No fresh starts. No big decisions."
+    "text": "Better to hold fresh starts and big decisions until after."
    }
   },
   "segments": [
@@ -166,6 +166,7 @@
     "line": "An evening for rest. Tomorrow is a fresh day."
    }
   ],
+  "parts_summary": null,
   "areas_now": [
    {
     "area": "money",
@@ -273,7 +274,7 @@
    "avoid": {
     "start": "2026-12-03T13:28:45+05:30",
     "end": "2026-12-03T14:46:45+05:30",
-    "text": "No fresh starts. No big decisions."
+    "text": "Better to hold fresh starts and big decisions until after."
    }
   },
   "segments": [
@@ -361,6 +362,7 @@
     "line": "An evening for rest. Tomorrow is a fresh day."
    }
   ],
+  "parts_summary": null,
   "areas_now": [
    {
     "area": "money",

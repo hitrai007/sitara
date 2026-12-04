@@ -27,7 +27,7 @@ so the UI has realistic data. Mocks live in `mocks/readings/`.
     "areas": [{"area": "work | money | love | feel", "band": "careful", "lean": false, "text": "one specific sentence"}],
     "window_lines": {
       "best": {"start": "ISO", "end": "ISO", "text": "the action"},
-      "avoid": {"start": "ISO", "end": "ISO", "text": "No fresh starts. No big decisions."}
+      "avoid": {"start": "ISO", "end": "ISO", "text": "Better to hold fresh starts and big decisions until after."}
     },
     "segments": [{"start": "ISO", "end": "ISO", "band": "steady"}],
     "why": [{"reason_id": "moon | turn | hour", "title": "...", "text": "plain, no houses, stars or rising sign"}],
@@ -51,6 +51,13 @@ Rules (agreed with Hitesh after the Grok review, 1 Dec 2026):
   Shown as "Lean into" and "Go easy on"; empty groups hidden.
 - Why answers "why should I believe this hour?" in plain words. No nakshatra names, houses, "8th from"
   or rising sign on the default screen. Moon sign is allowed.
+- **The day in parts** (`home.parts`, each `{id, name, range, start, end, feel, line}`): the `feel`
+  label describes what is inside the part (4 Dec 2026). The part holding the good hour is at least
+  "Easy" ("Clearer" on a slower part); a part holding only the stuck stretch is never above "Even"
+  and reads "A slow patch"; both in one part read "Patchy, then clear" or "Clear, then patchy".
+  `home.parts_summary` is null unless morning, afternoon and evening still share one label; then it
+  holds one line such as "Even all day" and the app shows it once and hides the per-part labels, so
+  the part lines carry the differences.
 - Unknown birth time: no exact minutes. The hour becomes a two-hour window on round hours, and the
   summary says so once.
 - No em dashes. Every clock time in the prose must exist in `window_lines`.

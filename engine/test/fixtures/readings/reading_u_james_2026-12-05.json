@@ -14,6 +14,7 @@
   "It's a good hour for {use}.",
   "A lively day, good for a workout or a long walk.",
   "Things you've started move more easily today.",
+  "An ordinary start, good for small jobs.",
   "Right now is the clearest it gets today, until {t}.",
   "A bright evening.",
   "Energy is up today. A good day to get moving.",
@@ -65,7 +66,7 @@
    "avoid": {
     "start": "2026-12-05T09:50:53+00:00",
     "end": "2026-12-05T10:50:55+00:00",
-    "text": "No fresh starts. No big decisions."
+    "text": "Better to hold fresh starts and big decisions until after."
    }
   },
   "segments": [
@@ -137,8 +138,8 @@
     "range": "until 12pm",
     "start": "2026-12-05T07:50:50+00:00",
     "end": "2026-12-05T12:00:00+00:00",
-    "feel": "Clear and bright",
-    "line": "A stuck stretch from 9:50am to 10:50am. Otherwise, a good start, and a good time for the harder thing."
+    "feel": "A slow patch",
+    "line": "A stuck stretch from 9:50am to 10:50am. Otherwise, an ordinary start, good for small jobs."
    },
    {
     "id": "afternoon",
@@ -159,6 +160,7 @@
     "line": "The clearest part of the day from 5:11pm. Good for plans and people, if any are on."
    }
   ],
+  "parts_summary": null,
   "areas_now": [
    {
     "area": "feel",
@@ -259,7 +261,7 @@
    "avoid": {
     "start": "2026-12-05T09:50:53+00:00",
     "end": "2026-12-05T10:50:55+00:00",
-    "text": "No fresh starts. No big decisions."
+    "text": "Better to hold fresh starts and big decisions until after."
    }
   },
   "segments": [
@@ -315,8 +317,8 @@
     "range": "until 12pm",
     "start": "2026-12-05T07:50:50+00:00",
     "end": "2026-12-05T12:00:00+00:00",
-    "feel": "Clear and bright",
-    "line": "A stuck stretch from 9:50am to 10:50am. Otherwise, a good start, and a good time for the harder thing."
+    "feel": "A slow patch",
+    "line": "A stuck stretch from 9:50am to 10:50am. Otherwise, an ordinary start, good for small jobs."
    },
    {
     "id": "afternoon",
@@ -337,6 +339,7 @@
     "line": "The clearest part of the day from 5:11pm. Good for plans and people, if any are on."
    }
   ],
+  "parts_summary": null,
   "areas_now": [
    {
     "area": "feel",

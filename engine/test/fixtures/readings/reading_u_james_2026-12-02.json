@@ -13,7 +13,6 @@
  "lines_used": [
   "That hour suits {use}.",
   "Nothing about money needs deciding in a rush.",
-  "A regular morning, good for getting small things out of the way.",
   "An unremarkable afternoon, easy to get through.",
   "A plain evening, good for winding down.",
   "You're in the best part of today, until {t}.",
@@ -68,7 +67,7 @@
    "avoid": {
     "start": "2026-12-02T11:49:43+00:00",
     "end": "2026-12-02T12:50:26+00:00",
-    "text": "No fresh starts. No big decisions."
+    "text": "Better to hold fresh starts and big decisions until after."
    }
   },
   "segments": [
@@ -145,8 +144,8 @@
     "range": "until 12pm",
     "start": "2026-12-02T07:46:52+00:00",
     "end": "2026-12-02T12:00:00+00:00",
-    "feel": "Even",
-    "line": "The clearest part of the day from 7:46am. A regular morning, good for getting small things out of the way."
+    "feel": "Easy",
+    "line": "The clearest part of the day from 7:46am. An easy start. The awkward task feels lighter early on."
    },
    {
     "id": "afternoon",
@@ -154,7 +153,7 @@
     "range": "12 to 5pm",
     "start": "2026-12-02T12:00:00+00:00",
     "end": "2026-12-02T17:00:00+00:00",
-    "feel": "Even",
+    "feel": "A slow patch",
     "line": "A stuck stretch from 11:49am to 12:50pm. Otherwise, an unremarkable afternoon, easy to get through."
    },
    {
@@ -167,6 +166,7 @@
     "line": "A plain evening, good for winding down."
    }
   ],
+  "parts_summary": null,
   "areas_now": [
    {
     "area": "feel",
@@ -267,7 +267,7 @@
    "avoid": {
     "start": "2026-12-02T11:49:43+00:00",
     "end": "2026-12-02T12:50:26+00:00",
-    "text": "No fresh starts. No big decisions."
+    "text": "Better to hold fresh starts and big decisions until after."
    }
   },
   "segments": [
@@ -328,8 +328,8 @@
     "range": "until 12pm",
     "start": "2026-12-02T07:46:52+00:00",
     "end": "2026-12-02T12:00:00+00:00",
-    "feel": "Even",
-    "line": "The clearest part of the day from 7:46am. A regular morning, good for getting small things out of the way."
+    "feel": "Easy",
+    "line": "The clearest part of the day from 7:46am. An easy start. The awkward task feels lighter early on."
    },
    {
     "id": "afternoon",
@@ -337,7 +337,7 @@
     "range": "12 to 5pm",
     "start": "2026-12-02T12:00:00+00:00",
     "end": "2026-12-02T17:00:00+00:00",
-    "feel": "Even",
+    "feel": "A slow patch",
     "line": "A stuck stretch from 11:49am to 12:50pm. Otherwise, an unremarkable afternoon, easy to get through."
    },
    {
@@ -350,6 +350,7 @@
     "line": "A plain evening, good for winding down."
    }
   ],
+  "parts_summary": null,
   "areas_now": [
    {
     "area": "feel",

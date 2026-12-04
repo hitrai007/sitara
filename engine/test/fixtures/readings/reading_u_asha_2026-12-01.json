@@ -65,7 +65,7 @@
    "avoid": {
     "start": "2026-12-01T14:59:19+05:30",
     "end": "2026-12-01T16:24:44+05:30",
-    "text": "No fresh starts. No big decisions."
+    "text": "Better to hold fresh starts and big decisions until after."
    }
   },
   "segments": [
@@ -169,6 +169,7 @@
     "line": "Good for plans and people, if any are on."
    }
   ],
+  "parts_summary": null,
   "areas_now": [
    {
     "area": "feel",
@@ -269,7 +270,7 @@
    "avoid": {
     "start": "2026-12-01T14:59:19+05:30",
     "end": "2026-12-01T16:24:44+05:30",
-    "text": "No fresh starts. No big decisions."
+    "text": "Better to hold fresh starts and big decisions until after."
    }
   },
   "segments": [
@@ -357,6 +358,7 @@
     "line": "Good for plans and people, if any are on."
    }
   ],
+  "parts_summary": null,
   "areas_now": [
    {
     "area": "feel",

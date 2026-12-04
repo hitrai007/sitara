@@ -14,6 +14,7 @@
   "A good hour for {use}.",
   "A lively day, good for a workout or a long walk.",
   "A productive day, good for moving something already started forward.",
+  "An ordinary start, good for small jobs.",
   "A plain evening, good for winding down.",
   "The clearest part of your day is now, until {t}.",
   "A calm end to the day.",
@@ -66,7 +67,7 @@
    "avoid": {
     "start": "2026-12-07T07:55:20+05:30",
     "end": "2026-12-07T09:20:32+05:30",
-    "text": "No fresh starts. No big decisions."
+    "text": "Better to hold fresh starts and big decisions until after."
    }
   },
   "segments": [
@@ -141,8 +142,8 @@
     "range": "until 12pm",
     "start": "2026-12-07T06:30:07+05:30",
     "end": "2026-12-07T12:00:00+05:30",
-    "feel": "Clear and bright",
-    "line": "A stuck stretch from 7:55am to 9:20am. Otherwise, a good start, and a good time for the harder thing."
+    "feel": "A slow patch",
+    "line": "A stuck stretch from 7:55am to 9:20am. Otherwise, an ordinary start, good for small jobs."
    },
    {
     "id": "afternoon",
@@ -163,6 +164,7 @@
     "line": "A plain evening, good for winding down."
    }
   ],
+  "parts_summary": null,
   "areas_now": [
    {
     "area": "money",
@@ -263,7 +265,7 @@
    "avoid": {
     "start": "2026-12-07T07:55:20+05:30",
     "end": "2026-12-07T09:20:32+05:30",
-    "text": "No fresh starts. No big decisions."
+    "text": "Better to hold fresh starts and big decisions until after."
    }
   },
   "segments": [
@@ -329,8 +331,8 @@
     "range": "until 12pm",
     "start": "2026-12-07T06:30:07+05:30",
     "end": "2026-12-07T12:00:00+05:30",
-    "feel": "Clear and bright",
-    "line": "A stuck stretch from 7:55am to 9:20am. Otherwise, a good start, and a good time for the harder thing."
+    "feel": "A slow patch",
+    "line": "A stuck stretch from 7:55am to 9:20am. Otherwise, an ordinary start, good for small jobs."
    },
    {
     "id": "afternoon",
@@ -351,6 +353,7 @@
     "line": "A plain evening, good for winding down."
    }
   ],
+  "parts_summary": null,
   "areas_now": [
    {
     "area": "money",

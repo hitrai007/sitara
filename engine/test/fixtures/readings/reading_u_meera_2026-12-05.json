@@ -13,8 +13,7 @@
  "lines_used": [
   "A good hour for {use}.",
   "A regular morning, good for getting small things out of the way.",
-  "Even and workable.",
-  "A calm evening, fine at your own pace.",
+  "An unremarkable afternoon, easy to get through.",
   "The clearest part of your day is now, until {t}.",
   "A plain, steady evening.",
   "Energy is up today. A good day to get moving."
@@ -46,7 +45,7 @@
    "avoid": {
     "start": "2026-12-05T09:35:57+05:30",
     "end": "2026-12-05T10:53:46+05:30",
-    "text": "No fresh starts. No big decisions."
+    "text": "Better to hold fresh starts and big decisions until after."
    }
   },
   "segments": [
@@ -123,7 +122,7 @@
     "range": "until 12pm",
     "start": "2026-12-05T07:00:19+05:30",
     "end": "2026-12-05T12:00:00+05:30",
-    "feel": "Even",
+    "feel": "A slow patch",
     "line": "A stuck stretch from 9:35am to 10:53am. Otherwise, a regular morning, good for getting small things out of the way."
    },
    {
@@ -133,7 +132,7 @@
     "start": "2026-12-05T12:00:00+05:30",
     "end": "2026-12-05T17:00:00+05:30",
     "feel": "Even",
-    "line": "Even and workable."
+    "line": "An unremarkable afternoon, easy to get through."
    },
    {
     "id": "evening",
@@ -141,10 +140,11 @@
     "range": "5 to 10pm",
     "start": "2026-12-05T17:00:00+05:30",
     "end": "2026-12-05T22:00:00+05:30",
-    "feel": "Even",
-    "line": "The clearest part of the day from 5:22pm. A calm evening, fine at your own pace."
+    "feel": "Easy",
+    "line": "The clearest part of the day from 5:22pm. Good for unhurried time with people."
    }
   ],
+  "parts_summary": null,
   "areas_now": [
    {
     "area": "feel",
@@ -205,7 +205,7 @@
    "avoid": {
     "start": "2026-12-05T09:35:57+05:30",
     "end": "2026-12-05T10:53:46+05:30",
-    "text": "No fresh starts. No big decisions."
+    "text": "Better to hold fresh starts and big decisions until after."
    }
   },
   "segments": [
@@ -266,7 +266,7 @@
     "range": "until 12pm",
     "start": "2026-12-05T07:00:19+05:30",
     "end": "2026-12-05T12:00:00+05:30",
-    "feel": "Even",
+    "feel": "A slow patch",
     "line": "A stuck stretch from 9:35am to 10:53am. Otherwise, a regular morning, good for getting small things out of the way."
    },
    {
@@ -276,7 +276,7 @@
     "start": "2026-12-05T12:00:00+05:30",
     "end": "2026-12-05T17:00:00+05:30",
     "feel": "Even",
-    "line": "Even and workable."
+    "line": "An unremarkable afternoon, easy to get through."
    },
    {
     "id": "evening",
@@ -284,10 +284,11 @@
     "range": "5 to 10pm",
     "start": "2026-12-05T17:00:00+05:30",
     "end": "2026-12-05T22:00:00+05:30",
-    "feel": "Even",
-    "line": "The clearest part of the day from 5:22pm. A calm evening, fine at their own pace."
+    "feel": "Easy",
+    "line": "The clearest part of the day from 5:22pm. Good for unhurried time with people."
    }
   ],
+  "parts_summary": null,
   "areas_now": [
    {
     "area": "feel",

@@ -286,7 +286,7 @@ export function renderReading(b: DayBrief, firstName: string, prev: any | null, 
   const bestLine = best
     ? { start: hs!, end: he!, text: suits ? `Good for ${suits}.` : "Your good hour today." }
     : null;
-  const avoidLine = b.avoid ? { start: b.avoid.start, end: b.avoid.end, text: "No fresh starts. No big decisions." } : null;
+  const avoidLine = b.avoid ? { start: b.avoid.start, end: b.avoid.end, text: "Better to hold fresh starts and big decisions until after." } : null;
 
   // Chapters: before your hour, your hour, after it.
   const chapterText = (bnd: Band, when: "before" | "after") => when === "before"
@@ -332,6 +332,7 @@ export function renderReading(b: DayBrief, firstName: string, prev: any | null, 
     const clearFrom = hs && rk && Date.parse(rk.start) <= bS && bS < Date.parse(rk.end) ? rk.end : hs;
     if (pb.has_best && pb.has_rk) feel = bS > rS ? "Patchy, then clear" : "Clear, then patchy";
     else if (pb.has_best) feel = pb.band === "careful" || pb.band === "rough" ? "Clearer" : feel;
+    else if (pb.has_rk && pb.band === "steady") feel = "A slow patch";
     if (pb.has_rk) {
       line = `A stuck stretch from ${clock(rk!.start)} to ${clock(rk!.end)}. ` +
         (pb.has_best && bS >= rS ? `Then the clearest part of the day from ${clock(clearFrom!)}.` : "Otherwise, " + lowerFirst(line));
@@ -339,6 +340,13 @@ export function renderReading(b: DayBrief, firstName: string, prev: any | null, 
     const [name, range] = PART_META[pb.id];
     return { id: pb.id, name, range, start: pb.start, end: pb.end, feel, line };
   });
+  // When morning, afternoon and evening still share one label, say it once (parts_summary) and the
+  // app hides the per-part labels, so the lines carry the differences (4 Dec 2026).
+  const ALL_DAY: Record<string, string> = {
+    "Clear and bright": "Clear and bright all day", Easy: "Easy all day", Even: "Even all day",
+    "Slow to get going": "Slower all day", "Low and slow": "Low and slow all day",
+  };
+  const partsSummary = parts.length === 3 && new Set(parts.map((p) => p.feel)).size === 1 ? ALL_DAY[parts[0].feel] ?? null : null;
   const ten = `${b.date}T22:00:00${b.off}`;
   if (b.night_event) {
     parts.push({
@@ -448,7 +456,7 @@ export function renderReading(b: DayBrief, firstName: string, prev: any | null, 
       during, later, theme,
       headlines: { before: headlineBefore, during: headlineDuring, after: headlineAfter, after_day: headlineAfterDay },
       unders: { before: theme, during: theme, after: underAfter, after_day: theme },
-      tomorrow, parts, areas_now: areasNow, areas_evening: areasEvening, why_tagged: whyTagged,
+      tomorrow, parts, parts_summary: partsSummary, areas_now: areasNow, areas_evening: areasEvening, why_tagged: whyTagged,
     },
   };
 }

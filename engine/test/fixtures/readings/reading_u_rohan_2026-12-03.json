@@ -13,7 +13,7 @@
  "lines_used": [
   "It's a good hour for {use}.",
   "A regular morning, good for getting small things out of the way.",
-  "A steady afternoon, nothing out of the ordinary.",
+  "An ordinary afternoon, easy to work through.",
   "An even evening that asks little of you.",
   "This is the easiest stretch of your day, until {t}.",
   "A settled evening."
@@ -45,7 +45,7 @@
    "avoid": {
     "start": "2026-12-03T12:50:36+00:00",
     "end": "2026-12-03T13:51:04+00:00",
-    "text": "No fresh starts. No big decisions."
+    "text": "Better to hold fresh starts and big decisions until after."
    }
   },
   "segments": [
@@ -132,6 +132,7 @@
     "line": "An even evening that asks little of you."
    }
   ],
+  "parts_summary": null,
   "areas_now": [],
   "areas_evening": [],
   "why_tagged": [
@@ -176,7 +177,7 @@
    "avoid": {
     "start": "2026-12-03T12:50:36+00:00",
     "end": "2026-12-03T13:51:04+00:00",
-    "text": "No fresh starts. No big decisions."
+    "text": "Better to hold fresh starts and big decisions until after."
    }
   },
   "segments": [
@@ -254,6 +255,7 @@
     "line": "An even evening that asks little of {name}."
    }
   ],
+  "parts_summary": null,
   "areas_now": [],
   "areas_evening": [],
   "why_tagged": [
