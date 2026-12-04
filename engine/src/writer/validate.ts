@@ -1,0 +1,70 @@
+// Checks every AI-written reading before anyone sees it. A reading that fails any check is retried
+// once with the problems listed, then replaced by the template draft. Rules come from
+// docs/voice-guide.md and CLAUDE.md (hard rules).
+
+import type { WriterDraft } from "./brief.ts";
+
+const CLOCK = /\b(1[0-2]|0?[1-9])(?::([0-5]\d))?\s?(am|pm)\b/gi;
+/** "4:05pm", "4pm" and "4 pm" all normalise to "4:05pm" / "4pm". */
+const clocks = (s: string) => [...s.matchAll(CLOCK)].map((m) => `${Number(m[1])}${m[2] ? ":" + m[2] : ""}${m[3].toLowerCase()}`);
+
+/** Words that must never appear (CLAUDE.md: no scary words; voice guide: no personality labels). */
+const BANNED = [
+  "death", "die", "dying", "accident", "loss", "altercation", "disaster", "danger", "dangerous", "doom", "curse",
+  "unlucky", "bad luck", "malefic", "evil", "tragedy", "illness", "injury", "fight", "warning",
+  "lucky", "radiant", "sharp", "confident", "destined", "guaranteed", "you will", "they will", "people will",
+  "invest*", "stock market", "diagnos*", "medicine", "lawyer", "lawsuit",
+];
+/** Astrology words: allowed in a field only if the engine's draft for that field already uses them. */
+const JARGON = [
+  "Aries", "Taurus", "Gemini", "Cancer", "Leo", "Virgo", "Libra", "Scorpio", "Sagittarius", "Capricorn", "Aquarius", "Pisces",
+  "Sun", "Moon", "Mars", "Mercury", "Jupiter", "Venus", "Saturn", "Rahu", "Ketu",
+  "nakshatra", "hora", "dasha", "kaal", "retrograde", "transit", "planet", "zodiac", "horoscope", "house", "chart", "star",
+];
+const MAX_LEN: Record<string, number> = {
+  headline: 90, under: 170, notification: 110, during: 90, after: 110, after_day: 90, part: 170, area: 140,
+};
+
+/** Whole word (plus a plural "s"), except stems ending in "*" which match any ending. */
+const has = (text: string, word: string) =>
+  new RegExp(word.endsWith("*") ? `\\b${word.slice(0, -1)}` : `\\b${word}s?\\b`, "i").test(text);
+
+function checkField(name: string, out: string, draft: string, allowedClocks: Set<string>, errors: string[]) {
+  if (typeof out !== "string" || out.trim() === "") { errors.push(`${name}: empty`); return; }
+  if (/[\u2014\u2013]/.test(out)) errors.push(`${name}: uses a dash; use a comma or full stop`);
+  const max = MAX_LEN[name.replace(/\[.*$/, "").replace(/^parts$/, "part").replace(/^areas$/, "area")] ?? 170;
+  if (out.length > max) errors.push(`${name}: ${out.length} characters, max ${max}`);
+  for (const c of clocks(out)) if (!allowedClocks.has(c)) errors.push(`${name}: time ${c} is not one the engine gave`);
+  // A time the draft states must survive, written exactly the same way.
+  for (const c of clocks(draft)) if (!clocks(out).includes(c)) errors.push(`${name}: must keep the time ${c}`);
+  for (const w of BANNED) if (has(out, w) && !has(draft, w)) errors.push(`${name}: banned word "${w}"`);
+  for (const w of JARGON) if (has(out, w) && !has(draft, w)) errors.push(`${name}: astrology word "${w}"`);
+}
+
+/** Returns a list of problems; empty means the reading may be shown. */
+export function validate(out: WriterDraft, draft: WriterDraft): string[] {
+  const errors: string[] = [];
+  if (!out || typeof out !== "object") return ["no output"];
+  const all = [draft.headline, draft.under, draft.notification, draft.during, draft.after, draft.after_day,
+    ...draft.parts.map((p) => p.line), ...draft.areas.map((a) => a.text)].join(" ");
+  const allowed = new Set(clocks(all));
+  for (const k of ["headline", "under", "notification", "during", "after", "after_day"] as const) {
+    checkField(k, out[k], draft[k], allowed, errors);
+  }
+  if (!Array.isArray(out.parts) || out.parts.length !== draft.parts.length) errors.push(`parts: expected ${draft.parts.length}`);
+  else out.parts.forEach((p, i) => {
+    if (p.id !== draft.parts[i].id) errors.push(`parts[${i}]: id must be ${draft.parts[i].id}`);
+    checkField(`parts[${i}]`, p.line, draft.parts[i].line, allowed, errors);
+  });
+  if (!Array.isArray(out.areas) || out.areas.length !== draft.areas.length) errors.push(`areas: expected ${draft.areas.length}`);
+  else out.areas.forEach((a, i) => {
+    if (a.area !== draft.areas[i].area) errors.push(`areas[${i}]: area must be ${draft.areas[i].area}`);
+    checkField(`areas[${i}]`, a.text, draft.areas[i].text, allowed, errors);
+  });
+  // No sentence twice on one screen (voice guide).
+  const sentences = [out.headline, out.under, ...(out.parts ?? []).map((p) => p.line), ...(out.areas ?? []).map((a) => a.text)]
+    .join(" ").split(/(?<=[.!?])\s+/).map((s) => s.trim().toLowerCase()).filter((s) => s.length > 12);
+  const seen = new Set<string>();
+  for (const s of sentences) { if (seen.has(s)) errors.push(`repeated sentence: "${s}"`); seen.add(s); }
+  return errors;
+}

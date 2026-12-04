@@ -63,7 +63,7 @@ Status on 4 Dec 2026:
 | 1 | Birth chart, dasha periods, birth time to UTC | Built. Matches Swiss Ephemeris on all 53 test charts |
 | 2 | Day facts for the person's current city | Built. Matches all 35 reference days |
 | 3 | Rules: day score, best hour, areas, theme, plus a template writer | Built. Identical to all 35 approved mock readings; backtested |
-| 4 | AI writer prompt, validator, model choice (the template fallback already exists) | Not started |
+| 4 | AI writer: prompt, validator, retry and template fallback | Built and tested offline. Haiku vs Sonnet blind test waits for an API key |
 | 5 | Supabase tables and server functions | Waits for Hitesh's go |
 
 The app does not use the engine yet. It still reads mock files in `mocks/`. The engine produces
@@ -205,7 +205,7 @@ Language: **TypeScript**. The same files run in two places without any build ste
 
 ```
 engine/
-  package.json        npm metadata, one dependency (astronomy-engine 2.1.19), "npm test"
+  package.json        npm metadata and pinned dependencies: astronomy-engine 2.1.19 (calculations), @anthropic-ai/sdk 1.17.0 and zod 4.6.7 (AI writer only); "npm test"
   deno.json           the same dependency for Supabase Edge Functions
   README.md           short status and how to run
   src/
@@ -222,9 +222,13 @@ engine/
     daily.test.ts     35-day comparison with Swiss-generated day files
     reading.test.ts   35 readings compared with the approved mock readings, field by field
     rules.test.ts     good hour lines: time-of-day tags and no repeat within 7 days
+    writer.test.ts    AI writer without network: validator, retry and template fallback
     pipeline.test.ts  end to end for a week: exact time, unknown time, polar night
     fixtures/         baseline.json (Swiss results), mocks/ (reference days), readings/ (approved readings)
+    writer/           step 4: AI writer. brief.ts (facts and draft), prompt.ts, validate.ts, writer.ts. Sitara specific
   scripts/
+    blindtest.ts      writes 35 days with Haiku and Sonnet for a blind comparison (needs an API key)
+    make_readings.ts  regenerates the reading fixtures after an intentional rules or copy change
     backtest.ts       runs the rules over many synthetic people and days and prints how often each kind of day occurs
 ```
 
@@ -628,13 +632,60 @@ memory of what was said on earlier days with the same Moon nakshatra, so a repea
 pattern instead of saying the same thing; remedy rotation that avoids the last few days; and tuning
 from the backtest findings above.
 
-### Step 4, AI writer (not started)
+### Step 4, AI writer (built; model choice waits for the blind test)
 
-A small AI model writes the words from the brief, following `docs/voice-guide.md`. Default model:
-Claude Haiku 5.5 (about $0.001 per reading). Claude Sonnet 5.5 (about $0.015) only if it clearly
-wins a blind test of 35 readings each. A validator rejects any reading that mentions a time not in
-the brief, uses a banned word, or breaks the shape; it retries once, then falls back to a
-deterministic template so the user always gets a reading. The model's API key stays on the server.
+The template writer always produces a correct reading, but the same day type always reads the same
+way. The AI writer rewrites the prose so it reads freshly, while the engine keeps control of every
+fact. Code: `engine/src/writer/`.
+
+**What the model gets** (`brief.ts`): the day's facts in plain words (`factsFrom`: tone, hard or not,
+theme, best hour with its "good for" line, the window to leave empty, the night shift time, the band
+of each part of the day) and the template's version of every line it may rewrite (`draftFrom`):
+headline, the line under it, push notification, the during, after and after-day headlines, one line
+per part of the day and one per area. Everything else (times, windows, why, remedies, chapters,
+structure) is never touched by the model. `applyDraft` puts the rewritten lines back.
+
+**The prompt** (`prompt.ts`, version `writer-v1`): the voice guide's philosophy and rules
+(`docs/voice-guide.md`), plus: keep every time exactly as written, add no times, keep the "if" in
+unplanned things, keep each line's length and purpose, no sentence twice. The system prompt never
+changes between readings, so it can be cached; facts and draft go in the user message.
+
+**The call** (`writer.ts`): `client.messages.parse` with a JSON schema (structured outputs), effort
+`low` (short copy does not need deep thinking), at most 4,000 tokens. Default model Claude Haiku 5.5.
+
+**The validator** (`validate.ts`) checks every rewrite before anyone sees it:
+- every clock time is one the engine gave, and every time in a draft line is kept exactly;
+- no dashes (CLAUDE.md hard rule);
+- no scary or banned words (death, accident, loss, fight, disaster and the like), no personality
+  labels (lucky, confident), no "you will" or "people will" predictions, no medical, legal or money
+  terms;
+- no astrology words (signs, planets, houses, stars) unless the draft line already used them;
+- length limits (push at most 110 characters, headline at most 90);
+- same parts and areas in the same order, and no sentence repeated on the screen.
+
+**Retry and fallback.** If the rewrite breaks any rule, the model gets one retry with the list of
+problems. If that also fails, or the API is down, rate-limited, declines, or no key is set, the
+person gets the template reading. Nobody ever sees an unchecked line or an empty screen. Each
+reading records what happened in a `writer` field (model, prompt version, attempts, fallback,
+problems, tokens) so quality can be monitored.
+
+**Tests** (`test/writer.test.ts`, no network): all 35 template drafts pass the validator; the
+validator catches dashes, invented and dropped times, jargon, banned words and predictions; a good
+rewrite is used, a broken one is retried, and two broken ones fall back to the template.
+
+**Blind test** (`scripts/blindtest.ts`): writes the 35 mock days with both Claude Haiku 5.5 and
+Claude Sonnet 5.5, then makes a page showing each day's two versions as A and B in random order, a
+separate key, and a stats file (retries, fallbacks, rules broken, tokens, cost per reading). Hitesh
+picks the better version per day without knowing the model, then opens the key. Haiku stays the
+default unless Sonnet clearly wins. It needs a Claude API key: an environment variable
+`ANTHROPIC_API_KEY` in the project's cloud environment settings (readable by everyone who uses the
+environment and by commands in its sessions; a key with a low spend limit is safer). Without a key
+the script stops with a message; the writer itself simply falls back to the template.
+
+**Cost per reading** (prices 4 Dec 2026): Haiku 5.5 about $0.0002 to $0.001 (roughly 1,500 input and
+500 output tokens, plus a retry now and then); Sonnet 5.5 about $0.01 to $0.015. At 500 daily users:
+Haiku about Rs 1,300 a month at most, Sonnet about Rs 20,000. Running the nightly batch through the
+Message Batches API halves both. The blind test's stats file gives the measured figure.
 
 ### Step 5, server (waits for Hitesh's go)
 
@@ -733,8 +784,9 @@ import("./src/natal.ts").then(async ({ buildNatal }) => {
 
 Hitesh wants the engine usable by other apps later (4 Dec 2026). It is built for that:
 
-- **No Sitara code inside.** `engine/` imports nothing from `app/`, `tools/` or `supabase/`. Its only
-  dependency is astronomy-engine. Steps 1 and 2 know nothing about Sitara's copy, screens or users;
+- **No Sitara code inside.** `engine/` imports nothing from `app/`, `tools/` or `supabase/`. The
+  calculation files depend only on astronomy-engine; the Claude SDK and zod are used only by
+  `writer/`. Steps 1 and 2 know nothing about Sitara's copy, screens or users;
   `user_id` is just a label passed through.
 - **A small public surface.** Another app needs only these functions:
   `buildNatal(birth)`, `buildDaily(natal, date, city)`, `currentDasha(dasha, date)`,

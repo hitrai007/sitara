@@ -26,7 +26,7 @@ for (const c of cases) {
     assert.equal(rs.length, 7);
     for (const r of rs) {
       const text = JSON.stringify(r);
-      assert.ok(!text.includes("—"), "no em dashes");
+      assert.ok(!text.includes("\u2014"), "no em dashes");
       assert.ok(!/undefined|NaN|null\./.test(text), `${r.date} has a broken string`);
       assert.ok(r.notification.length <= 110);
       assert.ok(r.home.areas_now.length <= 3);

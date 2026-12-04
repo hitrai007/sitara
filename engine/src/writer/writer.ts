@@ -1,0 +1,83 @@
+// AI writer (step 4): rewrites the template reading's prose with a Claude model, validates it, and
+// falls back to the template so a person always gets a reading. The model never chooses a fact,
+// time or remedy; it only phrases what the rules decided.
+//
+// Default model: Claude Haiku 5.5 (about $0.10 / $0.50 per million tokens). Claude Sonnet 5.5 only if
+// it wins the blind test (scripts/blindtest.ts). The API key stays on the server (ANTHROPIC_API_KEY).
+
+import Anthropic from "@anthropic-ai/sdk";
+import { zodOutputFormat } from "@anthropic-ai/sdk/helpers/zod";
+import { z } from "zod";
+import type { DayBrief } from "../rules.ts";
+import { applyDraft, draftFrom, factsFrom, type WriterDraft } from "./brief.ts";
+import { SYSTEM_PROMPT, userMessage, WRITER_PROMPT_VERSION } from "./prompt.ts";
+import { validate } from "./validate.ts";
+
+export const DEFAULT_MODEL = "claude-haiku-5-5";
+
+const DraftSchema = z.object({
+  headline: z.string(),
+  under: z.string(),
+  notification: z.string(),
+  during: z.string(),
+  after: z.string(),
+  after_day: z.string(),
+  parts: z.array(z.object({ id: z.string(), line: z.string() })),
+  areas: z.array(z.object({ area: z.string(), text: z.string() })),
+});
+
+export interface WriteResult {
+  // deno-lint-ignore no-explicit-any
+  reading: any;
+  meta: {
+    model: string; prompt: string; attempts: number; fallback: boolean;
+    problems: string[][]; input_tokens: number; output_tokens: number;
+  };
+}
+
+/** One model call. Returns the parsed draft, or null with a reason. */
+async function callModel(client: Anthropic, model: string, facts: unknown, draft: WriterDraft, problems?: string[]) {
+  const response = await client.messages.parse({
+    model,
+    max_tokens: 4000,
+    output_config: { effort: "low", format: zodOutputFormat(DraftSchema) },
+    system: SYSTEM_PROMPT,
+    messages: [{ role: "user", content: userMessage(facts, draft, problems) }],
+  });
+  const usage = { input: response.usage.input_tokens, output: response.usage.output_tokens };
+  if (response.stop_reason === "refusal") return { out: null, reason: "model declined", usage };
+  if (response.stop_reason === "max_tokens") return { out: null, reason: "ran out of tokens", usage };
+  return { out: response.parsed_output as WriterDraft | null, reason: response.parsed_output ? null : "unparseable output", usage };
+}
+
+/** Write one reading. `templateReading` is renderReading's output for the same DayBrief. */
+export async function writeReading(
+  client: Anthropic, brief: DayBrief, templateReading: unknown, firstName: string, model = DEFAULT_MODEL,
+): Promise<WriteResult> {
+  const draft = draftFrom(templateReading);
+  const facts = factsFrom(brief, firstName);
+  const meta: WriteResult["meta"] = {
+    model, prompt: WRITER_PROMPT_VERSION, attempts: 0, fallback: false, problems: [], input_tokens: 0, output_tokens: 0,
+  };
+  let lastProblems: string[] | undefined;
+  for (let attempt = 1; attempt <= 2; attempt++) {
+    meta.attempts = attempt;
+    try {
+      const { out, reason, usage } = await callModel(client, model, facts, draft, lastProblems);
+      meta.input_tokens += usage.input;
+      meta.output_tokens += usage.output;
+      const problems = out ? validate(out, draft) : [reason!];
+      meta.problems.push(problems);
+      if (problems.length === 0) return { reading: { ...applyDraft(templateReading, out!), writer: meta }, meta };
+      lastProblems = problems;
+    } catch (err) {
+      // Network, rate limit or server errors: the SDK already retried twice. Use the template.
+      const msg = err instanceof Anthropic.APIError ? `API error ${err.status}` : String(err);
+      meta.problems.push([msg]);
+      break;
+    }
+  }
+  meta.fallback = true;
+  // deno-lint-ignore no-explicit-any
+  return { reading: { ...(templateReading as any), writer: meta }, meta };
+}

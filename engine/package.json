@@ -8,6 +8,8 @@
     "test": "node --test test/*.test.ts"
   },
   "dependencies": {
-    "astronomy-engine": "2.1.19"
+    "@anthropic-ai/sdk": "1.17.0",
+    "astronomy-engine": "2.1.19",
+    "zod": "4.6.7"
   }
 }
