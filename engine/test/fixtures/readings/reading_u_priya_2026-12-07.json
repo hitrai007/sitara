@@ -9,7 +9,7 @@
  "start_flag": "maintain",
  "headline_area": "health",
  "hard": false,
- "notification": "An ordinary day. Around 9 to 11am is the easiest window.",
+ "notification": "An ordinary day. Around 9 to 11am is your good window.",
  "lines_used": [
   "An even start. Small tasks go quickly.",
   "An unremarkable afternoon, easy to get through.",
@@ -18,7 +18,7 @@
  ],
  "home": {
   "headline": "An ordinary day, easier in the morning.",
-  "summary": "The easiest window is around 9 to 11am, if anything can wait until then.",
+  "summary": "Your good window is around 9 to 11am, if anything can wait until then.",
   "chapters": [
    {
     "label": "Until 9am",
@@ -26,7 +26,7 @@
    },
    {
     "label": "9 to 11am",
-    "text": "Your best hour, if something needs it."
+    "text": "Your good hour, if something needs it."
    },
    {
     "label": "After that",
@@ -82,13 +82,13 @@
   "remedy_intro": "The sky is on your side today. A small ritual helps you keep it that way.",
   "during": "You're in your good hour now, until 11am.",
   "later": {
-   "headline": "Your easiest window was around 9 to 11am. The rest of the day runs steady.",
+   "headline": "Your good window was around 9 to 11am. The rest of the day runs steady.",
    "summary": "Tomorrow brings a new hour."
   },
   "theme": "Today leans towards your body and energy. How you pace yourself shapes the day.",
   "headlines": {
    "before": "An ordinary day, easier in the morning.",
-   "during": "Your easiest window is now, until 11am.",
+   "during": "Your good window is now, until 11am.",
    "after": "A quiet evening.",
    "after_day": "An even afternoon, with nothing pressing."
   },
@@ -163,7 +163,7 @@
  },
  "home_third": {
   "headline": "An ordinary day, easier in the morning.",
-  "summary": "The easiest window is around 9 to 11am, if anything can wait until then.",
+  "summary": "{name}'s good window is around 9 to 11am, if anything can wait until then.",
   "chapters": [
    {
     "label": "Until 9am",
@@ -171,7 +171,7 @@
    },
    {
     "label": "9 to 11am",
-    "text": "{name}'s best hour, if something needs it."
+    "text": "{name}'s good hour, if something needs it."
    },
    {
     "label": "After that",
@@ -211,13 +211,13 @@
   "remedy_intro": "The sky is on their side today. A small ritual helps you keep it that way.",
   "during": "{name} is in their good hour now, until 11am.",
   "later": {
-   "headline": "{name}'s easiest window was around 9 to 11am. The rest of the day runs steady.",
+   "headline": "{name}'s good window was around 9 to 11am. The rest of the day runs steady.",
    "summary": "Tomorrow brings a new hour."
   },
   "theme": "Today leans towards your body and energy. How you pace yourself shapes the day.",
   "headlines": {
    "before": "An ordinary day, easier in the morning.",
-   "during": "{name}'s easiest window is now, until 11am.",
+   "during": "{name}'s good window is now, until 11am.",
    "after": "A quiet evening.",
    "after_day": "An even afternoon, with nothing pressing."
   },

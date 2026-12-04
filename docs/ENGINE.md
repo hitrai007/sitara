@@ -589,11 +589,13 @@ start of the line under the headline or the push; no assumptions about the perso
 words ("another", "again"); no filler ("kinder hour", "a better hour"). The full before and after
 list, with the reason for each change, is the doc "Reading template lines, round 2":
 https://claude.ai/artifact/ETvgDv7FnzeN76uMRuNZ2w . Examples: "Another slower one, but your kinder
-hour comes later" became "A slower day, and that's the day, not you. Your easier hour is 6:31pm";
+hour comes later" became "A slower day, and that's the day, not you. Your good hour is 6:31pm";
 "Say yes to the invitation" became "Good for plans and people, if any are on"; "A good day to ask,
 settle or plan" became "A calm day for everyday money things, like bills and lists". Two good hour
 lines changed with it: "the task you've been putting off" is now "a task that's been waiting", and
-"clearing the air" is now "clearing the air, if anything needs it".
+"clearing the air" is now "clearing the air, if anything needs it". Labels use "good hour" (and "good window" without a birth time)
+everywhere, matching the app's standard from v0.8.0 ("Tomorrow's good hour"); headlines may still
+describe the day's "best hour".
 
 **Rotating lines** (`POOLS` in `reading.ts`). Stock phrases that used to appear on most readings now
 come from pools of 4 or 5 variants: ordinary morning, ordinary afternoon, quiet evening, energy low,

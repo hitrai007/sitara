@@ -19,7 +19,7 @@
   "Nothing about money needs deciding in a rush."
  ],
  "home": {
-  "headline": "A slower day, and that's the day, not you. Your easier hour is 7:46am.",
+  "headline": "A slower day, and that's the day, not you. Your good hour is 7:46am.",
   "summary": "7:46am suits numbers, bills and forms, if you feel up to it. Tomorrow starts lighter.",
   "chapters": [
    {
@@ -28,7 +28,7 @@
    },
    {
     "label": "7:46 to 8:27am",
-    "text": "Your easiest hour, if anything needs it."
+    "text": "Your good hour, if something needs it."
    },
    {
     "label": "After that",
@@ -117,7 +117,7 @@
   },
   "theme": "Today leans towards money and the practical side of life. Small sums matter.",
   "headlines": {
-   "before": "A slower day, and that's the day, not you. Your easier hour is 7:46am.",
+   "before": "A slower day, and that's the day, not you. Your good hour is 7:46am.",
    "during": "The clearest part of your day is now, until 8:27am.",
    "after": "A slow evening.",
    "after_day": "A slower afternoon, better kept light."
@@ -218,7 +218,7 @@
   ]
  },
  "home_third": {
-  "headline": "A slower day, and that's the day, not {name}. {name}'s easier hour is 7:46am.",
+  "headline": "A slower day, and that's the day, not {name}. {name}'s good hour is 7:46am.",
   "summary": "7:46am suits numbers, bills and forms, if {name} feels up to it. Tomorrow starts lighter.",
   "chapters": [
    {
@@ -227,7 +227,7 @@
    },
    {
     "label": "7:46 to 8:27am",
-    "text": "{name}'s easiest hour, if anything needs it."
+    "text": "{name}'s good hour, if something needs it."
    },
    {
     "label": "After that",
@@ -300,7 +300,7 @@
   },
   "theme": "Today leans towards money and the practical side of life. Small sums matter.",
   "headlines": {
-   "before": "A slower day, and that's the day, not {name}. {name}'s easier hour is 7:46am.",
+   "before": "A slower day, and that's the day, not {name}. {name}'s good hour is 7:46am.",
    "during": "The clearest part of {name}'s day is now, until 8:27am.",
    "after": "A slow evening.",
    "after_day": "A slower afternoon, better kept light."

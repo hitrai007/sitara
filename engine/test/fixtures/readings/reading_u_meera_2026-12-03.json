@@ -9,7 +9,7 @@
  "start_flag": "maintain",
  "headline_area": "love",
  "hard": false,
- "notification": "A strong day until about 9:23am. 8:42am is the easiest hour, if something can wait.",
+ "notification": "A strong day until about 9:23am. 8:42am is your good hour, if something can wait.",
  "lines_used": [
   "Anything you don't need can wait a day.",
   "Right now is the clearest it gets today, until {t}.",
@@ -26,7 +26,7 @@
    },
    {
     "label": "8:42 to 9:34am",
-    "text": "Your best hour, if something needs it."
+    "text": "Your good hour, if something needs it."
    },
    {
     "label": "After that",
@@ -57,7 +57,7 @@
    "best": {
     "start": "2026-12-03T08:42:48+05:30",
     "end": "2026-12-03T09:34:48+05:30",
-    "text": "The best hour today."
+    "text": "Your good hour today."
    },
    "avoid": {
     "start": "2026-12-03T13:28:45+05:30",
@@ -237,7 +237,7 @@
    },
    {
     "label": "8:42 to 9:34am",
-    "text": "{name}'s best hour, if something needs it."
+    "text": "{name}'s good hour, if something needs it."
    },
    {
     "label": "After that",
@@ -268,7 +268,7 @@
    "best": {
     "start": "2026-12-03T08:42:48+05:30",
     "end": "2026-12-03T09:34:48+05:30",
-    "text": "The best hour today."
+    "text": "{name}'s good hour today."
    },
    "avoid": {
     "start": "2026-12-03T13:28:45+05:30",

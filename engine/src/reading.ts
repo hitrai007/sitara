@@ -200,7 +200,7 @@ export function renderReading(b: DayBrief, firstName: string, prev: any | null, 
     const mood = { strong: "A bright day", good: "A good day", steady: "An ordinary day", careful: "A slower day", rough: "A slower day", split: "A day of two halves" }[tone];
     headline = hard || tone === "steady" ? `${mood}, easier in the ${part}.` : `${mood}, at its best in the ${part}.`;
   } else if (hard && prevHard) {
-    headline = `A slower day, ${notYou}. Your easier hour is ${t}.`;
+    headline = `A slower day, ${notYou}. Your good hour is ${t}.`;
   } else if (split && after.v > before.v) {
     const bb = band(before.v);
     headline = bb === "rough" || bb === "careful"
@@ -209,7 +209,7 @@ export function renderReading(b: DayBrief, firstName: string, prev: any | null, 
   } else if (split) headline = `A strong day until about ${clock(after.start)}, with its best hour at ${t}.`;
   else if (hard) {
     const lead = part !== "morning" ? "A heavy morning" : "A slower day";
-    headline = `${lead}, ${notYou}. ` + (part !== "morning" ? `It should feel lighter from ${t}.` : `Your easier hour is ${t}.`);
+    headline = `${lead}, ${notYou}. ` + (part !== "morning" ? `It should feel lighter from ${t}.` : `Your good hour is ${t}.`);
   } else if (tone === "strong") headline = `A strong ${part}, with its best hour at ${t}.`;
   else if (tone === "good") headline = `A good day, with your best hour at ${t}.`;
   else headline = `A steady day, with its best hour at ${t}.`;
@@ -218,7 +218,7 @@ export function renderReading(b: DayBrief, firstName: string, prev: any | null, 
   let under: string;
   if (!best) under = pick("no_hour");
   else if (!known) {
-    under = `The easiest window is ${window}, if anything can wait until then.`;
+    under = `Your good window is ${window}, if anything can wait until then.`;
     if (prev === null) under += " We don't have your birth time, so this is a window rather than an exact hour.";
   } else if (hard) {
     // A use that already carries its own "if" keeps only that one.
@@ -234,12 +234,12 @@ export function renderReading(b: DayBrief, firstName: string, prev: any | null, 
   const leadPhrase = headline.split(",")[0].split(". ")[0].split(" that ")[0].replace(/\.+$/, "");
   let notification: string;
   if (!best) notification = headline;
-  else if (!known) notification = `${leadPhrase}. ${cap(window!)} is the easiest window.`;
+  else if (!known) notification = `${leadPhrase}. ${cap(window!)} is your good window.`;
   else if (hard) notification = `${leadPhrase}. It should feel easier from ${t}.`;
   else if (suits) notification = `${leadPhrase}. ${t} is a good hour for ${suits}.`;
-  else notification = `${leadPhrase}. ${t} is the easiest hour, if something can wait.`;
+  else notification = `${leadPhrase}. ${t} is your good hour, if something can wait.`;
   // Push max 90 characters. If the use makes it longer, fall back to the shorter form without it.
-  if (notification.length > 90 && suits && !hard && known) notification = `${leadPhrase}. ${t} is the best hour today.`;
+  if (notification.length > 90 && suits && !hard && known) notification = `${leadPhrase}. ${t} is your good hour.`;
   if (notification.length > 90) {
     const cut = notification.slice(0, 87);
     const i = cut.lastIndexOf(" ");
@@ -260,7 +260,7 @@ export function renderReading(b: DayBrief, firstName: string, prev: any | null, 
     if (lift === "Tomorrow starts lighter.") nxt = nh ? `Tomorrow starts lighter, and its good hour opens at ${nh}.` : "Tomorrow starts lighter.";
     else if (nh) nxt = `Tomorrow's good hour opens at ${nh}.` + (lift ? ` ${lift}` : "");
     else nxt = lift || "Tomorrow brings a new hour.";
-    const leadLater = known ? `Your good hour was at ${t}.` : `Your easiest window was ${window}.`;
+    const leadLater = known ? `Your good hour was at ${t}.` : `Your good window was ${window}.`;
     later = { headline: `${leadLater} ${rest}`, summary: nxt };
   }
 
@@ -270,7 +270,7 @@ export function renderReading(b: DayBrief, firstName: string, prev: any | null, 
     : "The sky is on your side today. A small ritual helps you keep it that way.";
 
   const bestLine = best
-    ? { start: hs!, end: he!, text: suits ? `Good for ${suits}.` : hard ? "The easiest hour today." : "The best hour today." }
+    ? { start: hs!, end: he!, text: suits ? `Good for ${suits}.` : "Your good hour today." }
     : null;
   const avoidLine = b.avoid ? { start: b.avoid.start, end: b.avoid.end, text: "No fresh starts. No big decisions." } : null;
 
@@ -284,7 +284,7 @@ export function renderReading(b: DayBrief, firstName: string, prev: any | null, 
   const chapters: { label: string; text: string }[] = [];
   if (best) {
     chapters.push({ label: `Until ${clock(hs!)}`, text: chapterText(b.chapter_before_band, "before") });
-    chapters.push({ label: span(hs!, he!), text: hard ? "Your easiest hour, if anything needs it." : "Your best hour, if something needs it." });
+    chapters.push({ label: span(hs!, he!), text: "Your good hour, if something needs it." });
     chapters.push({ label: "After that", text: chapterText(b.chapter_after_band, "after") + (lift ? ` ${lift}` : "") });
   }
 
@@ -332,7 +332,7 @@ export function renderReading(b: DayBrief, firstName: string, prev: any | null, 
   if (best && known && split && after.v > before.v && ["Easy", "Clear and bright"].includes(parts[0].feel)) {
     headlineBefore = `A good day, at its best from ${clock(hs!)}.`;
   }
-  const headlineDuring = best && !known ? `Your easiest window is now, until ${clock(he!)}.`
+  const headlineDuring = best && !known ? `Your good window is now, until ${clock(he!)}.`
     : best ? pick("during").replace("{t}", clock(he!)) : headline;
   const eveWord = { strong: "A bright", good: "A warm, easy", steady: "A quiet", careful: "A slow", rough: "A low-key" }[b.evening_band];
   const late = !!b.night_event && Date.parse(b.night_event) < Date.parse(`${b.date}T23:59:00${b.off}`);
@@ -348,9 +348,8 @@ export function renderReading(b: DayBrief, firstName: string, prev: any | null, 
 
   let tomorrow = null;
   if (look.next_hour?.start && known) {
-    const txt = (look.next_hour.text ?? "").replace("The easiest hour today.", "The easiest hour tomorrow.")
-      .replace("The best hour today.", "The best hour tomorrow.");
-    tomorrow = { label: "Tomorrow's hour", start: look.next_hour.start, end: look.next_hour.end, text: txt || "The best hour tomorrow." };
+    const txt = (look.next_hour.text ?? "").replace("Your good hour today.", "Your good hour tomorrow.");
+    tomorrow = { label: "Tomorrow's hour", start: look.next_hour.start, end: look.next_hour.end, text: txt || "Your good hour tomorrow." };
   }
 
   // Areas that moved: a positive one first, People included, at most three.
@@ -454,7 +453,7 @@ const THIRD: [string, string][] = [
   ["You were born with the Moon in", "{name} was born with the Moon in"],
   ["We don't have your birth time", "We don't have {name}'s birth time"],
   ["Your good hour", "{name}'s good hour"], ["your good hour", "{name}'s good hour"],
-  ["Your better window", "{name}'s better window"], ["Your easiest window", "{name}'s easiest window"],
+  ["Your better window", "{name}'s better window"], ["Your good window", "{name}'s good window"],
   ["your kinder hour", "{name}'s kinder hour"], ["Your kinder hour", "{name}'s kinder hour"],
   ["Your better hour", "{name}'s better hour"], ["your best hour", "{name}'s best hour"],
   ["Your hour is", "{name}'s hour is"], ["by your hour", "by {name}'s hour"],

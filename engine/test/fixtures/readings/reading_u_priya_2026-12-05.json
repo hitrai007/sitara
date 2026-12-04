@@ -9,7 +9,7 @@
  "start_flag": "maintain",
  "headline_area": "mind",
  "hard": false,
- "notification": "An ordinary day. Around 6 to 8pm is the easiest window.",
+ "notification": "An ordinary day. Around 6 to 8pm is your good window.",
  "lines_used": [
   "Anything you don't need can wait a day.",
   "An unhurried start, which suits routine work.",
@@ -21,7 +21,7 @@
  ],
  "home": {
   "headline": "An ordinary day, easier in the evening.",
-  "summary": "The easiest window is around 6 to 8pm, if anything can wait until then.",
+  "summary": "Your good window is around 6 to 8pm, if anything can wait until then.",
   "chapters": [
    {
     "label": "Until 6pm",
@@ -29,7 +29,7 @@
    },
    {
     "label": "6 to 8pm",
-    "text": "Your best hour, if something needs it."
+    "text": "Your good hour, if something needs it."
    },
    {
     "label": "After that",
@@ -108,13 +108,13 @@
   "remedy_intro": "The sky is on your side today. A small ritual helps you keep it that way.",
   "during": "You're in your good hour now, until 8pm.",
   "later": {
-   "headline": "Your easiest window was around 6 to 8pm. The rest of the day runs steady.",
+   "headline": "Your good window was around 6 to 8pm. The rest of the day runs steady.",
    "summary": "Tomorrow brings a new hour."
   },
   "theme": "Today leans towards money and the practical side of life. Small sums matter.",
   "headlines": {
    "before": "An ordinary day, easier in the evening.",
-   "during": "Your easiest window is now, until 8pm.",
+   "during": "Your good window is now, until 8pm.",
    "after": "A quiet evening.",
    "after_day": "An even afternoon, with nothing pressing."
   },
@@ -210,7 +210,7 @@
  },
  "home_third": {
   "headline": "An ordinary day, easier in the evening.",
-  "summary": "The easiest window is around 6 to 8pm, if anything can wait until then.",
+  "summary": "{name}'s good window is around 6 to 8pm, if anything can wait until then.",
   "chapters": [
    {
     "label": "Until 6pm",
@@ -218,7 +218,7 @@
    },
    {
     "label": "6 to 8pm",
-    "text": "{name}'s best hour, if something needs it."
+    "text": "{name}'s good hour, if something needs it."
    },
    {
     "label": "After that",
@@ -281,13 +281,13 @@
   "remedy_intro": "The sky is on their side today. A small ritual helps you keep it that way.",
   "during": "{name} is in their good hour now, until 8pm.",
   "later": {
-   "headline": "{name}'s easiest window was around 6 to 8pm. The rest of the day runs steady.",
+   "headline": "{name}'s good window was around 6 to 8pm. The rest of the day runs steady.",
    "summary": "Tomorrow brings a new hour."
   },
   "theme": "Today leans towards money and the practical side of life. Small sums matter.",
   "headlines": {
    "before": "An ordinary day, easier in the evening.",
-   "during": "{name}'s easiest window is now, until 8pm.",
+   "during": "{name}'s good window is now, until 8pm.",
    "after": "A quiet evening.",
    "after_day": "An even afternoon, with nothing pressing."
   },

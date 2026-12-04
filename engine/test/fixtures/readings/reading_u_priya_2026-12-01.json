@@ -9,7 +9,7 @@
  "start_flag": "begin",
  "headline_area": "work",
  "hard": false,
- "notification": "A good day. Around 7 to 9am is the easiest window.",
+ "notification": "A good day. Around 7 to 9am is your good window.",
  "lines_used": [
   "Energy is up today. A good day to get moving.",
   "A good day for work that's already in motion.",
@@ -18,7 +18,7 @@
  ],
  "home": {
   "headline": "A good day, at its best in the morning.",
-  "summary": "The easiest window is around 7 to 9am, if anything can wait until then. We don't have your birth time, so this is a window rather than an exact hour.",
+  "summary": "Your good window is around 7 to 9am, if anything can wait until then. We don't have your birth time, so this is a window rather than an exact hour.",
   "chapters": [
    {
     "label": "Until 7am",
@@ -26,7 +26,7 @@
    },
    {
     "label": "7 to 9am",
-    "text": "Your best hour, if something needs it."
+    "text": "Your good hour, if something needs it."
    },
    {
     "label": "After that",
@@ -105,13 +105,13 @@
   "remedy_intro": "The sky is on your side today. A small ritual helps you keep it that way.",
   "during": "You're in your good hour now, until 9am.",
   "later": {
-   "headline": "Your easiest window was around 7 to 9am. The rest of the day stays easy.",
+   "headline": "Your good window was around 7 to 9am. The rest of the day stays easy.",
    "summary": "Tomorrow brings a new hour."
   },
   "theme": "Today leans towards work and getting things done. Steady effort counts more than talk.",
   "headlines": {
    "before": "A good day, at its best in the morning.",
-   "during": "Your easiest window is now, until 9am.",
+   "during": "Your good window is now, until 9am.",
    "after": "A warm, easy evening.",
    "after_day": "An easy afternoon ahead."
   },
@@ -220,7 +220,7 @@
  },
  "home_third": {
   "headline": "A good day, at its best in the morning.",
-  "summary": "The easiest window is around 7 to 9am, if anything can wait until then. We don't have {name}'s birth time, so this is a window rather than an exact hour.",
+  "summary": "{name}'s good window is around 7 to 9am, if anything can wait until then. We don't have {name}'s birth time, so this is a window rather than an exact hour.",
   "chapters": [
    {
     "label": "Until 7am",
@@ -228,7 +228,7 @@
    },
    {
     "label": "7 to 9am",
-    "text": "{name}'s best hour, if something needs it."
+    "text": "{name}'s good hour, if something needs it."
    },
    {
     "label": "After that",
@@ -291,13 +291,13 @@
   "remedy_intro": "The sky is on their side today. A small ritual helps you keep it that way.",
   "during": "{name} is in their good hour now, until 9am.",
   "later": {
-   "headline": "{name}'s easiest window was around 7 to 9am. The rest of the day stays easy.",
+   "headline": "{name}'s good window was around 7 to 9am. The rest of the day stays easy.",
    "summary": "Tomorrow brings a new hour."
   },
   "theme": "Today leans towards work and getting things done. Steady effort counts more than talk.",
   "headlines": {
    "before": "A good day, at its best in the morning.",
-   "during": "{name}'s easiest window is now, until 9am.",
+   "during": "{name}'s good window is now, until 9am.",
    "after": "A warm, easy evening.",
    "after_day": "An easy afternoon ahead."
   },

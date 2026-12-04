@@ -30,7 +30,7 @@
    },
    {
     "label": "1:03 to 1:55pm",
-    "text": "Your easiest hour, if anything needs it."
+    "text": "Your good hour, if something needs it."
    },
    {
     "label": "After that",
@@ -244,7 +244,7 @@
    },
    {
     "label": "1:03 to 1:55pm",
-    "text": "{name}'s easiest hour, if anything needs it."
+    "text": "{name}'s good hour, if something needs it."
    },
    {
     "label": "After that",

@@ -9,7 +9,7 @@
  "start_flag": "maintain",
  "headline_area": "money",
  "hard": false,
- "notification": "A strong day until about 3:48pm. 3:01pm is the best hour today.",
+ "notification": "A strong day until about 3:48pm. 3:01pm is your good hour.",
  "lines_used": [
   "A good hour for {use}.",
   "A lively day, good for a workout or a long walk.",
@@ -29,7 +29,7 @@
    },
    {
     "label": "3:01 to 3:58pm",
-    "text": "Your best hour, if something needs it."
+    "text": "Your good hour, if something needs it."
    },
    {
     "label": "After that",
@@ -226,7 +226,7 @@
    },
    {
     "label": "3:01 to 3:58pm",
-    "text": "{name}'s best hour, if something needs it."
+    "text": "{name}'s good hour, if something needs it."
    },
    {
     "label": "After that",

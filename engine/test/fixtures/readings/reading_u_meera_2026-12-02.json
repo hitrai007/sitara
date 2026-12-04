@@ -26,7 +26,7 @@
    },
    {
     "label": "2:46 to 3:38pm",
-    "text": "Your easiest hour, if anything needs it."
+    "text": "Your good hour, if something needs it."
    },
    {
     "label": "After that",
@@ -121,7 +121,7 @@
    "label": "Tomorrow's hour",
    "start": "2026-12-03T08:42:48+05:30",
    "end": "2026-12-03T09:34:48+05:30",
-   "text": "The best hour tomorrow."
+   "text": "Your good hour tomorrow."
   },
   "parts": [
    {
@@ -195,7 +195,7 @@
    },
    {
     "label": "2:46 to 3:38pm",
-    "text": "{name}'s easiest hour, if anything needs it."
+    "text": "{name}'s good hour, if something needs it."
    },
    {
     "label": "After that",
@@ -274,7 +274,7 @@
    "label": "Tomorrow's hour",
    "start": "2026-12-03T08:42:48+05:30",
    "end": "2026-12-03T09:34:48+05:30",
-   "text": "The best hour tomorrow."
+   "text": "{name}'s good hour tomorrow."
   },
   "parts": [
    {

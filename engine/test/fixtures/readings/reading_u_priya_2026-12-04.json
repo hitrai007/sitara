@@ -9,7 +9,7 @@
  "start_flag": "begin",
  "headline_area": "money",
  "hard": false,
- "notification": "A bright day. Around 11am to 1pm is the easiest window.",
+ "notification": "A bright day. Around 11am to 1pm is your good window.",
  "lines_used": [
   "More energy than usual, which suits something active.",
   "Effort goes further today, good for following up on something already moving.",
@@ -18,7 +18,7 @@
  ],
  "home": {
   "headline": "A bright day, at its best in the morning.",
-  "summary": "The easiest window is around 11am to 1pm, if anything can wait until then.",
+  "summary": "Your good window is around 11am to 1pm, if anything can wait until then.",
   "chapters": [
    {
     "label": "Until 11am",
@@ -26,7 +26,7 @@
    },
    {
     "label": "11am to 1pm",
-    "text": "Your best hour, if something needs it."
+    "text": "Your good hour, if something needs it."
    },
    {
     "label": "After that",
@@ -101,13 +101,13 @@
   "remedy_intro": "The sky is on your side today. A small ritual helps you keep it that way.",
   "during": "You're in your good hour now, until 1pm.",
   "later": {
-   "headline": "Your easiest window was around 11am to 1pm. The rest of the day keeps its pace.",
+   "headline": "Your good window was around 11am to 1pm. The rest of the day keeps its pace.",
    "summary": "Tomorrow brings a new hour."
   },
   "theme": "Today leans towards money and the practical side of life. Small sums matter.",
   "headlines": {
    "before": "A bright day, at its best in the morning.",
-   "during": "Your easiest window is now, until 1pm.",
+   "during": "Your good window is now, until 1pm.",
    "after": "A bright evening.",
    "after_day": "A strong afternoon, with momentum on your side."
   },
@@ -203,7 +203,7 @@
  },
  "home_third": {
   "headline": "A bright day, at its best in the morning.",
-  "summary": "The easiest window is around 11am to 1pm, if anything can wait until then.",
+  "summary": "{name}'s good window is around 11am to 1pm, if anything can wait until then.",
   "chapters": [
    {
     "label": "Until 11am",
@@ -211,7 +211,7 @@
    },
    {
     "label": "11am to 1pm",
-    "text": "{name}'s best hour, if something needs it."
+    "text": "{name}'s good hour, if something needs it."
    },
    {
     "label": "After that",
@@ -270,13 +270,13 @@
   "remedy_intro": "The sky is on their side today. A small ritual helps you keep it that way.",
   "during": "{name} is in their good hour now, until 1pm.",
   "later": {
-   "headline": "{name}'s easiest window was around 11am to 1pm. The rest of the day keeps its pace.",
+   "headline": "{name}'s good window was around 11am to 1pm. The rest of the day keeps its pace.",
    "summary": "Tomorrow brings a new hour."
   },
   "theme": "Today leans towards money and the practical side of life. Small sums matter.",
   "headlines": {
    "before": "A bright day, at its best in the morning.",
-   "during": "{name}'s easiest window is now, until 1pm.",
+   "during": "{name}'s good window is now, until 1pm.",
    "after": "A bright evening.",
    "after_day": "A strong afternoon, with momentum on their side."
   },

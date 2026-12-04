@@ -19,7 +19,7 @@
   "Money matters can keep for now."
  ],
  "home": {
-  "headline": "A slower day, and that's the day, not you. Your easier hour is 9:18am.",
+  "headline": "A slower day, and that's the day, not you. Your good hour is 9:18am.",
   "summary": "Today asks for less. Friday looks lighter.",
   "chapters": [
    {
@@ -28,7 +28,7 @@
    },
    {
     "label": "9:18 to 10:15am",
-    "text": "Your easiest hour, if anything needs it."
+    "text": "Your good hour, if something needs it."
    },
    {
     "label": "After that",
@@ -122,7 +122,7 @@
   },
   "theme": "Today leans towards the people around you. Conversations go further than tasks.",
   "headlines": {
-   "before": "A slower day, and that's the day, not you. Your easier hour is 9:18am.",
+   "before": "A slower day, and that's the day, not you. Your good hour is 9:18am.",
    "during": "The clearest part of your day is now, until 10:15am.",
    "after": "A low-key evening.",
    "after_day": "An even afternoon, with nothing pressing."
@@ -230,7 +230,7 @@
   ]
  },
  "home_third": {
-  "headline": "A slower day, and that's the day, not {name}. {name}'s easier hour is 9:18am.",
+  "headline": "A slower day, and that's the day, not {name}. {name}'s good hour is 9:18am.",
   "summary": "Today asks for less. Friday looks lighter.",
   "chapters": [
    {
@@ -239,7 +239,7 @@
    },
    {
     "label": "9:18 to 10:15am",
-    "text": "{name}'s easiest hour, if anything needs it."
+    "text": "{name}'s good hour, if something needs it."
    },
    {
     "label": "After that",
@@ -317,7 +317,7 @@
   },
   "theme": "Today leans towards the people around them. Conversations go further than tasks.",
   "headlines": {
-   "before": "A slower day, and that's the day, not {name}. {name}'s easier hour is 9:18am.",
+   "before": "A slower day, and that's the day, not {name}. {name}'s good hour is 9:18am.",
    "during": "The clearest part of {name}'s day is now, until 10:15am.",
    "after": "A low-key evening.",
    "after_day": "An even afternoon, with nothing pressing."
