@@ -206,7 +206,7 @@ export function renderReading(b: DayBrief, firstName: string, prev: any | null, 
     headline = bb === "rough" || bb === "careful"
       ? `A heavy start, ${notYou || "and it isn't you"}. It should feel lighter from ${t}.`
       : bb === "steady" ? `A slow start that should feel easier from ${t}.` : `A good day, at its best from ${t}.`;
-  } else if (split) headline = `A strong day until about ${clock(after.start)}, with its best hour at ${t}.`;
+  } else if (split) headline = `A strong start, with its best hour at ${t}.`;
   else if (hard) {
     const lead = part !== "morning" ? "A heavy morning" : "A slower day";
     headline = `${lead}, ${notYou}. ` + (part !== "morning" ? `It should feel lighter from ${t}.` : `Your good hour is ${t}.`);
@@ -218,7 +218,7 @@ export function renderReading(b: DayBrief, firstName: string, prev: any | null, 
   let under: string;
   if (!best) under = pick("no_hour");
   else if (!known) {
-    under = `Your good window is ${window}, if anything can wait until then.`;
+    under = `Your good window is ${window}.`;
     if (prev === null) under += " We don't have your birth time, so this is a window rather than an exact hour.";
   } else if (hard) {
     // A use that already carries its own "if" keeps only that one.

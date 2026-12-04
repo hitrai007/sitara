@@ -9,7 +9,7 @@
  "start_flag": "maintain",
  "headline_area": "love",
  "hard": false,
- "notification": "A strong day until about 9:23am. 8:42am is your good hour, if something can wait.",
+ "notification": "A strong start. 8:42am is your good hour, if something can wait.",
  "lines_used": [
   "Anything you don't need can wait a day.",
   "Right now is the clearest it gets today, until {t}.",
@@ -17,7 +17,7 @@
   "A lower-energy day, better for steady than fast."
  ],
  "home": {
-  "headline": "A strong day until about 9:23am, with its best hour at 8:42am.",
+  "headline": "A strong start, with its best hour at 8:42am.",
   "summary": "8:42am is the easiest point of the day, for anything that can wait.",
   "chapters": [
    {
@@ -120,7 +120,7 @@
   },
   "theme": "Today leans towards the people around you. Conversations go further than tasks.",
   "headlines": {
-   "before": "A strong day until about 9:23am, with its best hour at 8:42am.",
+   "before": "A strong start, with its best hour at 8:42am.",
    "during": "Right now is the clearest it gets today, until 9:34am.",
    "after": "A low-key evening.",
    "after_day": "A low-energy afternoon. The essentials are enough."
@@ -228,7 +228,7 @@
   ]
  },
  "home_third": {
-  "headline": "A strong day until about 9:23am, with its best hour at 8:42am.",
+  "headline": "A strong start, with its best hour at 8:42am.",
   "summary": "8:42am is the easiest point of the day, for anything that can wait.",
   "chapters": [
    {
@@ -315,7 +315,7 @@
   },
   "theme": "Today leans towards the people around them. Conversations go further than tasks.",
   "headlines": {
-   "before": "A strong day until about 9:23am, with its best hour at 8:42am.",
+   "before": "A strong start, with its best hour at 8:42am.",
    "during": "Right now is the clearest it gets today, until 9:34am.",
    "after": "A low-key evening.",
    "after_day": "A low-energy afternoon. The essentials are enough."

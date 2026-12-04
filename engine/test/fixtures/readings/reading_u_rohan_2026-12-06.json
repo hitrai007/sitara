@@ -9,7 +9,7 @@
  "start_flag": "maintain",
  "headline_area": "love",
  "hard": false,
- "notification": "A strong day until about 8:08am. 7:52am is a good hour for saying what you mean, kindly.",
+ "notification": "A strong start. 7:52am is a good hour for saying what you mean, kindly.",
  "lines_used": [
   "A good hour for {use}.",
   "An unhurried start, which suits routine work.",
@@ -19,7 +19,7 @@
   "Things you've started move more easily today."
  ],
  "home": {
-  "headline": "A strong day until about 8:08am, with its best hour at 7:52am.",
+  "headline": "A strong start, with its best hour at 7:52am.",
   "summary": "A good hour for saying what you mean, kindly.",
   "chapters": [
    {
@@ -103,7 +103,7 @@
   },
   "theme": "Today leans towards the people around you. Conversations go further than tasks.",
   "headlines": {
-   "before": "A strong day until about 8:08am, with its best hour at 7:52am.",
+   "before": "A strong start, with its best hour at 7:52am.",
    "during": "Right now is the clearest it gets today, until 8:31am.",
    "after": "A quiet evening.",
    "after_day": "An even afternoon, with nothing pressing."
@@ -188,7 +188,7 @@
   ]
  },
  "home_third": {
-  "headline": "A strong day until about 8:08am, with its best hour at 7:52am.",
+  "headline": "A strong start, with its best hour at 7:52am.",
   "summary": "A good hour for saying what you mean, kindly.",
   "chapters": [
    {
@@ -256,7 +256,7 @@
   },
   "theme": "Today leans towards the people around them. Conversations go further than tasks.",
   "headlines": {
-   "before": "A strong day until about 8:08am, with its best hour at 7:52am.",
+   "before": "A strong start, with its best hour at 7:52am.",
    "during": "Right now is the clearest it gets today, until 8:31am.",
    "after": "A quiet evening.",
    "after_day": "An even afternoon, with nothing pressing."

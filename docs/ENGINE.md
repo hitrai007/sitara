@@ -593,7 +593,11 @@ hour comes later" became "A slower day, and that's the day, not you. Your good h
 "Say yes to the invitation" became "Good for plans and people, if any are on"; "A good day to ask,
 settle or plan" became "A calm day for everyday money things, like bills and lists". Two good hour
 lines changed with it: "the task you've been putting off" is now "a task that's been waiting", and
-"clearing the air" is now "clearing the air, if anything needs it". Labels use "good hour" (and "good window" without a birth time)
+"clearing the air" is now "clearing the air, if anything needs it". After the second blind test run (4 Dec 2026) two more template changes: the split-day headline
+carries one time only ("A strong start, with its best hour at 7:52am"; it used to add "until about
+8:08am", which both models kept dropping), and the no-birth-time line under the headline is just
+"Your good window is around 7 to 9am" (the "if anything can wait until then" tail read badly).
+Labels use "good hour" (and "good window" without a birth time)
 everywhere, matching the app's standard from v0.8.0 ("Tomorrow's good hour"); headlines may still
 describe the day's "best hour".
 
@@ -686,7 +690,9 @@ changes between readings, so it can be cached; facts and draft go in the user me
 `low` (short copy does not need deep thinking), at most 4,000 tokens. Default model Claude Haiku 5.5.
 
 **The validator** (`validate.ts`) checks every rewrite before anyone sees it:
-- every clock time is one the engine gave, and every time in a draft line is kept exactly;
+- every clock time is one the engine gave, and every time in a draft line is kept exactly; a window
+  counts as one time however it is spelled ("7 to 9am", "7am to 9am", "between 7am and 9am"), so
+  rewording a window is fine but dropping or changing either end is not;
 - no dashes (CLAUDE.md hard rule);
 - no scary or banned words (death, accident, loss, fight, disaster and the like), no personality
   labels (lucky, confident), no "you will" or "people will" predictions, no medical, legal or money
@@ -695,7 +701,7 @@ changes between readings, so it can be cached; facts and draft go in the user me
 - banned phrases, matched as whole phrases and never as single words (so "asking for what you
   need" passes): "kinder hour", "say yes", "putting off", "been meaning to", "landing at",
   "starting at", "a better hour", "sitting with you", "harder conversation", "ask, settle or plan",
-  and "clearing the air" unless an "if" follows;
+  "lands at", "lands between" and similar, and "clearing the air" unless an "if" follows;
 - in the headline, the line under it and the push only: no streak words (another, again, still,
   finally) and no order as the first word (Use, Spend, Keep, Let, Make, Save, Try and others);
 - every ban allows a word or phrase the engine's own template line for that field already uses, so

@@ -21,9 +21,9 @@ Rules:
 4. Talk to one person as "you". Contractions are fine. Plain words a person in Mumbai, London or Texas would all use. Never use astrology words (no sign names, planets, houses, stars, periods) unless the draft line already uses them. No dashes of any kind: use commas or full stops. No medical, legal or money instructions. Never predict what other people will do, and never say "you will".
 5. A hard day is said plainly and kindly, in one beat, then you move to the hour. No streaks, no "still", no "again" as a sigh.
 6. No scary words (death, accident, loss, danger, fight, disaster and the like).
-7. Every clock time you write must appear in the facts or draft, in exactly the same form (for example 4:05pm or 6pm). Keep every time a draft line contains. Add no other times.
+7. Every clock time you write must appear in the facts or draft, in exactly the same form (for example 4:05pm or 6pm). Keep every time a draft line contains, including the second time in a headline. Keep a window as a window ("7 to 9am"). Add no other times.
 8. Each line keeps the length and purpose of its draft line. Day parts stay one or two short sentences. No sentence may appear twice across the lines.
-9. Keep the "if" in any line about something unplanned. A line says what an hour suits, never what will happen. Never more than one "if" in a sentence.
+9. Keep the "if" in any line about something unplanned. A line says what an hour suits, never what will happen. Never more than one "if" in a sentence, and never add an "if" clause the draft line does not have.
 10. Never open the line under the headline or the push with an instruction (Use, Spend, Keep, Let, Make, Save, Try and the like). Say what the hour suits instead.
 11. Never assume anything about their life (no "the call you've been putting off", "if you've been meaning to"). Never nudge towards conflict ("bring it up", "clear the air") unless the draft line does, and keep its "if". No invitations to accept, no money asks.
 12. No filler: no "kinder hour", "a better hour", "landing at", "starting at", "that's fine too".

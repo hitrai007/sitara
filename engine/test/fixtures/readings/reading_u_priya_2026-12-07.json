@@ -18,7 +18,7 @@
  ],
  "home": {
   "headline": "An ordinary day, easier in the morning.",
-  "summary": "Your good window is around 9 to 11am, if anything can wait until then.",
+  "summary": "Your good window is around 9 to 11am.",
   "chapters": [
    {
     "label": "Until 9am",
@@ -163,7 +163,7 @@
  },
  "home_third": {
   "headline": "An ordinary day, easier in the morning.",
-  "summary": "{name}'s good window is around 9 to 11am, if anything can wait until then.",
+  "summary": "{name}'s good window is around 9 to 11am.",
   "chapters": [
    {
     "label": "Until 9am",

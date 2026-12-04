@@ -77,3 +77,17 @@ test("round 2 bans: whole phrases only, streak words and orders only in headline
   // Push max 90 characters.
   assert.ok(e("notification", "A steady day. " + "x".repeat(80)).includes("max 90"));
 });
+
+test("a time window counts as one time however it is spelled", () => {
+  const d = structuredClone(draft);
+  d.under = "Your good window is around 7 to 9am.";
+  const out = structuredClone(d);
+  for (const s of ["Late morning, 7am to 9am, is your good window.", "Between 7am and 9am is the easy part.", "Around 7 to 9am suits it."]) {
+    out.under = s;
+    assert.deepEqual(validate(out, d).filter((e) => e.startsWith("under")), [], s);
+  }
+  out.under = "Around 9am suits it.";
+  assert.ok(validate(out, d).some((e) => e.includes("must keep the time 7am-9am")));
+  out.under = "The good window lands between 7 and 9am.";
+  assert.ok(validate(out, d).some((e) => e.includes("lands")));
+});

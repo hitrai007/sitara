@@ -5,8 +5,20 @@
 import type { WriterDraft } from "./brief.ts";
 
 const CLOCK = /\b(1[0-2]|0?[1-9])(?::([0-5]\d))?\s?(am|pm)\b/gi;
-/** "4:05pm", "4pm" and "4 pm" all normalise to "4:05pm" / "4pm". */
-const clocks = (s: string) => [...s.matchAll(CLOCK)].map((m) => `${Number(m[1])}${m[2] ? ":" + m[2] : ""}${m[3].toLowerCase()}`);
+/** A window: "7 to 9am", "7am to 9am", "between 3pm and 5pm", "11am-1pm". The start may omit am/pm. */
+const WINDOW = /\b(1[0-2]|0?[1-9])(?::([0-5]\d))?\s?(am|pm)?\s?(?:to|and|until|till|-)\s?(1[0-2]|0?[1-9])(?::([0-5]\d))?\s?(am|pm)\b/gi;
+const norm = (h: string, m: string | undefined, ap: string) => `${Number(h)}${m ? ":" + m : ""}${ap.toLowerCase()}`;
+/** Every time in a text, normalised. A window counts as one time ("7am-9am") however it is spelled,
+ *  so "7 to 9am" and "7am to 9am" match; single times: "4:05pm", "4pm" and "4 pm" all normalise. */
+const clocks = (s: string) => {
+  const out: string[] = [];
+  const rest = s.replace(WINDOW, (_w, h1, m1, a1, h2, m2, a2) => {
+    out.push(`${norm(h1, m1, a1 ?? a2)}-${norm(h2, m2, a2)}`);
+    return " ";
+  });
+  for (const m of rest.matchAll(CLOCK)) out.push(norm(m[1], m[2], m[3]));
+  return out;
+};
 
 /** Words that must never appear (CLAUDE.md: no scary words; voice guide: no personality labels). */
 const BANNED = [
@@ -28,7 +40,7 @@ const MAX_LEN: Record<string, number> = {
 /** Whole phrases from the round 2 review (4 Dec 2026). Matched as one phrase, never as single words,
  *  so "asking for what you need" or "the day should ask less of you" still pass. */
 const PHRASES: [string, RegExp][] = [
-  ["kinder hour", /\bkinder hours?\b/i], ["say yes", /\bsay yes\b/i], ["putting off", /\bputting (it |this |that )?off\b/i],
+  ["kinder hour", /\bkinder hours?\b/i], ["lands (as a time verb)", /\blands? (at|between|around|from)\b/i], ["say yes", /\bsay yes\b/i], ["putting off", /\bputting (it |this |that )?off\b/i],
   ["been meaning to", /\bbeen meaning to\b/i], ["landing at", /\blanding at\b/i], ["starting at", /\bstarting at\b/i],
   ["a better hour", /\ba better hour\b/i], ["sitting with you", /\bsitting with you\b/i],
   ["harder conversation", /\bharder conversations?\b/i], ["ask, settle or plan", /\bask, settle or plan\b/i],

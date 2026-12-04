@@ -9,7 +9,7 @@
  "start_flag": "maintain",
  "headline_area": "money",
  "hard": false,
- "notification": "A strong day until about 3:48pm. 3:01pm is your good hour.",
+ "notification": "A strong start. 3:01pm is a good hour for meeting people who could help you grow.",
  "lines_used": [
   "A good hour for {use}.",
   "A lively day, good for a workout or a long walk.",
@@ -20,7 +20,7 @@
   "Effort goes further today, good for following up on something already moving."
  ],
  "home": {
-  "headline": "A strong day until about 3:48pm, with its best hour at 3:01pm.",
+  "headline": "A strong start, with its best hour at 3:01pm.",
   "summary": "A good hour for meeting people who could help you grow.",
   "chapters": [
    {
@@ -121,7 +121,7 @@
   },
   "theme": "Today leans towards the people around you. Conversations go further than tasks.",
   "headlines": {
-   "before": "A strong day until about 3:48pm, with its best hour at 3:01pm.",
+   "before": "A strong start, with its best hour at 3:01pm.",
    "during": "The clearest part of your day is now, until 3:58pm.",
    "after": "A quiet evening.",
    "after_day": "A strong afternoon, with momentum on your side."
@@ -217,7 +217,7 @@
   ]
  },
  "home_third": {
-  "headline": "A strong day until about 3:48pm, with its best hour at 3:01pm.",
+  "headline": "A strong start, with its best hour at 3:01pm.",
   "summary": "A good hour for meeting people who could help you grow.",
   "chapters": [
    {
@@ -309,7 +309,7 @@
   },
   "theme": "Today leans towards the people around them. Conversations go further than tasks.",
   "headlines": {
-   "before": "A strong day until about 3:48pm, with its best hour at 3:01pm.",
+   "before": "A strong start, with its best hour at 3:01pm.",
    "during": "The clearest part of {name}'s day is now, until 3:58pm.",
    "after": "A quiet evening.",
    "after_day": "A strong afternoon, with momentum on their side."

@@ -18,7 +18,7 @@
  ],
  "home": {
   "headline": "A good day, at its best in the morning.",
-  "summary": "Your good window is around 7 to 9am, if anything can wait until then. We don't have your birth time, so this is a window rather than an exact hour.",
+  "summary": "Your good window is around 7 to 9am. We don't have your birth time, so this is a window rather than an exact hour.",
   "chapters": [
    {
     "label": "Until 7am",
@@ -220,7 +220,7 @@
  },
  "home_third": {
   "headline": "A good day, at its best in the morning.",
-  "summary": "{name}'s good window is around 7 to 9am, if anything can wait until then. We don't have {name}'s birth time, so this is a window rather than an exact hour.",
+  "summary": "{name}'s good window is around 7 to 9am. We don't have {name}'s birth time, so this is a window rather than an exact hour.",
   "chapters": [
    {
     "label": "Until 7am",

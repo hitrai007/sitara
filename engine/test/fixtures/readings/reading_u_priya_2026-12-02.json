@@ -18,7 +18,7 @@
  ],
  "home": {
   "headline": "A bright day, at its best in the afternoon.",
-  "summary": "Your good window is around 3 to 5pm, if anything can wait until then.",
+  "summary": "Your good window is around 3 to 5pm.",
   "chapters": [
    {
     "label": "Until 3pm",
@@ -207,7 +207,7 @@
  },
  "home_third": {
   "headline": "A bright day, at its best in the afternoon.",
-  "summary": "{name}'s good window is around 3 to 5pm, if anything can wait until then.",
+  "summary": "{name}'s good window is around 3 to 5pm.",
   "chapters": [
    {
     "label": "Until 3pm",
