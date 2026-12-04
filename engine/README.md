@@ -2,6 +2,7 @@
 
 The real chart engine (D61: no astrology API). TypeScript on [astronomy-engine](https://github.com/cosinekitty/astronomy)
 2.1.19 (MIT). Runs unchanged in Node 22+ (type stripping) and in Supabase Edge Functions (Deno, via `deno.json`).
+**Full guide (start here): `docs/ENGINE.md`**, written for a new developer with no astrology background.
 Plan and design: https://claude.ai/artifact/HaC6XWy2AeoHgM3zSozwsy
 
 ## Status
