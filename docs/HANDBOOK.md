@@ -484,6 +484,8 @@ the day and produces a small JSON payload, a small LLM (e.g. Gemini Flash-Lite, 
 phrases it in the voice guide, a validator rejects any time or fact not in the payload, then the push
 is scheduled at the user's local time. The LLM never chooses facts, angles or remedies.
 
+**Real engine:** `engine/src/rules.ts` and `engine/src/reading.ts` are an exact TypeScript port of the mock script below (same output for all 35 mock days); see `docs/ENGINE.md` section 11. The app is not wired to it yet.
+
 **Mock engine today:** `tools/make_readings.py` (Python 3, stdlib) reads `mocks/natal_*.json` and
 `mocks/daily_*.json` and writes `mocks/readings/reading_<user>_<date>.json`. It follows the rules
 doc closely enough to feel real:
@@ -524,7 +526,7 @@ Most of this is not built yet. Network calls today: fonts, Supabase auth and the
 | Auth | No login at first open (D16). Supabase anonymous accounts (P4) | **live**; Google link pending |
 | Friend links | `invites` and `friend_links` tables with RLS (`supabase/0001_friend_links.sql`) | **built**; SQL to run once |
 | Push | Firebase Cloud Messaging, scheduled at the user's local 7am | planned |
-| Calculations | **D61 (2 Dec 2026): no astrology API.** Our own engine in `engine/` on astronomy-engine (MIT), matching Swiss Ephemeris to about 2 arcseconds on the Moon across the 53-chart baseline. Natal chart and dasha (step 1) and day facts (step 2) built; rules and writer next. Plan: https://claude.ai/artifact/HaC6XWy2AeoHgM3zSozwsy | in progress |
+| Calculations | **D61 (2 Dec 2026): no astrology API.** Our own engine in `engine/` on astronomy-engine (MIT), matching Swiss Ephemeris to about 2 arcseconds on the Moon across the 53-chart baseline. Natal chart and dasha (step 1), day facts (step 2) and rules v1 with the template writer (step 3, identical to the approved mock readings) built; AI writer next. Full guide: `docs/ENGINE.md`. Plan: https://claude.ai/artifact/HaC6XWy2AeoHgM3zSozwsy | in progress |
 | Calculations (superseded) | Astrology API with an adapter to chart contract v1. Proposed DivineAPI (about $19/mo) with RoxyAPI as backup (P22). Call it only at signup (natal chart and full dasha table) plus once a day globally; compute sunrise, hora, rahu kaal, choghadiya and tithi in our own code (P23). Validate against Jagannatha Hora first (D8); live vendor test is parked until the UI is ready. Self-host Swiss Ephemeris later if needed (D6, D7: AGPL or CHF 700 licence). | parked |
 | Birth place | Bundled GeoNames list + IANA tz database (D11), plus a historical override table for Bombay Time and Calcutta Time and a "before or after the clocks changed?" question for DST hours (P24). `engine/src/time.ts` does the conversion and flags `historical_local_time`, `ambiguous_time` and `nonexistent_time` | engine built, app not wired |
 | Copy | Rules layer + small LLM batched overnight, validator, templated fallback | planned |

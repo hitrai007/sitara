@@ -1,0 +1,401 @@
+{
+ "contract": "reading/v0",
+ "generator": "tools/make_readings.py (templated mock, not the production engine)",
+ "user_id": "u_priya",
+ "first_name": "Priya",
+ "date": "2026-12-06",
+ "confidence": "low",
+ "tone": "careful",
+ "start_flag": "maintain",
+ "headline_area": "money",
+ "hard": true,
+ "notification": "A slower day. Around 11am to 1pm is the better window.",
+ "home": {
+  "headline": "A slower day, easier in the morning.",
+  "summary": "The better window is around 11am to 1pm. If something can wait, wait for then.",
+  "chapters": [
+   {
+    "label": "Until 11am",
+    "text": "Go slow. Finish things rather than start new ones."
+   },
+   {
+    "label": "11am to 1pm",
+    "text": "Your kinder hour. Keep it for the thing that matters most."
+   },
+   {
+    "label": "After that",
+    "text": "Keep the evening light and sleep a little earlier. Tomorrow starts lighter."
+   }
+  ],
+  "areas": [
+   {
+    "area": "feel",
+    "band": "careful",
+    "lean": false,
+    "text": "Energy is lower. Plan fewer things today."
+   },
+   {
+    "area": "work",
+    "band": "careful",
+    "lean": false,
+    "text": "Finish what you started."
+   },
+   {
+    "area": "money",
+    "band": "careful",
+    "lean": false,
+    "text": "Wait a day on anything you don't need."
+   }
+  ],
+  "window_lines": {
+   "best": {
+    "start": "2026-12-06T11:00:00-08:00",
+    "end": "2026-12-06T13:00:00-08:00",
+    "text": "Good for asking for help or advice."
+   },
+   "avoid": {
+    "start": "2026-12-06T15:35:51-08:00",
+    "end": "2026-12-06T16:48:16-08:00",
+    "text": "No fresh starts. No big decisions."
+   }
+  },
+  "segments": [
+   {
+    "start": "2026-12-06T06:00:00-08:00",
+    "end": "2026-12-06T23:00:00-08:00",
+    "band": "careful"
+   }
+  ],
+  "why": [
+   {
+    "reason_id": "moon",
+    "title": "Your Moon sign is Scorpio",
+    "text": "You were born with the Moon in Scorpio. Today the Moon is in a spot where you need rest and quiet, and spending comes more easily."
+   },
+   {
+    "reason_id": "hour",
+    "title": "Why 11am",
+    "text": "Without a birth time we can only narrow it down to a two-hour window. Add even a rough birth time to sharpen it."
+   }
+  ],
+  "remedies": [
+   {
+    "planet": "Moon",
+    "kind": "mantra",
+    "title": "Om Som Somaya Namah",
+    "text": "Say it softly 11 times, morning or night. Let your breath slow down with the words.",
+    "why": "This is the Moon's own mantra, a gentle way to steady the heart."
+   },
+   {
+    "planet": "Jupiter",
+    "kind": "habit",
+    "title": "Thank a teacher",
+    "text": "Send a short note to someone who once taught you something. One line is plenty.",
+    "why": "Jupiter is the teacher. Honouring one invites good advice back to you."
+   }
+  ],
+  "remedy_callback": "Yesterday also asked you to go slower. Today is the same kind of day, so keep the lighter plan.",
+  "remedy_heading": "To make the heavy part lighter",
+  "remedy_intro": "Today's slower pace comes from where the Moon is, not from you. These small things help soften it.",
+  "during": "You're in your good hour now, until 1pm.",
+  "later": {
+   "headline": "Your better window was around 11am to 1pm. The rest of the day stays slower, so keep it light.",
+   "summary": "Tomorrow starts lighter."
+  },
+  "theme": "Today leans towards money and the practical side of life. Small sums matter.",
+  "headlines": {
+   "before": "A slower day, easier in the morning.",
+   "during": "Your better window is now, until 1pm.",
+   "after": "A slow evening.",
+   "after_day": "A slower afternoon. Keep it light."
+  },
+  "unders": {
+   "before": "Today leans towards money and the practical side of life. Small sums matter.",
+   "during": "Today leans towards money and the practical side of life. Small sums matter.",
+   "after": "The day still leans towards money and the practical side of life.",
+   "after_day": "Today leans towards money and the practical side of life. Small sums matter."
+  },
+  "tomorrow": null,
+  "parts": [
+   {
+    "id": "morning",
+    "name": "Morning",
+    "range": "until 12pm",
+    "start": "2026-12-06T07:08:56-08:00",
+    "end": "2026-12-06T12:00:00-08:00",
+    "feel": "Clearer",
+    "line": "The clearest part of the day from 11am. Stick to what's already on your list. It picks up later."
+   },
+   {
+    "id": "afternoon",
+    "name": "Afternoon",
+    "range": "12 to 5pm",
+    "start": "2026-12-06T12:00:00-08:00",
+    "end": "2026-12-06T17:00:00-08:00",
+    "feel": "Patchy",
+    "line": "A stuck stretch from 3:35pm to 4:48pm. Otherwise, things may take longer than you want."
+   },
+   {
+    "id": "evening",
+    "name": "Evening",
+    "range": "5 to 10pm",
+    "start": "2026-12-06T17:00:00-08:00",
+    "end": "2026-12-06T22:00:00-08:00",
+    "feel": "Slow and quiet",
+    "line": "Keep it light. Leave decisions for another day."
+   },
+   {
+    "id": "night",
+    "name": "Night",
+    "range": "after 10pm",
+    "start": "2026-12-06T22:00:00-08:00",
+    "end": "2026-12-07T07:09:47-08:00",
+    "feel": "Unsettled",
+    "line": "The sky shifts at 2:18am. If sleep comes late, it isn't you."
+   }
+  ],
+  "areas_now": [
+   {
+    "area": "feel",
+    "name": "How you feel",
+    "word": "low",
+    "text": "Energy is lower than usual. Don't judge the day by its first hours.",
+    "lean": false
+   },
+   {
+    "area": "work",
+    "name": "Work",
+    "word": "slow start",
+    "text": "Finish rather than start. Anything that needs a reply goes better later.",
+    "lean": false
+   },
+   {
+    "area": "money",
+    "name": "Money",
+    "word": "hold back",
+    "text": "Wait a day on anything you don't need.",
+    "lean": false
+   }
+  ],
+  "areas_evening": [
+   {
+    "area": "feel",
+    "name": "How you feel",
+    "word": "low",
+    "text": "Wind down a little earlier than usual.",
+    "lean": false
+   },
+   {
+    "area": "money",
+    "name": "Money",
+    "word": "hold back",
+    "text": "Leave spending decisions for tomorrow.",
+    "lean": false
+   }
+  ],
+  "why_tagged": [
+   {
+    "tag": "The day",
+    "text": "Today's Moon sits in the part of your chart about expenses, rest and closing loops."
+   },
+   {
+    "tag": "Good hour",
+    "text": "Without a birth time we can only narrow it to a two-hour window."
+   },
+   {
+    "tag": "Leave empty",
+    "text": "3:35pm to 4:48pm is Rahu kaal in San Jose today, a daily stretch kept free of new starts."
+   },
+   {
+    "tag": "Night",
+    "text": "The Moon moves on at 2:18am."
+   }
+  ]
+ },
+ "home_third": {
+  "headline": "A slower day, easier in the morning.",
+  "summary": "The better window is around 11am to 1pm. If something can wait, wait for then.",
+  "chapters": [
+   {
+    "label": "Until 11am",
+    "text": "Go slow. Finish things rather than start new ones."
+   },
+   {
+    "label": "11am to 1pm",
+    "text": "{name}'s kinder hour. Keep it for the thing that matters most."
+   },
+   {
+    "label": "After that",
+    "text": "Keep the evening light and sleep a little earlier. Tomorrow starts lighter."
+   }
+  ],
+  "areas": [
+   {
+    "area": "feel",
+    "band": "careful",
+    "lean": false,
+    "text": "Energy is lower. Plan fewer things today."
+   },
+   {
+    "area": "work",
+    "band": "careful",
+    "lean": false,
+    "text": "Finish what you started."
+   },
+   {
+    "area": "money",
+    "band": "careful",
+    "lean": false,
+    "text": "Wait a day on anything you don't need."
+   }
+  ],
+  "window_lines": {
+   "best": {
+    "start": "2026-12-06T11:00:00-08:00",
+    "end": "2026-12-06T13:00:00-08:00",
+    "text": "Good for asking for help or advice."
+   },
+   "avoid": {
+    "start": "2026-12-06T15:35:51-08:00",
+    "end": "2026-12-06T16:48:16-08:00",
+    "text": "No fresh starts. No big decisions."
+   }
+  },
+  "segments": [
+   {
+    "start": "2026-12-06T06:00:00-08:00",
+    "end": "2026-12-06T23:00:00-08:00",
+    "band": "careful"
+   }
+  ],
+  "why": [
+   {
+    "reason_id": "moon",
+    "title": "{name}'s Moon sign is Scorpio",
+    "text": "{name} was born with the Moon in Scorpio. Today the Moon is in a spot where you need rest and quiet, and spending comes more easily."
+   },
+   {
+    "reason_id": "hour",
+    "title": "Why 11am",
+    "text": "Without a birth time we can only narrow it down to a two-hour window. Add even a rough birth time to sharpen it."
+   }
+  ],
+  "remedy_callback": "Yesterday also asked you to go slower. Today is the same kind of day, so keep the lighter plan.",
+  "remedy_heading": "To make the heavy part lighter",
+  "remedy_intro": "Today's slower pace comes from where the Moon is, not from {name}. These small things help soften it.",
+  "during": "{name} is in their good hour now, until 1pm.",
+  "later": {
+   "headline": "{name}'s better window was around 11am to 1pm. The rest of the day stays slower, so keep it light.",
+   "summary": "Tomorrow starts lighter."
+  },
+  "theme": "Today leans towards money and the practical side of life. Small sums matter.",
+  "headlines": {
+   "before": "A slower day, easier in the morning.",
+   "during": "{name}'s better window is now, until 1pm.",
+   "after": "A slow evening.",
+   "after_day": "A slower afternoon. Keep it light."
+  },
+  "unders": {
+   "before": "Today leans towards money and the practical side of life. Small sums matter.",
+   "during": "Today leans towards money and the practical side of life. Small sums matter.",
+   "after": "The day still leans towards money and the practical side of life.",
+   "after_day": "Today leans towards money and the practical side of life. Small sums matter."
+  },
+  "tomorrow": null,
+  "parts": [
+   {
+    "id": "morning",
+    "name": "Morning",
+    "range": "until 12pm",
+    "start": "2026-12-06T07:08:56-08:00",
+    "end": "2026-12-06T12:00:00-08:00",
+    "feel": "Clearer",
+    "line": "The clearest part of the day from 11am. Stick to what's already on your list. It picks up later."
+   },
+   {
+    "id": "afternoon",
+    "name": "Afternoon",
+    "range": "12 to 5pm",
+    "start": "2026-12-06T12:00:00-08:00",
+    "end": "2026-12-06T17:00:00-08:00",
+    "feel": "Patchy",
+    "line": "A stuck stretch from 3:35pm to 4:48pm. Otherwise, things may take longer than you want."
+   },
+   {
+    "id": "evening",
+    "name": "Evening",
+    "range": "5 to 10pm",
+    "start": "2026-12-06T17:00:00-08:00",
+    "end": "2026-12-06T22:00:00-08:00",
+    "feel": "Slow and quiet",
+    "line": "Keep it light. Leave decisions for another day."
+   },
+   {
+    "id": "night",
+    "name": "Night",
+    "range": "after 10pm",
+    "start": "2026-12-06T22:00:00-08:00",
+    "end": "2026-12-07T07:09:47-08:00",
+    "feel": "Unsettled",
+    "line": "The sky shifts at 2:18am. If sleep comes late, it isn't {name}."
+   }
+  ],
+  "areas_now": [
+   {
+    "area": "feel",
+    "name": "How you feel",
+    "word": "low",
+    "text": "Energy is lower than usual. Don't judge the day by its first hours.",
+    "lean": false
+   },
+   {
+    "area": "work",
+    "name": "Work",
+    "word": "slow start",
+    "text": "Finish rather than start. Anything that needs a reply goes better later.",
+    "lean": false
+   },
+   {
+    "area": "money",
+    "name": "Money",
+    "word": "hold back",
+    "text": "Wait a day on anything you don't need.",
+    "lean": false
+   }
+  ],
+  "areas_evening": [
+   {
+    "area": "feel",
+    "name": "How you feel",
+    "word": "low",
+    "text": "Wind down a little earlier than usual.",
+    "lean": false
+   },
+   {
+    "area": "money",
+    "name": "Money",
+    "word": "hold back",
+    "text": "Leave spending decisions for tomorrow.",
+    "lean": false
+   }
+  ],
+  "why_tagged": [
+   {
+    "tag": "The day",
+    "text": "Today's Moon sits in the part of their chart about expenses, rest and closing loops."
+   },
+   {
+    "tag": "Good hour",
+    "text": "Without a birth time we can only narrow it to a two-hour window."
+   },
+   {
+    "tag": "Leave empty",
+    "text": "3:35pm to 4:48pm is Rahu kaal in San Jose today, a daily stretch kept free of new starts."
+   },
+   {
+    "tag": "Night",
+    "text": "The Moon moves on at 2:18am."
+   }
+  ]
+ }
+}

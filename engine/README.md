@@ -11,7 +11,7 @@ Plan and design: https://claude.ai/artifact/HaC6XWy2AeoHgM3zSozwsy
 | --- | --- | --- |
 | 1 | Natal chart (contract v1), Vimshottari dasha, birth time to UTC with overrides | built, 8 tests pass |
 | 2 | Day facts (DailyContext): sunrise, horas, kaals, choghadiya, panchang, Moon change times | built, matches the 35 Swiss mocks |
-| 3 | Rules v1 and backtest | next |
+| 3 | Rules v1 (`rules.ts`) and template writer (`reading.ts`), backtest (`scripts/backtest.ts`) | built, identical to all 35 approved readings |
 | 4 | Writer (LLM), validator, blind test | |
 | 5 | Supabase tables and edge functions | after Hitesh's go |
 
@@ -45,6 +45,13 @@ Kolkata before 1948, never during wartime IST+1 (+06:30, which IANA models). Ove
 Unknown time: Moon at local noon, `planets.Moon` null, `lagna` null, `moon_sign_options` from the
 whole local day, `dasha.reliable` false. A range (including the D43 morning or night answer) uses the
 midpoint and keeps the lagna or Moon only when the whole range agrees.
+
+## Rules and readings (test/reading.test.ts, test/pipeline.test.ts)
+
+`scoreDay(natal, daily, yesterday)` gives a DayBrief (every decision, no English). `renderReading`
+turns it into reading/v0 with the voice-guide templates; `buildReadings(natal, dailies, name)` does a
+run of days with look-ahead and look-back. The output equals `mocks/readings/` for all 35 days.
+Backtest: `node scripts/backtest.ts 1000 365` (about 15 minutes). Details in docs/ENGINE.md section 11.
 
 ## Run
 

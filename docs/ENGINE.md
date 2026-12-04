@@ -62,8 +62,8 @@ Status on 4 Dec 2026:
 | --- | --- | --- |
 | 1 | Birth chart, dasha periods, birth time to UTC | Built. Matches Swiss Ephemeris on all 53 test charts |
 | 2 | Day facts for the person's current city | Built. Matches all 35 reference days |
-| 3 | Rules: day score, best hour, areas, theme | In progress |
-| 4 | Writer prompt, validator, template fallback, model choice | Not started |
+| 3 | Rules: day score, best hour, areas, theme, plus a template writer | Built. Identical to all 35 approved mock readings; backtested |
+| 4 | AI writer prompt, validator, model choice (the template fallback already exists) | Not started |
 | 5 | Supabase tables and server functions | Waits for Hitesh's go |
 
 The app does not use the engine yet. It still reads mock files in `mocks/`. The engine produces
@@ -214,11 +214,22 @@ engine/
     time.ts           local clock time to UTC, with historical Indian time overrides
     natal.ts          step 1: the birth chart and dasha table (NatalChart)
     daily.ts          step 2: the day facts for a city (DailyContext)
+    rules.ts          step 3: scores the day and makes every decision (DayBrief). Sitara specific
+    content.ts        Sitara's remedies and plain-English meanings (product copy)
+    reading.ts        template writer: DayBrief to the reading JSON the app shows. Sitara specific
   test/
     natal.test.ts     53-chart comparison with Swiss Ephemeris
     daily.test.ts     35-day comparison with Swiss-generated day files
-    fixtures/         baseline.json (Swiss results) and mocks/ (reference day files)
+    reading.test.ts   35 readings compared with the approved mock readings, field by field
+    pipeline.test.ts  end to end for a week: exact time, unknown time, polar night
+    fixtures/         baseline.json (Swiss results), mocks/ (reference days), readings/ (approved readings)
+  scripts/
+    backtest.ts       runs the rules over many synthetic people and days and prints how often each kind of day occurs
 ```
+
+Dependency direction (important for reuse): `constants`, `astro`, `time`, `natal`, `daily` are pure
+calculation and import nothing Sitara specific. `rules`, `content` and `reading` import the
+calculation files, never the reverse.
 
 The data shapes are defined in `docs/chart-contract-v1.md` ("chart contract v1"). The rule is that
 the app reads only these shapes and never any raw library or vendor output, so the engine can be
@@ -229,8 +240,12 @@ Data flow in production (step 5, planned):
 1. At signup or when a person edits birth details: `buildNatal(birth)` runs once and the
    NatalChart is stored.
 2. Each day for each person: `buildDaily(natal, date, currentCity)` gives the DailyContext.
-3. The rules (step 3) turn NatalChart + DailyContext (+ recent history) into a brief.
-4. The writer (step 4) turns the brief into the reading JSON (`docs/reading-contract-v0.md`).
+3. The rules (step 3), `scoreDay(natal, daily, yesterday)`, turn NatalChart + DailyContext +
+   yesterday's headline area and tone into a DayBrief.
+4. The writer turns the DayBrief into the reading JSON (`docs/reading-contract-v0.md`). Today that
+   is the template in `reading.ts` (`renderReading`); in step 4 an AI model writes the words and the
+   template becomes the fallback. `buildReadings(natal, dailies, firstName)` does steps 3 and 4 for a
+   run of days, adding look-ahead ("Tomorrow starts lighter", tomorrow's hour) and look-back.
 
 ---
 
@@ -462,32 +477,113 @@ it in the decisions log first.
 
 ## 11. Steps 3 to 5: rules, writer and server (status and design)
 
-### Step 3, rules (in progress)
+### Step 3, rules (built: rules v1)
 
-The rules turn the chart and the day facts into a short "brief" that says what the reading should
-convey. They are code, not AI, so the same day always gives the same brief and we can test it.
+The rules turn the chart and the day facts into a **DayBrief**: every fact and decision a reading is
+written from, with no English in it. They are code, not AI, so the same day always gives the same
+brief and we can test it. Code: `engine/src/rules.ts`, function `scoreDay(natal, daily, yesterday)`.
 
-Design source: the daily rules layer doc (https://claude.ai/artifact/25hMkicS8kTQK6EwXt8UTb). The
-starting scores are guesses that will be tuned. The current Python mock version,
-`tools/make_readings.py`, is being ported to TypeScript as `engine/src/rules.ts`. It will:
+**Where v1 comes from.** The approved mock readings the app shows today were made by a Python
+script, `tools/make_readings.py`, which follows the daily rules layer design
+(https://claude.ai/artifact/25hMkicS8kTQK6EwXt8UTb). Rules v1 is an exact TypeScript port of that
+script's logic, and `test/reading.test.ts` proves it: for all 35 mock days the engine's reading is
+identical, field by field, to the one Hitesh approved. So switching the app from mocks to the engine
+changes no behaviour; only the inputs become real. All scores are the design doc's starting guesses
+and are expected to change after the backtest and real use.
 
-1. **Split the waking day** (06:00 to 23:00) at the times the Moon changes nakshatra or sign.
-2. **Score each part** from the chandra score (Moon house from birth Moon, for example 11th +3,
-   8th -3) plus the tara score (for example 2nd +2, 7th -3, skipped for unknown birth time).
-3. **Band the day**: rough (score -3 or below), careful, steady, good, strong (3 or above), or
-   "split" when two parts differ by 4 or more.
-4. **Score areas of life** (work, money, people, energy, mood) from how strongly each is tied to the
-   day's score and which planets rule it.
-5. **Pick the best hour**: the hora between 07:30 and 20:00, outside Rahu Kaal, Yamaganda and
-   Gulika, whose ruling planet is friendly to the person's chart, with a bonus for a good
-   choghadiya. For unknown birth time it widens to a two-hour window.
-6. **Say what the hour suits** from its ruling planet, only when that planet is friendly.
-7. **Pick a remedy** linked to the planet behind the day's main theme, never repeating recent ones.
-8. **Avoid repetition** by remembering what was said on earlier days with the same Moon nakshatra.
-9. **Backtest** across 1,000 synthetic people for 365 days to check the bands are not lopsided (for
-   example, not one rough day in three).
+**What it decides, step by step:**
 
-### Step 4, writer (not started)
+1. **Waking day segments.** The day from 06:00 to 23:00 local is cut at the moments the Moon changes
+   nakshatra (the tara moves to the next one) or sign (the Moon's house moves on). Most days have
+   one or two cuts.
+2. **Valence of each segment** = chandra score + tara score.
+   - Chandra (today's Moon house counted from the birth Moon): 1st +1, 2nd -1, 3rd +2, 4th -1,
+     5th -1, 6th +2, 7th +1, 8th -3, 9th -1, 10th +2, 11th +3, 12th -2.
+   - Tara: 1 Janma -1, 2 Sampat +2, 3 Vipat -2, 4 Kshema +1, 5 Pratyari -2, 6 Sadhaka +2,
+     7 Vadha -3, 8 Mitra +1, 9 Parama Mitra +2.
+   - Unknown birth time: no tara (it needs the birth nakshatra) and one segment for the whole day.
+3. **Tone.** The hours-weighted average valence is banded: **rough** (-3 or less), **careful**
+   (below -1), **steady** (up to +1), **good** (below +3), **strong** (+3 or more). If two
+   neighbouring segments differ by 4 or more, the day is **split** (it changes character). A day is
+   **hard** when it is careful, rough, or a split day whose second half is better.
+4. **Areas of life.** Five areas: work, money, love (shown as "People"), health and mind (merged
+   into "How you feel" on screen). Each follows the day score by a weight (mind 1.0, health 0.8,
+   others 0.7), plus a nudge from the tara (plenty helps money, achievement helps work, low energy
+   hurts health). Only areas that moved (score beyond plus or minus 1) are shown, at most three,
+   positive first.
+5. **Theme and headline area.** The Moon's house counted from the lagna (or from the birth Moon if
+   the time is unknown) names the part of life the day leans towards (for example the 7th is
+   partners). The headline area is the theme plus whichever area moved most, with a small penalty
+   for repeating yesterday's.
+6. **Good for beginnings?** "begin" when the day scores +1 or more and the tithi is not one
+   traditionally poor for starts (Chaturthi, Navami, Chaturdashi, Amavasya) and the yoga is not
+   Vyatipata or Vaidhriti. Otherwise "maintain".
+7. **The best hour.** Every hora between 07:30 and 20:00 that does not touch Rahu Kaal, Yamaganda or
+   Gulika is scored: the valence of the segment it falls in, +1 if its ruling planet is the person's
+   reference planet or a friend of it, -1 if an enemy, +0.5 if it naturally rules the headline area,
+   +0.5 if it overlaps a good choghadiya. The reference planet is the lord of the lagna sign, or of
+   the Moon sign when the time is unknown. On a split day the hour must be in the better half; if no
+   hour qualifies there, the split story is dropped. For unknown birth time the hour widens to a
+   two-hour window on round hours, because we cannot be exact.
+8. **What the hour suits.** Only when the hour's planet is friendly: Mercury "talking things
+   through, writing and sorting things out", Jupiter "asking for help or advice", Venus "the people
+   you care about", Sun "speaking up for yourself", Mars "getting moving on something", Saturn
+   "steady, careful work", Moon "family and things close to home". We never invent a task from the
+   person's life.
+9. **Leave empty.** Rahu Kaal, shown only if it starts after 07:30 and does not overlap the hour.
+10. **Night.** If the Moon changes sign or nakshatra between 22:00 and the next sunrise, the reading
+    gets a Night part ("If sleep comes late, it isn't you").
+11. **The day in parts.** Morning, afternoon and evening are each banded from three samples.
+12. **Remedies.** The Moon on a weaker day (average below +1), otherwise the first natural ruler of
+    the headline area; plus the ruler of today's Moon nakshatra. One remedy per planet from
+    `content.ts`, chosen by a hash of person, date and planet, so it is stable and varied.
+
+**The template writer** (`engine/src/reading.ts`, `renderReading`) turns a DayBrief into the reading
+JSON with fixed sentences that follow the voice guide: headline, the line under it, the push
+notification (110 characters at most), chapters, areas, parts, headlines for before, during and after
+the hour, the "why" lines and remedies. `thirdPerson` rewrites it for someone else's day ("it isn't
+{name}"). `buildReadings` runs a sequence of days so a hard day can say when it gets lighter and the
+evening view can show tomorrow's hour. In step 4 an AI writer replaces the fixed sentences, and this
+template stays as the fallback.
+
+**Backtest** (`engine/scripts/backtest.ts`). 1,000 synthetic people (births 1960 to 2004, 30
+percent with unknown birth time, six cities in India, the UK and the US) for every day of 2027,
+through the real engine end to end. Results:
+
+Run on 4 Dec 2026: 365,000 person-days in 796 seconds (about 2 milliseconds per person-day, so
+computing 500 users' days takes about one second).
+
+| Measure | Result | What it means |
+| --- | --- | --- |
+| Tone | steady 40.7%, good 17.4%, split 16.2%, careful 11.8%, strong 7.8%, rough 6.2% | Most days are ordinary, which is honest |
+| Hard days (careful, rough, or a split day that starts badly) | 24.1%, about 7 days a month | A person meets a "slower" reading roughly twice a week |
+| Hard streaks | 1 day 45,905; 2 days 11,809; 3 days 5,125; 4 days 612; 5 or more 132; longest 6 | About 6 streaks of 3 or more hard days per person per year |
+| Headline area | mind 21.8%, money 20.7%, love 20.4%, work 20.0%, health 17.0% | Balanced |
+| Same headline area as yesterday | 33.2% | Expected: the Moon stays in a sign for about 2.5 days |
+| Same remedies as yesterday | 0.5% | Remedies vary well |
+| Good for beginnings | 28.8% of days | |
+| Best hour found | 100% of days outside polar night | |
+| Hour planet friendly, so the reading says what the hour suits | 92.8% | Almost every day gets a "good hour for ..." line |
+| Best hour planet | Sun 23.9%, Venus 16.4%, Saturn 14.8%, Moon 13.1%, Mercury 11.2%, Jupiter 11.1%, Mars 9.4% | "Speaking up for yourself" (Sun) appears on about 1 day in 4 |
+| Best hour time | morning 35.8%, afternoon 42.5%, evening 21.7% | |
+| Rahu Kaal shown as a window to leave empty | 90.3% | |
+| Night part shown ("Unsettled", "if sleep comes late, it isn't you") | 43.1% | Fires on any Moon nakshatra change after 10pm, which is most nights in some weeks |
+
+**Findings to decide on** (proposals, not built):
+1. Hard days at 24 percent: honest, but a soothing premium app may want fewer "slower" headlines.
+   Options: keep, or move the careful threshold from below -1 to -2 or lower (fewer careful days).
+2. Repetition of the "what the hour suits" line: only 7 phrases, one per planet, and the Sun's
+   appears on a quarter of days. This is why the plan proposes about 60 lines (several per planet,
+   picked by the day's theme).
+3. The Night part appears on 43 percent of days and always says "Unsettled". Proposal: show it only
+   when the Moon changes sign overnight, or give it neutral wording.
+
+**Planned for rules v1.1** (proposals; each changes what users read, so each needs Hitesh's OK):
+memory of what was said on earlier days with the same Moon nakshatra, so a repeat refers to the
+pattern instead of saying the same thing; remedy rotation that avoids the last few days; and tuning
+from the backtest findings above.
+
+### Step 4, AI writer (not started)
 
 A small AI model writes the words from the brief, following `docs/voice-guide.md`. Default model:
 Claude Haiku 5.5 (about $0.001 per reading). Claude Sonnet 5.5 (about $0.015) only if it clearly
@@ -537,6 +633,11 @@ import("./src/natal.ts").then(async ({ buildNatal }) => {
 - To add a test chart: add a row to `tools/api-eval/charts.csv`, rerun
   `tools/api-eval/vedic_baseline.py` (needs Python with `pyswisseph`), copy the new
   `baseline.json` into `engine/test/fixtures/`.
+- **Rules and copy now live in `engine/src/rules.ts`, `content.ts` and `reading.ts`.** The Python
+  `tools/make_readings.py` is superseded and kept only as history. After an intentional change to
+  rules or copy, `test/reading.test.ts` will fail on purpose. Run `node scripts/make_readings.ts`,
+  review the changed readings (git diff on `test/fixtures/readings/`), and commit them with the code.
+  Copy changes need Hitesh's OK first (CLAUDE.md).
 - Update this document in the same commit as any change to behaviour, data shapes or conventions.
 - No em dashes in code strings or docs (house rule).
 
@@ -561,7 +662,8 @@ import("./src/natal.ts").then(async ({ buildNatal }) => {
   their own pre-1950s local time (for example Madras Time) are not in the table yet.
 - Births before 1900 or far in the future are untested. astronomy-engine is accurate across
   centuries, but the IANA database is unreliable before about 1970 in many countries.
-- Rules weights are guesses until the backtest and real use tune them.
+- Rules scores are the design doc's starting guesses. The backtest (section 11) shows the spread they
+  produce; real use will tune them.
 - The app is not wired to the engine yet; it reads mocks.
 - Births at sea or with no IANA zone are not supported.
 
@@ -594,7 +696,7 @@ Hitesh wants the engine usable by other apps later (4 Dec 2026). It is built for
   `localToUtc(...)`, and the lower level `siderealLon`, `siderealLagna`, `isRetro`, `describe`.
   Inputs and outputs are plain JSON (chart contract v1), so any language can consume them over HTTP.
 - **Sitara-specific judgement stays in its own layer.** The rules (step 3) and writer (step 4) carry
-  Sitara's voice and product choices. They will live in separate files (`rules.ts`, `writer/`) that
+  Sitara's voice and product choices. They live in separate files (`rules.ts`, `content.ts`, `reading.ts`, and later `writer/`) that
   depend on the calculation files, never the other way round, so another app can take steps 1 and 2
   alone and write its own rules.
 

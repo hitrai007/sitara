@@ -1,0 +1,292 @@
+{
+ "contract": "reading/v0",
+ "generator": "tools/make_readings.py (templated mock, not the production engine)",
+ "user_id": "u_rohan",
+ "first_name": "Rohan",
+ "date": "2026-12-03",
+ "confidence": "high",
+ "tone": "steady",
+ "start_flag": "maintain",
+ "headline_area": "work",
+ "hard": false,
+ "notification": "An ordinary day. 3:11pm is a good hour for talking things through, writing and sorting things out.",
+ "home": {
+  "headline": "An ordinary day, with a better hour at 3:11pm.",
+  "summary": "It's a good hour for talking things through, writing and sorting things out. If nothing needs it, that's fine too.",
+  "chapters": [
+   {
+    "label": "Until 3:11pm",
+    "text": "Ordinary pace. Clear the small things."
+   },
+   {
+    "label": "3:11 to 3:52pm",
+    "text": "Your better hour. Use it if something needs it."
+   },
+   {
+    "label": "After that",
+    "text": "Keep it light."
+   }
+  ],
+  "areas": [],
+  "window_lines": {
+   "best": {
+    "start": "2026-12-03T15:11:42+00:00",
+    "end": "2026-12-03T15:52:01+00:00",
+    "text": "Good for talking things through, writing and sorting things out."
+   },
+   "avoid": {
+    "start": "2026-12-03T12:50:36+00:00",
+    "end": "2026-12-03T13:51:04+00:00",
+    "text": "No fresh starts. No big decisions."
+   }
+  },
+  "segments": [
+   {
+    "start": "2026-12-03T06:00:00+00:00",
+    "end": "2026-12-03T23:00:00+00:00",
+    "band": "steady"
+   }
+  ],
+  "why": [
+   {
+    "reason_id": "moon",
+    "title": "Your Moon sign is Leo",
+    "text": "You were born with the Moon in Leo. Today the Moon is in a spot where your mind turns to money, food and family."
+   },
+   {
+    "reason_id": "hour",
+    "title": "Why 3:11pm",
+    "text": "3:11 to 3:52pm is the hour that works best with your chart today, and it stays clear of the day's slower windows."
+   }
+  ],
+  "remedies": [
+   {
+    "planet": "Moon",
+    "kind": "water",
+    "title": "Drink water slowly",
+    "text": "Keep a glass of water close and take slow sips through the day. Let each one feel like a small pause.",
+    "why": "The Moon rules water and the mind, so calm water helps calm the mood."
+   }
+  ],
+  "remedy_callback": null,
+  "remedy_heading": "To make the most of it",
+  "remedy_intro": "The sky is on your side today. A small ritual helps you keep it that way.",
+  "during": "You're in your good hour now, until 3:52pm.",
+  "later": {
+   "headline": "Your good hour was at 3:11pm. The rest of the day runs steady.",
+   "summary": "Tomorrow's good hour opens at 6:31pm."
+  },
+  "theme": "Today leans towards work and getting things done. Steady effort counts more than talk.",
+  "headlines": {
+   "before": "An ordinary day, with a better hour at 3:11pm.",
+   "during": "The clearest part of your day is now, until 3:52pm.",
+   "after": "A quiet evening.",
+   "after_day": "An even afternoon. Nothing needs pushing."
+  },
+  "unders": {
+   "before": "Today leans towards work and getting things done. Steady effort counts more than talk.",
+   "during": "Today leans towards work and getting things done. Steady effort counts more than talk.",
+   "after": "The day still leans towards work and getting things done.",
+   "after_day": "Today leans towards work and getting things done. Steady effort counts more than talk."
+  },
+  "tomorrow": {
+   "label": "Tomorrow's hour",
+   "start": "2026-12-04T18:31:24+00:00",
+   "end": "2026-12-04T19:51:21+00:00",
+   "text": "A kinder hour tomorrow."
+  },
+  "parts": [
+   {
+    "id": "morning",
+    "name": "Morning",
+    "range": "until 12pm",
+    "start": "2026-12-03T07:48:13+00:00",
+    "end": "2026-12-03T12:00:00+00:00",
+    "feel": "Even",
+    "line": "An ordinary start. Clear the small things."
+   },
+   {
+    "id": "afternoon",
+    "name": "Afternoon",
+    "range": "12 to 5pm",
+    "start": "2026-12-03T12:00:00+00:00",
+    "end": "2026-12-03T17:00:00+00:00",
+    "feel": "Patchy, then clear",
+    "line": "A stuck stretch from 12:50pm to 1:51pm. Then the clearest part of the day from 3:11pm."
+   },
+   {
+    "id": "evening",
+    "name": "Evening",
+    "range": "5 to 10pm",
+    "start": "2026-12-03T17:00:00+00:00",
+    "end": "2026-12-03T22:00:00+00:00",
+    "feel": "Even",
+    "line": "A quiet evening. Nothing needs pushing."
+   },
+   {
+    "id": "night",
+    "name": "Night",
+    "range": "after 10pm",
+    "start": "2026-12-03T22:00:00+00:00",
+    "end": "2026-12-04T07:49:33+00:00",
+    "feel": "Unsettled",
+    "line": "The sky shifts at 4:53am. If sleep comes late, it isn't you."
+   }
+  ],
+  "areas_now": [],
+  "areas_evening": [],
+  "why_tagged": [
+   {
+    "tag": "The day",
+    "text": "Today's Moon sits in the part of your chart about messages, outreach and short trips."
+   },
+   {
+    "tag": "Good hour",
+    "text": "From 3:11pm the hour is ruled by Mercury, a friendly planet for your Moon sign. It lasts until 3:52pm."
+   },
+   {
+    "tag": "Leave empty",
+    "text": "12:50pm to 1:51pm is Rahu kaal in London today, a daily stretch kept free of new starts."
+   },
+   {
+    "tag": "Night",
+    "text": "The Moon moves on at 4:53am."
+   }
+  ]
+ },
+ "home_third": {
+  "headline": "An ordinary day, with a better hour at 3:11pm.",
+  "summary": "It's a good hour for talking things through, writing and sorting things out. If nothing needs it, that's fine too.",
+  "chapters": [
+   {
+    "label": "Until 3:11pm",
+    "text": "Ordinary pace. Clear the small things."
+   },
+   {
+    "label": "3:11 to 3:52pm",
+    "text": "{name}'s better hour. Use it if something needs it."
+   },
+   {
+    "label": "After that",
+    "text": "Keep it light."
+   }
+  ],
+  "areas": [],
+  "window_lines": {
+   "best": {
+    "start": "2026-12-03T15:11:42+00:00",
+    "end": "2026-12-03T15:52:01+00:00",
+    "text": "Good for talking things through, writing and sorting things out."
+   },
+   "avoid": {
+    "start": "2026-12-03T12:50:36+00:00",
+    "end": "2026-12-03T13:51:04+00:00",
+    "text": "No fresh starts. No big decisions."
+   }
+  },
+  "segments": [
+   {
+    "start": "2026-12-03T06:00:00+00:00",
+    "end": "2026-12-03T23:00:00+00:00",
+    "band": "steady"
+   }
+  ],
+  "why": [
+   {
+    "reason_id": "moon",
+    "title": "{name}'s Moon sign is Leo",
+    "text": "{name} was born with the Moon in Leo. Today the Moon is in a spot where their mind turns to money, food and family."
+   },
+   {
+    "reason_id": "hour",
+    "title": "Why 3:11pm",
+    "text": "3:11 to 3:52pm is the hour that works best with {name}'s chart today, and it stays clear of the day's slower windows."
+   }
+  ],
+  "remedy_callback": null,
+  "remedy_heading": "To make the most of it",
+  "remedy_intro": "The sky is on your side today. A small ritual helps you keep it that way.",
+  "during": "{name} is in their good hour now, until 3:52pm.",
+  "later": {
+   "headline": "{name}'s good hour was at 3:11pm. The rest of the day runs steady.",
+   "summary": "Tomorrow's good hour opens at 6:31pm."
+  },
+  "theme": "Today leans towards work and getting things done. Steady effort counts more than talk.",
+  "headlines": {
+   "before": "An ordinary day, with a better hour at 3:11pm.",
+   "during": "The clearest part of {name}'s day is now, until 3:52pm.",
+   "after": "A quiet evening.",
+   "after_day": "An even afternoon. Nothing needs pushing."
+  },
+  "unders": {
+   "before": "Today leans towards work and getting things done. Steady effort counts more than talk.",
+   "during": "Today leans towards work and getting things done. Steady effort counts more than talk.",
+   "after": "The day still leans towards work and getting things done.",
+   "after_day": "Today leans towards work and getting things done. Steady effort counts more than talk."
+  },
+  "tomorrow": {
+   "label": "Tomorrow's hour",
+   "start": "2026-12-04T18:31:24+00:00",
+   "end": "2026-12-04T19:51:21+00:00",
+   "text": "A kinder hour tomorrow."
+  },
+  "parts": [
+   {
+    "id": "morning",
+    "name": "Morning",
+    "range": "until 12pm",
+    "start": "2026-12-03T07:48:13+00:00",
+    "end": "2026-12-03T12:00:00+00:00",
+    "feel": "Even",
+    "line": "An ordinary start. Clear the small things."
+   },
+   {
+    "id": "afternoon",
+    "name": "Afternoon",
+    "range": "12 to 5pm",
+    "start": "2026-12-03T12:00:00+00:00",
+    "end": "2026-12-03T17:00:00+00:00",
+    "feel": "Patchy, then clear",
+    "line": "A stuck stretch from 12:50pm to 1:51pm. Then the clearest part of the day from 3:11pm."
+   },
+   {
+    "id": "evening",
+    "name": "Evening",
+    "range": "5 to 10pm",
+    "start": "2026-12-03T17:00:00+00:00",
+    "end": "2026-12-03T22:00:00+00:00",
+    "feel": "Even",
+    "line": "A quiet evening. Nothing needs pushing."
+   },
+   {
+    "id": "night",
+    "name": "Night",
+    "range": "after 10pm",
+    "start": "2026-12-03T22:00:00+00:00",
+    "end": "2026-12-04T07:49:33+00:00",
+    "feel": "Unsettled",
+    "line": "The sky shifts at 4:53am. If sleep comes late, it isn't {name}."
+   }
+  ],
+  "areas_now": [],
+  "areas_evening": [],
+  "why_tagged": [
+   {
+    "tag": "The day",
+    "text": "Today's Moon sits in the part of their chart about messages, outreach and short trips."
+   },
+   {
+    "tag": "Good hour",
+    "text": "From 3:11pm the hour is ruled by Mercury, a friendly planet for their Moon sign. It lasts until 3:52pm."
+   },
+   {
+    "tag": "Leave empty",
+    "text": "12:50pm to 1:51pm is Rahu kaal in London today, a daily stretch kept free of new starts."
+   },
+   {
+    "tag": "Night",
+    "text": "The Moon moves on at 4:53am."
+   }
+  ]
+ }
+}

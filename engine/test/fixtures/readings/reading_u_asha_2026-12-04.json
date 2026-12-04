@@ -1,0 +1,356 @@
+{
+ "contract": "reading/v0",
+ "generator": "tools/make_readings.py (templated mock, not the production engine)",
+ "user_id": "u_asha",
+ "first_name": "Asha",
+ "date": "2026-12-04",
+ "confidence": "high",
+ "tone": "careful",
+ "start_flag": "maintain",
+ "headline_area": "work",
+ "hard": true,
+ "notification": "Another slower one. If you can, keep the harder thing for 12:09pm.",
+ "home": {
+  "headline": "Another slower one, but your kinder hour comes later, at 12:09pm.",
+  "summary": "Keep today small. Tomorrow starts lighter.",
+  "chapters": [
+   {
+    "label": "Until 12:09pm",
+    "text": "Go slow. Finish things rather than start new ones."
+   },
+   {
+    "label": "12:09 to 1:06pm",
+    "text": "Your kinder hour. Keep it for the thing that matters most."
+   },
+   {
+    "label": "After that",
+    "text": "Keep it light. Tomorrow starts lighter."
+   }
+  ],
+  "areas": [
+   {
+    "area": "feel",
+    "band": "careful",
+    "lean": false,
+    "text": "Energy is lower. Plan fewer things today."
+   }
+  ],
+  "window_lines": {
+   "best": {
+    "start": "2026-12-04T12:09:40+05:30",
+    "end": "2026-12-04T13:06:32+05:30",
+    "text": "Good for speaking up for yourself."
+   },
+   "avoid": {
+    "start": "2026-12-04T10:44:22+05:30",
+    "end": "2026-12-04T12:09:40+05:30",
+    "text": "No fresh starts. No big decisions."
+   }
+  },
+  "segments": [
+   {
+    "start": "2026-12-04T06:00:00+05:30",
+    "end": "2026-12-04T10:23:03+05:30",
+    "band": "careful"
+   },
+   {
+    "start": "2026-12-04T10:23:03+05:30",
+    "end": "2026-12-04T23:00:00+05:30",
+    "band": "steady"
+   }
+  ],
+  "why": [
+   {
+    "reason_id": "moon",
+    "title": "Your Moon sign is Aquarius",
+    "text": "You were born with the Moon in Aquarius. Today the Moon is in a spot where energy and mood run lower than usual."
+   },
+   {
+    "reason_id": "hour",
+    "title": "Why 12:09pm",
+    "text": "12:09 to 1:06pm is the hour that works best with your chart today, and it stays clear of the day's slower windows."
+   }
+  ],
+  "remedies": [
+   {
+    "planet": "Moon",
+    "kind": "water",
+    "title": "Drink water slowly",
+    "text": "Keep a glass of water close and take slow sips through the day. Let each one feel like a small pause.",
+    "why": "The Moon rules water and the mind, so calm water helps calm the mood."
+   }
+  ],
+  "remedy_callback": null,
+  "remedy_heading": "To make the heavy part lighter",
+  "remedy_intro": "Today's slower pace comes from where the Moon is, not from you. These small things help soften it.",
+  "during": "You're in your good hour now, until 1:06pm.",
+  "later": {
+   "headline": "Your good hour was at 12:09pm. The rest of the day runs steady.",
+   "summary": "Tomorrow starts lighter, and its good hour opens at 8:22am."
+  },
+  "theme": "Today leans towards work and getting things done. Steady effort counts more than talk.",
+  "headlines": {
+   "before": "Another slower one, but your kinder hour comes later, at 12:09pm.",
+   "during": "The clearest part of your day is now, until 1:06pm.",
+   "after": "A quiet evening, steady until 11:02pm.",
+   "after_day": "An even afternoon. Nothing needs pushing."
+  },
+  "unders": {
+   "before": "Today leans towards work and getting things done. Steady effort counts more than talk.",
+   "during": "Today leans towards work and getting things done. Steady effort counts more than talk.",
+   "after": "The day still leans towards work and getting things done.",
+   "after_day": "Today leans towards work and getting things done. Steady effort counts more than talk."
+  },
+  "tomorrow": {
+   "label": "Tomorrow's hour",
+   "start": "2026-12-05T08:22:43+05:30",
+   "end": "2026-12-05T09:19:33+05:30",
+   "text": "Good for getting moving on something."
+  },
+  "parts": [
+   {
+    "id": "morning",
+    "name": "Morning",
+    "range": "until 12pm",
+    "start": "2026-12-04T06:28:29+05:30",
+    "end": "2026-12-04T12:00:00+05:30",
+    "feel": "Slow to get going",
+    "line": "A stuck stretch from 10:44am to 12:09pm. Otherwise, stick to what's already on your list. It picks up later."
+   },
+   {
+    "id": "afternoon",
+    "name": "Afternoon",
+    "range": "12 to 5pm",
+    "start": "2026-12-04T12:00:00+05:30",
+    "end": "2026-12-04T17:00:00+05:30",
+    "feel": "Even",
+    "line": "The clearest part of the day from 12:09pm. Even and workable."
+   },
+   {
+    "id": "evening",
+    "name": "Evening",
+    "range": "5 to 10pm",
+    "start": "2026-12-04T17:00:00+05:30",
+    "end": "2026-12-04T22:00:00+05:30",
+    "feel": "Even",
+    "line": "A quiet evening. Nothing needs pushing."
+   },
+   {
+    "id": "night",
+    "name": "Night",
+    "range": "after 10pm",
+    "start": "2026-12-04T22:00:00+05:30",
+    "end": "2026-12-05T06:29:02+05:30",
+    "feel": "Unsettled",
+    "line": "The sky shifts at 11:02pm. If sleep comes late, it isn't you."
+   }
+  ],
+  "areas_now": [
+   {
+    "area": "feel",
+    "name": "How you feel",
+    "word": "low",
+    "text": "Energy is lower than usual. Don't judge the day by its first hours.",
+    "lean": false
+   }
+  ],
+  "areas_evening": [
+   {
+    "area": "feel",
+    "name": "How you feel",
+    "word": "low",
+    "text": "Wind down a little earlier than usual.",
+    "lean": false
+   }
+  ],
+  "why_tagged": [
+   {
+    "tag": "The day",
+    "text": "Today's Moon sits in the part of your chart about chores, competition and health routines."
+   },
+   {
+    "tag": "Morning",
+    "text": "Until later in the day the Moon is at a weak angle to your birth Moon, which slows the start."
+   },
+   {
+    "tag": "Good hour",
+    "text": "From 12:09pm the hour is ruled by Sun, a friendly planet for your Moon sign. It lasts until 1:06pm."
+   },
+   {
+    "tag": "Leave empty",
+    "text": "10:44am to 12:09pm is Rahu kaal in Bengaluru today, a daily stretch kept free of new starts."
+   },
+   {
+    "tag": "Night",
+    "text": "The Moon moves on at 11:02pm."
+   }
+  ]
+ },
+ "home_third": {
+  "headline": "Another slower one, but {name}'s kinder hour comes later, at 12:09pm.",
+  "summary": "Keep today small. Tomorrow starts lighter.",
+  "chapters": [
+   {
+    "label": "Until 12:09pm",
+    "text": "Go slow. Finish things rather than start new ones."
+   },
+   {
+    "label": "12:09 to 1:06pm",
+    "text": "{name}'s kinder hour. Keep it for the thing that matters most."
+   },
+   {
+    "label": "After that",
+    "text": "Keep it light. Tomorrow starts lighter."
+   }
+  ],
+  "areas": [
+   {
+    "area": "feel",
+    "band": "careful",
+    "lean": false,
+    "text": "Energy is lower. Plan fewer things today."
+   }
+  ],
+  "window_lines": {
+   "best": {
+    "start": "2026-12-04T12:09:40+05:30",
+    "end": "2026-12-04T13:06:32+05:30",
+    "text": "Good for speaking up for yourself."
+   },
+   "avoid": {
+    "start": "2026-12-04T10:44:22+05:30",
+    "end": "2026-12-04T12:09:40+05:30",
+    "text": "No fresh starts. No big decisions."
+   }
+  },
+  "segments": [
+   {
+    "start": "2026-12-04T06:00:00+05:30",
+    "end": "2026-12-04T10:23:03+05:30",
+    "band": "careful"
+   },
+   {
+    "start": "2026-12-04T10:23:03+05:30",
+    "end": "2026-12-04T23:00:00+05:30",
+    "band": "steady"
+   }
+  ],
+  "why": [
+   {
+    "reason_id": "moon",
+    "title": "{name}'s Moon sign is Aquarius",
+    "text": "{name} was born with the Moon in Aquarius. Today the Moon is in a spot where energy and mood run lower than usual."
+   },
+   {
+    "reason_id": "hour",
+    "title": "Why 12:09pm",
+    "text": "12:09 to 1:06pm is the hour that works best with {name}'s chart today, and it stays clear of the day's slower windows."
+   }
+  ],
+  "remedy_callback": null,
+  "remedy_heading": "To make the heavy part lighter",
+  "remedy_intro": "Today's slower pace comes from where the Moon is, not from {name}. These small things help soften it.",
+  "during": "{name} is in their good hour now, until 1:06pm.",
+  "later": {
+   "headline": "{name}'s good hour was at 12:09pm. The rest of the day runs steady.",
+   "summary": "Tomorrow starts lighter, and its good hour opens at 8:22am."
+  },
+  "theme": "Today leans towards work and getting things done. Steady effort counts more than talk.",
+  "headlines": {
+   "before": "Another slower one, but {name}'s kinder hour comes later, at 12:09pm.",
+   "during": "The clearest part of {name}'s day is now, until 1:06pm.",
+   "after": "A quiet evening, steady until 11:02pm.",
+   "after_day": "An even afternoon. Nothing needs pushing."
+  },
+  "unders": {
+   "before": "Today leans towards work and getting things done. Steady effort counts more than talk.",
+   "during": "Today leans towards work and getting things done. Steady effort counts more than talk.",
+   "after": "The day still leans towards work and getting things done.",
+   "after_day": "Today leans towards work and getting things done. Steady effort counts more than talk."
+  },
+  "tomorrow": {
+   "label": "Tomorrow's hour",
+   "start": "2026-12-05T08:22:43+05:30",
+   "end": "2026-12-05T09:19:33+05:30",
+   "text": "Good for getting moving on something."
+  },
+  "parts": [
+   {
+    "id": "morning",
+    "name": "Morning",
+    "range": "until 12pm",
+    "start": "2026-12-04T06:28:29+05:30",
+    "end": "2026-12-04T12:00:00+05:30",
+    "feel": "Slow to get going",
+    "line": "A stuck stretch from 10:44am to 12:09pm. Otherwise, stick to what's already on your list. It picks up later."
+   },
+   {
+    "id": "afternoon",
+    "name": "Afternoon",
+    "range": "12 to 5pm",
+    "start": "2026-12-04T12:00:00+05:30",
+    "end": "2026-12-04T17:00:00+05:30",
+    "feel": "Even",
+    "line": "The clearest part of the day from 12:09pm. Even and workable."
+   },
+   {
+    "id": "evening",
+    "name": "Evening",
+    "range": "5 to 10pm",
+    "start": "2026-12-04T17:00:00+05:30",
+    "end": "2026-12-04T22:00:00+05:30",
+    "feel": "Even",
+    "line": "A quiet evening. Nothing needs pushing."
+   },
+   {
+    "id": "night",
+    "name": "Night",
+    "range": "after 10pm",
+    "start": "2026-12-04T22:00:00+05:30",
+    "end": "2026-12-05T06:29:02+05:30",
+    "feel": "Unsettled",
+    "line": "The sky shifts at 11:02pm. If sleep comes late, it isn't {name}."
+   }
+  ],
+  "areas_now": [
+   {
+    "area": "feel",
+    "name": "How you feel",
+    "word": "low",
+    "text": "Energy is lower than usual. Don't judge the day by its first hours.",
+    "lean": false
+   }
+  ],
+  "areas_evening": [
+   {
+    "area": "feel",
+    "name": "How you feel",
+    "word": "low",
+    "text": "Wind down a little earlier than usual.",
+    "lean": false
+   }
+  ],
+  "why_tagged": [
+   {
+    "tag": "The day",
+    "text": "Today's Moon sits in the part of their chart about chores, competition and health routines."
+   },
+   {
+    "tag": "Morning",
+    "text": "Until later in the day the Moon is at a weak angle to their birth Moon, which slows the start."
+   },
+   {
+    "tag": "Good hour",
+    "text": "From 12:09pm the hour is ruled by Sun, a friendly planet for their Moon sign. It lasts until 1:06pm."
+   },
+   {
+    "tag": "Leave empty",
+    "text": "10:44am to 12:09pm is Rahu kaal in Bengaluru today, a daily stretch kept free of new starts."
+   },
+   {
+    "tag": "Night",
+    "text": "The Moon moves on at 11:02pm."
+   }
+  ]
+ }
+}
