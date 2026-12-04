@@ -243,7 +243,7 @@ milestones (`v0.1.0`, `v0.1.1`, `v0.2.0`). Tag with `git tag -a vX.Y.Z -m "..."`
 - Target SDK 36, min SDK 24 (Flutter defaults). The Play Install Referrer carries invites through
   install (8.4); it only works for installs from Play, so test the invite on the closed track.
 
-**Building for iOS** (project prepared 4 Dec 2026 on branch `ios-setup`; first build waits for Xcode):
+**Building for iOS** (prepared and first built 4 Dec 2026 on branch `ios-setup`):
 
 Why now: D4 said iOS comes after retention is proven. Hitesh chose on 4 Dec 2026 to prepare the iOS
 build early so a TestFlight build is ready when wanted. Record that change in the decisions log
@@ -310,11 +310,39 @@ Install CocoaPods only if a future plugin lacks a Swift package (Flutter will th
   `applinks:sitara.today` plus an `apple-app-site-association` file on the website, the iOS twin of
   `assetlinks.json`.
 
-*Signing and TestFlight (next step).* Needs Hitesh's Apple ID with the Apple Developer membership
-added in Xcode (Settings, Accounts) and the Team ID (developer.apple.com/account, Membership
-details). Then set the team on the Runner target (automatic signing), create the app record for
-`today.sitara.app` in App Store Connect, run `flutter build ipa`, and upload the `.ipa` with Xcode's
-Organizer or the Transporter app.
+*Signing and TestFlight* (set up 4 Dec 2026). The Apple Developer account is an Individual
+membership; its team is "Hitesh Rai Rajwania", **Team ID `U74B27F6Y8`** (not secret, it is in every
+signed app). The App Store Connect record is "Sitara: How is your day?", SKU `sitara-ios`, bundle id
+`today.sitara.app`. The Runner target uses automatic signing with `DEVELOPMENT_TEAM = U74B27F6Y8` in
+all three build configurations. To sign anything, the Mac's Xcode must be signed in to that Apple ID
+(Xcode, Settings, Apple Accounts).
+
+Why the release build takes two steps: with automatic signing, `flutter build ipa` signs the archive
+for development first, and Apple refuses to make a development profile for a team with no registered
+iPhones ("Your team has no devices"). So we archive unsigned and let the export step sign it for the
+App Store, which needs no devices. The export makes an "Apple Distribution" certificate and an App
+Store profile on first use. From `app/`:
+
+```
+flutter build ipa --release --no-codesign --dart-define-from-file=config/supabase.json
+xcodebuild -exportArchive -archivePath build/ios/archive/Runner.xcarchive \
+  -exportOptionsPlist ios/export/ExportOptions.plist -exportPath build/ios/ipa -allowProvisioningUpdates
+```
+
+The result is `build/ios/ipa/Sitara.ipa`. `ios/export/ExportOptions.plist` says: method
+`app-store-connect`, team `U74B27F6Y8`, automatic signing, keep our own version and build numbers.
+Every upload needs a higher build number (the number after `+` in `pubspec.yaml`, shared with
+Android's `versionCode`). Leave out `--dart-define-from-file` and the build has no Supabase, so
+accounts and the friend loop stay off. Once a real iPhone is registered, plain
+`flutter build ipa --release --dart-define-from-file=config/supabase.json` also works.
+
+Upload with Apple's free **Transporter** app (Mac App Store): sign in, drag in `Sitara.ipa`, Deliver.
+Or with Xcode: Window, Organizer, select the archive, Distribute App, App Store Connect, Upload.
+Processing takes 5 to 30 minutes. Then, in App Store Connect under TestFlight, fill in Test
+Information (a short beta description, feedback email `hello@sitara.today`), add internal testers
+(people on the developer account), and the build is installable from the TestFlight app. External
+testers need a Beta App Review first. Export compliance is already answered by
+`ITSAppUsesNonExemptEncryption = false`.
 
 ## 7. App architecture
 
@@ -775,9 +803,11 @@ row in "This day is for", the "Get Sitara" visibility fix, third-person readings
 **Still to decide or do:** wire Supabase auth (setup steps in 8.5);  the in-depth remedies review with Hitesh; the "How you feel" area label on someone else's day
 (still second person).
 
-**iOS (prepared 4 Dec 2026, branch `ios-setup`):** not yet built or run, because Xcode was not
-installed. Open: record the D4 change in the decisions log; invites from and to iPhones (8.4);
-signing team and App Store Connect record; push, Sign in with Apple and Associated Domains
+**iOS (4 Dec 2026, branch `ios-setup`):** runs on the iPhone simulator and a signed App Store IPA
+builds. On the reveal screen the text runs about 30 points past the bottom on an iPhone 17 sized
+screen (402 by 874 points), which debug builds show as a yellow and black stripe; it is shared code,
+so small Android phones may hit it too. Open: record the D4 change in the decisions log; invites from and to iPhones (8.4);
+push, Sign in with Apple and Associated Domains
 capabilities; whether to support iPad.
 
 **Engineering debt:**
@@ -807,6 +837,7 @@ API pick (P22 to P26); content philosophy (P27).
 | 1 Dec 2026 | v0.1.1 | After Grok's review: one story per day, type-only hour block, chapters, only moved areas, plain Why, wider window for unknown birth time, coming-soon follow-up question |
 | 1 Dec 2026 | v0.2.0 | Forecast-first voice ("It's the sky, not you, and it passes"), voice guide, what-the-hour-suits, when-it-gets-better look-ahead |
 | 1 Dec 2026 | | App named "Sitara" on the home screen; INTERNET permission for fonts; release APK side-loaded on Hitesh's phone; this handbook |
+| 4 Dec 2026 | | iOS signing (team U74B27F6Y8) and the first signed App Store IPA, 0.8.0 build 9 (6, "Signing and TestFlight") |
 | 4 Dec 2026 | | iOS project prepared on branch `ios-setup`: bundle id `today.sitara.app`, iPhone only, iOS 15, Bindu paper icon, paper launch screen, privacy manifest, Play Install Referrer guarded to Android (6, "Building for iOS") |
 | 4 Dec 2026 | v0.8.0 | Yesterday · Today · Tomorrow on home, yesterday check-in, Ask Sitara door, "The day" tag, intro stars gather into the Bindu, then the home declutter (day pill, date above the headline, no drift on reading screens, Ask Sitara after the day, reworked check-in, "Add someone close") |
 | 3 Dec 2026 | v0.7.1 | GeoNames city search, your city in the header, Licences, grants SQL, Settings tidy |
