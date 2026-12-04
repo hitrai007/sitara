@@ -1,7 +1,7 @@
 name: sitara
 description: "Sitara: How is your day? A calm daily reading, Vedic engine underneath."
 publish_to: "none"
-version: 0.8.0+9
+version: 0.9.0+10
 
 environment:
   sdk: ">=3.5.0 <4.0.0"

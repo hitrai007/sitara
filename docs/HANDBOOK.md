@@ -243,7 +243,9 @@ milestones (`v0.1.0`, `v0.1.1`, `v0.2.0`). Tag with `git tag -a vX.Y.Z -m "..."`
   number after `+` in `pubspec.yaml`).
 - The Play app already exists as "Sitara: How is your day?" (package `today.sitara.app`, free,
   en-US, created 3 Dec 2026). First closed-test upload: v0.8.0 (version code 9), 4 Dec 2026.
-- **Shipping the real-engine build (v0.9.0, `SITARA_SYNC=true`) is one step with three parts:**
+- v0.9.0 (version code 10) is the real-engine build. The privacy policy (sitara.today/privacy),
+  sitara.today/delete and the updated data safety form were live before it was uploaded.
+- **Shipping the real-engine build (v0.9.0) was one step with three parts:**
   the privacy policy on sitara.today goes live, the Play data safety form is updated (birth details
   and the chart are now stored on the server in the person's own account, deletable in the app),
   and the new bundle is uploaded. The v0.8.0 form only declares details sent with a friend invite.
@@ -581,7 +583,10 @@ computes a chart or a reading. `services/engine.dart` (`Engine`) is the whole cl
   phone cannot read someone else's server reading (the `pair` function is planned).
 - **Delete my data** also clears the engine cache.
 
-**Switch:** the engine is on only in builds made with `--dart-define=SITARA_SYNC=true` plus the
+**Switch:** from v0.9.0 the engine is on in every build made with the Supabase config
+(`--dart-define=SITARA_SYNC=false` turns it off for a preview-data test build). Before that it needed
+`SITARA_SYNC=true`, because of rule zero below. The policy, the data safety form and the Delete pages
+went live on 4 Dec 2026. Previously: on only in builds made with `--dart-define=SITARA_SYNC=true` plus the
 Supabase config. Rule zero (server API): a real person's details are stored only once the consent
 line, Delete my data and the privacy policy on sitara.today are all live, so the flag goes on in the
 build that ships with the policy. Without the flag the app behaves exactly as before, on preview data.
@@ -732,7 +737,8 @@ Ask Sitara questions (`askQuestions`, `addAskQuestion`), `clearAll()` (Delete my
 stack, `_afterTime` picks persona and loads the natal chart, `_finish` goes to the reveal);
 `intro_step.dart` (`IntroStep`, `NameStep`); `birth_steps.dart` (`DobStep`, `TimeStep`,
 `TimeUnknownStep`, `PlaceStep.birth/current`, `_ChoiceTile`, `_PlaceTile`); `sign_reveal_steps.dart`
-(`_RevealLayout`, `SunRevealStep`, `MoonRevealStep`, `_MoonPicker`).
+(`_RevealLayout`: back arrow, footnote and button fixed, only the sign and its lines scroll (v0.9.0, so small
+phones and large text never push the button off screen), `SunRevealStep`, `MoonRevealStep`, `_MoonPicker`).
 
 **`features/reveal/reveal_screen.dart`**: `RevealScreen`, `_OrbitPainter`.
 
@@ -818,6 +824,7 @@ API pick (P22 to P26); content philosophy (P27).
 | 1 Dec 2026 | v0.1.1 | After Grok's review: one story per day, type-only hour block, chapters, only moved areas, plain Why, wider window for unknown birth time, coming-soon follow-up question |
 | 1 Dec 2026 | v0.2.0 | Forecast-first voice ("It's the sky, not you, and it passes"), voice guide, what-the-hour-suits, when-it-gets-better look-ahead |
 | 1 Dec 2026 | | App named "Sitara" on the home screen; INTERNET permission for fonts; release APK side-loaded on Hitesh's phone; this handbook |
+| 4 Dec 2026 | v0.9.0 | Real readings from the Sitara engine on the server (D83): profile sync after the consent line, Moon sign after the birth place, "Writing your day", readings kept on the phone, Delete my data, one-time consent for older profiles, sign reveal screens keep the button on screen on small phones |
 | 4 Dec 2026 | v0.8.0 | Yesterday · Today · Tomorrow on home, yesterday check-in, Ask Sitara door, "The day" tag, intro stars gather into the Bindu, then the home declutter (day pill, date above the headline, no drift on reading screens, Ask Sitara after the day, reworked check-in, "Add someone close") |
 | 3 Dec 2026 | v0.7.1 | GeoNames city search, your city in the header, Licences, grants SQL, Settings tidy |
 | 3 Dec 2026 | v0.7.0 | Friend loop (add a friend, You and Riya, Ask on WhatsApp, invite and consent, shared hours), saved profile, share card, Coming soon back on the reading |

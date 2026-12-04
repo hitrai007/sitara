@@ -47,7 +47,7 @@ Future<AuthService> _authService() async {
   try {
     await Supabase.initialize(url: url, anonKey: key);
     final auth = SupabaseAuthService(Supabase.instance.client);
-    Engine.init(Supabase.instance.client, auth); // only with --dart-define=SITARA_SYNC=true
+    Engine.init(Supabase.instance.client, auth); // unless --dart-define=SITARA_SYNC=false
     unawaited(auth.ensureAnonymousSession()); // never block the first screen on the network
     return auth;
   } catch (_) {

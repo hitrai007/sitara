@@ -18,15 +18,15 @@ import 'local_store.dart';
 ///      at once next time and still opens offline.
 /// People a user adds by hand never come here (D62): their days stay on the preview data.
 ///
-/// Switched on only in builds made with `--dart-define=SITARA_SYNC=true` and Supabase configured.
-/// A real person's details may be stored only once the consent line, Delete my data and the
-/// privacy policy are all live, so the flag goes on in the build that ships with the policy.
+/// On in every build with Supabase configured, from v0.9.0 (the privacy policy went live on
+/// sitara.today on 4 Dec 2026, with the consent line and Delete my data). Turn it off for a test
+/// build with `--dart-define=SITARA_SYNC=false`; the app then runs on preview data as in v0.8.0.
 class Engine {
   Engine._(this._c, this._auth) {
     _loadCache();
   }
 
-  static const flag = bool.fromEnvironment('SITARA_SYNC');
+  static const flag = bool.fromEnvironment('SITARA_SYNC', defaultValue: true);
 
   /// The persona id the UI uses for "my own day from the server".
   static const me = 'me';
