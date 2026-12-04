@@ -7,6 +7,7 @@
 import { admin, anthropic, fromCron, json, prepare, type ProfileRow, save } from "../_shared/common.ts";
 import { customId, nightlyDue } from "../_shared/engine/server/day.ts";
 import { writerParams } from "../_shared/engine/writer/writer.ts";
+import { sendAlerts } from "../_shared/alert.ts";
 
 Deno.serve(async (req) => {
   if (!fromCron(req)) return json({ error: "forbidden" }, 403);
@@ -47,8 +48,13 @@ Deno.serve(async (req) => {
   }
   let batchId: string | null = null;
   if (requests.length) {
-    const batch = await anthropic().messages.batches.create({ requests });
-    batchId = batch.id;
+    try {
+      const batch = await anthropic().messages.batches.create({ requests });
+      batchId = batch.id;
+    } catch (e) {
+      failed.push(`batch create: ${String(e)}`);
+      await sendAlerts(db, [{ key: "batch_failed", text: `The nightly batch for ${requests.length} readings could not be sent: ${String(e)}. They keep the template reading. Check the Anthropic key and balance.` }]);
+    }
   }
   await db.from("engine_runs").insert({
     kind: "nightly", batch_id: batchId, requested: requests.length, status: batchId ? "submitted" : "failed",

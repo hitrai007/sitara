@@ -5,6 +5,8 @@
 
 import { admin, anthropic, callerId, json, type ProfileRow, writeLive } from "../_shared/common.ts";
 import { addDays, localNow, makeNatal } from "../_shared/engine/server/day.ts";
+import { apiProblem } from "../_shared/engine/server/alerts.ts";
+import { sendAlerts } from "../_shared/alert.ts";
 
 Deno.serve(async (req) => {
   const db = admin();
@@ -25,5 +27,8 @@ Deno.serve(async (req) => {
   const { date, hour } = localNow(profile.city.tz);
   const done: Record<string, unknown> = { [date]: await writeLive(db, client, profile, date) };
   if (hour >= 18) done[addDays(date, 1)] = await writeLive(db, client, profile, addDays(date, 1));
+  // deno-lint-ignore no-explicit-any
+  const api = Object.values(done).map((m: any) => apiProblem(m.problems)).find(Boolean);
+  if (api) await sendAlerts(db, [api]);
   return json({ ok: true, written: Object.keys(done) });
 });

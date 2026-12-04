@@ -227,6 +227,7 @@ engine/
     pipeline.test.ts  end to end for a week: exact time, unknown time, polar night
     fixtures/         baseline.json (Swiss results), mocks/ (reference days), readings/ (approved readings)
     writer/           step 4: AI writer. brief.ts (facts and draft), prompt.ts, validate.ts, writer.ts. Sitara specific
+    server/alerts.ts  step 5 health checks: which problems deserve an alert email (pure, tested)
     server/day.ts     step 5 helpers with no Supabase code: makeNatal, makeReading (one person, one date, with memory), nightly time slots, batch ids, prices
   scripts/
     blindtest.ts      writes 35 days with Haiku and Sonnet for a blind comparison (needs an API key)
@@ -240,6 +241,7 @@ supabase/ (repo root, step 5)
   functions/
     import_map.json   npm versions for Deno (same pins as engine/package.json, plus supabase-js)
     _shared/common.ts loading and saving rows, live writing; _shared/engine/ is the synced copy (not in git)
+    _shared/alert.ts  sends alert emails through Resend, at most once per problem per day
     refresh/          app calls it after saving details or city: chart, today's reading, tomorrow's after 6pm
     nightly/          hourly: people at 6pm local get tomorrow's template saved, then one Message Batch
     collect/          every 15 minutes: validates finished batch answers, live retry, records cost
@@ -837,13 +839,28 @@ facts and draft lines, never birth details.
    function time limit), otherwise the template stays. The run row records counts, tokens and cost.
 4. The app reads its own rows from `readings` (yesterday, today, tomorrow) and caches them.
 
+**Alerts** (approved by Hitesh 4 Dec 2026). The writer falls back to the template silently, so a
+revoked key, an empty balance or an Anthropic outage would otherwise go unnoticed. `collect` runs
+these checks every 15 minutes (`engine/src/server/alerts.ts`) and emails hello@sitara.today (which
+forwards to the project Gmail) through Resend, at most once per problem per day (table
+`alerts_sent`):
+- `batch_failed`: a nightly batch could not be sent (also sent at once by `nightly` itself);
+- `batch_slow`: a batch sent over 6 hours ago has not finished;
+- `fallback_rate`: more than 10 percent of the last 24 hours' readings kept the template;
+- `nothing_written`: no AI-written reading saved in 26 hours while people have charts (the
+  schedules or functions have stopped);
+- `api_error`: a live writer call failed on the API itself (401 or 403 key, billing, 5xx or 529).
+Cost: ₹0 (Resend's free tier is 3,000 emails a month; alerts are a handful at most).
+
 Every time zone reaches 6pm at one whole UTC hour (India's +5:30 at 12:30 UTC, picked up by the
 13:05 run as 6:35pm), so one hourly job covers the world. Times always come from the person's
 current city, never the phone.
 
 **Secrets** (Supabase dashboard: Edge Functions, Secrets): `ANTHROPIC_API_KEY`, a new production key
-used only here (never the 30-day test key from the cloud environment), and `CRON_SECRET`, a long
-random string that pg_cron sends and the scheduled functions check. The same two values go in the
+named `sitara-production`, no expiry (an expired key would only show as silent template readings),
+used only here (never the 30-day test key from the cloud environment); `CRON_SECRET`, a long random
+string that pg_cron sends and the scheduled functions check; `RESEND_API_KEY` (sending access only)
+and `ALERT_EMAIL` (hello@sitara.today) for alerts. The same two values go in the
 database vault for `0005_schedules.sql` (`project_url`, `cron_secret`). The app only ever has the
 publishable key.
 
@@ -856,14 +873,19 @@ engine runs under Deno 2.1 (a reading made end to end). Not yet run against the 
 Control session when he says go). From the repo root:
 1. In the SQL Editor run, in order: `0003_delete_account.sql` (app thread, if not run yet), then
    `supabase/0004_engine.sql`.
-2. Set the secrets `ANTHROPIC_API_KEY` and `CRON_SECRET` (dashboard, Edge Functions, Secrets).
-3. `sh engine/scripts/sync_supabase.sh`, then
+2. Resend, once: sign up at resend.com with the project Gmail, add the domain sitara.today, add
+   the DNS records Resend shows (they sit on a `send` subdomain plus a DKIM record, so the existing
+   Cloudflare email forwarding is untouched) in Cloudflare, DNS, wait for "Verified", then create an
+   API key with sending access.
+3. Set the secrets `ANTHROPIC_API_KEY`, `CRON_SECRET`, `RESEND_API_KEY` and `ALERT_EMAIL`
+   (dashboard, Edge Functions, Secrets).
+4. `sh engine/scripts/sync_supabase.sh`, then
    `supabase functions deploy refresh --import-map supabase/functions/import_map.json --project-ref kjnpvzagetqrtottsiql`
    and the same for `nightly` and `collect` with `--no-verify-jwt` added (they check the cron secret).
-4. Add the two vault secrets, then run `supabase/0005_schedules.sql`.
-5. Test with a test account: save a profile, call `refresh`, read the `readings` row; then watch the
+5. Add the two vault secrets, then run `supabase/0005_schedules.sql`.
+6. Test with a test account: save a profile, call `refresh`, read the `readings` row; then watch the
    next `engine_runs` row after the 6pm slot.
-6. Only after the consent line, Delete my data and the privacy policy are live: the app starts
+7. Only after the consent line, Delete my data and the privacy policy are live: the app starts
    syncing real users' details (app thread).
 
 Planned later: a `pair` function for the friend loop's shared hour (D62), and push at the good hour

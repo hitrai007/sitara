@@ -54,3 +54,19 @@ test("batch ids round-trip, and a batch answer is validated like a live one", ()
   const bad = { ...draft, headline: "A lucky day." };
   assert.ok(checkOutput(JSON.stringify(bad), reading).problems.length > 0);
 });
+
+test("alerts: failed or slow batches, high fallback rate, nothing written, API errors", async () => {
+  const { findProblems, apiProblem } = await import("../src/server/alerts.ts");
+  const now = new Date("2026-12-10T12:00:00Z");
+  const ago = (h: number) => new Date(now.getTime() - h * 3600e3).toISOString();
+  const ok = [{ status: "collected" as const, requested: 50, kept_template: 2, started_at: ago(10) }];
+  assert.deepEqual(findProblems(ok, now, 50, ago(9)), []);
+  const keys = (rs: Parameters<typeof findProblems>[0], lw: string | null) => findProblems(rs, now, 50, lw).map((p) => p.key);
+  assert.deepEqual(keys([{ status: "failed", requested: 0, kept_template: 0, started_at: ago(2) }], ago(9)), ["batch_failed"]);
+  assert.deepEqual(keys([{ status: "submitted", requested: 50, kept_template: 0, started_at: ago(7) }], ago(9)), ["batch_slow"]);
+  assert.deepEqual(keys([{ status: "collected", requested: 50, kept_template: 9, started_at: ago(10) }], ago(9)), ["fallback_rate"]);
+  assert.deepEqual(keys(ok, ago(30)), ["nothing_written"]);
+  assert.deepEqual(findProblems([], now, 0, null), []);
+  assert.equal(apiProblem([["API error 401"]])?.key, "api_error");
+  assert.equal(apiProblem([["headline: too long"]]), null);
+});

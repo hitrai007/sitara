@@ -104,3 +104,13 @@ $$;
 drop trigger if exists profiles_birth_change on public.profiles;
 create trigger profiles_birth_change before update on public.profiles
   for each row execute function public.clear_natal_on_birth_change();
+
+-- Alerts already emailed, so each problem is sent at most once a day (server only).
+create table if not exists public.alerts_sent (
+  key text not null,
+  day date not null,
+  sent_at timestamptz not null default now(),
+  primary key (key, day)
+);
+alter table public.alerts_sent enable row level security;
+revoke all on public.alerts_sent from authenticated, anon;

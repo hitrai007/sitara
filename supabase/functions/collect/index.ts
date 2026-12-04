@@ -6,6 +6,8 @@
 
 import { admin, anthropic, fromCron, json, type ProfileRow, save, writeLive } from "../_shared/common.ts";
 import { parseCustomId, usd } from "../_shared/engine/server/day.ts";
+import { apiProblem, findProblems, type Problem } from "../_shared/engine/server/alerts.ts";
+import { sendAlerts } from "../_shared/alert.ts";
 import { checkOutput, DEFAULT_MODEL } from "../_shared/engine/writer/writer.ts";
 import { WRITER_PROMPT_VERSION } from "../_shared/engine/writer/prompt.ts";
 
@@ -19,6 +21,7 @@ Deno.serve(async (req) => {
   if (error) return json({ error: error.message }, 500);
   const report = [];
   let retriesLeft = LIVE_RETRIES_PER_RUN;
+  const alerts: Problem[] = [];
   for (const run of runs ?? []) {
     const batch = await client.messages.batches.retrieve(run.batch_id);
     if (batch.processing_status !== "ended") continue;
@@ -48,6 +51,8 @@ Deno.serve(async (req) => {
         const { data: p } = await db.from("profiles").select("*").eq("user_id", user_id).maybeSingle();
         if (p) {
           const meta = await writeLive(db, client, p as ProfileRow, date);
+          const api = apiProblem(meta.problems);
+          if (api) alerts.push(api);
           input += meta.input_tokens;
           output += meta.output_tokens;
           if (meta.fallback) kept++; else written++;
@@ -64,5 +69,14 @@ Deno.serve(async (req) => {
     }).eq("id", run.id);
     report.push({ batch: run.batch_id, written, kept });
   }
-  return json({ ok: true, collected: report });
+  // Health checks every run (every 15 minutes); each problem is emailed at most once a day.
+  const since = new Date(Date.now() - 30 * 3600e3).toISOString();
+  const [{ data: recentRuns }, { count: people }, { data: last }] = await Promise.all([
+    db.from("engine_runs").select("status, requested, kept_template, started_at").eq("kind", "nightly").gte("started_at", since),
+    db.from("profiles").select("user_id", { count: "exact", head: true }).not("natal", "is", null),
+    db.from("readings").select("updated_at").eq("status", "written").order("updated_at", { ascending: false }).limit(1),
+  ]);
+  alerts.push(...findProblems(recentRuns ?? [], new Date(), people ?? 0, last?.[0]?.updated_at ?? null));
+  await sendAlerts(db, alerts);
+  return json({ ok: true, collected: report, alerts: alerts.map((p) => p.key) });
 });
