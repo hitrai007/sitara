@@ -282,7 +282,7 @@ screen. One question per screen. No login (D16). Progress dots at top right (5 s
 
 | Step | Widget | What it does |
 | --- | --- | --- |
-| Intro | `IntroStep` | Small "sitara" wordmark image at the top, "How is your day?" as the headline (Fraunces 44), "What the day ahead is like, and when it turns." under it, Begin button, and one quiet DPDP consent line (D12). Faint starfield. |
+| Intro | `IntroStep` | Small "sitara" wordmark image at the top, "How is your day?" as the headline (Fraunces 44), "What the day ahead is like, and when it turns." under it, Begin button, and one quiet consent line (D12, D83): "By continuing, you agree that your birth details are kept in your private account so Sitara can write your day. Delete them any time in Settings." ("Settings" tinted dusk, not a link). Faint starfield. |
 | Name | `NameStep` | Single text field, Fraunces 30, autofocus. Continue enabled when non-empty. |
 | Date of birth | `DobStep` | Cupertino wheel (day, month, year), 1920 to today, default 15 Jan 1995. Saves `dob`. |
 | Sun sign reveal | `SunRevealStep` | Tropical Sun sign from `tropicalSunSign`, gold star mark, nickname and trait line from `traits.json`. |
@@ -432,7 +432,7 @@ joined. If the server can't be reached it says "Couldn't connect just now" and a
 inviter's app syncs `friend_links` on each open and turns the friend into JOINED with a snackbar.
 Settings has "Got an invite link?" to paste a link by hand (side-loaded installs have no referrer).
 
-**Server:** `supabase/0001_friend_links.sql` plus `0002_grants.sql` (run both once in the Supabase SQL Editor; this project does not grant new tables to `authenticated` by default): tables
+**Server:** `supabase/0001_friend_links.sql` plus `0002_grants.sql` and `0003_delete_account.sql` (run each once in the Supabase SQL Editor; this project does not grant new tables to `authenticated` by default): tables
 `invites` and `friend_links` with row-level security (each side reads only its own rows), plus
 security-definer `get_invite` and `accept_invite`. Every call is best effort (`services/invites.dart`).
 
@@ -466,6 +466,30 @@ it out of git anyway; never put the secret or service-role key in the app.
    (`today.sitara.app://login-callback`) to the allowed redirect URLs.
 3. App: add `google_sign_in`, get an ID token natively, then `linkIdentity` / `signInWithIdToken`
    so the anonymous user becomes a Google user; implement `SupabaseAuthService.linkGoogle()`.
+
+**Delete my data (D83, approved by Hitesh 4 Dec 2026; mockup
+https://claude.ai/artifact/GFGK26k3ghZdifxYs93jhF, file `design/mockups/data-consent-and-delete.html`).**
+Settings ends with a "YOUR DATA" label and one row, "Delete my data" (subtitle "Your birth details and
+account, from this phone and our servers"). It closes Settings and opens one calm sheet
+(`features/settings/delete_data.dart`): "Delete your data?", a short list of exactly what goes (birth
+details and account; the people you added and links with friends who joined; check-ins and questions
+asked), "Friends who joined you keep their own Sitara. You can start again any time.", an ink "Delete
+my data" button and "Keep it". No red, no typing DELETE: the list is the confirmation.
+
+Order matters: the server goes first. `AuthService.deleteAccount()` calls the `delete_my_account` RPC
+(`supabase/0003_delete_account.sql`, run once in the SQL Editor), which deletes the caller's row in
+`auth.users`; invites and friend links go with it by `on delete cascade`. Only if that worked does the
+phone clear (`LocalStore.clearAll()`, `ProfileController.reset()`), then the app returns to the intro
+with the snackbar "Your data is deleted. Sitara starts fresh." and a fresh anonymous session starts in
+the background. If the server can't be reached the sheet says "Couldn't reach Sitara just now. Nothing
+was deleted. Try again in a bit." and nothing is cleared, so a failed delete never leaves half the data.
+Any future table holding a user's data (the engine's birth-details row included) must reference
+`auth.users (id) on delete cascade` so this one call keeps deleting everything.
+
+**Consent and storage timing.** The intro line now says birth details are kept in your private
+account. That is true only once the engine's birth-details table and sync are live, so this build is
+not for real users before then; the privacy policy goes live with that storage build. Until then birth
+details still stay on the phone. Friends' details stay on the phone (D83).
 
 **Next for data:** tables for profiles, people and remedy history with row-level security (each
 user sees only their own rows), then sync from the phone. Needs Hitesh's go (D12 consent copy).
@@ -594,7 +618,7 @@ times with the city. `greetingFor(hour)`. `weekdayOf(date)`, `shiftContractDate(
 `birthPlace`, `currentPlace`, `moonSign`, `moonSignUserPicked`, `personaId`, `mockDate`,
 `onboarded`, `notificationsAccepted`, `soundOn`, `notifyAsks`, `notifyAskedThisSession`,
 `birthTimeNoteShown`, `people` (list of `Person`), `activePersonId`, `activePerson`, `getSitaraShown`,
-`protectPromptShown`, `debugMinutes`, `fakeDoorTaps`, `fakeDoorNotify`, `fakeDoorAnswers`; `update()`;
+`protectPromptShown`, `debugMinutes`, `fakeDoorTaps`, `fakeDoorNotify`, `fakeDoorAnswers`; `update()`; `reset()` (back to a fresh install, used by Delete my data);
 `timeKnown`. `Person` holds name, date, time mode, time, place and its mock `personaId`. `ProfileScope.of/read`.
 
 **`widgets/common.dart`**: `SitaraButton` (pill, dark or light, haptic), `QuietButton` (text),
@@ -607,7 +631,7 @@ The file comes from the website project so app and site say the same thing.
 
 **`services/local_store.dart`**: `LocalStore` (shared_preferences): visit count, notification asks,
 arc hint seen, daily note time, `resetHints()`, yesterday check-ins (`checkIn`, `setCheckIn`),
-Ask Sitara questions (`askQuestions`, `addAskQuestion`). Loaded in `main`.
+Ask Sitara questions (`askQuestions`, `addAskQuestion`), `clearAll()` (Delete my data). Loaded in `main`.
 
 **`widgets/constellation.dart`**: `Constellation`, the 12 sign patterns.
 
@@ -622,12 +646,13 @@ Ask Sitara questions (`askQuestions`, `addAskQuestion`). Loaded in `main`.
 **`features/home/share_card.dart`**: `showShareCard`.
 
 **`services/auth.dart`**: `AuthService`, `LocalAuthService` (offline fallback), `SupabaseAuthService`
-(anonymous sign-in; `linkGoogle` pending). `main.dart` picks one from the `--dart-define` config.
+(anonymous sign-in; `deleteAccount` via the `delete_my_account` RPC; `linkGoogle` pending). `main.dart` picks one from the `--dart-define` config.
 
 **`features/people/`**: `details_form.dart` (`BirthDetails`, `openDetailsForm`, `describeBirth`),
 `day_for_sheet.dart` (`showDayForSheet`, `showProtectPrompt`).
 
 **`features/settings/settings_sheet.dart`**: `showSettingsSheet`, `linkGoogleAccount`.
+**`features/settings/delete_data.dart`**: `showDeleteDataSheet`.
 
 **`widgets/starfield.dart`**: `Starfield` (sparse twinkling points, `CustomPainter`).
 

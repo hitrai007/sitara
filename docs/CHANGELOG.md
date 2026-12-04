@@ -2,6 +2,15 @@
 
 Versions match `app/pubspec.yaml` and annotated git tags. Details for developers: `docs/HANDBOOK.md`.
 
+## Next build (not released)
+
+- Intro consent line now says your birth details are kept in your private account so Sitara can
+  write your day, and that you can delete them any time in Settings (D83). Not for real users until
+  the server storage and privacy policy are live.
+- Settings: "Delete my data". One calm sheet lists exactly what goes; the server account is deleted
+  first, then the phone is cleared and Sitara starts fresh. Nothing is cleared if the server can't be
+  reached. Needs `supabase/0003_delete_account.sql` run once.
+
 ## v0.8.0 (4 Dec 2026)
 
 - Home: Yesterday, Today, Tomorrow as one filled pill at the top. Tap a day or swipe the reading;

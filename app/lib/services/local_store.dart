@@ -39,6 +39,10 @@ class LocalStore {
 
   Future<void> clearProfile() async => _p?.remove('profile');
 
+  /// "Delete my data": wipes everything kept on this phone (profile, people, check-ins, questions,
+  /// hints). The visit count restarts too, so the app behaves like a new install.
+  Future<void> clearAll() async => _p?.clear();
+
   /// An invite that arrived with this install (Play Install Referrer or test link), until used.
   String? get pendingInvite => _p?.getString('pending_invite');
   set pendingInvite(String? v) => v == null ? _p?.remove('pending_invite') : _p?.setString('pending_invite', v);

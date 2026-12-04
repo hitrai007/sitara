@@ -187,6 +187,37 @@ class ProfileController extends ChangeNotifier {
   }
 
   bool get timeKnown => timeMode != BirthTimeMode.unknown;
+
+  /// After "Delete my data": back to a blank profile, as on a new install.
+  void reset() {
+    name = '';
+    dob = null;
+    timeMode = BirthTimeMode.exact;
+    birthTime = null;
+    birthRange = null;
+    birthPlace = null;
+    currentPlace = null;
+    moonSign = null;
+    moonSignUserPicked = false;
+    personaId = null;
+    mockDate = null;
+    onboarded = false;
+    notificationsAccepted = null;
+    soundOn = false;
+    notifyAsks = 0;
+    notifyAskedThisSession = false;
+    birthTimeNoteShown = false;
+    people.clear();
+    activePersonId = null;
+    getSitaraShown.clear();
+    getSitaraVisibleNow = null;
+    protectPromptShown = false;
+    debugMinutes = null;
+    fakeDoorTaps.clear();
+    fakeDoorNotify.clear();
+    fakeDoorAnswers.clear();
+    notifyListeners();
+  }
 }
 
 class ProfileScope extends InheritedNotifier<ProfileController> {

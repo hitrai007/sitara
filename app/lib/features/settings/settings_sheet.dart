@@ -8,6 +8,7 @@ import '../../core/time_format.dart';
 import '../../services/local_store.dart';
 import '../../services/invites.dart';
 import '../people/invite_consent.dart';
+import 'delete_data.dart';
 
 /// A small settings sheet from the top bar: protect your readings (P4), sound (D32).
 Future<void> showSettingsSheet(BuildContext context) {
@@ -91,6 +92,23 @@ class _SettingsSheet extends StatelessWidget {
               title: Text('Licences', style: SitaraType.body(16, color: SitaraColors.ink, weight: FontWeight.w500)),
               subtitle: Text(citiesCredit, style: SitaraType.body(13, color: SitaraColors.muted)),
               onTap: () => showLicensePage(context: context, applicationName: 'Sitara'),
+            ),
+            // Last, under its own label, so nobody taps it while changing the sound (D83, 4 Dec 2026).
+            Padding(
+              padding: const EdgeInsets.fromLTRB(4, 18, 4, 2),
+              child: Text('YOUR DATA', style: SitaraType.label(11, color: SitaraColors.muted)),
+            ),
+            ListTile(
+              contentPadding: const EdgeInsets.symmetric(horizontal: 4),
+              leading: const Icon(Icons.delete_outline_rounded, color: SitaraColors.inkSoft),
+              title: Text('Delete my data', style: SitaraType.body(16, color: SitaraColors.ink, weight: FontWeight.w500)),
+              subtitle: Text('Your birth details and account, from this phone and our servers',
+                  style: SitaraType.body(13, color: SitaraColors.muted)),
+              onTap: () {
+                final root = Navigator.of(context).context;
+                Navigator.of(context).pop();
+                showDeleteDataSheet(root);
+              },
             ),
           ],
         ),

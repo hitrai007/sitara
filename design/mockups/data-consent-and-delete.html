@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sitara storage consent</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,400..600,0..100;1,9..144,400..500,0..100&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* VOICE: calm, plain, trustworthy; a review sheet like the home declutter mocks Hitesh approved.
+   IDEA: the app's own paper and ink, phones cropped to the part that changes, notes beside them.
+   PICTURE: four phone crops (intro now, intro proposed, Settings row, the delete sheet, after).
+   COLOUR and TYPE: Sitara paper #F6F2EC, ink #1F1D2B, dusk violet #7B6FAE; Fraunces + Inter.
+   LAYOUT: numbered sections, phones in a wrapping row, decisions in boxes at the end. */
+:root{color-scheme:light dark;
+  --bg:light-dark(#EFEBE4,#17161F);--fg:light-dark(#26232F,#ECE8F2);--fg-soft:light-dark(#5A5566,#A9A3B8);
+  --rule:light-dark(#D9D2C7,#34313F);--card:light-dark(#F8F5F0,#201E2A);--tag:light-dark(#E4DDF2,#2E2946);--tag-fg:light-dark(#4B3F86,#C9C0F0);
+  --paper:#F6F2EC;--paperDeep:#EDE7DE;--ink:#1F1D2B;--inkSoft:#4A4658;--muted:#8A8597;--dusk:#7B6FAE;
+  --display:"Fraunces",Georgia,serif;--body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.55 var(--body);overflow-x:clip;padding:40px max(16px,4vw) 72px}
+.wrap{max-width:1180px;margin:0 auto;display:flex;flex-direction:column;gap:60px}
+h1{font:500 clamp(30px,4vw,42px)/1.12 var(--display);font-variation-settings:"SOFT" 100;margin:0;text-wrap:balance}
+h2{font:500 26px/1.2 var(--display);font-variation-settings:"SOFT" 100;margin:0;text-wrap:balance}
+.lede{color:var(--fg-soft);margin:0;max-width:68ch}
+.hdr{display:flex;flex-direction:column;gap:10px;max-width:780px}
+.kick{font-size:13px;color:var(--fg-soft)}
+.sh{display:flex;flex-direction:column;gap:6px;max-width:780px}
+.n{font-size:13px;color:var(--dusk);font-weight:600}
+.sh p{margin:0;color:var(--fg-soft)}
+section{display:flex;flex-direction:column;gap:22px}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:28px;align-items:start;justify-items:center}
+.col{display:flex;flex-direction:column;gap:12px;width:min(340px,100%)}
+.cap b{display:block;font-weight:600;font-size:14px}.cap span{color:var(--fg-soft);font-size:13px}
+.rec{font-size:11.5px;background:var(--tag);color:var(--tag-fg);padding:2px 9px;border-radius:99px;font-weight:600;margin-left:6px}
+.phone{position:relative;width:100%;background:var(--paper);color:var(--ink);border-radius:32px;box-shadow:0 0 0 7px #1d1b24,0 0 0 8px #3a3744,0 24px 50px -24px rgba(20,16,40,.45);overflow:hidden}
+.phone.top{border-radius:32px 32px 0 0}.phone.bot{border-radius:0 0 32px 32px}
+.sb{display:flex;justify-content:space-between;padding:12px 22px 0;font-size:12.5px;font-weight:600}
+.scr{padding:18px 24px 26px;display:flex;flex-direction:column}
+.word{font:600 20px var(--display);letter-spacing:.2px}.word i{color:var(--dusk);font-style:normal}
+.big{font:500 34px/1.1 var(--display);font-variation-settings:"SOFT" 50;margin:120px 0 10px}
+.sub{color:var(--inkSoft);font-size:15.5px;margin:0 0 96px}
+.btn{background:var(--ink);color:var(--paper);text-align:center;border-radius:99px;padding:14px 0;font-weight:500;font-size:15px}
+.btn.light{background:var(--paperDeep);color:var(--ink)}
+.fine{margin:14px 4px 0;text-align:center;color:var(--muted);font-size:11.5px;line-height:1.5}
+.fine.new{color:var(--inkSoft)}
+.fine u{text-decoration:none;color:var(--dusk)}
+.mark{display:inline-block;font-size:11px;font-weight:600;padding:2px 9px;border-radius:99px;margin-bottom:8px}
+.mark.no{background:#F3E1DC;color:#8B4434}.mark.yes{background:#DDEBDF;color:#2F6440}
+.dim{background:#77736e;padding-top:70px}
+.sheet{background:var(--paper);border-radius:26px 26px 0 0;padding:12px 22px 24px}
+.grab{width:40px;height:4px;border-radius:4px;background:#3a3744;margin:0 auto 16px}
+.sheet h4{font:500 26px var(--display);font-variation-settings:"SOFT" 100;margin:0 0 10px}
+.li{display:flex;gap:16px;align-items:flex-start;padding:11px 0}
+.li svg{width:20px;height:20px;flex:none;stroke:var(--inkSoft);margin-top:2px}
+.li b{display:block;font-weight:500;font-size:15.5px}.li small{display:block;color:var(--muted);font-size:12.5px;line-height:1.4}
+.li.fade{opacity:.4}
+.lab{font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:18px 0 2px}
+.li.del b{color:var(--ink)}
+.body{color:var(--inkSoft);font-size:14.5px;margin:0 0 6px}
+.list{margin:8px 0 18px;padding:0;list-style:none;display:flex;flex-direction:column;gap:7px;font-size:14px;color:var(--ink)}
+.list li{display:flex;gap:10px}.list li::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--dusk);margin-top:.6em;flex:none}
+.keep{margin-top:10px;text-align:center;font-weight:600;font-size:14.5px;padding:10px 0}
+.snack{margin:24px 0 0;background:var(--ink);color:var(--paper);border-radius:12px;padding:12px 14px;font-size:13.5px}
+.notes{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:7px;font-size:14px;color:var(--fg-soft);max-width:780px}
+.notes li{padding-left:16px;position:relative}.notes li::before{content:"";position:absolute;left:2px;top:.62em;width:5px;height:5px;border-radius:50%;background:var(--dusk)}
+.copy{background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:14px 18px;max-width:780px}
+.copy p{margin:0 0 6px;font-size:14px;color:var(--fg-soft)}.copy p:last-child{margin:0}
+.copy q{color:var(--fg);quotes:"\201C" "\201D"}
+.boxes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:22px}
+.box{background:var(--card);border:1px solid var(--rule);border-radius:16px;padding:20px 22px}
+.box h3{font:500 19px var(--display);margin:0 0 10px;font-variation-settings:"SOFT" 100}
+.box p{color:var(--fg-soft);font-size:14px;margin:0 0 8px}.box p:last-child{margin:0}.box b{color:var(--fg)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hdr">
+    <span class="kick">Sitara · birth details move to your private account (D83) · mockup only, nothing built</span>
+    <h1>Say plainly what we keep, and let people delete it in one place</h1>
+    <p class="lede">Two changes. The line under Begin on the first screen now says where birth details are kept and why. Settings gets a "Delete my data" row with one calm confirmation. Nothing syncs to the server until the new SQL is live.</p>
+  </header>
+
+  <section>
+    <div class="sh"><span class="n">1 · The consent line on the first screen</span><h2>From "they stay private" to where, why, and how to undo it</h2>
+      <p>Today's line was true while everything lived on the phone. Once details sit in each person's own account row, it has to say so.</p></div>
+    <div class="row">
+      <div class="col"><div class="cap"><b>Now in v0.8.0</b><span>No longer true once details are stored</span></div>
+        <div class="phone"><div class="sb"><span>9:41</span><span>●●● ▮</span></div><div class="scr">
+          <div class="word">s<i>·</i>itara</div>
+          <div class="big">How is your day?</div>
+          <p class="sub">What the day ahead is like, and when it turns.</p>
+          <span class="mark no" style="align-self:center">Says nothing about where</span>
+          <div class="btn">Begin</div>
+          <p class="fine">By continuing, you agree that Sitara uses your birth details only to write your readings. They stay private.</p>
+        </div></div></div>
+      <div class="col"><div class="cap"><b>Proposed <span class="rec">Recommended</span></b><span>Same size and place, one more short sentence</span></div>
+        <div class="phone"><div class="sb"><span>9:41</span><span>●●● ▮</span></div><div class="scr">
+          <div class="word">s<i>·</i>itara</div>
+          <div class="big">How is your day?</div>
+          <p class="sub">What the day ahead is like, and when it turns.</p>
+          <span class="mark yes" style="align-self:center">Where, why, and the way out</span>
+          <div class="btn">Begin</div>
+          <p class="fine new">By continuing, you agree that your birth details are kept in your private account so Sitara can write your day. Delete them any time in <u>Settings</u>.</p>
+        </div></div></div>
+    </div>
+    <div class="copy">
+      <p>The draft I was given: <q>Your birth details are kept in your private account so Sitara can write your day each evening. Delete them any time in Settings.</q></p>
+      <p>Two changes from it. I kept "By continuing, you agree" at the front, because without it the line informs but no longer asks for consent (D12, DPDP). I dropped "each evening": the reading is there whenever you open the app, and nothing in Sitara anchors to a time of day.</p>
+    </div>
+    <ul class="notes">
+      <li>"Settings" is a soft violet word, not a link, so the first screen still has one action: Begin.</li>
+      <li>Adding a friend keeps its own line: "Only add someone who is happy for you to." See decision 2 for whether it still says "on this phone".</li>
+    </ul>
+  </section>
+
+  <section>
+    <div class="sh"><span class="n">2 · Delete my data in Settings</span><h2>One row at the bottom, one sheet that says exactly what goes</h2>
+      <p>It sits last, under a small "Your data" label, so nobody taps it by accident while changing the sound or the daily note.</p></div>
+    <div class="row">
+      <div class="col"><div class="cap"><b>Settings</b><span>Existing rows faded here so the new part stands out</span></div>
+        <div class="phone dim"><div class="sheet"><div class="grab"></div><h4>Settings</h4>
+          <div class="li fade"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg><div><b>Daily note</b><small>Around 7am · starts once notes switch on</small></div></div>
+          <div class="li fade"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z"/></svg><div><b>Protect this if you change phones</b><small>Sign in with Google</small></div></div>
+          <div class="li fade"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><path d="M4 10v4h4l5 4V6L8 10z"/></svg><div><b>Sound</b></div></div>
+          <div class="li fade"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><circle cx="12" cy="12" r="8"/><path d="M12 11v5M12 8h.01"/></svg><div><b>Licences</b><small>City data from GeoNames</small></div></div>
+          <div class="lab">Your data</div>
+          <div class="li del"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><path d="M5 7h14M10 7V5h4v2M7 7l1 12h8l1-12"/></svg><div><b>Delete my data</b><small>Your birth details and account, from this phone and our servers</small></div></div>
+        </div></div></div>
+
+      <div class="col"><div class="cap"><b>After tapping it</b><span>The question names what goes and what stays</span></div>
+        <div class="phone dim"><div class="sheet"><div class="grab"></div><h4>Delete your data?</h4>
+          <p class="body">This removes from Sitara, for good:</p>
+          <ul class="list">
+            <li>Your birth details and your account</li>
+            <li>The people you added, and your links with friends who joined</li>
+            <li>Your check-ins and the questions you asked</li>
+          </ul>
+          <p class="body" style="margin-bottom:18px">Friends who joined you keep their own Sitara. You can start again any time.</p>
+          <div class="btn">Delete my data</div>
+          <div class="keep">Keep it</div>
+        </div></div></div>
+
+      <div class="col"><div class="cap"><b>Done</b><span>Back to the first screen, one quiet line</span></div>
+        <div class="phone"><div class="sb"><span>9:42</span><span>●●● ▮</span></div><div class="scr">
+          <div class="word">s<i>·</i>itara</div>
+          <div class="big" style="margin-top:96px">How is your day?</div>
+          <p class="sub" style="margin-bottom:40px">What the day ahead is like, and when it turns.</p>
+          <div class="btn">Begin</div>
+          <div class="snack">Your data is deleted. Sitara starts fresh.</div>
+        </div></div></div>
+    </div>
+    <ul class="notes">
+      <li>One confirmation, no typing "DELETE", no countdown. The list is the friction: it shows what goes, so nobody is surprised.</li>
+      <li>No red. The button is the usual ink one; the words carry the weight, in line with the calm voice and no scary words.</li>
+      <li>"For good" instead of "can't be undone". Same meaning, gentler. "You can start again any time" closes the door softly.</li>
+      <li>Under the hood: delete the person's Supabase row, their invites and friend links, then the anonymous account, then clear the phone. If the server can't be reached, nothing is cleared and the sheet says "Couldn't reach Sitara just now. Nothing was deleted. Try again in a bit."</li>
+    </ul>
+  </section>
+
+  <section>
+    <div class="sh"><span class="n">Before you approve</span><h2>Three things to decide</h2></div>
+    <div class="boxes">
+      <div class="box"><h3>1. "Each evening" or not</h3>
+        <p>The draft says Sitara writes your day "each evening". If the engine really writes tomorrow's reading at night, it's true, but it anchors the app to a time of day, which we've avoided.</p>
+        <p><b>My pick:</b> leave it out, as in the proposed screen.</p></div>
+      <div class="box"><h3>2. Friends' details: phone or account?</h3>
+        <p>Today the add-a-friend screen promises their details stay "on this phone". D83 covers each person's own row. If friends you add also move to your account, that line has to change, and you are storing someone else's birth details, which needs their say-so (DPDP).</p>
+        <p><b>My pick:</b> keep friends on the phone for now. The line stays as it is, and the delete sheet still clears them.</p></div>
+      <div class="box"><h3>3. Signed in with Google</h3>
+        <p>If someone linked Google ("Protect this if you change phones"), deleting removes that link too, so a new phone won't bring anything back. The sheet's first bullet ("your account") covers it.</p>
+        <p><b>My pick:</b> no extra line. Say it only if we hear people expect otherwise.</p></div>
+    </div>
+  </section>
+</div>
+</body>
+</html>

@@ -69,12 +69,19 @@ class _IntroStepState extends State<IntroStep> {
                     children: [
                       SitaraButton(label: 'Begin', onPressed: onBegin),
                       const SizedBox(height: 16),
-                      // D12: consent before collecting birth data, as one quiet line.
-                      Text(
-                        'By continuing, you agree that Sitara uses your birth details only to write '
-                        'your readings. They stay private.',
+                      // D12 and D83: consent before collecting birth data, as one quiet line that
+                      // says where they are kept, why, and how to undo it (approved 4 Dec 2026).
+                      // "Settings" is tinted, not a link, so Begin stays the only action here.
+                      Text.rich(
+                        TextSpan(children: [
+                          const TextSpan(
+                              text: 'By continuing, you agree that your birth details are kept in your private '
+                                  'account so Sitara can write your day. Delete them any time in '),
+                          TextSpan(text: 'Settings', style: SitaraType.body(12, color: SitaraColors.dusk)),
+                          const TextSpan(text: '.'),
+                        ]),
                         textAlign: TextAlign.center,
-                        style: SitaraType.body(12, color: SitaraColors.muted, height: 1.45),
+                        style: SitaraType.body(12, color: SitaraColors.inkSoft, height: 1.45),
                       ),
                     ],
                   ),
