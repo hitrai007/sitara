@@ -241,6 +241,12 @@ milestones (`v0.1.0`, `v0.1.1`, `v0.2.0`). Tag with `git tag -a vX.Y.Z -m "..."`
 - Build: `flutter build appbundle --release --dart-define-from-file=config/supabase.json` gives
   `build/app/outputs/bundle/release/app-release.aab`. Every upload needs a higher `versionCode` (the
   number after `+` in `pubspec.yaml`).
+- The Play app already exists as "Sitara: How is your day?" (package `today.sitara.app`, free,
+  en-US, created 3 Dec 2026). First closed-test upload: v0.8.0 (version code 9), 4 Dec 2026.
+- **Shipping the real-engine build (v0.9.0, `SITARA_SYNC=true`) is one step with three parts:**
+  the privacy policy on sitara.today goes live, the Play data safety form is updated (birth details
+  and the chart are now stored on the server in the person's own account, deletable in the app),
+  and the new bundle is uploaded. The v0.8.0 form only declares details sent with a friend invite.
 - Target SDK 36, min SDK 24 (Flutter defaults). The Play Install Referrer carries invites through
   install (8.4); it only works for installs from Play, so test the invite on the closed track.
 
