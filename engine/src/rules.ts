@@ -125,7 +125,7 @@ export function scoreDay(natal: any, daily: any, prev: PrevDay | null = null): D
   const taraI: number | null = known && daily.personal ? daily.personal.tara.index : null;
   const house: number = daily.personal
     ? daily.personal.moon_house_from_natal_moon
-    : ((SIGNS.indexOf(p.moon_sign) - SIGNS.indexOf(natalMoon) + 12) % 12) + 1;
+    : ((SIGNS.indexOf(p.moon_sign as never) - SIGNS.indexOf(natalMoon as never) + 12) % 12) + 1;
   const cuts: { kind: string; s: string }[] = [];
   for (const [kind, key] of [["nak", "moon_nakshatra_ends"], ["sign", "moon_sign_changes_at"]]) {
     const v = p[key];
@@ -157,7 +157,7 @@ export function scoreDay(natal: any, daily: any, prev: PrevDay | null = null): D
   let tone: Band | "split" = split ? "split" : band(vDay);
 
   // 3. Areas: each follows the day score by its coupling, plus a nudge from the tara's meaning.
-  const topicHouse = lagna ? ((SIGNS.indexOf(p.moon_sign) - SIGNS.indexOf(lagna as never) + 12) % 12) + 1 : house;
+  const topicHouse = lagna ? ((SIGNS.indexOf(p.moon_sign as never) - SIGNS.indexOf(lagna as never) + 12) % 12) + 1 : house;
   const topicArea = TOPIC_AREA[topicHouse];
   const flavour: Record<Area, number> = { mind: 0, health: 0, work: 0, money: 0, love: 0 };
   if (taraI === 2) flavour.money += 1;

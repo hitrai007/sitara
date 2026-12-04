@@ -64,7 +64,7 @@ Status on 4 Dec 2026:
 | 2 | Day facts for the person's current city | Built. Matches all 35 reference days |
 | 3 | Rules: day score, best hour, areas, theme, plus a template writer | Built and backtested. Template copy revised 4 Dec 2026 (round 2 lines, rotating variants) |
 | 4 | AI writer: prompt, validator, retry and template fallback | Built. Model: Claude Sonnet 5.5 (D82), after winning both blind tests (24 and 27 of 35 days) |
-| 5 | Supabase tables and server functions | Waits for Hitesh's go |
+| 5 | Supabase tables and server functions | Built and type-checked (D83); not deployed. Deploy steps in section 11 |
 
 The app does not use the engine yet. It still reads mock files in `mocks/`. The engine produces
 exactly the same data shapes as those mocks, so switching over needs no change to the screens.
@@ -223,13 +223,26 @@ engine/
     reading.test.ts   35 readings compared with the approved mock readings, field by field
     rules.test.ts     good hour lines: time-of-day tags and no repeat within 7 days
     writer.test.ts    AI writer without network: validator, retry and template fallback
+    server.test.ts    step 5 helpers: local time slots, 7-day memory across stored days, batch ids and checks
     pipeline.test.ts  end to end for a week: exact time, unknown time, polar night
     fixtures/         baseline.json (Swiss results), mocks/ (reference days), readings/ (approved readings)
     writer/           step 4: AI writer. brief.ts (facts and draft), prompt.ts, validate.ts, writer.ts. Sitara specific
+    server/day.ts     step 5 helpers with no Supabase code: makeNatal, makeReading (one person, one date, with memory), nightly time slots, batch ids, prices
   scripts/
     blindtest.ts      writes 35 days with Haiku and Sonnet for a blind comparison (needs an API key)
     make_readings.ts  regenerates the reading fixtures after an intentional rules or copy change
     backtest.ts       runs the rules over many synthetic people and days and prints how often each kind of day occurs
+    sync_supabase.sh  copies engine/src into supabase/functions/_shared/engine before a deploy
+
+supabase/ (repo root, step 5)
+  0003_engine.sql     tables profiles, readings, reading_memory, engine_runs; row-level security; delete_my_data()
+  0004_schedules.sql  pg_cron jobs that call nightly (hourly) and collect (every 15 minutes)
+  functions/
+    import_map.json   npm versions for Deno (same pins as engine/package.json, plus supabase-js)
+    _shared/common.ts loading and saving rows, live writing; _shared/engine/ is the synced copy (not in git)
+    refresh/          app calls it after saving details or city: chart, today's reading, tomorrow's after 6pm
+    nightly/          hourly: people at 6pm local get tomorrow's template saved, then one Message Batch
+    collect/          every 15 minutes: validates finished batch answers, live retry, records cost
 ```
 
 Dependency direction (important for reuse): `constants`, `astro`, `time`, `natal`, `daily` are pure
@@ -786,12 +799,73 @@ tomorrow and friends). At 500 daily users that is about 22,500 readings: Sonnet 
 ₹16,500) a month, or about ₹8,300 through the Message Batches API; Haiku about ₹1,300. At 100 users,
 Sonnet is about ₹3,300 a month (₹1,700 batched).
 
-### Step 5, server (waits for Hitesh's go)
+### Step 5, server (built on engine-v1, not yet deployed; D83)
 
-Supabase tables for natal charts, daily contexts and readings (row-level security so each person
-sees only their own), and Edge Functions that run steps 1 to 4. Readings for the next day are made
-in a nightly batch per time zone. Planned later: a `pair` function for the friend loop's shared
-easy hour (D62).
+**Decision D83 (4 Dec 2026, changes D12):** birth details and the computed chart are stored on the
+server, in the person's own Supabase row, so readings are ready the moment the app opens and the
+nightly run can use the Message Batches API at half price. Conditions: a plain consent line, a
+"Delete my data" row in Settings and an updated privacy policy on sitara.today must all be live
+before any real user's details are stored. People a user adds by hand still stay on the phone (D62).
+Plan with the options compared: https://claude.ai/artifact/X5YkGZkjfHSt8nZnH7LMyG .
+
+**What is stored** (`supabase/0003_engine.sql`, row-level security on every table):
+
+| Table | One row per | Holds | Who can read or write |
+| --- | --- | --- | --- |
+| `profiles` | person | first name, birth details (BirthInput), current city, consent time, chart (NatalChart) | the person reads it and sets their details; only the server writes the chart (column grants); changing birth details clears the chart so it is recomputed |
+| `readings` | person and date | the reading JSON the app shows; status `template` or `written`; writer record | the person reads; only the server writes |
+| `reading_memory` | person and date | good hour line and rotating lines shown that day (for the 7-day no-repeat rules) | server only |
+| `engine_runs` | nightly batch | batch id, readings requested, written, kept as template, tokens, cost in US dollars | server only (monitoring) |
+
+`delete_my_data()` deletes the person's account; every table above cascades from it, as do invites
+and friend links. The prompt sent to the AI writer contains the person's first name and the day's
+facts and draft lines, never birth details.
+
+**How a day is made:**
+1. The app saves the `profiles` row, then calls the `refresh` function (signed in). It computes the
+   chart if missing (`makeNatal`), writes today's reading with a live call, and tomorrow's too if it
+   is already 6pm or later in the person's city.
+2. pg_cron calls `nightly` at 5 minutes past every hour. For everyone whose city has just reached
+   6pm (or 9pm with tomorrow still missing), it builds tomorrow's reading (`makeReading`: day facts
+   for tomorrow and the 6 days after it, rules with the stored 7-day memory, template), saves the
+   template at once so a reading always exists, and sends all of them as one Message Batch to Claude
+   Sonnet 5.5 (`writerParams`, the same request as a live call).
+3. pg_cron calls `collect` every 15 minutes. When a batch has ended, each answer goes through the
+   same validator (`checkOutput`). A passing reading replaces the template (`status = written`); a
+   failing, errored or expired one gets a live retry (at most 10 per run, to stay inside the
+   function time limit), otherwise the template stays. The run row records counts, tokens and cost.
+4. The app reads its own rows from `readings` (yesterday, today, tomorrow) and caches them.
+
+Every time zone reaches 6pm at one whole UTC hour (India's +5:30 at 12:30 UTC, picked up by the
+13:05 run as 6:35pm), so one hourly job covers the world. Times always come from the person's
+current city, never the phone.
+
+**Secrets** (Supabase dashboard: Edge Functions, Secrets): `ANTHROPIC_API_KEY`, a new production key
+used only here (never the 30-day test key from the cloud environment), and `CRON_SECRET`, a long
+random string that pg_cron sends and the scheduled functions check. The same two values go in the
+database vault for `0004_schedules.sql` (`project_url`, `cron_secret`). The app only ever has the
+publishable key.
+
+**Checked so far (4 Dec 2026):** `npm test` covers the helpers under Node (`test/server.test.ts`: the
+6pm and 9pm slots per time zone, 21 days of stored memory with no repeat, batch ids, batch answers
+validated like live ones). `deno check` passes for all three functions with the import map, and the
+engine runs under Deno 2.1 (a reading made end to end). Not yet run against the live project.
+
+**Deploying** (needs the Supabase CLI and a login, so it runs on Hitesh's Mac, through a Remote
+Control session when he says go). From the repo root:
+1. Run `supabase/0003_engine.sql` in the SQL Editor.
+2. Set the secrets `ANTHROPIC_API_KEY` and `CRON_SECRET` (dashboard, Edge Functions, Secrets).
+3. `sh engine/scripts/sync_supabase.sh`, then
+   `supabase functions deploy refresh --import-map supabase/functions/import_map.json --project-ref kjnpvzagetqrtottsiql`
+   and the same for `nightly` and `collect` with `--no-verify-jwt` added (they check the cron secret).
+4. Add the two vault secrets, then run `supabase/0004_schedules.sql`.
+5. Test with a test account: save a profile, call `refresh`, read the `readings` row; then watch the
+   next `engine_runs` row after the 6pm slot.
+6. Only after the consent line, Delete my data and the privacy policy are live: the app starts
+   syncing real users' details (app thread).
+
+Planned later: a `pair` function for the friend loop's shared hour (D62), and push at the good hour
+(FCM).
 
 ---
 

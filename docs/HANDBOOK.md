@@ -446,8 +446,14 @@ it out of git anyway; never put the secret or service-role key in the app.
 3. App: add `google_sign_in`, get an ID token natively, then `linkIdentity` / `signInWithIdToken`
    so the anonymous user becomes a Google user; implement `SupabaseAuthService.linkGoogle()`.
 
-**Next for data:** tables for profiles, people and remedy history with row-level security (each
-user sees only their own rows), then sync from the phone. Needs Hitesh's go (D12 consent copy).
+**Next for data (D83, 4 Dec 2026, changes D12):** the real engine stores each person's birth details
+and chart in their own `profiles` row, and the server writes `readings` every evening
+(`supabase/0003_engine.sql`, Edge Functions `refresh`, `nightly`, `collect`; full design and deploy
+steps in `docs/ENGINE.md` section 11, step 5). Before any real user's details are synced, three
+things must be live: a plain consent line at onboarding saying what is stored and why, a "Delete my
+data" row in Settings (calls `delete_my_data()`), and the updated privacy policy on sitara.today.
+People a user adds by hand still never leave the phone (D62). Remedy history and multi-person sync
+come later.
 
 ## 9. Data contracts
 

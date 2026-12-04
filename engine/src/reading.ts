@@ -528,6 +528,8 @@ export function buildReadings(
     recentLines.push(r.lines_used);
     const { remedies: _r, ...rest } = r.home;
     r.home_third = thirdPerson(rest);
+    // The DayBrief rides along, hidden from JSON, for the AI writer and the server's memory.
+    Object.defineProperty(r, "brief", { value: brief, enumerable: false });
     out.push(r);
     prev = r;
   });

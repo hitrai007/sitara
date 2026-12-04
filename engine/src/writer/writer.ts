@@ -37,6 +37,34 @@ export interface WriteResult {
   };
 }
 
+/** The Messages API request for one reading. Used for live calls and, unchanged, as one request in a
+ *  Message Batch (the nightly run, half price). */
+export function writerParams(
+  brief: DayBrief, templateReading: unknown, firstName: string, model = DEFAULT_MODEL, problems?: string[],
+) {
+  return {
+    model,
+    max_tokens: 4000,
+    output_config: { effort: "low" as const, format: zodOutputFormat(DraftSchema) },
+    system: SYSTEM_PROMPT,
+    messages: [{ role: "user" as const, content: userMessage(factsFrom(brief, firstName), draftFrom(templateReading), problems) }],
+  };
+}
+
+/** Checks a model's JSON answer (for example from a batch result) against the template. Returns the
+ *  finished reading, or null with the problems so the caller can retry live or keep the template. */
+// deno-lint-ignore no-explicit-any
+export function checkOutput(text: string, templateReading: unknown): { reading: any | null; problems: string[] } {
+  let out: WriterDraft;
+  try {
+    out = DraftSchema.parse(JSON.parse(text)) as WriterDraft;
+  } catch {
+    return { reading: null, problems: ["unparseable output"] };
+  }
+  const problems = validate(out, draftFrom(templateReading));
+  return problems.length ? { reading: null, problems } : { reading: applyDraft(templateReading, out), problems };
+}
+
 /** One model call. Returns the parsed draft, or null with a reason. */
 async function callModel(client: Anthropic, model: string, facts: unknown, draft: WriterDraft, problems?: string[]) {
   const response = await client.messages.parse({
