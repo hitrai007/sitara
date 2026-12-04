@@ -73,7 +73,7 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 
   /// v0.7.0 friend loop, on opening the day:
-  /// 1. Arrived from someone's link: ask once whether to share easy hours with them.
+  /// 1. Arrived from someone's link: ask once whether to share good hours with them.
   /// 2. Someone joined from your link: their real details replace the ones you typed.
   Future<void> _friendLoop() async {
     final p = ProfileScope.read(context);

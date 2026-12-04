@@ -349,8 +349,11 @@ by the city's clock (`cityMinutesNow`, `hourStateFor`). Top to bottom:
 6. **The line under it:** what the day is about (the engine's theme, e.g. "Today leans towards the
    people around you. Conversations go further than tasks."); in the evening "The day still leans...".
 7. **Hours** (`HoursBlockV5`): before, "Good hour" plus "Leave empty" if still ahead; during, the hour
-   with a thin progress bar and "N min left"; after, "Tomorrow's easy hour" with the weekday under it
+   with a thin progress bar and "N min left"; after, "Tomorrow's good hour" with the weekday under it
    ("Friday"), so it never reads as today's hour. Tapping it opens the Tomorrow tab.
+   One word for this everywhere the reader sees it: "good hour" (Hitesh left the call to Claude, 4 Dec 2026;
+   the mockup's "easy hour" became "good hour" to match the hours block, Why tags, notification copy and
+   the friend loop, which used to say "easy hour").
 8. **The day in parts** (`DayPartsV5`): Morning, Afternoon, Evening, plus Night only when the Moon
    changes sign or star after 10pm. Each has a feel word in italic Fraunces and one line. Now is
    shaded with a NOW tag; past parts fold to one dimmed line marked "done" (tap to reopen).
@@ -411,7 +414,7 @@ second person.
 
 **`FriendScreen`** ("You and Riya"): JOINED or ADDED BY YOU, `pairLine` (`content/pairs.dart`, by
 element pair, warm or neutral, hard pairs as "Different rhythms"), Moon sign chips ("likely" when
-unsure), then TODAY, TOGETHER from `sharedDayFor`: an exact easy hour when the friend's time is known
+unsure), then TODAY, TOGETHER from `sharedDayFor`: an exact good hour when the friend's time is known
 or they joined, otherwise the first part of the day still ahead where neither feels low ("An easier
 evening for you both."), or "Most of today is done. Check back tomorrow." Below: "Ask Riya" (only
 without the exact hour), "See Riya's day", the `pair_deep` fake door, and "Only you can see this.
@@ -423,7 +426,7 @@ editable draft and a Play Store link whose `referrer` is `invite=CODE&from=NAME`
 
 **Joining:** on first launch `main.dart` reads the Play Install Referrer into
 `LocalStore.pendingInvite`; the intro shows "<from> added you". After onboarding, home's
-`_friendLoop` shows `showInviteConsent` once ("Share your easy hours with Hitesh?"). On yes,
+`_friendLoop` shows `showInviteConsent` once ("Share your good hours with Hitesh?"). On yes,
 `accept_invite` stores the friend's details for the inviter and the inviter is added on this phone as
 joined. If the server can't be reached it says "Couldn't connect just now" and adds nothing. The
 inviter's app syncs `friend_links` on each open and turns the friend into JOINED with a snackbar.
@@ -720,7 +723,7 @@ API pick (P22 to P26); content philosophy (P27).
 | 1 Dec 2026 | v0.1.1 | After Grok's review: one story per day, type-only hour block, chapters, only moved areas, plain Why, wider window for unknown birth time, coming-soon follow-up question |
 | 1 Dec 2026 | v0.2.0 | Forecast-first voice ("It's the sky, not you, and it passes"), voice guide, what-the-hour-suits, when-it-gets-better look-ahead |
 | 1 Dec 2026 | | App named "Sitara" on the home screen; INTERNET permission for fonts; release APK side-loaded on Hitesh's phone; this handbook |
-| 3 Dec 2026 | next | Yesterday · Today · Tomorrow on home, yesterday check-in, Ask Sitara door, "The day" tag, intro stars gather into the Bindu, then the home declutter (day pill, date above the headline, no drift on reading screens, Ask Sitara after the day, reworked check-in, "Add someone close") |
+| 4 Dec 2026 | v0.8.0 | Yesterday · Today · Tomorrow on home, yesterday check-in, Ask Sitara door, "The day" tag, intro stars gather into the Bindu, then the home declutter (day pill, date above the headline, no drift on reading screens, Ask Sitara after the day, reworked check-in, "Add someone close") |
 | 3 Dec 2026 | v0.7.1 | GeoNames city search, your city in the header, Licences, grants SQL, Settings tidy |
 | 3 Dec 2026 | v0.7.0 | Friend loop (add a friend, You and Riya, Ask on WhatsApp, invite and consent, shared hours), saved profile, share card, Coming soon back on the reading |
 | 2 Dec 2026 | v0.6.0 | Faster drift, constellation on sign reveals, nudge never on first visit, tappable day arc, Daily note time and reset hints in Settings |

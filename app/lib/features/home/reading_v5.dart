@@ -36,7 +36,7 @@ class HoursBlockV5 extends StatelessWidget {
     this.onTomorrow,
   });
   final String state; // before | during | after
-  final String? tomorrowDay; // "Friday", under "Tomorrow's easy hour" in the evening
+  final String? tomorrowDay; // "Friday", under "Tomorrow's good hour" in the evening
   final VoidCallback? onTomorrow; // tapping tomorrow's hour opens the Tomorrow tab
   final WindowLine? best;
   final WindowLine? avoid;
@@ -58,7 +58,7 @@ class HoursBlockV5 extends StatelessWidget {
                   HapticFeedback.selectionClick();
                   onTomorrow!();
                 },
-          child: _row("Tomorrow's easy hour", tomorrow!, true, sub: tomorrowDay),
+          child: _row("Tomorrow's good hour", tomorrow!, true, sub: tomorrowDay),
         ));
       }
     } else {

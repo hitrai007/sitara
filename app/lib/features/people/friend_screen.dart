@@ -29,7 +29,7 @@ class FriendScreen extends StatefulWidget {
 class SharedDay {
   SharedDay({required this.part, required this.hour, required this.friendMoon, required this.friendMoonSure});
   final String? part; // "evening"
-  final String? hour; // ISO start of the shared easy hour (only when the friend's time is known)
+  final String? hour; // ISO start of the shared good hour (only when the friend's time is known)
   final String friendMoon;
   final bool friendMoonSure;
 
@@ -119,7 +119,7 @@ class _FriendScreenState extends State<FriendScreen> {
                   const SizedBox(height: 10),
                   if (exact)
                     Text.rich(TextSpan(children: timeSpans(
-                      'You both have an easy hour at ${LocalClock.fromIso(s.hour!).format()}. Good time to call.',
+                      'You both have a good hour at ${LocalClock.fromIso(s.hour!).format()}. Good time to call.',
                       SitaraType.display(24),
                     )))
                   else ...[
