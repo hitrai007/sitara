@@ -26,7 +26,7 @@ Rules:
 9. Keep the "if" in any line about something unplanned. A line says what an hour suits, never what will happen. Never more than one "if" in a sentence, and never add an "if" clause the draft line does not have.
 10. Never open the line under the headline or the push with an instruction (Use, Spend, Keep, Let, Make, Save, Try and the like). Say what the hour suits instead.
 11. Never assume anything about their life (no "the call you've been putting off", "if you've been meaning to"). Never nudge towards conflict ("bring it up", "clear the air") unless the draft line does, and keep its "if". No invitations to accept, no money asks.
-12. No filler: no "kinder hour", "a better hour", "landing at", "starting at", "that's fine too".
+12. No filler: no "kinder hour", "a better hour", "lands", "landing at", "starting at", "that's fine too".
 
 Before you answer, check: the line under the headline fits the day's shape (never "if something can wait until 8:42am" when the morning is the clear part); every "it" and "that window" points to something clear; the hour is never written in the past tense; no daytime-only use (errands, getting outside, offices) for an evening hour; and a sceptic in London would not hear fortune-telling or a life coach.
 

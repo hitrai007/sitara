@@ -692,7 +692,9 @@ changes between readings, so it can be cached; facts and draft go in the user me
 **The validator** (`validate.ts`) checks every rewrite before anyone sees it:
 - every clock time is one the engine gave, and every time in a draft line is kept exactly; a window
   counts as one time however it is spelled ("7 to 9am", "7am to 9am", "between 7am and 9am"), so
-  rewording a window is fine but dropping or changing either end is not;
+  rewording a window is fine but dropping or changing either end is not; a window joined from two
+  times the engine gave (the hour's start and its "until" time) is allowed; a time from the headline
+  may move to the line under it or back, since both are on screen together;
 - no dashes (CLAUDE.md hard rule);
 - no scary or banned words (death, accident, loss, fight, disaster and the like), no personality
   labels (lucky, confident), no "you will" or "people will" predictions, no medical, legal or money

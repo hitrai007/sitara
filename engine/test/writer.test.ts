@@ -91,3 +91,21 @@ test("a time window counts as one time however it is spelled", () => {
   out.under = "The good window lands between 7 and 9am.";
   assert.ok(validate(out, d).some((e) => e.includes("lands")));
 });
+
+test("windows: joined from given times pass; a window may move between headline and line under", () => {
+  const d = structuredClone(draft);
+  d.headline = "A good day, at its best in the morning.";
+  d.under = "Your good window is around 7 to 9am.";
+  d.during = "Your good window is now, until 9am.";
+  const out = structuredClone(d);
+  out.headline = "A good day, at its best in the morning, around 7 to 9am.";
+  out.under = "That stretch suits steady work.";
+  assert.deepEqual(validate(out, d).filter((e) => /^(headline|under)/.test(e)), []);
+  out.headline = "A good day, at its best in the morning.";
+  assert.ok(validate(out, d).some((e) => e.includes("must keep the time 7am-9am")));
+  // 7am and 9am are both given (window start and the "until" time), so 7am to 9am in another form passes.
+  out.under = "From 7am until 9am is your good window.";
+  assert.deepEqual(validate(out, d).filter((e) => /^(headline|under)/.test(e)), []);
+  out.under = "From 6am until 9am is your good window.";
+  assert.ok(validate(out, d).some((e) => e.includes("6am-9am")));
+});

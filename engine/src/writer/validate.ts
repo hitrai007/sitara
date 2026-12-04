@@ -57,14 +57,27 @@ const ORDERS = new Set(["use", "spend", "give", "tackle", "make", "save", "keep"
 const has = (text: string, word: string) =>
   new RegExp(word.endsWith("*") ? `\\b${word.slice(0, -1)}` : `\\b${word}s?\\b`, "i").test(text);
 
-function checkField(name: string, out: string, draft: string, allowedClocks: Set<string>, errors: string[]) {
+/** A time is allowed if the engine gave it; a window is also allowed if both its ends are times the
+ *  engine gave (for example the hour's start and its "until" time joined into one range). */
+function isAllowed(c: string, allowed: Set<string>): boolean {
+  if (allowed.has(c)) return true;
+  if (!c.includes("-")) return false;
+  const ends = new Set([...allowed].flatMap((a) => a.split("-")));
+  return c.split("-").every((e) => ends.has(e));
+}
+
+/** `screen`: the other text shown with this field (headline and line under appear together), where a
+ *  draft time may move instead. */
+function checkField(name: string, out: string, draft: string, allowedClocks: Set<string>, errors: string[], screen = "") {
   if (typeof out !== "string" || out.trim() === "") { errors.push(`${name}: empty`); return; }
   if (/[\u2014\u2013]/.test(out)) errors.push(`${name}: uses a dash; use a comma or full stop`);
   const max = MAX_LEN[name.replace(/\[.*$/, "").replace(/^parts$/, "part").replace(/^areas$/, "area")] ?? 170;
   if (out.length > max) errors.push(`${name}: ${out.length} characters, max ${max}`);
-  for (const c of clocks(out)) if (!allowedClocks.has(c)) errors.push(`${name}: time ${c} is not one the engine gave`);
-  // A time the draft states must survive, written exactly the same way.
-  for (const c of clocks(draft)) if (!clocks(out).includes(c)) errors.push(`${name}: must keep the time ${c}`);
+  for (const c of clocks(out)) if (!isAllowed(c, allowedClocks)) errors.push(`${name}: time ${c} is not one the engine gave`);
+  // A time the draft states must survive, written the same way, in this field or (for the headline
+  // and the line under it) in the other one, since both are on screen together.
+  const kept = clocks(out + " " + screen);
+  for (const c of clocks(draft)) if (!kept.includes(c)) errors.push(`${name}: must keep the time ${c}`);
   for (const w of BANNED) if (has(out, w) && !has(draft, w)) errors.push(`${name}: banned word "${w}"`);
   for (const w of JARGON) if (has(out, w) && !has(draft, w)) errors.push(`${name}: astrology word "${w}"`);
   for (const [label, re] of PHRASES) if (re.test(out) && !re.test(draft)) errors.push(`${name}: banned phrase "${label}"`);
@@ -84,7 +97,8 @@ export function validate(out: WriterDraft, draft: WriterDraft): string[] {
     ...draft.parts.map((p) => p.line), ...draft.areas.map((a) => a.text)].join(" ");
   const allowed = new Set(clocks(all));
   for (const k of ["headline", "under", "notification", "during", "after", "after_day"] as const) {
-    checkField(k, out[k], draft[k], allowed, errors);
+    const screen = k === "headline" ? String(out.under ?? "") : k === "under" ? String(out.headline ?? "") : "";
+    checkField(k, out[k], draft[k], allowed, errors, screen);
   }
   if (!Array.isArray(out.parts) || out.parts.length !== draft.parts.length) errors.push(`parts: expected ${draft.parts.length}`);
   else out.parts.forEach((p, i) => {
