@@ -235,8 +235,8 @@ engine/
     sync_supabase.sh  copies engine/src into supabase/functions/_shared/engine before a deploy
 
 supabase/ (repo root, step 5)
-  0003_engine.sql     tables profiles, readings, reading_memory, engine_runs; row-level security; delete_my_data()
-  0004_schedules.sql  pg_cron jobs that call nightly (hourly) and collect (every 15 minutes)
+  0004_engine.sql     tables profiles, readings, reading_memory, engine_runs; row-level security (run after 0001 to 0003)
+  0005_schedules.sql  pg_cron jobs that call nightly (hourly) and collect (every 15 minutes)
   functions/
     import_map.json   npm versions for Deno (same pins as engine/package.json, plus supabase-js)
     _shared/common.ts loading and saving rows, live writing; _shared/engine/ is the synced copy (not in git)
@@ -808,7 +808,7 @@ nightly run can use the Message Batches API at half price. Conditions: a plain c
 before any real user's details are stored. People a user adds by hand still stay on the phone (D62).
 Plan with the options compared: https://claude.ai/artifact/X5YkGZkjfHSt8nZnH7LMyG .
 
-**What is stored** (`supabase/0003_engine.sql`, row-level security on every table):
+**What is stored** (`supabase/0004_engine.sql`, row-level security on every table):
 
 | Table | One row per | Holds | Who can read or write |
 | --- | --- | --- | --- |
@@ -817,8 +817,9 @@ Plan with the options compared: https://claude.ai/artifact/X5YkGZkjfHSt8nZnH7LMy
 | `reading_memory` | person and date | good hour line and rotating lines shown that day (for the 7-day no-repeat rules) | server only |
 | `engine_runs` | nightly batch | batch id, readings requested, written, kept as template, tokens, cost in US dollars | server only (monitoring) |
 
-`delete_my_data()` deletes the person's account; every table above cascades from it, as do invites
-and friend links. The prompt sent to the AI writer contains the person's first name and the day's
+"Delete my data" in the app calls `delete_my_account()` (`supabase/0003_delete_account.sql`, from the
+app thread), which deletes the auth user; every table above references `auth.users(id) on delete
+cascade`, so the profile, readings and memory go with it, as do invites and friend links. The prompt sent to the AI writer contains the person's first name and the day's
 facts and draft lines, never birth details.
 
 **How a day is made:**
@@ -843,7 +844,7 @@ current city, never the phone.
 **Secrets** (Supabase dashboard: Edge Functions, Secrets): `ANTHROPIC_API_KEY`, a new production key
 used only here (never the 30-day test key from the cloud environment), and `CRON_SECRET`, a long
 random string that pg_cron sends and the scheduled functions check. The same two values go in the
-database vault for `0004_schedules.sql` (`project_url`, `cron_secret`). The app only ever has the
+database vault for `0005_schedules.sql` (`project_url`, `cron_secret`). The app only ever has the
 publishable key.
 
 **Checked so far (4 Dec 2026):** `npm test` covers the helpers under Node (`test/server.test.ts`: the
@@ -853,12 +854,13 @@ engine runs under Deno 2.1 (a reading made end to end). Not yet run against the 
 
 **Deploying** (needs the Supabase CLI and a login, so it runs on Hitesh's Mac, through a Remote
 Control session when he says go). From the repo root:
-1. Run `supabase/0003_engine.sql` in the SQL Editor.
+1. In the SQL Editor run, in order: `0003_delete_account.sql` (app thread, if not run yet), then
+   `supabase/0004_engine.sql`.
 2. Set the secrets `ANTHROPIC_API_KEY` and `CRON_SECRET` (dashboard, Edge Functions, Secrets).
 3. `sh engine/scripts/sync_supabase.sh`, then
    `supabase functions deploy refresh --import-map supabase/functions/import_map.json --project-ref kjnpvzagetqrtottsiql`
    and the same for `nightly` and `collect` with `--no-verify-jwt` added (they check the cron secret).
-4. Add the two vault secrets, then run `supabase/0004_schedules.sql`.
+4. Add the two vault secrets, then run `supabase/0005_schedules.sql`.
 5. Test with a test account: save a profile, call `refresh`, read the `readings` row; then watch the
    next `engine_runs` row after the 6pm slot.
 6. Only after the consent line, Delete my data and the privacy policy are live: the app starts

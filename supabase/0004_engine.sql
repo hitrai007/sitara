@@ -1,5 +1,5 @@
 -- Sitara real engine, step 5 (D83, 4 Dec 2026). Paste into Supabase: SQL Editor, New query, Run.
--- Safe to run more than once. Run 0001 and 0002 first (friend loop).
+-- Safe to run more than once. Run 0001, 0002 (friend loop) and 0003 (delete account, from the app) first.
 --
 -- What this stores, and why (D83 changes D12):
 --   profiles:       one row per person: first name, birth details, current city, consent time and
@@ -10,7 +10,9 @@
 --   engine_runs:    one row per nightly batch, for monitoring cost and failures. Server only.
 -- Each person can read only their own profile and readings. Only the server (service role, used by
 -- the Edge Functions) writes readings, memory and runs. People a user adds by hand never come here
--- (D62). "Delete my data" (delete_my_data below) removes everything about the person.
+-- (D62). "Delete my data" in the app calls delete_my_account() from 0003_delete_account.sql, which
+-- deletes the auth user; every table here references auth.users(id) on delete cascade, so the
+-- person's profile, readings and memory go with it. engine_runs holds no personal data.
 
 create table if not exists public.profiles (
   user_id uuid primary key default auth.uid() references auth.users (id) on delete cascade,
@@ -102,16 +104,3 @@ $$;
 drop trigger if exists profiles_birth_change on public.profiles;
 create trigger profiles_birth_change before update on public.profiles
   for each row execute function public.clear_natal_on_birth_change();
-
--- "Delete my data" (Settings): removes the person's account and, through the cascades above,
--- their profile, readings, memory, invites and friend links. Cannot be undone.
-create or replace function public.delete_my_data()
-returns void
-language plpgsql security definer set search_path = public as $$
-begin
-  if auth.uid() is null then raise exception 'not signed in'; end if;
-  delete from auth.users where id = auth.uid();
-end;
-$$;
-revoke all on function public.delete_my_data() from public, anon;
-grant execute on function public.delete_my_data() to authenticated;

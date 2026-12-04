@@ -1,4 +1,4 @@
-// nightly: run by pg_cron at 5 minutes past every hour (supabase/0004_schedules.sql). Finds people
+// nightly: run by pg_cron at 5 minutes past every hour (supabase/0005_schedules.sql). Finds people
 // whose city has just reached 6pm (or 9pm, if tomorrow's reading is still missing), saves tomorrow's
 // template reading for each straight away so a reading always exists, then sends all of them to the
 // AI writer in one Message Batch (half price). collect picks up the answers.

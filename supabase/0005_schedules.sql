@@ -1,4 +1,4 @@
--- Sitara engine schedules (step 5). Run ONLY after the Edge Functions refresh, nightly and collect are
+-- Sitara engine schedules (step 5). Run after 0004_engine.sql. Run ONLY after the Edge Functions refresh, nightly and collect are
 -- deployed and the secrets are set (docs/ENGINE.md section 11, step 5). Safe to run more than once.
 --
 -- Before running: in the SQL Editor run these two lines once, with your own values (never commit them):
