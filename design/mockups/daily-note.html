@@ -1,0 +1,240 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Sitara daily note</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,400..600,0..100&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* VOICE: calm review sheet, same family as the consent and delete mocks Hitesh approved.
+   IDEA: the app's own paper and ink; phones cropped to the part that changes, notes beside them.
+   PICTURE: the flow as phones, left to right: the ask, the phone's prompt, the done line, the time sheet, the note itself.
+   COLOUR: review ground #EFEBE4; Sitara paper #F6F2EC, ink #1F1D2B, dusk violet #7B6FAE.
+   TYPE: Fraunces for display, Inter for text.
+   LAYOUT: numbered sections, phones in a wrapping row, decisions in boxes at the end; phones stack on a phone. */
+:root{color-scheme:light dark;
+  --bg:light-dark(#EFEBE4,#17161F);--fg:light-dark(#26232F,#ECE8F2);--fg-soft:light-dark(#5A5566,#A9A3B8);
+  --rule:light-dark(#D9D2C7,#34313F);--card:light-dark(#F8F5F0,#201E2A);--tag:light-dark(#E4DDF2,#2E2946);--tag-fg:light-dark(#4B3F86,#C9C0F0);
+  --paper:#F6F2EC;--paperDeep:#EDE7DE;--ink:#1F1D2B;--inkSoft:#4A4658;--muted:#8A8597;--dusk:#7B6FAE;
+  --display:"Fraunces",Georgia,serif;--body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.55 var(--body);overflow-x:clip;padding-block:40px 72px;padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto;display:flex;flex-direction:column;gap:60px}
+h1{font:500 clamp(30px,4vw,42px)/1.12 var(--display);font-variation-settings:"SOFT" 100;margin:0;text-wrap:balance}
+h2{font:500 26px/1.2 var(--display);font-variation-settings:"SOFT" 100;margin:0;text-wrap:balance}
+.lede{color:var(--fg-soft);margin:0;max-width:70ch}
+.hdr{display:flex;flex-direction:column;gap:12px;max-width:800px}
+.sh{display:flex;flex-direction:column;gap:6px;max-width:800px}
+.n{font-size:13px;color:var(--dusk);font-weight:600}
+.sh p{margin:0;color:var(--fg-soft)}
+section{display:flex;flex-direction:column;gap:22px}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:28px;align-items:start;justify-items:center}
+.col{display:flex;flex-direction:column;gap:12px;width:min(330px,100%)}
+.cap b{display:block;font-weight:600;font-size:14px}.cap span{color:var(--fg-soft);font-size:13px}
+.rec{font-size:11.5px;background:var(--tag);color:var(--tag-fg);padding:2px 9px;border-radius:99px;font-weight:600;margin-left:6px;white-space:nowrap}
+.phone{position:relative;width:100%;background:var(--paper);color:var(--ink);border-radius:32px;box-shadow:0 0 0 7px #1d1b24,0 0 0 8px #3a3744,0 24px 50px -24px rgba(20,16,40,.45);overflow:hidden}
+.sb{display:flex;justify-content:space-between;padding:12px 22px 0;font-size:12.5px;font-weight:600}
+.scr{padding:18px 22px 24px;display:flex;flex-direction:column}
+.word{font:600 19px var(--display)}
+.small{font-size:12.5px;color:var(--muted)}
+.hl{font:500 25px/1.18 var(--display);font-variation-settings:"SOFT" 60;margin:6px 0 8px}
+.under{color:var(--inkSoft);font-size:14px;margin:0 0 18px}
+.div{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;margin:6px 0 14px}
+.div::before,.div::after{content:"";flex:1;height:1px;background:#DDD5C9}
+.ask{background:var(--ink);color:var(--paper);border-radius:22px;padding:20px 20px 12px}
+.ask h4{font:500 21px/1.2 var(--display);font-variation-settings:"SOFT" 100;margin:0 0 6px}
+.ask p{margin:0 0 14px;font-size:13.5px;color:rgba(246,242,236,.72)}
+.ask .bts{display:flex;align-items:center;gap:8px}
+.pill{flex:1;text-align:center;background:var(--paper);color:var(--ink);border-radius:99px;padding:12px 0;font-weight:500;font-size:14.5px}
+.quiet{padding:12px 14px;font-size:14.5px;color:rgba(246,242,236,.72)}
+.dim{background:#6f6b67;padding:200px 22px 150px;display:flex;justify-content:center}
+.sys{background:#ECE6F0;color:#1D1B20;border-radius:28px;padding:24px 24px 14px;width:100%;font-family:Roboto,system-ui,sans-serif}
+.sys .ic{width:26px;height:26px;margin:0 auto 14px;display:block}
+.sys p{text-align:center;font-size:17px;margin:0 0 20px;line-height:1.35}
+.sys .opt{text-align:center;padding:12px 0;font-size:14.5px;font-weight:500;color:#4A4458;border-top:1px solid #d6cfdd}
+.snack{background:var(--ink);color:var(--paper);border-radius:12px;padding:12px 14px;font-size:13.5px;display:flex;justify-content:space-between;gap:10px;align-items:center;margin-top:18px}
+.snack u{text-decoration:none;color:#C9C0F0;font-weight:600}
+.sheetwrap{background:#77736e;padding-top:56px}
+.sheet{background:var(--paper);border-radius:26px 26px 0 0;padding:12px 22px 24px}
+.grab{width:40px;height:4px;border-radius:4px;background:#3a3744;margin:0 auto 16px}
+.sheet h4{font:500 24px/1.2 var(--display);font-variation-settings:"SOFT" 100;margin:0 0 8px}
+.sheet .b{color:var(--inkSoft);font-size:13.5px;margin:0 0 12px}
+.wheel{position:relative;margin:4px 0 16px;text-align:center;font:500 20px/44px var(--display);font-variant-numeric:tabular-nums}
+.wheel div{color:#B8B2C2}.wheel div.n1{color:#8F899B}
+.wheel div.on{color:var(--ink);font-size:30px;border-top:1px solid #DDD5C9;border-bottom:1px solid #DDD5C9}
+.btn{background:var(--ink);color:var(--paper);text-align:center;border-radius:99px;padding:14px 0;font-weight:500;font-size:15px}
+.keep{margin-top:8px;text-align:center;font-weight:500;font-size:14px;padding:10px 0;color:var(--inkSoft)}
+.set{display:flex;gap:14px;padding:13px 0;border-bottom:1px solid #E5DED3;align-items:flex-start}
+.set:last-child{border:0}
+.set svg{width:21px;height:21px;flex:none;stroke:var(--inkSoft);fill:none;stroke-width:1.6;margin-top:2px}
+.set b{display:block;font-weight:500;font-size:15.5px}.set small{display:block;color:var(--muted);font-size:12.5px;line-height:1.4}
+.set .go{margin-left:auto;color:var(--dusk);font-weight:600;font-size:13.5px;white-space:nowrap;align-self:center}
+.lab{font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:10px 0 0}
+.lock{background:linear-gradient(170deg,#3b3557,#1d1b2b 70%);color:#fff;padding:26px 14px 30px;min-height:330px}
+.lock .clock{text-align:center;font:300 58px/1 system-ui,sans-serif;margin:18px 0 4px}
+.lock .date{text-align:center;font-size:14px;opacity:.8;margin-bottom:26px}
+.nt{background:rgba(246,242,236,.94);color:#1F1D2B;border-radius:20px;padding:13px 14px;display:flex;gap:11px;margin-bottom:10px}
+.nt.ios{border-radius:22px;background:rgba(240,238,245,.82)}
+.nt .ap{width:34px;height:34px;flex:none;border-radius:9px;background:var(--paper);display:grid;place-items:center;box-shadow:inset 0 0 0 1px #e1d9cc}
+.nt .ap i{width:11px;height:11px;border-radius:50%;background:var(--ink);display:block}
+.nt .top{display:flex;justify-content:space-between;font-size:12px;color:#6b6676;margin-bottom:2px}
+.nt .top b{color:#1F1D2B;font-weight:600}
+.nt p{margin:0;font-size:14px;line-height:1.38}
+.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:12px;max-width:1180px}
+.st{background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:14px 16px;position:relative}
+.st b{display:block;font-size:14.5px;margin-bottom:4px}.st span{font-size:13.5px;color:var(--fg-soft)}
+.st code{font-size:12.5px;background:var(--tag);color:var(--tag-fg);padding:1px 6px;border-radius:6px;overflow-wrap:anywhere}
+.notes{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;font-size:14px;color:var(--fg-soft);max-width:800px}
+.notes li{padding-left:16px;position:relative}.notes li::before{content:"";position:absolute;left:2px;top:.62em;width:5px;height:5px;border-radius:50%;background:var(--dusk)}
+.notes b{color:var(--fg)}
+.boxes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:22px}
+.box{background:var(--card);border:1px solid var(--rule);border-radius:16px;padding:20px 22px}
+.box h3{font:500 19px/1.3 var(--display);margin:0 0 10px;font-variation-settings:"SOFT" 100}
+.box p{color:var(--fg-soft);font-size:14px;margin:0 0 8px}.box p:last-child{margin:0}.box b{color:var(--fg)}
+</style>
+
+<div class="wrap">
+  <header class="hdr">
+    <h1>Daily note: how Sitara asks, and when it comes</h1>
+    <p class="lede">One short note a day with your good hour, at a time you choose (7:00am unless you change it, per D30, the decision that a 7am note is the habit). Same ask card as today, now real. The phone's own permission prompt only ever appears straight after someone taps "Yes, please", never cold. Sent from the engine server through Firebase, so it reaches Android and iPhone the same way.</p>
+  </header>
+
+  <section>
+    <div class="sh"><span class="n">1</span><h2>The ask, then the phone's prompt, then done</h2>
+      <p>The card keeps its current rules: never on the first visit, only on Today, only once you've read down to the remedy, at most once a session and twice ever.</p></div>
+    <div class="row">
+      <div class="col">
+        <div class="phone"><div class="sb"><span>11:42</span><span>●●●</span></div>
+          <div class="scr">
+            <div class="small">Thursday, 4 December</div>
+            <div class="hl">An ordinary day, with a better hour at 5:51pm.</div>
+            <p class="under">If nothing needs it, that's fine too.</p>
+            <div class="div">A small thing to try</div>
+            <div class="ask"><h4>Want your good hour each day?</h4>
+              <p>One short note a day with your good hour. You choose when it comes.</p>
+              <div class="bts"><span class="pill">Yes, please</span><span class="quiet">Not now</span></div></div>
+          </div></div>
+        <div class="cap"><b>a. The card, now real</b><span>Old copy said "almost ready". New copy promises one note and a choice of time. "Not now" changes nothing.</span></div>
+      </div>
+      <div class="col">
+        <div class="phone"><div class="dim"><div class="sys">
+          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="#4A4458" stroke-width="1.7"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg>
+          <p>Allow <b>Sitara</b> to send you notifications?</p>
+          <div class="opt">Allow</div><div class="opt">Don't allow</div></div></div></div>
+        <div class="cap"><b>b. The phone asks (Android 13+, iPhone)</b><span>Only right after "Yes, please". Android lets an app show this twice in its life, so we never fire it for nothing.</span></div>
+      </div>
+      <div class="col">
+        <div class="phone"><div class="sb"><span>11:42</span><span>●●●</span></div>
+          <div class="scr">
+            <div class="small">Thursday, 4 December</div>
+            <div class="hl">An ordinary day, with a better hour at 5:51pm.</div>
+            <p class="under">If nothing needs it, that's fine too.</p>
+            <div class="div">A small thing to try</div>
+            <p class="under" style="margin:0">Say "Om Chandraya Namah" softly, nine times, with a glass of water nearby.</p>
+            <div class="snack"><span>Your note comes at 7:00am each day.</span><u>Change</u></div>
+          </div></div>
+        <div class="cap"><b>c. Done, with a way to change</b> <span class="rec">Recommended</span><span>One line, no extra screen. "Change" opens the time sheet. If they tapped "Don't allow": "No problem. You can turn it on in Settings any time."</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sh"><span class="n">2</span><h2>Choosing the time</h2>
+      <p>Replaces the stock Android clock dialog in Settings with a calm wheel in 15 minute steps. The time is always in the city in your details, like every other time in Sitara, so a traveller's phone can't shift it.</p></div>
+    <div class="row">
+      <div class="col">
+        <div class="phone"><div class="sheetwrap"><div class="sheet"><div class="grab"></div>
+          <h4>When should your note come?</h4>
+          <p class="b">Pune time. Your good hour can be any time of day, and the note always says when.</p>
+          <div class="wheel"><div>6:30am</div><div class="n1">6:45am</div><div class="on">7:00am</div><div class="n1">7:15am</div><div>7:30am</div></div>
+          <div class="btn">Save</div>
+          <div class="keep">Pause daily notes</div>
+        </div></div></div>
+        <div class="cap"><b>a. The time sheet</b><span>From "Change" and from Settings. "Pause" stops sends but keeps the time.</span></div>
+      </div>
+      <div class="col">
+        <div class="phone"><div class="sb"><span>11:43</span><span>●●●</span></div>
+          <div class="scr">
+            <div class="word">Settings</div>
+            <div class="lab">Your day</div>
+            <div class="set"><svg viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg><div><b>Daily note</b><small>7:00am, Pune time</small></div></div>
+            <div class="set"><svg viewBox="0 0 24 24"><path d="M4 10v4h3l5 4V6L7 10z"/></svg><div><b>Sound</b><small>Off</small></div></div>
+            <div class="lab">When the phone has it off</div>
+            <div class="set"><svg viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M4 4l16 16"/></svg><div><b>Daily note</b><small>Off in your phone's settings</small></div><span class="go">Turn on</span></div>
+          </div></div>
+        <div class="cap"><b>b. Settings row, two states</b><span>"Turn on" opens the phone's own notification settings for Sitara. No nagging anywhere else.</span></div>
+      </div>
+      <div class="col">
+        <div class="phone"><div class="sb"><span>9:05</span><span>●●●</span></div>
+          <div class="scr">
+            <div class="small">Friday, 5 December</div>
+            <div class="hl">Another slower one, but your kinder hour comes later, at 2:59pm.</div>
+            <div class="ask" style="margin-top:14px"><h4>Your daily note is ready</h4>
+              <p>You asked for this earlier. It comes at 7:00am with your good hour.</p>
+              <div class="bts"><span class="pill">Turn it on</span><span class="quiet">Not now</span></div></div>
+          </div></div>
+        <div class="cap"><b>c. For people who already said yes</b><span>Testers who tapped "Yes, please" on the old card see this once, on their next open, then the phone's prompt. Their yes was to a promise, so we keep it.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sh"><span class="n">3</span><h2>What arrives</h2>
+      <p>The text is the reading's own <code>notification</code> line, already written by the engine the evening before. No title on Android (the app name shows), so the line carries it.</p></div>
+    <div class="row">
+      <div class="col">
+        <div class="phone"><div class="lock"><div class="clock">7:00</div><div class="date">Friday, 5 December</div>
+          <div class="nt"><span class="ap"><i></i></span><div><div class="top"><b>Sitara</b><span>now</span></div><p>An ordinary day. 8:22am is a good hour for getting moving on something.</p></div></div>
+        </div></div>
+        <div class="cap"><b>a. Android, the usual case</b><span>Good hour still ahead. Tapping opens Today.</span></div>
+      </div>
+      <div class="col">
+        <div class="phone"><div class="lock"><div class="clock">7:00</div><div class="date">Friday, 5 December</div>
+          <div class="nt ios"><span class="ap"><i></i></span><div><div class="top"><b>Sitara</b><span>now</span></div><p>Another slower one. If you can, keep the harder thing for 2:59pm.</p></div></div>
+        </div></div>
+        <div class="cap"><b>b. iPhone, same line</b><span>Delivered through Apple's push service, via Firebase, with the key the iPhone thread is setting up.</span></div>
+      </div>
+      <div class="col">
+        <div class="phone"><div class="lock"><div class="clock">10:00</div><div class="date">Tuesday, 2 December</div>
+          <div class="nt"><span class="ap"><i></i></span><div><div class="top"><b>Sitara</b><span>now</span></div><p>Your good hour was at 9:18am. The rest of the day runs steady.</p></div></div>
+        </div></div>
+        <div class="cap"><b>c. When the hour has already passed</b><span>Someone picks 10:00am and the hour was 9:18am. Sending "keep the harder thing for 9:18am" would be wrong, so the note uses the engine's own "your good hour was at" line instead (and "you're in your good hour now" during it).</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sh"><span class="n">4</span><h2>How it works underneath</h2>
+      <p>No new vendor beyond Firebase, which is free for this. The engine server already knows every person's city zone and has the line written before they wake.</p></div>
+    <div class="flow">
+      <div class="st"><b>1. The phone registers</b><span>After "Allow", the app gets a push token from Firebase and saves it with the chosen time to a new <code>push_tokens</code> table (one row per phone, deleted with the account).</span></div>
+      <div class="st"><b>2. Every 15 minutes</b><span>A new <code>notify</code> function runs on the same schedule system as <code>nightly</code>. It finds people whose chosen time has just arrived in their city.</span></div>
+      <div class="st"><b>3. Picks the line</b><span>Reads today's reading: the <code>notification</code> line before the good hour, the "in your good hour now" line during it, the "was at" line after. Never sends twice a day.</span></div>
+      <div class="st"><b>4. Sends</b><span>Firebase (FCM HTTP v1) delivers to Android directly and to iPhone through Apple. Dead tokens are removed.</span></div>
+    </div>
+    <ul class="notes">
+      <li><b>Why the server, not a reminder set on the phone:</b> a phone alarm can only show what the app last downloaded. Someone who hasn't opened Sitara in three days would get a three-day-old line. The whole point of D7 and D30 retention is reaching people who didn't open it.</li>
+      <li><b>Opt-in rate (target above 60%)</b> becomes countable for the first time: people with a token divided by people with a profile, straight from the database.</li>
+      <li><b>Privacy:</b> a push token is a device identifier. Play's Data safety form and the privacy policy each need one line about it before this ships. Delete my data removes it with everything else.</li>
+      <li><b>You'll need to:</b> create a Firebase project in the Sitara Google account, add the Android and iPhone apps (two small config files), upload the APNs key the iPhone thread is making, and paste one server key into Supabase. I'll send click-by-click steps after your go.</li>
+    </ul>
+  </section>
+
+  <section>
+    <div class="sh"><span class="n">5</span><h2>Decisions for you</h2></div>
+    <div class="boxes">
+      <div class="box"><h3>One note at a time you pick <span class="rec">Recommended</span></h3>
+        <p>The alternative is a second mode, "just before my good hour", which lands at a different time each day. It fits "not a morning app" better, but it can fall at 6am or 9pm and it's a harder habit to form.</p>
+        <p><b>My call:</b> launch with one fixed time, default 7:00am. Add the good-hour reminder later if testers ask, since the plumbing is the same.</p></div>
+      <div class="box"><h3>After "Allow": a line, not a screen <span class="rec">Recommended</span></h3>
+        <p>Option c in section 1 confirms 7:00am with a "Change" link. The alternative opens the time sheet every time, which is one more tap between yes and done.</p>
+        <p>Most people keep defaults, so the line is enough.</p></div>
+      <div class="box"><h3>After the hour: no engine change needed</h3>
+        <p>Readings already carry the lines the home screen uses during and after the good hour, written and checked by the engine. The note reuses them, so it always tells the same story as the screen. Notes play Sitara's own soft bowl tone, chosen by Hitesh.</p></div>
+      <div class="box"><h3>Not in this build</h3>
+        <p>"A friend joined" pushes, and the good-hour reminder. Both reuse this plumbing and are about a day each later. No quiet iPhone "provisional" notes: they skip the ask but almost nobody sees them.</p></div>
+    </div>
+  </section>
+</div>
+
+</body></html>

@@ -1,0 +1,426 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Sitara daily reading mocks</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,400..600,0..100;1,9..144,400..500,0..100&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* Layout: a review sheet. Three phone screens shown at full scroll length, side by side,
+   with a fold line marking the first screen; notes for review below. */
+:root{
+  /* review sheet (themed) */
+  --bg:#EFEBE4; --fg:#26232F; --fg-soft:#5A5566; --rule:#D9D2C7; --card:#F8F5F0; --tag:#E4DDF2; --tag-fg:#4B3F86;
+  /* app tokens (from SitaraColors; the phone screen keeps one light look) */
+  --paper:#F6F2EC; --paperDeep:#EDE7DE; --ink:#1F1D2B; --inkSoft:#4A4658; --muted:#8A8597; --dusk:#7B6FAE; --bindu:#6F5FA8;
+  --display:"Fraunces", Georgia, "Times New Roman", serif;
+  --body:"Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#17161F; --fg:#ECE8F2; --fg-soft:#A9A3B8; --rule:#34313F; --card:#201E2A; --tag:#2E2946; --tag-fg:#C9C0F0; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#17161F; --fg:#ECE8F2; --fg-soft:#A9A3B8; --rule:#34313F; --card:#201E2A; --tag:#2E2946; --tag-fg:#C9C0F0; color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:15px;line-height:1.55;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:40px 64px}
+.wrap{max-width:1180px;margin:0 auto;display:flex;flex-direction:column;gap:40px}
+header.top{display:flex;flex-direction:column;gap:10px;max-width:760px}
+.eyebrow{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--fg-soft)}
+h1{font-family:var(--display);font-variation-settings:"SOFT" 100;font-weight:500;font-size:clamp(30px,4vw,42px);line-height:1.12;margin:0;text-wrap:balance}
+.lede{color:var(--fg-soft);margin:0;max-width:66ch}
+.sample{display:inline-block;background:var(--tag);color:var(--tag-fg);font-size:12.5px;padding:3px 10px;border-radius:99px;font-weight:500}
+
+.phones{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(360px,100%),1fr));gap:32px 28px;align-items:start;justify-items:center}
+.col{display:flex;flex-direction:column;gap:14px;width:min(360px,100%);min-width:0}
+.state{display:flex;flex-direction:column;gap:2px}
+.state b{font-family:var(--display);font-weight:500;font-size:20px;font-variation-settings:"SOFT" 100}
+.state span{color:var(--fg-soft);font-size:13.5px}
+
+/* phone */
+.phone{position:relative;width:100%;background:var(--paper);color:var(--ink);border-radius:34px;
+  box-shadow:0 0 0 7px #1d1b24,0 0 0 8px #3a3744,0 24px 50px -20px rgba(20,16,40,.45);overflow:hidden}
+.sb{display:flex;justify-content:space-between;align-items:center;padding:12px 24px 0;font-size:12.5px;font-weight:600;color:var(--ink)}
+.sb i{font-style:normal;letter-spacing:2px;font-size:10px}
+.scr{padding:18px 24px 26px;display:flex;flex-direction:column}
+.fold{position:absolute;left:0;right:0;top:740px;border-top:1.5px dashed rgba(123,111,174,.55);pointer-events:none}
+.fold span{position:absolute;right:10px;top:-11px;background:var(--paper);color:var(--dusk);font-size:10.5px;padding:2px 6px;border-radius:6px;letter-spacing:.04em}
+
+.dl{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:13px}
+.dl svg{width:18px;height:18px;stroke:var(--muted)}
+.who{margin-top:34px;color:var(--muted);font-size:14.5px;display:flex;gap:6px;align-items:center}
+.who svg{width:12px;height:12px;stroke:var(--muted)}
+.hl{font-family:var(--display);font-variation-settings:"SOFT" 50;font-weight:500;font-size:31px;line-height:1.16;letter-spacing:-.005em;margin:12px 0 0;text-wrap:balance}
+.t{color:var(--dusk)}
+.under{margin:16px 0 0;color:var(--inkSoft);font-size:15.5px;line-height:1.55}
+
+.hours{margin-top:34px;display:flex;flex-direction:column;gap:20px}
+.hr{display:grid;grid-template-columns:86px 1fr;gap:12px;align-items:baseline}
+.hr .lab{color:var(--muted);font-size:13px}
+.hr .tm{font-family:var(--display);font-size:24px;line-height:1.2;color:var(--dusk);font-weight:450}
+.hr .tm.plain{color:var(--ink)}
+.hr .what{color:var(--inkSoft);font-size:14px;margin-top:3px}
+.live{margin-top:8px;display:flex;align-items:center;gap:10px;font-size:12.5px;color:var(--muted)}
+.bar{flex:1;height:3px;border-radius:3px;background:var(--paperDeep);overflow:hidden}
+.bar i{display:block;height:100%;width:37%;background:var(--dusk)}
+.pulse{width:7px;height:7px;border-radius:50%;background:var(--dusk);box-shadow:0 0 0 0 rgba(123,111,174,.5);animation:p 2.4s ease-out infinite}
+@keyframes p{0%{box-shadow:0 0 0 0 rgba(123,111,174,.45)}80%,100%{box-shadow:0 0 0 9px rgba(123,111,174,0)}}
+@media (prefers-reduced-motion:reduce){.pulse{animation:none}}
+
+.sec{margin-top:44px}
+.sl{font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 14px}
+
+.parts{display:flex;flex-direction:column;gap:4px}
+.part{padding:10px 0;border-bottom:1px solid var(--paperDeep)}
+.part:last-child{border-bottom:0}
+.ph{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.pn{font-weight:600;font-size:14px;color:var(--ink)}
+.pr{font-size:12.5px;color:var(--muted)}
+.feel{font-family:var(--display);font-style:italic;font-size:19px;color:var(--ink);margin-top:2px;font-variation-settings:"SOFT" 100}
+.pl{color:var(--inkSoft);font-size:14.5px;margin-top:3px}
+.now{background:var(--paperDeep);margin:4px -12px;padding:12px 12px 14px;border-radius:14px;border-bottom:0}
+.nowtag{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--paper);background:var(--ink);padding:2px 7px;border-radius:5px;font-weight:600}
+details.past{padding:9px 0;border-bottom:1px solid var(--paperDeep);color:var(--muted)}
+details.past summary{list-style:none;cursor:pointer;display:flex;gap:8px;align-items:baseline;font-size:13.5px;flex-wrap:wrap}
+details.past summary::-webkit-details-marker{display:none}
+details.past summary .pn{color:var(--muted);font-weight:500}
+details.past summary .done{margin-left:auto;font-size:11.5px}
+details.past .pl{color:var(--muted);font-size:13.5px}
+details.past .t{color:#A49CC8}
+
+.areas{display:flex;flex-direction:column;gap:14px}
+.ar .an{font-weight:600;font-size:14.5px}
+.ar .aw{font-family:var(--display);font-style:italic;font-size:16px;color:var(--inkSoft);font-variation-settings:"SOFT" 100}
+.ar p{margin:2px 0 0;color:var(--inkSoft);font-size:14.5px}
+
+.rem{margin-top:44px;padding-top:22px;border-top:1px solid var(--paperDeep)}
+.rem h3{font-family:var(--display);font-weight:450;font-size:21px;margin:0 0 12px;font-variation-settings:"SOFT" 100}
+.rc{border:1px solid var(--paperDeep);border-radius:18px;padding:16px 18px}
+.rc h4{font-family:var(--display);font-weight:500;font-size:19px;margin:0}
+.rc p{margin:6px 0 0;color:var(--inkSoft);font-size:14.5px}
+.rc small{display:block;margin-top:8px;color:var(--muted);font-size:12.5px;line-height:1.5}
+.ex{text-decoration:underline dotted;text-underline-offset:3px;text-decoration-color:var(--muted)}
+
+details.why{margin-top:10px;border-top:1px solid var(--paperDeep);padding-top:16px}
+details.why summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;font-family:var(--display);font-size:21px;font-weight:450;font-variation-settings:"SOFT" 100}
+details.why summary::-webkit-details-marker{display:none}
+details.why summary svg{width:14px;height:14px;stroke:var(--muted);transition:transform .2s}
+details.why[open] summary svg{transform:rotate(180deg)}
+.wl{display:flex;flex-direction:column;gap:12px;margin-top:14px}
+.wl div{font-size:13.5px;color:var(--inkSoft)}
+.wl em{font-style:normal;display:inline-block;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);border:1px solid var(--paperDeep);border-radius:5px;padding:0 5px;margin-right:6px}
+.foot{margin-top:40px;display:flex;justify-content:center}
+.wm{font-family:var(--display);font-variation-settings:"SOFT" 100;font-weight:500;font-size:18px;color:var(--muted);letter-spacing:.01em}
+.wm .i{position:relative;display:inline-block}
+.wm .i b{position:absolute;left:50%;top:.12em;width:.2em;height:.2em;z-index:1;margin-left:-.1em;border-radius:50%;background:var(--bindu)}
+
+.notes{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:7px;font-size:13.5px;color:var(--fg-soft)}
+.notes li{padding-left:16px;position:relative}
+.notes li::before{content:"";position:absolute;left:2px;top:.62em;width:5px;height:5px;border-radius:50%;background:var(--dusk)}
+
+/* review notes */
+.review{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr));gap:24px}
+.box{background:var(--card);border:1px solid var(--rule);border-radius:16px;padding:22px 24px;min-width:0}
+.box h2{font-family:var(--display);font-weight:500;font-size:21px;margin:0 0 12px;font-variation-settings:"SOFT" 100}
+.box ol,.box ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px;color:var(--fg-soft);font-size:14px}
+.box li b{color:var(--fg);font-weight:600}
+.box p{margin:0 0 10px;color:var(--fg-soft);font-size:14px}
+.box p:last-child{margin-bottom:0}
+.wide{grid-column:1/-1}
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <div class="eyebrow">Sitara · daily reading · proposal, not built</div>
+    <h1>The same day, opened at three different times</h1>
+    <p class="lede">One person, one day, read before the good hour, during it, and in the evening after it. Each screen is shown at full scroll length. The dashed line is where a typical phone's first screen ends, so everything above it is what someone who only skims gets.</p>
+    <div><span class="sample">Sample data: Asha · Pune · Wednesday 2 December · written by hand, not engine output</span></div>
+  </header>
+
+  <section class="phones" aria-label="Phone mockups">
+
+    <!-- ============ A: BEFORE ============ -->
+    <div class="col">
+      <div class="state"><b>Before the hour</b><span>Opened at 8:40am</span></div>
+      <div class="phone">
+        <div class="fold"><span>end of first screen</span></div>
+        <div class="sb"><span>8:40</span><i>●●● ▮</i></div>
+        <div class="scr">
+          <div class="dl"><span>Wednesday, 2 December · Pune time</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></div>
+          <div class="who">Asha <svg viewBox="0 0 12 12" fill="none" stroke-width="1.6"><path d="M3 4.5l3 3 3-3"/></svg></div>
+          <p class="hl">A slow morning, with a kinder hour at <span class="t">3:47pm</span>.</p>
+          <p class="under">Today leans towards the people around you. Conversations go further than tasks.</p>
+
+          <div class="hours">
+            <div class="hr"><div class="lab">Good hour</div><div><div class="tm">3:47 to 4:36pm</div><div class="what">Good for asking, explaining or making up.</div></div></div>
+            <div class="hr"><div class="lab">Leave empty</div><div><div class="tm plain">12:21 to 1:44pm</div><div class="what">Not for new starts or signing up to anything.</div></div></div>
+          </div>
+
+          <div class="sec">
+            <p class="sl">The day in parts</p>
+            <div class="parts">
+              <div class="part now">
+                <div class="ph"><span class="nowtag">Now</span><span class="pn">Morning</span><span class="pr">until 12pm</span></div>
+                <div class="feel">Slow to get going</div>
+                <div class="pl">Stick to what's already on your list. It picks up after lunch.</div>
+              </div>
+              <div class="part">
+                <div class="ph"><span class="pn">Afternoon</span><span class="pr">12 to 5pm</span></div>
+                <div class="feel">Patchy, then clear</div>
+                <div class="pl">A stuck stretch over lunch, then the clearest part of the day from <span class="t">3:47pm</span>.</div>
+              </div>
+              <div class="part">
+                <div class="ph"><span class="pn">Evening</span><span class="pr">5 to 10pm</span></div>
+                <div class="feel">Warm and easy</div>
+                <div class="pl">Good for long talks and slow dinners. Leave decisions for another day.</div>
+              </div>
+              <div class="part">
+                <div class="ph"><span class="pn">Night</span><span class="pr">after 10pm</span></div>
+                <div class="feel">Unsettled</div>
+                <div class="pl">The sky shifts at <span class="t">10:40pm</span>. If sleep comes late, it isn't you.</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="sec">
+            <p class="sl">What moved today</p>
+            <div class="areas">
+              <div class="ar"><span class="an">People</span> · <span class="aw">warm</span><p>The easiest part of today. Time with people you're close to comes without effort.</p></div>
+              <div class="ar"><span class="an">Work</span> · <span class="aw">slow start</span><p>Finish rather than start this morning. Anything that needs a reply goes better later.</p></div>
+              <div class="ar"><span class="an">How you feel</span> · <span class="aw">low till lunch</span><p>Energy comes back after noon. Don't judge the day by its first hours.</p></div>
+            </div>
+          </div>
+
+          <div class="rem">
+            <h3>A small thing for today</h3>
+            <div class="rc">
+              <h4>Share something sweet</h4>
+              <p>Even fruit or a biscuit with tea. Give it to someone at home or at work.</p>
+              <small>The <span class="ex">Moon</span> sets the tone of your day today, and it is fond of small gifts of food.</small>
+            </div>
+          </div>
+
+          <details class="why">
+            <summary>Why this reading? <svg viewBox="0 0 12 12" fill="none" stroke-width="1.6"><path d="M3 4.5l3 3 3-3"/></svg></summary>
+            <div class="wl">
+              <div><em>Line under</em>Today's <span class="ex">Moon</span> sits in the part of your chart about partners and the people you deal with.</div>
+              <div><em>Morning</em>Until noon the Moon is at a weak angle to your birth Moon, which slows the start.</div>
+              <div><em>Good hour</em>At 3:47pm the sign rising in the east is a friendly one for your Moon sign. It stays up until 4:36pm.</div>
+              <div><em>Leave empty</em>12:21 to 1:44pm is <span class="ex">Rahu</span> kaal in Pune today, a daily stretch kept free of new starts.</div>
+              <div><em>Night</em>The Moon moves into its next sign at 10:40pm.</div>
+            </div>
+          </details>
+          <div class="foot"><span class="wm">s<span class="i">ı<b></b></span>tara</span></div>
+        </div>
+      </div>
+      <ul class="notes">
+        <li>Headline is the forecast plus one exact time. The line under says what the day is about.</li>
+        <li>All four parts show, because none has passed. Night appears only because something happens at 10:40pm.</li>
+        <li>Areas: one positive first, at most three. No "Go easy on" header.</li>
+      </ul>
+    </div>
+
+    <!-- ============ B: DURING ============ -->
+    <div class="col">
+      <div class="state"><b>During the hour</b><span>Opened at 4:05pm</span></div>
+      <div class="phone">
+        <div class="fold"><span>end of first screen</span></div>
+        <div class="sb"><span>16:05</span><i>●●● ▮</i></div>
+        <div class="scr">
+          <div class="dl"><span>Wednesday, 2 December · Pune time</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></div>
+          <div class="who">Asha <svg viewBox="0 0 12 12" fill="none" stroke-width="1.6"><path d="M3 4.5l3 3 3-3"/></svg></div>
+          <p class="hl">The clearest part of your day is now, until <span class="t">4:36pm</span>.</p>
+          <p class="under">Today leans towards the people around you. Talking things through goes further than pushing tasks.</p>
+
+          <div class="hours">
+            <div class="hr"><div class="lab">Good hour</div><div>
+              <div class="tm">3:47 to 4:36pm</div>
+              <div class="live"><span class="pulse"></span><span class="bar"><i></i></span><span>31 min left</span></div>
+              <div class="what">Good for asking, explaining or making up.</div></div></div>
+          </div>
+
+          <div class="sec">
+            <p class="sl">The day in parts</p>
+            <div class="parts">
+              <details class="past"><summary><span class="pn">Morning</span><span>Slow to get going</span><span class="done">done</span></summary>
+                <div class="pl">Stick to what's already on your list. It picks up after lunch.</div></details>
+              <div class="part now">
+                <div class="ph"><span class="nowtag">Now</span><span class="pn">Afternoon</span><span class="pr">12 to 5pm</span></div>
+                <div class="feel">Clear now</div>
+                <div class="pl">The stuck stretch over lunch is behind you, and the rest of the afternoon stays open.</div>
+              </div>
+              <div class="part">
+                <div class="ph"><span class="pn">Evening</span><span class="pr">5 to 10pm</span></div>
+                <div class="feel">Warm and easy</div>
+                <div class="pl">Good for long talks and slow dinners. Leave decisions for another day.</div>
+              </div>
+              <div class="part">
+                <div class="ph"><span class="pn">Night</span><span class="pr">after 10pm</span></div>
+                <div class="feel">Unsettled</div>
+                <div class="pl">The sky shifts at <span class="t">10:40pm</span>. If sleep comes late, it isn't you.</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="sec">
+            <p class="sl">What moved today</p>
+            <div class="areas">
+              <div class="ar"><span class="an">People</span> · <span class="aw">warm</span><p>Good hours for being with people, from now into the evening.</p></div>
+              <div class="ar"><span class="an">Work</span> · <span class="aw">picking up</span><p>Anything waiting on a reply goes better before <span class="t">4:36pm</span>.</p></div>
+              <div class="ar"><span class="an">How you feel</span> · <span class="aw">back up</span><p>The low morning has lifted.</p></div>
+            </div>
+          </div>
+
+          <div class="rem">
+            <h3>A small thing for today</h3>
+            <div class="rc">
+              <h4>Share something sweet</h4>
+              <p>Even fruit or a biscuit with tea. Give it to someone at home or at work.</p>
+              <small>The <span class="ex">Moon</span> sets the tone of your day today, and it is fond of small gifts of food.</small>
+            </div>
+          </div>
+
+          <details class="why">
+            <summary>Why this reading? <svg viewBox="0 0 12 12" fill="none" stroke-width="1.6"><path d="M3 4.5l3 3 3-3"/></svg></summary>
+            <div class="wl">
+              <div><em>Line under</em>Today's <span class="ex">Moon</span> sits in the part of your chart about partners and the people you deal with.</div>
+              <div><em>Good hour</em>Since 3:47pm the sign rising in the east is a friendly one for your Moon sign. It stays up until 4:36pm.</div>
+              <div><em>Afternoon</em>12:21 to 1:44pm was <span class="ex">Rahu</span> kaal, the stuck stretch over lunch.</div>
+              <div><em>Night</em>The Moon moves into its next sign at 10:40pm.</div>
+            </div>
+          </details>
+          <div class="foot"><span class="wm">s<span class="i">ı<b></b></span>tara</span></div>
+        </div>
+      </div>
+      <ul class="notes">
+        <li>The headline is about now. The hour shows how much is left.</li>
+        <li>"Leave empty" is gone from the top because it's over. It lives on inside the Afternoon line.</li>
+        <li>Morning folds to one dimmed line. Tap to reopen it.</li>
+      </ul>
+    </div>
+
+    <!-- ============ C: EVENING ============ -->
+    <div class="col">
+      <div class="state"><b>Evening, after the hour</b><span>Opened at 7:50pm</span></div>
+      <div class="phone">
+        <div class="fold"><span>end of first screen</span></div>
+        <div class="sb"><span>19:50</span><i>●●● ▮</i></div>
+        <div class="scr">
+          <div class="dl"><span>Wednesday, 2 December · Pune time</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></div>
+          <div class="who">Asha <svg viewBox="0 0 12 12" fill="none" stroke-width="1.6"><path d="M3 4.5l3 3 3-3"/></svg></div>
+          <p class="hl">A warm, easy evening, steady until <span class="t">10:40pm</span>.</p>
+          <p class="under">The day still leans towards the people around you, and tonight is the best of it.</p>
+
+          <div class="hours">
+            <div class="hr"><div class="lab">Tomorrow's hour</div><div><div class="tm">11:02 to 11:51am</div><div class="what">Good for paperwork and anything with numbers.</div></div></div>
+          </div>
+
+          <div class="sec">
+            <p class="sl">The day in parts</p>
+            <div class="parts">
+              <details class="past"><summary><span class="pn">Morning</span><span>Slow to get going</span><span class="done">done</span></summary>
+                <div class="pl">Stick to what's already on your list. It picks up after lunch.</div></details>
+              <details class="past"><summary><span class="pn">Afternoon</span><span>Patchy, then clear</span><span class="done">done</span></summary>
+                <div class="pl">Your good hour was <span class="t">3:47 to 4:36pm</span>.</div></details>
+              <div class="part now">
+                <div class="ph"><span class="nowtag">Now</span><span class="pn">Evening</span><span class="pr">5 to 10pm</span></div>
+                <div class="feel">Warm and easy</div>
+                <div class="pl">Good for long talks. Decisions can wait for tomorrow's hour.</div>
+              </div>
+              <div class="part">
+                <div class="ph"><span class="pn">Night</span><span class="pr">after 10pm</span></div>
+                <div class="feel">Unsettled</div>
+                <div class="pl">The sky shifts at <span class="t">10:40pm</span>. If sleep comes late, it isn't you.</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="sec">
+            <p class="sl">What moved today</p>
+            <div class="areas">
+              <div class="ar"><span class="an">People</span> · <span class="aw">warmest now</span><p>If someone has been on your mind, tonight is a good time to reach out.</p></div>
+              <div class="ar"><span class="an">How you feel</span> · <span class="aw">settling</span><p>Wind down a little earlier than usual. Tomorrow starts brighter.</p></div>
+            </div>
+          </div>
+
+          <div class="rem">
+            <h3>A small thing for today</h3>
+            <div class="rc">
+              <h4>Share something sweet</h4>
+              <p>Even fruit or a biscuit with tea. Give it to someone at home or at work.</p>
+              <small>The <span class="ex">Moon</span> sets the tone of your day today, and it is fond of small gifts of food.</small>
+            </div>
+          </div>
+
+          <details class="why">
+            <summary>Why this reading? <svg viewBox="0 0 12 12" fill="none" stroke-width="1.6"><path d="M3 4.5l3 3 3-3"/></svg></summary>
+            <div class="wl">
+              <div><em>Line under</em>Today's <span class="ex">Moon</span> sits in the part of your chart about partners and the people you deal with.</div>
+              <div><em>Headline</em>The Moon leaves that part of your chart at 10:40pm, so the evening holds until then.</div>
+              <div><em>Tomorrow</em>At 11:02am the rising sign is a friendly one for your Moon sign, and it's linked to your money area.</div>
+            </div>
+          </details>
+          <div class="foot"><span class="wm">s<span class="i">ı<b></b></span>tara</span></div>
+        </div>
+      </div>
+      <ul class="notes">
+        <li>No past hour in the headline. The top block gives tomorrow's hour instead.</li>
+        <li>Today's good hour still exists, dimmed, inside the folded Afternoon.</li>
+        <li>Work drops out of the areas because there's nothing left to say about it today.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="review">
+    <div class="box">
+      <h2>What changed from v0.4.0</h2>
+      <ol>
+        <li><b>The headline knows the time.</b> Before, during and after the hour each get their own headline. A past hour never leads.</li>
+        <li><b>A line on what the day is about.</b> The engine's main theme (here the Moon in the partners part of the chart) moves from the bottom of "Why this" to right under the headline.</li>
+        <li><b>The day in four parts.</b> Now is open and shaded, past parts fold to one dimmed line, future parts show in full.</li>
+        <li><b>"What moved today"</b> replaces "Go easy on": at most three areas, a positive one first, People included.</li>
+        <li><b>One remedy, open.</b> Its heading no longer assumes the day is heavy.</li>
+        <li><b>"Why this" stays collapsed</b>, and each line is tagged with the part of the reading it explains.</li>
+      </ol>
+    </div>
+    <div class="box">
+      <h2>Cut</h2>
+      <ul>
+        <li>"Times in London" under every block. It's in the date line once, as "Pune time".</li>
+        <li>The repeated "Tomorrow starts lighter".</li>
+        <li>"Your kinder hour. Keep it for the thing that matters most." The hour always says what it suits.</li>
+        <li>A line under the headline that repeats the best hour.</li>
+        <li>The "Earlier" label.</li>
+        <li>"Works best with your chart". Why this names what made it the hour.</li>
+        <li>Coming soon, off the reading entirely.</li>
+        <li>Any line that points at a time already gone.</li>
+      </ul>
+    </div>
+    <div class="box">
+      <h2>Rules the engine must follow</h2>
+      <ol>
+        <li>No sentence appears twice on one screen.</li>
+        <li>Every section agrees with the headline. If the headline says the evening is easy, nothing below calls it heavy.</li>
+        <li>A past time only appears dimmed, inside a folded part.</li>
+        <li>Night shows only when something real happens after 10pm.</li>
+        <li>Areas: two or three that moved, a positive one first whenever the engine has one.</li>
+        <li>Lines rewrite by time of day. The Work line at 8:40am and at 4:05pm aren't the same sentence.</li>
+      </ol>
+    </div>
+    <div class="box">
+      <h2>Parked until the real engine exists</h2>
+      <p><b>"Ask about: Love · Family · Travel · Study".</b> Good for depth, and the taps tell us what to sell later. It needs real answers, so faking it now would break honest hope.</p>
+      <p><b>"Anything on tomorrow?"</b> An optional evening question that tomorrow's reading answers. It's our strongest retention idea and first in line once the engine is real.</p>
+    </div>
+    <div class="box wide">
+      <h2>Where this could still go wrong</h2>
+      <p><b>The mocks look good because a person wrote them.</b> Most of what felt flat in v0.4.0 was template text. The layout fixes staleness and repetition. Whether the "what the day is about" line feels personal depends entirely on the rules layer and the writer, which aren't built yet.</p>
+      <p><b>Not every day has a theme.</b> Some days the engine will find nothing strong. The fallback is to say the day is ordinary and lean on the parts and the hour. That's honest, but those days will feel thinner, and that's the right trade.</p>
+      <p><b>Length.</b> This is longer than v0.4.0. Above the fold it's the same size or smaller. The extra length is all below the fold, and folding past parts keeps the evening read short.</p>
+    </div>
+  </section>
+</div>
+
+</body></html>

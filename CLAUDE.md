@@ -38,7 +38,8 @@ disagree, the log wins; fix the PRD.
 | `tools/api-eval/` | Accuracy kit: 53 test charts, Swiss Ephemeris baseline, compare script |
 | `tools/make_cities.py` | Builds `app/assets/content/cities.tsv` from GeoNames |
 | `tools/make_readings.py` | Templated stand-in for the rules layer plus LLM, used only to make mocks |
-| `design/` | Logo sources (Bindu on paper), mockups and usage notes |
+| `design/` | Logo sources, brand kit (`design/brand/`), every approved mockup with PNG renders, screenshots; index in `design/README.md` |
+| `store/` | Google Play (`store/play/`) and App Store (`store/appstore/`) listing text, images and the reasons |
 | `app/` | The Flutter app |
 | `supabase/` | SQL for the Supabase project (run in the SQL Editor) |
 
