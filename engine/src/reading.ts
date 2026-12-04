@@ -233,8 +233,8 @@ export function renderReading(b: DayBrief, firstName: string, prev: any | null, 
   const ten = `${b.date}T22:00:00${b.off}`;
   if (b.night_event) {
     parts.push({
-      id: "night", name: "Night", range: "after 10pm", start: ten, end: b.next_sunrise, feel: "Unsettled",
-      line: `The sky shifts at ${clock(b.night_event)}. If sleep comes late, it isn't you.`,
+      id: "night", name: "Night", range: "after 10pm", start: ten, end: b.next_sunrise, feel: "A turning point",
+      line: `The Moon moves into a new sign at ${clock(b.night_event)}, so tomorrow may feel different.`,
     });
   }
 
@@ -288,7 +288,7 @@ export function renderReading(b: DayBrief, firstName: string, prev: any | null, 
   if (rk) {
     whyTagged.push({ tag: "Leave empty", text: `${clock(rk.start)} to ${clock(rk.end)} is Rahu kaal in ${b.city} today, a daily stretch kept free of new starts.` });
   }
-  if (b.night_event) whyTagged.push({ tag: "Night", text: `The Moon moves on at ${clock(b.night_event)}.` });
+  if (b.night_event) whyTagged.push({ tag: "Night", text: `The Moon moves into a new sign at ${clock(b.night_event)}.` });
 
   const why = [{
     reason_id: "moon", title: `Your Moon sign is ${b.natal_moon}`,

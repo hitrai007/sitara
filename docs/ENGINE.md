@@ -538,8 +538,10 @@ guesses and are expected to change with real use.
    "steady, careful work", Moon "family and things close to home". We never invent a task from the
    person's life.
 9. **Leave empty.** Rahu Kaal, shown only if it starts after 07:30 and does not overlap the hour.
-10. **Night.** If the Moon changes sign or nakshatra between 22:00 and the next sunrise, the reading
-    gets a Night part ("If sleep comes late, it isn't you").
+10. **Night.** If the Moon changes sign between 22:00 and the next sunrise (about 1 night in 7), the
+    reading gets a Night part: "A turning point. The Moon moves into a new sign at 1:12am, so
+    tomorrow may feel different." Until 4 Dec 2026 it also fired on nakshatra changes (43 percent of
+    days) and said "Unsettled"; Hitesh approved the quieter version after the backtest.
 11. **The day in parts.** Morning, afternoon and evening are each banded from three samples.
 12. **Remedies.** The Moon on a weaker day (average below +1), otherwise the first natural ruler of
     the headline area; plus the ruler of today's Moon nakshatra. One remedy per planet from
@@ -592,7 +594,8 @@ computing 500 users' days takes about one second).
    picked by the day's theme).
    Proposal, not built.
 3. The Night part appears on 43 percent of days and always says "Unsettled". Proposal: show it only
-   when the Moon changes sign overnight, or give it neutral wording. Proposal, not built.
+   when the Moon changes sign overnight, or give it neutral wording. Approved and built 4 Dec 2026:
+   sign changes only, neutral wording (5 of the 35 mock days now have a Night part).
 
 **Planned for rules v1.1** (proposals; each changes what users read, so each needs Hitesh's OK):
 memory of what was said on earlier days with the same Moon nakshatra, so a repeat refers to the

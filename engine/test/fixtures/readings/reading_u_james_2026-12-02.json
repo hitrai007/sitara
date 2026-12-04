@@ -153,15 +153,6 @@
     "end": "2026-12-02T22:00:00+00:00",
     "feel": "Even",
     "line": "A quiet evening. Nothing needs pushing."
-   },
-   {
-    "id": "night",
-    "name": "Night",
-    "range": "after 10pm",
-    "start": "2026-12-02T22:00:00+00:00",
-    "end": "2026-12-03T07:48:13+00:00",
-    "feel": "Unsettled",
-    "line": "The sky shifts at 3:53am. If sleep comes late, it isn't you."
    }
   ],
   "areas_now": [
@@ -215,10 +206,6 @@
    {
     "tag": "Leave empty",
     "text": "11:49am to 12:50pm is Rahu kaal in London today, a daily stretch kept free of new starts."
-   },
-   {
-    "tag": "Night",
-    "text": "The Moon moves on at 3:53am."
    }
   ]
  },
@@ -349,15 +336,6 @@
     "end": "2026-12-02T22:00:00+00:00",
     "feel": "Even",
     "line": "A quiet evening. Nothing needs pushing."
-   },
-   {
-    "id": "night",
-    "name": "Night",
-    "range": "after 10pm",
-    "start": "2026-12-02T22:00:00+00:00",
-    "end": "2026-12-03T07:48:13+00:00",
-    "feel": "Unsettled",
-    "line": "The sky shifts at 3:53am. If sleep comes late, it isn't {name}."
    }
   ],
   "areas_now": [
@@ -411,10 +389,6 @@
    {
     "tag": "Leave empty",
     "text": "11:49am to 12:50pm is Rahu kaal in London today, a daily stretch kept free of new starts."
-   },
-   {
-    "tag": "Night",
-    "text": "The Moon moves on at 3:53am."
    }
   ]
  }

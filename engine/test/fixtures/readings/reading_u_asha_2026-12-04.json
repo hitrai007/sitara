@@ -141,8 +141,8 @@
     "range": "after 10pm",
     "start": "2026-12-04T22:00:00+05:30",
     "end": "2026-12-05T06:29:02+05:30",
-    "feel": "Unsettled",
-    "line": "The sky shifts at 11:02pm. If sleep comes late, it isn't you."
+    "feel": "A turning point",
+    "line": "The Moon moves into a new sign at 11:02pm, so tomorrow may feel different."
    }
   ],
   "areas_now": [
@@ -178,7 +178,7 @@
    },
    {
     "tag": "Night",
-    "text": "The Moon moves on at 11:02pm."
+    "text": "The Moon moves into a new sign at 11:02pm."
    }
   ]
  },
@@ -304,8 +304,8 @@
     "range": "after 10pm",
     "start": "2026-12-04T22:00:00+05:30",
     "end": "2026-12-05T06:29:02+05:30",
-    "feel": "Unsettled",
-    "line": "The sky shifts at 11:02pm. If sleep comes late, it isn't {name}."
+    "feel": "A turning point",
+    "line": "The Moon moves into a new sign at 11:02pm, so tomorrow may feel different."
    }
   ],
   "areas_now": [
@@ -341,7 +341,7 @@
    },
    {
     "tag": "Night",
-    "text": "The Moon moves on at 11:02pm."
+    "text": "The Moon moves into a new sign at 11:02pm."
    }
   ]
  }

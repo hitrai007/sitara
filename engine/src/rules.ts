@@ -222,14 +222,13 @@ export function scoreDay(natal: any, daily: any, prev: PrevDay | null = null): D
   const avoid = rk && T(rk.start) >= send &&
       !(hourStart && overlaps(T(rk.start), T(rk.end), T(hourStart), T(hourEnd!))) ? rk : null;
 
-  // Something real after 10pm: the Moon changing sign or nakshatra before the next sunrise.
+  // Night part: only when the Moon changes sign between 22:00 and the next sunrise (about 1 night in
+  // 7). Nakshatra changes alone happen on over 40% of nights and are too small to mention (agreed
+  // with Hitesh 4 Dec 2026).
   const ten = at("22:00:00");
   const nextSr: string = daily.sun.next_sunrise ?? at("23:59:00");
-  let nightEvent: string | null = null;
-  for (const key of ["moon_sign_changes_at", "moon_nakshatra_ends"]) {
-    const v = p[key];
-    if (v && T(ten) <= T(v) && T(v) < T(nextSr) && (nightEvent === null || T(v) < T(nightEvent))) nightEvent = v;
-  }
+  const sc: string | null = p.moon_sign_changes_at;
+  const nightEvent: string | null = sc && T(ten) <= T(sc) && T(sc) < T(nextSr) ? sc : null;
 
   // The day in parts (morning, afternoon, evening), each banded on three samples.
   const vAt = (t: number) => segs.find((s) => T(s.start) <= t && t < T(s.end))?.v ?? (t >= T(dayEnd) ? segs[segs.length - 1].v : segs[0].v);
