@@ -55,3 +55,25 @@ test("a valid rewrite is used; a broken one is retried, then the template is use
   assert.equal(fb.meta.fallback, true);
   assert.equal(fb.reading.home.headline, template.home.headline);
 });
+
+test("round 2 bans: whole phrases only, streak words and orders only in headline, line under and push", () => {
+  const e = (field: "headline" | "under" | "notification" | "after", text: string) => {
+    const out = structuredClone(draft);
+    out[field] = text;
+    return validate(out, draft).filter((x) => x.startsWith(field + ":")).join(" | ");
+  };
+  // Single words from the phrase list are fine.
+  assert.equal(e("under", "A good hour for asking for what you need."), "");
+  assert.ok(e("under", "A good day to ask, settle or plan.").includes("ask, settle or plan"));
+  assert.ok(e("under", "A good hour for clearing the air.").includes("clearing the air"));
+  assert.equal(e("under", "A good hour for clearing the air, if anything needs it."), "");
+  assert.ok(e("under", "Your kinder hour comes later.").includes("kinder hour"));
+  // Streak words: only checked in the headline, the line under and the push.
+  assert.ok(e("headline", "Another slow day, " + draft.headline).includes("another"));
+  assert.equal(e("after", draft.after.replace(/\.$/, ", a still evening.")), "");
+  // Orders may not open the line under or the push.
+  assert.ok(e("under", "Use that hour for calls.").includes("order"));
+  assert.ok(e("notification", "Keep it light today.").includes("order"));
+  // Push max 90 characters.
+  assert.ok(e("notification", "A steady day. " + "x".repeat(80)).includes("max 90"));
+});

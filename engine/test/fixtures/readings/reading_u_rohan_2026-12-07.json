@@ -9,22 +9,29 @@
  "start_flag": "maintain",
  "headline_area": "health",
  "hard": true,
- "notification": "A heavy start. If you can, keep the harder thing for 3:10pm.",
+ "notification": "A heavy start. It should feel easier from 3:10pm.",
+ "lines_used": [
+  "and it passes",
+  "A smooth afternoon, fine for routine work.",
+  "A plain evening, good for winding down.",
+  "The clearest part of your day is now, until {t}.",
+  "Energy is lower than usual. Small breaks help."
+ ],
  "home": {
-  "headline": "A heavy start, and it isn't you. It should feel lighter from 3:10pm.",
-  "summary": "If something has been sitting with you, 3:10pm is a kinder hour for it.",
+  "headline": "A heavy start, and it passes. It should feel lighter from 3:10pm.",
+  "summary": "3:10pm suits speaking up for yourself, if you feel up to it.",
   "chapters": [
    {
     "label": "Until 3:10pm",
-    "text": "Go slow. Finish things rather than start new ones."
+    "text": "A slower stretch, better for finishing than starting."
    },
    {
     "label": "3:10 to 3:50pm",
-    "text": "Your kinder hour. Keep it for the thing that matters most."
+    "text": "Your easiest hour, if anything needs it."
    },
    {
     "label": "After that",
-    "text": "Keep it light."
+    "text": "A light pace suits it."
    }
   ],
   "areas": [
@@ -102,10 +109,10 @@
   },
   "theme": "Today leans towards the people around you. Conversations go further than tasks.",
   "headlines": {
-   "before": "A heavy start, and it isn't you. It should feel lighter from 3:10pm.",
+   "before": "A heavy start, and it passes. It should feel lighter from 3:10pm.",
    "during": "The clearest part of your day is now, until 3:50pm.",
    "after": "A quiet evening.",
-   "after_day": "An even afternoon. Nothing needs pushing."
+   "after_day": "An even afternoon, with nothing pressing."
   },
   "unders": {
    "before": "Today leans towards the people around you. Conversations go further than tasks.",
@@ -122,7 +129,7 @@
     "start": "2026-12-07T07:53:18+00:00",
     "end": "2026-12-07T12:00:00+00:00",
     "feel": "Slow to get going",
-    "line": "A stuck stretch from 8:52am to 9:52am. Otherwise, stick to what's already on your list. It picks up later."
+    "line": "A stuck stretch from 8:52am to 9:52am. Otherwise, better for what's already on your list. It picks up later."
    },
    {
     "id": "afternoon",
@@ -131,7 +138,7 @@
     "start": "2026-12-07T12:00:00+00:00",
     "end": "2026-12-07T17:00:00+00:00",
     "feel": "Even",
-    "line": "The clearest part of the day from 3:10pm. Even and workable."
+    "line": "The clearest part of the day from 3:10pm. A smooth afternoon, fine for routine work."
    },
    {
     "id": "evening",
@@ -140,7 +147,7 @@
     "start": "2026-12-07T17:00:00+00:00",
     "end": "2026-12-07T22:00:00+00:00",
     "feel": "Even",
-    "line": "A quiet evening. Nothing needs pushing."
+    "line": "A plain evening, good for winding down."
    }
   ],
   "areas_now": [
@@ -148,7 +155,7 @@
     "area": "feel",
     "name": "How you feel",
     "word": "low",
-    "text": "Energy is lower than usual. Don't judge the day by its first hours.",
+    "text": "Energy is lower than usual. Small breaks help.",
     "lean": false
    }
   ],
@@ -181,20 +188,20 @@
   ]
  },
  "home_third": {
-  "headline": "A heavy start, and it isn't {name}. It should feel lighter from 3:10pm.",
-  "summary": "If something has been sitting with {name}, 3:10pm is a kinder hour for it.",
+  "headline": "A heavy start, and it passes. It should feel lighter from 3:10pm.",
+  "summary": "3:10pm suits speaking up for yourself, if {name} feels up to it.",
   "chapters": [
    {
     "label": "Until 3:10pm",
-    "text": "Go slow. Finish things rather than start new ones."
+    "text": "A slower stretch, better for finishing than starting."
    },
    {
     "label": "3:10 to 3:50pm",
-    "text": "{name}'s kinder hour. Keep it for the thing that matters most."
+    "text": "{name}'s easiest hour, if anything needs it."
    },
    {
     "label": "After that",
-    "text": "Keep it light."
+    "text": "A light pace suits it."
    }
   ],
   "areas": [
@@ -256,10 +263,10 @@
   },
   "theme": "Today leans towards the people around them. Conversations go further than tasks.",
   "headlines": {
-   "before": "A heavy start, and it isn't {name}. It should feel lighter from 3:10pm.",
+   "before": "A heavy start, and it passes. It should feel lighter from 3:10pm.",
    "during": "The clearest part of {name}'s day is now, until 3:50pm.",
    "after": "A quiet evening.",
-   "after_day": "An even afternoon. Nothing needs pushing."
+   "after_day": "An even afternoon, with nothing pressing."
   },
   "unders": {
    "before": "Today leans towards the people around them. Conversations go further than tasks.",
@@ -276,7 +283,7 @@
     "start": "2026-12-07T07:53:18+00:00",
     "end": "2026-12-07T12:00:00+00:00",
     "feel": "Slow to get going",
-    "line": "A stuck stretch from 8:52am to 9:52am. Otherwise, stick to what's already on your list. It picks up later."
+    "line": "A stuck stretch from 8:52am to 9:52am. Otherwise, better for what's already on your list. It picks up later."
    },
    {
     "id": "afternoon",
@@ -285,7 +292,7 @@
     "start": "2026-12-07T12:00:00+00:00",
     "end": "2026-12-07T17:00:00+00:00",
     "feel": "Even",
-    "line": "The clearest part of the day from 3:10pm. Even and workable."
+    "line": "The clearest part of the day from 3:10pm. A smooth afternoon, fine for routine work."
    },
    {
     "id": "evening",
@@ -294,7 +301,7 @@
     "start": "2026-12-07T17:00:00+00:00",
     "end": "2026-12-07T22:00:00+00:00",
     "feel": "Even",
-    "line": "A quiet evening. Nothing needs pushing."
+    "line": "A plain evening, good for winding down."
    }
   ],
   "areas_now": [
@@ -302,7 +309,7 @@
     "area": "feel",
     "name": "How you feel",
     "word": "low",
-    "text": "Energy is lower than usual. Don't judge the day by its first hours.",
+    "text": "Energy is lower than usual. Small breaks help.",
     "lean": false
    }
   ],

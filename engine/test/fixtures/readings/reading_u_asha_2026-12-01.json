@@ -9,22 +9,30 @@
  "start_flag": "maintain",
  "headline_area": "love",
  "hard": true,
- "notification": "A slower start. If you can, keep the harder thing for 4:53pm.",
+ "notification": "A slow start. It should feel easier from 4:53pm.",
+ "lines_used": [
+  "and it passes",
+  "Energy is up today. A good day to get moving.",
+  "Things you've started move more easily today.",
+  "Right now is the clearest it gets today, until {t}.",
+  "More energy than usual, which suits something active.",
+  "A good day for work that's already in motion."
+ ],
  "home": {
-  "headline": "A slower start, and it gets better from 4:53pm.",
-  "summary": "If something has been sitting with you, 4:53pm is a kinder hour for it. Friday looks lighter.",
+  "headline": "A slow start that should feel easier from 4:53pm.",
+  "summary": "4:53pm suits family and the people closest to you, if you feel up to it. Friday looks lighter.",
   "chapters": [
    {
     "label": "Until 4:53pm",
-    "text": "Ordinary pace. Clear the small things."
+    "text": "Ordinary pace, good for small things."
    },
    {
     "label": "4:53 to 5:50pm",
-    "text": "Your kinder hour. Keep it for the thing that matters most."
+    "text": "Your easiest hour, if anything needs it."
    },
    {
     "label": "After that",
-    "text": "Keep going on what you started. Friday looks lighter."
+    "text": "Good for carrying on with what you started. Friday looks lighter."
    }
   ],
   "areas": [
@@ -32,19 +40,19 @@
     "area": "feel",
     "band": "good",
     "lean": true,
-    "text": "You have energy to spare. Good for a workout or a fresh routine."
+    "text": "Energy is up today. A good day to get moving."
    },
    {
     "area": "work",
     "band": "good",
     "lean": true,
-    "text": "Follow up on something already moving. Effort lands today."
+    "text": "Things you've started move more easily today."
    },
    {
     "area": "money",
     "band": "good",
     "lean": true,
-    "text": "Money should be the easier subject today. If something needs asking or settling, 4:53pm is the hour."
+    "text": "Money should be the easier subject today."
    }
   ],
   "window_lines": {
@@ -114,10 +122,10 @@
   },
   "theme": "Today leans towards the people around you. Conversations go further than tasks.",
   "headlines": {
-   "before": "A good day that gets better from 4:53pm.",
-   "during": "The clearest part of your day is now, until 5:50pm.",
+   "before": "A good day, at its best from 4:53pm.",
+   "during": "Right now is the clearest it gets today, until 5:50pm.",
    "after": "A bright evening.",
-   "after_day": "A strong afternoon. Keep the momentum going."
+   "after_day": "A strong afternoon, with momentum on your side."
   },
   "unders": {
    "before": "Today leans towards the people around you. Conversations go further than tasks.",
@@ -139,7 +147,7 @@
     "start": "2026-12-01T06:26:52+05:30",
     "end": "2026-12-01T12:00:00+05:30",
     "feel": "Easy",
-    "line": "An easy start. Get the awkward task done early."
+    "line": "An easy start. The awkward task feels lighter early on."
    },
    {
     "id": "afternoon",
@@ -157,7 +165,7 @@
     "start": "2026-12-01T17:00:00+05:30",
     "end": "2026-12-01T22:00:00+05:30",
     "feel": "Clear and bright",
-    "line": "Good for plans and people. Say yes to the invitation."
+    "line": "Good for plans and people, if any are on."
    }
   ],
   "areas_now": [
@@ -165,21 +173,21 @@
     "area": "feel",
     "name": "How you feel",
     "word": "bright",
-    "text": "You have energy to spare. Good for a walk or a fresh routine.",
+    "text": "More energy than usual, which suits something active.",
     "lean": true
    },
    {
     "area": "work",
     "name": "Work",
     "word": "moving",
-    "text": "Effort lands today. Follow up on something already moving.",
+    "text": "A good day for work that's already in motion.",
     "lean": true
    },
    {
     "area": "money",
     "name": "Money",
     "word": "steady",
-    "text": "A good day to ask, settle or plan.",
+    "text": "A calm day for everyday money things, like bills and lists.",
     "lean": true
    }
   ],
@@ -215,20 +223,20 @@
   ]
  },
  "home_third": {
-  "headline": "A slower start, and it gets better from 4:53pm.",
-  "summary": "If something has been sitting with {name}, 4:53pm is a kinder hour for it. Friday looks lighter.",
+  "headline": "A slow start that should feel easier from 4:53pm.",
+  "summary": "4:53pm suits family and the people closest to you, if {name} feels up to it. Friday looks lighter.",
   "chapters": [
    {
     "label": "Until 4:53pm",
-    "text": "Ordinary pace. Clear the small things."
+    "text": "Ordinary pace, good for small things."
    },
    {
     "label": "4:53 to 5:50pm",
-    "text": "{name}'s kinder hour. Keep it for the thing that matters most."
+    "text": "{name}'s easiest hour, if anything needs it."
    },
    {
     "label": "After that",
-    "text": "Keep going on what you started. Friday looks lighter."
+    "text": "Good for carrying on with what they started. Friday looks lighter."
    }
   ],
   "areas": [
@@ -236,19 +244,19 @@
     "area": "feel",
     "band": "good",
     "lean": true,
-    "text": "You have energy to spare. Good for a workout or a fresh routine."
+    "text": "Energy is up today. A good day to get moving."
    },
    {
     "area": "work",
     "band": "good",
     "lean": true,
-    "text": "Follow up on something already moving. Effort lands today."
+    "text": "Things they've started move more easily today."
    },
    {
     "area": "money",
     "band": "good",
     "lean": true,
-    "text": "Money should be the easier subject today. If something needs asking or settling, 4:53pm is the hour."
+    "text": "Money should be the easier subject today."
    }
   ],
   "window_lines": {
@@ -302,10 +310,10 @@
   },
   "theme": "Today leans towards the people around them. Conversations go further than tasks.",
   "headlines": {
-   "before": "A good day that gets better from 4:53pm.",
-   "during": "The clearest part of {name}'s day is now, until 5:50pm.",
+   "before": "A good day, at its best from 4:53pm.",
+   "during": "Right now is the clearest it gets today, until 5:50pm.",
    "after": "A bright evening.",
-   "after_day": "A strong afternoon. Keep the momentum going."
+   "after_day": "A strong afternoon, with momentum on their side."
   },
   "unders": {
    "before": "Today leans towards the people around them. Conversations go further than tasks.",
@@ -327,7 +335,7 @@
     "start": "2026-12-01T06:26:52+05:30",
     "end": "2026-12-01T12:00:00+05:30",
     "feel": "Easy",
-    "line": "An easy start. Get the awkward task done early."
+    "line": "An easy start. The awkward task feels lighter early on."
    },
    {
     "id": "afternoon",
@@ -345,7 +353,7 @@
     "start": "2026-12-01T17:00:00+05:30",
     "end": "2026-12-01T22:00:00+05:30",
     "feel": "Clear and bright",
-    "line": "Good for plans and people. Say yes to the invitation."
+    "line": "Good for plans and people, if any are on."
    }
   ],
   "areas_now": [
@@ -353,21 +361,21 @@
     "area": "feel",
     "name": "How you feel",
     "word": "bright",
-    "text": "You have energy to spare. Good for a walk or a fresh routine.",
+    "text": "More energy than usual, which suits something active.",
     "lean": true
    },
    {
     "area": "work",
     "name": "Work",
     "word": "moving",
-    "text": "Effort lands today. Follow up on something already moving.",
+    "text": "A good day for work that's already in motion.",
     "lean": true
    },
    {
     "area": "money",
     "name": "Money",
     "word": "steady",
-    "text": "A good day to ask, settle or plan.",
+    "text": "A calm day for everyday money things, like bills and lists.",
     "lean": true
    }
   ],

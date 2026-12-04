@@ -62,8 +62,8 @@ Status on 4 Dec 2026:
 | --- | --- | --- |
 | 1 | Birth chart, dasha periods, birth time to UTC | Built. Matches Swiss Ephemeris on all 53 test charts |
 | 2 | Day facts for the person's current city | Built. Matches all 35 reference days |
-| 3 | Rules: day score, best hour, areas, theme, plus a template writer | Built. Identical to all 35 approved mock readings; backtested |
-| 4 | AI writer: prompt, validator, retry and template fallback | Built and tested offline. Haiku vs Sonnet blind test waits for an API key |
+| 3 | Rules: day score, best hour, areas, theme, plus a template writer | Built and backtested. Template copy revised 4 Dec 2026 (round 2 lines, rotating variants) |
+| 4 | AI writer: prompt, validator, retry and template fallback | Built. First blind test: Sonnet preferred 24 of 35; rerun on round 2 lines before the model is locked |
 | 5 | Supabase tables and server functions | Waits for Hitesh's go |
 
 The app does not use the engine yet. It still reads mock files in `mocks/`. The engine produces
@@ -576,11 +576,36 @@ guesses and are expected to change with real use.
 
 **The template writer** (`engine/src/reading.ts`, `renderReading`) turns a DayBrief into the reading
 JSON with fixed sentences that follow the voice guide: headline, the line under it, the push
-notification (110 characters at most), chapters, areas, parts, headlines for before, during and after
+notification (90 characters at most), chapters, areas, parts, headlines for before, during and after
 the hour, the "why" lines and remedies. `thirdPerson` rewrites it for someone else's day ("it isn't
 {name}"). `buildReadings` runs a sequence of days so a hard day can say when it gets lighter and the
 evening view can show tomorrow's hour. In step 4 an AI writer replaces the fixed sentences, and this
 template stays as the fallback.
+
+**Round 2 lines (built 4 Dec 2026).** After Grok reviewed real readings and Hitesh approved the
+result, every template line was rewritten to follow these rules: say what an hour suits, never what
+will happen; anything unplanned keeps an "if", and never two "if"s in one sentence; no order at the
+start of the line under the headline or the push; no assumptions about the person's life; no streak
+words ("another", "again"); no filler ("kinder hour", "a better hour"). The full before and after
+list, with the reason for each change, is the doc "Reading template lines, round 2":
+https://claude.ai/artifact/ETvgDv7FnzeN76uMRuNZ2w . Examples: "Another slower one, but your kinder
+hour comes later" became "A slower day, and that's the day, not you. Your easier hour is 6:31pm";
+"Say yes to the invitation" became "Good for plans and people, if any are on"; "A good day to ask,
+settle or plan" became "A calm day for everyday money things, like bills and lists". Two good hour
+lines changed with it: "the task you've been putting off" is now "a task that's been waiting", and
+"clearing the air" is now "clearing the air, if anything needs it".
+
+**Rotating lines** (`POOLS` in `reading.ts`). Stock phrases that used to appear on most readings now
+come from pools of 4 or 5 variants: ordinary morning, ordinary afternoon, quiet evening, energy low,
+energy high, work moving, work slower, money careful, the line shown inside the good hour, the "it's
+not you" phrase in hard-day headlines, the line under the headline when there is no good hour, and
+the opening of the line under the headline when the hour has a use. For each pool the engine starts
+at a hashed position (person, date, pool), skips any line shown in the last 7 days or already used in
+this reading, and if every line was shown recently, takes the least recently used one. Each reading
+lists the rotating lines it used in `lines_used`; the server must store each person's last 7 days of
+`lines_used` and pass them in (`buildReadings(..., recentLinesBefore)` or `renderReading`'s
+`look.recent`), the same way as `recent_suits`. `test/reading.test.ts` checks over 60 Pune days that
+no line repeats early, none appears twice in one reading, and every push fits in 90 characters.
 
 **Backtest** (`engine/scripts/backtest.ts`). 1,000 synthetic people (births 1960 to 2004, 30
 percent with unknown birth time, six cities in India, the UK and the US) for every day of 2027,
@@ -645,9 +670,14 @@ headline, the line under it, push notification, the during, after and after-day 
 per part of the day and one per area. Everything else (times, windows, why, remedies, chapters,
 structure) is never touched by the model. `applyDraft` puts the rewritten lines back.
 
-**The prompt** (`prompt.ts`, version `writer-v1`): the voice guide's philosophy and rules
-(`docs/voice-guide.md`), plus: keep every time exactly as written, add no times, keep the "if" in
-unplanned things, keep each line's length and purpose, no sentence twice. The system prompt never
+**The prompt** (`prompt.ts`, version `writer-v2`, 4 Dec 2026; the blind test's first run used
+`writer-v1`): the voice guide's philosophy and rules (`docs/voice-guide.md`), plus: keep every time
+exactly as written, add no times, keep the "if" in unplanned things, never two "if"s in a sentence,
+keep each line's length and purpose, no sentence twice, no order at the start of the line under the
+headline or the push, no assumptions about the person's life, no nudge towards conflict, no filler.
+It ends with a self-check from the Grok review: the line under the headline fits the day's shape,
+every "it" points to something, the hour is never in the past tense, no daytime-only use for an
+evening hour, and nothing a sceptic in London would hear as fortune-telling or a life coach. The system prompt never
 changes between readings, so it can be cached; facts and draft go in the user message.
 
 **The call** (`writer.ts`): `client.messages.parse` with a JSON schema (structured outputs), effort
@@ -660,7 +690,15 @@ changes between readings, so it can be cached; facts and draft go in the user me
   labels (lucky, confident), no "you will" or "people will" predictions, no medical, legal or money
   terms;
 - no astrology words (signs, planets, houses, stars) unless the draft line already used them;
-- length limits (push at most 110 characters, headline at most 90);
+- banned phrases, matched as whole phrases and never as single words (so "asking for what you
+  need" passes): "kinder hour", "say yes", "putting off", "been meaning to", "landing at",
+  "starting at", "a better hour", "sitting with you", "harder conversation", "ask, settle or plan",
+  and "clearing the air" unless an "if" follows;
+- in the headline, the line under it and the push only: no streak words (another, again, still,
+  finally) and no order as the first word (Use, Spend, Keep, Let, Make, Save, Try and others);
+- every ban allows a word or phrase the engine's own template line for that field already uses, so
+  a line the engine chose is never rejected; the bans catch only what the AI adds;
+- length limits (push at most 90 characters, headline at most 90);
 - same parts and areas in the same order, and no sentence repeated on the screen.
 
 **Retry and fallback.** If the rewrite breaks any rule, the model gets one retry with the list of
@@ -670,7 +708,8 @@ reading records what happened in a `writer` field (model, prompt version, attemp
 problems, tokens) so quality can be monitored.
 
 **Tests** (`test/writer.test.ts`, no network): all 35 template drafts pass the validator; the
-validator catches dashes, invented and dropped times, jargon, banned words and predictions; a good
+validator catches dashes, invented and dropped times, jargon, banned words and predictions, and
+the round 2 phrase, streak and order checks (and lets single words like "ask" through); a good
 rewrite is used, a broken one is retried, and two broken ones fall back to the template.
 
 **Blind test** (`scripts/blindtest.ts`): writes the 35 mock days with both Claude Haiku 5.5 and

@@ -5,7 +5,7 @@
 // Port of the templates in tools/make_readings.py; test/reading.test.ts checks the output is
 // identical to the approved mocks in mocks/readings/.
 
-import { band, type Band, type DayBrief, type PrevDay, scoreDay, type ShownArea } from "./rules.ts";
+import { band, type Band, type DayBrief, pickIndex, type PrevDay, scoreDay, type ShownArea } from "./rules.ts";
 import { CHANDRA_PLAIN, REMEDIES, TOPIC_FLAVOUR } from "./content.ts";
 
 /** "2026-12-01T16:05:00+05:30" to "4:05pm", read from the string's own local time. */
@@ -34,23 +34,93 @@ const THEME: Record<string, string> = {
 const FEEL: Record<Band, string> = {
   strong: "Clear and bright", good: "Easy", steady: "Even", careful: "Slow to get going", rough: "Low and slow",
 };
+/** Rotating variants for stock phrases (round 2 lines, 4 Dec 2026). One is picked per day per
+ *  person; a line shown in the last 7 days is skipped, and if every line in a pool was shown, the
+ *  least recently used comes back. {t} is replaced with a clock time. */
+export const POOLS: Record<string, string[]> = {
+  /** A: ordinary morning. */
+  morning_steady: [
+    "An ordinary start, good for small jobs.", "An even start. Small tasks go quickly.",
+    "A plain start, fine for the everyday list.", "A regular morning, good for getting small things out of the way.",
+    "An unhurried start, which suits routine work.",
+  ],
+  /** B: quiet evening. */
+  evening_steady: [
+    "A quiet evening, with nothing pressing.", "An even evening that asks little of you.",
+    "A calm evening, fine at your own pace.", "A gentle evening, with no rush in it.",
+    "A plain evening, good for winding down.",
+  ],
+  /** C: ordinary afternoon. */
+  afternoon_steady: [
+    "Even and workable.", "A steady afternoon, nothing out of the ordinary.", "An ordinary afternoon, easy to work through.",
+    "A smooth afternoon, fine for routine work.", "An unremarkable afternoon, easy to get through.",
+  ],
+  /** D: energy low. */
+  feel_low: [
+    "Energy is lower than usual, and the first hours may not tell the whole story.",
+    "Energy is lower than usual. The day may feel different later on.",
+    "Energy runs a little low today, so a gentler pace suits it.",
+    "A lower-energy day, better for steady than fast.", "Energy is lower than usual. Small breaks help.",
+  ],
+  /** E: energy high. */
+  feel_high: [
+    "You have energy to spare, good for a walk or a fresh routine.", "Energy is up today. A good day to get moving.",
+    "More energy than usual, which suits something active.", "Energy is good today, and it suits something active.",
+    "A lively day, good for a workout or a long walk.",
+  ],
+  /** F: work moving. */
+  work_up: [
+    "Effort goes further today, good for following up on something already moving.",
+    "Work moves well today. A good day for the follow-up.",
+    "A productive day, good for moving something already started forward.",
+    "Things you've started move more easily today.", "A good day for work that's already in motion.",
+  ],
+  /** G: work slower. */
+  work_down: [
+    "Better for finishing than starting. Replies can wait until later.",
+    "A day for wrapping things up rather than opening new ones.",
+    "Work moves slower, so finishing suits it more than starting.",
+    "Not a day for new starts at work. Wrapping up suits it.", "A slower work day, better for loose ends.",
+  ],
+  /** H: money careful. */
+  money_down: [
+    "Anything you don't need can wait a day.", "Money can stay in the background today.",
+    "Nothing about money needs deciding in a rush.", "A day to keep money things simple.", "Money matters can keep for now.",
+  ],
+  /** I: opened inside the good hour. */
+  during: [
+    "The clearest part of your day is now, until {t}.", "This is the easiest stretch of your day, until {t}.",
+    "You're in the best part of today, until {t}.", "Right now is the clearest it gets today, until {t}.",
+    "The day is at its easiest now, until {t}.",
+  ],
+  /** J: "it's not you" on hard days, inside the headline. */
+  not_you: ["and it isn't you", "and that's the day, not you", "and it's the sky, not you", "and it passes"],
+  /** K: line under the headline when there is no good hour. */
+  no_hour: [
+    "Nothing in it needs rushing.", "No hour stands out, so any time works.",
+    "It asks little of you, so your own pace is fine.", "A day to take as it comes.", "Nothing about today needs timing.",
+  ],
+  /** Openings for the line under the headline when the hour has a use. */
+  suits_open: ["It's a good hour for {use}.", "That hour suits {use}.", "A good hour for {use}."],
+};
+
 const PART_LINE: Record<string, Record<Band, string>> = {
   morning: {
-    strong: "A good start. Put the harder thing first.", good: "An easy start. Get the awkward task done early.",
-    steady: "An ordinary start. Clear the small things.",
-    careful: "Stick to what's already on your list. It picks up later.",
-    rough: "Go gently. Do the essentials and leave the rest.",
+    strong: "A good start, and a good time for the harder thing.", good: "An easy start. The awkward task feels lighter early on.",
+    steady: "@morning_steady",
+    careful: "Better for what's already on your list. It picks up later.",
+    rough: "A slow start. The essentials are enough.",
   },
   afternoon: {
-    strong: "The strongest stretch of the day. Use it for what matters.", good: "Things move without forcing.",
-    steady: "Even and workable.", careful: "Things may take longer than you want.",
-    rough: "Energy dips. Keep the afternoon light.",
+    strong: "The strongest stretch of the day, good for what matters most.", good: "Things move without forcing.",
+    steady: "@afternoon_steady", careful: "Things may take longer than you want.",
+    rough: "Energy dips. A light afternoon suits it.",
   },
   evening: {
-    strong: "Good for plans and people. Say yes to the invitation.", good: "Good for long talks and slow dinners.",
-    steady: "A quiet evening. Nothing needs pushing.",
-    careful: "Keep it light. Leave decisions for another day.",
-    rough: "Rest early. Tomorrow looks after itself.",
+    strong: "Good for plans and people, if any are on.", good: "Good for long talks and slow dinners.",
+    steady: "@evening_steady",
+    careful: "A light evening suits it. Decisions can wait.",
+    rough: "An evening for rest. Tomorrow is a fresh day.",
   },
 };
 const PART_FEEL_OVERRIDE: Record<string, Partial<Record<Band, string>>> = {
@@ -67,13 +137,13 @@ const WORD: Record<string, string> = {
 };
 const TEXT: Record<string, string> = {
   "love:true": "The easiest part of today. Time with people you're close to comes without effort.",
-  "love:false": "Small comments can land harder than meant. Listen first.",
-  "work:true": "Effort lands today. Follow up on something already moving.",
-  "work:false": "Finish rather than start. Anything that needs a reply goes better later.",
-  "money:true": "A good day to ask, settle or plan.",
-  "money:false": "Wait a day on anything you don't need.",
-  "feel:true": "You have energy to spare. Good for a walk or a fresh routine.",
-  "feel:false": "Energy is lower than usual. Don't judge the day by its first hours.",
+  "love:false": "Small comments can land harder than meant, so listening first helps.",
+  "work:true": "@work_up",
+  "work:false": "@work_down",
+  "money:true": "A calm day for everyday money things, like bills and lists.",
+  "money:false": "@money_down",
+  "feel:true": "@feel_high",
+  "feel:false": "@feel_low",
 };
 const EVENING_TEXT: Record<string, string> = {
   "love:true": "If someone has been on your mind, tonight is a good time to reach out.",
@@ -89,6 +159,8 @@ export interface Lookahead {
   lighter_next?: string | null;
   /** Tomorrow's best window line (window_lines.best of tomorrow's reading), if known. */
   next_hour?: { start: string; end: string; text?: string } | null;
+  /** Rotating lines (POOLS) shown in the last 7 days, oldest first, so none repeats within a week. */
+  recent?: string[];
 }
 
 // deno-lint-ignore no-explicit-any
@@ -99,6 +171,22 @@ export function renderReading(b: DayBrief, firstName: string, prev: any | null, 
   const suits = b.suits;
   const hs = b.hour_start, he = b.hour_end;
   const t = best ? clock(hs!) : null;
+
+  // Rotating lines: skip any shown in the last 7 days (look.recent, oldest first) or already used
+  // today; if all were, take the least recently used. lines_used goes back to the caller to store.
+  const recentLines = look.recent ?? [];
+  const used: string[] = [];
+  const pick = (pool: string): string => {
+    const lines = POOLS[pool];
+    const start = pickIndex(lines.length, b.user_id, b.date, pool);
+    const order = lines.map((_, k) => lines[(start + k) % lines.length]);
+    const line = order.find((l) => !recentLines.includes(l) && !used.includes(l)) ??
+      order.filter((l) => !used.includes(l)).sort((x, y) => recentLines.lastIndexOf(x) - recentLines.lastIndexOf(y))[0] ?? order[0];
+    used.push(line);
+    return line;
+  };
+  const fill = (s: string) => s.startsWith("@") ? pick(s.slice(1)) : s;
+  const notYou = hard ? pick("not_you") : "";
   const part = b.part_of_day;
   const window = best ? `around ${span(hs!, he!)}` : null;
 
@@ -107,51 +195,53 @@ export function renderReading(b: DayBrief, firstName: string, prev: any | null, 
 
   // Headline: forecast first, with the exact hour. Never an order, never a personality word.
   let headline: string;
-  if (!best) headline = "A quiet day. Go at your own pace.";
+  if (!best) headline = "A quiet day that moves at its own pace.";
   else if (!known) {
     const mood = { strong: "A bright day", good: "A good day", steady: "An ordinary day", careful: "A slower day", rough: "A slower day", split: "A day of two halves" }[tone];
     headline = hard || tone === "steady" ? `${mood}, easier in the ${part}.` : `${mood}, at its best in the ${part}.`;
   } else if (hard && prevHard) {
-    headline = `Another slower one, but your kinder hour comes ${part === "morning" ? "early" : "later"}, at ${t}.`;
+    headline = `A slower day, ${notYou}. Your easier hour is ${t}.`;
   } else if (split && after.v > before.v) {
     const bb = band(before.v);
     headline = bb === "rough" || bb === "careful"
-      ? `A heavy start, and it isn't you. It should feel lighter from ${t}.`
-      : bb === "steady" ? `A slower start, and it gets better from ${t}.` : `A good day that gets better from ${t}.`;
-  } else if (split) headline = `A strong day until about ${clock(after.start)}. Your hour is ${t}.`;
+      ? `A heavy start, ${notYou || "and it isn't you"}. It should feel lighter from ${t}.`
+      : bb === "steady" ? `A slow start that should feel easier from ${t}.` : `A good day, at its best from ${t}.`;
+  } else if (split) headline = `A strong day until about ${clock(after.start)}, with its best hour at ${t}.`;
   else if (hard) {
     const lead = part !== "morning" ? "A heavy morning" : "A slower day";
-    headline = `${lead}, and it isn't you. ` + (part !== "morning" ? `It should feel lighter from ${t}.` : `Your kinder hour is ${t}.`);
-  } else if (tone === "strong") headline = `A strong ${part} ahead, at its best at ${t}.`;
+    headline = `${lead}, ${notYou}. ` + (part !== "morning" ? `It should feel lighter from ${t}.` : `Your easier hour is ${t}.`);
+  } else if (tone === "strong") headline = `A strong ${part}, with its best hour at ${t}.`;
   else if (tone === "good") headline = `A good day, with your best hour at ${t}.`;
-  else headline = `An ordinary day, with a better hour at ${t}.`;
+  else headline = `A steady day, with its best hour at ${t}.`;
 
   // The line under it: what to make of it. A use for the hour only when the engine gives one.
   let under: string;
-  if (!best) under = "Nothing needs pushing today.";
+  if (!best) under = pick("no_hour");
   else if (!known) {
-    under = `The better window is ${window}. If something can wait, wait for then.`;
+    under = `The easiest window is ${window}, if anything can wait until then.`;
     if (prev === null) under += " We don't have your birth time, so this is a window rather than an exact hour.";
   } else if (hard) {
-    under = prevHard && lift ? `Keep today small. ${lift}`
-      : suits ? `If something has been sitting with you, ${t} is a kinder hour for it.`
-      : `Let ${t} be the first thing that asks something of you.`;
+    // A use that already carries its own "if" keeps only that one.
+    under = prevHard && lift ? `Today asks for less. ${lift}`
+      : suits ? `${t} suits ${suits}${/\bif\b/.test(suits) ? "." : ", if you feel up to it."}`
+      : `From ${t}, the day should ask less of you.`;
     if (lift && !prevHard) under += ` ${lift}`;
   } else if (suits) {
-    under = `It's a good hour for ${suits}.`;
-    if (tone === "steady") under += " If nothing needs it, that's fine too.";
-  } else under = `If something can wait until ${t}, it can. If it can't, that's fine too.`;
+    under = pick("suits_open").replace("{use}", suits);
+  } else under = `${t} is the easiest point of the day, for anything that can wait.`;
 
   // Push: the same hour, written the same way.
-  const leadPhrase = headline.split(",")[0].split(". ")[0].replace(/\.+$/, "");
+  const leadPhrase = headline.split(",")[0].split(". ")[0].split(" that ")[0].replace(/\.+$/, "");
   let notification: string;
   if (!best) notification = headline;
-  else if (!known) notification = `${leadPhrase}. ${cap(window!)} is the better window.`;
-  else if (hard) notification = `${leadPhrase}. If you can, keep the harder thing for ${t}.`;
+  else if (!known) notification = `${leadPhrase}. ${cap(window!)} is the easiest window.`;
+  else if (hard) notification = `${leadPhrase}. It should feel easier from ${t}.`;
   else if (suits) notification = `${leadPhrase}. ${t} is a good hour for ${suits}.`;
-  else notification = `${leadPhrase}. If something can wait, ${t} is the better hour.`;
-  if (notification.length > 110) {
-    const cut = notification.slice(0, 107);
+  else notification = `${leadPhrase}. ${t} is the easiest hour, if something can wait.`;
+  // Push max 90 characters. If the use makes it longer, fall back to the shorter form without it.
+  if (notification.length > 90 && suits && !hard && known) notification = `${leadPhrase}. ${t} is the best hour today.`;
+  if (notification.length > 90) {
+    const cut = notification.slice(0, 87);
     const i = cut.lastIndexOf(" ");
     notification = (i >= 0 ? cut.slice(0, i) : cut) + "...";
   }
@@ -162,15 +252,15 @@ export function renderReading(b: DayBrief, firstName: string, prev: any | null, 
     during = `You're in your good hour now, until ${clock(he!)}.`;
     const rest = {
       strong: "The rest of the day keeps its pace.", good: "The rest of the day stays easy.",
-      steady: "The rest of the day runs steady.", careful: "The rest of the day stays slower, so keep it light.",
-      rough: "The rest of the day stays slower, so keep it light.",
+      steady: "The rest of the day runs steady.", careful: "The rest of the day stays slower, so a light pace suits it.",
+      rough: "The rest of the day stays slower, so a light pace suits it.",
     }[b.rest_band];
     const nh = known && look.next_hour?.start ? clock(look.next_hour.start) : null;
     let nxt: string;
     if (lift === "Tomorrow starts lighter.") nxt = nh ? `Tomorrow starts lighter, and its good hour opens at ${nh}.` : "Tomorrow starts lighter.";
     else if (nh) nxt = `Tomorrow's good hour opens at ${nh}.` + (lift ? ` ${lift}` : "");
     else nxt = lift || "Tomorrow brings a new hour.";
-    const leadLater = known ? `Your good hour was at ${t}.` : `Your better window was ${window}.`;
+    const leadLater = known ? `Your good hour was at ${t}.` : `Your easiest window was ${window}.`;
     later = { headline: `${leadLater} ${rest}`, summary: nxt };
   }
 
@@ -180,46 +270,46 @@ export function renderReading(b: DayBrief, firstName: string, prev: any | null, 
     : "The sky is on your side today. A small ritual helps you keep it that way.";
 
   const bestLine = best
-    ? { start: hs!, end: he!, text: suits ? `Good for ${suits}.` : hard ? "Your kinder hour today." : "The better hour today." }
+    ? { start: hs!, end: he!, text: suits ? `Good for ${suits}.` : hard ? "The easiest hour today." : "The best hour today." }
     : null;
   const avoidLine = b.avoid ? { start: b.avoid.start, end: b.avoid.end, text: "No fresh starts. No big decisions." } : null;
 
   // Chapters: before your hour, your hour, after it.
   const chapterText = (bnd: Band, when: "before" | "after") => when === "before"
-    ? { strong: "Steady work. Save the bigger thing for your hour.", good: "Steady work. Save the bigger thing for your hour.",
-      steady: "Ordinary pace. Clear the small things.", careful: "Go slow. Finish things rather than start new ones.",
-      rough: "Go slow. Finish things rather than start new ones." }[bnd]
-    : { strong: "Keep going on what you started.", good: "Keep going on what you started.", steady: "Keep it light.",
-      careful: "Keep the evening light and sleep a little earlier.", rough: "Keep the evening light and sleep a little earlier." }[bnd];
+    ? { strong: "Steady work. The bigger thing fits your hour better.", good: "Steady work. The bigger thing fits your hour better.",
+      steady: "Ordinary pace, good for small things.", careful: "A slower stretch, better for finishing than starting.",
+      rough: "A slower stretch, better for finishing than starting." }[bnd]
+    : { strong: "Good for carrying on with what you started.", good: "Good for carrying on with what you started.", steady: "A light pace suits it.",
+      careful: "A light evening suits it, and an earlier night.", rough: "A light evening suits it, and an earlier night." }[bnd];
   const chapters: { label: string; text: string }[] = [];
   if (best) {
     chapters.push({ label: `Until ${clock(hs!)}`, text: chapterText(b.chapter_before_band, "before") });
-    chapters.push({ label: span(hs!, he!), text: hard ? "Your kinder hour. Keep it for the thing that matters most." : "Your better hour. Use it if something needs it." });
+    chapters.push({ label: span(hs!, he!), text: hard ? "Your easiest hour, if anything needs it." : "Your best hour, if something needs it." });
     chapters.push({ label: "After that", text: chapterText(b.chapter_after_band, "after") + (lift ? ` ${lift}` : "") });
   }
 
   // Areas (older field): only the ones that moved.
   const s2 = b.shown;
   const sentences: Record<string, string> = {
-    "work:true": "Follow up on something already moving. Effort lands today.",
-    "work:false": "Finish what you started." + (t && known ? ` Don't open anything new before ${t}.` : ""),
-    "money:true": "Money should be the easier subject today." + (t && known ? ` If something needs asking or settling, ${t} is the hour.` : ""),
-    "money:false": "Wait a day on anything you don't need.",
-    "love:true": "People close to you are easy to reach. Make the plan.",
+    "work:true": "@work_up",
+    "work:false": "Better for finishing what you started." + (t && known ? ` New things sit better after ${t}.` : ""),
+    "money:true": "Money should be the easier subject today.",
+    "money:false": "@money_down",
+    "love:true": "People close to you are easy to reach. A good day for making plans together.",
     "love:false": "Listen first. Keep plans at home light.",
-    "feel:true": "You have energy to spare. Good for a workout or a fresh routine.",
+    "feel:true": "@feel_high",
     "feel:false": "Energy is lower. Plan fewer things today.",
   };
   const shownKeys = Object.keys(s2) as ShownArea[];
   const moved = shownKeys.filter((a) => Math.abs(s2[a]) > 1).sort((x, y) => Math.abs(s2[y]) - Math.abs(s2[x])).slice(0, 3);
-  const areas = moved.map((a) => ({ area: a, band: band(s2[a]), lean: s2[a] > 0, text: sentences[key(a, s2[a] > 0)] }));
+  const areas = moved.map((a) => ({ area: a, band: band(s2[a]), lean: s2[a] > 0, text: fill(sentences[key(a, s2[a] > 0)]) }));
 
   // v0.5 layer: theme, the day in parts, time-aware headlines, areas now and tonight, tagged why.
   const theme = THEME[b.topic_area];
   const rk = b.rahu;
   const parts: Record<string, string>[] = b.parts.map((pb) => {
     let feel = PART_FEEL_OVERRIDE[pb.id]?.[pb.band] ?? FEEL[pb.band];
-    let line = PART_LINE[pb.id][pb.band];
+    let line = fill(PART_LINE[pb.id][pb.band]);
     const bS = hs ? Date.parse(hs) : 0, rS = rk ? Date.parse(rk.start) : 0;
     if (pb.has_best && pb.has_rk) feel = bS > rS ? "Patchy, then clear" : "Clear, then patchy";
     else if (pb.has_best) feel = pb.band === "careful" || pb.band === "rough" ? "Clearer" : feel;
@@ -240,27 +330,27 @@ export function renderReading(b: DayBrief, firstName: string, prev: any | null, 
 
   let headlineBefore = headline;
   if (best && known && split && after.v > before.v && ["Easy", "Clear and bright"].includes(parts[0].feel)) {
-    headlineBefore = `A good day that gets better from ${clock(hs!)}.`;
+    headlineBefore = `A good day, at its best from ${clock(hs!)}.`;
   }
-  const headlineDuring = best && !known ? `Your better window is now, until ${clock(he!)}.`
-    : best ? `The clearest part of your day is now, until ${clock(he!)}.` : headline;
+  const headlineDuring = best && !known ? `Your easiest window is now, until ${clock(he!)}.`
+    : best ? pick("during").replace("{t}", clock(he!)) : headline;
   const eveWord = { strong: "A bright", good: "A warm, easy", steady: "A quiet", careful: "A slow", rough: "A low-key" }[b.evening_band];
   const late = !!b.night_event && Date.parse(b.night_event) < Date.parse(`${b.date}T23:59:00${b.off}`);
   const headlineAfter = `${eveWord} evening` +
     (late && ["strong", "good", "steady"].includes(b.evening_band) ? `, steady until ${clock(b.night_event!)}.` : ".");
   const headlineAfterDay = {
-    strong: "A strong afternoon. Keep the momentum going.", good: "An easy afternoon ahead.",
-    steady: "An even afternoon. Nothing needs pushing.", careful: "A slower afternoon. Keep it light.",
-    rough: "A low-energy afternoon. Do the essentials.",
+    strong: "A strong afternoon, with momentum on your side.", good: "An easy afternoon ahead.",
+    steady: "An even afternoon, with nothing pressing.", careful: "A slower afternoon, better kept light.",
+    rough: "A low-energy afternoon. The essentials are enough.",
   }[b.afternoon_band];
   const underAfter = theme.split(".")[0].replace("Today leans", "The day still leans") +
     (b.evening_band === "strong" || b.evening_band === "good" ? ", and tonight is the best of it." : ".");
 
   let tomorrow = null;
   if (look.next_hour?.start && known) {
-    const txt = (look.next_hour.text ?? "").replace("Your kinder hour today.", "A kinder hour tomorrow.")
-      .replace("The better hour today.", "The better hour tomorrow.");
-    tomorrow = { label: "Tomorrow's hour", start: look.next_hour.start, end: look.next_hour.end, text: txt || "The better hour tomorrow." };
+    const txt = (look.next_hour.text ?? "").replace("The easiest hour today.", "The easiest hour tomorrow.")
+      .replace("The best hour today.", "The best hour tomorrow.");
+    tomorrow = { label: "Tomorrow's hour", start: look.next_hour.start, end: look.next_hour.end, text: txt || "The best hour tomorrow." };
   }
 
   // Areas that moved: a positive one first, People included, at most three.
@@ -274,7 +364,7 @@ export function renderReading(b: DayBrief, firstName: string, prev: any | null, 
       moved2 = [top, ...moved2].slice(0, 3);
     }
   }
-  const areasNow = moved2.map((a) => ({ area: a, name: AREA_NAME[a], word: WORD[key(a, s2[a] > 0)], text: TEXT[key(a, s2[a] > 0)], lean: s2[a] > 0 }));
+  const areasNow = moved2.map((a) => ({ area: a, name: AREA_NAME[a], word: WORD[key(a, s2[a] > 0)], text: fill(TEXT[key(a, s2[a] > 0)]), lean: s2[a] > 0 }));
   const areasEvening = moved2.filter((a) => a !== "work")
     .map((a) => ({ area: a, name: AREA_NAME[a], word: WORD[key(a, s2[a] > 0)], text: EVENING_TEXT[key(a, s2[a] > 0)], lean: s2[a] > 0 }));
 
@@ -330,7 +420,7 @@ export function renderReading(b: DayBrief, firstName: string, prev: any | null, 
     generator: "sitara-engine rules v1 + template writer",
     user_id: b.user_id, first_name: firstName, date: b.date,
     confidence: known ? "high" : "low", tone, start_flag: b.start_flag,
-    headline_area: b.headline_area, hard, notification,
+    headline_area: b.headline_area, hard, notification, lines_used: used,
     home: {
       headline, summary: under, chapters, areas,
       window_lines: { best: bestLine, avoid: avoidLine },
@@ -348,14 +438,23 @@ export function renderReading(b: DayBrief, firstName: string, prev: any | null, 
 // sky, never them. The AI writer will take the subject as an input instead.
 const THIRD: [string, string][] = [
   ["You're in your good hour now", "{name} is in their good hour now"],
-  ["and it isn't you", "and it isn't {name}"],
+  ["and it isn't you", "and it isn't {name}"], [", not you.", ", not {name}."],
+  ["ask less of you", "ask less of {name}"], ["asks little of you", "asks little of {name}"],
+  ["if you feel up to it", "if {name} feels up to it"], ["your own pace", "their own pace"],
+  ["Your easier hour", "{name}'s easier hour"], ["Your easiest hour", "{name}'s easiest hour"],
+  ["Your best hour", "{name}'s best hour"], ["of your day", "of {name}'s day"],
+  ["You're in the best part of today", "{name} is in the best part of today"],
+  ["Things you've started", "Things they've started"], ["Anything you don't need", "Anything they don't need"],
+  ["You have energy", "{name} has energy"], ["what you started", "what they started"],
+  ["fits your hour", "fits {name}'s hour"], ["on your side", "on their side"],
+  ["People close to you", "People close to them"],
   ["not from you", "not from {name}"],
   ["sitting with you,", "sitting with {name},"],
   ["asks something of you", "asks something of {name}"],
   ["You were born with the Moon in", "{name} was born with the Moon in"],
   ["We don't have your birth time", "We don't have {name}'s birth time"],
   ["Your good hour", "{name}'s good hour"], ["your good hour", "{name}'s good hour"],
-  ["Your better window", "{name}'s better window"],
+  ["Your better window", "{name}'s better window"], ["Your easiest window", "{name}'s easiest window"],
   ["your kinder hour", "{name}'s kinder hour"], ["Your kinder hour", "{name}'s kinder hour"],
   ["Your better hour", "{name}'s better hour"], ["your best hour", "{name}'s best hour"],
   ["Your hour is", "{name}'s hour is"], ["by your hour", "by {name}'s hour"],
@@ -382,9 +481,13 @@ const WEEKDAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Frida
 
 /** Readings for consecutive days of one person, with look-ahead (when a hard day eases, tomorrow's
  *  hour) and look-back (anti-repetition, remedy callbacks). `dailies` must be in date order.
- *  `recentSuits`: "good hour for" lines shown on the days before the first one (the server stores them). */
+ *  `recentSuits`: "good hour for" lines shown on the days before the first one (the server stores them).
+ *  `recentLinesBefore`: each earlier day's reading.lines_used (the rotating lines), oldest day first. */
 // deno-lint-ignore no-explicit-any
-export function buildReadings(natal: any, dailies: any[], firstName: string, prevReading: any | null = null, recentSuits: string[] = []) {
+export function buildReadings(
+  natal: any, dailies: any[], firstName: string, prevReading: any | null = null, recentSuits: string[] = [],
+  recentLinesBefore: string[][] = [],
+) {
   const first = dailies.map((d) => renderReading(scoreDay(natal, d, null), firstName, null));
   const light = first.map((r) => !r.hard);
   const hours = first.map((r) => r.home.window_lines.best);
@@ -392,6 +495,7 @@ export function buildReadings(natal: any, dailies: any[], firstName: string, pre
   const out: any[] = [];
   let prev = prevReading;
   const recent = [...recentSuits];
+  const recentLines: string[][] = [...recentLinesBefore];
   dailies.forEach((daily, i) => {
     let lighterNext: string | null = null;
     const nxt = light.findIndex((l, j) => j > i && l);
@@ -401,7 +505,8 @@ export function buildReadings(natal: any, dailies: any[], firstName: string, pre
     // deno-lint-ignore no-explicit-any
     const brief = scoreDay(natal, daily, pd);
     if (brief.suits) recent.push(brief.suits);
-    const r: any = renderReading(brief, firstName, prev, { lighter_next: lighterNext, next_hour: nh });
+    const r: any = renderReading(brief, firstName, prev, { lighter_next: lighterNext, next_hour: nh, recent: recentLines.slice(-7).flat() });
+    recentLines.push(r.lines_used);
     const { remedies: _r, ...rest } = r.home;
     r.home_third = thirdPerson(rest);
     out.push(r);

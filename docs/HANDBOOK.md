@@ -89,12 +89,17 @@ and for someone who listens without judging.
 - **Headline:** how the day will feel, plus the exact best hour from the engine (never rounded). A
   forecast, never an order.
 - **Line under it:** what to make of it. Points the hour at something only when the engine says
-  what it suits. On ordinary days it gives permission ("If nothing needs it, that's fine too").
-- **Push (7am):** same hour, written the same way. Leads with a real use of the hour, or else the
-  forecast.
+  what it suits ("That hour suits emails, calls and paperwork"). Never opens with an order. The old
+  "If nothing needs it, that's fine too" tail was dropped as filler (round 2 lines, 4 Dec 2026).
+- **Push (7am):** same hour, written the same way. The day's shape, then the hour and what it suits
+  if there is a use. At most 90 characters, never opens with an order.
+- Stock phrases rotate (4 or 5 variants each, none repeated within 7 days) and anything unplanned
+  keeps one "if" ("an unplanned meetup, if one comes up"). Full list and reasons:
+  https://claude.ai/artifact/ETvgDv7FnzeN76uMRuNZ2w ; how it is built: docs/ENGINE.md section 11.
 - At most two times on the main screen: the best hour, and a window to leave empty when real.
 
-**Never:** orders in the headline; invented life details ("the call you've been putting off");
+**Never:** orders in the headline, the line under it or the push; "kinder hour", "a better hour"
+and other filler; streak words ("another slower one"); invented life details ("the call you've been putting off");
 personality words (sharp, confident, lucky); predicting other people; talking to a type ("Scorpio
 Moons"); astrology terms on the main screen (signs other than in onboarding and Why this, houses,
 star names, planets, periods); medical, legal or money instructions; em dashes; scary words (death,

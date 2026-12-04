@@ -9,22 +9,30 @@
  "start_flag": "maintain",
  "headline_area": "mind",
  "hard": true,
- "notification": "Another slower one. If you can, keep the harder thing for 9:18am.",
+ "notification": "A slower day. It should feel easier from 9:18am.",
+ "lines_used": [
+  "and that's the day, not you",
+  "A day to keep money things simple.",
+  "An unhurried start, which suits routine work.",
+  "The clearest part of your day is now, until {t}.",
+  "Energy is lower than usual. Small breaks help.",
+  "Money matters can keep for now."
+ ],
  "home": {
-  "headline": "Another slower one, but your kinder hour comes early, at 9:18am.",
-  "summary": "Keep today small. Friday looks lighter.",
+  "headline": "A slower day, and that's the day, not you. Your easier hour is 9:18am.",
+  "summary": "Today asks for less. Friday looks lighter.",
   "chapters": [
    {
     "label": "Until 9:18am",
-    "text": "Steady work. Save the bigger thing for your hour."
+    "text": "Steady work. The bigger thing fits your hour better."
    },
    {
     "label": "9:18 to 10:15am",
-    "text": "Your kinder hour. Keep it for the thing that matters most."
+    "text": "Your easiest hour, if anything needs it."
    },
    {
     "label": "After that",
-    "text": "Keep it light. Friday looks lighter."
+    "text": "A light pace suits it. Friday looks lighter."
    }
   ],
   "areas": [
@@ -38,7 +46,7 @@
     "area": "money",
     "band": "careful",
     "lean": false,
-    "text": "Wait a day on anything you don't need."
+    "text": "A day to keep money things simple."
    },
    {
     "area": "love",
@@ -114,10 +122,10 @@
   },
   "theme": "Today leans towards the people around you. Conversations go further than tasks.",
   "headlines": {
-   "before": "Another slower one, but your kinder hour comes early, at 9:18am.",
+   "before": "A slower day, and that's the day, not you. Your easier hour is 9:18am.",
    "during": "The clearest part of your day is now, until 10:15am.",
    "after": "A low-key evening.",
-   "after_day": "An even afternoon. Nothing needs pushing."
+   "after_day": "An even afternoon, with nothing pressing."
   },
   "unders": {
    "before": "Today leans towards the people around you. Conversations go further than tasks.",
@@ -139,7 +147,7 @@
     "start": "2026-12-02T06:27:24+05:30",
     "end": "2026-12-02T12:00:00+05:30",
     "feel": "Even",
-    "line": "The clearest part of the day from 9:18am. An ordinary start. Clear the small things."
+    "line": "The clearest part of the day from 9:18am. An unhurried start, which suits routine work."
    },
    {
     "id": "afternoon",
@@ -157,7 +165,7 @@
     "start": "2026-12-02T17:00:00+05:30",
     "end": "2026-12-02T22:00:00+05:30",
     "feel": "Low-key",
-    "line": "Rest early. Tomorrow looks after itself."
+    "line": "An evening for rest. Tomorrow is a fresh day."
    }
   ],
   "areas_now": [
@@ -165,21 +173,21 @@
     "area": "feel",
     "name": "How you feel",
     "word": "low",
-    "text": "Energy is lower than usual. Don't judge the day by its first hours.",
+    "text": "Energy is lower than usual. Small breaks help.",
     "lean": false
    },
    {
     "area": "money",
     "name": "Money",
     "word": "hold back",
-    "text": "Wait a day on anything you don't need.",
+    "text": "Money matters can keep for now.",
     "lean": false
    },
    {
     "area": "love",
     "name": "People",
     "word": "tender",
-    "text": "Small comments can land harder than meant. Listen first.",
+    "text": "Small comments can land harder than meant, so listening first helps.",
     "lean": false
    }
   ],
@@ -222,20 +230,20 @@
   ]
  },
  "home_third": {
-  "headline": "Another slower one, but {name}'s kinder hour comes early, at 9:18am.",
-  "summary": "Keep today small. Friday looks lighter.",
+  "headline": "A slower day, and that's the day, not {name}. {name}'s easier hour is 9:18am.",
+  "summary": "Today asks for less. Friday looks lighter.",
   "chapters": [
    {
     "label": "Until 9:18am",
-    "text": "Steady work. Save the bigger thing for {name}'s hour."
+    "text": "Steady work. The bigger thing fits {name}'s hour better."
    },
    {
     "label": "9:18 to 10:15am",
-    "text": "{name}'s kinder hour. Keep it for the thing that matters most."
+    "text": "{name}'s easiest hour, if anything needs it."
    },
    {
     "label": "After that",
-    "text": "Keep it light. Friday looks lighter."
+    "text": "A light pace suits it. Friday looks lighter."
    }
   ],
   "areas": [
@@ -249,7 +257,7 @@
     "area": "money",
     "band": "careful",
     "lean": false,
-    "text": "Wait a day on anything you don't need."
+    "text": "A day to keep money things simple."
    },
    {
     "area": "love",
@@ -309,10 +317,10 @@
   },
   "theme": "Today leans towards the people around them. Conversations go further than tasks.",
   "headlines": {
-   "before": "Another slower one, but {name}'s kinder hour comes early, at 9:18am.",
+   "before": "A slower day, and that's the day, not {name}. {name}'s easier hour is 9:18am.",
    "during": "The clearest part of {name}'s day is now, until 10:15am.",
    "after": "A low-key evening.",
-   "after_day": "An even afternoon. Nothing needs pushing."
+   "after_day": "An even afternoon, with nothing pressing."
   },
   "unders": {
    "before": "Today leans towards the people around them. Conversations go further than tasks.",
@@ -334,7 +342,7 @@
     "start": "2026-12-02T06:27:24+05:30",
     "end": "2026-12-02T12:00:00+05:30",
     "feel": "Even",
-    "line": "The clearest part of the day from 9:18am. An ordinary start. Clear the small things."
+    "line": "The clearest part of the day from 9:18am. An unhurried start, which suits routine work."
    },
    {
     "id": "afternoon",
@@ -352,7 +360,7 @@
     "start": "2026-12-02T17:00:00+05:30",
     "end": "2026-12-02T22:00:00+05:30",
     "feel": "Low-key",
-    "line": "Rest early. Tomorrow looks after itself."
+    "line": "An evening for rest. Tomorrow is a fresh day."
    }
   ],
   "areas_now": [
@@ -360,21 +368,21 @@
     "area": "feel",
     "name": "How you feel",
     "word": "low",
-    "text": "Energy is lower than usual. Don't judge the day by its first hours.",
+    "text": "Energy is lower than usual. Small breaks help.",
     "lean": false
    },
    {
     "area": "money",
     "name": "Money",
     "word": "hold back",
-    "text": "Wait a day on anything you don't need.",
+    "text": "Money matters can keep for now.",
     "lean": false
    },
    {
     "area": "love",
     "name": "People",
     "word": "tender",
-    "text": "Small comments can land harder than meant. Listen first.",
+    "text": "Small comments can land harder than meant, so listening first helps.",
     "lean": false
    }
   ],

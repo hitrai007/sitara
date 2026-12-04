@@ -25,3 +25,30 @@ test("readings match the approved mocks for 5 people x 7 days", () => {
   }
   assert.equal(n, 35);
 });
+
+test("rotating lines never repeat within 7 days when the pool allows, and never twice in one reading", async () => {
+  const { buildNatal } = await import("../src/natal.ts");
+  const { buildDaily } = await import("../src/daily.ts");
+  const { POOLS } = await import("../src/reading.ts");
+  const natal = buildNatal({
+    user_id: "t", date: "1990-06-11", time: "14:20", time_precision: "exact",
+    place: { name: "Mumbai", lat: 19.076, lon: 72.8777, tz: "Asia/Kolkata" },
+  });
+  const city = { name: "Pune", lat: 18.5204, lon: 73.8567, tz: "Asia/Kolkata" };
+  const dailies = Array.from({ length: 60 }, (_, k) =>
+    buildDaily(natal, new Date(Date.parse("2027-01-01T12:00:00Z") + k * 86400e3).toISOString().slice(0, 10), city));
+  const rs = buildReadings(natal, dailies, "Sam");
+  const poolOf = new Map<string, string>();
+  for (const [name, lines] of Object.entries(POOLS)) for (const l of lines) poolOf.set(l, name);
+  rs.forEach((r, i) => {
+    assert.equal(new Set(r.lines_used).size, r.lines_used.length, `${r.date} same line twice`);
+    const before = rs.slice(Math.max(0, i - 7), i).flatMap((x) => x.lines_used);
+    for (const l of r.lines_used) {
+      const pool = poolOf.get(l)!;
+      const usedOfPool = new Set(before.filter((x) => poolOf.get(x) === pool));
+      // A repeat is allowed only when every line in that pool was shown in the last 7 days.
+      if (before.includes(l)) assert.ok(usedOfPool.size >= POOLS[pool].length - 1, `${r.date} repeats "${l}" too early`);
+    }
+    assert.ok(r.notification.length <= 90, `${r.date} push ${r.notification.length}`);
+  });
+});

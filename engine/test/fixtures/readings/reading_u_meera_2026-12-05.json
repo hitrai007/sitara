@@ -9,22 +9,30 @@
  "start_flag": "maintain",
  "headline_area": "work",
  "hard": false,
- "notification": "An ordinary day. 5:22pm is a good hour for emails, calls and paperwork.",
+ "notification": "A steady day. 5:22pm is a good hour for emails, calls and paperwork.",
+ "lines_used": [
+  "That hour suits {use}.",
+  "A regular morning, good for getting small things out of the way.",
+  "Even and workable.",
+  "A calm evening, fine at your own pace.",
+  "The clearest part of your day is now, until {t}.",
+  "Energy is up today. A good day to get moving."
+ ],
  "home": {
-  "headline": "An ordinary day, with a better hour at 5:22pm.",
-  "summary": "It's a good hour for emails, calls and paperwork. If nothing needs it, that's fine too.",
+  "headline": "A steady day, with its best hour at 5:22pm.",
+  "summary": "That hour suits emails, calls and paperwork.",
   "chapters": [
    {
     "label": "Until 5:22pm",
-    "text": "Ordinary pace. Clear the small things."
+    "text": "Ordinary pace, good for small things."
    },
    {
     "label": "5:22 to 6:31pm",
-    "text": "Your better hour. Use it if something needs it."
+    "text": "Your best hour, if something needs it."
    },
    {
     "label": "After that",
-    "text": "Keep it light."
+    "text": "A light pace suits it."
    }
   ],
   "areas": [],
@@ -90,10 +98,10 @@
   },
   "theme": "Today leans towards work and getting things done. Steady effort counts more than talk.",
   "headlines": {
-   "before": "An ordinary day, with a better hour at 5:22pm.",
+   "before": "A steady day, with its best hour at 5:22pm.",
    "during": "The clearest part of your day is now, until 6:31pm.",
    "after": "A quiet evening.",
-   "after_day": "An even afternoon. Nothing needs pushing."
+   "after_day": "An even afternoon, with nothing pressing."
   },
   "unders": {
    "before": "Today leans towards work and getting things done. Steady effort counts more than talk.",
@@ -115,7 +123,7 @@
     "start": "2026-12-05T07:00:19+05:30",
     "end": "2026-12-05T12:00:00+05:30",
     "feel": "Even",
-    "line": "A stuck stretch from 9:35am to 10:53am. Otherwise, an ordinary start. Clear the small things."
+    "line": "A stuck stretch from 9:35am to 10:53am. Otherwise, a regular morning, good for getting small things out of the way."
    },
    {
     "id": "afternoon",
@@ -133,7 +141,7 @@
     "start": "2026-12-05T17:00:00+05:30",
     "end": "2026-12-05T22:00:00+05:30",
     "feel": "Even",
-    "line": "The clearest part of the day from 5:22pm. A quiet evening. Nothing needs pushing."
+    "line": "The clearest part of the day from 5:22pm. A calm evening, fine at your own pace."
    }
   ],
   "areas_now": [
@@ -141,7 +149,7 @@
     "area": "feel",
     "name": "How you feel",
     "word": "bright",
-    "text": "You have energy to spare. Good for a walk or a fresh routine.",
+    "text": "Energy is up today. A good day to get moving.",
     "lean": true
    }
   ],
@@ -170,20 +178,20 @@
   ]
  },
  "home_third": {
-  "headline": "An ordinary day, with a better hour at 5:22pm.",
-  "summary": "It's a good hour for emails, calls and paperwork. If nothing needs it, that's fine too.",
+  "headline": "A steady day, with its best hour at 5:22pm.",
+  "summary": "That hour suits emails, calls and paperwork.",
   "chapters": [
    {
     "label": "Until 5:22pm",
-    "text": "Ordinary pace. Clear the small things."
+    "text": "Ordinary pace, good for small things."
    },
    {
     "label": "5:22 to 6:31pm",
-    "text": "{name}'s better hour. Use it if something needs it."
+    "text": "{name}'s best hour, if something needs it."
    },
    {
     "label": "After that",
-    "text": "Keep it light."
+    "text": "A light pace suits it."
    }
   ],
   "areas": [],
@@ -225,7 +233,7 @@
   ],
   "remedy_callback": null,
   "remedy_heading": "To make the most of it",
-  "remedy_intro": "The sky is on your side today. A small ritual helps you keep it that way.",
+  "remedy_intro": "The sky is on their side today. A small ritual helps you keep it that way.",
   "during": "{name} is in their good hour now, until 6:31pm.",
   "later": {
    "headline": "{name}'s good hour was at 5:22pm. The rest of the day runs steady.",
@@ -233,10 +241,10 @@
   },
   "theme": "Today leans towards work and getting things done. Steady effort counts more than talk.",
   "headlines": {
-   "before": "An ordinary day, with a better hour at 5:22pm.",
+   "before": "A steady day, with its best hour at 5:22pm.",
    "during": "The clearest part of {name}'s day is now, until 6:31pm.",
    "after": "A quiet evening.",
-   "after_day": "An even afternoon. Nothing needs pushing."
+   "after_day": "An even afternoon, with nothing pressing."
   },
   "unders": {
    "before": "Today leans towards work and getting things done. Steady effort counts more than talk.",
@@ -258,7 +266,7 @@
     "start": "2026-12-05T07:00:19+05:30",
     "end": "2026-12-05T12:00:00+05:30",
     "feel": "Even",
-    "line": "A stuck stretch from 9:35am to 10:53am. Otherwise, an ordinary start. Clear the small things."
+    "line": "A stuck stretch from 9:35am to 10:53am. Otherwise, a regular morning, good for getting small things out of the way."
    },
    {
     "id": "afternoon",
@@ -276,7 +284,7 @@
     "start": "2026-12-05T17:00:00+05:30",
     "end": "2026-12-05T22:00:00+05:30",
     "feel": "Even",
-    "line": "The clearest part of the day from 5:22pm. A quiet evening. Nothing needs pushing."
+    "line": "The clearest part of the day from 5:22pm. A calm evening, fine at their own pace."
    }
   ],
   "areas_now": [
@@ -284,7 +292,7 @@
     "area": "feel",
     "name": "How you feel",
     "word": "bright",
-    "text": "You have energy to spare. Good for a walk or a fresh routine.",
+    "text": "Energy is up today. A good day to get moving.",
     "lean": true
    }
   ],

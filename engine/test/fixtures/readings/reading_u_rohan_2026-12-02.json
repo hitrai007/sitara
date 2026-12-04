@@ -9,22 +9,30 @@
  "start_flag": "maintain",
  "headline_area": "mind",
  "hard": true,
- "notification": "A slower day. If you can, keep the harder thing for 7:46am.",
+ "notification": "A slower day. It should feel easier from 7:46am.",
+ "lines_used": [
+  "and that's the day, not you",
+  "Money can stay in the background today.",
+  "The clearest part of your day is now, until {t}.",
+  "A lower-energy day, better for steady than fast.",
+  "A day for wrapping things up rather than opening new ones.",
+  "Nothing about money needs deciding in a rush."
+ ],
  "home": {
-  "headline": "A slower day, and it isn't you. Your kinder hour is 7:46am.",
-  "summary": "If something has been sitting with you, 7:46am is a kinder hour for it. Tomorrow starts lighter.",
+  "headline": "A slower day, and that's the day, not you. Your easier hour is 7:46am.",
+  "summary": "7:46am suits numbers, bills and forms, if you feel up to it. Tomorrow starts lighter.",
   "chapters": [
    {
     "label": "Until 7:46am",
-    "text": "Ordinary pace. Clear the small things."
+    "text": "Ordinary pace, good for small things."
    },
    {
     "label": "7:46 to 8:27am",
-    "text": "Your kinder hour. Keep it for the thing that matters most."
+    "text": "Your easiest hour, if anything needs it."
    },
    {
     "label": "After that",
-    "text": "Keep it light. Tomorrow starts lighter."
+    "text": "A light pace suits it. Tomorrow starts lighter."
    }
   ],
   "areas": [
@@ -38,13 +46,13 @@
     "area": "work",
     "band": "steady",
     "lean": false,
-    "text": "Finish what you started. Don't open anything new before 7:46am."
+    "text": "Better for finishing what you started. New things sit better after 7:46am."
    },
    {
     "area": "money",
     "band": "steady",
     "lean": false,
-    "text": "Wait a day on anything you don't need."
+    "text": "Money can stay in the background today."
    }
   ],
   "window_lines": {
@@ -109,10 +117,10 @@
   },
   "theme": "Today leans towards money and the practical side of life. Small sums matter.",
   "headlines": {
-   "before": "A slower day, and it isn't you. Your kinder hour is 7:46am.",
+   "before": "A slower day, and that's the day, not you. Your easier hour is 7:46am.",
    "during": "The clearest part of your day is now, until 8:27am.",
    "after": "A slow evening.",
-   "after_day": "A slower afternoon. Keep it light."
+   "after_day": "A slower afternoon, better kept light."
   },
   "unders": {
    "before": "Today leans towards money and the practical side of life. Small sums matter.",
@@ -134,7 +142,7 @@
     "start": "2026-12-02T07:46:52+00:00",
     "end": "2026-12-02T12:00:00+00:00",
     "feel": "Clear, then patchy",
-    "line": "A stuck stretch from 11:49am to 12:50pm. Otherwise, stick to what's already on your list. It picks up later."
+    "line": "A stuck stretch from 11:49am to 12:50pm. Otherwise, better for what's already on your list. It picks up later."
    },
    {
     "id": "afternoon",
@@ -152,7 +160,7 @@
     "start": "2026-12-02T17:00:00+00:00",
     "end": "2026-12-02T22:00:00+00:00",
     "feel": "Slow and quiet",
-    "line": "Keep it light. Leave decisions for another day."
+    "line": "A light evening suits it. Decisions can wait."
    }
   ],
   "areas_now": [
@@ -160,21 +168,21 @@
     "area": "feel",
     "name": "How you feel",
     "word": "low",
-    "text": "Energy is lower than usual. Don't judge the day by its first hours.",
+    "text": "A lower-energy day, better for steady than fast.",
     "lean": false
    },
    {
     "area": "work",
     "name": "Work",
     "word": "slow start",
-    "text": "Finish rather than start. Anything that needs a reply goes better later.",
+    "text": "A day for wrapping things up rather than opening new ones.",
     "lean": false
    },
    {
     "area": "money",
     "name": "Money",
     "word": "hold back",
-    "text": "Wait a day on anything you don't need.",
+    "text": "Nothing about money needs deciding in a rush.",
     "lean": false
    }
   ],
@@ -210,20 +218,20 @@
   ]
  },
  "home_third": {
-  "headline": "A slower day, and it isn't {name}. {name}'s kinder hour is 7:46am.",
-  "summary": "If something has been sitting with {name}, 7:46am is a kinder hour for it. Tomorrow starts lighter.",
+  "headline": "A slower day, and that's the day, not {name}. {name}'s easier hour is 7:46am.",
+  "summary": "7:46am suits numbers, bills and forms, if {name} feels up to it. Tomorrow starts lighter.",
   "chapters": [
    {
     "label": "Until 7:46am",
-    "text": "Ordinary pace. Clear the small things."
+    "text": "Ordinary pace, good for small things."
    },
    {
     "label": "7:46 to 8:27am",
-    "text": "{name}'s kinder hour. Keep it for the thing that matters most."
+    "text": "{name}'s easiest hour, if anything needs it."
    },
    {
     "label": "After that",
-    "text": "Keep it light. Tomorrow starts lighter."
+    "text": "A light pace suits it. Tomorrow starts lighter."
    }
   ],
   "areas": [
@@ -237,13 +245,13 @@
     "area": "work",
     "band": "steady",
     "lean": false,
-    "text": "Finish what you started. Don't open anything new before 7:46am."
+    "text": "Better for finishing what they started. New things sit better after 7:46am."
    },
    {
     "area": "money",
     "band": "steady",
     "lean": false,
-    "text": "Wait a day on anything you don't need."
+    "text": "Money can stay in the background today."
    }
   ],
   "window_lines": {
@@ -292,10 +300,10 @@
   },
   "theme": "Today leans towards money and the practical side of life. Small sums matter.",
   "headlines": {
-   "before": "A slower day, and it isn't {name}. {name}'s kinder hour is 7:46am.",
+   "before": "A slower day, and that's the day, not {name}. {name}'s easier hour is 7:46am.",
    "during": "The clearest part of {name}'s day is now, until 8:27am.",
    "after": "A slow evening.",
-   "after_day": "A slower afternoon. Keep it light."
+   "after_day": "A slower afternoon, better kept light."
   },
   "unders": {
    "before": "Today leans towards money and the practical side of life. Small sums matter.",
@@ -317,7 +325,7 @@
     "start": "2026-12-02T07:46:52+00:00",
     "end": "2026-12-02T12:00:00+00:00",
     "feel": "Clear, then patchy",
-    "line": "A stuck stretch from 11:49am to 12:50pm. Otherwise, stick to what's already on your list. It picks up later."
+    "line": "A stuck stretch from 11:49am to 12:50pm. Otherwise, better for what's already on your list. It picks up later."
    },
    {
     "id": "afternoon",
@@ -335,7 +343,7 @@
     "start": "2026-12-02T17:00:00+00:00",
     "end": "2026-12-02T22:00:00+00:00",
     "feel": "Slow and quiet",
-    "line": "Keep it light. Leave decisions for another day."
+    "line": "A light evening suits it. Decisions can wait."
    }
   ],
   "areas_now": [
@@ -343,21 +351,21 @@
     "area": "feel",
     "name": "How you feel",
     "word": "low",
-    "text": "Energy is lower than usual. Don't judge the day by its first hours.",
+    "text": "A lower-energy day, better for steady than fast.",
     "lean": false
    },
    {
     "area": "work",
     "name": "Work",
     "word": "slow start",
-    "text": "Finish rather than start. Anything that needs a reply goes better later.",
+    "text": "A day for wrapping things up rather than opening new ones.",
     "lean": false
    },
    {
     "area": "money",
     "name": "Money",
     "word": "hold back",
-    "text": "Wait a day on anything you don't need.",
+    "text": "Nothing about money needs deciding in a rush.",
     "lean": false
    }
   ],

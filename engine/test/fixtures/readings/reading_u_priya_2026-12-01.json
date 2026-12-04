@@ -9,22 +9,28 @@
  "start_flag": "begin",
  "headline_area": "work",
  "hard": false,
- "notification": "A good day. Around 7 to 9am is the better window.",
+ "notification": "A good day. Around 7 to 9am is the easiest window.",
+ "lines_used": [
+  "Energy is up today. A good day to get moving.",
+  "A good day for work that's already in motion.",
+  "More energy than usual, which suits something active.",
+  "Effort goes further today, good for following up on something already moving."
+ ],
  "home": {
   "headline": "A good day, at its best in the morning.",
-  "summary": "The better window is around 7 to 9am. If something can wait, wait for then. We don't have your birth time, so this is a window rather than an exact hour.",
+  "summary": "The easiest window is around 7 to 9am, if anything can wait until then. We don't have your birth time, so this is a window rather than an exact hour.",
   "chapters": [
    {
     "label": "Until 7am",
-    "text": "Steady work. Save the bigger thing for your hour."
+    "text": "Steady work. The bigger thing fits your hour better."
    },
    {
     "label": "7 to 9am",
-    "text": "Your better hour. Use it if something needs it."
+    "text": "Your best hour, if something needs it."
    },
    {
     "label": "After that",
-    "text": "Keep going on what you started."
+    "text": "Good for carrying on with what you started."
    }
   ],
   "areas": [
@@ -32,13 +38,13 @@
     "area": "feel",
     "band": "good",
     "lean": true,
-    "text": "You have energy to spare. Good for a workout or a fresh routine."
+    "text": "Energy is up today. A good day to get moving."
    },
    {
     "area": "work",
     "band": "good",
     "lean": true,
-    "text": "Follow up on something already moving. Effort lands today."
+    "text": "A good day for work that's already in motion."
    },
    {
     "area": "money",
@@ -99,13 +105,13 @@
   "remedy_intro": "The sky is on your side today. A small ritual helps you keep it that way.",
   "during": "You're in your good hour now, until 9am.",
   "later": {
-   "headline": "Your better window was around 7 to 9am. The rest of the day stays easy.",
+   "headline": "Your easiest window was around 7 to 9am. The rest of the day stays easy.",
    "summary": "Tomorrow brings a new hour."
   },
   "theme": "Today leans towards work and getting things done. Steady effort counts more than talk.",
   "headlines": {
    "before": "A good day, at its best in the morning.",
-   "during": "Your better window is now, until 9am.",
+   "during": "Your easiest window is now, until 9am.",
    "after": "A warm, easy evening.",
    "after_day": "An easy afternoon ahead."
   },
@@ -124,7 +130,7 @@
     "start": "2026-12-01T07:04:25-08:00",
     "end": "2026-12-01T12:00:00-08:00",
     "feel": "Easy",
-    "line": "An easy start. Get the awkward task done early."
+    "line": "An easy start. The awkward task feels lighter early on."
    },
    {
     "id": "afternoon",
@@ -159,21 +165,21 @@
     "area": "feel",
     "name": "How you feel",
     "word": "bright",
-    "text": "You have energy to spare. Good for a walk or a fresh routine.",
+    "text": "More energy than usual, which suits something active.",
     "lean": true
    },
    {
     "area": "work",
     "name": "Work",
     "word": "moving",
-    "text": "Effort lands today. Follow up on something already moving.",
+    "text": "Effort goes further today, good for following up on something already moving.",
     "lean": true
    },
    {
     "area": "money",
     "name": "Money",
     "word": "steady",
-    "text": "A good day to ask, settle or plan.",
+    "text": "A calm day for everyday money things, like bills and lists.",
     "lean": true
    }
   ],
@@ -214,19 +220,19 @@
  },
  "home_third": {
   "headline": "A good day, at its best in the morning.",
-  "summary": "The better window is around 7 to 9am. If something can wait, wait for then. We don't have {name}'s birth time, so this is a window rather than an exact hour.",
+  "summary": "The easiest window is around 7 to 9am, if anything can wait until then. We don't have {name}'s birth time, so this is a window rather than an exact hour.",
   "chapters": [
    {
     "label": "Until 7am",
-    "text": "Steady work. Save the bigger thing for {name}'s hour."
+    "text": "Steady work. The bigger thing fits {name}'s hour better."
    },
    {
     "label": "7 to 9am",
-    "text": "{name}'s better hour. Use it if something needs it."
+    "text": "{name}'s best hour, if something needs it."
    },
    {
     "label": "After that",
-    "text": "Keep going on what you started."
+    "text": "Good for carrying on with what they started."
    }
   ],
   "areas": [
@@ -234,13 +240,13 @@
     "area": "feel",
     "band": "good",
     "lean": true,
-    "text": "You have energy to spare. Good for a workout or a fresh routine."
+    "text": "Energy is up today. A good day to get moving."
    },
    {
     "area": "work",
     "band": "good",
     "lean": true,
-    "text": "Follow up on something already moving. Effort lands today."
+    "text": "A good day for work that's already in motion."
    },
    {
     "area": "money",
@@ -282,16 +288,16 @@
   ],
   "remedy_callback": null,
   "remedy_heading": "To make the most of it",
-  "remedy_intro": "The sky is on your side today. A small ritual helps you keep it that way.",
+  "remedy_intro": "The sky is on their side today. A small ritual helps you keep it that way.",
   "during": "{name} is in their good hour now, until 9am.",
   "later": {
-   "headline": "{name}'s better window was around 7 to 9am. The rest of the day stays easy.",
+   "headline": "{name}'s easiest window was around 7 to 9am. The rest of the day stays easy.",
    "summary": "Tomorrow brings a new hour."
   },
   "theme": "Today leans towards work and getting things done. Steady effort counts more than talk.",
   "headlines": {
    "before": "A good day, at its best in the morning.",
-   "during": "{name}'s better window is now, until 9am.",
+   "during": "{name}'s easiest window is now, until 9am.",
    "after": "A warm, easy evening.",
    "after_day": "An easy afternoon ahead."
   },
@@ -310,7 +316,7 @@
     "start": "2026-12-01T07:04:25-08:00",
     "end": "2026-12-01T12:00:00-08:00",
     "feel": "Easy",
-    "line": "An easy start. Get the awkward task done early."
+    "line": "An easy start. The awkward task feels lighter early on."
    },
    {
     "id": "afternoon",
@@ -345,21 +351,21 @@
     "area": "feel",
     "name": "How you feel",
     "word": "bright",
-    "text": "You have energy to spare. Good for a walk or a fresh routine.",
+    "text": "More energy than usual, which suits something active.",
     "lean": true
    },
    {
     "area": "work",
     "name": "Work",
     "word": "moving",
-    "text": "Effort lands today. Follow up on something already moving.",
+    "text": "Effort goes further today, good for following up on something already moving.",
     "lean": true
    },
    {
     "area": "money",
     "name": "Money",
     "word": "steady",
-    "text": "A good day to ask, settle or plan.",
+    "text": "A calm day for everyday money things, like bills and lists.",
     "lean": true
    }
   ],

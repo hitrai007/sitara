@@ -9,22 +9,28 @@
  "start_flag": "maintain",
  "headline_area": "health",
  "hard": false,
- "notification": "An ordinary day. Around 9 to 11am is the better window.",
+ "notification": "An ordinary day. Around 9 to 11am is the easiest window.",
+ "lines_used": [
+  "An even start. Small tasks go quickly.",
+  "An unremarkable afternoon, easy to get through.",
+  "An even evening that asks little of you.",
+  "A lively day, good for a workout or a long walk."
+ ],
  "home": {
   "headline": "An ordinary day, easier in the morning.",
-  "summary": "The better window is around 9 to 11am. If something can wait, wait for then.",
+  "summary": "The easiest window is around 9 to 11am, if anything can wait until then.",
   "chapters": [
    {
     "label": "Until 9am",
-    "text": "Ordinary pace. Clear the small things."
+    "text": "Ordinary pace, good for small things."
    },
    {
     "label": "9 to 11am",
-    "text": "Your better hour. Use it if something needs it."
+    "text": "Your best hour, if something needs it."
    },
    {
     "label": "After that",
-    "text": "Keep it light."
+    "text": "A light pace suits it."
    }
   ],
   "areas": [],
@@ -76,15 +82,15 @@
   "remedy_intro": "The sky is on your side today. A small ritual helps you keep it that way.",
   "during": "You're in your good hour now, until 11am.",
   "later": {
-   "headline": "Your better window was around 9 to 11am. The rest of the day runs steady.",
+   "headline": "Your easiest window was around 9 to 11am. The rest of the day runs steady.",
    "summary": "Tomorrow brings a new hour."
   },
   "theme": "Today leans towards your body and energy. How you pace yourself shapes the day.",
   "headlines": {
    "before": "An ordinary day, easier in the morning.",
-   "during": "Your better window is now, until 11am.",
+   "during": "Your easiest window is now, until 11am.",
    "after": "A quiet evening.",
-   "after_day": "An even afternoon. Nothing needs pushing."
+   "after_day": "An even afternoon, with nothing pressing."
   },
   "unders": {
    "before": "Today leans towards your body and energy. How you pace yourself shapes the day.",
@@ -110,7 +116,7 @@
     "start": "2026-12-07T12:00:00-08:00",
     "end": "2026-12-07T17:00:00-08:00",
     "feel": "Even",
-    "line": "Even and workable."
+    "line": "An unremarkable afternoon, easy to get through."
    },
    {
     "id": "evening",
@@ -119,7 +125,7 @@
     "start": "2026-12-07T17:00:00-08:00",
     "end": "2026-12-07T22:00:00-08:00",
     "feel": "Even",
-    "line": "A quiet evening. Nothing needs pushing."
+    "line": "An even evening that asks little of you."
    }
   ],
   "areas_now": [
@@ -127,7 +133,7 @@
     "area": "feel",
     "name": "How you feel",
     "word": "bright",
-    "text": "You have energy to spare. Good for a walk or a fresh routine.",
+    "text": "A lively day, good for a workout or a long walk.",
     "lean": true
    }
   ],
@@ -157,19 +163,19 @@
  },
  "home_third": {
   "headline": "An ordinary day, easier in the morning.",
-  "summary": "The better window is around 9 to 11am. If something can wait, wait for then.",
+  "summary": "The easiest window is around 9 to 11am, if anything can wait until then.",
   "chapters": [
    {
     "label": "Until 9am",
-    "text": "Ordinary pace. Clear the small things."
+    "text": "Ordinary pace, good for small things."
    },
    {
     "label": "9 to 11am",
-    "text": "{name}'s better hour. Use it if something needs it."
+    "text": "{name}'s best hour, if something needs it."
    },
    {
     "label": "After that",
-    "text": "Keep it light."
+    "text": "A light pace suits it."
    }
   ],
   "areas": [],
@@ -202,18 +208,18 @@
   ],
   "remedy_callback": null,
   "remedy_heading": "To make the most of it",
-  "remedy_intro": "The sky is on your side today. A small ritual helps you keep it that way.",
+  "remedy_intro": "The sky is on their side today. A small ritual helps you keep it that way.",
   "during": "{name} is in their good hour now, until 11am.",
   "later": {
-   "headline": "{name}'s better window was around 9 to 11am. The rest of the day runs steady.",
+   "headline": "{name}'s easiest window was around 9 to 11am. The rest of the day runs steady.",
    "summary": "Tomorrow brings a new hour."
   },
   "theme": "Today leans towards your body and energy. How you pace yourself shapes the day.",
   "headlines": {
    "before": "An ordinary day, easier in the morning.",
-   "during": "{name}'s better window is now, until 11am.",
+   "during": "{name}'s easiest window is now, until 11am.",
    "after": "A quiet evening.",
-   "after_day": "An even afternoon. Nothing needs pushing."
+   "after_day": "An even afternoon, with nothing pressing."
   },
   "unders": {
    "before": "Today leans towards your body and energy. How you pace yourself shapes the day.",
@@ -239,7 +245,7 @@
     "start": "2026-12-07T12:00:00-08:00",
     "end": "2026-12-07T17:00:00-08:00",
     "feel": "Even",
-    "line": "Even and workable."
+    "line": "An unremarkable afternoon, easy to get through."
    },
    {
     "id": "evening",
@@ -248,7 +254,7 @@
     "start": "2026-12-07T17:00:00-08:00",
     "end": "2026-12-07T22:00:00-08:00",
     "feel": "Even",
-    "line": "A quiet evening. Nothing needs pushing."
+    "line": "An even evening that asks little of {name}."
    }
   ],
   "areas_now": [
@@ -256,7 +262,7 @@
     "area": "feel",
     "name": "How you feel",
     "word": "bright",
-    "text": "You have energy to spare. Good for a walk or a fresh routine.",
+    "text": "A lively day, good for a workout or a long walk.",
     "lean": true
    }
   ],

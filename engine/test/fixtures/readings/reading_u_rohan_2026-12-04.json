@@ -9,22 +9,31 @@
  "start_flag": "maintain",
  "headline_area": "mind",
  "hard": true,
- "notification": "A heavy morning. If you can, keep the harder thing for 6:31pm.",
+ "notification": "A heavy morning. It should feel easier from 6:31pm.",
+ "lines_used": [
+  "and it's the sky, not you",
+  "A day to keep money things simple.",
+  "A gentle evening, with no rush in it.",
+  "The day is at its easiest now, until {t}.",
+  "Energy runs a little low today, so a gentler pace suits it.",
+  "Not a day for new starts at work. Wrapping up suits it.",
+  "Money matters can keep for now."
+ ],
  "home": {
-  "headline": "A heavy morning, and it isn't you. It should feel lighter from 6:31pm.",
-  "summary": "Let 6:31pm be the first thing that asks something of you. Tomorrow starts lighter.",
+  "headline": "A heavy morning, and it's the sky, not you. It should feel lighter from 6:31pm.",
+  "summary": "From 6:31pm, the day should ask less of you. Tomorrow starts lighter.",
   "chapters": [
    {
     "label": "Until 6:31pm",
-    "text": "Go slow. Finish things rather than start new ones."
+    "text": "A slower stretch, better for finishing than starting."
    },
    {
     "label": "6:31 to 7:51pm",
-    "text": "Your kinder hour. Keep it for the thing that matters most."
+    "text": "Your easiest hour, if anything needs it."
    },
    {
     "label": "After that",
-    "text": "Keep it light. Tomorrow starts lighter."
+    "text": "A light pace suits it. Tomorrow starts lighter."
    }
   ],
   "areas": [
@@ -38,20 +47,20 @@
     "area": "work",
     "band": "steady",
     "lean": false,
-    "text": "Finish what you started. Don't open anything new before 6:31pm."
+    "text": "Better for finishing what you started. New things sit better after 6:31pm."
    },
    {
     "area": "money",
     "band": "steady",
     "lean": false,
-    "text": "Wait a day on anything you don't need."
+    "text": "A day to keep money things simple."
    }
   ],
   "window_lines": {
    "best": {
     "start": "2026-12-04T18:31:24+00:00",
     "end": "2026-12-04T19:51:21+00:00",
-    "text": "Your kinder hour today."
+    "text": "The easiest hour today."
    },
    "avoid": {
     "start": "2026-12-04T10:50:17+00:00",
@@ -109,10 +118,10 @@
   },
   "theme": "Today leans towards work and getting things done. Steady effort counts more than talk.",
   "headlines": {
-   "before": "A heavy morning, and it isn't you. It should feel lighter from 6:31pm.",
-   "during": "The clearest part of your day is now, until 7:51pm.",
+   "before": "A heavy morning, and it's the sky, not you. It should feel lighter from 6:31pm.",
+   "during": "The day is at its easiest now, until 7:51pm.",
    "after": "A quiet evening.",
-   "after_day": "A slower afternoon. Keep it light."
+   "after_day": "A slower afternoon, better kept light."
   },
   "unders": {
    "before": "Today leans towards work and getting things done. Steady effort counts more than talk.",
@@ -134,7 +143,7 @@
     "start": "2026-12-04T07:49:33+00:00",
     "end": "2026-12-04T12:00:00+00:00",
     "feel": "Slow to get going",
-    "line": "A stuck stretch from 10:50am to 11:50am. Otherwise, stick to what's already on your list. It picks up later."
+    "line": "A stuck stretch from 10:50am to 11:50am. Otherwise, better for what's already on your list. It picks up later."
    },
    {
     "id": "afternoon",
@@ -152,7 +161,7 @@
     "start": "2026-12-04T17:00:00+00:00",
     "end": "2026-12-04T22:00:00+00:00",
     "feel": "Even",
-    "line": "The clearest part of the day from 6:31pm. A quiet evening. Nothing needs pushing."
+    "line": "The clearest part of the day from 6:31pm. A gentle evening, with no rush in it."
    }
   ],
   "areas_now": [
@@ -160,21 +169,21 @@
     "area": "feel",
     "name": "How you feel",
     "word": "low",
-    "text": "Energy is lower than usual. Don't judge the day by its first hours.",
+    "text": "Energy runs a little low today, so a gentler pace suits it.",
     "lean": false
    },
    {
     "area": "work",
     "name": "Work",
     "word": "slow start",
-    "text": "Finish rather than start. Anything that needs a reply goes better later.",
+    "text": "Not a day for new starts at work. Wrapping up suits it.",
     "lean": false
    },
    {
     "area": "money",
     "name": "Money",
     "word": "hold back",
-    "text": "Wait a day on anything you don't need.",
+    "text": "Money matters can keep for now.",
     "lean": false
    }
   ],
@@ -214,20 +223,20 @@
   ]
  },
  "home_third": {
-  "headline": "A heavy morning, and it isn't {name}. It should feel lighter from 6:31pm.",
-  "summary": "Let 6:31pm be the first thing that asks something of {name}. Tomorrow starts lighter.",
+  "headline": "A heavy morning, and it's the sky, not {name}. It should feel lighter from 6:31pm.",
+  "summary": "From 6:31pm, the day should ask less of {name}. Tomorrow starts lighter.",
   "chapters": [
    {
     "label": "Until 6:31pm",
-    "text": "Go slow. Finish things rather than start new ones."
+    "text": "A slower stretch, better for finishing than starting."
    },
    {
     "label": "6:31 to 7:51pm",
-    "text": "{name}'s kinder hour. Keep it for the thing that matters most."
+    "text": "{name}'s easiest hour, if anything needs it."
    },
    {
     "label": "After that",
-    "text": "Keep it light. Tomorrow starts lighter."
+    "text": "A light pace suits it. Tomorrow starts lighter."
    }
   ],
   "areas": [
@@ -241,20 +250,20 @@
     "area": "work",
     "band": "steady",
     "lean": false,
-    "text": "Finish what you started. Don't open anything new before 6:31pm."
+    "text": "Better for finishing what they started. New things sit better after 6:31pm."
    },
    {
     "area": "money",
     "band": "steady",
     "lean": false,
-    "text": "Wait a day on anything you don't need."
+    "text": "A day to keep money things simple."
    }
   ],
   "window_lines": {
    "best": {
     "start": "2026-12-04T18:31:24+00:00",
     "end": "2026-12-04T19:51:21+00:00",
-    "text": "{name}'s kinder hour today."
+    "text": "The easiest hour today."
    },
    "avoid": {
     "start": "2026-12-04T10:50:17+00:00",
@@ -296,10 +305,10 @@
   },
   "theme": "Today leans towards work and getting things done. Steady effort counts more than talk.",
   "headlines": {
-   "before": "A heavy morning, and it isn't {name}. It should feel lighter from 6:31pm.",
-   "during": "The clearest part of {name}'s day is now, until 7:51pm.",
+   "before": "A heavy morning, and it's the sky, not {name}. It should feel lighter from 6:31pm.",
+   "during": "The day is at its easiest now, until 7:51pm.",
    "after": "A quiet evening.",
-   "after_day": "A slower afternoon. Keep it light."
+   "after_day": "A slower afternoon, better kept light."
   },
   "unders": {
    "before": "Today leans towards work and getting things done. Steady effort counts more than talk.",
@@ -321,7 +330,7 @@
     "start": "2026-12-04T07:49:33+00:00",
     "end": "2026-12-04T12:00:00+00:00",
     "feel": "Slow to get going",
-    "line": "A stuck stretch from 10:50am to 11:50am. Otherwise, stick to what's already on your list. It picks up later."
+    "line": "A stuck stretch from 10:50am to 11:50am. Otherwise, better for what's already on your list. It picks up later."
    },
    {
     "id": "afternoon",
@@ -339,7 +348,7 @@
     "start": "2026-12-04T17:00:00+00:00",
     "end": "2026-12-04T22:00:00+00:00",
     "feel": "Even",
-    "line": "The clearest part of the day from 6:31pm. A quiet evening. Nothing needs pushing."
+    "line": "The clearest part of the day from 6:31pm. A gentle evening, with no rush in it."
    }
   ],
   "areas_now": [
@@ -347,21 +356,21 @@
     "area": "feel",
     "name": "How you feel",
     "word": "low",
-    "text": "Energy is lower than usual. Don't judge the day by its first hours.",
+    "text": "Energy runs a little low today, so a gentler pace suits it.",
     "lean": false
    },
    {
     "area": "work",
     "name": "Work",
     "word": "slow start",
-    "text": "Finish rather than start. Anything that needs a reply goes better later.",
+    "text": "Not a day for new starts at work. Wrapping up suits it.",
     "lean": false
    },
    {
     "area": "money",
     "name": "Money",
     "word": "hold back",
-    "text": "Wait a day on anything you don't need.",
+    "text": "Money matters can keep for now.",
     "lean": false
    }
   ],

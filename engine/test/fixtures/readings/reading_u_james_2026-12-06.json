@@ -9,22 +9,30 @@
  "start_flag": "maintain",
  "headline_area": "love",
  "hard": false,
- "notification": "An ordinary day. 7:52am is a good hour for saying what you mean, kindly.",
+ "notification": "A steady day. 7:52am is a good hour for saying what you mean, kindly.",
+ "lines_used": [
+  "That hour suits {use}.",
+  "An ordinary start, good for small jobs.",
+  "A steady afternoon, nothing out of the ordinary.",
+  "An even evening that asks little of you.",
+  "This is the easiest stretch of your day, until {t}.",
+  "More energy than usual, which suits something active."
+ ],
  "home": {
-  "headline": "An ordinary day, with a better hour at 7:52am.",
-  "summary": "It's a good hour for saying what you mean, kindly. If nothing needs it, that's fine too.",
+  "headline": "A steady day, with its best hour at 7:52am.",
+  "summary": "That hour suits saying what you mean, kindly.",
   "chapters": [
    {
     "label": "Until 7:52am",
-    "text": "Steady work. Save the bigger thing for your hour."
+    "text": "Steady work. The bigger thing fits your hour better."
    },
    {
     "label": "7:52 to 8:31am",
-    "text": "Your better hour. Use it if something needs it."
+    "text": "Your best hour, if something needs it."
    },
    {
     "label": "After that",
-    "text": "Keep it light."
+    "text": "A light pace suits it."
    }
   ],
   "areas": [],
@@ -90,10 +98,10 @@
   },
   "theme": "Today leans towards the people around you. Conversations go further than tasks.",
   "headlines": {
-   "before": "An ordinary day, with a better hour at 7:52am.",
-   "during": "The clearest part of your day is now, until 8:31am.",
+   "before": "A steady day, with its best hour at 7:52am.",
+   "during": "This is the easiest stretch of your day, until 8:31am.",
    "after": "A quiet evening.",
-   "after_day": "An even afternoon. Nothing needs pushing."
+   "after_day": "An even afternoon, with nothing pressing."
   },
   "unders": {
    "before": "Today leans towards the people around you. Conversations go further than tasks.",
@@ -115,7 +123,7 @@
     "start": "2026-12-06T07:52:05+00:00",
     "end": "2026-12-06T12:00:00+00:00",
     "feel": "Even",
-    "line": "The clearest part of the day from 7:52am. An ordinary start. Clear the small things."
+    "line": "The clearest part of the day from 7:52am. An ordinary start, good for small jobs."
    },
    {
     "id": "afternoon",
@@ -124,7 +132,7 @@
     "start": "2026-12-06T12:00:00+00:00",
     "end": "2026-12-06T17:00:00+00:00",
     "feel": "Even",
-    "line": "A stuck stretch from 2:50pm to 3:50pm. Otherwise, even and workable."
+    "line": "A stuck stretch from 2:50pm to 3:50pm. Otherwise, a steady afternoon, nothing out of the ordinary."
    },
    {
     "id": "evening",
@@ -133,7 +141,7 @@
     "start": "2026-12-06T17:00:00+00:00",
     "end": "2026-12-06T22:00:00+00:00",
     "feel": "Even",
-    "line": "A quiet evening. Nothing needs pushing."
+    "line": "An even evening that asks little of you."
    },
    {
     "id": "night",
@@ -150,7 +158,7 @@
     "area": "feel",
     "name": "How you feel",
     "word": "bright",
-    "text": "You have energy to spare. Good for a walk or a fresh routine.",
+    "text": "More energy than usual, which suits something active.",
     "lean": true
    }
   ],
@@ -183,20 +191,20 @@
   ]
  },
  "home_third": {
-  "headline": "An ordinary day, with a better hour at 7:52am.",
-  "summary": "It's a good hour for saying what you mean, kindly. If nothing needs it, that's fine too.",
+  "headline": "A steady day, with its best hour at 7:52am.",
+  "summary": "That hour suits saying what you mean, kindly.",
   "chapters": [
    {
     "label": "Until 7:52am",
-    "text": "Steady work. Save the bigger thing for {name}'s hour."
+    "text": "Steady work. The bigger thing fits {name}'s hour better."
    },
    {
     "label": "7:52 to 8:31am",
-    "text": "{name}'s better hour. Use it if something needs it."
+    "text": "{name}'s best hour, if something needs it."
    },
    {
     "label": "After that",
-    "text": "Keep it light."
+    "text": "A light pace suits it."
    }
   ],
   "areas": [],
@@ -238,7 +246,7 @@
   ],
   "remedy_callback": null,
   "remedy_heading": "To make the most of it",
-  "remedy_intro": "The sky is on your side today. A small ritual helps you keep it that way.",
+  "remedy_intro": "The sky is on their side today. A small ritual helps you keep it that way.",
   "during": "{name} is in their good hour now, until 8:31am.",
   "later": {
    "headline": "{name}'s good hour was at 7:52am. The rest of the day runs steady.",
@@ -246,10 +254,10 @@
   },
   "theme": "Today leans towards the people around them. Conversations go further than tasks.",
   "headlines": {
-   "before": "An ordinary day, with a better hour at 7:52am.",
-   "during": "The clearest part of {name}'s day is now, until 8:31am.",
+   "before": "A steady day, with its best hour at 7:52am.",
+   "during": "This is the easiest stretch of {name}'s day, until 8:31am.",
    "after": "A quiet evening.",
-   "after_day": "An even afternoon. Nothing needs pushing."
+   "after_day": "An even afternoon, with nothing pressing."
   },
   "unders": {
    "before": "Today leans towards the people around them. Conversations go further than tasks.",
@@ -271,7 +279,7 @@
     "start": "2026-12-06T07:52:05+00:00",
     "end": "2026-12-06T12:00:00+00:00",
     "feel": "Even",
-    "line": "The clearest part of the day from 7:52am. An ordinary start. Clear the small things."
+    "line": "The clearest part of the day from 7:52am. An ordinary start, good for small jobs."
    },
    {
     "id": "afternoon",
@@ -280,7 +288,7 @@
     "start": "2026-12-06T12:00:00+00:00",
     "end": "2026-12-06T17:00:00+00:00",
     "feel": "Even",
-    "line": "A stuck stretch from 2:50pm to 3:50pm. Otherwise, even and workable."
+    "line": "A stuck stretch from 2:50pm to 3:50pm. Otherwise, a steady afternoon, nothing out of the ordinary."
    },
    {
     "id": "evening",
@@ -289,7 +297,7 @@
     "start": "2026-12-06T17:00:00+00:00",
     "end": "2026-12-06T22:00:00+00:00",
     "feel": "Even",
-    "line": "A quiet evening. Nothing needs pushing."
+    "line": "An even evening that asks little of {name}."
    },
    {
     "id": "night",
@@ -306,7 +314,7 @@
     "area": "feel",
     "name": "How you feel",
     "word": "bright",
-    "text": "You have energy to spare. Good for a walk or a fresh routine.",
+    "text": "More energy than usual, which suits something active.",
     "lean": true
    }
   ],

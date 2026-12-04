@@ -9,22 +9,33 @@
  "start_flag": "maintain",
  "headline_area": "mind",
  "hard": false,
- "notification": "An ordinary day. 7:46am is a good hour for numbers, bills and forms.",
+ "notification": "A steady day. 7:46am is a good hour for numbers, bills and forms.",
+ "lines_used": [
+  "That hour suits {use}.",
+  "Nothing about money needs deciding in a rush.",
+  "A regular morning, good for getting small things out of the way.",
+  "An unremarkable afternoon, easy to get through.",
+  "A plain evening, good for winding down.",
+  "You're in the best part of today, until {t}.",
+  "Energy is lower than usual, and the first hours may not tell the whole story.",
+  "Work moves slower, so finishing suits it more than starting.",
+  "A day to keep money things simple."
+ ],
  "home": {
-  "headline": "An ordinary day, with a better hour at 7:46am.",
-  "summary": "It's a good hour for numbers, bills and forms. If nothing needs it, that's fine too.",
+  "headline": "A steady day, with its best hour at 7:46am.",
+  "summary": "That hour suits numbers, bills and forms.",
   "chapters": [
    {
     "label": "Until 7:46am",
-    "text": "Ordinary pace. Clear the small things."
+    "text": "Ordinary pace, good for small things."
    },
    {
     "label": "7:46 to 8:27am",
-    "text": "Your better hour. Use it if something needs it."
+    "text": "Your best hour, if something needs it."
    },
    {
     "label": "After that",
-    "text": "Keep it light."
+    "text": "A light pace suits it."
    }
   ],
   "areas": [
@@ -38,13 +49,13 @@
     "area": "work",
     "band": "steady",
     "lean": false,
-    "text": "Finish what you started. Don't open anything new before 7:46am."
+    "text": "Better for finishing what you started. New things sit better after 7:46am."
    },
    {
     "area": "money",
     "band": "steady",
     "lean": false,
-    "text": "Wait a day on anything you don't need."
+    "text": "Nothing about money needs deciding in a rush."
    }
   ],
   "window_lines": {
@@ -109,10 +120,10 @@
   },
   "theme": "Today leans towards money and the practical side of life. Small sums matter.",
   "headlines": {
-   "before": "An ordinary day, with a better hour at 7:46am.",
-   "during": "The clearest part of your day is now, until 8:27am.",
+   "before": "A steady day, with its best hour at 7:46am.",
+   "during": "You're in the best part of today, until 8:27am.",
    "after": "A quiet evening.",
-   "after_day": "An even afternoon. Nothing needs pushing."
+   "after_day": "An even afternoon, with nothing pressing."
   },
   "unders": {
    "before": "Today leans towards money and the practical side of life. Small sums matter.",
@@ -134,7 +145,7 @@
     "start": "2026-12-02T07:46:52+00:00",
     "end": "2026-12-02T12:00:00+00:00",
     "feel": "Clear, then patchy",
-    "line": "A stuck stretch from 11:49am to 12:50pm. Otherwise, an ordinary start. Clear the small things."
+    "line": "A stuck stretch from 11:49am to 12:50pm. Otherwise, a regular morning, good for getting small things out of the way."
    },
    {
     "id": "afternoon",
@@ -143,7 +154,7 @@
     "start": "2026-12-02T12:00:00+00:00",
     "end": "2026-12-02T17:00:00+00:00",
     "feel": "Even",
-    "line": "Even and workable."
+    "line": "An unremarkable afternoon, easy to get through."
    },
    {
     "id": "evening",
@@ -152,7 +163,7 @@
     "start": "2026-12-02T17:00:00+00:00",
     "end": "2026-12-02T22:00:00+00:00",
     "feel": "Even",
-    "line": "A quiet evening. Nothing needs pushing."
+    "line": "A plain evening, good for winding down."
    }
   ],
   "areas_now": [
@@ -160,21 +171,21 @@
     "area": "feel",
     "name": "How you feel",
     "word": "low",
-    "text": "Energy is lower than usual. Don't judge the day by its first hours.",
+    "text": "Energy is lower than usual, and the first hours may not tell the whole story.",
     "lean": false
    },
    {
     "area": "work",
     "name": "Work",
     "word": "slow start",
-    "text": "Finish rather than start. Anything that needs a reply goes better later.",
+    "text": "Work moves slower, so finishing suits it more than starting.",
     "lean": false
    },
    {
     "area": "money",
     "name": "Money",
     "word": "hold back",
-    "text": "Wait a day on anything you don't need.",
+    "text": "A day to keep money things simple.",
     "lean": false
    }
   ],
@@ -210,20 +221,20 @@
   ]
  },
  "home_third": {
-  "headline": "An ordinary day, with a better hour at 7:46am.",
-  "summary": "It's a good hour for numbers, bills and forms. If nothing needs it, that's fine too.",
+  "headline": "A steady day, with its best hour at 7:46am.",
+  "summary": "That hour suits numbers, bills and forms.",
   "chapters": [
    {
     "label": "Until 7:46am",
-    "text": "Ordinary pace. Clear the small things."
+    "text": "Ordinary pace, good for small things."
    },
    {
     "label": "7:46 to 8:27am",
-    "text": "{name}'s better hour. Use it if something needs it."
+    "text": "{name}'s best hour, if something needs it."
    },
    {
     "label": "After that",
-    "text": "Keep it light."
+    "text": "A light pace suits it."
    }
   ],
   "areas": [
@@ -237,13 +248,13 @@
     "area": "work",
     "band": "steady",
     "lean": false,
-    "text": "Finish what you started. Don't open anything new before 7:46am."
+    "text": "Better for finishing what they started. New things sit better after 7:46am."
    },
    {
     "area": "money",
     "band": "steady",
     "lean": false,
-    "text": "Wait a day on anything you don't need."
+    "text": "Nothing about money needs deciding in a rush."
    }
   ],
   "window_lines": {
@@ -284,7 +295,7 @@
   ],
   "remedy_callback": null,
   "remedy_heading": "To make the most of it",
-  "remedy_intro": "The sky is on your side today. A small ritual helps you keep it that way.",
+  "remedy_intro": "The sky is on their side today. A small ritual helps you keep it that way.",
   "during": "{name} is in their good hour now, until 8:27am.",
   "later": {
    "headline": "{name}'s good hour was at 7:46am. The rest of the day runs steady.",
@@ -292,10 +303,10 @@
   },
   "theme": "Today leans towards money and the practical side of life. Small sums matter.",
   "headlines": {
-   "before": "An ordinary day, with a better hour at 7:46am.",
-   "during": "The clearest part of {name}'s day is now, until 8:27am.",
+   "before": "A steady day, with its best hour at 7:46am.",
+   "during": "{name} is in the best part of today, until 8:27am.",
    "after": "A quiet evening.",
-   "after_day": "An even afternoon. Nothing needs pushing."
+   "after_day": "An even afternoon, with nothing pressing."
   },
   "unders": {
    "before": "Today leans towards money and the practical side of life. Small sums matter.",
@@ -317,7 +328,7 @@
     "start": "2026-12-02T07:46:52+00:00",
     "end": "2026-12-02T12:00:00+00:00",
     "feel": "Clear, then patchy",
-    "line": "A stuck stretch from 11:49am to 12:50pm. Otherwise, an ordinary start. Clear the small things."
+    "line": "A stuck stretch from 11:49am to 12:50pm. Otherwise, a regular morning, good for getting small things out of the way."
    },
    {
     "id": "afternoon",
@@ -326,7 +337,7 @@
     "start": "2026-12-02T12:00:00+00:00",
     "end": "2026-12-02T17:00:00+00:00",
     "feel": "Even",
-    "line": "Even and workable."
+    "line": "An unremarkable afternoon, easy to get through."
    },
    {
     "id": "evening",
@@ -335,7 +346,7 @@
     "start": "2026-12-02T17:00:00+00:00",
     "end": "2026-12-02T22:00:00+00:00",
     "feel": "Even",
-    "line": "A quiet evening. Nothing needs pushing."
+    "line": "A plain evening, good for winding down."
    }
   ],
   "areas_now": [
@@ -343,21 +354,21 @@
     "area": "feel",
     "name": "How you feel",
     "word": "low",
-    "text": "Energy is lower than usual. Don't judge the day by its first hours.",
+    "text": "Energy is lower than usual, and the first hours may not tell the whole story.",
     "lean": false
    },
    {
     "area": "work",
     "name": "Work",
     "word": "slow start",
-    "text": "Finish rather than start. Anything that needs a reply goes better later.",
+    "text": "Work moves slower, so finishing suits it more than starting.",
     "lean": false
    },
    {
     "area": "money",
     "name": "Money",
     "word": "hold back",
-    "text": "Wait a day on anything you don't need.",
+    "text": "A day to keep money things simple.",
     "lean": false
    }
   ],

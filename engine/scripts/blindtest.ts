@@ -36,11 +36,13 @@ for (const uid of Object.keys(NAMES)) {
   const files = readdirSync(src).filter((f) => f.startsWith(`daily_${uid}_`)).sort();
   let prev: PrevDay | null = null, prevReading = null;
   const recent: string[] = [];
+  const recentLines: string[][] = [];
   for (const f of files) {
     const daily = read(f);
     const brief = scoreDay(natal, daily, prev);
     if (brief.suits) recent.push(brief.suits);
-    const template = renderReading(brief, NAMES[uid], prevReading);
+    const template = renderReading(brief, NAMES[uid], prevReading, { recent: recentLines.slice(-7).flat() });
+    recentLines.push(template.lines_used);
     const versions = await Promise.all(MODELS.map((m) => writeReading(client, brief, template, NAMES[uid], m.id)));
     versions.forEach((v, i) => {
       const s = stats[MODELS[i].id];

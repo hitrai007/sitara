@@ -154,7 +154,7 @@ export const HOUR_LINES: Record<string, HourLines> = {
     situations: ["catching up with relatives", "having people over", "reaching out to an old friend", ["a short trip", "day"], "cooking a proper meal at home", "a video call with family far away"],
   },
   Mars: {
-    theme: { work: "the task you've been putting off", money: "a job you can finish in one go", love: "clearing the air", health: "a workout or a brisk walk", mind: "cutting through something that's been dragging" },
+    theme: { work: "a task that's been waiting", money: "a job you can finish in one go", love: "clearing the air, if anything needs it", health: "a workout or a brisk walk", mind: "cutting through something that's been dragging" },
     general: ["making a start on something", "anything that needs a bit of courage", "standing your ground, kindly"],
     situations: ["physical work, like moving or fixing things", "a hard workout or a game", ["a trip that needs energy", "day"], "the tiring jobs", "a deep clean or a big clear-out", "cooking something that takes effort"],
   },

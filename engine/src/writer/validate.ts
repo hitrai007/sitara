@@ -22,8 +22,24 @@ const JARGON = [
   "nakshatra", "hora", "dasha", "kaal", "retrograde", "transit", "planet", "zodiac", "horoscope", "house", "chart", "star",
 ];
 const MAX_LEN: Record<string, number> = {
-  headline: 90, under: 170, notification: 110, during: 90, after: 110, after_day: 90, part: 170, area: 140,
+  headline: 90, under: 170, notification: 90, during: 90, after: 110, after_day: 90, part: 170, area: 140,
 };
+
+/** Whole phrases from the round 2 review (4 Dec 2026). Matched as one phrase, never as single words,
+ *  so "asking for what you need" or "the day should ask less of you" still pass. */
+const PHRASES: [string, RegExp][] = [
+  ["kinder hour", /\bkinder hours?\b/i], ["say yes", /\bsay yes\b/i], ["putting off", /\bputting (it |this |that )?off\b/i],
+  ["been meaning to", /\bbeen meaning to\b/i], ["landing at", /\blanding at\b/i], ["starting at", /\bstarting at\b/i],
+  ["a better hour", /\ba better hour\b/i], ["sitting with you", /\bsitting with you\b/i],
+  ["harder conversation", /\bharder conversations?\b/i], ["ask, settle or plan", /\bask, settle or plan\b/i],
+  ["clearing the air without an if", /\bclearing the air\b(?!,? if\b)/i],
+];
+/** Streak words, checked only in the headline, the line under it and the push. */
+const STREAK = ["another", "again", "still", "finally"];
+const STREAK_FIELDS = new Set(["headline", "under", "notification"]);
+/** Orders that may not open the line under the headline or the push. */
+const ORDERS = new Set(["use", "spend", "give", "tackle", "make", "save", "keep", "let", "put", "get", "go", "do", "try",
+  "take", "stick", "rest", "wait", "leave", "clear", "don't", "dont"]);
 
 /** Whole word (plus a plural "s"), except stems ending in "*" which match any ending. */
 const has = (text: string, word: string) =>
@@ -39,6 +55,13 @@ function checkField(name: string, out: string, draft: string, allowedClocks: Set
   for (const c of clocks(draft)) if (!clocks(out).includes(c)) errors.push(`${name}: must keep the time ${c}`);
   for (const w of BANNED) if (has(out, w) && !has(draft, w)) errors.push(`${name}: banned word "${w}"`);
   for (const w of JARGON) if (has(out, w) && !has(draft, w)) errors.push(`${name}: astrology word "${w}"`);
+  for (const [label, re] of PHRASES) if (re.test(out) && !re.test(draft)) errors.push(`${name}: banned phrase "${label}"`);
+  if (STREAK_FIELDS.has(name)) {
+    for (const w of STREAK) if (has(out, w) && !has(draft, w)) errors.push(`${name}: streak word "${w}"`);
+    const first = out.trim().split(/[\s,.]+/)[0].toLowerCase().replace(/\u2019/g, "'");
+    const draftFirst = draft.trim().split(/[\s,.]+/)[0].toLowerCase();
+    if (ORDERS.has(first) && first !== draftFirst) errors.push(`${name}: starts with an order ("${first}")`);
+  }
 }
 
 /** Returns a list of problems; empty means the reading may be shown. */
