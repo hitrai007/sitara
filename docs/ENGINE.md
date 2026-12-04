@@ -677,10 +677,23 @@ rewrite is used, a broken one is retried, and two broken ones fall back to the t
 Claude Sonnet 5.5, then makes a page showing each day's two versions as A and B in random order, a
 separate key, and a stats file (retries, fallbacks, rules broken, tokens, cost per reading). Hitesh
 picks the better version per day without knowing the model, then opens the key. Haiku stays the
-default unless Sonnet clearly wins. It needs a Claude API key: an environment variable
-`ANTHROPIC_API_KEY` in the project's cloud environment settings (readable by everyone who uses the
-environment and by commands in its sessions; a key with a low spend limit is safer). Without a key
-the script stops with a message; the writer itself simply falls back to the template.
+default unless Sonnet clearly wins. It needs a Claude API key stored as an environment variable in
+the project's cloud environment settings (readable by everyone who uses the environment and by
+commands in its sessions; use a test key with a short expiry and a small prepaid balance, never the
+production key). Claude Code cloud sessions reserve the name `ANTHROPIC_API_KEY` and hide it from
+commands, so the key is stored as `SITARA_ANTHROPIC_KEY` and mapped at run time, from `engine/`:
+
+    ANTHROPIC_API_KEY="$SITARA_ANTHROPIC_KEY" ANTHROPIC_BASE_URL=https://api.anthropic.com node scripts/blindtest.ts
+
+On a normal machine or server, plain `ANTHROPIC_API_KEY` works. Without a key the script stops with a
+message; the writer itself simply falls back to the template. The A/B order per day comes from
+`pickIndex(2, "blind", user, date)`, so it is the same for a day on every run.
+
+**First blind test result (4 Dec 2026, pre-Grok prompt):** Hitesh preferred Sonnet 5.5 on 24 of 35
+days and Haiku 5.5 on 11 (sign test p about 0.04; Sonnet won whether shown as A or B). Retries: Haiku
+4, Sonnet 12; fallbacks 0 for both. Measured cost per reading: Haiku US$0.00064, Sonnet US$0.0107.
+Full write-up: `/mnt/project-files/engine/blindtest/RESULTS.md`. The model is not locked yet: the
+template copy is being revised from the Grok review first, then the test is rerun.
 
 **Cost per reading** (prices 4 Dec 2026): Haiku 5.5 about $0.0002 to $0.001 (roughly 1,500 input and
 500 output tokens, plus a retry now and then); Sonnet 5.5 about $0.01 to $0.015. At 500 daily users:
