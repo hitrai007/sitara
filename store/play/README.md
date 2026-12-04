@@ -7,8 +7,8 @@ If the listing changes in the Console, change it here too, so this folder is alw
 | Console field | File | Limits Play sets |
 | --- | --- | --- |
 | App name | (typed) `Sitara: How is your day?` | 30 characters (24 used) |
-| Short description | `short-description.txt` | 80 characters (59 used) |
-| Full description | `full-description.txt` | 4,000 characters (about 1,150 used; kept short on purpose, Hitesh 4 Dec 2026: calm and premium, no jargon) |
+| Short description | `short-description.txt` | 80 characters (67 used) |
+| Full description | `full-description.txt` | 4,000 characters (about 930 used; kept short on purpose, Hitesh 4 Dec 2026: calm and premium, no jargon) |
 | App icon | `app-icon-512.png` (source `app-icon-512.svg`) | 512x512 PNG, up to 1 MB (11 KB) |
 | Feature graphic | `feature-graphic-1024x500.png` | 1024x500 PNG or JPEG, up to 15 MB |
 | Phone screenshots | `screenshots/01` to `08` | 2 to 8, 9:16 or 16:9, each side 320 to 3,840 px; at least 4 at 1080 px or more to be eligible for promotion. Ours: 8 at 1080x1920 |
