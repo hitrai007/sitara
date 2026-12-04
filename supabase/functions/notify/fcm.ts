@@ -47,18 +47,20 @@ async function accessToken(sa: ServiceAccount): Promise<string> {
 export type SendResult = "sent" | "gone" | "failed";
 
 /** Sends one daily note. "gone" means the token is dead (app uninstalled or token replaced) and the
- *  row should be deleted. Notes are silent (no sound field) to match Sitara's calm default (D32). */
+ *  row should be deleted. Notes play Sitara's own soft bowl tone (chosen by Hitesh, 4 Dec 2026):
+ *  on Android through the daily_note channel (and `sound` for phones older than Android 8), on
+ *  iPhone through sitara-bowl.caf in the app bundle. */
 export async function sendNote(sa: ServiceAccount, token: string, body: string, date: string): Promise<{ result: SendResult; detail?: string }> {
   const message = {
     token,
     notification: { body },
     data: { kind: "daily_note", date },
     android: {
-      // ic_stat_sitara is the Bindu silhouette; daily_note is the silent channel MainActivity creates.
-      notification: { icon: "ic_stat_sitara", color: "#1F1D2B", channel_id: "daily_note", tag: "daily_note" },
+      // ic_stat_sitara is the Bindu silhouette; daily_note is the channel MainActivity creates.
+      notification: { icon: "ic_stat_sitara", color: "#1F1D2B", channel_id: "daily_note", tag: "daily_note", sound: "sitara_bowl" },
       ttl: "21600s", // a note older than 6 hours is stale, drop it
     },
-    apns: { headers: { "apns-collapse-id": "daily_note", "apns-push-type": "alert" }, payload: { aps: { "thread-id": "daily_note" } } },
+    apns: { headers: { "apns-collapse-id": "daily_note", "apns-push-type": "alert" }, payload: { aps: { "thread-id": "daily_note", sound: "sitara-bowl.caf" } } },
   };
   const res = await fetch(`https://fcm.googleapis.com/v1/projects/${sa.project_id}/messages:send`, {
     method: "POST",

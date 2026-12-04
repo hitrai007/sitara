@@ -105,8 +105,8 @@ class Push {
   Future<bool> enable() async {
     final store = LocalStore.instance;
     try {
-      // Sound off by default (D32): no sound permission is asked on iPhone.
-      final s = await FirebaseMessaging.instance.requestPermission(alert: true, badge: false, sound: false);
+      // The note plays Sitara's soft bowl tone, so iPhone asks for sound in the same prompt.
+      final s = await FirebaseMessaging.instance.requestPermission(alert: true, badge: false, sound: true);
       final allowed = s.authorizationStatus == AuthorizationStatus.authorized ||
           s.authorizationStatus == AuthorizationStatus.provisional;
       store.noteOn = true; // they said yes; if the phone blocks it, Settings shows "Turn on"

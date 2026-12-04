@@ -27,7 +27,7 @@
                 <category android:name="android.intent.category.LAUNCHER"/>
             </intent-filter>
         </activity>
-        <!-- Daily note (4 Dec 2026): the Bindu silhouette and the silent channel MainActivity creates,
+        <!-- Daily note (4 Dec 2026): the Bindu silhouette and the channel (soft bowl tone) MainActivity creates,
              used when the server's message does not name them. -->
         <meta-data
             android:name="com.google.firebase.messaging.default_notification_icon"

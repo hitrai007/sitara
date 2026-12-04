@@ -26,7 +26,7 @@ note is the daily habit) set it.
 | After "Allow": a one-line confirmation, "Your note comes at 7am each day.", with "Change". No extra screen. | Most people keep defaults; one fewer step between yes and done. |
 | One note a day at a fixed time. No "just before my good hour" mode yet. | A fixed time is the easier habit and the simpler thing to test. The other mode reuses the same plumbing if testers ask (Hitesh, 4 Dec 2026). |
 | Times are in the person's profile city, in 15 minute steps. | Hard rule: never the phone's zone (a traveller's phone can lag). Quarter hours cover every real time zone, including +5:30 and +5:45. |
-| The note is silent (no sound, no vibration). | Sitara's sound is off by default (D32), and the brand is calm. People can turn sound on for the "Daily note" channel in their phone's settings. |
+| The note plays Sitara's own soft bowl tone, about a second, with no vibration (Hitesh picked it from three candidates, 4 Dec 2026). | A silent note mostly goes unseen, which defeats the habit loop; the phone's default ping is jarring. D32 (sound off by default) is about sound inside the app, not the note. People can change or mute it in the phone's settings ("Daily note" channel on Android). |
 | People who tapped "Yes, please" on the old "almost ready" card get "Your daily note is ready" once. | Their yes was to a promise; we keep it, but the phone still needs its own prompt. |
 | No iPhone "provisional" (quiet) notifications. | They skip the ask, but they land silently in Notification Centre and almost nobody sees them. |
 
@@ -115,7 +115,8 @@ line, and reaching people who did not open the app is the whole point of D7 and 
 - `fcm.ts`: FCM HTTP v1 without an SDK. Signs a JWT with the service account's private key
   (WebCrypto, RS256), swaps it for a Google access token (cached for its hour), and posts each
   message. Android: icon `ic_stat_sitara`, colour ink, channel `daily_note`, 6 hour time to live.
-  iPhone: no sound field (silent), collapse id `daily_note`.
+  Android also names `sound: sitara_bowl` for phones older than Android 8, which have no channels.
+  iPhone: `sound: sitara-bowl.caf` (the file must be in the app bundle), collapse id `daily_note`.
 - Returns `{ok, sent, gone, failed, no_reading}`. Without the `FCM_SERVICE_ACCOUNT` secret it does
   nothing and says so, so deploying it early is harmless.
 - Tests: `node --test --experimental-strip-types supabase/functions/notify/pick.test.ts`.
@@ -134,11 +135,18 @@ line, and reaching people who did not open the app is the whole point of D7 and 
   the Firebase values are in the build. Otherwise everything behaves exactly as in v0.9.0.
 - Phone flags (`LocalStore`): `daily_note_minutes`, `note_on` (said yes to the real note),
   `note_paused`, `note_ready_shown`.
-- Android: `MainActivity.kt` creates the silent "Daily note" channel (`daily_note`); the manifest
+- Android: `MainActivity.kt` creates the "Daily note" channel (`daily_note`) with the bowl tone
+  (`res/raw/sitara_bowl.ogg`) and no vibration. Android locks a channel's sound once it exists, so a
+  different tone later needs a new channel id in `MainActivity.kt` and `fcm.ts`. The manifest
   names the Bindu icon and that channel as Firebase's defaults. The `POST_NOTIFICATIONS` permission
   comes in with the `firebase_messaging` plugin.
 - iPhone (branch `ios-setup`): needs the Push Notifications capability and Background Modes, Remote
-  notifications, in Xcode, plus the APNs key uploaded to Firebase (section 6, step 4).
+  notifications, in Xcode, `design/sounds/sitara-bowl.caf` added to the Runner target (Copy Bundle
+  Resources), plus the APNs key uploaded to Firebase (section 6, step 4). The permission prompt asks
+  for sound too, so the tone can play.
+- The tone: `design/sounds/sitara-bowl.wav` is the master; `.caf` (iPhone) and
+  `res/raw/sitara_bowl.ogg` (Android) are made from it with ffmpeg. It was synthesised for Sitara by
+  `design/sounds/make_tones.py` (a 432 Hz strike with singing-bowl overtones), so there is no licence.
 - A note that arrives while Sitara is open is not shown as a banner (Android and iPhone both hold
   back notifications for the app in front). The reader is already looking at the day.
 
