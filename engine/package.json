@@ -1,0 +1,13 @@
+{
+  "name": "sitara-engine",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Sitara chart engine: natal charts, dasha and day facts on astronomy-engine (MIT). Runs in Node 22+ and Supabase Edge Functions (Deno).",
+  "scripts": {
+    "test": "node --test test/*.test.ts"
+  },
+  "dependencies": {
+    "astronomy-engine": "2.1.19"
+  }
+}
