@@ -532,11 +532,22 @@ guesses and are expected to change with real use.
    the Moon sign when the time is unknown. On a split day the hour must be in the better half; if no
    hour qualifies there, the split story is dropped. For unknown birth time the hour widens to a
    two-hour window on round hours, because we cannot be exact.
-8. **What the hour suits.** Only when the hour's planet is friendly: Mercury "talking things
-   through, writing and sorting things out", Jupiter "asking for help or advice", Venus "the people
-   you care about", Sun "speaking up for yourself", Mars "getting moving on something", Saturn
-   "steady, careful work", Moon "family and things close to home". We never invent a task from the
-   person's life.
+8. **What the hour suits.** Only when the hour's planet is friendly. `content.ts` holds 84 lines
+   (`HOUR_LINES`), 12 per planet: one for each theme of the day (work, money, people, body and
+   energy, inner day), 3 general lines and 4 everyday life situations (travel, friends, relatives,
+   new and old acquaintances, physical work, guests). Each follows what the planet traditionally
+   stands for: the Sun is confidence and being seen ("putting your name to something"), the Moon
+   family and memory ("catching up with relatives"), Mars energy ("physical work, like moving or
+   fixing things"), Mercury talk and errands ("meeting new people"), Jupiter growth, elders and long
+   journeys ("a longer journey, or planning one"), Venus pleasure and guests ("welcoming guests, even
+   unplanned ones"), Saturn patience and the old ("reconnecting with an old friend").
+   **Choice rule:** the theme line unless it was shown in the last 7 days; otherwise a general or
+   situation line picked by a hash of person and date, skipping anything shown in the last 7 days.
+   **Wording rule:** a line says what the hour suits, never what will happen ("a good hour for
+   catching up with relatives", not "relatives may visit"), and unplanned things carry an "if", so
+   nothing reads as a prediction that can fail. We never invent a task from the person's life.
+   Approved by Hitesh 4 Dec 2026 (doc: https://claude.ai/artifact/RQGvkAg5g3q5JQWQtV5hxu, D81).
+   The server must store each person's last 7 lines and pass them in (`PrevDay.recent_suits`).
 9. **Leave empty.** Rahu Kaal, shown only if it starts after 07:30 and does not overlap the hour.
 10. **Night.** If the Moon changes sign between 22:00 and the next sunrise (about 1 night in 7), the
     reading gets a Night part: "A turning point. The Moon moves into a new sign at 1:12am, so
@@ -587,12 +598,15 @@ computing 500 users' days takes about one second).
 | Rahu Kaal shown as a window to leave empty | 90.3% | |
 | Night part shown ("Unsettled", "if sleep comes late, it isn't you") | 43.1% | Fires on any Moon nakshatra change after 10pm, which is most nights in some weeks |
 
+After D81 (84 good hour lines, quieter Night part), 300 people x 2027 on 4 Dec 2026: all 84 lines
+used, none repeated within 7 days, the most common ("putting your name to something") on 5.1 percent
+of days (the old Sun line was on 23.9 percent); Night part on 16.7 percent of days (was 43.1).
+
 **Findings from the first run:**
 1. Hard days at 24 percent. Decided: D80, now 14 percent (above).
 2. Repetition of the "what the hour suits" line: only 7 phrases, one per planet, and the Sun's
    appears on a quarter of days. This is why the plan proposes about 60 lines (several per planet,
-   picked by the day's theme).
-   Proposal, not built.
+   picked by the day's theme). Approved and built 4 Dec 2026 as 84 lines (item 8 above).
 3. The Night part appears on 43 percent of days and always says "Unsettled". Proposal: show it only
    when the Moon changes sign overnight, or give it neutral wording. Approved and built 4 Dec 2026:
    sign changes only, neutral wording (5 of the 35 mock days now have a Night part).

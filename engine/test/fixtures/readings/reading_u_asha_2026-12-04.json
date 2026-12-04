@@ -9,10 +9,10 @@
  "start_flag": "maintain",
  "headline_area": "work",
  "hard": false,
- "notification": "An ordinary day. 12:09pm is a good hour for speaking up for yourself.",
+ "notification": "An ordinary day. 12:09pm is a good hour for meeting someone senior or important.",
  "home": {
   "headline": "An ordinary day, with a better hour at 12:09pm.",
-  "summary": "It's a good hour for speaking up for yourself. If nothing needs it, that's fine too.",
+  "summary": "It's a good hour for meeting someone senior or important. If nothing needs it, that's fine too.",
   "chapters": [
    {
     "label": "Until 12:09pm",
@@ -39,7 +39,7 @@
    "best": {
     "start": "2026-12-04T12:09:40+05:30",
     "end": "2026-12-04T13:06:32+05:30",
-    "text": "Good for speaking up for yourself."
+    "text": "Good for meeting someone senior or important."
    },
    "avoid": {
     "start": "2026-12-04T10:44:22+05:30",
@@ -105,7 +105,7 @@
    "label": "Tomorrow's hour",
    "start": "2026-12-05T08:22:43+05:30",
    "end": "2026-12-05T09:19:33+05:30",
-   "text": "Good for getting moving on something."
+   "text": "Good for clearing the air."
   },
   "parts": [
    {
@@ -184,7 +184,7 @@
  },
  "home_third": {
   "headline": "An ordinary day, with a better hour at 12:09pm.",
-  "summary": "It's a good hour for speaking up for yourself. If nothing needs it, that's fine too.",
+  "summary": "It's a good hour for meeting someone senior or important. If nothing needs it, that's fine too.",
   "chapters": [
    {
     "label": "Until 12:09pm",
@@ -211,7 +211,7 @@
    "best": {
     "start": "2026-12-04T12:09:40+05:30",
     "end": "2026-12-04T13:06:32+05:30",
-    "text": "Good for speaking up for yourself."
+    "text": "Good for meeting someone senior or important."
    },
    "avoid": {
     "start": "2026-12-04T10:44:22+05:30",
@@ -268,7 +268,7 @@
    "label": "Tomorrow's hour",
    "start": "2026-12-05T08:22:43+05:30",
    "end": "2026-12-05T09:19:33+05:30",
-   "text": "Good for getting moving on something."
+   "text": "Good for clearing the air."
   },
   "parts": [
    {

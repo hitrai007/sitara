@@ -9,10 +9,10 @@
  "start_flag": "maintain",
  "headline_area": "love",
  "hard": false,
- "notification": "An ordinary day. 8:22am is a good hour for getting moving on something.",
+ "notification": "An ordinary day. 8:22am is a good hour for clearing the air.",
  "home": {
   "headline": "An ordinary day, with a better hour at 8:22am.",
-  "summary": "It's a good hour for getting moving on something. If nothing needs it, that's fine too.",
+  "summary": "It's a good hour for clearing the air. If nothing needs it, that's fine too.",
   "chapters": [
    {
     "label": "Until 8:22am",
@@ -32,7 +32,7 @@
    "best": {
     "start": "2026-12-05T08:22:43+05:30",
     "end": "2026-12-05T09:19:33+05:30",
-    "text": "Good for getting moving on something."
+    "text": "Good for clearing the air."
    },
    "avoid": {
     "start": "2026-12-05T09:19:33+05:30",
@@ -105,7 +105,7 @@
    "label": "Tomorrow's hour",
    "start": "2026-12-06T17:51:25+05:30",
    "end": "2026-12-06T18:54:39+05:30",
-   "text": "Good for asking for help or advice."
+   "text": "Good for a generous gesture."
   },
   "parts": [
    {
@@ -155,7 +155,7 @@
  },
  "home_third": {
   "headline": "An ordinary day, with a better hour at 8:22am.",
-  "summary": "It's a good hour for getting moving on something. If nothing needs it, that's fine too.",
+  "summary": "It's a good hour for clearing the air. If nothing needs it, that's fine too.",
   "chapters": [
    {
     "label": "Until 8:22am",
@@ -175,7 +175,7 @@
    "best": {
     "start": "2026-12-05T08:22:43+05:30",
     "end": "2026-12-05T09:19:33+05:30",
-    "text": "Good for getting moving on something."
+    "text": "Good for clearing the air."
    },
    "avoid": {
     "start": "2026-12-05T09:19:33+05:30",
@@ -232,7 +232,7 @@
    "label": "Tomorrow's hour",
    "start": "2026-12-06T17:51:25+05:30",
    "end": "2026-12-06T18:54:39+05:30",
-   "text": "Good for asking for help or advice."
+   "text": "Good for a generous gesture."
   },
   "parts": [
    {

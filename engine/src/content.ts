@@ -128,15 +128,47 @@ export const REMEDIES: Record<string, Remedy[]> = {
   ]
 };
 
-/** What an hour suits, from the planet that rules it. Plain words, no astrology. */
-export const HOUR_SUITS: Record<string, string> = {
-  "Mercury": "talking things through, writing and sorting things out",
-  "Jupiter": "asking for help or advice",
-  "Venus": "the people you care about",
-  "Sun": "speaking up for yourself",
-  "Mars": "getting moving on something",
-  "Saturn": "steady, careful work",
-  "Moon": "family and things close to home"
+/** What an hour is good for, from the planet that rules it. Each line reads after "a good hour for".
+ *  A line says what the hour suits, never what will happen: unplanned things are worded with "if".
+ *  Approved by Hitesh 4 Dec 2026 (doc "Good hour lines", https://claude.ai/artifact/RQGvkAg5g3q5JQWQtV5hxu).
+ *  Theme keys are the day's topic area: work, money, love (people), health (body and energy), mind (inner day). */
+export interface HourLines { theme: Record<string, string>; general: string[]; situations: string[] }
+export const HOUR_LINES: Record<string, HourLines> = {
+  Sun: {
+    theme: { work: "putting your name to something", money: "asking for what you're owed", love: "saying the thing you've been holding back", health: "getting outside and into the light", mind: "a decision you've been circling" },
+    general: ["speaking up for yourself", "taking the lead on something", "the conversation you'd rather have face to face"],
+    situations: ["meeting someone senior or important", "anything official", "time with someone you look up to", "a day out in the sun"],
+  },
+  Moon: {
+    theme: { work: "work that needs a gentle touch", money: "sorting out things at home", love: "family and the people closest to you", health: "rest, water and a slower pace", mind: "noticing how you really feel" },
+    general: ["family and things close to home", "looking after someone", "a call home"],
+    situations: ["catching up with relatives", "having people over", "reaching out to an old friend", "a short trip"],
+  },
+  Mars: {
+    theme: { work: "the task you've been putting off", money: "the chore you've been avoiding", love: "clearing the air", health: "a workout or a brisk walk", mind: "cutting through something that's been dragging" },
+    general: ["getting moving on something", "starting before you feel ready", "anything that needs a bit of courage"],
+    situations: ["physical work, like moving or fixing things", "a hard workout or a game", "a trip that needs energy", "tiring jobs you want done today"],
+  },
+  Mercury: {
+    theme: { work: "emails, calls and paperwork", money: "numbers, bills and forms", love: "a long talk", health: "planning a better routine", mind: "writing things down" },
+    general: ["talking things through, writing and sorting things out", "learning something new", "errands and short trips"],
+    situations: ["catching up with friends", "meeting new people", "a quick trip or a day out", "messages to people you've lost touch with"],
+  },
+  Jupiter: {
+    theme: { work: "asking someone experienced for advice", money: "thinking long term", love: "a generous gesture", health: "a calm, unhurried routine", mind: "reading, learning or reflecting" },
+    general: ["asking for help or advice", "helping someone learn something", "looking at the bigger picture"],
+    situations: ["a longer journey, or planning one", "time with elders or teachers", "a celebration or a gathering", "meeting people who could help you grow"],
+  },
+  Venus: {
+    theme: { work: "work that needs a good eye", money: "small pleasures that cost little", love: "the people you care about", health: "something that makes you feel good in your body", mind: "music, beauty and slowing down" },
+    general: ["making plans with someone", "making your space a little nicer", "smoothing things over"],
+    situations: ["meeting friends", "a date or an evening out", "welcoming guests, even unplanned ones", "an unplanned meetup, if one comes up"],
+  },
+  Saturn: {
+    theme: { work: "steady, careful work", money: "tidying accounts and paperwork", love: "keeping a promise", health: "sticking to a routine", mind: "finishing what you started" },
+    general: ["clearing a backlog", "the job nobody else wants to do", "slow work that lasts"],
+    situations: ["visiting an older relative", "reconnecting with an old friend", "a long drive or a slow journey", "helping someone who needs it"],
+  },
 };
 
 /** Chandra house (Moon from birth Moon) in plain words. */

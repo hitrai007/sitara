@@ -9,10 +9,10 @@
  "start_flag": "maintain",
  "headline_area": "mind",
  "hard": false,
- "notification": "An ordinary day. 7:46am is a good hour for talking things through, writing and sorting things out.",
+ "notification": "An ordinary day. 7:46am is a good hour for numbers, bills and forms.",
  "home": {
   "headline": "An ordinary day, with a better hour at 7:46am.",
-  "summary": "It's a good hour for talking things through, writing and sorting things out. If nothing needs it, that's fine too.",
+  "summary": "It's a good hour for numbers, bills and forms. If nothing needs it, that's fine too.",
   "chapters": [
    {
     "label": "Until 7:46am",
@@ -51,7 +51,7 @@
    "best": {
     "start": "2026-12-02T07:46:52+00:00",
     "end": "2026-12-02T08:27:21+00:00",
-    "text": "Good for talking things through, writing and sorting things out."
+    "text": "Good for numbers, bills and forms."
    },
    "avoid": {
     "start": "2026-12-02T11:49:43+00:00",
@@ -124,7 +124,7 @@
    "label": "Tomorrow's hour",
    "start": "2026-12-03T15:11:42+00:00",
    "end": "2026-12-03T15:52:01+00:00",
-   "text": "Good for talking things through, writing and sorting things out."
+   "text": "Good for emails, calls and paperwork."
   },
   "parts": [
    {
@@ -211,7 +211,7 @@
  },
  "home_third": {
   "headline": "An ordinary day, with a better hour at 7:46am.",
-  "summary": "It's a good hour for talking things through, writing and sorting things out. If nothing needs it, that's fine too.",
+  "summary": "It's a good hour for numbers, bills and forms. If nothing needs it, that's fine too.",
   "chapters": [
    {
     "label": "Until 7:46am",
@@ -250,7 +250,7 @@
    "best": {
     "start": "2026-12-02T07:46:52+00:00",
     "end": "2026-12-02T08:27:21+00:00",
-    "text": "Good for talking things through, writing and sorting things out."
+    "text": "Good for numbers, bills and forms."
    },
    "avoid": {
     "start": "2026-12-02T11:49:43+00:00",
@@ -307,7 +307,7 @@
    "label": "Tomorrow's hour",
    "start": "2026-12-03T15:11:42+00:00",
    "end": "2026-12-03T15:52:01+00:00",
-   "text": "Good for talking things through, writing and sorting things out."
+   "text": "Good for emails, calls and paperwork."
   },
   "parts": [
    {

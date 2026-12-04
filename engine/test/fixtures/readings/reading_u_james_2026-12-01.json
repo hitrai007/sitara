@@ -9,10 +9,10 @@
  "start_flag": "begin",
  "headline_area": "money",
  "hard": false,
- "notification": "An ordinary day. 8:26am is a good hour for speaking up for yourself.",
+ "notification": "An ordinary day. 8:26am is a good hour for asking for what you're owed.",
  "home": {
   "headline": "An ordinary day, with a better hour at 8:26am.",
-  "summary": "It's a good hour for speaking up for yourself. If nothing needs it, that's fine too.",
+  "summary": "It's a good hour for asking for what you're owed. If nothing needs it, that's fine too.",
   "chapters": [
    {
     "label": "Until 8:26am",
@@ -32,7 +32,7 @@
    "best": {
     "start": "2026-12-01T08:26:08+00:00",
     "end": "2026-12-01T09:06:46+00:00",
-    "text": "Good for speaking up for yourself."
+    "text": "Good for asking for what you're owed."
    },
    "avoid": {
     "start": "2026-12-01T13:51:16+00:00",
@@ -100,7 +100,7 @@
    "label": "Tomorrow's hour",
    "start": "2026-12-02T07:46:52+00:00",
    "end": "2026-12-02T08:27:21+00:00",
-   "text": "Good for talking things through, writing and sorting things out."
+   "text": "Good for numbers, bills and forms."
   },
   "parts": [
    {
@@ -166,7 +166,7 @@
  },
  "home_third": {
   "headline": "An ordinary day, with a better hour at 8:26am.",
-  "summary": "It's a good hour for speaking up for yourself. If nothing needs it, that's fine too.",
+  "summary": "It's a good hour for asking for what you're owed. If nothing needs it, that's fine too.",
   "chapters": [
    {
     "label": "Until 8:26am",
@@ -186,7 +186,7 @@
    "best": {
     "start": "2026-12-01T08:26:08+00:00",
     "end": "2026-12-01T09:06:46+00:00",
-    "text": "Good for speaking up for yourself."
+    "text": "Good for asking for what you're owed."
    },
    "avoid": {
     "start": "2026-12-01T13:51:16+00:00",
@@ -238,7 +238,7 @@
    "label": "Tomorrow's hour",
    "start": "2026-12-02T07:46:52+00:00",
    "end": "2026-12-02T08:27:21+00:00",
-   "text": "Good for talking things through, writing and sorting things out."
+   "text": "Good for numbers, bills and forms."
   },
   "parts": [
    {

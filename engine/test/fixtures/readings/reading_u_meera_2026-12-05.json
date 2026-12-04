@@ -9,10 +9,10 @@
  "start_flag": "maintain",
  "headline_area": "work",
  "hard": false,
- "notification": "An ordinary day. 5:22pm is a good hour for talking things through, writing and sorting things out.",
+ "notification": "An ordinary day. 5:22pm is a good hour for emails, calls and paperwork.",
  "home": {
   "headline": "An ordinary day, with a better hour at 5:22pm.",
-  "summary": "It's a good hour for talking things through, writing and sorting things out. If nothing needs it, that's fine too.",
+  "summary": "It's a good hour for emails, calls and paperwork. If nothing needs it, that's fine too.",
   "chapters": [
    {
     "label": "Until 5:22pm",
@@ -32,7 +32,7 @@
    "best": {
     "start": "2026-12-05T17:22:51+05:30",
     "end": "2026-12-05T18:31:02+05:30",
-    "text": "Good for talking things through, writing and sorting things out."
+    "text": "Good for emails, calls and paperwork."
    },
    "avoid": {
     "start": "2026-12-05T09:35:57+05:30",
@@ -171,7 +171,7 @@
  },
  "home_third": {
   "headline": "An ordinary day, with a better hour at 5:22pm.",
-  "summary": "It's a good hour for talking things through, writing and sorting things out. If nothing needs it, that's fine too.",
+  "summary": "It's a good hour for emails, calls and paperwork. If nothing needs it, that's fine too.",
   "chapters": [
    {
     "label": "Until 5:22pm",
@@ -191,7 +191,7 @@
    "best": {
     "start": "2026-12-05T17:22:51+05:30",
     "end": "2026-12-05T18:31:02+05:30",
-    "text": "Good for talking things through, writing and sorting things out."
+    "text": "Good for emails, calls and paperwork."
    },
    "avoid": {
     "start": "2026-12-05T09:35:57+05:30",

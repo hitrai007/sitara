@@ -9,7 +9,7 @@
 import { createHash } from "node:crypto";
 import { SIGNS, SIGN_LORDS } from "./constants.ts";
 import { isoLocal } from "./daily.ts";
-import { REMEDIES } from "./content.ts";
+import { HOUR_LINES, REMEDIES } from "./content.ts";
 
 /** Tara (count from birth nakshatra to today's, mod 9) to a score. 7 (low energy) is the worst. */
 export const TARA_SCORE: Record<number, number> = { 1: -1, 2: 2, 3: -2, 4: 1, 5: -2, 6: 2, 7: -3, 8: 1, 9: 2 };
@@ -74,7 +74,11 @@ export interface Segment { start: string; end: string; v: number; tara: number |
 interface Win { start: string; end: string }
 export interface PartBrief { id: "morning" | "afternoon" | "evening"; start: string; end: string; band: Band; has_best: boolean; has_rk: boolean }
 /** What the previous day's brief or reading said, for anti-repetition. */
-export interface PrevDay { headline_area: string; hard: boolean; tone: string }
+export interface PrevDay {
+  headline_area: string; hard: boolean; tone: string;
+  /** "Good hour for" lines shown in the last 7 days, newest last, so none repeats within a week. */
+  recent_suits?: string[];
+}
 
 export interface DayBrief {
   user_id: string; date: string; city: string;
@@ -91,6 +95,8 @@ export interface DayBrief {
   hour_start: string | null; hour_end: string | null;
   /** Hora lord is friendly to the person's reference lord, so the hour can be pointed at something. */
   friendly: boolean;
+  /** What the hour is good for (reads after "a good hour for"), or null when the lord is not friendly. */
+  suits: string | null;
   part_of_day: "morning" | "afternoon" | "evening";
   rahu: Win | null; avoid: Win | null;
   night_event: string | null; next_sunrise: string;
@@ -202,6 +208,21 @@ export function scoreDay(natal: any, daily: any, prev: PrevDay | null = null): D
   }
   const rk: Win | null = w.rahu_kaal?.start ? w.rahu_kaal : null;
   const friendly = !!best && (best.lord === refLord || (FRIENDS[refLord] ?? []).includes(best.lord));
+  // What the hour suits: the theme line unless it was shown in the last 7 days, else a general or
+  // life-situation line picked by person and date, skipping any shown in the last 7 days.
+  let suits: string | null = null;
+  if (friendly && best && HOUR_LINES[best.lord]) {
+    const L = HOUR_LINES[best.lord];
+    const recent = new Set((prev?.recent_suits ?? []).slice(-7));
+    const themeLine = L.theme[topicArea];
+    if (themeLine && !recent.has(themeLine)) suits = themeLine;
+    else {
+      const pool = [...L.general, ...L.situations];
+      const fresh = pool.filter((x) => !recent.has(x));
+      const from = fresh.length ? fresh : pool;
+      suits = from[pickIndex(from.length, uid, date, "suits")];
+    }
+  }
   const hard = tone === "careful" || tone === "rough" || (split && after.v > before.v);
 
   // Unknown birth time: widen to a two-hour window on round hours.
@@ -261,7 +282,7 @@ export function scoreDay(natal: any, daily: any, prev: PrevDay | null = null): D
     user_id: uid, date, city: daily.city.name, known, natal_moon: natalMoon, lagna, ref_lord: refLord, off,
     day_start: dayStart, day_end: dayEnd, segs, v_day: vDay, tone, split, before, after, hard,
     topic_house: topicHouse, topic_area: topicArea, scores, shown, headline_area: headlineArea, start_flag: startFlag,
-    best, hour_start: hourStart, hour_end: hourEnd, friendly, part_of_day: partOfDay,
+    best, hour_start: hourStart, hour_end: hourEnd, friendly, suits, part_of_day: partOfDay,
     rahu: rk, avoid, night_event: nightEvent, next_sunrise: nextSr, parts,
     evening_band: band(vAt(T(five) + (T(ten) - T(five)) / 2)),
     afternoon_band: band(vAt(T(noon) + (T(five) - T(noon)) / 2)),

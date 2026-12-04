@@ -9,10 +9,10 @@
  "start_flag": "maintain",
  "headline_area": "money",
  "hard": false,
- "notification": "A strong day until about 3:48pm. 3:01pm is a good hour for asking for help or advice.",
+ "notification": "A strong day until about 3:48pm. 3:01pm is a good hour for time with elders or teachers.",
  "home": {
   "headline": "A strong day until about 3:48pm. Your hour is 3:01pm.",
-  "summary": "It's a good hour for asking for help or advice.",
+  "summary": "It's a good hour for time with elders or teachers.",
   "chapters": [
    {
     "label": "Until 3:01pm",
@@ -51,7 +51,7 @@
    "best": {
     "start": "2026-12-07T15:01:20+05:30",
     "end": "2026-12-07T15:58:08+05:30",
-    "text": "Good for asking for help or advice."
+    "text": "Good for time with elders or teachers."
    },
    "avoid": {
     "start": "2026-12-07T07:55:20+05:30",
@@ -209,7 +209,7 @@
  },
  "home_third": {
   "headline": "A strong day until about 3:48pm. {name}'s hour is 3:01pm.",
-  "summary": "It's a good hour for asking for help or advice.",
+  "summary": "It's a good hour for time with elders or teachers.",
   "chapters": [
    {
     "label": "Until 3:01pm",
@@ -248,7 +248,7 @@
    "best": {
     "start": "2026-12-07T15:01:20+05:30",
     "end": "2026-12-07T15:58:08+05:30",
-    "text": "Good for asking for help or advice."
+    "text": "Good for time with elders or teachers."
    },
    "avoid": {
     "start": "2026-12-07T07:55:20+05:30",

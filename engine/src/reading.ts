@@ -6,7 +6,7 @@
 // identical to the approved mocks in mocks/readings/.
 
 import { band, type Band, type DayBrief, type PrevDay, scoreDay, type ShownArea } from "./rules.ts";
-import { CHANDRA_PLAIN, HOUR_SUITS, REMEDIES, TOPIC_FLAVOUR } from "./content.ts";
+import { CHANDRA_PLAIN, REMEDIES, TOPIC_FLAVOUR } from "./content.ts";
 
 /** "2026-12-01T16:05:00+05:30" to "4:05pm", read from the string's own local time. */
 export function clock(s: string): string {
@@ -96,7 +96,7 @@ export function renderReading(b: DayBrief, firstName: string, prev: any | null, 
   const { known, best, hard, split, before, after } = b;
   const tone = b.tone;
   const prevHard = !!prev && !!prev.hard;
-  const suits = b.friendly && best ? HOUR_SUITS[best.lord] ?? null : null;
+  const suits = b.suits;
   const hs = b.hour_start, he = b.hour_end;
   const t = best ? clock(hs!) : null;
   const part = b.part_of_day;
@@ -381,23 +381,27 @@ export function thirdPerson<T>(obj: T): T {
 const WEEKDAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
 
 /** Readings for consecutive days of one person, with look-ahead (when a hard day eases, tomorrow's
- *  hour) and look-back (anti-repetition, remedy callbacks). `dailies` must be in date order. */
+ *  hour) and look-back (anti-repetition, remedy callbacks). `dailies` must be in date order.
+ *  `recentSuits`: "good hour for" lines shown on the days before the first one (the server stores them). */
 // deno-lint-ignore no-explicit-any
-export function buildReadings(natal: any, dailies: any[], firstName: string, prevReading: any | null = null) {
+export function buildReadings(natal: any, dailies: any[], firstName: string, prevReading: any | null = null, recentSuits: string[] = []) {
   const first = dailies.map((d) => renderReading(scoreDay(natal, d, null), firstName, null));
   const light = first.map((r) => !r.hard);
   const hours = first.map((r) => r.home.window_lines.best);
   // deno-lint-ignore no-explicit-any
   const out: any[] = [];
   let prev = prevReading;
+  const recent = [...recentSuits];
   dailies.forEach((daily, i) => {
     let lighterNext: string | null = null;
     const nxt = light.findIndex((l, j) => j > i && l);
     if (nxt >= 0) lighterNext = nxt === i + 1 ? "tomorrow" : WEEKDAYS[new Date(dailies[nxt].date + "T12:00:00Z").getUTCDay()];
     const nh = i + 1 < dailies.length ? hours[i + 1] : null;
-    const pd: PrevDay | null = prev ? { headline_area: prev.headline_area, hard: prev.hard, tone: prev.tone } : null;
+    const pd: PrevDay | null = prev ? { headline_area: prev.headline_area, hard: prev.hard, tone: prev.tone, recent_suits: recent.slice(-7) } : null;
     // deno-lint-ignore no-explicit-any
-    const r: any = renderReading(scoreDay(natal, daily, pd), firstName, prev, { lighter_next: lighterNext, next_hour: nh });
+    const brief = scoreDay(natal, daily, pd);
+    if (brief.suits) recent.push(brief.suits);
+    const r: any = renderReading(brief, firstName, prev, { lighter_next: lighterNext, next_hour: nh });
     const { remedies: _r, ...rest } = r.home;
     r.home_third = thirdPerson(rest);
     out.push(r);

@@ -29,6 +29,8 @@ const addDays = (d: string, k: number) => new Date(Date.parse(d + "T12:00:00Z") 
 
 const count: Record<string, Record<string, number>> = { tone: {}, headline_area: {}, start_flag: {}, best_lord: {}, part_of_day: {} };
 const inc = (k: string, v: string) => (count[k][v] = (count[k][v] ?? 0) + 1);
+const suitsCount: Record<string, number> = {};
+let suitsRepeat7 = 0, suitsDays = 0;
 let days = 0, hard = 0, noBest = 0, friendly = 0, avoid = 0, night = 0, sameArea = 0, sameRemedy = 0;
 const hardRuns: number[] = [];
 const t0 = Date.now();
@@ -44,6 +46,7 @@ for (let i = 0; i < N; i++) {
     time_precision: unknown ? "unknown" : "exact",
   });
   let prev: PrevDay | null = null, run = 0, prevRem = "";
+  const recent: string[] = [];
   for (let k = 0; k < D; k++) {
     const day = addDays(START, k);
     const b = scoreDay(natal, buildDaily(natal, day, city), prev);
@@ -58,7 +61,13 @@ for (let i = 0; i < N; i++) {
     if (rem === prevRem) sameRemedy++;
     prevRem = rem;
     if (b.hard) { hard++; run++; } else if (run) { hardRuns.push(run); run = 0; }
-    prev = { headline_area: b.headline_area, hard: b.hard, tone: b.tone };
+    if (b.suits) {
+      suitsDays++;
+      suitsCount[b.suits] = (suitsCount[b.suits] ?? 0) + 1;
+      if (recent.slice(-7).includes(b.suits)) suitsRepeat7++;
+      recent.push(b.suits);
+    }
+    prev = { headline_area: b.headline_area, hard: b.hard, tone: b.tone, recent_suits: recent.slice(-7) };
   }
   if (run) hardRuns.push(run);
 }
@@ -76,3 +85,6 @@ console.log("best hour found:", pct(days - noBest), "| hour lord friendly (gets 
 console.log("best hour part of day:", dist(count.part_of_day));
 console.log("best hour lord:", dist(count.best_lord));
 console.log("Rahu Kaal shown as leave-empty:", pct(avoid), "| night event shown:", pct(night));
+const topSuits = Object.entries(suitsCount).sort((a, b) => b[1] - a[1]);
+console.log("good-hour lines used:", topSuits.length, "| repeated within 7 days:", `${((100 * suitsRepeat7) / suitsDays).toFixed(1)}%`,
+  "| most common:", topSuits.slice(0, 3).map(([k, v]) => `"${k}" ${((100 * v) / suitsDays).toFixed(1)}%`).join(", "));

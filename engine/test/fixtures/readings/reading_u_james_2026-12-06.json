@@ -9,10 +9,10 @@
  "start_flag": "maintain",
  "headline_area": "love",
  "hard": false,
- "notification": "An ordinary day. 7:52am is a good hour for speaking up for yourself.",
+ "notification": "An ordinary day. 7:52am is a good hour for saying the thing you've been holding back.",
  "home": {
   "headline": "An ordinary day, with a better hour at 7:52am.",
-  "summary": "It's a good hour for speaking up for yourself. If nothing needs it, that's fine too.",
+  "summary": "It's a good hour for saying the thing you've been holding back. If nothing needs it, that's fine too.",
   "chapters": [
    {
     "label": "Until 7:52am",
@@ -32,7 +32,7 @@
    "best": {
     "start": "2026-12-06T07:52:05+00:00",
     "end": "2026-12-06T08:31:58+00:00",
-    "text": "Good for speaking up for yourself."
+    "text": "Good for saying the thing you've been holding back."
    },
    "avoid": {
     "start": "2026-12-06T14:50:51+00:00",
@@ -105,7 +105,7 @@
    "label": "Tomorrow's hour",
    "start": "2026-12-07T15:10:35+00:00",
    "end": "2026-12-07T15:50:20+00:00",
-   "text": "Good for speaking up for yourself."
+   "text": "Good for saying the thing you've been holding back."
   },
   "parts": [
    {
@@ -184,7 +184,7 @@
  },
  "home_third": {
   "headline": "An ordinary day, with a better hour at 7:52am.",
-  "summary": "It's a good hour for speaking up for yourself. If nothing needs it, that's fine too.",
+  "summary": "It's a good hour for saying the thing you've been holding back. If nothing needs it, that's fine too.",
   "chapters": [
    {
     "label": "Until 7:52am",
@@ -204,7 +204,7 @@
    "best": {
     "start": "2026-12-06T07:52:05+00:00",
     "end": "2026-12-06T08:31:58+00:00",
-    "text": "Good for speaking up for yourself."
+    "text": "Good for saying the thing you've been holding back."
    },
    "avoid": {
     "start": "2026-12-06T14:50:51+00:00",
@@ -261,7 +261,7 @@
    "label": "Tomorrow's hour",
    "start": "2026-12-07T15:10:35+00:00",
    "end": "2026-12-07T15:50:20+00:00",
-   "text": "Good for speaking up for yourself."
+   "text": "Good for saying the thing you've been holding back."
   },
   "parts": [
    {

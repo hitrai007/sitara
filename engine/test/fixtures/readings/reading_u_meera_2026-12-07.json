@@ -9,10 +9,10 @@
  "start_flag": "maintain",
  "headline_area": "mind",
  "hard": false,
- "notification": "A good day. 5:23pm is a good hour for the people you care about.",
+ "notification": "A good day. 5:23pm is a good hour for work that needs a good eye.",
  "home": {
   "headline": "A good day, with your best hour at 5:23pm.",
-  "summary": "It's a good hour for the people you care about.",
+  "summary": "It's a good hour for work that needs a good eye.",
   "chapters": [
    {
     "label": "Until 5:23pm",
@@ -51,7 +51,7 @@
    "best": {
     "start": "2026-12-07T17:23:05+05:30",
     "end": "2026-12-07T18:31:22+05:30",
-    "text": "Good for the people you care about."
+    "text": "Good for work that needs a good eye."
    },
    "avoid": {
     "start": "2026-12-07T08:19:27+05:30",
@@ -204,7 +204,7 @@
  },
  "home_third": {
   "headline": "A good day, with {name}'s best hour at 5:23pm.",
-  "summary": "It's a good hour for the people you care about.",
+  "summary": "It's a good hour for work that needs a good eye.",
   "chapters": [
    {
     "label": "Until 5:23pm",
@@ -243,7 +243,7 @@
    "best": {
     "start": "2026-12-07T17:23:05+05:30",
     "end": "2026-12-07T18:31:22+05:30",
-    "text": "Good for the people you care about."
+    "text": "Good for work that needs a good eye."
    },
    "avoid": {
     "start": "2026-12-07T08:19:27+05:30",
