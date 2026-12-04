@@ -491,8 +491,7 @@ account. That is true only once the engine's birth-details table and sync are li
 not for real users before then; the privacy policy goes live with that storage build. Until then birth
 details still stay on the phone. Friends' details stay on the phone (D83).
 
-**Next for data:** tables for profiles, people and remedy history with row-level security (each
-user sees only their own rows), then sync from the phone. Needs Hitesh's go (D12 consent copy).
+**Data on the server:** see 10.0 (profiles and readings from the engine, D83). People added by hand stay on the phone.
 
 ## 9. Data contracts
 
@@ -526,7 +525,66 @@ layer: `theme`, `headlines` and `unders` (before, during, after), `tomorrow`, `p
 (line while inside the hour), `later` (headline and summary once it has passed). Every clock time in prose must exist in
 `window_lines`.
 
-## 10. The reading engine (mock today, real later)
+## 10. The reading engine
+
+### 10.0 The app wired to the real engine (branch `app-engine`, 4 Dec 2026)
+
+The real engine runs on Supabase (Edge Functions `refresh`, `nightly`, `collect`; design in
+`docs/ENGINE.md` and the API in `docs/server-api.md`, both from the engine branch). The app never
+computes a chart or a reading. `services/engine.dart` (`Engine`) is the whole client:
+
+1. **Save** the person's own details to their `profiles` row: `first_name`, `birth` (BirthInput:
+   date, `time_precision` exact, range or unknown, the time or the range, and the birth place with
+   its IANA zone), `city` (where they are now) and `consent_at`. It updates first and inserts only
+   if there is no row, because the app may not write `user_id` on an existing row (column grants).
+   The last accepted row is remembered, so an unchanged profile is never written twice. Birth time
+   ranges map to clock ranges: morning 06:00 to 11:59, afternoon 12:00 to 17:59, evening 18:00 to
+   23:59, night 00:00 to 05:59.
+2. **Refresh**: `functions.invoke('refresh')` computes the chart (about a second) and writes today's
+   reading, plus tomorrow's after 6pm in the city (5 to 15 seconds each, the AI writer runs live).
+   Only one refresh runs at a time; a second call joins it. Timeout 75 seconds.
+3. **Pull**: reads the chart and `readings` for the phone's date plus or minus two days, and keeps
+   both on the phone (`LocalStore.engineCache`), so the day opens at once and works offline.
+
+**Where it shows up:**
+- `MockRepository` serves the persona id `Engine.me` from the engine; every other id is still a
+  preview persona (people added by hand stay on the phone, D62), with dates clamped into the mock
+  week. `DailyContext` for the real day is made from the reading: sunrise is the start of the
+  Morning part, the city is the saved current city. Nothing else in it is read by the screens.
+- **Dates:** "today" is the city's date, worked out from the UTC offset written in the newest
+  reading's own times (never the phone's zone). Yesterday and Tomorrow are tappable only when the
+  server has written them: a new user has no yesterday, and tomorrow appears after the nightly run
+  from 6pm in their city.
+- **Onboarding order changes** with the engine on, because the Moon sign needs the birth place:
+  name, date, Sun sign, birth time, birth place, current location, a short wait ("Finding your Moon
+  sign", with "Try again" if offline), Moon sign, reveal. Tapping Begin under the consent line
+  stores `consent_at`. The wait saves the profile, starts `refresh` and polls only for the chart, so
+  the reading keeps being written during the Moon sign and the reveal.
+- **Home:** if today is not on the phone, it shows "Writing your day / This takes a few seconds."
+  while it saves, refreshes and pulls; on failure, the old error line plus "Try again". On a normal
+  open it pulls quietly in the background and reloads if anything changed (tomorrow arrived, a day
+  was rewritten). The debug persona bar is hidden for the real day.
+- **Editing your own details** saves them and rewrites the day ("Saved. Sitara is writing your day
+  again."); the server clears the old chart when birth details change.
+- **People who set up Sitara on an older build** (details on the phone only) see a one-time sheet,
+  "Your day, from your own chart", with the same consent sentence as the intro and Continue or "Not
+  now". Not now keeps the preview day and asks again on a later open.
+- **Invites** never carry `me`: the inviter's details go with a preview persona, because the friend's
+  phone cannot read someone else's server reading (the `pair` function is planned).
+- **Delete my data** also clears the engine cache.
+
+**Switch:** the engine is on only in builds made with `--dart-define=SITARA_SYNC=true` plus the
+Supabase config. Rule zero (server API): a real person's details are stored only once the consent
+line, Delete my data and the privacy policy on sitara.today are all live, so the flag goes on in the
+build that ships with the policy. Without the flag the app behaves exactly as before, on preview data.
+
+**Checked on the emulator (4 Dec 2026, test account):** onboarding saved the profile, the real Moon
+sign came back in about two seconds, the reading was on screen by the end of the reveal, a relaunch
+opened instantly from the phone, Tomorrow and Yesterday were greyed (before 6pm, new account), the
+older-build sheet appeared for a saved profile, and Delete my data removed the server account and
+returned to the intro.
+
+### 10.1 The mock engine (preview data)
 
 **Production plan** (rules layer doc): pipeline = birth place to coordinates to timezone at birth to
 UTC to natal chart (once). Each day: transits and current dasha, the deterministic rules layer scores
@@ -631,7 +689,7 @@ The file comes from the website project so app and site say the same thing.
 
 **`services/local_store.dart`**: `LocalStore` (shared_preferences): visit count, notification asks,
 arc hint seen, daily note time, `resetHints()`, yesterday check-ins (`checkIn`, `setCheckIn`),
-Ask Sitara questions (`askQuestions`, `addAskQuestion`), `clearAll()` (Delete my data). Loaded in `main`.
+Ask Sitara questions (`askQuestions`, `addAskQuestion`), `clearAll()` (Delete my data), `consentAt`, `engineCache`. Loaded in `main`.
 
 **`widgets/constellation.dart`**: `Constellation`, the 12 sign patterns.
 
@@ -644,6 +702,10 @@ Ask Sitara questions (`askQuestions`, `addAskQuestion`), `clearAll()` (Delete my
 **`features/people/friend_screen.dart`** (v0.7.0): `FriendScreen`, `SharedDay`, `sharedDayFor`,
 `askFriend`, `inviterDetails`. **`invite_consent.dart`**: `applyDetails`, `showInviteConsent`.
 **`features/home/share_card.dart`**: `showShareCard`.
+
+**`services/engine.dart`** (app-engine): `Engine` (`init`, `on`, `servesSelf`, `me`, `save`, `refresh`,
+`pull`, `ensureToday`, `startAndWaitForChart`, `resync`, `clear`, `cityToday`, `birthOf`, `reading`, `daily`,
+`generation`). **`features/home/engine_consent.dart`**: `showEngineConsent`.
 
 **`services/auth.dart`**: `AuthService`, `LocalAuthService` (offline fallback), `SupabaseAuthService`
 (anonymous sign-in; `deleteAccount` via the `delete_my_account` RPC; `linkGoogle` pending). `main.dart` picks one from the `--dart-define` config.

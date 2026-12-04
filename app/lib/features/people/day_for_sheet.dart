@@ -1,8 +1,11 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../../core/theme.dart';
 import '../../data/repository.dart';
+import '../../services/engine.dart';
 import '../../state/profile.dart';
 import '../../widgets/common.dart';
 import '../settings/settings_sheet.dart';
@@ -189,7 +192,7 @@ Future<void> editDetailsFor(BuildContext context, Person? person) async {
       p.timeMode = details.timeKnown ? BirthTimeMode.exact : BirthTimeMode.unknown;
       p.birthTime = details.time;
       p.birthPlace = details.place;
-      p.personaId = persona;
+      p.personaId = Engine.servesSelf(p) ? Engine.me : persona;
       p.moonSign = null;
     } else {
       person
@@ -201,10 +204,13 @@ Future<void> editDetailsFor(BuildContext context, Person? person) async {
         ..personaId = persona;
     }
   });
+  // Real engine: the server rewrites the day from the new details; home shows "Writing your day".
+  final rewrite = person == null && Engine.servesSelf(p);
+  if (rewrite) unawaited(Engine.instance!.resync(p));
   ScaffoldMessenger.of(context).showSnackBar(SnackBar(
     behavior: SnackBarBehavior.floating,
     backgroundColor: SitaraColors.ink,
-    content: Text('Your reading has been updated.', style: SitaraType.body(14, color: SitaraColors.paper)),
+    content: Text(rewrite ? 'Saved. Sitara is writing your day again.' : 'Your reading has been updated.', style: SitaraType.body(14, color: SitaraColors.paper)),
   ));
 }
 

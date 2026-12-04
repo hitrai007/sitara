@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:flutter/services.dart';
 
+import '../services/engine.dart';
 import 'cities.dart';
 import 'models.dart';
 
@@ -36,17 +37,39 @@ class MockRepository implements SitaraRepository {
     return _cache[path] ??= jsonDecode(await rootBundle.loadString(path)) as Json;
   }
 
-  @override
-  Future<NatalChart> natalChart(String userId) async =>
-      NatalChart.fromJson(await _load('assets/mocks/natal_$userId.json'));
+  // The id Engine.me is the person's own day from the server (services/engine.dart); every other
+  // id is a preview persona, whose dates are clamped into the mock week.
+  static StateError _notReady() => StateError('reading not on the phone yet');
 
   @override
-  Future<DailyContext> dailyContext(String userId, String date) async =>
-      DailyContext.fromJson(await _load('assets/mocks/daily_${userId}_$date.json'));
+  Future<NatalChart> natalChart(String userId) async {
+    if (userId == Engine.me) {
+      final n = Engine.instance?.natal;
+      if (n == null) throw _notReady();
+      return NatalChart.fromJson(n);
+    }
+    return NatalChart.fromJson(await _load('assets/mocks/natal_$userId.json'));
+  }
 
   @override
-  Future<Reading> reading(String userId, String date, {bool thirdPerson = false}) async =>
-      Reading.fromJson(await _load('assets/mocks/readings/reading_${userId}_$date.json'), thirdPerson: thirdPerson);
+  Future<DailyContext> dailyContext(String userId, String date) async {
+    if (userId == Engine.me) return Engine.instance?.daily(date) ?? (throw _notReady());
+    return DailyContext.fromJson(await _load('assets/mocks/daily_${userId}_${clampDate(date)}.json'));
+  }
+
+  @override
+  Future<Reading> reading(String userId, String date, {bool thirdPerson = false}) async {
+    if (userId == Engine.me) return Engine.instance?.reading(date) ?? (throw _notReady());
+    return Reading.fromJson(await _load('assets/mocks/readings/reading_${userId}_${clampDate(date)}.json'),
+        thirdPerson: thirdPerson);
+  }
+
+  /// A date moved into the mock week (1 to 7 Dec 2026).
+  static String clampDate(String date) {
+    if (date.compareTo(mockDates.first) < 0) return mockDates.first;
+    if (date.compareTo(mockDates.last) > 0) return mockDates.last;
+    return date;
+  }
 
   @override
   Future<List<Place>> cities() async => [for (final c in await loadCities()) c.place];

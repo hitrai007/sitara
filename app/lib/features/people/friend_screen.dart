@@ -7,6 +7,7 @@ import '../../core/time_format.dart';
 import '../../data/models.dart';
 import '../../data/repository.dart';
 import '../../services/invites.dart';
+import '../../services/engine.dart';
 import '../../state/profile.dart';
 import '../../widgets/common.dart';
 import '../../widgets/starfield.dart';
@@ -41,7 +42,7 @@ const _hardFeels = {'Slow to get going', 'Low and slow', 'Patchy', 'Slow and qui
 
 Future<SharedDay?> sharedDayFor(ProfileController p, Person f) async {
   try {
-    final date = p.mockDate ?? MockRepository.mockDateFor(DateTime.now());
+    final date = Engine.servesSelf(p) ? Engine.instance!.cityToday() : p.mockDate ?? MockRepository.mockDateFor(DateTime.now());
     final myId = p.personaId ?? MockRepository.personasWithTime.first;
     final mine = await p.repo.reading(myId, date);
     final daily = await p.repo.dailyContext(myId, date);
@@ -194,5 +195,11 @@ Map<String, dynamic> inviterDetails(ProfileController p) => {
       'time': p.birthTime == null ? null : p.birthTime!.hour * 60 + p.birthTime!.minute,
       'birthPlace': p.birthPlace?.toJson(),
       'currentPlace': p.currentPlace?.toJson(),
-      'personaId': p.personaId,
+      // A friend's phone shows the inviter on preview data until the pair function exists (D62),
+      // so never send the real-engine id.
+      'personaId': p.personaId != Engine.me
+          ? p.personaId
+          : p.dob == null
+              ? MockRepository.personasWithTime.last
+              : MockRepository.personaFor(dob: p.dob!, timeKnown: p.timeKnown),
     };

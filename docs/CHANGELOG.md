@@ -7,6 +7,10 @@ Versions match `app/pubspec.yaml` and annotated git tags. Details for developers
 - Intro consent line now says your birth details are kept in your private account so Sitara can
   write your day, and that you can delete them any time in Settings (D83). Not for real users until
   the server storage and privacy policy are live.
+- Real readings: your own day now comes from the Sitara engine on the server, written from your own
+  chart. The Moon sign is asked after your birth place, a short "Finding your Moon sign" wait, then
+  "Writing your day" the first time. Days open instantly after that, offline too. People you add
+  still use preview data. On only in builds made with `SITARA_SYNC=true`.
 - Settings: "Delete my data". One calm sheet lists exactly what goes; the server account is deleted
   first, then the phone is cleared and Sitara starts fresh. Nothing is cleared if the server can't be
   reached. Needs `supabase/0003_delete_account.sql` run once.

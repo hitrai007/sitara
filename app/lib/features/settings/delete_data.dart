@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../../core/theme.dart';
+import '../../services/engine.dart';
 import '../../services/local_store.dart';
 import '../../state/profile.dart';
 import '../../widgets/common.dart';
@@ -50,6 +51,7 @@ class _DeleteSheetState extends State<_DeleteSheet> {
       return;
     }
     await LocalStore.instance.clearAll();
+    Engine.instance?.clear();
     p.reset();
     if (!mounted) return;
     final nav = Navigator.of(context, rootNavigator: true);

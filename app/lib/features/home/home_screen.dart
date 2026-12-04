@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -22,6 +24,8 @@ import '../people/friend_screen.dart';
 import '../../services/invites.dart';
 import '../people/invite_consent.dart';
 import '../../services/local_store.dart';
+import '../../services/engine.dart';
+import 'engine_consent.dart';
 import '../../widgets/starfield.dart';
 
 /// Home (D22, D23, D35): headline big, fuller reading below by scrolling, then "What can you do"
@@ -46,12 +50,26 @@ class _HomeScreenState extends State<HomeScreen> {
   // Yesterday (-1), today (0) or tomorrow (1). Nothing further either way (Hitesh, 3 Dec 2026).
   int _day = 0;
 
-  String _baseDate(ProfileController p) => p.mockDate ?? MockRepository.mockDateFor(DateTime.now());
+  String _baseDate(ProfileController p) => Engine.servesSelf(p)
+      ? Engine.instance!.cityToday()
+      : p.mockDate ?? MockRepository.mockDateFor(DateTime.now());
 
-  /// The date for a day offset, or null when there is no reading for it (mocks cover 1 to 7 Dec).
+  /// The date for a day offset, or null when there is no reading for it. Real engine: the days the
+  /// server has written (a new user has no yesterday; tomorrow comes after 6pm in their city).
+  /// Preview data covers 1 to 7 Dec; people added by hand always have all three days.
   String? _dateAt(ProfileController p, int d) {
     final date = shiftContractDate(_baseDate(p), d);
+    if (Engine.servesSelf(p)) {
+      return p.activePerson != null || d == 0 || Engine.instance!.readings.containsKey(date) ? date : null;
+    }
     return MockRepository.mockDates.contains(date) ? date : null;
+  }
+
+  bool _loading = false;
+
+  /// New data from the server (a pull after opening, or a rewritten day): load again.
+  void _onEngine() {
+    if (!_loading && mounted) setState(() => _loadedKey = null);
   }
 
   void _setDay(int d) {
@@ -69,7 +87,16 @@ class _HomeScreenState extends State<HomeScreen> {
   void initState() {
     super.initState();
     _scroll.addListener(_maybeAskForNotifications);
-    WidgetsBinding.instance.addPostFrameCallback((_) => _friendLoop());
+    Engine.instance?.generation.addListener(_onEngine);
+    WidgetsBinding.instance.addPostFrameCallback((_) async {
+      final p = ProfileScope.read(context);
+      if (Engine.on && !Engine.servesSelf(p) && p.onboarded && LocalStore.instance.consentAt == null) {
+        await showEngineConsent(context);
+      } else if (Engine.servesSelf(p) && Engine.instance!.hasToday) {
+        unawaited(Engine.instance!.pull()); // quietly pick up tomorrow or a rewritten day
+      }
+      if (mounted) _friendLoop();
+    });
   }
 
   /// v0.7.0 friend loop, on opening the day:
@@ -109,6 +136,7 @@ class _HomeScreenState extends State<HomeScreen> {
 
   @override
   void dispose() {
+    Engine.instance?.generation.removeListener(_onEngine);
     _scroll.dispose();
     super.dispose();
   }
@@ -141,6 +169,14 @@ class _HomeScreenState extends State<HomeScreen> {
     final person = p.activePerson;
     final persona = person?.personaId ?? p.personaId ?? MockRepository.personasWithTime.first;
     final date = _dateAt(p, _day) ?? _baseDate(p);
+    if (Engine.servesSelf(p) && person == null && !Engine.instance!.readings.containsKey(date)) {
+      _loading = true;
+      try {
+        await Engine.instance!.ensureToday(p);
+      } finally {
+        _loading = false;
+      }
+    }
     final results = await Future.wait([
       p.repo.reading(persona, date, thirdPerson: person != null),
       p.repo.dailyContext(persona, date),
@@ -180,12 +216,38 @@ class _HomeScreenState extends State<HomeScreen> {
               return Center(
                 child: Padding(
                   padding: const EdgeInsets.all(32),
-                  child: Text('We could not open today\'s reading. Please try again in a moment.',
-                      textAlign: TextAlign.center, style: SitaraType.body(16)),
+                  child: Column(mainAxisSize: MainAxisSize.min, children: [
+                    Text('We could not open today\'s reading. Please try again in a moment.',
+                        textAlign: TextAlign.center, style: SitaraType.body(16)),
+                    if (Engine.servesSelf(p)) ...[
+                      const SizedBox(height: 16),
+                      TextButton(
+                        onPressed: () => setState(() => _loadedKey = null),
+                        style: TextButton.styleFrom(foregroundColor: SitaraColors.ink),
+                        child: Text('Try again', style: SitaraType.body(15, color: SitaraColors.ink, weight: FontWeight.w600)),
+                      ),
+                    ],
+                  ]),
                 ),
               );
             }
-            if (!snap.hasData) return const Center(child: ConvergingDots());
+            if (!snap.hasData) {
+              if (!Engine.servesSelf(p) || person != null) return const Center(child: ConvergingDots());
+              // The server writes a new day in 5 to 15 seconds: say so, calmly.
+              return Center(
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 40),
+                  child: Column(mainAxisSize: MainAxisSize.min, children: [
+                    const ConvergingDots(),
+                    const SizedBox(height: 28),
+                    Text('Writing your day', style: SitaraType.display(24)),
+                    const SizedBox(height: 8),
+                    Text('This takes a few seconds.',
+                        textAlign: TextAlign.center, style: SitaraType.body(15, color: SitaraColors.inkSoft)),
+                  ]),
+                ),
+              );
+            }
             final (reading, daily, natal) = snap.data!;
             return Stack(
               children: [
@@ -358,7 +420,7 @@ class _ReadingView extends StatelessWidget {
             sliver: SliverList.list(
               children: [
                 _TopBar(daily: daily, day: day, onDay: onDay, hasDay: hasDay),
-                if (kDebugMode) _DebugBar(profile: p),
+                if (kDebugMode && !Engine.servesSelf(p)) _DebugBar(profile: p),
                 const SizedBox(height: 18),
                 // The day as a thin arc with the Bindu dot at "now" (motion theme, 2 Dec 2026).
                 // Tap it for the day's hours.

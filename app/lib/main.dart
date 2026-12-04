@@ -10,6 +10,7 @@ import 'data/repository.dart';
 import 'features/home/home_screen.dart';
 import 'features/onboarding/onboarding_flow.dart';
 import 'services/auth.dart';
+import 'services/engine.dart';
 import 'services/invites.dart';
 import 'services/local_store.dart';
 import 'state/profile.dart';
@@ -46,6 +47,7 @@ Future<AuthService> _authService() async {
   try {
     await Supabase.initialize(url: url, anonKey: key);
     final auth = SupabaseAuthService(Supabase.instance.client);
+    Engine.init(Supabase.instance.client, auth); // only with --dart-define=SITARA_SYNC=true
     unawaited(auth.ensureAnonymousSession()); // never block the first screen on the network
     return auth;
   } catch (_) {
