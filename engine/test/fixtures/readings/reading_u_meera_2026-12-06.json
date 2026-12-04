@@ -1,6 +1,6 @@
 {
  "contract": "reading/v0",
- "generator": "tools/make_readings.py (templated mock, not the production engine)",
+ "generator": "sitara-engine rules v1 + template writer",
  "user_id": "u_meera",
  "first_name": "Meera",
  "date": "2026-12-06",
@@ -49,7 +49,7 @@
    {
     "start": "2026-12-06T13:38:27+05:30",
     "end": "2026-12-06T23:00:00+05:30",
-    "band": "careful"
+    "band": "steady"
    }
   ],
   "why": [
@@ -92,8 +92,8 @@
   "headlines": {
    "before": "An ordinary day, with a better hour at 10:28am.",
    "during": "The clearest part of your day is now, until 11:20am.",
-   "after": "A slow evening.",
-   "after_day": "A slower afternoon. Keep it light."
+   "after": "A quiet evening.",
+   "after_day": "An even afternoon. Nothing needs pushing."
   },
   "unders": {
    "before": "Today leans towards work and getting things done. Steady effort counts more than talk.",
@@ -132,8 +132,8 @@
     "range": "5 to 10pm",
     "start": "2026-12-06T17:00:00+05:30",
     "end": "2026-12-06T22:00:00+05:30",
-    "feel": "Slow and quiet",
-    "line": "Keep it light. Leave decisions for another day."
+    "feel": "Even",
+    "line": "A quiet evening. Nothing needs pushing."
    }
   ],
   "areas_now": [],
@@ -192,7 +192,7 @@
    {
     "start": "2026-12-06T13:38:27+05:30",
     "end": "2026-12-06T23:00:00+05:30",
-    "band": "careful"
+    "band": "steady"
    }
   ],
   "why": [
@@ -219,8 +219,8 @@
   "headlines": {
    "before": "An ordinary day, with a better hour at 10:28am.",
    "during": "The clearest part of {name}'s day is now, until 11:20am.",
-   "after": "A slow evening.",
-   "after_day": "A slower afternoon. Keep it light."
+   "after": "A quiet evening.",
+   "after_day": "An even afternoon. Nothing needs pushing."
   },
   "unders": {
    "before": "Today leans towards work and getting things done. Steady effort counts more than talk.",
@@ -259,8 +259,8 @@
     "range": "5 to 10pm",
     "start": "2026-12-06T17:00:00+05:30",
     "end": "2026-12-06T22:00:00+05:30",
-    "feel": "Slow and quiet",
-    "line": "Keep it light. Leave decisions for another day."
+    "feel": "Even",
+    "line": "A quiet evening. Nothing needs pushing."
    }
   ],
   "areas_now": [],

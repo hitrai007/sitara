@@ -4,7 +4,12 @@
 
 import { buildNatal } from "../src/natal.ts";
 import { buildDaily } from "../src/daily.ts";
-import { scoreDay, type PrevDay } from "../src/rules.ts";
+import { scoreDay, TUNING, type PrevDay } from "../src/rules.ts";
+
+// Optional overrides to try new cut-offs, e.g. CAREFUL_BELOW=-2 SPLIT_JUMP=5 node scripts/backtest.ts
+if (process.env.CAREFUL_BELOW) TUNING.careful_below = Number(process.env.CAREFUL_BELOW);
+if (process.env.ROUGH_AT) TUNING.rough_at_or_below = Number(process.env.ROUGH_AT);
+if (process.env.SPLIT_JUMP) TUNING.split_jump = Number(process.env.SPLIT_JUMP);
 
 const N = Number(process.argv[2] ?? 1000), D = Number(process.argv[3] ?? 365);
 const START = process.argv[4] ?? "2027-01-01";
@@ -61,7 +66,7 @@ const pct = (x: number) => `${((100 * x) / days).toFixed(1)}%`;
 const dist = (o: Record<string, number>) => Object.entries(o).sort((a, b) => b[1] - a[1]).map(([k, v]) => `${k} ${pct(v)}`).join(", ");
 const runHist: Record<number, number> = {};
 for (const r of hardRuns) runHist[Math.min(r, 5)] = (runHist[Math.min(r, 5)] ?? 0) + 1;
-console.log(JSON.stringify({ people: N, days_each: D, start: START, person_days: days, seconds: (Date.now() - t0) / 1000 }));
+console.log(JSON.stringify({ tuning: TUNING, people: N, days_each: D, start: START, person_days: days, seconds: (Date.now() - t0) / 1000 }));
 console.log("tone:", dist(count.tone));
 console.log("hard days:", pct(hard), "| hard runs (length: count, 5 = 5+):", JSON.stringify(runHist), "| longest:", Math.max(...hardRuns));
 console.log("headline area:", dist(count.headline_area));

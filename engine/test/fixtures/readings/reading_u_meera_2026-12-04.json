@@ -1,6 +1,6 @@
 {
  "contract": "reading/v0",
- "generator": "tools/make_readings.py (templated mock, not the production engine)",
+ "generator": "sitara-engine rules v1 + template writer",
  "user_id": "u_meera",
  "first_name": "Meera",
  "date": "2026-12-04",
@@ -24,13 +24,13 @@
    },
    {
     "label": "After that",
-    "text": "Keep the evening light and sleep a little earlier. Tomorrow starts lighter."
+    "text": "Keep it light. Tomorrow starts lighter."
    }
   ],
   "areas": [
    {
     "area": "feel",
-    "band": "rough",
+    "band": "careful",
     "lean": false,
     "text": "Energy is lower. Plan fewer things today."
    },
@@ -68,7 +68,7 @@
    {
     "start": "2026-12-04T10:23:03+05:30",
     "end": "2026-12-04T23:00:00+05:30",
-    "band": "careful"
+    "band": "steady"
    }
   ],
   "why": [
@@ -102,15 +102,15 @@
   "remedy_intro": "Today's slower pace comes from where the Moon is, not from you. These small things help soften it.",
   "during": "You're in your good hour now, until 1:55pm.",
   "later": {
-   "headline": "Your good hour was at 1:03pm. The rest of the day stays slower, so keep it light.",
+   "headline": "Your good hour was at 1:03pm. The rest of the day runs steady.",
    "summary": "Tomorrow starts lighter, and its good hour opens at 5:22pm."
   },
   "theme": "Today leans towards the people around you. Conversations go further than tasks.",
   "headlines": {
    "before": "A heavy start, and it isn't you. It should feel lighter from 1:03pm.",
    "during": "The clearest part of your day is now, until 1:55pm.",
-   "after": "A slow evening.",
-   "after_day": "A slower afternoon. Keep it light."
+   "after": "A quiet evening, steady until 11:02pm.",
+   "after_day": "An even afternoon. Nothing needs pushing."
   },
   "unders": {
    "before": "Today leans towards the people around you. Conversations go further than tasks.",
@@ -140,8 +140,8 @@
     "range": "12 to 5pm",
     "start": "2026-12-04T12:00:00+05:30",
     "end": "2026-12-04T17:00:00+05:30",
-    "feel": "Clearer",
-    "line": "The clearest part of the day from 1:03pm. Things may take longer than you want."
+    "feel": "Even",
+    "line": "The clearest part of the day from 1:03pm. Even and workable."
    },
    {
     "id": "evening",
@@ -149,8 +149,8 @@
     "range": "5 to 10pm",
     "start": "2026-12-04T17:00:00+05:30",
     "end": "2026-12-04T22:00:00+05:30",
-    "feel": "Slow and quiet",
-    "line": "Keep it light. Leave decisions for another day."
+    "feel": "Even",
+    "line": "A quiet evening. Nothing needs pushing."
    },
    {
     "id": "night",
@@ -238,13 +238,13 @@
    },
    {
     "label": "After that",
-    "text": "Keep the evening light and sleep a little earlier. Tomorrow starts lighter."
+    "text": "Keep it light. Tomorrow starts lighter."
    }
   ],
   "areas": [
    {
     "area": "feel",
-    "band": "rough",
+    "band": "careful",
     "lean": false,
     "text": "Energy is lower. Plan fewer things today."
    },
@@ -282,7 +282,7 @@
    {
     "start": "2026-12-04T10:23:03+05:30",
     "end": "2026-12-04T23:00:00+05:30",
-    "band": "careful"
+    "band": "steady"
    }
   ],
   "why": [
@@ -307,15 +307,15 @@
   "remedy_intro": "Today's slower pace comes from where the Moon is, not from {name}. These small things help soften it.",
   "during": "{name} is in their good hour now, until 1:55pm.",
   "later": {
-   "headline": "{name}'s good hour was at 1:03pm. The rest of the day stays slower, so keep it light.",
+   "headline": "{name}'s good hour was at 1:03pm. The rest of the day runs steady.",
    "summary": "Tomorrow starts lighter, and its good hour opens at 5:22pm."
   },
   "theme": "Today leans towards the people around them. Conversations go further than tasks.",
   "headlines": {
    "before": "A heavy start, and it isn't {name}. It should feel lighter from 1:03pm.",
    "during": "The clearest part of {name}'s day is now, until 1:55pm.",
-   "after": "A slow evening.",
-   "after_day": "A slower afternoon. Keep it light."
+   "after": "A quiet evening, steady until 11:02pm.",
+   "after_day": "An even afternoon. Nothing needs pushing."
   },
   "unders": {
    "before": "Today leans towards the people around them. Conversations go further than tasks.",
@@ -345,8 +345,8 @@
     "range": "12 to 5pm",
     "start": "2026-12-04T12:00:00+05:30",
     "end": "2026-12-04T17:00:00+05:30",
-    "feel": "Clearer",
-    "line": "The clearest part of the day from 1:03pm. Things may take longer than you want."
+    "feel": "Even",
+    "line": "The clearest part of the day from 1:03pm. Even and workable."
    },
    {
     "id": "evening",
@@ -354,8 +354,8 @@
     "range": "5 to 10pm",
     "start": "2026-12-04T17:00:00+05:30",
     "end": "2026-12-04T22:00:00+05:30",
-    "feel": "Slow and quiet",
-    "line": "Keep it light. Leave decisions for another day."
+    "feel": "Even",
+    "line": "A quiet evening. Nothing needs pushing."
    },
    {
     "id": "night",

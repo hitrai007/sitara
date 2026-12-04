@@ -1,6 +1,6 @@
 {
  "contract": "reading/v0",
- "generator": "tools/make_readings.py (templated mock, not the production engine)",
+ "generator": "sitara-engine rules v1 + template writer",
  "user_id": "u_asha",
  "first_name": "Asha",
  "date": "2026-12-05",
@@ -49,7 +49,7 @@
    {
     "start": "2026-12-05T11:49:05+05:30",
     "end": "2026-12-05T23:00:00+05:30",
-    "band": "careful"
+    "band": "steady"
    }
   ],
   "why": [
@@ -92,8 +92,8 @@
   "headlines": {
    "before": "An ordinary day, with a better hour at 8:22am.",
    "during": "The clearest part of your day is now, until 9:19am.",
-   "after": "A slow evening.",
-   "after_day": "A slower afternoon. Keep it light."
+   "after": "A quiet evening.",
+   "after_day": "An even afternoon. Nothing needs pushing."
   },
   "unders": {
    "before": "Today leans towards the people around you. Conversations go further than tasks.",
@@ -123,8 +123,8 @@
     "range": "12 to 5pm",
     "start": "2026-12-05T12:00:00+05:30",
     "end": "2026-12-05T17:00:00+05:30",
-    "feel": "Patchy",
-    "line": "Things may take longer than you want."
+    "feel": "Even",
+    "line": "Even and workable."
    },
    {
     "id": "evening",
@@ -132,8 +132,8 @@
     "range": "5 to 10pm",
     "start": "2026-12-05T17:00:00+05:30",
     "end": "2026-12-05T22:00:00+05:30",
-    "feel": "Slow and quiet",
-    "line": "Keep it light. Leave decisions for another day."
+    "feel": "Even",
+    "line": "A quiet evening. Nothing needs pushing."
    }
   ],
   "areas_now": [],
@@ -192,7 +192,7 @@
    {
     "start": "2026-12-05T11:49:05+05:30",
     "end": "2026-12-05T23:00:00+05:30",
-    "band": "careful"
+    "band": "steady"
    }
   ],
   "why": [
@@ -219,8 +219,8 @@
   "headlines": {
    "before": "An ordinary day, with a better hour at 8:22am.",
    "during": "The clearest part of {name}'s day is now, until 9:19am.",
-   "after": "A slow evening.",
-   "after_day": "A slower afternoon. Keep it light."
+   "after": "A quiet evening.",
+   "after_day": "An even afternoon. Nothing needs pushing."
   },
   "unders": {
    "before": "Today leans towards the people around them. Conversations go further than tasks.",
@@ -250,8 +250,8 @@
     "range": "12 to 5pm",
     "start": "2026-12-05T12:00:00+05:30",
     "end": "2026-12-05T17:00:00+05:30",
-    "feel": "Patchy",
-    "line": "Things may take longer than you want."
+    "feel": "Even",
+    "line": "Even and workable."
    },
    {
     "id": "evening",
@@ -259,8 +259,8 @@
     "range": "5 to 10pm",
     "start": "2026-12-05T17:00:00+05:30",
     "end": "2026-12-05T22:00:00+05:30",
-    "feel": "Slow and quiet",
-    "line": "Keep it light. Leave decisions for another day."
+    "feel": "Even",
+    "line": "A quiet evening. Nothing needs pushing."
    }
   ],
   "areas_now": [],

@@ -1,6 +1,6 @@
 {
  "contract": "reading/v0",
- "generator": "tools/make_readings.py (templated mock, not the production engine)",
+ "generator": "sitara-engine rules v1 + template writer",
  "user_id": "u_meera",
  "first_name": "Meera",
  "date": "2026-12-07",
@@ -16,7 +16,7 @@
   "chapters": [
    {
     "label": "Until 5:23pm",
-    "text": "Go slow. Finish things rather than start new ones."
+    "text": "Ordinary pace. Clear the small things."
    },
    {
     "label": "5:23 to 6:31pm",
@@ -63,7 +63,7 @@
    {
     "start": "2026-12-07T06:00:00+05:30",
     "end": "2026-12-07T09:14:04+05:30",
-    "band": "careful"
+    "band": "steady"
    },
    {
     "start": "2026-12-07T09:14:04+05:30",
@@ -208,7 +208,7 @@
   "chapters": [
    {
     "label": "Until 5:23pm",
-    "text": "Go slow. Finish things rather than start new ones."
+    "text": "Ordinary pace. Clear the small things."
    },
    {
     "label": "5:23 to 6:31pm",
@@ -255,7 +255,7 @@
    {
     "start": "2026-12-07T06:00:00+05:30",
     "end": "2026-12-07T09:14:04+05:30",
-    "band": "careful"
+    "band": "steady"
    },
    {
     "start": "2026-12-07T09:14:04+05:30",

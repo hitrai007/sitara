@@ -487,9 +487,12 @@ brief and we can test it. Code: `engine/src/rules.ts`, function `scoreDay(natal,
 script, `tools/make_readings.py`, which follows the daily rules layer design
 (https://claude.ai/artifact/25hMkicS8kTQK6EwXt8UTb). Rules v1 is an exact TypeScript port of that
 script's logic, and `test/reading.test.ts` proves it: for all 35 mock days the engine's reading is
-identical, field by field, to the one Hitesh approved. So switching the app from mocks to the engine
-changes no behaviour; only the inputs become real. All scores are the design doc's starting guesses
-and are expected to change after the backtest and real use.
+identical, field by field, to the one Hitesh approved. Since then one deliberate change was made:
+the band cut-offs were tuned after the backtest (D80, see below), which turned 4 of the 35 mock days
+from "slower" to "ordinary". The test fixtures in `engine/test/fixtures/readings/` were regenerated
+from the engine at that point; `mocks/readings/` (what the app shows today) still holds the original
+Python output until the app is wired to the engine. All other scores are the design doc's starting
+guesses and are expected to change with real use.
 
 **What it decides, step by step:**
 
@@ -502,10 +505,14 @@ and are expected to change after the backtest and real use.
    - Tara: 1 Janma -1, 2 Sampat +2, 3 Vipat -2, 4 Kshema +1, 5 Pratyari -2, 6 Sadhaka +2,
      7 Vadha -3, 8 Mitra +1, 9 Parama Mitra +2.
    - Unknown birth time: no tara (it needs the birth nakshatra) and one segment for the whole day.
-3. **Tone.** The hours-weighted average valence is banded: **rough** (-3 or less), **careful**
-   (below -1), **steady** (up to +1), **good** (below +3), **strong** (+3 or more). If two
+3. **Tone.** The hours-weighted average valence is banded: **rough** (-3.5 or less), **careful**
+   (below -2), **steady** (up to +1), **good** (below +3), **strong** (+3 or more). If two
    neighbouring segments differ by 4 or more, the day is **split** (it changes character). A day is
-   **hard** when it is careful, rough, or a split day whose second half is better.
+   **hard** when it is careful, rough, or a split day whose second half is better. The cut-offs live
+   in `TUNING` in `rules.ts`. The design doc's first draft used rough at -3 and careful below -1,
+   which made 24 percent of days hard; Hitesh asked for about 1 in 6 (D80, 4 Dec 2026). Because day
+   scores bunch on whole numbers, the choice was 1 in 7 (careful below -2, keeps split days) or 1 in
+   5.5 (also raises the split jump to 5, which removes most split days); 1 in 7 was chosen.
 4. **Areas of life.** Five areas: work, money, love (shown as "People"), health and mind (merged
    into "How you feel" on screen). Each follows the day score by a weight (mind 1.0, health 0.8,
    others 0.7), plus a nudge from the tara (plenty helps money, achievement helps work, low energy
@@ -550,7 +557,16 @@ template stays as the fallback.
 percent with unknown birth time, six cities in India, the UK and the US) for every day of 2027,
 through the real engine end to end. Results:
 
-Run on 4 Dec 2026: 365,000 person-days in 796 seconds (about 2 milliseconds per person-day, so
+Current settings (D80, careful below -2, rough at -3.5 or below), run on 4 Dec 2026:
+
+| Measure | Result |
+| --- | --- |
+| Tone | steady 50.7%, good 17.4%, split 16.2%, strong 7.8%, careful 5.4%, rough 2.5% |
+| Hard days | 14.1%, about 1 day in 7, about 4 days a month |
+| Hard streaks | 1 day 35,188; 2 days 5,523; 3 days 1,714; 4 days 2; longest 4. About 1.7 streaks of 3 or more per person per year (was 6) |
+| Everything else | unchanged from the first run below (areas, hours, remedies and windows do not depend on the cut-offs, except their bands) |
+
+First run, with the design doc's draft cut-offs (rough at -3, careful below -1): 365,000 person-days in 796 seconds (about 2 milliseconds per person-day, so
 computing 500 users' days takes about one second).
 
 | Measure | Result | What it means |
@@ -569,14 +585,14 @@ computing 500 users' days takes about one second).
 | Rahu Kaal shown as a window to leave empty | 90.3% | |
 | Night part shown ("Unsettled", "if sleep comes late, it isn't you") | 43.1% | Fires on any Moon nakshatra change after 10pm, which is most nights in some weeks |
 
-**Findings to decide on** (proposals, not built):
-1. Hard days at 24 percent: honest, but a soothing premium app may want fewer "slower" headlines.
-   Options: keep, or move the careful threshold from below -1 to -2 or lower (fewer careful days).
+**Findings from the first run:**
+1. Hard days at 24 percent. Decided: D80, now 14 percent (above).
 2. Repetition of the "what the hour suits" line: only 7 phrases, one per planet, and the Sun's
    appears on a quarter of days. This is why the plan proposes about 60 lines (several per planet,
    picked by the day's theme).
+   Proposal, not built.
 3. The Night part appears on 43 percent of days and always says "Unsettled". Proposal: show it only
-   when the Moon changes sign overnight, or give it neutral wording.
+   when the Moon changes sign overnight, or give it neutral wording. Proposal, not built.
 
 **Planned for rules v1.1** (proposals; each changes what users read, so each needs Hitesh's OK):
 memory of what was said on earlier days with the same Moon nakshatra, so a repeat refers to the
@@ -672,7 +688,7 @@ import("./src/natal.ts").then(async ({ buildNatal }) => {
 ## 15. Where decisions are recorded
 
 - Product decisions log (source of truth): https://claude.ai/artifact/2RwUaSZw56HJjbosanY6w1.
-  Relevant entries: D6 (original plan to buy an API, replaced), D7 (Swiss Ephemeris licence), D8
+  Relevant entries: D80 (how often a day reads as slower), D6 (original plan to buy an API, replaced), D7 (Swiss Ephemeris licence), D8
   (validate conventions against a second reference), D9 and D31 (unknown birth time path), D11
   (bundled place list and IANA zones), D25 (free remedies only), D27 and D28 (lead with the Moon
   sign), D43 (morning or night question), D61 (own engine, no API), D62 (friend loop and shared

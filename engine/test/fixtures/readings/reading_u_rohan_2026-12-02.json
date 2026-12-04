@@ -1,6 +1,6 @@
 {
  "contract": "reading/v0",
- "generator": "tools/make_readings.py (templated mock, not the production engine)",
+ "generator": "sitara-engine rules v1 + template writer",
  "user_id": "u_rohan",
  "first_name": "Rohan",
  "date": "2026-12-02",
@@ -36,13 +36,13 @@
    },
    {
     "area": "work",
-    "band": "careful",
+    "band": "steady",
     "lean": false,
     "text": "Finish what you started. Don't open anything new before 7:46am."
    },
    {
     "area": "money",
-    "band": "careful",
+    "band": "steady",
     "lean": false,
     "text": "Wait a day on anything you don't need."
    }
@@ -68,7 +68,7 @@
    {
     "start": "2026-12-02T09:29:27+00:00",
     "end": "2026-12-02T23:00:00+00:00",
-    "band": "rough"
+    "band": "careful"
    }
   ],
   "why": [
@@ -111,8 +111,8 @@
   "headlines": {
    "before": "A slower day, and it isn't you. Your kinder hour is 7:46am.",
    "during": "The clearest part of your day is now, until 8:27am.",
-   "after": "A low-key evening.",
-   "after_day": "A low-energy afternoon. Do the essentials."
+   "after": "A slow evening.",
+   "after_day": "A slower afternoon. Keep it light."
   },
   "unders": {
    "before": "Today leans towards money and the practical side of life. Small sums matter.",
@@ -142,8 +142,8 @@
     "range": "12 to 5pm",
     "start": "2026-12-02T12:00:00+00:00",
     "end": "2026-12-02T17:00:00+00:00",
-    "feel": "Low and slow",
-    "line": "Energy dips. Keep the afternoon light."
+    "feel": "Patchy",
+    "line": "Things may take longer than you want."
    },
    {
     "id": "evening",
@@ -151,8 +151,8 @@
     "range": "5 to 10pm",
     "start": "2026-12-02T17:00:00+00:00",
     "end": "2026-12-02T22:00:00+00:00",
-    "feel": "Low-key",
-    "line": "Rest early. Tomorrow looks after itself."
+    "feel": "Slow and quiet",
+    "line": "Keep it light. Leave decisions for another day."
    },
    {
     "id": "night",
@@ -248,13 +248,13 @@
    },
    {
     "area": "work",
-    "band": "careful",
+    "band": "steady",
     "lean": false,
     "text": "Finish what you started. Don't open anything new before 7:46am."
    },
    {
     "area": "money",
-    "band": "careful",
+    "band": "steady",
     "lean": false,
     "text": "Wait a day on anything you don't need."
    }
@@ -280,7 +280,7 @@
    {
     "start": "2026-12-02T09:29:27+00:00",
     "end": "2026-12-02T23:00:00+00:00",
-    "band": "rough"
+    "band": "careful"
    }
   ],
   "why": [
@@ -307,8 +307,8 @@
   "headlines": {
    "before": "A slower day, and it isn't {name}. {name}'s kinder hour is 7:46am.",
    "during": "The clearest part of {name}'s day is now, until 8:27am.",
-   "after": "A low-key evening.",
-   "after_day": "A low-energy afternoon. Do the essentials."
+   "after": "A slow evening.",
+   "after_day": "A slower afternoon. Keep it light."
   },
   "unders": {
    "before": "Today leans towards money and the practical side of life. Small sums matter.",
@@ -338,8 +338,8 @@
     "range": "12 to 5pm",
     "start": "2026-12-02T12:00:00+00:00",
     "end": "2026-12-02T17:00:00+00:00",
-    "feel": "Low and slow",
-    "line": "Energy dips. Keep the afternoon light."
+    "feel": "Patchy",
+    "line": "Things may take longer than you want."
    },
    {
     "id": "evening",
@@ -347,8 +347,8 @@
     "range": "5 to 10pm",
     "start": "2026-12-02T17:00:00+00:00",
     "end": "2026-12-02T22:00:00+00:00",
-    "feel": "Low-key",
-    "line": "Rest early. Tomorrow looks after itself."
+    "feel": "Slow and quiet",
+    "line": "Keep it light. Leave decisions for another day."
    },
    {
     "id": "night",

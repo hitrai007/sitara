@@ -1,6 +1,6 @@
 {
  "contract": "reading/v0",
- "generator": "tools/make_readings.py (templated mock, not the production engine)",
+ "generator": "sitara-engine rules v1 + template writer",
  "user_id": "u_rohan",
  "first_name": "Rohan",
  "date": "2026-12-04",
@@ -36,13 +36,13 @@
    },
    {
     "area": "work",
-    "band": "careful",
+    "band": "steady",
     "lean": false,
     "text": "Finish what you started. Don't open anything new before 6:31pm."
    },
    {
     "area": "money",
-    "band": "careful",
+    "band": "steady",
     "lean": false,
     "text": "Wait a day on anything you don't need."
    }
@@ -63,7 +63,7 @@
    {
     "start": "2026-12-04T06:00:00+00:00",
     "end": "2026-12-04T17:32:57+00:00",
-    "band": "rough"
+    "band": "careful"
    },
    {
     "start": "2026-12-04T17:32:57+00:00",
@@ -112,7 +112,7 @@
    "before": "A heavy morning, and it isn't you. It should feel lighter from 6:31pm.",
    "during": "The clearest part of your day is now, until 7:51pm.",
    "after": "A quiet evening.",
-   "after_day": "A low-energy afternoon. Do the essentials."
+   "after_day": "A slower afternoon. Keep it light."
   },
   "unders": {
    "before": "Today leans towards work and getting things done. Steady effort counts more than talk.",
@@ -133,8 +133,8 @@
     "range": "until 12pm",
     "start": "2026-12-04T07:49:33+00:00",
     "end": "2026-12-04T12:00:00+00:00",
-    "feel": "Low and slow",
-    "line": "A stuck stretch from 10:50am to 11:50am. Otherwise, go gently. Do the essentials and leave the rest."
+    "feel": "Slow to get going",
+    "line": "A stuck stretch from 10:50am to 11:50am. Otherwise, stick to what's already on your list. It picks up later."
    },
    {
     "id": "afternoon",
@@ -142,8 +142,8 @@
     "range": "12 to 5pm",
     "start": "2026-12-04T12:00:00+00:00",
     "end": "2026-12-04T17:00:00+00:00",
-    "feel": "Low and slow",
-    "line": "Energy dips. Keep the afternoon light."
+    "feel": "Patchy",
+    "line": "Things may take longer than you want."
    },
    {
     "id": "evening",
@@ -252,13 +252,13 @@
    },
    {
     "area": "work",
-    "band": "careful",
+    "band": "steady",
     "lean": false,
     "text": "Finish what you started. Don't open anything new before 6:31pm."
    },
    {
     "area": "money",
-    "band": "careful",
+    "band": "steady",
     "lean": false,
     "text": "Wait a day on anything you don't need."
    }
@@ -279,7 +279,7 @@
    {
     "start": "2026-12-04T06:00:00+00:00",
     "end": "2026-12-04T17:32:57+00:00",
-    "band": "rough"
+    "band": "careful"
    },
    {
     "start": "2026-12-04T17:32:57+00:00",
@@ -312,7 +312,7 @@
    "before": "A heavy morning, and it isn't {name}. It should feel lighter from 6:31pm.",
    "during": "The clearest part of {name}'s day is now, until 7:51pm.",
    "after": "A quiet evening.",
-   "after_day": "A low-energy afternoon. Do the essentials."
+   "after_day": "A slower afternoon. Keep it light."
   },
   "unders": {
    "before": "Today leans towards work and getting things done. Steady effort counts more than talk.",
@@ -333,8 +333,8 @@
     "range": "until 12pm",
     "start": "2026-12-04T07:49:33+00:00",
     "end": "2026-12-04T12:00:00+00:00",
-    "feel": "Low and slow",
-    "line": "A stuck stretch from 10:50am to 11:50am. Otherwise, go gently. Do the essentials and leave the rest."
+    "feel": "Slow to get going",
+    "line": "A stuck stretch from 10:50am to 11:50am. Otherwise, stick to what's already on your list. It picks up later."
    },
    {
     "id": "afternoon",
@@ -342,8 +342,8 @@
     "range": "12 to 5pm",
     "start": "2026-12-04T12:00:00+00:00",
     "end": "2026-12-04T17:00:00+00:00",
-    "feel": "Low and slow",
-    "line": "Energy dips. Keep the afternoon light."
+    "feel": "Patchy",
+    "line": "Things may take longer than you want."
    },
    {
     "id": "evening",

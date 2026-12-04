@@ -1,6 +1,6 @@
 {
  "contract": "reading/v0",
- "generator": "tools/make_readings.py (templated mock, not the production engine)",
+ "generator": "sitara-engine rules v1 + template writer",
  "user_id": "u_asha",
  "first_name": "Asha",
  "date": "2026-12-01",
@@ -12,7 +12,7 @@
  "notification": "A slower start. If you can, keep the harder thing for 4:53pm.",
  "home": {
   "headline": "A slower start, and it gets better from 4:53pm.",
-  "summary": "If something has been sitting with you, 4:53pm is a kinder hour for it. Saturday looks lighter.",
+  "summary": "If something has been sitting with you, 4:53pm is a kinder hour for it. Friday looks lighter.",
   "chapters": [
    {
     "label": "Until 4:53pm",
@@ -24,7 +24,7 @@
    },
    {
     "label": "After that",
-    "text": "Keep going on what you started. Saturday looks lighter."
+    "text": "Keep going on what you started. Friday looks lighter."
    }
   ],
   "areas": [
@@ -110,7 +110,7 @@
   "during": "You're in your good hour now, until 5:50pm.",
   "later": {
    "headline": "Your good hour was at 4:53pm. The rest of the day keeps its pace.",
-   "summary": "Tomorrow's good hour opens at 2:02pm. Saturday looks lighter."
+   "summary": "Tomorrow's good hour opens at 2:02pm. Friday looks lighter."
   },
   "theme": "Today leans towards the people around you. Conversations go further than tasks.",
   "headlines": {
@@ -216,7 +216,7 @@
  },
  "home_third": {
   "headline": "A slower start, and it gets better from 4:53pm.",
-  "summary": "If something has been sitting with {name}, 4:53pm is a kinder hour for it. Saturday looks lighter.",
+  "summary": "If something has been sitting with {name}, 4:53pm is a kinder hour for it. Friday looks lighter.",
   "chapters": [
    {
     "label": "Until 4:53pm",
@@ -228,7 +228,7 @@
    },
    {
     "label": "After that",
-    "text": "Keep going on what you started. Saturday looks lighter."
+    "text": "Keep going on what you started. Friday looks lighter."
    }
   ],
   "areas": [
@@ -298,7 +298,7 @@
   "during": "{name} is in their good hour now, until 5:50pm.",
   "later": {
    "headline": "{name}'s good hour was at 4:53pm. The rest of the day keeps its pace.",
-   "summary": "Tomorrow's good hour opens at 2:02pm. Saturday looks lighter."
+   "summary": "Tomorrow's good hour opens at 2:02pm. Friday looks lighter."
   },
   "theme": "Today leans towards the people around them. Conversations go further than tasks.",
   "headlines": {

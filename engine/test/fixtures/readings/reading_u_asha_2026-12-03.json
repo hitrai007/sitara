@@ -1,6 +1,6 @@
 {
  "contract": "reading/v0",
- "generator": "tools/make_readings.py (templated mock, not the production engine)",
+ "generator": "sitara-engine rules v1 + template writer",
  "user_id": "u_asha",
  "first_name": "Asha",
  "date": "2026-12-03",
@@ -12,7 +12,7 @@
  "notification": "Another slower one. If you can, keep the harder thing for 2:59pm.",
  "home": {
   "headline": "Another slower one, but your kinder hour comes later, at 2:59pm.",
-  "summary": "Keep today small. Saturday looks lighter.",
+  "summary": "Keep today small. Tomorrow starts lighter.",
   "chapters": [
    {
     "label": "Until 2:59pm",
@@ -24,25 +24,25 @@
    },
    {
     "label": "After that",
-    "text": "Keep the evening light and sleep a little earlier. Saturday looks lighter."
+    "text": "Keep it light. Tomorrow starts lighter."
    }
   ],
   "areas": [
    {
     "area": "feel",
-    "band": "rough",
+    "band": "careful",
     "lean": false,
     "text": "Energy is lower. Plan fewer things today."
    },
    {
     "area": "work",
-    "band": "careful",
+    "band": "steady",
     "lean": false,
     "text": "Finish what you started. Don't open anything new before 2:59pm."
    },
    {
     "area": "money",
-    "band": "careful",
+    "band": "steady",
     "lean": false,
     "text": "Wait a day on anything you don't need."
    }
@@ -68,7 +68,7 @@
    {
     "start": "2026-12-03T09:23:53+05:30",
     "end": "2026-12-03T23:00:00+05:30",
-    "band": "careful"
+    "band": "steady"
    }
   ],
   "why": [
@@ -109,15 +109,15 @@
   "remedy_intro": "Today's slower pace comes from where the Moon is, not from you. These small things help soften it.",
   "during": "You're in your good hour now, until 3:56pm.",
   "later": {
-   "headline": "Your good hour was at 2:59pm. The rest of the day stays slower, so keep it light.",
-   "summary": "Tomorrow's good hour opens at 12:09pm. Saturday looks lighter."
+   "headline": "Your good hour was at 2:59pm. The rest of the day runs steady.",
+   "summary": "Tomorrow starts lighter, and its good hour opens at 12:09pm."
   },
   "theme": "Today leans towards work and getting things done. Steady effort counts more than talk.",
   "headlines": {
    "before": "Another slower one, but your kinder hour comes later, at 2:59pm.",
    "during": "The clearest part of your day is now, until 3:56pm.",
-   "after": "A slow evening.",
-   "after_day": "A slower afternoon. Keep it light."
+   "after": "A quiet evening.",
+   "after_day": "An even afternoon. Nothing needs pushing."
   },
   "unders": {
    "before": "Today leans towards work and getting things done. Steady effort counts more than talk.",
@@ -156,8 +156,8 @@
     "range": "5 to 10pm",
     "start": "2026-12-03T17:00:00+05:30",
     "end": "2026-12-03T22:00:00+05:30",
-    "feel": "Slow and quiet",
-    "line": "Keep it light. Leave decisions for another day."
+    "feel": "Even",
+    "line": "A quiet evening. Nothing needs pushing."
    }
   ],
   "areas_now": [
@@ -220,7 +220,7 @@
  },
  "home_third": {
   "headline": "Another slower one, but {name}'s kinder hour comes later, at 2:59pm.",
-  "summary": "Keep today small. Saturday looks lighter.",
+  "summary": "Keep today small. Tomorrow starts lighter.",
   "chapters": [
    {
     "label": "Until 2:59pm",
@@ -232,25 +232,25 @@
    },
    {
     "label": "After that",
-    "text": "Keep the evening light and sleep a little earlier. Saturday looks lighter."
+    "text": "Keep it light. Tomorrow starts lighter."
    }
   ],
   "areas": [
    {
     "area": "feel",
-    "band": "rough",
+    "band": "careful",
     "lean": false,
     "text": "Energy is lower. Plan fewer things today."
    },
    {
     "area": "work",
-    "band": "careful",
+    "band": "steady",
     "lean": false,
     "text": "Finish what you started. Don't open anything new before 2:59pm."
    },
    {
     "area": "money",
-    "band": "careful",
+    "band": "steady",
     "lean": false,
     "text": "Wait a day on anything you don't need."
    }
@@ -276,7 +276,7 @@
    {
     "start": "2026-12-03T09:23:53+05:30",
     "end": "2026-12-03T23:00:00+05:30",
-    "band": "careful"
+    "band": "steady"
    }
   ],
   "why": [
@@ -301,15 +301,15 @@
   "remedy_intro": "Today's slower pace comes from where the Moon is, not from {name}. These small things help soften it.",
   "during": "{name} is in their good hour now, until 3:56pm.",
   "later": {
-   "headline": "{name}'s good hour was at 2:59pm. The rest of the day stays slower, so keep it light.",
-   "summary": "Tomorrow's good hour opens at 12:09pm. Saturday looks lighter."
+   "headline": "{name}'s good hour was at 2:59pm. The rest of the day runs steady.",
+   "summary": "Tomorrow starts lighter, and its good hour opens at 12:09pm."
   },
   "theme": "Today leans towards work and getting things done. Steady effort counts more than talk.",
   "headlines": {
    "before": "Another slower one, but {name}'s kinder hour comes later, at 2:59pm.",
    "during": "The clearest part of {name}'s day is now, until 3:56pm.",
-   "after": "A slow evening.",
-   "after_day": "A slower afternoon. Keep it light."
+   "after": "A quiet evening.",
+   "after_day": "An even afternoon. Nothing needs pushing."
   },
   "unders": {
    "before": "Today leans towards work and getting things done. Steady effort counts more than talk.",
@@ -348,8 +348,8 @@
     "range": "5 to 10pm",
     "start": "2026-12-03T17:00:00+05:30",
     "end": "2026-12-03T22:00:00+05:30",
-    "feel": "Slow and quiet",
-    "line": "Keep it light. Leave decisions for another day."
+    "feel": "Even",
+    "line": "A quiet evening. Nothing needs pushing."
    }
   ],
   "areas_now": [

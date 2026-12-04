@@ -1,6 +1,6 @@
 {
  "contract": "reading/v0",
- "generator": "tools/make_readings.py (templated mock, not the production engine)",
+ "generator": "sitara-engine rules v1 + template writer",
  "user_id": "u_meera",
  "first_name": "Meera",
  "date": "2026-12-03",
@@ -30,19 +30,19 @@
   "areas": [
    {
     "area": "money",
-    "band": "rough",
+    "band": "careful",
     "lean": false,
     "text": "Wait a day on anything you don't need."
    },
    {
     "area": "love",
-    "band": "rough",
+    "band": "careful",
     "lean": false,
     "text": "Listen first. Keep plans at home light."
    },
    {
     "area": "feel",
-    "band": "rough",
+    "band": "careful",
     "lean": false,
     "text": "Energy is lower. Plan fewer things today."
    }
@@ -241,19 +241,19 @@
   "areas": [
    {
     "area": "money",
-    "band": "rough",
+    "band": "careful",
     "lean": false,
     "text": "Wait a day on anything you don't need."
    },
    {
     "area": "love",
-    "band": "rough",
+    "band": "careful",
     "lean": false,
     "text": "Listen first. Keep plans at home light."
    },
    {
     "area": "feel",
-    "band": "rough",
+    "band": "careful",
     "lean": false,
     "text": "Energy is lower. Plan fewer things today."
    }

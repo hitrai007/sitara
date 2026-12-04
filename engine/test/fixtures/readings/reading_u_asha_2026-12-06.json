@@ -1,6 +1,6 @@
 {
  "contract": "reading/v0",
- "generator": "tools/make_readings.py (templated mock, not the production engine)",
+ "generator": "sitara-engine rules v1 + template writer",
  "user_id": "u_asha",
  "first_name": "Asha",
  "date": "2026-12-06",
@@ -16,7 +16,7 @@
   "chapters": [
    {
     "label": "Until 5:51pm",
-    "text": "Go slow. Finish things rather than start new ones."
+    "text": "Ordinary pace. Clear the small things."
    },
    {
     "label": "5:51 to 6:54pm",
@@ -44,7 +44,7 @@
    {
     "start": "2026-12-06T06:00:00+05:30",
     "end": "2026-12-06T13:38:27+05:30",
-    "band": "careful"
+    "band": "steady"
    },
    {
     "start": "2026-12-06T13:38:27+05:30",
@@ -114,8 +114,8 @@
     "range": "until 12pm",
     "start": "2026-12-06T06:29:34+05:30",
     "end": "2026-12-06T12:00:00+05:30",
-    "feel": "Slow to get going",
-    "line": "Stick to what's already on your list. It picks up later."
+    "feel": "Even",
+    "line": "An ordinary start. Clear the small things."
    },
    {
     "id": "afternoon",
@@ -144,10 +144,6 @@
     "text": "Today's Moon sits in the part of your chart about partners, deals and agreements."
    },
    {
-    "tag": "Morning",
-    "text": "Until later in the day the Moon is at a weak angle to your birth Moon, which slows the start."
-   },
-   {
     "tag": "Good hour",
     "text": "From 5:51pm the hour is ruled by Jupiter, a friendly planet for your Moon sign. It lasts until 6:54pm."
    },
@@ -163,7 +159,7 @@
   "chapters": [
    {
     "label": "Until 5:51pm",
-    "text": "Go slow. Finish things rather than start new ones."
+    "text": "Ordinary pace. Clear the small things."
    },
    {
     "label": "5:51 to 6:54pm",
@@ -191,7 +187,7 @@
    {
     "start": "2026-12-06T06:00:00+05:30",
     "end": "2026-12-06T13:38:27+05:30",
-    "band": "careful"
+    "band": "steady"
    },
    {
     "start": "2026-12-06T13:38:27+05:30",
@@ -245,8 +241,8 @@
     "range": "until 12pm",
     "start": "2026-12-06T06:29:34+05:30",
     "end": "2026-12-06T12:00:00+05:30",
-    "feel": "Slow to get going",
-    "line": "Stick to what's already on your list. It picks up later."
+    "feel": "Even",
+    "line": "An ordinary start. Clear the small things."
    },
    {
     "id": "afternoon",
@@ -273,10 +269,6 @@
    {
     "tag": "The day",
     "text": "Today's Moon sits in the part of their chart about partners, deals and agreements."
-   },
-   {
-    "tag": "Morning",
-    "text": "Until later in the day the Moon is at a weak angle to their birth Moon, which slows the start."
    },
    {
     "tag": "Good hour",

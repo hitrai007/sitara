@@ -1,36 +1,36 @@
 {
  "contract": "reading/v0",
- "generator": "tools/make_readings.py (templated mock, not the production engine)",
+ "generator": "sitara-engine rules v1 + template writer",
  "user_id": "u_asha",
  "first_name": "Asha",
  "date": "2026-12-04",
  "confidence": "high",
- "tone": "careful",
+ "tone": "steady",
  "start_flag": "maintain",
  "headline_area": "work",
- "hard": true,
- "notification": "Another slower one. If you can, keep the harder thing for 12:09pm.",
+ "hard": false,
+ "notification": "An ordinary day. 12:09pm is a good hour for speaking up for yourself.",
  "home": {
-  "headline": "Another slower one, but your kinder hour comes later, at 12:09pm.",
-  "summary": "Keep today small. Tomorrow starts lighter.",
+  "headline": "An ordinary day, with a better hour at 12:09pm.",
+  "summary": "It's a good hour for speaking up for yourself. If nothing needs it, that's fine too.",
   "chapters": [
    {
     "label": "Until 12:09pm",
-    "text": "Go slow. Finish things rather than start new ones."
+    "text": "Ordinary pace. Clear the small things."
    },
    {
     "label": "12:09 to 1:06pm",
-    "text": "Your kinder hour. Keep it for the thing that matters most."
+    "text": "Your better hour. Use it if something needs it."
    },
    {
     "label": "After that",
-    "text": "Keep it light. Tomorrow starts lighter."
+    "text": "Keep it light."
    }
   ],
   "areas": [
    {
     "area": "feel",
-    "band": "careful",
+    "band": "steady",
     "lean": false,
     "text": "Energy is lower. Plan fewer things today."
    }
@@ -51,7 +51,7 @@
    {
     "start": "2026-12-04T06:00:00+05:30",
     "end": "2026-12-04T10:23:03+05:30",
-    "band": "careful"
+    "band": "steady"
    },
    {
     "start": "2026-12-04T10:23:03+05:30",
@@ -81,16 +81,16 @@
    }
   ],
   "remedy_callback": null,
-  "remedy_heading": "To make the heavy part lighter",
-  "remedy_intro": "Today's slower pace comes from where the Moon is, not from you. These small things help soften it.",
+  "remedy_heading": "To make the most of it",
+  "remedy_intro": "The sky is on your side today. A small ritual helps you keep it that way.",
   "during": "You're in your good hour now, until 1:06pm.",
   "later": {
    "headline": "Your good hour was at 12:09pm. The rest of the day runs steady.",
-   "summary": "Tomorrow starts lighter, and its good hour opens at 8:22am."
+   "summary": "Tomorrow's good hour opens at 8:22am."
   },
   "theme": "Today leans towards work and getting things done. Steady effort counts more than talk.",
   "headlines": {
-   "before": "Another slower one, but your kinder hour comes later, at 12:09pm.",
+   "before": "An ordinary day, with a better hour at 12:09pm.",
    "during": "The clearest part of your day is now, until 1:06pm.",
    "after": "A quiet evening, steady until 11:02pm.",
    "after_day": "An even afternoon. Nothing needs pushing."
@@ -114,8 +114,8 @@
     "range": "until 12pm",
     "start": "2026-12-04T06:28:29+05:30",
     "end": "2026-12-04T12:00:00+05:30",
-    "feel": "Slow to get going",
-    "line": "A stuck stretch from 10:44am to 12:09pm. Otherwise, stick to what's already on your list. It picks up later."
+    "feel": "Even",
+    "line": "A stuck stretch from 10:44am to 12:09pm. Otherwise, an ordinary start. Clear the small things."
    },
    {
     "id": "afternoon",
@@ -169,10 +169,6 @@
     "text": "Today's Moon sits in the part of your chart about chores, competition and health routines."
    },
    {
-    "tag": "Morning",
-    "text": "Until later in the day the Moon is at a weak angle to your birth Moon, which slows the start."
-   },
-   {
     "tag": "Good hour",
     "text": "From 12:09pm the hour is ruled by Sun, a friendly planet for your Moon sign. It lasts until 1:06pm."
    },
@@ -187,26 +183,26 @@
   ]
  },
  "home_third": {
-  "headline": "Another slower one, but {name}'s kinder hour comes later, at 12:09pm.",
-  "summary": "Keep today small. Tomorrow starts lighter.",
+  "headline": "An ordinary day, with a better hour at 12:09pm.",
+  "summary": "It's a good hour for speaking up for yourself. If nothing needs it, that's fine too.",
   "chapters": [
    {
     "label": "Until 12:09pm",
-    "text": "Go slow. Finish things rather than start new ones."
+    "text": "Ordinary pace. Clear the small things."
    },
    {
     "label": "12:09 to 1:06pm",
-    "text": "{name}'s kinder hour. Keep it for the thing that matters most."
+    "text": "{name}'s better hour. Use it if something needs it."
    },
    {
     "label": "After that",
-    "text": "Keep it light. Tomorrow starts lighter."
+    "text": "Keep it light."
    }
   ],
   "areas": [
    {
     "area": "feel",
-    "band": "careful",
+    "band": "steady",
     "lean": false,
     "text": "Energy is lower. Plan fewer things today."
    }
@@ -227,7 +223,7 @@
    {
     "start": "2026-12-04T06:00:00+05:30",
     "end": "2026-12-04T10:23:03+05:30",
-    "band": "careful"
+    "band": "steady"
    },
    {
     "start": "2026-12-04T10:23:03+05:30",
@@ -248,16 +244,16 @@
    }
   ],
   "remedy_callback": null,
-  "remedy_heading": "To make the heavy part lighter",
-  "remedy_intro": "Today's slower pace comes from where the Moon is, not from {name}. These small things help soften it.",
+  "remedy_heading": "To make the most of it",
+  "remedy_intro": "The sky is on your side today. A small ritual helps you keep it that way.",
   "during": "{name} is in their good hour now, until 1:06pm.",
   "later": {
    "headline": "{name}'s good hour was at 12:09pm. The rest of the day runs steady.",
-   "summary": "Tomorrow starts lighter, and its good hour opens at 8:22am."
+   "summary": "Tomorrow's good hour opens at 8:22am."
   },
   "theme": "Today leans towards work and getting things done. Steady effort counts more than talk.",
   "headlines": {
-   "before": "Another slower one, but {name}'s kinder hour comes later, at 12:09pm.",
+   "before": "An ordinary day, with a better hour at 12:09pm.",
    "during": "The clearest part of {name}'s day is now, until 1:06pm.",
    "after": "A quiet evening, steady until 11:02pm.",
    "after_day": "An even afternoon. Nothing needs pushing."
@@ -281,8 +277,8 @@
     "range": "until 12pm",
     "start": "2026-12-04T06:28:29+05:30",
     "end": "2026-12-04T12:00:00+05:30",
-    "feel": "Slow to get going",
-    "line": "A stuck stretch from 10:44am to 12:09pm. Otherwise, stick to what's already on your list. It picks up later."
+    "feel": "Even",
+    "line": "A stuck stretch from 10:44am to 12:09pm. Otherwise, an ordinary start. Clear the small things."
    },
    {
     "id": "afternoon",
@@ -334,10 +330,6 @@
    {
     "tag": "The day",
     "text": "Today's Moon sits in the part of their chart about chores, competition and health routines."
-   },
-   {
-    "tag": "Morning",
-    "text": "Until later in the day the Moon is at a weak angle to their birth Moon, which slows the start."
    },
    {
     "tag": "Good hour",

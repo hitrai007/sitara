@@ -47,10 +47,13 @@ export const ENEMIES: Record<string, string[]> = {
 /** Tithis traditionally poor for beginnings ("empty" tithis). */
 const RIKTA = ["Chaturthi", "Navami", "Chaturdashi"];
 
+/** Band cut-offs and the split-day jump. Tuned with scripts/backtest.ts; see docs/ENGINE.md section 11. */
+export const TUNING = { rough_at_or_below: -3.5, careful_below: -2, split_jump: 4 };
+
 export type Band = "rough" | "careful" | "steady" | "good" | "strong";
 export function band(x: number): Band {
-  if (x <= -3) return "rough";
-  if (x < -1) return "careful";
+  if (x <= TUNING.rough_at_or_below) return "rough";
+  if (x < TUNING.careful_below) return "careful";
   if (x <= 1) return "steady";
   if (x < 3) return "good";
   return "strong";
@@ -143,7 +146,7 @@ export function scoreDay(natal: any, daily: any, prev: PrevDay | null = null): D
     const d = Math.abs(segs[i].v - segs[i - 1].v);
     if (d > jumpD) { jumpD = d; jumpI = i; }
   }
-  let split = jumpI > 0 && Math.abs(segs[jumpI].v - segs[jumpI - 1].v) >= 4;
+  let split = jumpI > 0 && Math.abs(segs[jumpI].v - segs[jumpI - 1].v) >= TUNING.split_jump;
   const [before, after] = split ? [segs[jumpI - 1], segs[jumpI]] : [segs[0], segs[segs.length - 1]];
   let tone: Band | "split" = split ? "split" : band(vDay);
 

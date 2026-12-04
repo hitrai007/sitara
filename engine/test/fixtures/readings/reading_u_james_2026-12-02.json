@@ -1,48 +1,48 @@
 {
  "contract": "reading/v0",
- "generator": "tools/make_readings.py (templated mock, not the production engine)",
+ "generator": "sitara-engine rules v1 + template writer",
  "user_id": "u_james",
  "first_name": "James",
  "date": "2026-12-02",
  "confidence": "high",
- "tone": "careful",
+ "tone": "steady",
  "start_flag": "maintain",
  "headline_area": "mind",
- "hard": true,
- "notification": "A slower day. If you can, keep the harder thing for 7:46am.",
+ "hard": false,
+ "notification": "An ordinary day. 7:46am is a good hour for talking things through, writing and sorting things out.",
  "home": {
-  "headline": "A slower day, and it isn't you. Your kinder hour is 7:46am.",
-  "summary": "If something has been sitting with you, 7:46am is a kinder hour for it. Tomorrow starts lighter.",
+  "headline": "An ordinary day, with a better hour at 7:46am.",
+  "summary": "It's a good hour for talking things through, writing and sorting things out. If nothing needs it, that's fine too.",
   "chapters": [
    {
     "label": "Until 7:46am",
-    "text": "Go slow. Finish things rather than start new ones."
+    "text": "Ordinary pace. Clear the small things."
    },
    {
     "label": "7:46 to 8:27am",
-    "text": "Your kinder hour. Keep it for the thing that matters most."
+    "text": "Your better hour. Use it if something needs it."
    },
    {
     "label": "After that",
-    "text": "Keep the evening light and sleep a little earlier. Tomorrow starts lighter."
+    "text": "Keep it light."
    }
   ],
   "areas": [
    {
     "area": "feel",
-    "band": "careful",
+    "band": "steady",
     "lean": false,
     "text": "Energy is lower. Plan fewer things today."
    },
    {
     "area": "work",
-    "band": "careful",
+    "band": "steady",
     "lean": false,
     "text": "Finish what you started. Don't open anything new before 7:46am."
    },
    {
     "area": "money",
-    "band": "careful",
+    "band": "steady",
     "lean": false,
     "text": "Wait a day on anything you don't need."
    }
@@ -63,12 +63,12 @@
    {
     "start": "2026-12-02T06:00:00+00:00",
     "end": "2026-12-02T09:29:27+00:00",
-    "band": "careful"
+    "band": "steady"
    },
    {
     "start": "2026-12-02T09:29:27+00:00",
     "end": "2026-12-02T23:00:00+00:00",
-    "band": "careful"
+    "band": "steady"
    }
   ],
   "why": [
@@ -100,19 +100,19 @@
    }
   ],
   "remedy_callback": null,
-  "remedy_heading": "To make the heavy part lighter",
-  "remedy_intro": "Today's slower pace comes from where the Moon is, not from you. These small things help soften it.",
+  "remedy_heading": "To make the most of it",
+  "remedy_intro": "The sky is on your side today. A small ritual helps you keep it that way.",
   "during": "You're in your good hour now, until 8:27am.",
   "later": {
-   "headline": "Your good hour was at 7:46am. The rest of the day stays slower, so keep it light.",
-   "summary": "Tomorrow starts lighter, and its good hour opens at 3:11pm."
+   "headline": "Your good hour was at 7:46am. The rest of the day runs steady.",
+   "summary": "Tomorrow's good hour opens at 3:11pm."
   },
   "theme": "Today leans towards money and the practical side of life. Small sums matter.",
   "headlines": {
-   "before": "A slower day, and it isn't you. Your kinder hour is 7:46am.",
+   "before": "An ordinary day, with a better hour at 7:46am.",
    "during": "The clearest part of your day is now, until 8:27am.",
-   "after": "A slow evening.",
-   "after_day": "A slower afternoon. Keep it light."
+   "after": "A quiet evening.",
+   "after_day": "An even afternoon. Nothing needs pushing."
   },
   "unders": {
    "before": "Today leans towards money and the practical side of life. Small sums matter.",
@@ -134,7 +134,7 @@
     "start": "2026-12-02T07:46:52+00:00",
     "end": "2026-12-02T12:00:00+00:00",
     "feel": "Clear, then patchy",
-    "line": "A stuck stretch from 11:49am to 12:50pm. Otherwise, stick to what's already on your list. It picks up later."
+    "line": "A stuck stretch from 11:49am to 12:50pm. Otherwise, an ordinary start. Clear the small things."
    },
    {
     "id": "afternoon",
@@ -142,8 +142,8 @@
     "range": "12 to 5pm",
     "start": "2026-12-02T12:00:00+00:00",
     "end": "2026-12-02T17:00:00+00:00",
-    "feel": "Patchy",
-    "line": "Things may take longer than you want."
+    "feel": "Even",
+    "line": "Even and workable."
    },
    {
     "id": "evening",
@@ -151,8 +151,8 @@
     "range": "5 to 10pm",
     "start": "2026-12-02T17:00:00+00:00",
     "end": "2026-12-02T22:00:00+00:00",
-    "feel": "Slow and quiet",
-    "line": "Keep it light. Leave decisions for another day."
+    "feel": "Even",
+    "line": "A quiet evening. Nothing needs pushing."
    },
    {
     "id": "night",
@@ -223,38 +223,38 @@
   ]
  },
  "home_third": {
-  "headline": "A slower day, and it isn't {name}. {name}'s kinder hour is 7:46am.",
-  "summary": "If something has been sitting with {name}, 7:46am is a kinder hour for it. Tomorrow starts lighter.",
+  "headline": "An ordinary day, with a better hour at 7:46am.",
+  "summary": "It's a good hour for talking things through, writing and sorting things out. If nothing needs it, that's fine too.",
   "chapters": [
    {
     "label": "Until 7:46am",
-    "text": "Go slow. Finish things rather than start new ones."
+    "text": "Ordinary pace. Clear the small things."
    },
    {
     "label": "7:46 to 8:27am",
-    "text": "{name}'s kinder hour. Keep it for the thing that matters most."
+    "text": "{name}'s better hour. Use it if something needs it."
    },
    {
     "label": "After that",
-    "text": "Keep the evening light and sleep a little earlier. Tomorrow starts lighter."
+    "text": "Keep it light."
    }
   ],
   "areas": [
    {
     "area": "feel",
-    "band": "careful",
+    "band": "steady",
     "lean": false,
     "text": "Energy is lower. Plan fewer things today."
    },
    {
     "area": "work",
-    "band": "careful",
+    "band": "steady",
     "lean": false,
     "text": "Finish what you started. Don't open anything new before 7:46am."
    },
    {
     "area": "money",
-    "band": "careful",
+    "band": "steady",
     "lean": false,
     "text": "Wait a day on anything you don't need."
    }
@@ -275,12 +275,12 @@
    {
     "start": "2026-12-02T06:00:00+00:00",
     "end": "2026-12-02T09:29:27+00:00",
-    "band": "careful"
+    "band": "steady"
    },
    {
     "start": "2026-12-02T09:29:27+00:00",
     "end": "2026-12-02T23:00:00+00:00",
-    "band": "careful"
+    "band": "steady"
    }
   ],
   "why": [
@@ -296,19 +296,19 @@
    }
   ],
   "remedy_callback": null,
-  "remedy_heading": "To make the heavy part lighter",
-  "remedy_intro": "Today's slower pace comes from where the Moon is, not from {name}. These small things help soften it.",
+  "remedy_heading": "To make the most of it",
+  "remedy_intro": "The sky is on your side today. A small ritual helps you keep it that way.",
   "during": "{name} is in their good hour now, until 8:27am.",
   "later": {
-   "headline": "{name}'s good hour was at 7:46am. The rest of the day stays slower, so keep it light.",
-   "summary": "Tomorrow starts lighter, and its good hour opens at 3:11pm."
+   "headline": "{name}'s good hour was at 7:46am. The rest of the day runs steady.",
+   "summary": "Tomorrow's good hour opens at 3:11pm."
   },
   "theme": "Today leans towards money and the practical side of life. Small sums matter.",
   "headlines": {
-   "before": "A slower day, and it isn't {name}. {name}'s kinder hour is 7:46am.",
+   "before": "An ordinary day, with a better hour at 7:46am.",
    "during": "The clearest part of {name}'s day is now, until 8:27am.",
-   "after": "A slow evening.",
-   "after_day": "A slower afternoon. Keep it light."
+   "after": "A quiet evening.",
+   "after_day": "An even afternoon. Nothing needs pushing."
   },
   "unders": {
    "before": "Today leans towards money and the practical side of life. Small sums matter.",
@@ -330,7 +330,7 @@
     "start": "2026-12-02T07:46:52+00:00",
     "end": "2026-12-02T12:00:00+00:00",
     "feel": "Clear, then patchy",
-    "line": "A stuck stretch from 11:49am to 12:50pm. Otherwise, stick to what's already on your list. It picks up later."
+    "line": "A stuck stretch from 11:49am to 12:50pm. Otherwise, an ordinary start. Clear the small things."
    },
    {
     "id": "afternoon",
@@ -338,8 +338,8 @@
     "range": "12 to 5pm",
     "start": "2026-12-02T12:00:00+00:00",
     "end": "2026-12-02T17:00:00+00:00",
-    "feel": "Patchy",
-    "line": "Things may take longer than you want."
+    "feel": "Even",
+    "line": "Even and workable."
    },
    {
     "id": "evening",
@@ -347,8 +347,8 @@
     "range": "5 to 10pm",
     "start": "2026-12-02T17:00:00+00:00",
     "end": "2026-12-02T22:00:00+00:00",
-    "feel": "Slow and quiet",
-    "line": "Keep it light. Leave decisions for another day."
+    "feel": "Even",
+    "line": "A quiet evening. Nothing needs pushing."
    },
    {
     "id": "night",
