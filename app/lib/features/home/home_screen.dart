@@ -25,6 +25,8 @@ import '../../services/invites.dart';
 import '../people/invite_consent.dart';
 import '../../services/local_store.dart';
 import '../../services/engine.dart';
+import '../../services/push.dart';
+import '../settings/note_time_sheet.dart';
 import 'engine_consent.dart';
 import '../../widgets/starfield.dart';
 
@@ -47,6 +49,9 @@ class _HomeScreenState extends State<HomeScreen> {
   Future<(Reading, DailyContext, NatalChart)>? _data;
   String? _loadedKey;
   bool _showNotifyAsk = false;
+  // The one-time "Your daily note is ready" card for people who said yes to the old card.
+  bool _readyCard = false;
+  late final AppLifecycleListener _life;
   // Yesterday (-1), today (0) or tomorrow (1). Nothing further either way (Hitesh, 3 Dec 2026).
   int _day = 0;
 
@@ -88,6 +93,8 @@ class _HomeScreenState extends State<HomeScreen> {
   void initState() {
     super.initState();
     _scroll.addListener(_maybeAskForNotifications);
+    // The person may have allowed or blocked notifications in the phone's settings meanwhile.
+    _life = AppLifecycleListener(onResume: () => Push.instance?.refresh());
     Engine.instance?.generation.addListener(_onEngine);
     WidgetsBinding.instance.addPostFrameCallback((_) async {
       final p = ProfileScope.read(context);
@@ -96,7 +103,8 @@ class _HomeScreenState extends State<HomeScreen> {
       } else if (Engine.servesSelf(p) && Engine.instance!.hasToday) {
         unawaited(Engine.instance!.pull()); // quietly pick up tomorrow or a rewritten day
       }
-      if (mounted) _friendLoop();
+      if (mounted) await _friendLoop();
+      if (mounted) _maybeNoteReady();
     });
   }
 
@@ -135,8 +143,66 @@ class _HomeScreenState extends State<HomeScreen> {
     }
   }
 
+  /// Testers who tapped "Yes, please" on the old "almost ready" card asked for this, so once the
+  /// daily note exists they see "Your daily note is ready" once, on their next open.
+  void _maybeNoteReady() {
+    final p = ProfileScope.read(context);
+    final store = LocalStore.instance;
+    if (!Push.on || p.notificationsAccepted != true || store.noteOn || store.noteReadyShown) return;
+    if (_day != 0 || p.activePerson != null || _showNotifyAsk) return;
+    store.noteReadyShown = true;
+    setState(() {
+      _readyCard = true;
+      _showNotifyAsk = true;
+    });
+  }
+
+  /// "Yes, please" (or "Turn it on"): the phone's own prompt follows straight away, never cold.
+  Future<void> _answerNote(bool yes) async {
+    HapticFeedback.lightImpact();
+    final p = ProfileScope.read(context);
+    final ready = _readyCard;
+    p.update((p) => p.notificationsAccepted = yes);
+    setState(() {
+      _showNotifyAsk = false;
+      _readyCard = false;
+    });
+    if (!yes) return;
+    final push = Push.instance;
+    if (push == null) {
+      // Builds without the daily note keep the honest copy.
+      _snack('Thank you. We\'ll start your daily note as soon as it\'s ready.');
+      return;
+    }
+    final ok = await push.enable();
+    if (!mounted) return;
+    if (ok) {
+      _snack('Your note comes at ${noteTimeLabel(LocalStore.instance.dailyNoteMinutes)} each day.',
+          action: SnackBarAction(
+            label: 'Change',
+            textColor: const Color(0xFFC9C0F0),
+            onPressed: () => showNoteTimeSheet(context),
+          ));
+    } else {
+      _snack(ready
+          ? 'Notifications are off for Sitara on this phone. You can turn them on in Settings.'
+          : 'No problem. You can turn it on in Settings any time.');
+    }
+  }
+
+  void _snack(String text, {SnackBarAction? action}) {
+    ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+      behavior: SnackBarBehavior.floating,
+      backgroundColor: SitaraColors.ink,
+      duration: Duration(seconds: action == null ? 4 : 6),
+      action: action,
+      content: Text(text, style: SitaraType.body(14, color: SitaraColors.paper)),
+    ));
+  }
+
   @override
   void dispose() {
+    _life.dispose();
     Engine.instance?.generation.removeListener(_onEngine);
     _scroll.dispose();
     super.dispose();
@@ -290,21 +356,9 @@ class _HomeScreenState extends State<HomeScreen> {
                 ),
                 _NotifyAsk(
                   visible: _showNotifyAsk,
-                  hour: reading.best == null ? null : LocalClock.fromIso(reading.best!.window.start).format(),
-                  onAnswer: (yes) {
-                    HapticFeedback.lightImpact();
-                    // TODO: request POST_NOTIFICATIONS on Android 13+ and schedule FCM at 7am local.
-                    p.update((p) => p.notificationsAccepted = yes);
-                    setState(() => _showNotifyAsk = false);
-                    if (yes) {
-                      ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-                        behavior: SnackBarBehavior.floating,
-                        backgroundColor: SitaraColors.ink,
-                        content: Text('Thank you. We\'ll start your daily note as soon as it\'s ready.',
-                            style: SitaraType.body(14, color: SitaraColors.paper)),
-                      ));
-                    }
-                  },
+                  ready: _readyCard,
+                  real: Push.on,
+                  onAnswer: _answerNote,
                 ),
               ],
             );
@@ -974,10 +1028,13 @@ class _DebugBar extends StatelessWidget {
 }
 
 /// D30: a soft card, not a cold OS prompt. Shown once someone has read down to "What can you do".
+/// `real`: the daily note exists in this build (4 Dec 2026), so the copy promises it plainly.
+/// `ready`: the one-time card for people who said yes to the old "almost ready" copy.
 class _NotifyAsk extends StatelessWidget {
-  const _NotifyAsk({required this.visible, required this.hour, required this.onAnswer});
+  const _NotifyAsk({required this.visible, required this.ready, required this.real, required this.onAnswer});
   final bool visible;
-  final String? hour;
+  final bool ready;
+  final bool real;
   final ValueChanged<bool> onAnswer;
 
   @override
@@ -1000,17 +1057,25 @@ class _NotifyAsk extends StatelessWidget {
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text('Want your good hour each day?', style: SitaraType.display(22, color: SitaraColors.paper)),
+                Text(ready ? 'Your daily note is ready' : 'Want your good hour each day?',
+                    style: SitaraType.display(22, color: SitaraColors.paper)),
                 const SizedBox(height: 6),
                 Text(
-                  'Daily notes are almost ready. Say yes and yours will start with your good hour, '
-                  'around 7am, as soon as they switch on.',
+                  ready
+                      ? 'You asked for this earlier. It comes at '
+                          '${noteTimeLabel(LocalStore.instance.dailyNoteMinutes)} with your good hour.'
+                      : real
+                          ? 'One short note a day with your good hour. You choose when it comes.'
+                          : 'Daily notes are almost ready. Say yes and yours will start with your good hour, '
+                              'around 7am, as soon as they switch on.',
                   style: SitaraType.body(14, color: SitaraColors.paper.withValues(alpha: 0.7)),
                 ),
                 const SizedBox(height: 14),
                 Row(
                   children: [
-                    Expanded(child: SitaraButton(label: 'Yes, please', dark: true, onPressed: () => onAnswer(true))),
+                    Expanded(
+                        child: SitaraButton(
+                            label: ready ? 'Turn it on' : 'Yes, please', dark: true, onPressed: () => onAnswer(true))),
                     const SizedBox(width: 8),
                     QuietButton(
                       label: 'Not now',

@@ -1753,7 +1753,7 @@ times with the city. `greetingFor(hour)`. `weekdayOf(date)`, `shiftContractDate(
 The file comes from the website project so app and site say the same thing.
 
 **`services/local_store.dart`**: `LocalStore` (shared_preferences): visit count, notification asks,
-arc hint seen, daily note time, `resetHints()`, yesterday check-ins (`checkIn`, `setCheckIn`),
+arc hint seen, daily note time, `noteOn`, `notePaused`, `noteReadyShown`, `resetHints()`, yesterday check-ins (`checkIn`, `setCheckIn`),
 Ask Sitara questions (`askQuestions`, `addAskQuestion`), `clearAll()` (Delete my data), `consentAt`, `engineCache`. Loaded in `main`.
 
 **`widgets/constellation.dart`**: `Constellation`, the 12 sign patterns.
@@ -1778,7 +1778,11 @@ Ask Sitara questions (`askQuestions`, `addAskQuestion`), `clearAll()` (Delete my
 **`features/people/`**: `details_form.dart` (`BirthDetails`, `openDetailsForm`, `describeBirth`),
 `day_for_sheet.dart` (`showDayForSheet`, `showProtectPrompt`).
 
-**`features/settings/settings_sheet.dart`**: `showSettingsSheet`, `linkGoogleAccount`.
+**`features/settings/settings_sheet.dart`**: `showSettingsSheet`, `linkGoogleAccount`. `_DailyNoteRow` shows the daily note's four states (off, time and city, paused, "Off in your phone's settings" with "Turn on").
+
+**`features/settings/note_time_sheet.dart`** (daily note): `showNoteTimeSheet`, `NoteTimeSheet` (a looping wheel of quarter hours, Save, Pause daily notes), `noteSlots`, `noteTimeLabel`.
+
+**`services/push.dart`** (daily note): `Push` (`init` from build-time Firebase values, `on`, `state` as `NoteState` off, on, paused or blocked, `refresh`, `enable`, `setMinutes`, `setPaused`, `forget`, `changes`). Registers the phone's push token with the server through `save_push_device`; the server sends the note. Full guide `docs/daily-note.md`.
 **`features/settings/delete_data.dart`**: `showDeleteDataSheet`.
 
 **`data/cities.dart`** (v0.7.1): `City`, `loadCities()` (reads `assets/content/cities.tsv` once), `searchCities(all, query, limit, prefer)` (name prefix first, the preferred country first, old names such as Bombay map to new).

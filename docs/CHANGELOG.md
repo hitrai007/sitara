@@ -36,6 +36,13 @@ Versions match `app/pubspec.yaml` and annotated git tags. Details for developers
 - Sun sign and Moon sign screens: the button and the note under it stay on screen on small phones
   or with large text; only the sign and its lines scroll (seen on an iPhone 17).
 
+- Daily note: one short note a day with your good hour, at a time you choose (7am to start). The
+  ask card is real now; your phone asks for permission only right after you say yes. "Change" and
+  Settings open a calm wheel in 15 minute steps, in your city's time, with "Pause daily notes".
+  Settings shows when the phone has notifications off, with "Turn on". If you said yes to the old
+  card, you'll see "Your daily note is ready" once. Notes are silent. Sent by the server through
+  Firebase, so the line is always today's; needs the setup in `docs/daily-note.md`.
+
 ## v0.8.0 (4 Dec 2026)
 
 - Home: Yesterday, Today, Tomorrow as one filled pill at the top. Tap a day or swipe the reading;

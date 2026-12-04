@@ -13,6 +13,7 @@ import 'services/auth.dart';
 import 'services/engine.dart';
 import 'services/invites.dart';
 import 'services/local_store.dart';
+import 'services/push.dart';
 import 'state/profile.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
@@ -48,6 +49,8 @@ Future<AuthService> _authService() async {
     await Supabase.initialize(url: url, anonKey: key);
     final auth = SupabaseAuthService(Supabase.instance.client);
     Engine.init(Supabase.instance.client, auth); // unless --dart-define=SITARA_SYNC=false
+    // Daily note: only with the engine on and Firebase configured (config/firebase.json).
+    await Push.init(Supabase.instance.client, engineOn: Engine.on);
     unawaited(auth.ensureAnonymousSession()); // never block the first screen on the network
     return auth;
   } catch (_) {
