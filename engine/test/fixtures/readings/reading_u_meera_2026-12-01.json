@@ -9,10 +9,10 @@
  "start_flag": "maintain",
  "headline_area": "love",
  "hard": false,
- "notification": "An ordinary day. 8:41am is a good hour for the people you care about.",
+ "notification": "An ordinary day. 8:41am is a good hour for time with someone you love.",
  "home": {
   "headline": "An ordinary day, with a better hour at 8:41am.",
-  "summary": "It's a good hour for the people you care about. If nothing needs it, that's fine too.",
+  "summary": "It's a good hour for time with someone you love. If nothing needs it, that's fine too.",
   "chapters": [
    {
     "label": "Until 8:41am",
@@ -32,7 +32,7 @@
    "best": {
     "start": "2026-12-01T08:41:31+05:30",
     "end": "2026-12-01T09:33:38+05:30",
-    "text": "Good for the people you care about."
+    "text": "Good for time with someone you love."
    },
    "avoid": {
     "start": "2026-12-01T14:46:21+05:30",
@@ -155,7 +155,7 @@
  },
  "home_third": {
   "headline": "An ordinary day, with a better hour at 8:41am.",
-  "summary": "It's a good hour for the people you care about. If nothing needs it, that's fine too.",
+  "summary": "It's a good hour for time with someone you love. If nothing needs it, that's fine too.",
   "chapters": [
    {
     "label": "Until 8:41am",
@@ -175,7 +175,7 @@
    "best": {
     "start": "2026-12-01T08:41:31+05:30",
     "end": "2026-12-01T09:33:38+05:30",
-    "text": "Good for the people you care about."
+    "text": "Good for time with someone you love."
    },
    "avoid": {
     "start": "2026-12-01T14:46:21+05:30",

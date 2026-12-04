@@ -130,44 +130,53 @@ export const REMEDIES: Record<string, Remedy[]> = {
 
 /** What an hour is good for, from the planet that rules it. Each line reads after "a good hour for".
  *  A line says what the hour suits, never what will happen: unplanned things are worded with "if".
- *  Approved by Hitesh 4 Dec 2026 (doc "Good hour lines", https://claude.ai/artifact/RQGvkAg5g3q5JQWQtV5hxu).
+ *  No line assumes the person has a partner, children, pets, siblings or a job.
+ *  Time tags: "day" lines only when the hour starts before sunset (outdoors, offices, errands);
+ *  "evening" lines only when it starts at 16:00 or later; untagged lines fit any hour.
+ *  Approved by Hitesh 4 Dec 2026 after his and Grok's review (D81, doc
+ *  https://claude.ai/artifact/RQGvkAg5g3q5JQWQtV5hxu).
  *  Theme keys are the day's topic area: work, money, love (people), health (body and energy), mind (inner day). */
-export interface HourLines { theme: Record<string, string>; general: string[]; situations: string[] }
+export type When = "day" | "evening";
+export type Line = string | [string, When];
+export interface HourLines { theme: Record<string, Line>; general: Line[]; situations: Line[] }
+export const lineText = (l: Line) => (typeof l === "string" ? l : l[0]);
+export const lineWhen = (l: Line): When | null => (typeof l === "string" ? null : l[1]);
+
 export const HOUR_LINES: Record<string, HourLines> = {
   Sun: {
-    theme: { work: "putting your name to something", money: "asking for what you're owed", love: "saying the thing you've been holding back", health: "getting outside and into the light", mind: "a decision you've been circling" },
+    theme: { work: "putting your work out there", money: "asking for what you need", love: "saying what you mean, kindly", health: ["getting outside and into the light", "day"], mind: "a decision you've been circling" },
     general: ["speaking up for yourself", "taking the lead on something", "the conversation you'd rather have face to face"],
-    situations: ["meeting someone senior or important", "anything official", "time with someone you look up to", "a day out in the sun"],
+    situations: [["meeting someone senior or important", "day"], "time with someone you look up to", ["time outdoors", "day"], ["a job interview or a presentation", "day"], "showing your work to others"],
   },
   Moon: {
-    theme: { work: "work that needs a gentle touch", money: "sorting out things at home", love: "family and the people closest to you", health: "rest, water and a slower pace", mind: "noticing how you really feel" },
-    general: ["family and things close to home", "looking after someone", "a call home"],
-    situations: ["catching up with relatives", "having people over", "reaching out to an old friend", "a short trip"],
+    theme: { work: "work that needs a gentle touch", money: "sorting out things at home", love: "family and the people closest to you", health: "rest and a slower pace", mind: "noticing how you really feel" },
+    general: ["looking after someone", "a call home"],
+    situations: ["catching up with relatives", "having people over", "reaching out to an old friend", ["a short trip", "day"], "cooking a proper meal at home", "a video call with family far away"],
   },
   Mars: {
-    theme: { work: "the task you've been putting off", money: "the chore you've been avoiding", love: "clearing the air", health: "a workout or a brisk walk", mind: "cutting through something that's been dragging" },
-    general: ["getting moving on something", "starting before you feel ready", "anything that needs a bit of courage"],
-    situations: ["physical work, like moving or fixing things", "a hard workout or a game", "a trip that needs energy", "tiring jobs you want done today"],
+    theme: { work: "the task you've been putting off", money: "a job you can finish in one go", love: "clearing the air", health: "a workout or a brisk walk", mind: "cutting through something that's been dragging" },
+    general: ["making a start on something", "anything that needs a bit of courage", "standing your ground, kindly"],
+    situations: ["physical work, like moving or fixing things", "a hard workout or a game", ["a trip that needs energy", "day"], "the tiring jobs", "a deep clean or a big clear-out", "cooking something that takes effort"],
   },
   Mercury: {
     theme: { work: "emails, calls and paperwork", money: "numbers, bills and forms", love: "a long talk", health: "planning a better routine", mind: "writing things down" },
-    general: ["talking things through, writing and sorting things out", "learning something new", "errands and short trips"],
-    situations: ["catching up with friends", "meeting new people", "a quick trip or a day out", "messages to people you've lost touch with"],
+    general: ["learning something new", ["errands", "day"], "games, puzzles or a good laugh"],
+    situations: ["catching up with friends", "meeting new people", ["a day out", "day"], "messages to people you've lost touch with", "groceries and quick shopping", "studying or revising", "sorting out your phone, laptop or apps"],
   },
   Jupiter: {
     theme: { work: "asking someone experienced for advice", money: "thinking long term", love: "a generous gesture", health: "a calm, unhurried routine", mind: "reading, learning or reflecting" },
-    general: ["asking for help or advice", "helping someone learn something", "looking at the bigger picture"],
-    situations: ["a longer journey, or planning one", "time with elders or teachers", "a celebration or a gathering", "meeting people who could help you grow"],
+    general: ["helping someone learn something", "looking at the bigger picture"],
+    situations: ["a longer journey, or planning one", "time with elders or teachers", "a celebration or a gathering", "meeting people who could help you grow", "prayer or quiet worship", "looking into a course or a class", "planning a family occasion"],
   },
   Venus: {
-    theme: { work: "work that needs a good eye", money: "small pleasures that cost little", love: "the people you care about", health: "something that makes you feel good in your body", mind: "music, beauty and slowing down" },
+    theme: { work: "work that needs a good eye", money: "small pleasures that cost little", love: "time with someone you love", health: "something that makes you feel good", mind: "music and slowing down" },
     general: ["making plans with someone", "making your space a little nicer", "smoothing things over"],
-    situations: ["meeting friends", "a date or an evening out", "welcoming guests, even unplanned ones", "an unplanned meetup, if one comes up"],
+    situations: ["meeting friends", ["a date or an evening out", "evening"], "guests, if anyone drops by", "an unplanned meetup, if one comes up", "a creative hobby you enjoy", "choosing a gift", ["getting ready to go out", "evening"]],
   },
   Saturn: {
     theme: { work: "steady, careful work", money: "tidying accounts and paperwork", love: "keeping a promise", health: "sticking to a routine", mind: "finishing what you started" },
-    general: ["clearing a backlog", "the job nobody else wants to do", "slow work that lasts"],
-    situations: ["visiting an older relative", "reconnecting with an old friend", "a long drive or a slow journey", "helping someone who needs it"],
+    general: ["clearing a backlog", "the jobs that keep things running", "slow work that lasts"],
+    situations: ["visiting an older relative", ["a long drive or a slow journey", "day"], "helping someone who needs it", "laundry, dishes and the weekly chores", ["renewals, forms and queues", "day"], "an hour on your own", ["gardening or looking after plants", "day"]],
   },
 };
 

@@ -9,7 +9,7 @@
 import { createHash } from "node:crypto";
 import { SIGNS, SIGN_LORDS } from "./constants.ts";
 import { isoLocal } from "./daily.ts";
-import { HOUR_LINES, REMEDIES } from "./content.ts";
+import { HOUR_LINES, type Line, lineText, lineWhen, REMEDIES } from "./content.ts";
 
 /** Tara (count from birth nakshatra to today's, mod 9) to a score. 7 (low energy) is the worst. */
 export const TARA_SCORE: Record<number, number> = { 1: -1, 2: 2, 3: -2, 4: 1, 5: -2, 6: 2, 7: -3, 8: 1, 9: 2 };
@@ -208,19 +208,27 @@ export function scoreDay(natal: any, daily: any, prev: PrevDay | null = null): D
   }
   const rk: Win | null = w.rahu_kaal?.start ? w.rahu_kaal : null;
   const friendly = !!best && (best.lord === refLord || (FRIENDS[refLord] ?? []).includes(best.lord));
-  // What the hour suits: the theme line unless it was shown in the last 7 days, else a general or
-  // life-situation line picked by person and date, skipping any shown in the last 7 days.
+  // What the hour suits: the theme line unless it was shown in the last 7 days or does not fit the
+  // time of the hour; else a general or life-situation line picked by person and date, skipping any
+  // shown in the last 7 days. "day" lines need the hour to start before sunset, "evening" lines at
+  // 16:00 or later.
   let suits: string | null = null;
   if (friendly && best && HOUR_LINES[best.lord]) {
     const L = HOUR_LINES[best.lord];
     const recent = new Set((prev?.recent_suits ?? []).slice(-7));
+    const hStart = T(best.start);
+    const sunset = daily.sun.sunset ? T(daily.sun.sunset) : -Infinity;
+    const fits = (l: Line) => {
+      const w = lineWhen(l);
+      return w === null || (w === "day" ? hStart < sunset : Number(best!.start.slice(11, 13)) >= 16);
+    };
     const themeLine = L.theme[topicArea];
-    if (themeLine && !recent.has(themeLine)) suits = themeLine;
+    if (themeLine && fits(themeLine) && !recent.has(lineText(themeLine))) suits = lineText(themeLine);
     else {
-      const pool = [...L.general, ...L.situations];
+      const pool = [...L.general, ...L.situations].filter(fits).map(lineText);
       const fresh = pool.filter((x) => !recent.has(x));
       const from = fresh.length ? fresh : pool;
-      suits = from[pickIndex(from.length, uid, date, "suits")];
+      suits = from.length ? from[pickIndex(from.length, uid, date, "suits")] : null;
     }
   }
   const hard = tone === "careful" || tone === "rough" || (split && after.v > before.v);

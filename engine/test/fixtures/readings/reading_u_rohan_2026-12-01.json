@@ -9,10 +9,10 @@
  "start_flag": "begin",
  "headline_area": "money",
  "hard": false,
- "notification": "A strong morning ahead. 8:26am is a good hour for asking for what you're owed.",
+ "notification": "A strong morning ahead. 8:26am is a good hour for asking for what you need.",
  "home": {
   "headline": "A strong morning ahead, at its best at 8:26am.",
-  "summary": "It's a good hour for asking for what you're owed.",
+  "summary": "It's a good hour for asking for what you need.",
   "chapters": [
    {
     "label": "Until 8:26am",
@@ -51,7 +51,7 @@
    "best": {
     "start": "2026-12-01T08:26:08+00:00",
     "end": "2026-12-01T09:06:46+00:00",
-    "text": "Good for asking for what you're owed."
+    "text": "Good for asking for what you need."
    },
    "avoid": {
     "start": "2026-12-01T13:51:16+00:00",
@@ -206,7 +206,7 @@
  },
  "home_third": {
   "headline": "A strong morning ahead, at its best at 8:26am.",
-  "summary": "It's a good hour for asking for what you're owed.",
+  "summary": "It's a good hour for asking for what you need.",
   "chapters": [
    {
     "label": "Until 8:26am",
@@ -245,7 +245,7 @@
    "best": {
     "start": "2026-12-01T08:26:08+00:00",
     "end": "2026-12-01T09:06:46+00:00",
-    "text": "Good for asking for what you're owed."
+    "text": "Good for asking for what you need."
    },
    "avoid": {
     "start": "2026-12-01T13:51:16+00:00",

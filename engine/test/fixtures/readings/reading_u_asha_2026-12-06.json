@@ -9,10 +9,10 @@
  "start_flag": "maintain",
  "headline_area": "love",
  "hard": false,
- "notification": "An ordinary day. 5:51pm is a good hour for asking for help or advice.",
+ "notification": "An ordinary day. 5:51pm is a good hour for planning a family occasion.",
  "home": {
   "headline": "An ordinary day, with a better hour at 5:51pm.",
-  "summary": "It's a good hour for asking for help or advice. If nothing needs it, that's fine too.",
+  "summary": "It's a good hour for planning a family occasion. If nothing needs it, that's fine too.",
   "chapters": [
    {
     "label": "Until 5:51pm",
@@ -32,7 +32,7 @@
    "best": {
     "start": "2026-12-06T17:51:25+05:30",
     "end": "2026-12-06T18:54:39+05:30",
-    "text": "Good for asking for help or advice."
+    "text": "Good for planning a family occasion."
    },
    "avoid": {
     "start": "2026-12-06T16:26:12+05:30",
@@ -155,7 +155,7 @@
  },
  "home_third": {
   "headline": "An ordinary day, with a better hour at 5:51pm.",
-  "summary": "It's a good hour for asking for help or advice. If nothing needs it, that's fine too.",
+  "summary": "It's a good hour for planning a family occasion. If nothing needs it, that's fine too.",
   "chapters": [
    {
     "label": "Until 5:51pm",
@@ -175,7 +175,7 @@
    "best": {
     "start": "2026-12-06T17:51:25+05:30",
     "end": "2026-12-06T18:54:39+05:30",
-    "text": "Good for asking for help or advice."
+    "text": "Good for planning a family occasion."
    },
    "avoid": {
     "start": "2026-12-06T16:26:12+05:30",
