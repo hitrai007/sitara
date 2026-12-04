@@ -1,6 +1,6 @@
 How is your day?
 
-Sitara tells you how today will feel, and the hour when it's at its best. It reads your day from your date, time and place of birth, and writes it in plain, warm English. No jargon on the main screen, and nothing to be scared of. Just the shape of your day, and when it turns.
+Sitara tells you how today will feel, and the hour when it's at its best. It reads your day from your date, time and place of birth, and writes it in plain, warm English, like a friend who happens to read the sky.
 
 WHAT YOU SEE EACH DAY
 • A headline for the day, with your good hour, to the minute, in your city's own time.
