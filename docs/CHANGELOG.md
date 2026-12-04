@@ -2,6 +2,11 @@
 
 Versions match `app/pubspec.yaml` and annotated git tags. Details for developers: `docs/HANDBOOK.md`.
 
+## Next build (not released)
+
+- Yesterday on your first day: instead of a greyed tab, it says "Your first day with Sitara is
+  today. Yesterday's reading will be here tomorrow." with a way back to today.
+
 ## v0.9.0 (4 Dec 2026)
 
 - Intro consent line now says your birth details are kept in your private account so Sitara can

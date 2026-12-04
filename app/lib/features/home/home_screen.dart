@@ -60,7 +60,8 @@ class _HomeScreenState extends State<HomeScreen> {
   String? _dateAt(ProfileController p, int d) {
     final date = shiftContractDate(_baseDate(p), d);
     if (Engine.servesSelf(p)) {
-      return p.activePerson != null || d == 0 || Engine.instance!.readings.containsKey(date) ? date : null;
+      // Yesterday is always open: with no reading yet it says why (first day, or offline).
+      return p.activePerson != null || d <= 0 || Engine.instance!.readings.containsKey(date) ? date : null;
     }
     return MockRepository.mockDates.contains(date) ? date : null;
   }
@@ -176,6 +177,7 @@ class _HomeScreenState extends State<HomeScreen> {
       } finally {
         _loading = false;
       }
+      if (_day < 0 && !Engine.instance!.readings.containsKey(date)) throw const _NoYesterday();
     }
     final results = await Future.wait([
       p.repo.reading(persona, date, thirdPerson: person != null),
@@ -212,6 +214,9 @@ class _HomeScreenState extends State<HomeScreen> {
         body: FutureBuilder<(Reading, DailyContext, NatalChart)>(
           future: _data,
           builder: (context, snap) {
+            if (snap.error is _NoYesterday) {
+              return _NoYesterdayView(onDay: _setDay, hasDay: (d) => _dateAt(p, d) != null);
+            }
             if (snap.hasError) {
               return Center(
                 child: Padding(
@@ -1123,6 +1128,51 @@ class _SharedHoursLineState extends State<SharedHoursLine> {
           ])),
         );
       },
+    );
+  }
+}
+
+/// No reading for yesterday on the phone: the account started today (the engine writes yesterday
+/// on day one, so this is mostly the offline case). Approved by Hitesh, 4 Dec 2026.
+class _NoYesterday implements Exception {
+  const _NoYesterday();
+}
+
+class _NoYesterdayView extends StatelessWidget {
+  const _NoYesterdayView({required this.onDay, required this.hasDay});
+  final ValueChanged<int> onDay;
+  final bool Function(int) hasDay;
+
+  @override
+  Widget build(BuildContext context) {
+    return SafeArea(
+      child: GestureDetector(
+        behavior: HitTestBehavior.translucent,
+        onHorizontalDragEnd: (d) {
+          if ((d.primaryVelocity ?? 0) < -250) onDay(0);
+        },
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(28, 12, 28, 24),
+          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Padding(
+              padding: const EdgeInsets.only(right: 52),
+              child: DaySwitch(day: -1, onDay: onDay, hasDay: hasDay),
+            ),
+            const Spacer(),
+            Text('Your first day with Sitara is today.', style: SitaraType.display(26)),
+            const SizedBox(height: 10),
+            Text("Yesterday's reading will be here tomorrow.",
+                style: SitaraType.body(16, color: SitaraColors.inkSoft, height: 1.5)),
+            const SizedBox(height: 8),
+            TextButton(
+              style: TextButton.styleFrom(padding: EdgeInsets.zero, foregroundColor: SitaraColors.ink),
+              onPressed: () => onDay(0),
+              child: Text('See today  →', style: SitaraType.body(14, color: SitaraColors.ink, weight: FontWeight.w600)),
+            ),
+            const Spacer(flex: 2),
+          ]),
+        ),
+      ),
     );
   }
 }
