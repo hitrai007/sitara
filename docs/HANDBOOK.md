@@ -233,8 +233,10 @@ milestones (`v0.1.0`, `v0.1.1`, `v0.2.0`). Tag with `git tag -a vX.Y.Z -m "..."`
   `~/.sitara/sitara-upload.jks` on Hitesh's Mac, alias `upload`, outside the repo. Back it up (a
   password manager plus an offline copy). If it is lost, Google can reset it, but that takes a
   support request and days.
-- `android/key.properties` (gitignored; template `android/key.properties.example`) holds the
-  keystore path and passwords. `android/app/build.gradle.kts` signs release builds with it, and falls
+- The passwords live in `~/.sitara/key.properties` next to the keystore (created 4 Dec 2026 from
+  `android/key.properties.example`, permissions 600; Hitesh types the two passwords in himself, they
+  never go in chat or git). `android/key.properties` (gitignored) is a symlink to it:
+  `ln -s ~/.sitara/key.properties app/android/key.properties`. Keystore path, alias `upload`. `android/app/build.gradle.kts` signs release builds with it, and falls
   back to the debug key when the file is missing (fine for side-loading, rejected by Play).
 - Build: `flutter build appbundle --release --dart-define-from-file=config/supabase.json` gives
   `build/app/outputs/bundle/release/app-release.aab`. Every upload needs a higher `versionCode` (the
