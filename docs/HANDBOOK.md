@@ -449,7 +449,8 @@ it out of git anyway; never put the secret or service-role key in the app.
 **Next for data (D83, 4 Dec 2026, changes D12):** the real engine stores each person's birth details
 and chart in their own `profiles` row, and the server writes `readings` every evening
 (`supabase/0004_engine.sql`, Edge Functions `refresh`, `nightly`, `collect`; full design and deploy
-steps in `docs/ENGINE.md` section 11, step 5). Before any real user's details are synced, three
+steps in `docs/ENGINE.md` section 11, step 5). Server deployed 4 Dec 2026: SQL 0003 to 0006 run,
+three functions live, schedules on (0006 adds the server role's table grants). Before any real user's details are synced, three
 things must be live: a plain consent line at onboarding saying what is stored and why, a "Delete my
 data" row in Settings (calls `delete_my_account()`, 0003), and the updated privacy policy on sitara.today.
 People a user adds by hand still never leave the phone (D62). Remedy history and multi-person sync

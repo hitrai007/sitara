@@ -64,7 +64,7 @@ Status on 4 Dec 2026:
 | 2 | Day facts for the person's current city | Built. Matches all 35 reference days |
 | 3 | Rules: day score, best hour, areas, theme, plus a template writer | Built and backtested. Template copy revised 4 Dec 2026 (round 2 lines, rotating variants) |
 | 4 | AI writer: prompt, validator, retry and template fallback | Built. Model: Claude Sonnet 5.5 (D82), after winning both blind tests (24 and 27 of 35 days) |
-| 5 | Supabase tables and server functions | Built and type-checked (D83); not deployed. Deploy steps in section 11 |
+| 5 | Supabase tables and server functions | Deployed 4 Dec 2026 (D83). Deploy steps in section 11 |
 
 The app does not use the engine yet. It still reads mock files in `mocks/`. The engine produces
 exactly the same data shapes as those mocks, so switching over needs no change to the screens.
@@ -238,6 +238,7 @@ engine/
 supabase/ (repo root, step 5)
   0004_engine.sql     tables profiles, readings, reading_memory, engine_runs; row-level security (run after 0001 to 0003)
   0005_schedules.sql  pg_cron jobs that call nightly (hourly) and collect (every 15 minutes)
+  0006_server_grants.sql  table grants for service_role (the functions); needed because nothing is granted by default
   functions/
     import_map.json   npm versions for Deno (same pins as engine/package.json, plus supabase-js)
     _shared/common.ts loading and saving rows, live writing; _shared/engine/ is the synced copy (not in git)
@@ -882,7 +883,11 @@ Control session when he says go). From the repo root:
 4. `sh engine/scripts/sync_supabase.sh`, then
    `supabase functions deploy refresh --import-map supabase/functions/import_map.json --project-ref kjnpvzagetqrtottsiql`
    and the same for `nightly` and `collect` with `--no-verify-jwt` added (they check the cron secret).
-5. Add the two vault secrets, then run `supabase/0005_schedules.sql`.
+5. Run `supabase/0006_server_grants.sql` (gives the server role, service_role, access to the five
+   engine tables; this project grants nothing by default, so without it every function fails with
+   "permission denied"). Then add the two vault secrets with `select vault.create_secret(...)`
+   (`project_url` and `cron_secret`, the second exactly equal to CRON_SECRET) and run
+   `supabase/0005_schedules.sql`.
 6. Test with a test account: save a profile, call `refresh`, read the `readings` row; then watch the
    next `engine_runs` row after the 6pm slot.
 7. Only after the consent line, Delete my data and the privacy policy are live: the app starts
