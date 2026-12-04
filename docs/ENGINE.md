@@ -63,7 +63,7 @@ Status on 4 Dec 2026:
 | 1 | Birth chart, dasha periods, birth time to UTC | Built. Matches Swiss Ephemeris on all 53 test charts |
 | 2 | Day facts for the person's current city | Built. Matches all 35 reference days |
 | 3 | Rules: day score, best hour, areas, theme, plus a template writer | Built and backtested. Template copy revised 4 Dec 2026 (round 2 lines, rotating variants) |
-| 4 | AI writer: prompt, validator, retry and template fallback | Built. First blind test: Sonnet preferred 24 of 35; rerun on round 2 lines before the model is locked |
+| 4 | AI writer: prompt, validator, retry and template fallback | Built. Model: Claude Sonnet 5.5 (D82), after winning both blind tests (24 and 27 of 35 days) |
 | 5 | Supabase tables and server functions | Waits for Hitesh's go |
 
 The app does not use the engine yet. It still reads mock files in `mocks/`. The engine produces
@@ -685,7 +685,7 @@ memory of what was said on earlier days with the same Moon nakshatra, so a repea
 pattern instead of saying the same thing; remedy rotation that avoids the last few days; and tuning
 from the backtest findings above.
 
-### Step 4, AI writer (built; model choice waits for the blind test)
+### Step 4, AI writer (built; model: Claude Sonnet 5.5, D82)
 
 The template writer always produces a correct reading, but the same day type always reads the same
 way. The AI writer rewrites the prose so it reads freshly, while the engine keeps control of every
@@ -711,7 +711,7 @@ evening hour, and nothing a sceptic in London would hear as fortune-telling or a
 changes between readings, so it can be cached; facts and draft go in the user message.
 
 **The call** (`writer.ts`): `client.messages.parse` with a JSON schema (structured outputs), effort
-`low` (short copy does not need deep thinking), at most 4,000 tokens. Default model Claude Haiku 5.5.
+`low` (short copy does not need deep thinking), at most 4,000 tokens. Default model Claude Sonnet 5.5 (`DEFAULT_MODEL`, decided 4 Dec 2026, D82).
 
 **The validator** (`validate.ts`) checks every rewrite before anyone sees it:
 - every clock time is one the engine gave, and every time in a draft line is kept exactly; a window
@@ -749,8 +749,8 @@ rewrite is used, a broken one is retried, and two broken ones fall back to the t
 **Blind test** (`scripts/blindtest.ts`): writes the 35 mock days with both Claude Haiku 5.5 and
 Claude Sonnet 5.5, then makes a page showing each day's two versions as A and B in random order, a
 separate key, and a stats file (retries, fallbacks, rules broken, tokens, cost per reading). Hitesh
-picks the better version per day without knowing the model, then opens the key. Haiku stays the
-default unless Sonnet clearly wins. It needs a Claude API key stored as an environment variable in
+picks the better version per day without knowing the model, then opens the key. The rule agreed
+beforehand: keep Haiku unless Sonnet clearly wins. It needs a Claude API key stored as an environment variable in
 the project's cloud environment settings (readable by everyone who uses the environment and by
 commands in its sessions; use a test key with a short expiry and a small prepaid balance, never the
 production key). Claude Code cloud sessions reserve the name `ANTHROPIC_API_KEY` and hide it from
@@ -765,13 +765,26 @@ message; the writer itself simply falls back to the template. The A/B order per 
 **First blind test result (4 Dec 2026, pre-Grok prompt):** Hitesh preferred Sonnet 5.5 on 24 of 35
 days and Haiku 5.5 on 11 (sign test p about 0.04; Sonnet won whether shown as A or B). Retries: Haiku
 4, Sonnet 12; fallbacks 0 for both. Measured cost per reading: Haiku US$0.00064, Sonnet US$0.0107.
-Full write-up: `/mnt/project-files/engine/blindtest/RESULTS.md`. The model is not locked yet: the
-template copy is being revised from the Grok review first, then the test is rerun.
+Full write-up: `/mnt/project-files/engine/blindtest/RESULTS.md`.
 
-**Cost per reading** (prices 4 Dec 2026): Haiku 5.5 about $0.0002 to $0.001 (roughly 1,500 input and
-500 output tokens, plus a retry now and then); Sonnet 5.5 about $0.01 to $0.015. At 500 daily users:
-Haiku about Rs 1,300 a month at most, Sonnet about Rs 20,000. Running the nightly batch through the
-Message Batches API halves both. The blind test's stats file gives the measured figure.
+**Second blind test (4 Dec 2026, round 2 lines, prompt writer-v2, A/B order reshuffled):** Hitesh
+preferred Sonnet on 27 of 35 days and Haiku on 8 (p about 0.002; Sonnet won from both sides). Grok,
+judging the same blind page, independently picked the writer that "sticks to the template", which
+was Sonnet once unblinded; Haiku added "so..." clauses, invented facts and coaching. Final stats
+after the validator fixes (commit f408af0): Sonnet 1 retry, 0 fallbacks, US$0.00865 per reading;
+Haiku 10 retries, 0 fallbacks, US$0.00068 per reading.
+
+**Decision (D82, Hitesh, 4 Dec 2026): Claude Sonnet 5.5 is the writer**, revisited if the cost grows.
+Review trigger: when the writer bill passes about ₹10,000 a month (roughly 600 daily users on the
+Batch API, 300 without), compare a fresh blind test against the cheaper model first. Cost levers
+before switching model: the Message Batches API for the nightly run (halves the price) and prompt
+caching of the fixed system prompt.
+
+**Cost per reading** (prices and measurements 4 Dec 2026): Sonnet 5.5 about US$0.009 (measured
+US$0.00865), Haiku 5.5 about US$0.0007. Readings per month = users x 30 x about 1.5 (today plus
+tomorrow and friends). At 500 daily users that is about 22,500 readings: Sonnet about US$195 (about
+₹16,500) a month, or about ₹8,300 through the Message Batches API; Haiku about ₹1,300. At 100 users,
+Sonnet is about ₹3,300 a month (₹1,700 batched).
 
 ### Step 5, server (waits for Hitesh's go)
 
@@ -832,8 +845,8 @@ import("./src/natal.ts").then(async ({ buildNatal }) => {
 | Calculation library | Free (MIT licence) |
 | Calculation compute | Effectively zero: a chart takes milliseconds |
 | Astrology API | None (D61 removed the planned $19 a month) |
-| Writer, Haiku 5.5 | About $0.001 per reading, about ₹1,300 a month at 500 daily users |
-| Writer, Sonnet 5.5 (only if chosen) | About $0.015 per reading, about ₹20,000 a month at 500 users |
+| Writer, Sonnet 5.5 (chosen, D82) | About $0.009 per reading: about ₹16,500 a month at 500 daily users, about ₹8,300 with the Batch API |
+| Writer, Haiku 5.5 (fallback option if cost grows) | About $0.0007 per reading, about ₹1,300 a month at 500 daily users |
 | Supabase | Free tier while building; Pro $25 a month at launch |
 
 ---

@@ -2,8 +2,10 @@
 // falls back to the template so a person always gets a reading. The model never chooses a fact,
 // time or remedy; it only phrases what the rules decided.
 //
-// Default model: Claude Haiku 5.5 (about $0.10 / $0.50 per million tokens). Claude Sonnet 5.5 only if
-// it wins the blind test (scripts/blindtest.ts). The API key stays on the server (ANTHROPIC_API_KEY).
+// Default model: Claude Sonnet 5.5 (decided by Hitesh 4 Dec 2026, D82, after it won both blind tests:
+// 24 of 35, then 27 of 35 days; measured about US$0.009 per reading). Claude Haiku 5.5 (about
+// US$0.0007 per reading) stays as the cheaper option to revisit if writer cost grows. The API key
+// stays on the server (ANTHROPIC_API_KEY).
 
 import Anthropic from "@anthropic-ai/sdk";
 import { zodOutputFormat } from "@anthropic-ai/sdk/helpers/zod";
@@ -13,7 +15,7 @@ import { applyDraft, draftFrom, factsFrom, type WriterDraft } from "./brief.ts";
 import { SYSTEM_PROMPT, userMessage, WRITER_PROMPT_VERSION } from "./prompt.ts";
 import { validate } from "./validate.ts";
 
-export const DEFAULT_MODEL = "claude-haiku-5-5";
+export const DEFAULT_MODEL = "claude-sonnet-5-5";
 
 const DraftSchema = z.object({
   headline: z.string(),
