@@ -893,6 +893,8 @@ Control session when he says go). From the repo root:
 7. Only after the consent line, Delete my data and the privacy policy are live: the app starts
    syncing real users' details (app thread).
 
+How the app calls the server (tables, `refresh`, readings, deletion): `docs/server-api.md`.
+
 Planned later: a `pair` function for the friend loop's shared hour (D62), and push at the good hour
 (FCM).
 
