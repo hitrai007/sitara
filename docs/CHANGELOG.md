@@ -2,10 +2,14 @@
 
 Versions match `app/pubspec.yaml` and annotated git tags. Details for developers: `docs/HANDBOOK.md`.
 
-## Next build (not released)
+## v0.9.1 (5 Dec 2026)
 
 - Yesterday on your first day: instead of a greyed tab, it says "Your first day with Sitara is
-  today. Yesterday's reading will be here tomorrow." with a way back to today.
+  today. Yesterday's reading will be here tomorrow." with a way back to today. The engine now also
+  writes yesterday on your first day, so this mostly shows offline.
+- The day in parts: when all three parts read the same, one line such as "Even all day" shows once
+  and each part keeps its own sentence. A part holding only the stuck stretch reads "A slow patch".
+- "Leave empty" now says "Better to hold fresh starts and big decisions until after."
 
 ## v0.9.0 (4 Dec 2026)
 

@@ -526,7 +526,7 @@ class _ReadingView extends StatelessWidget {
                       style: SitaraType.body(15, color: SitaraColors.muted)),
                 if (v5 != null && v5.parts.isNotEmpty) ...[
                   const SizedBox(height: 44),
-                  DayPartsV5(parts: v5.parts, nowMinutes: nowMin, date: daily.date),
+                  DayPartsV5(parts: v5.parts, nowMinutes: nowMin, date: daily.date, summary: v5.partsSummary),
                 ],
                 // Ask Sitara right after the day, when a question is most likely (4 Dec 2026).
                 if (person == null && day >= 0) ...[

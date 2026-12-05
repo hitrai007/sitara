@@ -78,6 +78,12 @@ void main() {
     });
   });
 
+  test('parts_summary is read and hides nothing when absent (v0.9.1)', () {
+    final base = {'parts': [], 'headline': 'x'};
+    expect(ReadingV5.fromHome(base).partsSummary, isNull);
+    expect(ReadingV5.fromHome({...base, 'parts_summary': 'Even all day'}).partsSummary, 'Even all day');
+  });
+
   group('Time of opening', () {
     final r = Reading.fromJson(jsonDecode(File('assets/mocks/readings/reading_u_meera_2026-12-04.json').readAsStringSync()) as Json);
     test('before, during and after the good hour (1:03 to 1:55pm)', () {

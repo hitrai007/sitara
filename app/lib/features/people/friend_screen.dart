@@ -38,7 +38,7 @@ class SharedDay {
   String get partLine => part == null ? 'Most of today is done. Check back tomorrow.' : 'An easier $part for you both.';
 }
 
-const _hardFeels = {'Slow to get going', 'Low and slow', 'Patchy', 'Slow and quiet', 'Low-key', 'Unsettled'};
+const _hardFeels = {'Slow to get going', 'Low and slow', 'Patchy', 'Slow and quiet', 'Low-key', 'Unsettled', 'A slow patch'};
 
 Future<SharedDay?> sharedDayFor(ProfileController p, Person f) async {
   try {

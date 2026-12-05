@@ -367,6 +367,12 @@ by the city's clock (`cityMinutesNow`, `hourStateFor`). Top to bottom:
 8. **The day in parts** (`DayPartsV5`): Morning, Afternoon, Evening, plus Night only when the Moon
    changes sign or star after 10pm. Each has a feel word in italic Fraunces and one line. Now is
    shaded with a NOW tag; past parts fold to one dimmed line marked "done" (tap to reopen).
+   When the engine sends `parts_summary` (the three parts share one label, such as "Even all day";
+   v0.9.1, from Hitesh's review of three "Even" labels in a row reading like demo content), it shows
+   once under the section label and the per-part labels are hidden, so each part's line carries the
+   difference. The engine also labels a part holding only the stuck stretch "A slow patch", and the
+   "Leave empty" text now comes from the server ("Better to hold fresh starts and big decisions until
+   after."); the preview mocks use the same line.
 8b. **Ask Sitara** (`ask_sitara.dart`, own day, Today and Tomorrow): right after the day, where a
    question is most likely. "Ask Sitara" in Fraunces with an "EARLY ACCESS" pill ("Early access", not
    "Beta": it says you got in first, not that it is broken), the line "Talk through your day, the
@@ -827,6 +833,7 @@ API pick (P22 to P26); content philosophy (P27).
 | 1 Dec 2026 | v0.1.1 | After Grok's review: one story per day, type-only hour block, chapters, only moved areas, plain Why, wider window for unknown birth time, coming-soon follow-up question |
 | 1 Dec 2026 | v0.2.0 | Forecast-first voice ("It's the sky, not you, and it passes"), voice guide, what-the-hour-suits, when-it-gets-better look-ahead |
 | 1 Dec 2026 | | App named "Sitara" on the home screen; INTERNET permission for fonts; release APK side-loaded on Hitesh's phone; this handbook |
+| 5 Dec 2026 | v0.9.1 | Fixes from Hitesh's v0.9.0 review: Yesterday on day one says why, "Even all day" shown once instead of three labels, "A slow patch", new "Leave empty" line; the engine now writes yesterday on a person's first day |
 | 4 Dec 2026 | v0.9.0 | Real readings from the Sitara engine on the server (D83): profile sync after the consent line, Moon sign after the birth place, "Writing your day", readings kept on the phone, Delete my data, one-time consent for older profiles, sign reveal screens keep the button on screen on small phones |
 | 4 Dec 2026 | v0.8.0 | Yesterday · Today · Tomorrow on home, yesterday check-in, Ask Sitara door, "The day" tag, intro stars gather into the Bindu, then the home declutter (day pill, date above the headline, no drift on reading screens, Ask Sitara after the day, reworked check-in, "Add someone close") |
 | 3 Dec 2026 | v0.7.1 | GeoNames city search, your city in the header, Licences, grants SQL, Settings tidy |
