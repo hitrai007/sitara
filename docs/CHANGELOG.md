@@ -2,7 +2,7 @@
 
 Versions match `app/pubspec.yaml` and annotated git tags. Details for developers: `docs/HANDBOOK.md`.
 
-## Unreleased
+## v0.9.3 (5 Dec 2026)
 
 - Settings: the Daily note row has a "Coming soon" badge and says "A short note about your day, each
   day at 7am. Tap to change the time."
@@ -15,7 +15,7 @@ Versions match `app/pubspec.yaml` and annotated git tags. Details for developers
 - Repeated part labels can read "Still clear and bright"; the app decides which parts are slow from
   the engine's band, not the words.
 - Needs the engine's write-on-open release on the server (the refresh contract in
-  `docs/server-api.md`). Against the older server, Tomorrow before 6pm shows the "could not open" line.
+  `docs/server-api.md`), live since 5 Dec 2026.
 
 ## v0.9.2 (5 Dec 2026)
 

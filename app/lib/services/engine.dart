@@ -193,7 +193,11 @@ class Engine {
     final client = http.Client();
     try {
       if (await _uid() == null) return false;
-      final token = _c.auth.currentSession?.accessToken;
+      // Plain http does not refresh the sign-in the way the Supabase client does: after the app
+      // has been idle the saved token has expired and the server answers 401 (seen 5 Dec 2026).
+      var session = _c.auth.currentSession;
+      if (session != null && session.isExpired) session = (await _c.auth.refreshSession()).session;
+      final token = session?.accessToken;
       if (token == null) return false;
       final wait = LocalStore.instance.lastWaitMs;
       final req = http.Request('POST', Uri.parse('$_url/functions/v1/refresh'))

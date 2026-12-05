@@ -1159,7 +1159,9 @@ computes a chart or a reading. `services/engine.dart` (`Engine`) is the whole cl
    AI writer runs, at once if the day already existed. Facts live only in memory
    (`Engine.facts`); the reading is stored like a pulled one. If the answer has no reading (an older
    server), a pull follows. One refresh per day at a time; a second call for the same day joins it.
-   Timeout 75 seconds. When it is called:
+   Timeout 75 seconds. Plain `http` does not renew the sign-in the way the Supabase client does,
+   so the app renews an expired session token first (after hours idle the server answered 401).
+   When it is called:
    - **every open** (cold start, and coming back to the app, at most once a minute;
      `Engine.opened()`): `source: "open"`. This is also how the server knows who is active. It
      answers at once when today exists;
