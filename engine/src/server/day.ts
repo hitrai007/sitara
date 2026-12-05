@@ -5,6 +5,8 @@
 import { buildNatal, type BirthInput } from "../natal.ts";
 import { buildDaily, type City } from "../daily.ts";
 import { buildReadings } from "../reading.ts";
+import { scoreDay } from "../rules.ts";
+import { sharedDay } from "../pair.ts";
 
 /** What the server remembers about each day of a person, so nothing repeats within 7 days. */
 export interface DayMemory {
@@ -108,4 +110,50 @@ export function usd(model: string, input: number, output: number, batch = false,
   const p = PRICES[model] ?? PRICES["claude-sonnet-5-5"];
   const inTok = input + cacheWrite * 1.25 + cacheRead * (p.readX ?? 0.1);
   return ((inTok * p.inPerM + output * p.outPerM) / 1e6) * (batch ? 0.5 : 1);
+}
+
+// ---- Someone a user added by hand (5 Dec 2026) ----------------------------------------------------
+// Their details stay on the phone; the app sends them (no name) to the `person` function, which
+// computes their days and the shared hour and stores nothing. Template wording only (no AI call).
+
+/** Placeholder the app swaps for the person's name in the third-person lines (home_third). */
+export const NAME = "{name}";
+
+/** An added person's readings for `from` and the next `days - 1` days, in third person, with the
+ *  engine facts. No remedies (they are for the person themselves), no account or name fields. */
+// deno-lint-ignore no-explicit-any
+export function personDays(natal: any, city: City, from: string, days = 3) {
+  const dailies = Array.from({ length: days + 6 }, (_, k) => buildDaily(natal, addDays(from, k), city));
+  return buildReadings(natal, dailies, NAME).slice(0, days).map((r) => {
+    const { home: _h, home_third, user_id: _u, first_name: _f, lines_used: _l, notification: _n, ...rest } = r;
+    // Remedies are for the person themselves, so their lead-in lines go too.
+    const { remedy_callback: _rc, remedy_heading: _rh, remedy_intro: _ri, ...home } = home_third;
+    const reading = { ...rest, home };
+    return { date: r.date as string, facts: factsOf(reading), reading };
+  });
+}
+
+/** What the app needs to label someone's chart: Moon sign (or the two it could be), Sun sign. */
+// deno-lint-ignore no-explicit-any
+export function chartSummary(natal: any) {
+  return {
+    time_precision: natal.birth.time_precision as string,
+    // With two possible Moon signs, never state one as if sure (chart contract v1).
+    moon_sign: ((natal.moon_sign_options?.length ?? 0) > 1 ? null : natal.moon?.sign ?? null) as string | null,
+    moon_sign_options: (natal.moon_sign_options ?? null) as string[] | null,
+    sun_sign_tropical: natal.sun_sign_tropical as string,
+  };
+}
+
+/** The shared day of the caller (`me`) and an added person (`them`) on `date`, each in their own city.
+ *  The exact hour needs the other person's birth time (D62); without it only the parts come back.
+ *  `after`: an ISO time; hours ending before it are not offered. */
+// deno-lint-ignore no-explicit-any
+export function pairDay(meNatal: any, meCity: City, themNatal: any, themCity: City, date: string, after?: string) {
+  const side = (natal: any, city: City) => {
+    const daily = buildDaily(natal, date, city);
+    return { brief: scoreDay(natal, daily, null), daily };
+  };
+  const withHour = themNatal.birth.time_precision !== "unknown";
+  return sharedDay(side(meNatal, meCity), side(themNatal, themCity), { withHour, after });
 }

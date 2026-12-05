@@ -2,7 +2,7 @@
 
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { addDays, batchEligible, customId, factsOf, localNow, makeNatal, makeReading, newRequestId, nightlyDue, parseCustomId, type DayMemory } from "../src/server/day.ts";
+import { addDays, batchEligible, chartSummary, customId, factsOf, localNow, makeNatal, makeReading, newRequestId, nightlyDue, pairDay, parseCustomId, personDays, type DayMemory } from "../src/server/day.ts";
 import { checkOutput, writerParams } from "../src/writer/writer.ts";
 import { draftFrom } from "../src/writer/brief.ts";
 
@@ -119,4 +119,46 @@ test("neighbouring parts never repeat a label: the second says Still", () => {
     if (reading.home.parts_summary) continue;
     for (let i = 1; i < parts.length; i++) assert.notEqual(parts[i].feel, parts[i - 1].feel, `${reading.date}`);
   }
+});
+
+const friend = { user_id: "friend", date: "1992-08-21", time: "18:40", time_precision: "exact" as const,
+  place: { name: "Delhi", lat: 28.6139, lon: 77.209, tz: "Asia/Kolkata" } };
+
+test("an added person's days: three days, third person, no name, no remedies, no you", () => {
+  for (const b of [friend, { ...friend, time: null, time_precision: "unknown" as const }]) {
+    const natal = makeNatal(b);
+    for (let k = 0; k < 30; k += 5) {
+      const days = personDays(natal, city, addDays("2027-03-01", k));
+      assert.deepEqual(days.map((d) => d.date), [0, 1, 2].map((i) => addDays("2027-03-01", k + i)));
+      for (const d of days) {
+        const body = JSON.stringify(d.reading);
+        assert.ok(!/\b(you|your|you're|yourself)\b/i.test(body), `second person left: ${body.match(/.{30}\byou.{30}/i)?.[0]}`);
+        assert.ok(!("remedies" in d.reading.home) && !("user_id" in d.reading) && !("first_name" in d.reading));
+        assert.equal(d.facts.date, d.date);
+        if (b.time_precision === "unknown") assert.equal(d.reading.confidence, "low");
+      }
+    }
+  }
+  assert.deepEqual(chartSummary(makeNatal(friend)).time_precision, "exact");
+  const unsure = chartSummary(makeNatal({ ...friend, date: "1985-11-02", time: null, time_precision: "unknown" }));
+  if ((unsure.moon_sign_options?.length ?? 0) > 1) assert.equal(unsure.moon_sign, null);
+});
+
+test("the shared hour suits both, is never in a blocked window, and needs their birth time", () => {
+  const me = makeNatal(birth), them = makeNatal(friend);
+  let found = 0;
+  for (let k = 0; k < 30; k++) {
+    const date = addDays("2027-03-01", k);
+    const s = pairDay(me, city, them, city, date);
+    assert.equal(s.parts.length, 3);
+    if (s.hour) {
+      found++;
+      const h = Number(s.hour.start.slice(11, 13));
+      assert.ok(h >= 7 && h < 20, s.hour.start);
+    }
+    const after = `${date}T23:00:00+05:30`;
+    assert.equal(pairDay(me, city, them, city, date, after).hour, null, "nothing offered once the day is over");
+    assert.equal(pairDay(me, city, makeNatal({ ...friend, time: null, time_precision: "unknown" }), city, date).hour, null);
+  }
+  assert.ok(found >= 15, `a shared hour on most days (${found} of 30)`);
 });

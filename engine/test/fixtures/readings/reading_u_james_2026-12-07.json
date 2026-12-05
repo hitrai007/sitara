@@ -218,7 +218,7 @@
  },
  "home_third": {
   "headline": "A slow start that should feel easier from 3:10pm.",
-  "summary": "3:10pm suits time with someone you look up to, if {name} feels like it.",
+  "summary": "3:10pm suits time with someone they look up to, if {name} feels like it.",
   "chapters": [
    {
     "label": "Until 3:10pm",
@@ -257,7 +257,7 @@
    "best": {
     "start": "2026-12-07T15:10:35+00:00",
     "end": "2026-12-07T15:50:20+00:00",
-    "text": "Good for time with someone you look up to."
+    "text": "Good for time with someone they look up to."
    },
    "avoid": {
     "start": "2026-12-07T08:52:55+00:00",
@@ -281,7 +281,7 @@
    {
     "reason_id": "moon",
     "title": "{name}'s Moon sign is Taurus",
-    "text": "{name} was born with the Moon in Taurus. Today the Moon is in a spot where their attention goes to partners and the people you deal with."
+    "text": "{name} was born with the Moon in Taurus. Today the Moon is in a spot where their attention goes to partners and the people they deal with."
    },
    {
     "reason_id": "turn",
@@ -352,7 +352,7 @@
   "areas_now": [
    {
     "area": "feel",
-    "name": "How you feel",
+    "name": "How they feel",
     "word": "bright",
     "text": "{name} has energy to spare, good for a walk or a fresh routine.",
     "lean": true
@@ -375,7 +375,7 @@
   "areas_evening": [
    {
     "area": "feel",
-    "name": "How you feel",
+    "name": "How they feel",
     "word": "bright",
     "text": "Still plenty in the tank this evening.",
     "lean": true
