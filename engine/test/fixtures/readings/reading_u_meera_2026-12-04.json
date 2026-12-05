@@ -141,6 +141,7 @@
     "start": "2026-12-04T06:59:34+05:30",
     "end": "2026-12-04T12:00:00+05:30",
     "feel": "Low and slow",
+    "band": "rough",
     "line": "A stuck stretch from 10:53am to 12:11pm. Otherwise, a slow start. The essentials are enough."
    },
    {
@@ -150,6 +151,7 @@
     "start": "2026-12-04T12:00:00+05:30",
     "end": "2026-12-04T17:00:00+05:30",
     "feel": "Easy",
+    "band": "good",
     "line": "The clearest part of the day from 1:03pm. Things move without forcing."
    },
    {
@@ -159,6 +161,7 @@
     "start": "2026-12-04T17:00:00+05:30",
     "end": "2026-12-04T22:00:00+05:30",
     "feel": "Even",
+    "band": "steady",
     "line": "An even evening that asks little of you."
    },
    {
@@ -347,6 +350,7 @@
     "start": "2026-12-04T06:59:34+05:30",
     "end": "2026-12-04T12:00:00+05:30",
     "feel": "Low and slow",
+    "band": "rough",
     "line": "A stuck stretch from 10:53am to 12:11pm. Otherwise, a slow start. The essentials are enough."
    },
    {
@@ -356,6 +360,7 @@
     "start": "2026-12-04T12:00:00+05:30",
     "end": "2026-12-04T17:00:00+05:30",
     "feel": "Easy",
+    "band": "good",
     "line": "The clearest part of the day from 1:03pm. Things move without forcing."
    },
    {
@@ -365,6 +370,7 @@
     "start": "2026-12-04T17:00:00+05:30",
     "end": "2026-12-04T22:00:00+05:30",
     "feel": "Even",
+    "band": "steady",
     "line": "An even evening that asks little of {name}."
    },
    {

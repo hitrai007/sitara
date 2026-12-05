@@ -108,6 +108,7 @@
     "start": "2026-12-07T07:09:47-08:00",
     "end": "2026-12-07T12:00:00-08:00",
     "feel": "Patchy, then clear",
+    "band": "steady",
     "line": "A stuck stretch from 8:22am to 9:34am. Then the clearest part of the day from 9:34am."
    },
    {
@@ -117,6 +118,7 @@
     "start": "2026-12-07T12:00:00-08:00",
     "end": "2026-12-07T17:00:00-08:00",
     "feel": "Even",
+    "band": "steady",
     "line": "An unremarkable afternoon, easy to get through."
    },
    {
@@ -125,7 +127,8 @@
     "range": "5 to 10pm",
     "start": "2026-12-07T17:00:00-08:00",
     "end": "2026-12-07T22:00:00-08:00",
-    "feel": "Even",
+    "feel": "Still even",
+    "band": "steady",
     "line": "An even evening that asks little of you."
    }
   ],
@@ -238,6 +241,7 @@
     "start": "2026-12-07T07:09:47-08:00",
     "end": "2026-12-07T12:00:00-08:00",
     "feel": "Patchy, then clear",
+    "band": "steady",
     "line": "A stuck stretch from 8:22am to 9:34am. Then the clearest part of the day from 9:34am."
    },
    {
@@ -247,6 +251,7 @@
     "start": "2026-12-07T12:00:00-08:00",
     "end": "2026-12-07T17:00:00-08:00",
     "feel": "Even",
+    "band": "steady",
     "line": "An unremarkable afternoon, easy to get through."
    },
    {
@@ -255,7 +260,8 @@
     "range": "5 to 10pm",
     "start": "2026-12-07T17:00:00-08:00",
     "end": "2026-12-07T22:00:00-08:00",
-    "feel": "Even",
+    "feel": "Still even",
+    "band": "steady",
     "line": "An even evening that asks little of {name}."
    }
   ],

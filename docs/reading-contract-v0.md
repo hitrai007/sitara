@@ -51,13 +51,22 @@ Rules (agreed with Hitesh after the Grok review, 1 Dec 2026):
   Shown as "Lean into" and "Go easy on"; empty groups hidden.
 - Why answers "why should I believe this hour?" in plain words. No nakshatra names, houses, "8th from"
   or rising sign on the default screen. Moon sign is allowed.
-- **The day in parts** (`home.parts`, each `{id, name, range, start, end, feel, line}`): the `feel`
+- **The day in parts** (`home.parts`, each `{id, name, range, start, end, feel, band, line}`): the `feel`
   label describes what is inside the part (4 Dec 2026). The part holding the good hour is at least
   "Easy" ("Clearer" on a slower part); a part holding only the stuck stretch is never above "Even"
   and reads "A slow patch"; both in one part read "Patchy, then clear" or "Clear, then patchy".
   `home.parts_summary` is null unless morning, afternoon and evening still share one label; then it
   holds one line such as "Even all day" and the app shows it once and hides the per-part labels, so
   the part lines carry the differences.
+- Each part also carries `band` (`strong | good | steady | careful | rough`), the score band behind
+  its label. Apps use `band` for logic (hard parts, shared hours), never the `feel` text.
+- **"Still ..." (5 Dec 2026):** when two neighbouring parts would carry the same label, the second
+  reads "Still ..." ("Clear and bright" then "Still clear and bright", "Slow to get going" then
+  "Still slow"), so the list never looks stuck. Not applied when `parts_summary` is set.
+- **Facts** (`refresh` with `stream: true`, `docs/server-api.md`): before the written reading
+  arrives, the server sends the engine-only part: tone, confidence, hard, good hour and avoid
+  windows, parts (with `feel` and `band`) and night times. These never change when the reading
+  lands, so the app can show them while it waits.
 - Unknown birth time: no exact minutes. The hour becomes a two-hour window on round hours, and the
   summary says so once.
 - No em dashes. Every clock time in the prose must exist in `window_lines`.

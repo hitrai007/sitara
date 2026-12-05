@@ -34,8 +34,14 @@ export interface WriteResult {
   meta: {
     model: string; prompt: string; attempts: number; fallback: boolean;
     problems: string[][]; input_tokens: number; output_tokens: number;
+    cache_read_tokens: number; cache_write_tokens: number;
   };
 }
+
+/** The system prompt as one cached block (5 Dec 2026): it is identical for every reading, so after
+ *  the first call within 5 minutes it is read from the cache at a twentieth of the input price.
+ *  Works the same inside a Message Batch (best effort). */
+const SYSTEM_BLOCKS = [{ type: "text" as const, text: SYSTEM_PROMPT, cache_control: { type: "ephemeral" as const } }];
 
 /** The Messages API request for one reading. Used for live calls and, unchanged, as one request in a
  *  Message Batch (the nightly run, half price). */
@@ -46,7 +52,7 @@ export function writerParams(
     model,
     max_tokens: 4000,
     output_config: { effort: "low" as const, format: zodOutputFormat(DraftSchema) },
-    system: SYSTEM_PROMPT,
+    system: SYSTEM_BLOCKS,
     messages: [{ role: "user" as const, content: userMessage(factsFrom(brief), draftFrom(templateReading), problems) }],
   };
 }
@@ -76,10 +82,13 @@ async function callModel(client: Anthropic, model: string, facts: unknown, draft
     model,
     max_tokens: 4000,
     output_config: { effort: "low", format: zodOutputFormat(DraftSchema) },
-    system: SYSTEM_PROMPT,
+    system: SYSTEM_BLOCKS,
     messages: [{ role: "user", content: userMessage(facts, draft, problems) }],
   });
-  const usage = { input: response.usage.input_tokens, output: response.usage.output_tokens };
+  const usage = {
+    input: response.usage.input_tokens, output: response.usage.output_tokens,
+    cacheRead: response.usage.cache_read_input_tokens ?? 0, cacheWrite: response.usage.cache_creation_input_tokens ?? 0,
+  };
   if (response.stop_reason === "refusal") return { out: null, reason: "model declined", usage };
   if (response.stop_reason === "max_tokens") return { out: null, reason: "ran out of tokens", usage };
   return { out: response.parsed_output as WriterDraft | null, reason: response.parsed_output ? null : "unparseable output", usage };
@@ -94,6 +103,7 @@ export async function writeReading(
   const name = nameOf(templateReading);
   const meta: WriteResult["meta"] = {
     model, prompt: WRITER_PROMPT_VERSION, attempts: 0, fallback: false, problems: [], input_tokens: 0, output_tokens: 0,
+    cache_read_tokens: 0, cache_write_tokens: 0,
   };
   let lastProblems: string[] | undefined;
   for (let attempt = 1; attempt <= 2; attempt++) {
@@ -102,6 +112,8 @@ export async function writeReading(
       const { out, reason, usage } = await callModel(client, model, facts, draft, lastProblems);
       meta.input_tokens += usage.input;
       meta.output_tokens += usage.output;
+      meta.cache_read_tokens += usage.cacheRead;
+      meta.cache_write_tokens += usage.cacheWrite;
       const problems = out ? validate(out, draft, name) : [reason!];
       meta.problems.push(problems);
       if (problems.length === 0) return { reading: { ...applyDraft(templateReading, out!), writer: meta }, meta };

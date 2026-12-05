@@ -133,6 +133,7 @@
     "start": "2026-12-06T07:08:56-08:00",
     "end": "2026-12-06T12:00:00-08:00",
     "feel": "Easy",
+    "band": "good",
     "line": "The clearest part of the day from 11am. An easy start. The awkward task feels lighter early on."
    },
    {
@@ -142,6 +143,7 @@
     "start": "2026-12-06T12:00:00-08:00",
     "end": "2026-12-06T17:00:00-08:00",
     "feel": "A slow patch",
+    "band": "steady",
     "line": "A stuck stretch from 3:35pm to 4:48pm. Otherwise, even and workable."
    },
    {
@@ -151,6 +153,7 @@
     "start": "2026-12-06T17:00:00-08:00",
     "end": "2026-12-06T22:00:00-08:00",
     "feel": "Even",
+    "band": "steady",
     "line": "A quiet evening, with nothing pressing."
    }
   ],
@@ -307,6 +310,7 @@
     "start": "2026-12-06T07:08:56-08:00",
     "end": "2026-12-06T12:00:00-08:00",
     "feel": "Easy",
+    "band": "good",
     "line": "The clearest part of the day from 11am. An easy start. The awkward task feels lighter early on."
    },
    {
@@ -316,6 +320,7 @@
     "start": "2026-12-06T12:00:00-08:00",
     "end": "2026-12-06T17:00:00-08:00",
     "feel": "A slow patch",
+    "band": "steady",
     "line": "A stuck stretch from 3:35pm to 4:48pm. Otherwise, even and workable."
    },
    {
@@ -325,6 +330,7 @@
     "start": "2026-12-06T17:00:00-08:00",
     "end": "2026-12-06T22:00:00-08:00",
     "feel": "Even",
+    "band": "steady",
     "line": "A quiet evening, with nothing pressing."
    }
   ],

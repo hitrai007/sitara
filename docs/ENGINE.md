@@ -243,9 +243,9 @@ supabase/ (repo root, step 5)
     import_map.json   npm versions for Deno (same pins as engine/package.json, plus supabase-js)
     _shared/common.ts loading and saving rows, live writing; _shared/engine/ is the synced copy (not in git)
     _shared/alert.ts  sends alert emails through Resend, at most once per problem per day
-    refresh/          app calls it after saving details or city: chart, today's reading, tomorrow's after 6pm
-    nightly/          hourly: people at 6pm local get tomorrow's template saved, then one Message Batch
-    collect/          every 15 minutes: validates finished batch answers, live retry, records cost
+    refresh/          app calls it on every open: writes the asked-for day once if missing, facts first
+    nightly/          hourly: recent openers at 6pm local get tomorrow sent as one Message Batch
+    collect/          every 15 minutes: checks finished batch answers, never overwrites, records cost
 ```
 
 Dependency direction (important for reuse): `constants`, `astro`, `time`, `natal`, `daily` are pure
@@ -819,7 +819,7 @@ tomorrow and friends). At 500 daily users that is about 22,500 readings: Sonnet 
 ₹16,500) a month, or about ₹8,300 through the Message Batches API; Haiku about ₹1,300. At 100 users,
 Sonnet is about ₹3,300 a month (₹1,700 batched).
 
-### Step 5, server (built on engine-v1, not yet deployed; D83)
+### Step 5, server (live since 4 Dec 2026; write on open from 5 Dec 2026; D83)
 
 **Decision D83 (4 Dec 2026, changes D12):** birth details and the computed chart are stored on the
 server, in the person's own Supabase row, so readings are ready the moment the app opens and the
@@ -832,30 +832,60 @@ Plan with the options compared: https://claude.ai/artifact/X5YkGZkjfHSt8nZnH7LMy
 
 | Table | One row per | Holds | Who can read or write |
 | --- | --- | --- | --- |
-| `profiles` | person | first name, birth details (BirthInput), current city, consent time, chart (NatalChart) | the person reads it and sets their details; only the server writes the chart (column grants); changing birth details clears the chart so it is recomputed |
+| `profiles` | person | first name, birth details (BirthInput), current city, consent time, chart (NatalChart); `notes_on` and `last_open_at` (`0008_on_open.sql`) | the person reads it and sets their details and `notes_on`; only the server writes the chart and `last_open_at` (column grants); changing birth details clears the chart so it is recomputed |
 | `readings` | person and date | the reading JSON the app shows; status `template` or `written`; writer record | the person reads; only the server writes |
 | `reading_memory` | person and date | good hour line and rotating lines shown that day (for the 7-day no-repeat rules) | server only |
 | `engine_runs` | nightly batch | batch id, readings requested, written, kept as template, tokens, cost in US dollars | server only (monitoring) |
+| `engine_events` | usage event | open, note tap, Tomorrow tab tap, edit or wait; days since the last open; wait in ms (`0008_on_open.sql`) | server only |
+| `pending_readings` | batch request | the template a batch request was built from and its memory row, until `collect` checks the answer (`0008_on_open.sql`) | server only |
 
 "Delete my data" in the app calls `delete_my_account()` (`supabase/0003_delete_account.sql`, from the
 app thread), which deletes the auth user; every table above references `auth.users(id) on delete
 cascade`, so the profile, readings and memory go with it, as do invites and friend links. The prompt sent to the AI writer contains only the day's facts and draft lines: no name,
 birth details, chart or account id (see Step 4, "What the model never gets").
 
-**How a day is made:**
-1. The app saves the `profiles` row, then calls the `refresh` function (signed in). It computes the
-   chart if missing (`makeNatal`), writes today's reading with a live call, and tomorrow's too if it
-   is already 6pm or later in the person's city.
-2. pg_cron calls `nightly` at 5 minutes past every hour. For everyone whose city has just reached
-   6pm (or 9pm with tomorrow still missing), it builds tomorrow's reading (`makeReading`: day facts
-   for tomorrow and the 6 days after it, rules with the stored 7-day memory, template), saves the
-   template at once so a reading always exists, and sends all of them as one Message Batch to Claude
-   Sonnet 5.5 (`writerParams`, the same request as a live call).
-3. pg_cron calls `collect` every 15 minutes. When a batch has ended, each answer goes through the
-   same validator (`checkOutput`). A passing reading replaces the template (`status = written`); a
-   failing, errored or expired one gets a live retry (at most 10 per run, to stay inside the
-   function time limit), otherwise the template stays. The run row records counts, tokens and cost.
-4. The app reads its own rows from `readings` (yesterday, today, tomorrow) and caches them.
+**How a day is made: write on open, never rewrite (Hitesh, 5 Dec 2026).** A reading is written
+once and never changes after that, because a person who read tomorrow tonight must see the same
+words tomorrow. Nothing is written for people who do not open the app.
+1. The app saves the `profiles` row, then calls `refresh` (signed in) on every open. If today has no
+   reading, `refresh` writes it with a live call. If it exists, nothing is written (no AI call). The
+   Tomorrow tab calls `refresh` with `day: "tomorrow"` the same way. Writes use an insert that keeps
+   the first row (`saveIfAbsent`: upsert with ignore duplicates), so two calls racing each other, or a
+   live call racing the batch, can never replace a reading someone may have seen.
+2. The one exception: after the person edits their birth details or city, `refresh` (with
+   `source: "edit"`, or when it finds the chart cleared) deletes today's and later readings and their
+   memory rows (`clearFrom`), then writes today again. Yesterday is kept.
+3. Facts first: the engine's part (tone, good hour, day parts with their labels and bands, night)
+   is ready before the AI call starts and is never touched by the writer. With `stream: true`,
+   `refresh` sends it at once as the first NDJSON line (`factsOf`), and the written reading follows.
+4. pg_cron calls `nightly` at 5 minutes past every hour. For each person whose city has just reached
+   6pm, it writes tomorrow ahead, but only if they opened the app in the last 3 days, or the last 7
+   with the daily note on (`batchEligible`, columns `last_open_at` and `notes_on`), and tomorrow has
+   no reading yet. It builds the template (`makeReading`), stores it in `pending_readings` (keyed by
+   the random request id) and sends all of them as one Message Batch at half price. No template is
+   saved as a reading at this point, so the app never shows a draft that later changes.
+5. pg_cron calls `collect` every 15 minutes. For each finished batch answer: if the person already
+   got that day live (they tapped Tomorrow first), the answer is dropped; otherwise it is checked
+   against its stored template (`checkOutput`) and saved. A failing, errored or expired answer gets a
+   live retry (at most 10 per run), otherwise the template is saved as the final reading.
+6. The app reads its own rows from `readings` (yesterday, today, tomorrow) and caches them.
+
+**Usage events** (`engine_events`, server only, deleted with the account): every open and note tap
+with whole days since the previous open, Tomorrow tab taps, edits, and how long a waited open took
+(`wait_ms`, sent by the app on its next call). They exist to tune the 3 and 7 day windows and to see
+how often people wait for a live write.
+
+**Prompt caching (measured 5 Dec 2026).** The writer's system prompt (about 2,000 tokens, identical
+for everyone) is sent as a cached block (`cache_control: ephemeral`, 5 minutes). A cache hit costs
+about US$0.0038 per reading against US$0.0077 without caching (about 50 percent less); a miss costs
+about US$0.0087 (13 percent more, the cache write). It pays whenever more than about 1 in 5 calls
+hit. Batches hit almost always; live calls hit when opens cluster (for example after the daily
+note). Every writer record stores `cache_read_tokens` and `cache_write_tokens`, and `engine_runs`
+counts them, so the hit rate can be checked.
+
+**Cost of write on open** (estimate, Sonnet 5.5): for 100 installs over 30 days with normal drop-off,
+about ₹550 a month against about ₹1,350 when every person got today and tomorrow written each
+night whether they opened or not. Inactive people cost nothing.
 
 **Alerts** (approved by Hitesh 4 Dec 2026). The writer falls back to the template silently, so a
 revoked key, an empty balance or an Anthropic outage would otherwise go unnoticed. `collect` runs
@@ -907,12 +937,12 @@ Control session when he says go). From the repo root:
    `supabase/0005_schedules.sql`.
 6. Test with a test account: save a profile, call `refresh`, read the `readings` row; then watch the
    next `engine_runs` row after the 6pm slot.
-7. Only after the consent line, Delete my data and the privacy policy are live: the app starts
+8. Only after the consent line, Delete my data and the privacy policy are live: the app starts
    syncing real users' details (app thread).
 
-On the first `refresh` for a person (no readings yet), yesterday is written too: the template
-version at once, then the AI version in the background after the response (about US$0.009, once per
-person), so the Yesterday tab works from the first open.
+On the first `refresh` for a person (no readings yet), yesterday is also written with a live call in
+the background after the answer (about US$0.009, once per person), so the Yesterday tab works from
+the first open.
 
 How the app calls the server (tables, `refresh`, readings, deletion): `docs/server-api.md`.
 

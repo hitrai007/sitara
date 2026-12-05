@@ -129,6 +129,7 @@
     "start": "2026-12-07T07:53:18+00:00",
     "end": "2026-12-07T12:00:00+00:00",
     "feel": "Slow to get going",
+    "band": "careful",
     "line": "A stuck stretch from 8:52am to 9:52am. Otherwise, better for what's already on your list. It picks up later."
    },
    {
@@ -138,6 +139,7 @@
     "start": "2026-12-07T12:00:00+00:00",
     "end": "2026-12-07T17:00:00+00:00",
     "feel": "Easy",
+    "band": "good",
     "line": "The clearest part of the day from 3:10pm. Things move without forcing."
    },
    {
@@ -147,6 +149,7 @@
     "start": "2026-12-07T17:00:00+00:00",
     "end": "2026-12-07T22:00:00+00:00",
     "feel": "Even",
+    "band": "steady",
     "line": "A gentle evening, with no rush in it."
    }
   ],
@@ -284,6 +287,7 @@
     "start": "2026-12-07T07:53:18+00:00",
     "end": "2026-12-07T12:00:00+00:00",
     "feel": "Slow to get going",
+    "band": "careful",
     "line": "A stuck stretch from 8:52am to 9:52am. Otherwise, better for what's already on your list. It picks up later."
    },
    {
@@ -293,6 +297,7 @@
     "start": "2026-12-07T12:00:00+00:00",
     "end": "2026-12-07T17:00:00+00:00",
     "feel": "Easy",
+    "band": "good",
     "line": "The clearest part of the day from 3:10pm. Things move without forcing."
    },
    {
@@ -302,6 +307,7 @@
     "start": "2026-12-07T17:00:00+00:00",
     "end": "2026-12-07T22:00:00+00:00",
     "feel": "Even",
+    "band": "steady",
     "line": "A gentle evening, with no rush in it."
    }
   ],

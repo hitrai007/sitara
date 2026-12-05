@@ -2,7 +2,7 @@
 
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { addDays, customId, localNow, makeNatal, makeReading, newRequestId, nightlyDue, parseCustomId, type DayMemory } from "../src/server/day.ts";
+import { addDays, batchEligible, customId, factsOf, localNow, makeNatal, makeReading, newRequestId, nightlyDue, parseCustomId, type DayMemory } from "../src/server/day.ts";
 import { checkOutput, writerParams } from "../src/writer/writer.ts";
 import { draftFrom } from "../src/writer/brief.ts";
 
@@ -89,4 +89,34 @@ test("alerts: failed or slow batches, high fallback rate, nothing written, API e
   assert.deepEqual(findProblems([], now, 0, null), []);
   assert.equal(apiProblem([["API error 401"]])?.key, "api_error");
   assert.equal(apiProblem([["headline: too long"]]), null);
+});
+
+test("write on open: batch only for recent openers; facts carry nothing the writer writes (5 Dec 2026)", () => {
+  const now = new Date("2026-12-10T12:00:00Z");
+  const ago = (d: number) => new Date(now.getTime() - d * 86400e3).toISOString();
+  assert.equal(batchEligible({ last_open_at: null }, now), false);
+  assert.equal(batchEligible({ last_open_at: ago(2.9) }, now), true);
+  assert.equal(batchEligible({ last_open_at: ago(5) }, now), false);
+  assert.equal(batchEligible({ last_open_at: ago(5), notes_on: true }, now), true);
+  assert.equal(batchEligible({ last_open_at: ago(8), notes_on: true }, now), false);
+
+  const natal = makeNatal(birth);
+  const { reading } = makeReading(natal, city, "2027-03-01", "Asha");
+  const f = factsOf(reading);
+  const draft = draftFrom(reading);
+  const body = JSON.stringify(f);
+  for (const line of [draft.headline, draft.under, draft.notification, ...draft.parts.map((p) => p.line), ...draft.areas.map((a) => a.text)]) {
+    assert.ok(!body.includes(line), `facts leak a written line: ${line}`);
+  }
+  assert.ok(f.parts.length === 3 && f.parts.every((p: { band: string }) => !!p.band));
+});
+
+test("neighbouring parts never repeat a label: the second says Still", () => {
+  const natal = makeNatal(birth);
+  for (let k = 0; k < 60; k++) {
+    const { reading } = makeReading(natal, city, addDays("2027-03-01", k), "Asha");
+    const parts = reading.home.parts.filter((p: { id: string }) => p.id !== "night");
+    if (reading.home.parts_summary) continue;
+    for (let i = 1; i < parts.length; i++) assert.notEqual(parts[i].feel, parts[i - 1].feel, `${reading.date}`);
+  }
 });

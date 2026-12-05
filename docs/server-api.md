@@ -1,4 +1,4 @@
-# Sitara server API for the app (engine step 5, live 4 Dec 2026)
+# Sitara server API for the app (engine step 5, live 4 Dec 2026; write on open from 5 Dec 2026)
 
 How the Flutter app talks to the engine server on Supabase (project `kjnpvzagetqrtottsiql`).
 Design background: `docs/ENGINE.md` section 11. Decision D83: birth details and chart are stored in
@@ -22,7 +22,11 @@ behind a debug flag for test accounts.
 | `city` | jsonb | Where they are now: `{name, lat, lon, tz}`. Readings use this zone |
 | `consent_at` | timestamptz | When they agreed to the consent line. Required; `refresh` refuses without it |
 
-The app can insert or update only those five columns. `natal` (the birth chart) is written by the
+The app can also set `notes_on` (boolean, default false): true while the daily note is turned on
+and allowed, false otherwise. The nightly batch uses it (section 2). `last_open_at` is set by the
+server only.
+
+The app can insert or update only those columns. `natal` (the birth chart) is written by the
 server only; a database trigger clears it whenever `birth` changes, and `refresh` recomputes it.
 
 `birth` (BirthInput, `engine/src/natal.ts`):
@@ -43,23 +47,57 @@ server only; a database trigger clears it whenever `birth` changes, and `refresh
   come back null and `moon_sign_options` may hold two signs.
 - `tz` is an IANA zone name from `cities.tsv`, never the phone's offset.
 
-## 2. Ask for readings now: `refresh` Edge Function
+## 2. Ask for a reading: `refresh` Edge Function
 
-Call after saving or editing details or city, and on first launch after consent:
+**The rules (Hitesh, 5 Dec 2026).** A reading is written once and never changed. Nothing is written
+for people who do not open the app. Today is written live on the first open of the day; tomorrow is
+written live when the Tomorrow tab is tapped, unless the nightly batch already wrote it (the batch
+writes tomorrow at 6pm city time, half price, only for people who opened in the last 3 days, or the
+last 7 with the daily note on). The one exception to "never changed": after the person edits their
+birth details or city, today's and later readings are deleted and written again.
 
-```dart
-final res = await supabase.functions.invoke('refresh');
-```
+Call it as a POST with a JSON body; every field is optional:
 
-- Auth: the user's session JWT (supabase_flutter sends it automatically). No body.
-- What it does: recomputes the chart if needed, writes today's reading in the city's zone, and
-  tomorrow's too if it is already 6pm or later there.
-- Takes roughly 5 to 15 seconds per reading (the AI writer runs live), double after 6pm. Show a calm
-  loading state with a timeout (about 45 seconds); on error, show the last cached reading if any,
-  else a gentle "try again" state. The app has no on-device engine.
-- Responses: `200 {ok: true, written: ["2026-12-04", ...]}`; `401` not signed in; `404 {error:
-  "no profile"}`; `403 {error: "no consent"}`; `500 {error}`.
-- The reading is always written, even if the AI writer fails: it falls back to the template version.
+| Field | Values | Meaning |
+| --- | --- | --- |
+| `day` | `"today"` (default), `"tomorrow"` | Which day to make sure exists |
+| `source` | `"open"` (default), `"note_tap"`, `"tab"`, `"edit"` | Why the app is calling. `open` and `note_tap` record the open (the activity the batch uses); `edit` deletes today's and later readings first |
+| `wait_ms` | integer | How long the previous waited open took until the written reading showed. Logged only |
+| `stream` | `true` / `false` (default) | NDJSON stream with the facts first (below) |
+
+When to call:
+- every app open: `{source: "open"}` (cheap when today exists: no AI call);
+- the daily note opened the app: `{source: "note_tap"}`;
+- the Tomorrow tab was tapped and tomorrow is not on the phone: `{day: "tomorrow", source: "tab"}`;
+- after saving edited birth details or city: `{source: "edit"}`.
+A call with no body (v0.9.x builds) means today plus open.
+
+**Plain response** (`stream` false), once the reading exists:
+`200 {ok: true, date, status: "existing" | "written" | "template", facts, reading}`. Writing takes
+roughly 5 to 15 seconds; an existing reading comes back at once. `status` is for debugging only.
+
+**Streamed response** (`stream: true`): `Content-Type: application/x-ndjson`, one JSON object per
+line. If the day has to be written: first `{"type": "facts", "date", "facts"}` straight away, then
+`{"type": "reading", "date", "status", "reading"}` when it is ready. If it already existed: only the
+reading line. On a failure: `{"type": "error", "error"}`. (supabase_flutter's `functions.invoke`
+buffers the body; to read the facts line early, call the function URL with the session's access
+token and read the stream.)
+
+**`facts`**: the engine's part of the reading, which the AI writer never touches, so it is safe to
+show while waiting and never changes:
+`{date, tone, confidence, hard, good_hour: {start, end, text} | null, avoid: {start, end, text} | null,
+parts: [{id, name, range, start, end, feel, band}], parts_summary, night: {start, end, feel} | null}`.
+No headline and no written lines: those arrive with the reading. Facts are not stored; the
+`readings` table only ever holds finished readings, so nothing needs polling or Realtime.
+
+Errors: `401` not signed in; `404 {error: "no profile"}`; `403 {error: "no consent"}`; `500 {error}`.
+If the AI writer fails twice, the template version is saved as the final reading (rare).
+
+On a person's very first call, yesterday is also written in the background after the answer, so
+the Yesterday tab and check-in work from the first open; the usual pull picks it up.
+
+The server also logs usage in `engine_events` (opens with days since the last open, note taps,
+Tomorrow tab taps, wait times), server only and deleted with the account, to tune the batch windows.
 
 ## 3. Read readings: direct table select
 
@@ -72,11 +110,13 @@ supabase.from('readings').select('date, reading, status')
   `mocks/readings/`. The UI reads only this.
 - `status`: `"template"` or `"written"`. Do not show it to users; it is for debugging.
 - Dates are the city's local dates (`YYYY-MM-DD`).
-- Tomorrow's reading appears after the nightly run (from 6pm in the city, written and collected
-  within roughly the next hour or two). Before that, Tomorrow has no row: hide it or show the
-  existing "not ready yet" state.
-- Yesterday: the first `refresh` for a new person also writes yesterday (template at once, AI
-  version shortly after), so it is there from the first open. `written` in the response lists it.
+- Tomorrow: there when the batch wrote it (recent openers, from about 6pm city time) or after a
+  `{day: "tomorrow"}` call. Keep the Tomorrow tab tappable; when there is no row, call refresh for
+  it and show the facts while it is written.
+- Yesterday: written on a person's first call (section 2) and, after that, it is simply the reading
+  written the day before, if they opened the app that day.
+- `home.parts[].band` (`strong | good | steady | careful | rough`): use it for logic (hard parts,
+  shared hours), never the `feel` text, which can read "Still clear and bright" and the like.
 - `home.parts_summary`: when not null (rare), show that one line above the parts and hide each
   part's `feel` label. See `docs/reading-contract-v0.md`.
 - Read-only for the app. Only the server writes readings.
