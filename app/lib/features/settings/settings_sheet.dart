@@ -152,8 +152,20 @@ class _DailyNoteRowState extends State<_DailyNoteRow> {
     return ListTile(
       contentPadding: const EdgeInsets.symmetric(horizontal: 4),
       leading: const Icon(Icons.notifications_none_rounded, color: SitaraColors.inkSoft),
-      title: Text('Daily note', style: SitaraType.body(16, color: SitaraColors.ink, weight: FontWeight.w500)),
-      subtitle: Text('$label  \u00B7  starts once notes switch on',
+      // Notes are not switched on yet (Firebase pending), so the row says so plainly (Hitesh, 5 Dec 2026).
+      title: Row(children: [
+        Text('Daily note', style: SitaraType.body(16, color: SitaraColors.ink, weight: FontWeight.w500)),
+        const SizedBox(width: 8),
+        Container(
+          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+          decoration: BoxDecoration(
+            color: SitaraColors.dusk.withValues(alpha: 0.14),
+            borderRadius: BorderRadius.circular(99),
+          ),
+          child: Text('COMING SOON', style: SitaraType.label(10, color: SitaraColors.dusk)),
+        ),
+      ]),
+      subtitle: Text('A short note about your day, each day at $label. Tap to change the time.',
           style: SitaraType.body(13, color: SitaraColors.muted)),
       onTap: () async {
         final t = await showTimePicker(

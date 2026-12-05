@@ -2,6 +2,11 @@
 
 Versions match `app/pubspec.yaml` and annotated git tags. Details for developers: `docs/HANDBOOK.md`.
 
+## Unreleased
+
+- Settings: the Daily note row has a "Coming soon" badge and says "A short note about your day, each
+  day at 7am. Tap to change the time."
+
 ## v0.9.2 (5 Dec 2026)
 
 - Settings: "Protect this if you change phones" (Google sign-in) is hidden until phase 2, when

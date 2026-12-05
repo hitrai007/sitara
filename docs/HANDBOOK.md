@@ -981,6 +981,12 @@ no percentages, no streaks, no invite-to-unlock.
 
 ### 8.5 Settings and account (`features/settings/`, `services/auth.dart`)
 
+**Settings rows, top to bottom:** Daily note, Got an invite link?, Sound, Licences, then YOUR DATA with
+Delete my data. The Daily note row reads "Daily note" with a small "COMING SOON" badge and "A short
+note about your day, each day at 7am. Tap to change the time." (the time shown is the one picked; 5 Dec
+2026, replacing "7am · starts once notes switch on", which Hitesh found unclear). Tapping opens the
+time picker; the time is stored (`LocalStore.dailyNoteMinutes`) for when notes switch on (section 12).
+
 `AuthService` (P4 accepted 2 Dec 2026): every install is an anonymous account, with optional
 Google sign-in later so readings survive a new phone. Never say "nothing is lost".
 
