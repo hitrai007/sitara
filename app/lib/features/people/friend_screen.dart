@@ -178,7 +178,7 @@ Future<void> askFriend(BuildContext context, Person f, SharedDay? s) async {
   // Your name and details go with the invite, so the friend sees your shared hours when they join.
   // Sent on every tap, so an invite made while offline still reaches the server later.
   await InviteService.create(code, p.name, inviterDetails(p));
-  final link = InviteService.playLink(code, p.name);
+  final link = InviteService.shareLink(code, p.name);
   final opener = s?.part != null
       ? 'Apparently we both have an easier ${s!.part} today \u{1F604}'
       : 'Sitara can find the hours we both have easy \u{1F604}';

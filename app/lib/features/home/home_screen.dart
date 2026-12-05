@@ -98,6 +98,14 @@ class _HomeScreenState extends State<HomeScreen> {
       }
       if (mounted) _friendLoop();
     });
+    InviteService.linkArrived.addListener(_onInviteLink);
+  }
+
+  bool _askingInvite = false;
+
+  /// An invite link opened the app while it was running: ask now, not on the next open.
+  void _onInviteLink() {
+    if (mounted && ProfileScope.read(context).onboarded) _friendLoop();
   }
 
   /// v0.7.0 friend loop, on opening the day:
@@ -107,10 +115,12 @@ class _HomeScreenState extends State<HomeScreen> {
     final p = ProfileScope.read(context);
     final store = LocalStore.instance;
     final pending = store.pendingInvite;
-    if (pending != null) {
+    if (pending != null && !_askingInvite) {
+      _askingInvite = true; // never two consent sheets at once
       final inv = InviteService.parse(pending);
       if (inv != null) await showInviteConsent(context, inv.code, inv.from);
       store.pendingInvite = null;
+      _askingInvite = false;
     }
     final links = await InviteService.joined();
     if (!mounted || links.isEmpty) return;
@@ -138,6 +148,7 @@ class _HomeScreenState extends State<HomeScreen> {
   @override
   void dispose() {
     Engine.instance?.generation.removeListener(_onEngine);
+    InviteService.linkArrived.removeListener(_onInviteLink);
     _scroll.dispose();
     super.dispose();
   }

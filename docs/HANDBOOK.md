@@ -669,12 +669,17 @@ Install CocoaPods only if a future plugin lacks a Swift package (Flutter will th
   Privacy answers in App Store Connect together.
 - **Play Install Referrer** is Android only. `InviteService.readInstallReferrer` returns `null` on
   anything but Android before touching the plugin, so Android behaves exactly as before.
-- **Not added yet, on purpose:** Push Notifications, Sign in with Apple and Associated Domains.
-  Each needs the capability turned on for `today.sitara.app` at developer.apple.com first, or
-  signing fails. When it is, add it in Xcode (Runner target, Signing & Capabilities, "+ Capability"),
-  which creates `Runner/Runner.entitlements`. Associated Domains will need
-  `applinks:sitara.today` plus an `apple-app-site-association` file on the website, the iOS twin of
-  `assetlinks.json`.
+- **Associated Domains (added 5 Dec 2026, smart invites):** `Runner/Runner.entitlements` holds
+  `applinks:sitara.today`, wired in all three build configurations; the website serves the matching
+  `apple-app-site-association` file, the iOS twin of `assetlinks.json` (13.3). Before the next
+  TestFlight upload, make sure Associated Domains is ticked for the identifier `today.sitara.app` at
+  developer.apple.com (Certificates, Identifiers & Profiles, Identifiers). The export step's
+  `-allowProvisioningUpdates` usually turns it on by itself; if export fails with a profile or
+  entitlement error, tick it by hand and export again.
+- **Not added yet, on purpose:** Push Notifications and Sign in with Apple. Each needs the capability
+  turned on for `today.sitara.app` at developer.apple.com first, or signing fails. When it is, add it
+  in Xcode (Runner target, Signing & Capabilities, "+ Capability"), which adds it to
+  `Runner/Runner.entitlements`.
 
 *Signing and TestFlight* (set up 4 Dec 2026). The Apple Developer account is an Individual
 membership; its team is "Hitesh Rai Rajwania", **Team ID `U74B27F6Y8`** (not secret, it is in every
@@ -956,20 +961,40 @@ Riya isn't told unless you send the link." Pair scoring is mock until the engine
 
 **Ask** (`askFriend`): makes a 12-character code, stores your name and details with it
 (`InviteService.create`), and opens WhatsApp (`whatsapp://send`, falling back to `wa.me`) with an
-editable draft and a Play Store link whose `referrer` is `invite=CODE&from=NAME`. Never sends itself.
+editable draft and the smart link `https://sitara.today/i/CODE?f=FirstName`
+(`InviteService.shareLink`; only the first word of your name, at most 40 characters, because the
+link is visible in the chat). Never sends itself. One link works for both phones: the website sends
+Android to Play with the invite in the referrer and iPhones to the App Store, or straight into the
+app when it is already installed (13.3).
 
-**Joining:** on first launch `main.dart` reads the Play Install Referrer into
-`LocalStore.pendingInvite`; the intro shows "<from> added you". After onboarding, home's
+**Joining:** an invite reaches the app in one of three ways, and all three end up as the same
+text, `invite=CODE&from=NAME`, in `LocalStore.pendingInvite` (the format the Play referrer always
+used, so `InviteService.parse` reads every source the same way):
+
+1. **The app is already installed and the link is tapped** (Android App Link, iPhone Universal
+   Link). `main.dart` listens with the `app_links` package (`_watchInviteLinks`), turns the link into
+   the raw form with `InviteService.fromLink`, and bumps `InviteService.linkArrived`. If you have
+   finished onboarding, home hears that and asks for consent at once; if not, the intro shows it.
+   Flutter's own deep-link router is switched off (`flutter_deeplinking_enabled` false on Android,
+   `FlutterDeepLinkingEnabled` false on iOS) so the link is never treated as a screen route.
+2. **Android, new install from the link:** on first launch `main.dart` reads the Play Install
+   Referrer (unchanged).
+3. **iPhone, new install from the link:** on first launch `main.dart` calls
+   `InviteService.claim` (13.3), which asks `sitara.today/api/claim` whether this phone matches a
+   recent tap. Silent, 3 seconds at most, and a miss just means no "<from> added you" line.
+
+Only links of the exact shape `https://sitara.today/i/<code>` (or `www.`) with a code of 8 to 32
+lowercase letters and digits are accepted; anything else is ignored. Names are decoded safely, so
+"José" works (before 5 Dec 2026 any non-English letter in a name made the invite fail to read).
+
+Then the intro shows "<from> added you". After onboarding, home's
 `_friendLoop` shows `showInviteConsent` once ("Share your good hours with Hitesh?"). On yes,
 `accept_invite` stores the friend's details for the inviter and the inviter is added on this phone as
 joined. If the server can't be reached it says "Couldn't connect just now" and adds nothing. The
 inviter's app syncs `friend_links` on each open and turns the friend into JOINED with a snackbar.
 
-On iOS the Play Install Referrer does not exist, so an iPhone install never carries the invite and
-the intro never shows "<from> added you". The Ask link is also a Play Store link today. Both need an
-iOS answer (an App Store link, and a link through sitara.today that carries the code) before the
-friend loop works on iPhones. The answer is built on the website side (smart links, 13.3); the app side follows v0.9.0.
-Settings has "Got an invite link?" to paste a link by hand (side-loaded installs have no referrer).
+There is no "paste an invite" option any more (removed 5 Dec 2026): tapping the link does the job
+on both phones, and a hand-pasted link was a confusing extra step that few people would find.
 
 **Server:** `supabase/0001_friend_links.sql` plus `0002_grants.sql` and `0003_delete_account.sql` (run each once in the Supabase SQL Editor; this project does not grant new tables to `authenticated` by default): tables
 `invites` and `friend_links` with row-level security (each side reads only its own rows), plus
@@ -1033,7 +1058,7 @@ details still stay on the phone. Friends' details stay on the phone (D83).
 **Data on the server:** see 10.2 and 11 (profiles and readings from the engine, D83). People added by hand stay on the phone.
 
 **Settings rows today:** daily note time (becomes the four-state row of 12.2 with the daily note),
-"Protect this if you change phones" (Google sign-in, pending), "Got an invite link?", sound, reset
+"Protect this if you change phones" (Google sign-in, pending), sound, reset
 hints (debug), Licences (GeoNames credit), and YOUR DATA, "Delete my data".
 
 ## 9. Data contracts
@@ -1522,8 +1547,7 @@ folder and a few platform guards differ.
   `NSPrivacyCollectedDataTypeCoarseLocation` (the typed current city) to `PrivacyInfo.xcprivacy`;
   when the daily note ships, add Device ID if push tokens are stored per account.
 - **Capabilities in Xcode:** Push Notifications plus Background Modes, Remote notifications (the
-  `aps-environment` entitlement) for the daily note; Associated Domains (`applinks:sitara.today`) so
-  invite links open the app; Sign in with Apple only if Google sign-in ships, because Apple requires
+  `aps-environment` entitlement) for the daily note; Sign in with Apple only if Google sign-in ships, because Apple requires
   it alongside other social logins.
 - **Tone:** add `design/sounds/sitara-bowl.caf` to Copy Bundle Resources (12.5).
 - **Known layout bug:** on the reveal screen the text ran about 30 points past the bottom on an
@@ -1549,11 +1573,42 @@ The website adds these links (pull request #1 on `hitrai007/sitara-web`, merged 
 For the iPhone first-open match to work: `supabase/0003_invite_taps.sql` from the website repo (service-role only table and
 functions) must have run, and the Cloudflare Pages production variables `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`
 (secret) and `TAP_SALT` (secret) must be set (without them the links still route; only the iPhone match is off). Set `IOS_APP_STORE_ID` in `functions/_lib/stores.js` once the
-App Store id exists (until then iPhones see a "coming to iPhone" page). **App side, still to build
-(v0.9.x is on main now):** the Ask message links to `sitara.today/i/<code>` instead of the Play link,
-and on first launch the iPhone app calls `/api/claim` to pick up its code. Matching is probabilistic,
-so a miss simply means no "<name> added you" line; Settings, "Got an invite link?" stays as the manual
-fallback.
+App Store id exists (until then iPhones see a "coming to iPhone" page).
+
+**App side (built 5 Dec 2026, branch `invites-smart-links`, not yet merged or released):**
+
+- **The link we share.** Ask sends `https://sitara.today/i/<code>?f=<first name>` on both phones
+  (`InviteService.shareLink`). The old Play Store link is gone.
+- **Opening the app from the link.** iPhone: `ios/Runner/Runner.entitlements` holds the Associated
+  Domains entitlement `applinks:sitara.today`, set as `CODE_SIGN_ENTITLEMENTS` for Debug, Release and
+  Profile. The App ID needs the Associated Domains capability before a signed upload (6, "Building
+  for iOS"). There is deliberately no push (`aps-environment`) entitlement
+  yet; that comes with the daily note. Android: an `autoVerify` intent filter in
+  `AndroidManifest.xml` for `https://sitara.today` paths starting `/i/`. Both feed `app_links` (8.4).
+- **The first-open match on iPhone.** On the first open (no invite yet, first visit), the app posts
+  `{"platform":"ios","sw":<short side>,"sh":<long side>,"tz":"<IANA zone>"}` to
+  `https://sitara.today/api/claim`. Screen size is in points (logical pixels), smaller side first so
+  rotation does not matter; the zone comes from `flutter_timezone`, for example `Asia/Kolkata`. The
+  reply is `{"code":"...","from":"..."}` on a match or `{}`. Any error, a slow network (3 second
+  limit) or a bad reply is treated as no match, silently. Nothing about birth details is sent.
+- **Why the match is not certain.** It pairs the tap on the website with the first open by network
+  address, screen size and time zone. Two people with the same phone model on the same Wi-Fi within an
+  hour would collide, so the server returns a code only when exactly one tap matches. A miss costs only
+  the "<name> added you" line; the person can still use the app fully.
+
+**Tested on the iPhone 17 simulator (5 Dec 2026):** with the app installed and onboarded, opening
+`https://sitara.today/i/abcd2345efgh?f=Test` opened the app directly and showed "Test added you, Share
+your good hours with Test?". Two things to know when repeating it: Flutter's `flutter build ios
+--simulator` build did not get its link claimed (Safari opened instead), so build with `xcodebuild ...
+-sdk iphonesimulator CODE_SIGN_IDENTITY=- CODE_SIGNING_ALLOWED=YES` to embed the entitlement; and the
+simulator's link service (`swcd`) can stall on the first download of the site file, which restarting
+it fixes. The claim needs a real tap on the website and a real install, so it is covered by unit tests
+(`test/invites_test.dart`) and still needs one end-to-end check on a real iPhone through TestFlight.
+
+**Android is not verified yet:** `public/.well-known/assetlinks.json` on the website still has a
+placeholder fingerprint. Until Hitesh puts the Play App Signing SHA-256 there (Play Console, Test and
+release, App integrity), tapping an invite on an Android phone with Sitara installed opens the website,
+which forwards to Play; new installs still work through the referrer.
 
 ## 14. Stores, testing, privacy and the road to 1.0.0
 
@@ -1753,8 +1808,10 @@ Ask Sitara questions (`askQuestions`, `addAskQuestion`), `clearAll()` (Delete my
 
 **`widgets/constellation.dart`**: `Constellation`, the 12 sign patterns.
 
-**`services/invites.dart`** (v0.7.0): `InviteService`: `readInstallReferrer`, `newCode`, `playLink`,
-`parse`, and best-effort `create`, `get`, `accept`, `joined`, `forget` against `supabase/0001_friend_links.sql`.
+**`services/invites.dart`** (v0.7.0, smart links 5 Dec 2026): `InviteService`: `readInstallReferrer`,
+`newCode`, `firstName`, `shareLink`, `raw` (builds `invite=CODE&from=NAME`), `fromLink` (an opened
+`sitara.today/i/` link), `fromClaim` and `claim` (the iPhone first-open match), `linkArrived` (a
+counter home listens to), `parse`, and best-effort `create`, `get`, `accept`, `joined`, `forget` against `supabase/0001_friend_links.sql`.
 `LocalStore` also keeps the profile (`loadProfile`, `saveProfile`, `clearProfile`) and `pendingInvite`.
 
 **`content/pairs.dart`** (v0.7.0): `pairLine(moonA, moonB)`, one line per element pair.
@@ -1852,6 +1909,7 @@ As of 5 Dec 2026. Update this section whenever an item closes.
 | Keep 12+ Play testers opted in until about 19 Dec, then apply for production | Production release is locked until then | 14.1 |
 | Google Play EU trader declaration; watch Apple's trader status until Active | The EU is in from day 1 | 14.3 |
 | Confirm the website's invite SQL and three Cloudflare variables are in place | iPhone invite matching | 13.3 |
+| Put the Play App Signing SHA-256 fingerprint in the website's `assetlinks.json` | Invite links open the installed Android app | 13.3, 15 |
 | Appoint the EU and UK representative at about 100 users or the first sale | GDPR Article 27 | 14.2 |
 | Grok prompt for the Ask Sitara copy | The Ask Sitara door's wording | Ask the app thread |
 | Delete the 30-day test API key (`SITARA_ANTHROPIC_KEY`) when testing ends | Least access | Anthropic Console, API keys |
@@ -1866,8 +1924,8 @@ As of 5 Dec 2026. Update this section whenever an item closes.
 - **Google sign-in** (D51): built as an interface only (`linkGoogle` is a stub). Needed so a new
   phone can get its account back. If it ships on iPhone, Sign in with Apple must ship with it.
 - **Daily note on iPhone:** Xcode capabilities and the `.caf` tone (13.2).
-- **iPhone invites in the app:** Ask links to `sitara.today/i/<code>`, first launch calls `/api/claim`
-  (13.3).
+- **iPhone invites in the app:** built on branch `invites-smart-links` (13.3); merge, release, and
+  check once end to end on a real iPhone through TestFlight.
 - **Pair readings from both real charts** (a `pair` server function): "You and Riya" still scores
   shared hours from mock data.
 - **"A friend joined" push:** the inviter now learns only on their next open (snackbar).
@@ -1881,8 +1939,9 @@ As of 5 Dec 2026. Update this section whenever an item closes.
 - **Cleanup:** unused tables in `tools/make_readings.py` (`ACTIONS`, `AREA_GUIDE`, `AREA_STRONG`,
   `AREA_WEAK`, `AREA_LINE`, `SPLIT_FEEL`, `TARA_PLAIN`, `TOPIC`), and unused `Reading.dayShape`,
   `signGlyph`, `bandColor`. Safe to remove in one commit.
-- **`flutter analyze`** does not start on Hitesh's Mac (macOS blocks the analyzer snapshot); use
-  `flutter test` and a debug build to catch errors until that is fixed.
+- **`flutter analyze`** runs again since the Mac moved to macOS 27 (5 Dec 2026). It reports about 36
+  items, almost all older deprecation notes (`material.dart`, `anonKey`) plus two unused bits
+  (`_isPast` in home, an unused import in `friend_screen.dart`); safe to tidy in one commit.
 
 ### 18.3 Content and product questions still open
 
@@ -1919,6 +1978,7 @@ slow motion theme, honest notification copy, Supabase anonymous accounts. Every 
 | 1 Dec 2026 | v0.2.0 | Forecast-first voice ("It's the sky, not you, and it passes"), voice guide, what-the-hour-suits, when-it-gets-better look-ahead |
 | 1 Dec 2026 | | App named "Sitara" on the home screen; INTERNET permission for fonts; release APK side-loaded on Hitesh's phone; this handbook |
 | 5 Dec 2026 | | Everything merged to main (app v0.9.1, engine and server, iOS project, App Store listing, this handbook). Writer privacy fix: no name or account id sent to the model. Website smart links live. EU included from day 1; App Store Connect filled; Apple trader declaration submitted; GDPR policy parked until the storage build; brand and store asset pack with a tracker (`/mnt/project-files/assets/`) |
+| 5 Dec 2026 | | Smart invites, app side (branch `invites-smart-links`): Ask shares `sitara.today/i/<code>`, invite links open the installed app on iPhone and Android, iPhone first open claims its invite, "Got an invite link?" removed, names with accents fixed |
 | 5 Dec 2026 | v0.9.1 | Fixes from Hitesh's v0.9.0 review: Yesterday on day one says why, "Even all day" shown once instead of three labels, "A slow patch", new "Leave empty" line; server functions v3 live with D84 to D87 |
 | 4 Dec 2026 | | This handbook rewritten as the single hand-over document: start-here summary, every decision, brand kit, mockups and screenshots in the repo, backend, daily note, iPhone, stores, website, glossary |
 | 4 Dec 2026 | | Daily note built on its branch (D88, D89): server-sent push with the good hour, time picker, bowl tone; waits on Firebase |

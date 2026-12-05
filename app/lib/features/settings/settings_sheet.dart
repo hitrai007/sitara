@@ -6,8 +6,6 @@ import '../../data/cities.dart' show citiesCredit;
 import '../../state/profile.dart';
 import '../../core/time_format.dart';
 import '../../services/local_store.dart';
-import '../../services/invites.dart';
-import '../people/invite_consent.dart';
 import 'delete_data.dart';
 
 /// A small settings sheet from the top bar: protect your readings (P4), sound (D32).
@@ -66,14 +64,6 @@ class _SettingsSheet extends StatelessWidget {
               onTap: p.auth.isLinked ? null : () => linkGoogleAccount(context),
             ),
             // Coming soon moved back to the reading in v0.7.0, so it is not repeated here.
-            // For links opened outside the Play Store (side-loaded test builds), paste the message.
-            ListTile(
-              contentPadding: const EdgeInsets.symmetric(horizontal: 4),
-              leading: const Icon(Icons.link_rounded, color: SitaraColors.inkSoft),
-              title: Text('Got an invite link?', style: SitaraType.body(16, color: SitaraColors.ink, weight: FontWeight.w500)),
-              subtitle: Text('Paste the message a friend sent you', style: SitaraType.body(13, color: SitaraColors.muted)),
-              onTap: () => _pasteInvite(context),
-            ),
             SwitchListTile(
               contentPadding: const EdgeInsets.symmetric(horizontal: 4),
               secondary: const Icon(Icons.volume_up_outlined, color: SitaraColors.inkSoft),
@@ -161,35 +151,4 @@ class _DailyNoteRowState extends State<_DailyNoteRow> {
       },
     );
   }
-}
-
-Future<void> _pasteInvite(BuildContext context) async {
-  final c = TextEditingController();
-  final text = await showDialog<String>(
-    context: context,
-    builder: (ctx) => AlertDialog(
-      backgroundColor: SitaraColors.paper,
-      title: Text('Paste the invite', style: SitaraType.display(22)),
-      content: TextField(controller: c, maxLines: 4, decoration: const InputDecoration(hintText: 'The whole message is fine')),
-      actions: [
-        TextButton(onPressed: () => Navigator.of(ctx).pop(), child: const Text('Cancel')),
-        TextButton(onPressed: () => Navigator.of(ctx).pop(c.text), child: const Text('Open')),
-      ],
-    ),
-  );
-  if (text == null || !context.mounted) return;
-  final inv = InviteService.parse(text);
-  if (inv == null) {
-    ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-      behavior: SnackBarBehavior.floating,
-      backgroundColor: SitaraColors.ink,
-      content: Text("That doesn't look like a Sitara invite.", style: SitaraType.body(14, color: SitaraColors.paper)),
-    ));
-    return;
-  }
-  // Close Settings first so the consent sheet and its confirmation sit on the reading, not behind.
-  final nav = Navigator.of(context);
-  final root = nav.context;
-  nav.pop();
-  await showInviteConsent(root, inv.code, inv.from);
 }

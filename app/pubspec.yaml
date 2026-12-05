@@ -22,6 +22,8 @@ dependencies:
   play_install_referrer: ^0.5.0
   # Share card image to WhatsApp Status and others.
   share_plus: ^10.1.0
+  app_links: ^7.2.2
+  flutter_timezone: ^5.1.1
 
 dev_dependencies:
   flutter_test:

@@ -1,4 +1,8 @@
 import 'dart:async';
+import 'dart:math';
+
+import 'package:app_links/app_links.dart';
+import 'package:flutter_timezone/flutter_timezone.dart';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
@@ -25,9 +29,12 @@ Future<void> main() async {
         'City names, coordinates and time zones from GeoNames (https://www.geonames.org), '
         'licensed under Creative Commons Attribution 4.0 (https://creativecommons.org/licenses/by/4.0/).');
   });
-  // An invite that came with a Play Store install is kept until the new user answers it.
-  if (LocalStore.instance.visits <= 1 && LocalStore.instance.pendingInvite == null) {
-    final r = await InviteService.readInstallReferrer();
+  // An invite is kept until the new user answers it. Sources, first match wins: a sitara.today/i/
+  // link that opened the app, then on a first launch the Play install referrer (Android) or a
+  // claim of the tap sitara.today noted before sending this iPhone to the App Store (iOS).
+  final opened = await _watchInviteLinks();
+  if (opened == null && LocalStore.instance.visits <= 1 && LocalStore.instance.pendingInvite == null) {
+    final r = defaultTargetPlatform == TargetPlatform.iOS ? await _claimInvite() : await InviteService.readInstallReferrer();
     if (r != null) LocalStore.instance.pendingInvite = r;
   }
   SystemChrome.setSystemUIOverlayStyle(const SystemUiOverlayStyle(
@@ -37,6 +44,40 @@ Future<void> main() async {
     systemNavigationBarIconBrightness: Brightness.dark,
   ));
   runApp(SitaraApp(controller: ProfileController(MockRepository(), auth: await _authService())));
+}
+
+/// Invite links that open the app (iOS Universal Links, Android App Links): the one that launched
+/// it is stored before the first screen, later ones also wake the home screen. Returns the first.
+Future<String?> _watchInviteLinks() async {
+  String? first;
+  try {
+    final links = AppLinks();
+    final initial = await links.getInitialLink().timeout(const Duration(seconds: 2), onTimeout: () => null);
+    first = initial == null ? null : InviteService.fromLink(initial);
+    if (first != null) LocalStore.instance.pendingInvite = first;
+    links.uriLinkStream.listen((uri) {
+      final r = InviteService.fromLink(uri);
+      if (r == null || uri == initial) return; // the stream repeats the launch link
+      LocalStore.instance.pendingInvite = r;
+      InviteService.linkArrived.value++;
+    }, onError: (_) {});
+  } catch (_) {}
+  return first;
+}
+
+/// iPhone first open: screen size in points (smaller side first) and the IANA time zone, the two
+/// things sitara.today also noted from the tap. Any failure means no invite, never a delay past 3s.
+Future<String?> _claimInvite() async {
+  try {
+    final v = PlatformDispatcher.instance.views.first;
+    final size = v.physicalSize / v.devicePixelRatio;
+    if (size.isEmpty) return null;
+    final tz = (await FlutterTimezone.getLocalTimezone().timeout(const Duration(seconds: 1))).identifier;
+    final a = size.width.round(), b = size.height.round();
+    return await InviteService.claim(sw: min(a, b), sh: max(a, b), tz: tz);
+  } catch (_) {
+    return null;
+  }
 }
 
 /// Supabase if configured (flutter run --dart-define-from-file=config/supabase.json), else local.
