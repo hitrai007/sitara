@@ -7,6 +7,7 @@ import { buildDaily, type City } from "../daily.ts";
 import { buildReadings } from "../reading.ts";
 import { scoreDay } from "../rules.ts";
 import { SMALL_PREFIX, smallIdsOf } from "../smallthing.ts";
+import { wishBlock } from "../wish.ts";
 
 /** Mantras in "one small thing" are shown only to people whose current city is in India. */
 export const inIndia = (city: City) => city.tz === "Asia/Kolkata" || city.tz === "Asia/Calcutta";
@@ -64,7 +65,7 @@ export function makeNatal(birth: BirthInput) {
 // deno-lint-ignore no-explicit-any
 export function makeReading(
   natal: any, city: City, date: string, firstName: string, memory: DayMemory[] = [], prevReading: any = null,
-  person: { consent_at?: string | null } = {},
+  person: { consent_at?: string | null; wish_seen?: string[] | null } = {},
 ) {
   const sorted = [...memory].filter((m) => m.date < date).sort((a, b) => a.date.localeCompare(b.date));
   const recent = sorted.filter((m) => m.date >= addDays(date, -7));
@@ -79,6 +80,9 @@ export function makeReading(
     recent.map((m) => m.good_for).filter((x): x is string => !!x),
     recent.map((m) => m.lines_used.filter((l) => !l.startsWith(SMALL_PREFIX))), small,
   );
+  // The good wish (6 Dec 2026): Jupiter's hours today and the card's lines, written once with the
+  // reading. The app decides whether the card shows; names never reach the server.
+  reading.home.wish = wishBlock(natal.user_id ?? "", dailies[0], person.wish_seen ?? []);
   const brief = reading.brief;
   const mem: DayMemory = { date, good_for: brief.suits ?? null, lines_used: reading.lines_used };
   return { reading, brief, memory: mem };
@@ -102,6 +106,7 @@ export function factsOf(reading: any) {
   return {
     date: reading.date, tone: reading.tone, confidence: reading.confidence, hard: reading.hard,
     good_hour: wl.best ?? null, avoid: wl.avoid ?? null, parts, parts_summary: h.parts_summary ?? null, night,
+    wish: h.wish ?? null,
   };
 }
 

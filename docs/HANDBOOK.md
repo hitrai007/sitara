@@ -1416,7 +1416,8 @@ Firebase once the daily note ships. Nothing else.
 | iPhone invite matching | `invite_taps` (website repo) | In website PR #1 (13.3) |
 | Added people's days and shared hour | `person` function: an added person's real days and the shared hour from both real charts, stored nowhere (D100) | Built 5 Dec 2026; the app wiring is next (app thread) |
 | Payments | Receipt verification function, ownership table (D74) | Phase 2 |
-| Analytics | Fake-door taps, opt-in, D7 and D30 | Not wired. Opt-in rate will be countable from `push_devices` vs `profiles` |
+| Analytics | First-party usage events: `events` function (whitelist), `engine_events.props`, report views in schema `analytics`, `invites.taps` (`docs/analytics.md`) | Built 6 Dec 2026; needs 0009 run and `events` deployed |
+| Good wish | `home.wish` written into Today by the engine; `profiles.wish_seen` no-repeat memory (`docs/good-wish.md`) | Built 6 Dec 2026; needs 0009 and the engine redeploy |
 
 ### 11.2 SQL migrations and the order to run them
 
@@ -1433,7 +1434,8 @@ each once in the Supabase SQL Editor, in this order:
 | `supabase/0006_server_grants.sql` | sitara, engine-v1 | Grants for `service_role` (found missing in the smoke test) | Yes |
 | `supabase/0007_push.sql` | sitara, daily note branch | Push devices and the `sitara-notify` job | Not yet |
 | `supabase/0008_on_open.sql` | sitara, `claude/engine-on-open` | Write on open: `profiles.last_open_at` and `notes_on`, `engine_events`, `pending_readings`. Independent of 0007; run before deploying the 5 Dec functions | Not yet |
-| `supabase/0003_invite_taps.sql` | **sitara-web**, PR #1 | iPhone invite tap matching | Not yet |
+| `supabase/0003_invite_taps.sql` | **sitara-web**, PR #1 | iPhone invite tap matching | Yes (5 Dec 2026) |
+| `supabase/0009_analytics.sql` | sitara, `claude/project-thread-c7xj4i` | Analytics (new `engine_events` kinds + `props`, report views in schema `analytics`), `profiles.wish_seen` for the good wish, `invites.taps` + `invites.story` + `count_invite_tap` (and a `record_invite_tap` that counts), Storage bucket `invite-cards` for invite link previews. Run after 0008 and the website's 0003, before deploying `events` | Not yet |
 
 Note the website's `0003_invite_taps.sql` shares a number with the app's `0003_delete_account.sql`
 but lives in another repo; both go into the same database.
@@ -1449,7 +1451,7 @@ so the one `delete_my_account()` call keeps deleting everything, and turn row-le
 | `readings` | person and date | the reading JSON (reading contract v0), status `template` or `written`, writer record | The person reads; only the server writes |
 | `reading_memory` | person and date | good hour line and rotating lines shown that day, for the 7-day no-repeat rules | Server only |
 | `engine_runs` | nightly batch | batch id, counts, tokens (including cache), cost in US dollars | Server only (monitoring) |
-| `engine_events` | usage event | open, note tap, Tomorrow tab tap, edit or wait; days since the last open; wait in ms. To tune the batch windows | Server only |
+| `engine_events` | usage event | open, note tap, Tomorrow tab tap, edit or wait (server); since 6 Dec also the app's whitelisted events (`props` JSON: counts and choices, never names or typed text; `docs/analytics.md`) | Server only |
 | `pending_readings` | batch request | the template each batch request was built from, until `collect` checks the answer | Server only |
 | `alerts_sent` | problem and day | so each alert emails at most once a day | Server only |
 
@@ -1487,7 +1489,7 @@ most once per problem per day): `batch_failed`, `batch_slow` (over 6 hours), `fa
 Needs the Supabase CLI and a login, so it runs on Hitesh's Mac (through a Remote Control session when
 he says go): `sh engine/scripts/sync_supabase.sh` (copies `engine/src` into the functions), then
 `supabase functions deploy refresh --import-map supabase/functions/import_map.json --project-ref kjnpvzagetqrtottsiql`,
-and the same for `person` (JWT on, like refresh), and for `nightly` and `collect` with `--no-verify-jwt` (they check the cron secret instead).
+and the same for `person` and `events` (JWT on, like refresh), and for `nightly` and `collect` with `--no-verify-jwt` (they check the cron secret instead).
 Full first-time steps: `docs/ENGINE.md` section 11, step 5.
 
 

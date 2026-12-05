@@ -61,6 +61,15 @@ Rules (agreed with Hitesh after the Grok review, 1 Dec 2026):
   <Planet>". When `day` is true, show `small_thing_after_dark` instead once the city's clock passes
   `until` (sunset). Not present in `home_third` or in the `person` function's days. Readings written
   before 5 Dec 2026 still carry `remedies`: show the first one, or nothing.
+- **Good wish** (`home.wish`, 6 Dec 2026, `docs/good-wish.md`): null, or
+  `{hours: [{start, end}], thursday, story: {id, text}, persons: [{id, text}] (3), open: {id, text},
+  starters: [{id, text, tag}]}`. `hours` are today's Jupiter hours the card may suggest, in the city's
+  time. Person lines and some starters hold `{name}`, which the app fills with the chosen person's
+  first name on the phone (starters with `{name}` are left out when writing to "someone else"). Starter
+  `tag` is `any | day | afternoon | evening | night`: show only starters whose tag fits the clock
+  (day 6am to 5pm, afternoon 12 to 5pm, evening from 5pm, night from 8pm). Also copied into the facts
+  (`factsOf`). Not present in `home_third` or the `person` function's days. Readings written before
+  6 Dec 2026 have no `wish`: treat as null.
 - Each part also carries `band` (`strong | good | steady | careful | rough`), the score band behind
   its label. Apps use `band` for logic (hard parts, shared hours), never the `feel` text.
 - **"Still ..." (5 Dec 2026):** when two neighbouring parts would carry the same label, the second

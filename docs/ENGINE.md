@@ -224,12 +224,15 @@ engine/
     pair.ts           two people's day side by side: parts easy for both and the shared hour (reusable)
     content.ts        Sitara's "one small thing" bank and plain-English meanings (product copy)
     smallthing.ts     picks the day's small thing: 14-day no-repeat, mantra rules, daylight-only items
+    wishlines.ts      the good wish line bank: story, person, open and starter lines (product copy, docs/good-wish.md)
+    wish.ts           the good wish block: today's suggestable Jupiter hours and lines, no repeats per person
     reading.ts        template writer: DayBrief to the reading JSON the app shows. Sitara specific
   test/
     natal.test.ts     53-chart comparison with Swiss Ephemeris
     daily.test.ts     35-day comparison with Swiss-generated day files
     reading.test.ts   35 readings compared with the approved mock readings, field by field
     rules.test.ts     good hour lines: time-of-day tags and no repeat within 7 days
+    wish.test.ts      good wish: bank copy rules, Jupiter hours, Thursdays, no repeats, events whitelist
     writer.test.ts    AI writer without network: validator, retry and template fallback
     server.test.ts    step 5 helpers: local time slots, 7-day memory across stored days, batch ids and checks, added people and the shared hour
     pipeline.test.ts  end to end for a week: exact time, unknown time, polar night
@@ -613,6 +616,20 @@ guesses and are expected to change with real use.
     day without sunset (polar) and otherwise comes with `until` (sunset) and an `after_dark`
     alternative from the same planet, which the app shows after local sunset (as D81 does for
     day-only good hour lines).
+
+13. **The good wish block** (6 Dec 2026, `wish.ts`, full guide `docs/good-wish.md`). Each hour of the
+    day (hora) belongs to a planet; in Vedic tradition Jupiter's hour is the hour of blessings and
+    generosity. `jupiterHours(daily)` keeps today's Jupiter horas that start between 9:00 and 21:00
+    local and do not overlap Rahu kaal, Yamaganda or Gulika. If none, `home.wish` is null. Otherwise
+    `wishBlock(uid, daily, seen)` adds lines from the bank in `wishlines.ts`: one story line (Thursday
+    stories first on Thursdays, Jupiter's own weekday), three person lines, one open line (for the card
+    that names nobody) and up to 12 writing-sheet starters (6 for any time, 3 each for day, afternoon,
+    evening and night). Each bank is rotated by `pickIndex` per person and day, and ids the person was
+    shown recently go last: the last 16 story, 12 person, 8 open and 15 starter ids. "Shown" comes from
+    `profiles.wish_seen`, which the `events` function fills when the app reports `wish_shown` (only
+    lines a person really saw count, so a week without a card does not use up lines). The app, not
+    the engine, decides whether the card appears (at most weekly) and whose name goes in: names never
+    reach the server. Not present for someone else's day (`personDays`).
 
 **The template writer** (`engine/src/reading.ts`, `renderReading`) turns a DayBrief into the reading
 JSON with fixed sentences that follow the voice guide: headline, the line under it, the push

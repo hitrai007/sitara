@@ -192,6 +192,21 @@ Errors: `401` not signed in; `400 {error: "bad birth details" | "bad city" | "no
 Privacy line for the add-someone screen and the policy (5 Dec 2026): their details are "used to work
 out their day, never stored".
 
-## 6. Not built yet
+## 6. Usage events: `events` Edge Function (6 Dec 2026)
+
+`POST /functions/v1/events` with the session token. Body `{ "events": [{ "kind": "read_depth",
+"props": {"section": "why", "day": "today"}}, ...] }`, at most 50 per call. Answer `{ok: true, kept: n}`.
+Only kinds and fields on the whitelist in `engine/src/server/events.ts` are stored (table
+`engine_events`, column `props`); anything else is silently dropped, so a name or typed text can never
+be stored. `wish_shown` with `ids` also updates `profiles.wish_seen` (the good wish no-repeat memory).
+The full event list, why each exists and the report views are in `docs/analytics.md`. Errors: `401` not
+signed in; `500 {error}` (the app keeps the batch and retries later).
+
+Invites (6 Dec 2026): when inserting into `invites`, the app may also set `story` (`birth_time` when
+asking someone already added for their birth time, `new` otherwise). After the insert it uploads the
+invite card PNG (sender's first name and good hour only) to Storage bucket `invite-cards` as
+`<code>.png`; the website shows it as the link preview. Policy: only the invite's own creator can upload.
+
+## 7. Not built yet
 
 Push at the good hour (FCM), reading history beyond yesterday.
