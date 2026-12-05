@@ -1,0 +1,183 @@
+<title>Daily note explainer</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,400..600,0..100&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* Daily note explainer, 5 Dec 2026. Reuses the daily-note mockup styles.
+   VOICE: calm review sheet, same family as the consent and delete mocks Hitesh approved.
+   IDEA: the app's own paper and ink; phones cropped to the part that changes, notes beside them.
+   PICTURE: the flow as phones, left to right: the ask, the phone's prompt, the done line, the time sheet, the note itself.
+   COLOUR: review ground #EFEBE4; Sitara paper #F6F2EC, ink #1F1D2B, dusk violet #7B6FAE.
+   TYPE: Fraunces for display, Inter for text.
+   LAYOUT: numbered sections, phones in a wrapping row, decisions in boxes at the end; phones stack on a phone. */
+:root{color-scheme:light dark;
+  --bg:light-dark(#EFEBE4,#17161F);--fg:light-dark(#26232F,#ECE8F2);--fg-soft:light-dark(#5A5566,#A9A3B8);
+  --rule:light-dark(#D9D2C7,#34313F);--card:light-dark(#F8F5F0,#201E2A);--tag:light-dark(#E4DDF2,#2E2946);--tag-fg:light-dark(#4B3F86,#C9C0F0);
+  --paper:#F6F2EC;--paperDeep:#EDE7DE;--ink:#1F1D2B;--inkSoft:#4A4658;--muted:#8A8597;--dusk:#7B6FAE;
+  --display:"Fraunces",Georgia,serif;--body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.55 var(--body);overflow-x:clip;padding-block:40px 72px;padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto;display:flex;flex-direction:column;gap:60px}
+h1{font:500 clamp(30px,4vw,42px)/1.12 var(--display);font-variation-settings:"SOFT" 100;margin:0;text-wrap:balance}
+h2{font:500 26px/1.2 var(--display);font-variation-settings:"SOFT" 100;margin:0;text-wrap:balance}
+.lede{color:var(--fg-soft);margin:0;max-width:70ch}
+.hdr{display:flex;flex-direction:column;gap:12px;max-width:800px}
+.sh{display:flex;flex-direction:column;gap:6px;max-width:800px}
+.n{font-size:13px;color:var(--dusk);font-weight:600}
+.sh p{margin:0;color:var(--fg-soft)}
+section{display:flex;flex-direction:column;gap:22px}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:28px;align-items:start;justify-items:center}
+.col{display:flex;flex-direction:column;gap:12px;width:min(330px,100%)}
+.cap b{display:block;font-weight:600;font-size:14px}.cap span{color:var(--fg-soft);font-size:13px}
+.rec{font-size:11.5px;background:var(--tag);color:var(--tag-fg);padding:2px 9px;border-radius:99px;font-weight:600;margin-left:6px;white-space:nowrap}
+.phone{position:relative;width:100%;background:var(--paper);color:var(--ink);border-radius:32px;box-shadow:0 0 0 7px #1d1b24,0 0 0 8px #3a3744,0 24px 50px -24px rgba(20,16,40,.45);overflow:hidden}
+.sb{display:flex;justify-content:space-between;padding:12px 22px 0;font-size:12.5px;font-weight:600}
+.scr{padding:18px 22px 24px;display:flex;flex-direction:column}
+.word{font:600 19px var(--display)}
+.small{font-size:12.5px;color:var(--muted)}
+.hl{font:500 25px/1.18 var(--display);font-variation-settings:"SOFT" 60;margin:6px 0 8px}
+.under{color:var(--inkSoft);font-size:14px;margin:0 0 18px}
+.div{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;margin:6px 0 14px}
+.div::before,.div::after{content:"";flex:1;height:1px;background:#DDD5C9}
+.ask{background:var(--ink);color:var(--paper);border-radius:22px;padding:20px 20px 12px}
+.ask h4{font:500 21px/1.2 var(--display);font-variation-settings:"SOFT" 100;margin:0 0 6px}
+.ask p{margin:0 0 14px;font-size:13.5px;color:rgba(246,242,236,.72)}
+.ask .bts{display:flex;align-items:center;gap:8px}
+.pill{flex:1;text-align:center;background:var(--paper);color:var(--ink);border-radius:99px;padding:12px 0;font-weight:500;font-size:14.5px}
+.quiet{padding:12px 14px;font-size:14.5px;color:rgba(246,242,236,.72)}
+.dim{background:#6f6b67;padding:200px 22px 150px;display:flex;justify-content:center}
+.sys{background:#ECE6F0;color:#1D1B20;border-radius:28px;padding:24px 24px 14px;width:100%;font-family:Roboto,system-ui,sans-serif}
+.sys .ic{width:26px;height:26px;margin:0 auto 14px;display:block}
+.sys p{text-align:center;font-size:17px;margin:0 0 20px;line-height:1.35}
+.sys .opt{text-align:center;padding:12px 0;font-size:14.5px;font-weight:500;color:#4A4458;border-top:1px solid #d6cfdd}
+.snack{background:var(--ink);color:var(--paper);border-radius:12px;padding:12px 14px;font-size:13.5px;display:flex;justify-content:space-between;gap:10px;align-items:center;margin-top:18px}
+.snack u{text-decoration:none;color:#C9C0F0;font-weight:600}
+.sheetwrap{background:#77736e;padding-top:56px}
+.sheet{background:var(--paper);border-radius:26px 26px 0 0;padding:12px 22px 24px}
+.grab{width:40px;height:4px;border-radius:4px;background:#3a3744;margin:0 auto 16px}
+.sheet h4{font:500 24px/1.2 var(--display);font-variation-settings:"SOFT" 100;margin:0 0 8px}
+.sheet .b{color:var(--inkSoft);font-size:13.5px;margin:0 0 12px}
+.wheel{position:relative;margin:4px 0 16px;text-align:center;font:500 20px/44px var(--display);font-variant-numeric:tabular-nums}
+.wheel div{color:#B8B2C2}.wheel div.n1{color:#8F899B}
+.wheel div.on{color:var(--ink);font-size:30px;border-top:1px solid #DDD5C9;border-bottom:1px solid #DDD5C9}
+.btn{background:var(--ink);color:var(--paper);text-align:center;border-radius:99px;padding:14px 0;font-weight:500;font-size:15px}
+.keep{margin-top:8px;text-align:center;font-weight:500;font-size:14px;padding:10px 0;color:var(--inkSoft)}
+.set{display:flex;gap:14px;padding:13px 0;border-bottom:1px solid #E5DED3;align-items:flex-start}
+.set:last-child{border:0}
+.set svg{width:21px;height:21px;flex:none;stroke:var(--inkSoft);fill:none;stroke-width:1.6;margin-top:2px}
+.set b{display:block;font-weight:500;font-size:15.5px}.set small{display:block;color:var(--muted);font-size:12.5px;line-height:1.4}
+.set .go{margin-left:auto;color:var(--dusk);font-weight:600;font-size:13.5px;white-space:nowrap;align-self:center}
+.lab{font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:10px 0 0}
+.lock{background:linear-gradient(170deg,#3b3557,#1d1b2b 70%);color:#fff;padding:26px 14px 30px;min-height:330px}
+.lock .clock{text-align:center;font:300 58px/1 system-ui,sans-serif;margin:18px 0 4px}
+.lock .date{text-align:center;font-size:14px;opacity:.8;margin-bottom:26px}
+.nt{background:rgba(246,242,236,.94);color:#1F1D2B;border-radius:20px;padding:13px 14px;display:flex;gap:11px;margin-bottom:10px}
+.nt.ios{border-radius:22px;background:rgba(240,238,245,.82)}
+.nt .ap{width:34px;height:34px;flex:none;border-radius:9px;background:var(--paper);display:grid;place-items:center;box-shadow:inset 0 0 0 1px #e1d9cc}
+.nt .ap i{width:11px;height:11px;border-radius:50%;background:var(--ink);display:block}
+.nt .top{display:flex;justify-content:space-between;font-size:12px;color:#6b6676;margin-bottom:2px}
+.nt .top b{color:#1F1D2B;font-weight:600}
+.nt p{margin:0;font-size:14px;line-height:1.38}
+.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:12px;max-width:1180px}
+.st{background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:14px 16px;position:relative}
+.st b{display:block;font-size:14.5px;margin-bottom:4px}.st span{font-size:13.5px;color:var(--fg-soft)}
+.st code{font-size:12.5px;background:var(--tag);color:var(--tag-fg);padding:1px 6px;border-radius:6px;overflow-wrap:anywhere}
+.notes{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;font-size:14px;color:var(--fg-soft);max-width:800px}
+.notes li{padding-left:16px;position:relative}.notes li::before{content:"";position:absolute;left:2px;top:.62em;width:5px;height:5px;border-radius:50%;background:var(--dusk)}
+.notes b{color:var(--fg)}
+.boxes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:22px}
+.box{background:var(--card);border:1px solid var(--rule);border-radius:16px;padding:20px 22px}
+.box h3{font:500 19px/1.3 var(--display);margin:0 0 10px;font-variation-settings:"SOFT" 100}
+.box p{color:var(--fg-soft);font-size:14px;margin:0 0 8px}.box p:last-child{margin:0}.box b{color:var(--fg)}
+.ap .sm{font:600 19px/1 "Fraunces",Georgia,serif;color:var(--ink);margin-top:-2px}
+</style>
+<style>
+.prev{background:var(--paperDeep);border-radius:18px;padding:12px 13px;display:flex;gap:10px;margin:2px 0 14px}
+.prev .ap{width:30px;height:30px;flex:none;border-radius:8px;background:var(--paper);display:grid;place-items:center;box-shadow:inset 0 0 0 1px #e1d9cc}
+.prev .ap i{width:10px;height:10px;border-radius:50%;background:var(--ink);display:block}
+.prev .top{display:flex;justify-content:space-between;font-size:11.5px;color:#6b6676;margin-bottom:1px}
+.prev .top b{color:var(--ink);font-weight:600}
+.prev p{margin:0;font-size:13.5px;line-height:1.38;color:var(--ink)}
+.sub2{font-size:14px;font-weight:600;margin:6px 0 0}
+.was{text-decoration:line-through;color:var(--muted)}
+.ap .sm{font:600 19px/1 "Fraunces",Georgia,serif;color:var(--ink);margin-top:-2px}
+</style>
+<div class="wrap">
+  <header class="hdr">
+    <h1>Daily note: say what it is</h1>
+    <p class="lede">Hitesh's v0.9.4 review: the time sheet asks "When should your note come?" without ever saying what the note is. The fix is to show one. Every place the note appears leads with a sample of the real thing, in one plain sentence, then the time.</p>
+  </header>
+
+  <section>
+    <div class="sh"><span class="n">1</span><h2>The time sheet</h2>
+      <p>Opens from "Change" and from Settings. A sample note sits above the wheel, so people see exactly what will arrive. The title names the thing; the question moves down to the wheel.</p></div>
+    <div class="row">
+      <div class="col">
+        <div class="phone"><div class="sheetwrap"><div class="sheet"><div class="grab"></div>
+          <h4>Your daily note</h4>
+          <p class="b">Once a day, a short note with your good hour, so you know when the day is easiest. It looks like this:</p>
+          <div class="prev"><span class="ap"><b class="sm">ṡ</b></span><div><div class="top"><b>Sitara</b><span>7:00am</span></div><p>An ordinary day. 8:22am is a good hour for getting moving on something.</p></div></div>
+          <div class="sub2">When should it come?</div>
+          <div class="small">Dehradun time</div>
+          <div class="wheel"><div class="n1">6:45am</div><div class="on">7am</div><div class="n1">7:15am</div></div>
+          <div class="btn">Save</div>
+          <div class="keep">Pause daily notes</div>
+        </div></div></div>
+        <div class="cap"><b>Proposed</b> <span class="rec">Recommended</span><span>The sample uses today's real line when one is on the phone, or this fixed example if not. Only the city's first name is shown ("Dehradun", not "Dehradun, Uttarakhand, India"). The wheel shows three rows instead of five so the sheet fits.</span></div>
+      </div>
+      <div class="col">
+        <div class="phone"><div class="sheetwrap"><div class="sheet"><div class="grab"></div>
+          <h4>When should your note come?</h4>
+          <p class="b">Dehradun, Uttarakhand, India time. Your good hour can be any time of day, and the note always says when.</p>
+          <div class="wheel"><div>12:30am</div><div class="n1">12:45am</div><div class="on">1am</div><div class="n1">1:15am</div><div>1:30am</div></div>
+          <div class="btn">Save</div>
+          <div class="keep" style="opacity:.35">Pause daily notes (behind the nav bar)</div>
+        </div></div></div>
+        <div class="cap"><b>v0.9.4 today, for comparison</b><span>No explanation, a long city name, and "Pause daily notes" hidden under Android's navigation bar. That last one is a bug, fixed in this change either way.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sh"><span class="n">2</span><h2>The first ask and Settings</h2>
+      <p>The home card already says what it is, but in the abstract. A sample line makes it concrete. Settings says it in a few words.</p></div>
+    <div class="row">
+      <div class="col">
+        <div class="phone"><div class="sb"><span>11:42</span><span>●●●</span></div>
+          <div class="scr">
+            <div class="div">A small thing to try</div>
+            <div class="ask"><h4>Want your good hour each day?</h4>
+              <p>One short note a day, at a time you choose. Like this:</p>
+              <div class="prev" style="background:rgba(246,242,236,.1)"><span class="ap"><b class="sm">ṡ</b></span><div><div class="top" style="color:rgba(246,242,236,.6)"><b style="color:var(--paper)">Sitara</b><span>7:00am</span></div><p style="color:var(--paper)">An ordinary day. 8:22am is a good hour for getting moving on something.</p></div></div>
+              <div class="bts"><span class="pill">Yes, please</span><span class="quiet">Not now</span></div></div>
+          </div></div>
+        <div class="cap"><b>Home card</b><span>Was "One short note a day with your good hour. You choose when it comes." Now the sample does the explaining.</span></div>
+      </div>
+      <div class="col">
+        <div class="phone"><div class="sb"><span>11:43</span><span>●●●</span></div>
+          <div class="scr">
+            <div class="word">Settings</div>
+            <div class="lab">Your day</div>
+            <div class="set"><svg viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg><div><b>Daily note</b><small>Your good hour, each day at 7am</small></div></div>
+            <div class="set"><svg viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg><div><b>Daily note</b><small>Off. Your good hour, once a day</small></div></div>
+            <div class="set"><svg viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg><div><b>Daily note</b><small>Paused. Your good hour, once a day</small></div></div>
+          </div></div>
+        <div class="cap"><b>Settings row: on, off, paused</b><span>Was "7am, Pune time" / "Off" / "Paused". Each state now says what the note is. "Off in your phone's settings" with "Turn on" stays as it is.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sh"><span class="n">3</span><h2>Copy, in one place</h2></div>
+    <ul class="notes">
+      <li><b>Sheet title:</b> "Your daily note"</li>
+      <li><b>Sheet line:</b> "Once a day, a short note with your good hour, so you know when the day is easiest. It looks like this:"</li>
+      <li><b>Sample:</b> today's real note line if the phone has one, else "An ordinary day. 8:22am is a good hour for getting moving on something."</li>
+      <li><b>Above the wheel:</b> "When should it come?", then "Dehradun time"</li>
+      <li><b>Home card line:</b> "One short note a day, at a time you choose. Like this:"</li>
+      <li><b>Settings:</b> "Your good hour, each day at 7am" / "Off. Your good hour, once a day" / "Paused. Your good hour, once a day"</li>
+    </ul>
+  </section>
+</div>

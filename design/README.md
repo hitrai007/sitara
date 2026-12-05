@@ -51,6 +51,7 @@ Each was approved by Hitesh before it was built; the handbook (section 4.5) says
 | `home-declutter.html` | The v0.8.0 home: Yesterday, Today, Tomorrow pill, Ask Sitara, check-in, "Add someone close" |
 | `data-consent-and-delete.html` | The v0.9.0 consent line and Delete my data |
 | `daily-note.html` | The daily note: ask card, time sheet, Settings states, the notification (D88) |
+| `daily-note-explainer.html` | The daily note explained: "Your daily note" sheet with a sample note, home card sample, Settings lines (approved 5 Dec 2026, built for the build after v0.9.4). The note icon is the S with bindu |
 | `paid-flows.html` | Phase 2 paid one-offs, "Planning something big?" and "How you two really are together" |
 
 Re-render a PNG after editing a mockup: open it in Chromium at 1280 px wide and take a full-page

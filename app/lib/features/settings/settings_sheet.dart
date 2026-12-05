@@ -138,16 +138,14 @@ class _DailyNoteRowState extends State<_DailyNoteRow> {
   }
 
   Widget _row(BuildContext context, Push? push) {
-    final p = ProfileScope.read(context);
     final m = LocalStore.instance.dailyNoteMinutes;
     final time = noteTimeLabel(m);
-    final city = p.currentPlace?.name;
     final state = push?.state;
     final subtitle = switch (state) {
       null => 'A short note about your day, each day at $time. Tap to change the time.',
-      NoteState.off => 'Off',
-      NoteState.on => city == null ? time : '$time, $city time',
-      NoteState.paused => 'Paused',
+      NoteState.off => 'Off. Your good hour, once a day',
+      NoteState.on => 'Your good hour, each day at $time',
+      NoteState.paused => 'Paused. Your good hour, once a day',
       NoteState.blocked => "Off in your phone's settings",
     };
     return ListTile(
