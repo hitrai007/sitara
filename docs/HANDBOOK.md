@@ -1,72 +1,251 @@
 # Sitara developer handbook
 
-Everything a new developer needs to work on Sitara without asking anyone. Keep it current: **every
-commit that changes behaviour, copy rules, data shapes or setup updates this file in the same commit.**
+Everything a new developer, product lead or CEO needs to understand, run and change Sitara without
+asking anyone. It explains what was built, how, and **why**. Keep it current: **every commit that
+changes behaviour, copy rules, data shapes or setup updates this file in the same commit** (project
+rule, Hitesh, 4 Dec 2026).
 
-Last updated: 2 Dec 2026, app version 0.6.0 (tag `v0.6.0`).
+Last updated: 5 Dec 2026 (IST), when everything was merged to main. App version 0.9.1 (tag `v0.9.1`, version code 11). Covers
+everything built or decided up to decision D90 in the decisions log.
+
+Companion documents (read them when you work in that area; this handbook summarises each):
+
+| Document | What it covers |
+| --- | --- |
+| `docs/ENGINE.md` | The calculation engine, rules, AI writer and server, with the astrology explained from zero |
+| `docs/server-api.md` | Exactly how the app talks to the server |
+| `docs/daily-note.md` (daily note branch, see 12) | Push notifications end to end, with the Firebase setup steps |
+| `docs/voice-guide.md` | How every sentence in the product is written |
+| `docs/chart-contract-v1.md`, `docs/reading-contract-v0.md` | The only data shapes the app reads |
+| `store/play/README.md`, `store/appstore/README.md` | Every store listing field and why it says what it says |
+| `design/README.md` | Index of every logo file, brand asset, mockup and screenshot |
 
 ---
 
 ## Contents
 
+0. [Start here: Sitara in five minutes](#0-start-here-sitara-in-five-minutes)
 1. [What Sitara is](#1-what-sitara-is)
 2. [Sources of truth and how decisions are made](#2-sources-of-truth-and-how-decisions-are-made)
 3. [Content philosophy and voice](#3-content-philosophy-and-voice)
-4. [Design system](#4-design-system)
-5. [Repository layout](#5-repository-layout)
+4. [Design system, brand and mockups](#4-design-system-brand-and-mockups)
+5. [Repository layout and branches](#5-repository-layout-and-branches)
 6. [Setup, build, run, test, release](#6-setup-build-run-test-release)
 7. [App architecture](#7-app-architecture)
 8. [Screens, one by one](#8-screens-one-by-one)
 9. [Data contracts](#9-data-contracts)
-10. [The reading engine (mock today, real later)](#10-the-reading-engine-mock-today-real-later)
-11. [Backend and APIs (planned)](#11-backend-and-apis-planned)
-12. [Code reference: every file and public symbol](#12-code-reference-every-file-and-public-symbol)
-13. [Conventions and hard rules](#13-conventions-and-hard-rules)
-14. [Known gaps, debt and open questions](#14-known-gaps-debt-and-open-questions)
-15. [History](#15-history)
+10. [The reading engine](#10-the-reading-engine)
+11. [Backend: Supabase, server functions, secrets](#11-backend-supabase-server-functions-secrets)
+12. [The daily note (push notifications)](#12-the-daily-note-push-notifications)
+13. [iPhone (iOS) and smart links](#13-iphone-ios-and-smart-links)
+14. [Stores, testing, privacy and the road to 1.0.0](#14-stores-testing-privacy-and-the-road-to-100)
+15. [The website, sitara.today](#15-the-website-sitaratoday)
+16. [Code reference: every file and public symbol](#16-code-reference-every-file-and-public-symbol)
+17. [Conventions and hard rules](#17-conventions-and-hard-rules)
+18. [Known gaps, open questions and who owes what](#18-known-gaps-open-questions-and-who-owes-what)
+19. [History](#19-history)
+20. [Glossary](#20-glossary)
 
 ---
 
+## 0. Start here: Sitara in five minutes
+
+**The product.** Sitara ("star" in Hindi) is a mobile app that answers one question every day: *How
+is your day?* From a person's birth date, time and place, it says how today is likely to feel and,
+most usefully, **the good hour**: the stretch of the day, to the minute, that suits them best, plus
+what it suits ("good for talking things through"). Underneath is Vedic astrology (a centuries-old
+Indian system that uses the Moon heavily); on top, every word is plain, calm English that makes sense
+in Mumbai, London or Texas. Positioning: premium, soothing, never scary.
+
+**The habit.** One short notification a day at a time the person picks (the "daily note", 7am by
+default), then a home screen with today's reading. People can also look at yesterday and tomorrow,
+add someone close and see the hour they share, and ask questions (an "early access" door for now).
+
+**Where things stand on 5 Dec 2026:**
+
+| Area | State |
+| --- | --- |
+| Android app | v0.9.1 on main and tagged: real readings from our own engine, written by an AI writer, stored in each person's private account. In Google Play **closed testing**: 12 testers opted in on 5 Dec 2026, so the 14-day clock runs to about 19 Dec, when production unlocks. |
+| iPhone app | Built from the same code. 0.8.0 (build 9) on **TestFlight**. Ships alongside Android and may release first (D70). |
+| Engine (server) | Live on Supabase since 4 Dec 2026: computes charts, writes every reading the evening before with Claude Sonnet 5.5, emails alerts if writing fails. |
+| Daily note (push) | Built on a branch, waiting on Hitesh's Firebase setup and an Apple push key. |
+| Four reading fixes (D84 to D87) | Built and live (server functions v3 deployed 5 Dec 2026, app v0.9.1) (10.4). |
+| Website | https://sitara.today is live: privacy policy, /delete page, and smart install and invite links (merged 5 Dec 2026). |
+| Markets | Every country except China mainland, **EU included from day 1** (Hitesh, 5 Dec 2026), on both stores (14.3). |
+| Money | Free for launch. Two one-off purchases are designed and priced for Phase 2 (D63 to D79). |
+
+**Who.** Built solo by Hitesh Rai Rajwania (founder; legal name used on the stores) with AI coding
+tools, working in parallel "threads" (one per area). Hitesh and Claude are the testers; Richa's iPhone
+is the iPhone test device. Hitesh decides; nothing is a rule until it is in the decisions log as a
+D-number.
+
+**Accounts and services** (all owned by the project Google account `sitaratoday@gmail.com`):
+
+| Service | What for | Notes |
+| --- | --- | --- |
+| GitHub `hitrai007/sitara` | App, engine, server SQL, docs, store copy | Private. `hitrai007/sitara-web` holds the website |
+| Supabase project `kjnpvzagetqrtottsiql` (Mumbai) | Anonymous accounts, database, server functions, scheduled jobs | Free tier while building, Pro ($25 a month) at launch |
+| Anthropic Console | API key for the AI writer (Claude Sonnet 5.5) | Production key lives only in Supabase secrets |
+| Resend | Alert emails to hello@sitara.today | Free tier |
+| Google Play Console | Android app `today.sitara.app`, developer name "Sitara Today" | Personal account, $25 paid |
+| Apple Developer (Individual) | iPhone app, Team ID `U74B27F6Y8` | $99 a year paid |
+| Firebase | Push notifications (FCM, and APNs for iPhone) | **Not created yet** (Hitesh, see 12) |
+| Cloudflare | DNS for sitara.today, website hosting (Pages), email forwarding | Domain registered at GoDaddy |
+| Meta | Future ads | Not used yet |
+
+Email: hello@, privacy@ and grievance@sitara.today forward to the project Gmail.
+
+**Read next:** section 1 for the product, 3 for the voice (it decides most arguments), 10 for how a
+reading is made, 14 for how the app reaches users, 18 for what is still open.
+
 ## 1. What Sitara is
 
-**Sitara: How is your day?** An Android-first Flutter app that tells a person how their day will
-go, from their name, date, time and place of birth.
+**Sitara: How is your day?** A Flutter app for Android and iPhone that tells a person how their day
+will go, from their name, date, time and place of birth. The name was chosen on 30 Nov 2026 (D46)
+after "Tara" turned out to clash with a registered astrology trademark in the US and UK; "How is your
+day?" is the tagline and the ad hook.
 
 - **Engine:** Vedic astrology (sidereal zodiac, Lahiri ayanamsa, whole-sign houses, Vimshottari
-  dasha). The user never needs to know any of that.
-- **Surface:** plain, warm, universal English. Readable in Mumbai, London or Texas.
-- **Audience:** global, premium only (D44, D45). First phase: 100 to 500 users to see how regions
-  respond. Proposed first markets: India metros and UK, then US (P19, not decided).
-- **Business:** MVP is free (D1). Later: event-driven, high-intent purchases such as finding a good
-  day for a big step, compatibility, specific questions (D2). For now these are "coming soon" cards
-  that measure interest (D3).
+  dasha; all defined in 20). The user never needs to know any of that. We compute everything
+  ourselves on a free astronomy library (D61), no paid astrology API.
+- **Surface:** plain, warm, universal English. Readable in Mumbai, London or Texas (D27). Astrology
+  words appear only as tappable explainers and in "Why this reading?".
+- **Audience:** global, premium only, adults 18 and over (D44, D45). First phase: 100 to 500 users
+  to see how regions respond. Proposed first markets: India metros, UK, then US (P19, not decided).
+  Hitesh expects most early users to be on iPhone, which is one reason iOS ships in parallel (D70).
+- **Business:** free at launch (D1). Phase 2, after the first release (D79): two one-off purchases,
+  "Planning something big?" (find the best day for a move, launch, signing; ₹499 / $7.99 / £6.99)
+  and "How you two really are together" (a deeper read on a pair; ₹299 / $4.99 / £4.99). The daily
+  reading, yesterday, tomorrow, one added person and the shared hour stay free forever (D63). A
+  subscription ("Sitara Plus") comes only once repeat buyers exist (D66). Payments will be built
+  in-house, no RevenueCat (D74). Designs: 14.5.
 - **Success bar** set before launch (D5): notification opt-in above 60%, D7 retention above 25%,
-  D30 above 10%.
-- **Built by** Hitesh (founder) with AI coding tools. iOS only after retention is proven (D4).
+  D30 above 10%. "D7 retention" means the share of people who open the app again 7 days after
+  installing.
+- **Governing principles** (bind every decision): **G1** value before friction: add a step, prompt,
+  login or data ask only where it creates real value for the user and for Sitara; no dark patterns,
+  never force anything. **G2** login only when it is worth it to both sides.
+- **Built by** Hitesh (founder) with AI coding tools.
 
-When people open it: a 7am push is the habit (D30), but people also open it on a bad day, before a
-decision, or out of curiosity, at any hour. Do not anchor copy or behaviour to mornings.
+When people open it: the daily note is the habit (D30, D88), but people also open it on a bad day,
+before a decision, or out of curiosity, at any hour. **Sitara is not a morning app.** Do not anchor
+copy or behaviour to mornings; the note's time is the person's choice.
+
+**Where the name, look and voice came from, in one line each:** the name from a trademark check
+(D46); the Bindu logo, a serif "s" with a lavender dot, from four explored concepts (D55, 4.4); the
+voice from Hitesh's years at Astrotalk, where hope kept people and blame drove them away (3).
 
 ## 2. Sources of truth and how decisions are made
 
+**Documents** (the claude.ai links are private to Hitesh's account; ask him to share any you cannot
+open). Mockup pages also have a copy in `design/mockups/` with a rendered PNG, so the repo alone is
+enough to see them.
+
 | Source | What it holds | Where |
 | --- | --- | --- |
-| **Product decisions log** | Every product decision. D-numbers are decided (rules). P-numbers are proposals (not rules). Parked items: do not build, do not design out. | https://claude.ai/artifact/2RwUaSZw56HJjbosanY6w1 |
-| Daily rules layer design | How a day is scored: inputs, bands, windows, anti-repetition, LLM prompt contract. Draft, weights are guesses. | https://claude.ai/artifact/25hMkicS8kTQK6EwXt8UTb |
-| Astrology API pick | Vendor comparison, cost model, accuracy kit, **chart contract v1** | https://claude.ai/artifact/NP4z3RMELBbnKvWkL3LMA8 |
-| `docs/PRD.md` | Short snapshot of the log | repo |
-| `docs/CHANGELOG.md` | What changed in each version | repo |
-| `docs/voice-guide.md` | The voice and the LLM system prompt rules | repo |
+| **Product decisions log** | Every product decision. D-numbers are decided (rules). P-numbers are proposals (not rules). Parked items: do not build, do not design out. Has a change history at the bottom | https://claude.ai/artifact/2RwUaSZw56HJjbosanY6w1 |
+| `docs/PRD.md` | Short snapshot of the log. If it disagrees with the log, the log wins | repo |
+| `docs/CHANGELOG.md` | What changed in each app version, in user terms | repo |
+| `docs/voice-guide.md` | The voice and the writer's prompt rules | repo |
 | `docs/chart-contract-v1.md`, `docs/reading-contract-v0.md` | The only data shapes the app reads | repo |
+| `docs/ENGINE.md`, `docs/server-api.md` | Engine and server (branch `engine-v1`) | repo |
 | `CLAUDE.md` | Rules for AI agents working in the repo | repo |
+| Daily rules layer design (30 Nov) | First design of how a day is scored. Superseded in detail by the built rules (`docs/ENGINE.md` 11), still useful for the reasoning | https://claude.ai/artifact/25hMkicS8kTQK6EwXt8UTb |
+| Astrology API pick (30 Nov) | Vendor comparison and the accuracy kit. Its conclusion was overturned by D61 (own engine); chart contract v1 came from here | https://claude.ai/artifact/NP4z3RMELBbnKvWkL3LMA8 |
+| Daily engine plan (2 Dec) | Why and how we built our own engine | https://claude.ai/artifact/HaC6XWy2AeoHgM3zSozwsy |
+| Engine step 5: server plan (4 Dec) | Storage options compared; why D83 stores charts on the server | https://claude.ai/artifact/X5YkGZkjfHSt8nZnH7LMyG |
+| Good hour lines (4 Dec) | The "what the hour suits" lines Hitesh reviewed (D81) | https://claude.ai/artifact/RQGvkAg5g3q5JQWQtV5hxu |
+| Reading template lines, round 2 (4 Dec) | Template copy after Grok's review | https://claude.ai/artifact/ETvgDv7FnzeN76uMRuNZ2w |
+| Writer blind tests (4 Dec) | Haiku vs Sonnet, judged blind (D82). Results also in the project files `engine/blindtest/RESULTS.md` | https://claude.ai/artifact/NRw7EnCNh5eNHtuieDxxm8 , https://claude.ai/artifact/Fs3CNUDnY6bcj27KSRhUBN |
+| Jagannatha Hora 8-chart check | Planned cross-check against desktop astrology software; skipped (no Windows PC), engine checked against Swiss Ephemeris instead | https://claude.ai/artifact/8W3P5zkSHmyiq7mttjyT3Y |
+| Sitara on iPhone: launch plan (3 Dec) | iOS plan, App Store risks (4.3(b)), first-party invite matching | https://claude.ai/artifact/HBVtnmxZAAyBKMoLR9hLpd |
+| Pricing and payments plan v1 (3 Dec) | Monetisation reasoning, costs, in-house payments | https://claude.ai/artifact/9EyAWqmNQRrieh7ftdV4mT |
+| sitara.today website plan (1 Dec) | Website structure and SEO plan | https://claude.ai/artifact/PUNe1HacVZajeo9VRN1EE1 |
+| Friend angle on sitara.today (3 Dec) | Proposed website section for the friend loop (queued, not built) | https://claude.ai/artifact/GEnBYoR2dp5Pqya8TDUvxo |
+| Mockups (all approved unless noted) | Reading redesign, home declutter, storage consent, daily note, note tones, paid flows, logo concepts, Bindu refinements | 4.5 (links and images) |
 
 **Rules of the road**
 
 - Only Hitesh moves a decision into Decided. If you disagree with a D-number, raise it; do not code
-  around it.
+  around it. When referring to a decision by number, always add a few words saying what it is.
 - When a decision changes: update the decisions log first, then `docs/PRD.md`, then this handbook.
-- Discuss before changing copy, design or flows. Hitesh reviews on a real phone and gives a go.
-- Ask Hitesh before pushing to GitHub and before anything destructive.
+- Discuss before changing copy, design or flows. Make a mockup for UI changes first; Hitesh reviews
+  on a real phone and gives a go. No code changes without his final go.
+- Ask Hitesh before pushing to GitHub, merging, and before anything destructive. Work on the
+  Mac runs through a Remote Control session and needs his exact words (for example "push").
+- Hitesh often gets a second opinion from Grok (xAI's model). When a Grok review comes back, reconcile
+  it point by point rather than adopting it wholesale.
+
+### 2.1 Every decision so far, one line each (as of D90, 4 Dec 2026)
+
+This is an index so a newcomer knows what exists. The log has the reasoning and alternatives; when the
+two differ, the log wins.
+
+**Principles:** G1 value before friction, no dark patterns. G2 login only when worth it to both sides.
+
+**Scope and business (30 Nov):** D1 MVP is the free daily reading. D2 monetise later through
+event-driven, high-intent purchases. D3 fake-door buttons to measure interest, no price shown (two of
+them became real purchases, D64 and D65). D4 Android first (changed by D70: iOS in parallel, may
+release first). D5 success thresholds (opt-in 60%, D7 25%, D30 10%).
+
+**Calculations and data (30 Nov):** D6 start with an API (superseded by D61). D7 Swiss Ephemeris
+licence rule (moot after D61). D8 validate accuracy against a trusted reference. D9 support unknown
+birth times. D10 correct historical time zones. D11 bundled GeoNames city list plus IANA time zones.
+D12 birth data is personal data under India's DPDP Act (changed by D83). D13 store remedy history
+from day one.
+
+**Experience (30 Nov):** D14 soft, minimal, type-led design. D15 ads to Play listing to download.
+D16 no login at first open. D17 one question per onboarding screen. D18 simple, positive language.
+D19 notification copy must be specific. D20 voice plus time windows fight repetition. D21 honest
+but gentle framing, no scary words. D22 headline plus deeper reading below. D23 "Why this" and "What
+can you do" at the bottom. D24 "Why this" explains the logic simply. D25 easy, free remedies only, no
+gemstones. D26 remedies may repeat and are referred back to. D27 global audience, always label signs.
+D28 show the Western Sun sign next to the Vedic Moon sign. D29 a reveal screen while the first
+reading loads.
+
+**Accepted proposals (30 Nov):** D30 notification ask after the first reading, 7am default. D31 "I
+don't know" birth time path. D32 sound off by default. D33 no "dosha" in "Why this". D34 "Why this"
+comes from the real scoring. D35 scroll, no "read more". D36 remedy variation comes from the engine.
+D37 remedy bank per planet. D38 first reading is clearly personal. D39 plain "Why this", dreamy
+remedies. D40 remedy-plan fake door. D41 small reveals between onboarding screens. D42 hand-written
+trait lines, 4 to 6 second reveal. D43 "closer to morning or night?" for ambiguous Moon signs.
+
+**Audience and name:** D44 global launch, 100 to 500 users first. D45 premium only. D46 the name
+Sitara.
+
+**1 Dec:** D47 invisible anonymous account, consent as one quiet line. D48 tappable planet
+explainers plus pages on sitara.today. D49 "This day is for" sheet with other people. D50 "Get
+Sitara" link once per added person. D51 Google sign-in only in Settings and after a second person.
+D52 intro subheading. D53 no time-of-day greeting. D54 reading changes before, during and after the
+good hour.
+
+**2 Dec:** D55 Bindu logo on a paper tile. D56 intro leads with "How is your day?". D57 Edit per
+person. D58 someone else's reading uses their name. D59 daily reading redesign. D60 motion theme
+(slow drift where there is no reading, stillness on readings). D61 own engine, no astrology API.
+
+**3 Dec:** D62 friend loop as a launch feature, in the app only. D63 free forever list. D64
+"Planning something big?". D65 "How you two really are together". D66 Sitara Plus later. D67 home
+declutter. D68 Yesterday and Tomorrow viewable. D69 Ask Sitara early-access door. D70 iOS in
+parallel. D71 intro dots gather into the Bindu. D72 "The day" label. D73 "Add someone close". D74
+payments in-house. D75 one free date change per plan. D76 pair read details. D77 paid flows mockup
+approved. D78 prices. D79 paid integration in Phase 2.
+
+**4 Dec:** D80 slower days about 1 in 7. D81 99 good-hour lines, no repeat within 7 days, quieter
+Night part. D82 writer model Claude Sonnet 5.5. D83 birth details and charts stored on the server
+in each person's own row. D84 the engine writes yesterday on a new user's first day. D85 day-part
+labels match what is inside each part. D86 one "Even all day" line when all parts match. D87
+stuck-stretch copy "Better to hold fresh starts and big decisions until after." D88 daily note via
+FCM and APNs with a time picker. D89 custom "bowl" notification tone, no vibration. D90 reveal keeps
+both the Western Sun and the Vedic Moon chips.
+
+**Still proposals, not rules:** P14 a hero font with Devanagari if Hindi comes; P18 geo-split ad
+sets; P19 markets India metros plus UK first; P20 target high-end Android; P21 store title (done)
+and early trademark filing; P24 historical time zone overrides (built in the engine anyway); P25
+match reference conventions; P27 "It's the sky, not you, and it passes" (followed everywhere, still
+formally proposed).
+
+**Parked (do not build, do not design out):** social sharing of remedies; "Ask about" taps on the
+reading; "Anything on tomorrow?" evening question; the trust mirror (5.4 of the declutter mockup).
 
 ## 3. Content philosophy and voice
 
@@ -89,31 +268,52 @@ and for someone who listens without judging.
 - **Headline:** how the day will feel, plus the exact best hour from the engine (never rounded). A
   forecast, never an order.
 - **Line under it:** what to make of it. Points the hour at something only when the engine says
-  what it suits ("That hour suits emails, calls and paperwork"). Never opens with an order. The old
-  "If nothing needs it, that's fine too" tail was dropped as filler (round 2 lines, 4 Dec 2026).
-- **Push (7am):** same hour, written the same way. The day's shape, then the hour and what it suits
-  if there is a use. At most 90 characters, never opens with an order.
-- Stock phrases rotate (4 or 5 variants each, none repeated within 7 days) and anything unplanned
-  keeps one "if" ("an unplanned meetup, if one comes up"). Full list and reasons:
-  https://claude.ai/artifact/ETvgDv7FnzeN76uMRuNZ2w ; how it is built: docs/ENGINE.md section 11.
+  what it suits. On ordinary days it gives permission ("If nothing needs it, that's fine too").
+- **Daily note (push):** same hour, written the same way. Leads with a real use of the hour, or else
+  the forecast. If the note arrives during or after the good hour, it uses the reading's "during" or
+  "after" line instead, so it never points at a time already gone (12.3).
 - At most two times on the main screen: the best hour, and a window to leave empty when real.
+- **Say what an hour suits, never what will happen.** "A good hour for talking things through", not
+  "a conversation will go well". Anything unplanned carries an "if" ("If guests come by, ..."). Every
+  section agrees with the headline.
+- **Lead with the good hour** in every surface that sells the app (store listings, website, ads),
+  then the shared hour with someone close. Astrology jargon stays out of anything visible up front.
 
-**Never:** orders in the headline, the line under it or the push; "kinder hour", "a better hour"
-and other filler; streak words ("another slower one"); invented life details ("the call you've been putting off");
+**Wording fixed by decisions** (use these exact words):
+
+| Thing | Words | Decision |
+| --- | --- | --- |
+| The best stretch of the day | "good hour" everywhere (app, engine, notes, friend loop). Never "easy hour" or "kinder hour" | v0.8.0, 4 Dec |
+| The line under the headline, as a Why tag | "The day" | D72 |
+| Add a person | "Add someone close" / "Partner, family or a friend" | D73 |
+| A rough stretch inside a part of the day | Card copy: "Better to hold fresh starts and big decisions until after." (replaced "No fresh starts. No big decisions.", which read as a ban on the whole day) | D87 |
+| A part holding that stretch, otherwise even | "A slow patch" | D85 |
+| All three parts the same feel | One line, "Even all day", instead of three repeats | D86 |
+| A Night part | Shown only when the Moon changes sign overnight, worded "A turning point" | D81 |
+| Ask Sitara pill | "Early access", not "Beta" (beta suggests broken; early access suggests you got in first) | D69 |
+
+**Never:** orders in the headline; invented life details ("the call you've been putting off");
 personality words (sharp, confident, lucky); predicting other people; talking to a type ("Scorpio
 Moons"); astrology terms on the main screen (signs other than in onboarding and Why this, houses,
 star names, planets, periods); medical, legal or money instructions; em dashes; scary words (death,
 accident, loss, altercation); guilt, streaks or score-keeping about yesterday.
 
 **Signs:** always labelled "Sun sign" or "Moon sign" (D27, D28). Vedic readings lead with the Moon
-sign. The Sun sign is shown because people recognise it.
+sign. The Sun sign shown is the **Western (tropical)** one, from the date of birth alone, on purpose:
+it is the sign people already know, and seeing it confirmed is a trust signal that the app knows
+something about them (D90, 4 Dec 2026). The Vedic (sidereal) Sun usually falls one sign earlier
+(for example Pisces in Western terms, Aquarius in Vedic terms for 7 March); we never show the Vedic
+Sun, and nothing in a reading depends on the Western sign. An engine review suggested dropping or
+relabelling the chip because a Vedic-literate user may find the mix odd; Hitesh chose to keep it.
 
 **Remedies** ("What can you do"): easy and free only (mantra, water, colour, small habit), gentle and
 story-like voice (D25, D39). Variation comes from the engine with a reason, never from the AI (D36,
 D37). Repeats are fine if the engine says so, and are referred to by pattern (D26). This section is
 pinned for Hitesh's in-depth review; do not redesign without him.
 
-## 4. Design system
+## 4. Design system, brand and mockups
+
+### 4.1 Principles, colour and type
 
 **Philosophy (D14):** polished, soft, minimal colour, fluid motion. Type is the hero. Nothing
 decorative. Premium means space and restraint, not cards and ornaments.
@@ -143,7 +343,9 @@ decorative. Premium means space and restraint, not cards and ornaments.
   assets and set `GoogleFonts.config.allowRuntimeFetching = false`. If Hindi comes, pick a hero face
   with Devanagari (P14).
 
-**Motion theme** (approved 2 Dec 2026): slow motion where there is no reading, stillness where
+### 4.2 Motion
+
+**Motion theme** (approved 2 Dec 2026, D60, D71): slow motion where there is no reading, stillness where
 there is. `Starfield` dots drift a few pixels per second on independent slow paths (45 to 110 second
 periods since v0.6.0, about 40% quicker than v0.5.0), as if through a thick liquid, on
 onboarding. **The intro** (next build, approved by Hitesh 3 Dec 2026, after Richa read the old drift
@@ -160,8 +362,9 @@ Hitesh's phone they drifted over the headline, which breaks D60); the reading it
 **Transitions** (`SitaraMotion`): `quick` 280ms, `calm` 520ms, `slow` 900ms, curve `easeOutCubic`.
 Every route change uses `calmRoute()` (crossfade with 2% rise). Text enters with `FadeRise`
 (staggered fade and small rise). Haptics: light impact on primary buttons, selection clicks on
-pickers and chips, medium impact on reveals. Sound is off by default with a toggle (D32); no audio is
-wired yet.
+pickers and chips, medium impact on reveals.
+
+### 4.3 Logo in the app, layout, sound
 
 **Logo and wordmark** (chosen 2 Dec 2026): **Bindu on paper**, a serif "s" in ink with a lavender
 dot above it on a cream tile. Sources, usage table and the explored concepts are in `design/`
@@ -171,48 +374,179 @@ image (`assets/brand/wordmark.png`) small at the top of the intro and faded in t
 brand never appears as a big title, so nothing reads like the user's name.
 
 **Layout:** 28px side padding. Generous vertical space; uneven spacing is deliberate (big gap after
-the headline block, tighter inside pairs). Avoid stacks of rounded cards on home.
+the headline block, tighter inside pairs). Avoid stacks of rounded cards on home. Every screen must
+survive small phones and large system text: the Sun and Moon sign screens keep the button fixed
+and scroll only the sign (v0.9.0, after the text ran about 30 points off an iPhone 17 screen).
 
-## 5. Repository layout
+**Sound** (D32, D89): no sound inside the app by default (a subtle toggle exists in Settings, no
+audio wired). The daily note is different: it plays Sitara's own ~1 second "bowl" tone with no
+vibration, because a silent note mostly goes unseen and the phone's default ping is jarring (12).
+
+### 4.4 Brand kit (`design/brand/`)
+
+Made 3 Dec 2026 from the decided logo files, so every platform shows the same mark. Full table of
+files and where each goes: `design/brand/README.md`. Preview of everything:
+
+![Brand kit contact sheet](../design/brand/contact-sheet.png)
+
+| Token | Hex | Note |
+| --- | --- | --- |
+| Paper | `#F6F2EC` | Background of the app, icons and covers |
+| Ink | `#1F1B2E` (logo), `#1F1D2B` (app text) | The two inks differ very slightly; both are fine |
+| Lavender | `#6F5FA8` | The Bindu dot and the i-dot in the wordmark |
+| Dusk | `#7B6FAE` | The app's accent, only on exact times of day |
+| Rule | `#E3DCD1` | Thin lines on covers |
+| Dark mode ink / dot | `#EFEBF5` / `#AB9CE0` | For the wordmark on dark backgrounds |
+
+- **Wordmark:** lowercase "sitara", Fraunces 500 with the SOFT axis at 100, lavender dot on the i
+  (outlined in the SVG, so no font is needed to use it).
+- **Folders:** `01-logo` (icons at 512, 1024, 2048; transparent mark; light and dark wordmarks;
+  SVG sources), `02-profile-pictures` (Instagram, Facebook, LinkedIn, X, YouTube, WhatsApp Business,
+  generic), `03-covers` (LinkedIn, Facebook, X, YouTube banners, with safe areas checked in
+  `_previews/`), `04-dev-and-store` (Play icon, feature graphic and developer page, App Store icon,
+  Google OAuth consent logo, Supabase, Meta, GitHub avatars).
+- All non-transparent PNGs have no alpha channel, because stores reject transparent icons.
+- Rebuild: `node design/brand/_source-generate.js <out-folder>` (Playwright).
+- The logo itself (D55): serif "s" in ink with a lavender dot above it, the *bindu* (a point of
+  light, and the dot that makes "s" read as "si"), on a cream paper tile. Chosen 2 Dec 2026 over a
+  dark ink tile, which read like the app Co-Star. A sturdier small "s" is used at 32px and below and
+  in the status bar. Runner-up concept: "Turning day" (a dot on a day arc), whose motion became the
+  home screen's day arc (D60).
+- **Notification icon** (`ic_stat_sitara`): the small "s" **with** the dot, white on transparent (Android
+  requires that). Reconfirmed by Hitesh on 5 Dec 2026: the daily note mockup drew a plain dot only as
+  a stand-in, and the lone dot was rejected because at 24px it reads as a generic "unread" dot.
+- **Asset pack and tracker** (5 Dec 2026): `/mnt/project-files/assets/Sitara-Brand-and-Store-Assets.zip`
+  (in the shared project files, not the repo) gathers the brand kit, logo SVGs, app and notification
+  icons, the bowl tone, every Play and App Store image, the mockups and an archive of unused options,
+  with `Sitara-Asset-and-Listing-Tracker.xlsx`: every listing field word for word, keywords, store
+  settings, a register of every file with its status, and a change log. On any listing or asset
+  change: log a row, update the tracker and the repo (`store/`, `design/`), and rebuild the zip.
+
+### 4.5 Mockups (every approved design, viewable from the repo)
+
+Each mockup is an HTML page in `design/mockups/` (open in a browser; it loads Google Fonts) with a
+full-page render in `design/mockups/png/`. The claude.ai link is the live original. Mockups show
+sample data written by hand, not engine output.
+
+| Mockup | What it decided | Live link |
+| --- | --- | --- |
+| `logo-concepts.html` | Four logo directions (Arc, Bindu, Moon, Window); Bindu chosen (D55) | https://claude.ai/artifact/F1ZBngjDfTJCU7f96Th9UF |
+| `bindu-refinements.html` | Paper tile, small sizes, wordmark | https://claude.ai/artifact/EA2EwStTVbWXuzf4pdbPE1 |
+| `daily-reading-redesign.html` | The home reading before, during and after the good hour (D54, D59) | https://claude.ai/artifact/WvYJgVphWDRbEMZLZy3wvs |
+| `home-declutter.html` | Yesterday · Today · Tomorrow pill, Ask Sitara placement, yesterday check-in, "Add someone close" (D67 to D73) | https://claude.ai/artifact/5t2hvpe8oYsh2MaaXSbdpn |
+| `data-consent-and-delete.html` | Consent line on the intro and the Delete my data sheet (D83) | https://claude.ai/artifact/GFGK26k3ghZdifxYs93jhF |
+| `daily-note.html` | The notification ask, time sheet, Settings states and the note itself (D88) | https://claude.ai/artifact/X1LmauiwV7cXxruEDZEJya |
+| Note tones (audio page, not copied) | Three synthesised tones; Hitesh picked "bowl" (D89). Files in `design/sounds/` on the daily note branch | https://claude.ai/artifact/3Q4bJQCMvYwCM2uzsqBS4M |
+| `paid-flows.html` | Both Phase 2 purchases step by step (D64 to D77) | https://claude.ai/artifact/FuJYbhy92Z1qZc3HBK4ttE |
+
+**The daily reading, three times of day** (the core screen, D54 and D59):
+
+![Daily reading redesign: before, during and after the good hour](../design/mockups/png/daily-reading-redesign.png)
+
+**Home declutter** (current home layout, D67):
+
+![Home declutter mockup](../design/mockups/png/home-declutter.png)
+
+**Consent and Delete my data** (D83):
+
+![Storage consent and delete mockup](../design/mockups/png/data-consent-and-delete.png)
+
+**Daily note** (D88):
+
+![Daily note mockup](../design/mockups/png/daily-note.png)
+
+**Paid flows** (Phase 2, D64 to D77):
+
+![Paid flows mockup](../design/mockups/png/paid-flows.png)
+
+**Logo concepts and refinements** (D55): `design/mockups/png/logo-concepts.png`,
+`design/mockups/png/bindu-refinements.png`.
+
+### 4.6 Screenshots from real builds (`design/screenshots/`)
+
+Phone screenshots taken during development, kept so anyone can see how the app evolved. Names start
+with the build: `sitara-*` (v0.1 to v0.2: first home, voice tests, coming soon), `v3-*` (after the
+hour, morning or night question, remedies, someone else's day, Why with Edit), `v4-*` (intro,
+Get Sitara, Richa's day, people sheet), `v5-*` (the redesign at morning, afternoon, evening),
+`v6-*` (constellation reveal, day arc sheet, Settings). The store screenshots in `store/play/` and
+`store/appstore/` show v0.8.0 (14.1, 14.3).
+
+## 5. Repository layout and branches
+
+Two repositories: **`hitrai007/sitara`** (this one: app, engine, server, docs, store copy, design)
+and **`hitrai007/sitara-web`** (the website, section 15). On Hitesh's Mac the app repo is at
+`~/Projects/sitara`, with extra git worktrees `~/Projects/sitara-engine` (engine deploys) and
+`~/Projects/sitara-ios` (iOS work).
 
 ```
 sitara/
-  CLAUDE.md                 rules for AI agents
+  CLAUDE.md                 rules for AI agents (read first if you are one)
   README.md                 short entry point
   docs/
     HANDBOOK.md             this file
+    ENGINE.md               engine, rules, writer, server (engine-v1)
+    server-api.md           how the app calls the server (engine-v1)
+    daily-note.md           push notifications (daily note branch)
     PRD.md                  product snapshot
-    voice-guide.md          voice, philosophy, LLM prompt rules
+    CHANGELOG.md            user-facing changes per version
+    voice-guide.md          voice, philosophy, writer prompt rules
     chart-contract-v1.md    NatalChart and DailyContext shapes
     reading-contract-v0.md  Reading shape (what home shows)
-    review/                 prompts used for external second opinions
-  design/                   logo sources (Bindu), mockups, usage notes (design/README.md)
-  store/play/               Google Play listing: descriptions, icon, feature graphic, screenshots (store/play/README.md)
-  store/appstore/           App Store listing: subtitle, keywords, review notes, age rating and App Privacy answers, screenshots
+    review/                 prompts used for external second opinions (Grok)
+  design/                   everything visual, indexed in design/README.md
+    logo/                   decided Bindu SVGs (app icons are generated from these)
+    brand/                  brand kit: icons, profile pictures, covers, store and dev assets (4.4)
+    mockups/                approved mockups as HTML, renders in mockups/png/ (4.5)
+    screenshots/            phone screenshots from builds v0.1 to v0.6 (4.6)
+    sounds/                 notification tones (daily note branch)
+  store/
+    play/                   Google Play listing (14.1)
+    appstore/               App Store listing (14.3)
+  engine/                   the calculation engine, rules and AI writer, TypeScript (engine-v1, 10.3)
+  supabase/                 SQL migrations and Edge Functions (11)
   mocks/                    chart contract v1 mocks, 5 users x 7 days (1 to 7 Dec 2026)
-    readings/               reading/v0 mocks generated by tools/make_readings.py
-  engine/                   real chart engine in TypeScript (Node 22+ and Supabase Edge Functions), full guide docs/ENGINE.md
-    src/                    astro.ts (Lahiri positions), time.ts (birth time to UTC + overrides), natal.ts (NatalChart, dasha), daily.ts (DailyContext)
-    test/                   regression against the Swiss Ephemeris baseline (53 charts), run with npm test
+    readings/               reading mocks (preview data for people added by hand)
   tools/
-    make_readings.py        mock reading generator (stand-in for rules layer + LLM)
-    api-eval/               astrology API accuracy kit (Swiss Ephemeris baseline, 53 charts)
-    store-screens/          retakes the Play and App Store screenshots from a web build of the app
+    make_readings.py        old mock reading generator (superseded by engine/scripts/make_readings.ts)
+    make_cities.py          builds app/assets/content/cities.tsv from GeoNames
+    api-eval/               accuracy kit (Swiss Ephemeris baseline, 53 charts)
+    store-screens/          retakes store screenshots from a web build of the app
   app/                      the Flutter app
-    pubspec.yaml
-    lib/ ...                see section 12
-    assets/content/         traits.json (reveal copy), cities.tsv (GeoNames, 34,258 cities, from tools/make_cities.py)
+    pubspec.yaml            version (0.9.0+10)
+    lib/ ...                see section 16
+    assets/content/         traits.json (reveal copy), glossary.json (from the website), cities.tsv (GeoNames, 34,258 cities)
     assets/mocks            symlink to ../../mocks
-    android/                generated by flutter create, plus our manifest edits
-    ios/                    generated by flutter create (4 Dec 2026), plus our edits (6, "Building for iOS")
-    test/core_test.dart
+    config/                 supabase.json, firebase.json (both gitignored; *.example.json templates)
+    android/                generated by flutter create, plus our edits (manifest, signing, icons, channel)
+    ios/                    generated by flutter create (4 Dec 2026), plus our edits (13)
+    test/                   unit tests (flutter test)
 ```
+
+**Branches on 4 Dec 2026** (this matters: several pieces live on branches until Hitesh says merge):
+
+| Branch | What is on it | State |
+| --- | --- | --- |
+| `main` | Everything: app v0.9.1, the engine and server (`engine/`, `supabase/0004` to `0006`, Edge Functions), the iOS project, both store listings, this handbook | All merged on 5 Dec 2026, in this order: `app-engine`, `engine-v1` (PR #1), `ios-setup`, the App Store listing (PR #4), this handbook (PR #3) |
+| `claude/project-thread-dt3xqp` | Daily note: `services/push.dart`, time sheet, `0007_push.sql`, `notify` function, tones, `docs/daily-note.md` | Not pushed; a git bundle is in the project files (`daily-note/daily-note.bundle`). Merges next, once Firebase is set up (12) |
+
+Why so many branches: separate AI threads work at once, and each piece waits for Hitesh's review.
+Once merged, a branch is deleted so there is one codebase for Android and iOS. The server code lives on main now, so deploy from main (11.6).
 
 ## 6. Setup, build, run, test, release
 
-**Toolchain** (on Hitesh's Mac, 1 Dec 2026): Flutter 3.50.1 stable (Homebrew cask), Android Studio
-with SDK 36 and command-line tools, emulator `Medium_Phone_API_37.0`. Dart SDK constraint
-`>=3.5.0 <4.0.0`.
+**Toolchain** (on Hitesh's Mac, an M2 Pro): Flutter 3.50.1 stable (Homebrew cask), Android Studio
+with SDK 36 and command-line tools, emulator `Medium_Phone_API_37.0` (1 Dec 2026); macOS 27.2.1
+with Xcode 27.2 and the iOS 27.2 simulator (4 Dec 2026). Dart SDK constraint `>=3.5.0 <4.0.0`. The
+engine needs Node.js 22 or later; deploying the server needs the Supabase CLI (11).
+
+**Build-time config** (all gitignored, copy the `*.example.json` next to each):
+- `app/config/supabase.json`: Supabase URL and publishable key. Without it the app has no account,
+  no friend loop and no engine, and runs on preview data.
+- `app/config/firebase.json`: Firebase values for the daily note (12). Without it, no push.
+- `SITARA_SYNC`: from v0.9.0 the engine is on whenever Supabase is configured;
+  `--dart-define=SITARA_SYNC=false` builds a preview-data test build.
+- Never put a secret or service-role key in the app. The publishable key and Firebase values are
+  not secret (they ship inside every app) but stay out of git anyway.
 
 macOS Gatekeeper may block Flutter's own binaries (`gen_snapshot`, analyzer). Fix once:
 `xattr -dr com.apple.quarantine /opt/homebrew/share/flutter`.
@@ -228,16 +562,24 @@ macOS Gatekeeper may block Flutter's own binaries (`gen_snapshot`, analyzer). Fi
 | Debug APK | `flutter build apk --debug` |
 | Release APKs (small, per CPU) | `flutter build apk --release --split-per-abi --dart-define-from-file=config/supabase.json` (use `app-arm64-v8a-release.apk` for phones) |
 | Static analysis | `flutter analyze` (may need the xattr fix above) |
-| Regenerate reading mocks | `python3 tools/make_readings.py` (from repo root, stdlib only) |
+| Regenerate preview readings | `cd engine && node scripts/make_readings.ts` (the Python `tools/make_readings.py` is superseded) |
+| Engine tests | `cd engine && npm install && npm test` |
+| Debug build without the engine | add `--dart-define=SITARA_SYNC=false` |
 
 **Running on a real phone:** enable Developer options (tap Build number 7 times), turn on USB
 debugging, plug in, allow the prompt, then `flutter run`. Or install a release APK directly.
 
+**`flutter analyze`** fails to start on Hitesh's Mac (macOS blocks the analyzer snapshot even after
+the xattr fix); use `flutter test` and `flutter build apk --debug` to catch errors instead.
+
 **Debug-only tools on home:** a purple "Preview data" line shows which mock persona is behind the
-screen (tap to cycle personas) and chips for 1 to 7 Dec (tap to switch day). Hidden in release.
+screen (tap to cycle personas) and chips for 1 to 7 Dec (tap to switch day). Hidden in release and
+hidden on your own real (engine) day.
 
 **Versioning:** `version:` in `app/pubspec.yaml` stays in step with annotated git tags at stable
-milestones (`v0.1.0`, `v0.1.1`, `v0.2.0`). Tag with `git tag -a vX.Y.Z -m "..."`, push with
+milestones (`v0.1.0` ... `v0.9.0`). The number after `+` is the build number (Android
+`versionCode`, iOS build number), shared by both platforms and raised on every store upload (9 was
+v0.8.0, 10 is v0.9.0). The first public release will be **1.0.0** (14.6). Tag with `git tag -a vX.Y.Z -m "..."`, push with
 `git push origin main --follow-tags`, only after Hitesh's OK.
 
 **Releasing to Google Play** (set up 3 Dec 2026, Play App Signing on):
@@ -260,28 +602,18 @@ milestones (`v0.1.0`, `v0.1.1`, `v0.2.0`). Tag with `git tag -a vX.Y.Z -m "..."`
 - **Shipping the real-engine build (v0.9.0) was one step with three parts:**
   the privacy policy on sitara.today goes live, the Play data safety form is updated (birth details
   and the chart are now stored on the server in the person's own account, deletable in the app),
-  and the new bundle is uploaded. The v0.8.0 form only declares details sent with a friend invite.
+  and the new bundle is uploaded. The v0.8.0 form only declared details sent with a friend invite.
+  The same rule holds for every future change in what is stored: policy, forms and build together.
 - Target SDK 36, min SDK 24 (Flutter defaults). The Play Install Referrer carries invites through
   install (8.4); it only works for installs from Play, so test the invite on the closed track.
 
-**Store listing** (4 Dec 2026): everything typed or uploaded into the Play listing lives in
-`store/play/`, with `store/play/README.md` explaining each field, the rules the copy follows and how
-to retake the screenshots (`tools/store-screens/`). The rule to keep: the listing describes only
-what the shipped build does, and its privacy lines must agree with the Data safety form. When a
-feature ships (notifications, Ask Sitara answers, paid reads, Google sign-in), add it to
-`full-description.txt` and update the Console in the same piece of work.
+**Store listings and testing tracks:** section 14.
 
-The App Store listing (`store/appstore/`, prepared 4 Dec 2026 for the 1.0.0 submission) reuses
-the Play copy but leads with what only Sitara does, the good hour to the minute and the hour you
-share, because App Store guideline 4.3(b) rejects look-alike astrology apps. Its App Privacy
-answers must match `app/ios/Runner/PrivacyInfo.xcprivacy` and the Play Data safety form; change all
-three together.
+**Building for iOS** (prepared and first built 4 Dec 2026 on branch `ios-setup`; overview in 13):
 
-**Building for iOS** (prepared and first built 4 Dec 2026 on branch `ios-setup`):
-
-Why now: D4 said iOS comes after retention is proven. Hitesh chose on 4 Dec 2026 to prepare the iOS
-build early so a TestFlight build is ready when wanted. Record that change in the decisions log
-(D4) and then `docs/PRD.md`.
+Why now: D4 said iOS comes after retention is proven. D70 (3 Dec 2026, from Richa's feedback)
+changed that: iOS is built in parallel with Android and may release first if Apple approves first.
+The decisions log and PRD record it.
 
 *What a Mac needs.* Full Xcode from the Mac App Store (the Command Line Tools alone are not enough),
 opened once with the iOS platform ticked so a simulator downloads, then:
@@ -380,6 +712,24 @@ testers need a Beta App Review first. Export compliance is already answered by
 
 ## 7. App architecture
 
+**The whole system in one picture** (as of v0.9.0):
+
+```
+ Phone (Flutter app)                         Supabase (Mumbai)                          Outside services
+ -------------------                         -----------------                          ----------------
+ Onboarding -> consent -> save profile --->  profiles row (RLS: only you)
+             -> invoke `refresh` --------->  refresh: chart + today's reading  -------> Anthropic API
+ Home <- pull readings (cached on phone) <-  readings rows (yesterday..tomorrow)           (Claude Sonnet 5.5)
+                                             pg_cron hourly: `nightly` writes tomorrow -> Message Batches API
+                                             pg_cron 15 min: `collect` checks batches,
+                                               validates, alerts by email ------------> Resend -> hello@
+ Daily note (built, not live) <------------  pg_cron 15 min: `notify` --------------> Firebase FCM / APNs
+ Friend loop: invites, friend_links  <---->  RPCs get_invite / accept_invite
+ Delete my data -> delete_my_account() --->  deletes the auth user, everything cascades
+```
+
+Inside the app:
+
 ```
 main.dart
   ProfileScope (InheritedNotifier<ProfileController>)   app-wide state, in memory
@@ -391,9 +741,11 @@ main.dart
 - **State:** a single `ProfileController` (a `ChangeNotifier`) holds everything onboarding collects
   plus a few UI flags. It is exposed through `ProfileScope`. Use `ProfileScope.of(context)` in
   `build` (rebuilds on change) and `ProfileScope.read(context)` in callbacks and `initState`. Change
-  state with `controller.update((p) { ... })`, which notifies listeners. No persistence yet.
-- **Data:** all reads go through the `SitaraRepository` interface. Today `MockRepository` loads JSON
-  from bundled assets. A real backend implements the same interface; nothing above it changes.
+  state with `controller.update((p) { ... })`, which notifies listeners. The profile and people are
+  saved on the phone (`LocalStore`, v0.7.0); your own details also go to your server row (v0.9.0).
+- **Data:** all reads go through the `SitaraRepository` interface. `MockRepository` serves your own
+  day from the engine (persona id `Engine.me`, via `services/engine.dart`) and everyone else's from
+  bundled preview JSON. Nothing above the repository knows which is which.
 - **Contracts:** the UI only knows `NatalChart`, `DailyContext` (chart contract v1) and `Reading`
   (reading contract v0). Never a vendor's raw response.
 - **Navigation:** onboarding is one widget with an internal step stack and an `AnimatedSwitcher`
@@ -401,7 +753,8 @@ main.dart
 - **Time:** the contract gives ISO timestamps in the city's own offset. We read the wall clock from
   the string (`LocalClock.fromIso`) and never convert to the phone's zone.
 
-**How mocks are wired.** There is no chart engine yet. After the birth time step,
+**How preview (mock) data is wired.** Used for people you add by hand (their details never leave
+the phone, D62), for builds without Supabase, and for `SITARA_SYNC=false` builds. After the birth time step,
 `MockRepository.personaFor` picks a persona: unknown time always gives `u_priya` (whose Moon changed
 sign that day, so the user sees the pick-between-two screen); otherwise the date of birth hashes to
 `u_asha`, `u_rohan`, `u_meera` or `u_james`. The Sun sign is computed from the real date of birth.
@@ -412,23 +765,42 @@ Home shows that persona's reading for today's date clamped into 1 to 7 Dec 2026
 
 ### 8.1 Onboarding (`features/onboarding/`)
 
-Order (D17, D31, D41, D43): intro, name, date of birth, Sun sign reveal, birth time (or "I don't
-know"), Moon sign reveal (or pick between two), birth place, current location, then the reveal
-screen. One question per screen. No login (D16). Progress dots at top right (5 steps).
+**Order with the real engine (v0.9.0, every build with Supabase):** intro (consent), name, date of
+birth, Sun sign reveal, birth time (or "I don't know"), birth place, current location, a short wait
+("Finding your Moon sign", with "Try again" if offline), Moon sign reveal (or "closer to morning or
+night?"), then the reveal screen. The Moon sign moved after the places because a real Moon sign
+needs the birth place and its time zone. During the wait the app saves the profile, starts the
+server's `refresh` and polls only for the chart (about two seconds), so the first reading keeps being
+written during the Moon sign and the reveal and is usually ready when home opens.
+
+**Order on preview data** (no Supabase, or `SITARA_SYNC=false`; D17, D31, D41, D43): intro, name,
+date of birth, Sun sign reveal, birth time, Moon sign reveal, birth place, current location, reveal.
+One question per screen. No login (D16). Progress dots at top right (5 steps).
+
+**Why the real Moon sign matters:** before v0.9.0 the Moon sign came from one of five preview people
+chosen by hashing the birth date, so Hitesh's own phone showed Aquarius for a Cancer Moon (4 Dec
+2026). Since v0.9.0 the Moon reveal reads the real chart from the server (`profiles.natal`),
+including `moon_sign_options` when the birth time is unknown.
 
 | Step | Widget | What it does |
 | --- | --- | --- |
 | Intro | `IntroStep` | Small "sitara" wordmark image at the top, "How is your day?" as the headline (Fraunces 44), "What the day ahead is like, and when it turns." under it, Begin button, and one quiet consent line (D12, D83): "By continuing, you agree that your birth details are kept in your private account so Sitara can write your day. Delete them any time in Settings." ("Settings" tinted dusk, not a link). Faint starfield. |
 | Name | `NameStep` | Single text field, Fraunces 30, autofocus. Continue enabled when non-empty. |
 | Date of birth | `DobStep` | Cupertino wheel (day, month, year), 1920 to today, default 15 Jan 1995. Saves `dob`. |
-| Sun sign reveal | `SunRevealStep` | Tropical Sun sign from `tropicalSunSign`, gold star mark, nickname and trait line from `traits.json`. |
+| Sun sign reveal | `SunRevealStep` | Western (tropical) Sun sign from `tropicalSunSign`, computed on the phone from the date alone; gold star mark, nickname and trait line from `traits.json`. Western on purpose (D90, section 3). |
 | Birth time | `TimeStep` | Cupertino time wheel (12-hour). "I don't know my birth time" goes to the next row. Saves `timeMode = exact`, `birthTime`. |
 | I don't know | `TimeUnknownStep` | Choose a rough range (morning, afternoon, evening, night) or "I have no idea". Saves `timeMode = range` or `unknown`. |
-| Moon sign reveal | `MoonRevealStep` | Loads the persona's natal chart. Shows Moon sign, nickname, trait line, and Sun and Moon sign chips side by side (D28). If birth time is unknown and the Moon changed sign that day (`moonSignOptions` has two signs), first asks `_MorningOrNight`: "Were you born closer to morning or night?" (morning: the earlier sign, night: the later sign, not sure: the likelier sign, said once). Replaces the old pick-a-sign screen (D43 updated 2 Dec 2026). |
+| Moon sign reveal | `MoonRevealStep` | Loads the natal chart (from the server; the preview persona's on preview data). Shows Moon sign, nickname, trait line, and Sun and Moon sign chips side by side (D28). If birth time is unknown and the Moon changed sign that day (`moonSignOptions` has two signs), first asks `_MorningOrNight`: "Were you born closer to morning or night?" (morning: the earlier sign, night: the later sign, not sure: the likelier sign, said once). Replaces the old pick-a-sign screen (D43 updated 2 Dec 2026). |
 | Birth place | `PlaceStep.birth` | `searchCities` over GeoNames (`data/cities.dart`): name prefix first, home country first, old names (Bombay, Bangalore) map to new. |
 | Current location | `PlaceStep.current` | Same list plus "Same as where I was born". Explains it drives the day's hours. Kept on purpose (P3 rejected). |
 
-Every reveal step uses `_RevealLayout`, which scrolls on small screens instead of overflowing.
+Every reveal step uses `_RevealLayout`. Since v0.9.0 the back arrow, footnote and button are fixed
+and only the sign and its lines scroll, so small phones and large system text never push the button
+off screen (the text ran about 30 points past the bottom on an iPhone 17, 402 by 874 points).
+
+**Consent:** tapping Begin under the consent line stores `consent_at` on the phone and on the server
+profile. The server's `refresh` refuses to run without it (403), so no birth details are processed
+before consent (D83).
 
 ### 8.2 Reveal (`features/reveal/reveal_screen.dart`)
 
@@ -437,7 +809,8 @@ that speed up (easeInCubic), collapse into one gold star with a glow, then a che
 lines fade in one by one: Sun sign with nickname, Moon sign with nickname, the Moon trait line, and
 the element-pair line. At 70% a medium haptic fires; then "Your day is ready, {name}." The reading
 and daily context are pre-loaded so home opens instantly. Sets `onboarded = true` and replaces
-itself with `HomeScreen(firstReading: true)`.
+itself with `HomeScreen(firstReading: true)`. The Sun and Moon chips stay side by side here and in
+"Why this" (D28, reaffirmed by D90).
 
 Open review points: Grok suggested a shorter reveal on the paper colour and no trait lines; these
 touch D28, D29, D41, D42 and are Hitesh's call.
@@ -470,9 +843,17 @@ by the city's clock (`cityMinutesNow`, `hourStateFor`). Top to bottom:
      "Easy" on such a day says "Easier than we read it. Good."; never an argument, never guilt. Then
      "Today is a new one." and "See today →". Parts are folded; no hours, areas, remedy, Ask or Why.
      **Not built yet, on purpose:** the "trust mirror" (how many of your last five days Sitara matched).
-     It waits for the real engine, so a mock can never show a misleading score.
+     It waits until the real engine's hit rate has been checked on testers, so it can never show a
+     misleading score (parked).
+     **First day (D84, built in v0.9.1):** a brand-new user has no yesterday in the
+     database, so the engine now also writes yesterday's reading when it first computes a person's
+     chart (about $0.009 more per new user). If that reading is not on the phone (mostly when offline),
+     Yesterday shows "Your first day with Sitara is today." / "Yesterday's reading isn't on your
+     phone yet." with "See today →" (`_NoYesterdayView` in `home_screen.dart`; approved by Hitesh 4 Dec
+     2026, second line changed from "will be here tomorrow" on 5 Dec because the screen now mostly shows offline). With the engine, Yesterday is always tappable; Tomorrow is
+     tappable only once the server has written it (from 6pm in the person's city).
    - The notification ask shows only on Today.
-2. **Debug bar** (debug builds only): persona switcher, time override (Now, 9am, 1:30pm, 7pm), days.
+2. **Debug bar** (debug builds only, hidden on your own engine day): persona switcher, time override (Now, 9am, 1:30pm, 7pm), days.
 3. **Day arc** (`DayArc`): a thin arc from sunrise to 10pm with the lavender Bindu dot at "now",
    moving with time (checked once a minute). Tap it for `showDayArcSheet`: the time now (city time),
    today's good hour (ahead, now or earlier) and tomorrow's. No caption under it (the old "your day"
@@ -491,14 +872,19 @@ by the city's clock (`cityMinutesNow`, `hourStateFor`). Top to bottom:
    the mockup's "easy hour" became "good hour" to match the hours block, Why tags, notification copy and
    the friend loop, which used to say "easy hour").
 8. **The day in parts** (`DayPartsV5`): Morning, Afternoon, Evening, plus Night only when the Moon
-   changes sign or star after 10pm. Each has a feel word in italic Fraunces and one line. Now is
-   shaded with a NOW tag; past parts fold to one dimmed line marked "done" (tap to reopen).
-   When the engine sends `parts_summary` (the three parts share one label, such as "Even all day";
-   v0.9.1, from Hitesh's review of three "Even" labels in a row reading like demo content), it shows
-   once under the section label and the per-part labels are hidden, so each part's line carries the
-   difference. The engine also labels a part holding only the stuck stretch "A slow patch", and the
-   "Leave empty" text now comes from the server ("Better to hold fresh starts and big decisions until
-   after."); the preview mocks use the same line.
+   changes sign overnight ("A turning point", D81). Each has a feel word in italic Fraunces and one
+   line. Now is shaded with a NOW tag; past parts fold to one dimmed line marked "done" (tap to reopen).
+   **Labels that match their contents (D85, D86, built 5 Dec 2026, server functions v3 and app v0.9.1):** a part's feel word used to follow only the slow Moon-based score, so on 57% of days
+   (100% with an unknown birth time) all three parts said the same word, often "Even", while the lines
+   underneath talked about a stuck stretch and the clearest part of the day. Hitesh saw "Even, Even,
+   Even" on his own Saturday and read it as broken demo content. New rules: the part holding the good
+   hour is at least "Easy"; the part holding the stuck stretch (a window to leave empty) is never
+   above "Even", and an otherwise even part with it reads "A slow patch"; when all three still match,
+   one "Even all day" line replaces the three repeated labels and the part lines carry the
+   difference. The stuck-stretch card says "Better to hold fresh starts and big decisions until
+   after." (D87). In the app (v0.9.1), when the engine sends `parts_summary` (the three parts share
+   one label, such as "Even all day"), it shows once under the section label and the per-part labels
+   are hidden. The "Leave empty" text now comes from the server; the preview mocks use the same line. See 10.4.
 8b. **Ask Sitara** (`ask_sitara.dart`, own day, Today and Tomorrow): right after the day, where a
    question is most likely. "Ask Sitara" in Fraunces with an "EARLY ACCESS" pill ("Early access", not
    "Beta": it says you got in first, not that it is broken), the line "Talk through your day, the
@@ -519,7 +905,8 @@ by the city's clock (`cityMinutesNow`, `hourStateFor`). Top to bottom:
     what they explain (THE DAY, MORNING, GOOD HOUR, LEAVE EMPTY, NIGHT; tags name what the reader sees, never an internal slot), then "Based on ... Edit".
 12. Someone else's day: the "Get Sitara" invite (once per person, counted only when seen).
 13. **"See your day with someone you love"** (opens 8.4), then **Coming soon** with "Planning
-    something big? Find the best day for it." (fake door). Both back on the reading in v0.7.0.
+    something big? Find the best day for it." (fake door, no price, D3). Both back on the reading in
+    v0.7.0. In Phase 2 this card becomes the real purchase (14.5).
 14. Footer wordmark.
 
 Also from v0.7.0: a share icon beside the name (own day only) opens `showShareCard`
@@ -528,8 +915,10 @@ the theme line: "Shared hours today: Riya 6:10pm", built from `sharedDayFor`, hi
 shared is left today. The day arc sheet says "Good for the same kind of thing." when tomorrow's line
 would repeat today's.
 
-While loading, `ConvergingDots` replaces a spinner. A faint drift of dots sits above the headline and
-fades out as soon as the user scrolls.
+While loading, `ConvergingDots` replaces a spinner. With the engine, if today is not on the phone yet,
+home shows "Writing your day / This takes a few seconds." while it saves, refreshes and pulls; on a
+normal open it pulls quietly in the background and reloads if anything changed. No dots drift on
+reading screens (removed 4 Dec 2026, D60).
 
 **Notification ask** (`_NotifyAsk`, D30, revised 2 Dec 2026): never on the first visit, which is
 about a good first impression. On a later visit it appears once the reader scrolls past "Now" to the
@@ -537,6 +926,9 @@ remedy divider, only on a day with something still ahead (not after the good hou
 session and twice in total, never on someone else's day. Honest copy until notifications
 exist: "Daily notes are almost ready. Say yes and yours will start with your good hour, around 7am,
 as soon as they switch on." On yes: "Thank you. We'll start your daily note as soon as it's ready."
+In builds with the daily note (12) the card becomes "Want your good hour each day?" / "One short note
+a day with your good hour. You choose when it comes." / "Yes, please" or "Not now", and people who
+said yes to the old card get "Your daily note is ready" once.
 
 **Someone else's day** uses the engine's `home_third` copy ("it isn't Richa", "the people around
 them"), swapped in by `Reading.personalised`; "How you feel" becomes "How Richa feels".
@@ -576,7 +968,7 @@ inviter's app syncs `friend_links` on each open and turns the friend into JOINED
 On iOS the Play Install Referrer does not exist, so an iPhone install never carries the invite and
 the intro never shows "<from> added you". The Ask link is also a Play Store link today. Both need an
 iOS answer (an App Store link, and a link through sitara.today that carries the code) before the
-friend loop works on iPhones; see 14.
+friend loop works on iPhones. The answer is built on the website side (smart links, 13.3); the app side follows v0.9.0.
 Settings has "Got an invite link?" to paste a link by hand (side-loaded installs have no referrer).
 
 **Server:** `supabase/0001_friend_links.sql` plus `0002_grants.sql` and `0003_delete_account.sql` (run each once in the Supabase SQL Editor; this project does not grant new tables to `authenticated` by default): tables
@@ -633,16 +1025,16 @@ was deleted. Try again in a bit." and nothing is cleared, so a failed delete nev
 Any future table holding a user's data (the engine's birth-details row included) must reference
 `auth.users (id) on delete cascade` so this one call keeps deleting everything.
 
-**Consent and storage timing.** The intro line says birth details are kept in your private account.
-Storage went live with v0.9.0 on 4 Dec 2026, together with the updated privacy policy on sitara.today
-and the consent line; older profiles see a one-time consent before their details sync. Friends'
-details stay on the phone (D83).
+**Consent and storage timing.** The intro line now says birth details are kept in your private
+account. That is true only once the engine's birth-details table and sync are live, so this build is
+not for real users before then; the privacy policy goes live with that storage build. Until then birth
+details still stay on the phone. Friends' details stay on the phone (D83).
 
-**Data on the server:** see 10.0 (profiles and readings from the engine, D83). People added by hand stay on the phone.
-The server side (`supabase/0004_engine.sql` to `0006_server_grants.sql`, Edge Functions `refresh`,
-`nightly`, `collect`) was deployed on 4 Dec 2026; full design and deploy steps are in `docs/ENGINE.md`
-section 11, and the app's calls are in `docs/server-api.md`. The AI writer receives no name, birth
-details or account id (5 Dec 2026).
+**Data on the server:** see 10.2 and 11 (profiles and readings from the engine, D83). People added by hand stay on the phone.
+
+**Settings rows today:** daily note time (becomes the four-state row of 12.2 with the daily note),
+"Protect this if you change phones" (Google sign-in, pending), "Got an invite link?", sound, reset
+hints (debug), Licences (GeoNames credit), and YOUR DATA, "Delete my data".
 
 ## 9. Data contracts
 
@@ -678,7 +1070,53 @@ layer: `theme`, `headlines` and `unders` (before, during, after), `tomorrow`, `p
 
 ## 10. The reading engine
 
-### 10.0 The app wired to the real engine (branch `app-engine`, 4 Dec 2026)
+### 10.1 How a reading is made, in one page
+
+The full guide, with the astrology explained from zero, is `docs/ENGINE.md` (branch `engine-v1`).
+This is the summary a newcomer needs.
+
+```
+Birth details (date, time, place)          Where the person is today (city)
+            |                                          |
+   Step 1: Birth chart (once)                 Step 2: Day facts (per person per day)
+   where the Moon, Sun and planets were       sunrise, the Moon's position, the 24 planetary
+   at birth; dasha periods                    hours, windows to avoid, the person's daily star
+            \__________________   ____________________/
+                               v v
+          Step 3: Rules (code, deterministic): score the day, pick the good hour,
+                  choose what it suits, areas, theme, remedy -> a "DayBrief"
+                               |
+          Step 4: Writer: Claude Sonnet 5.5 rewrites the template's lines; a validator
+                  checks every time and word; one retry; else the template stands
+                               |
+          The reading JSON (reading contract v0) the app shows
+```
+
+- **Steps 1 and 2 are astronomy**, done with **astronomy-engine 2.1.19** (MIT licence, free) plus our
+  own Vedic layer (Lahiri ayanamsa, nakshatras, dashas, horas). Checked against the Swiss Ephemeris
+  (the reference used by serious astrology software) on 53 birth charts: Moon within about 2
+  arcseconds, 0 of 424 sign, nakshatra or pada differences; and on 35 reference days. Why our own
+  engine (D61, 2 Dec 2026): provable accuracy, ₹0 per call instead of about ₹1,700 a month, birth
+  data never goes to a third party, no AGPL or CHF 700 Swiss Ephemeris licence, and control over
+  sunrise rules, polar cities, old Indian time zones (Bombay and Calcutta Time) and unknown birth
+  times.
+- **Step 3 is product judgement written as code.** It always gives the same brief for the same day,
+  so it can be tested and backtested. Key tunings: a day reads as "slower" about 1 day in 7 (D80;
+  the first draft made it 1 in 4, which is heavy for a soothing app); what the good hour suits comes
+  from 99 hand-reviewed lines with time-of-day tags and no repeat within 7 days (D81).
+- **Step 4 is the only AI.** It may only rephrase; it never chooses a fact, time or remedy. Claude
+  Sonnet 5.5 was chosen over the cheaper Haiku 5.5 after two blind tests judged by Hitesh (24 and 27
+  of 35 days; it also broke fewer rules) (D82). The prompt never sees birth details, only the first
+  name and the day's facts. Every reading records a `writer` field (model, attempts, fallback,
+  problems, tokens) for monitoring.
+- **The engine is reusable.** `engine/` imports nothing from the app; the calculation files import
+  nothing Sitara specific, so another app can take steps 1 and 2 alone (Hitesh's requirement, 4 Dec).
+
+**Costs:** calculation ₹0. Writer about $0.009 per reading: about ₹16,500 a month at 500 daily users,
+about ₹8,300 with the nightly Batch API (which the server uses). D82 sets a review when the writer
+bill passes about ₹10,000 a month (roughly 600 users), with a fresh blind test before any switch.
+
+### 10.2 The app wired to the real engine (v0.9.0, branch `app-engine`, 4 Dec 2026)
 
 The real engine runs on Supabase (Edge Functions `refresh`, `nightly`, `collect`; design in
 `docs/ENGINE.md` and the API in `docs/server-api.md`, both from the engine branch). The app never
@@ -705,10 +1143,7 @@ computes a chart or a reading. `services/engine.dart` (`Engine`) is the whole cl
 - **Dates:** "today" is the city's date, worked out from the UTC offset written in the newest
   reading's own times (never the phone's zone). Yesterday and Tomorrow are tappable only when the
   server has written them: a new user has no yesterday, and tomorrow appears after the nightly run
-  from 6pm in their city. Yesterday is always tappable: with no reading on the phone it shows "Your
-  first day with Sitara is today. / Yesterday's reading isn't on your phone yet." and "See today"
-  (approved by Hitesh 4 Dec 2026; second line changed from "will be here tomorrow" on 5 Dec 2026). The engine writes yesterday on a person's first day, so this is
-  mostly the offline case.
+  from 6pm in their city.
 - **Onboarding order changes** with the engine on, because the Moon sign needs the birth place:
   name, date, Sun sign, birth time, birth place, current location, a short wait ("Finding your Moon
   sign", with "Try again" if offline), Moon sign, reveal. Tapping Begin under the consent line
@@ -741,15 +1176,45 @@ opened instantly from the phone, Tomorrow and Yesterday were greyed (before 6pm,
 older-build sheet appeared for a saved profile, and Delete my data removed the server account and
 returned to the intro.
 
-### 10.1 The mock engine (preview data)
+### 10.3 Where the engine runs (server)
 
-**Production plan** (rules layer doc): pipeline = birth place to coordinates to timezone at birth to
-UTC to natal chart (once). Each day: transits and current dasha, the deterministic rules layer scores
-the day and produces a small JSON payload, a small LLM (e.g. Gemini Flash-Lite, batched overnight)
-phrases it in the voice guide, a validator rejects any time or fact not in the payload, then the push
-is scheduled at the user's local time. The LLM never chooses facts, angles or remedies.
+All on Supabase (details, SQL and secrets in 11): `refresh` (called by the app: chart plus today, and
+tomorrow after 6pm), `nightly` (hourly; for everyone whose city has just reached 6pm, saves
+tomorrow's template at once, then sends all of them to Claude as one Message Batch at half price),
+`collect` (every 15 minutes; validates finished batch answers, replaces the template with the
+written reading, retries live up to 10 failures per run, records tokens and cost in `engine_runs`,
+and emails alerts). Every time zone reaches 6pm on a whole or half UTC hour, so one hourly job covers
+the world. Times always come from the person's current city, never the phone.
 
-**Real engine:** `engine/src/rules.ts` and `engine/src/reading.ts` are an exact TypeScript port of the mock script below (same output for all 35 mock days); see `docs/ENGINE.md` section 11. The app is not wired to it yet.
+**Deployed and smoke-tested on 4 Dec 2026** from the Mac worktree `~/Projects/sitara-engine`: SQL
+0003 to 0006 run, secrets and vault set, pg_cron on, a test reading written by Sonnet in one attempt.
+One small fix (commit `6eede40`, AI-written readings labelled in the `generator` field) is pushed
+but not yet redeployed.
+
+### 10.4 The four fixes (D84 to D87, decided 4 Dec 2026, live 5 Dec 2026)
+
+Found by Hitesh on his own phone with v0.9.0. Built on both sides: server functions v3 (commit
+`1b45675`, deployed and smoke-tested 5 Dec 2026) and app v0.9.1. Neither costs extra API calls except the first-day reading.
+
+| Fix | Problem it solves | What changes | Where |
+| --- | --- | --- | --- |
+| **D84 First-day Yesterday** | A new user tapped Yesterday and found nothing; the server contract said new users have no yesterday | When `refresh` first computes a chart it also writes yesterday's reading (about $0.009 per new user). The app shows a calm offline line if it is missing (8.3) | Engine `refresh`; app `_NoYesterdayView` |
+| **D85 Labels match contents** | Part labels followed only the slow Moon score, so the part holding the good hour was labelled Even or lower 65% of the time and the part holding the stuck stretch said Easy or Clear 28% of the time | Good hour part at least "Easy"; stuck-stretch part never above "Even", "A slow patch" when otherwise even | Engine rules (part bands) and template lines |
+| **D86 "Even all day"** | All three parts had the same label on 57% of days with a known birth time and 100% with an unknown one | One "Even all day" line instead of three repeats; the part lines carry the difference | Engine reading JSON plus app rendering |
+| **D87 Stuck-stretch copy** | "No fresh starts. No big decisions." read as a ban on the whole day though it covered about 80 minutes | "Better to hold fresh starts and big decisions until after." | Engine template and validator allow-list |
+
+**Investigated 4 Dec night (recheck on testers):** Hitesh's v0.9.0 screen showed Saturday's good hour as
+12:25 to 1:20pm while the engine, run by hand for his details with Jaipur as the city, gave 6:39pm.
+The likely cause is the current city (he lives in Pune) or a preview reading still being shown; the
+engine thread is checking his server rows. Treat any mismatch between the screen and the engine as
+a bug until explained.
+
+### 10.5 The mock engine (preview data)
+
+**What replaced it.** The production engine (10.1 to 10.3) now does for real what this mock imitates:
+our own calculations (D61), a deterministic rules layer, an AI writer (Claude Sonnet, D82, chosen
+over cheaper models in blind tests) that only phrases facts the rules chose, a validator, and a
+template fallback. The mock stays for previews, tests and screenshots (`SITARA_SYNC=false`).
 
 **Mock engine today:** `tools/make_readings.py` (Python 3, stdlib) reads `mocks/natal_*.json` and
 `mocks/daily_*.json` and writes `mocks/readings/reading_<user>_<date>.json`. It follows the rules
@@ -781,30 +1246,465 @@ doc closely enough to feel real:
 Run it after any change to mocks or templates, then `flutter test` (which checks every reading
 parses, has at most 3 areas, 0 or 3 chapters, and that the push and headline share the hour).
 
-## 11. Backend and APIs (planned)
+## 11. Backend: Supabase, server functions, secrets
 
-Most of this is not built yet. Network calls today: fonts, Supabase auth and the friend loop.
+Supabase (a hosted Postgres database with accounts, row-level security, Deno "Edge Functions" and the
+pg_cron scheduler) is the only backend. Project `kjnpvzagetqrtottsiql`, region Mumbai,
+https://kjnpvzagetqrtottsiql.supabase.co. Free tier while building; move to Pro ($25 a month) before
+real users, for backups and no pausing.
 
-| Piece | Plan | Status |
+**Network calls the app makes:** Supabase (auth, tables, functions), Google Fonts (until fonts are
+bundled), WhatsApp and the Play or App Store (invites), "Read more" pages on sitara.today, and
+Firebase once the daily note ships. Nothing else.
+
+### 11.1 Status of every piece
+
+| Piece | What | Status (4 Dec 2026) |
 | --- | --- | --- |
-| Backend and DB | Supabase (free tier in dev, Pro before real users) | planned |
-| Auth | No login at first open (D16). Supabase anonymous accounts (P4) | **live**; Google link pending |
-| Friend links | `invites` and `friend_links` tables with RLS (`supabase/0001_friend_links.sql`) | **built**; SQL to run once |
-| Push | Firebase Cloud Messaging, scheduled at the user's local 7am | planned |
-| Calculations | **D61 (2 Dec 2026): no astrology API.** Our own engine in `engine/` on astronomy-engine (MIT), matching Swiss Ephemeris to about 2 arcseconds on the Moon across the 53-chart baseline. Natal chart and dasha (step 1), day facts (step 2) and rules v1 with the template writer (step 3, identical to the approved mock readings) built; AI writer next. Full guide: `docs/ENGINE.md`. Plan: https://claude.ai/artifact/HaC6XWy2AeoHgM3zSozwsy | in progress |
-| Calculations (superseded) | Astrology API with an adapter to chart contract v1. Proposed DivineAPI (about $19/mo) with RoxyAPI as backup (P22). Call it only at signup (natal chart and full dasha table) plus once a day globally; compute sunrise, hora, rahu kaal, choghadiya and tithi in our own code (P23). Validate against Jagannatha Hora first (D8); live vendor test is parked until the UI is ready. Self-host Swiss Ephemeris later if needed (D6, D7: AGPL or CHF 700 licence). | parked |
-| Birth place | Bundled GeoNames list + IANA tz database (D11), plus a historical override table for Bombay Time and Calcutta Time and a "before or after the clocks changed?" question for DST hours (P24). `engine/src/time.ts` does the conversion and flags `historical_local_time`, `ambiguous_time` and `nonexistent_time` | engine built, app not wired |
-| Copy | Rules layer + small LLM batched overnight, validator, templated fallback | planned |
-| Privacy | Birth data is personal data under India's DPDP Act: consent and secure storage from day one (D12) | consent line done |
-| Analytics | Fake-door taps, answers, notify sign-ups, notification opt-in, D7 and D30 | not wired |
+| Accounts | Invisible anonymous account per install (D47); Google sign-in to survive a new phone later (D51) | **Live**; Google link not built |
+| Friend loop | `invites`, `friend_links`, RPCs `get_invite`, `accept_invite` | **Live** |
+| Engine storage | `profiles`, `readings`, `reading_memory`, `engine_runs`, `alerts_sent` | **Live** (D83) |
+| Engine functions | `refresh`, `nightly`, `collect` | **Deployed** |
+| Alerts | Email via Resend when writing fails silently | **Live** |
+| Delete my data | `delete_my_account()` deletes the auth user; every table cascades | **Live** |
+| Daily note | `push_devices`, `save_push_device`, `notify` function, `sitara-notify` cron | Built on a branch; needs Firebase (12) |
+| iPhone invite matching | `invite_taps` (website repo) | In website PR #1 (13.3) |
+| Pair readings | `pair` function so a friend's phone can see a shared hour from both real charts | Planned |
+| Payments | Receipt verification function, ownership table (D74) | Phase 2 |
+| Analytics | Fake-door taps, opt-in, D7 and D30 | Not wired. Opt-in rate will be countable from `push_devices` vs `profiles` |
 
-**Integrating a real backend:** implement `SitaraRepository` (natalChart, dailyContext, reading,
-cities, traits) against the backend, keep returning the contract classes, swap `MockRepository()` in
-`main.dart`. Replace persona selection in `OnboardingFlow._afterTime` with a real chart request.
+### 11.2 SQL migrations and the order to run them
 
-## 12. Code reference: every file and public symbol
+This project grants nothing on new tables by default, so every migration carries its own grants. Run
+each once in the Supabase SQL Editor, in this order:
 
-All paths under `app/lib/`.
+| File | Repo / branch | What | Run? |
+| --- | --- | --- | --- |
+| `supabase/0001_friend_links.sql` | sitara, main | Friend loop tables and RPCs, RLS | Yes |
+| `supabase/0002_grants.sql` | sitara, main | Grants for the friend loop to `authenticated` | Yes |
+| `supabase/0003_delete_account.sql` | sitara, main | `delete_my_account()` | Yes |
+| `supabase/0004_engine.sql` | sitara, engine-v1 | Engine tables, RLS, column grants, trigger that clears the chart when birth details change | Yes |
+| `supabase/0005_schedules.sql` | sitara, engine-v1 | pg_cron: `nightly` hourly at :05, `collect` every 15 min | Yes |
+| `supabase/0006_server_grants.sql` | sitara, engine-v1 | Grants for `service_role` (found missing in the smoke test) | Yes |
+| `supabase/0007_push.sql` | sitara, daily note branch | Push devices and the `sitara-notify` job | Not yet |
+| `supabase/0003_invite_taps.sql` | **sitara-web**, PR #1 | iPhone invite tap matching | Not yet |
+
+Note the website's `0003_invite_taps.sql` shares a number with the app's `0003_delete_account.sql`
+but lives in another repo; both go into the same database.
+
+**Rule for any new table holding a person's data:** reference `auth.users (id) on delete cascade`,
+so the one `delete_my_account()` call keeps deleting everything, and turn row-level security on.
+
+### 11.3 Tables (engine, D83)
+
+| Table | One row per | Holds | Who can read or write |
+| --- | --- | --- | --- |
+| `profiles` | person | first name, birth details (date, time or range or unknown, place with IANA zone), current city, consent time, the computed chart | The person reads and sets their five columns; only the server writes the chart |
+| `readings` | person and date | the reading JSON (reading contract v0), status `template` or `written`, writer record | The person reads; only the server writes |
+| `reading_memory` | person and date | good hour line and rotating lines shown that day, for the 7-day no-repeat rules | Server only |
+| `engine_runs` | nightly batch | batch id, counts, tokens, cost in US dollars | Server only (monitoring) |
+| `alerts_sent` | problem and day | so each alert emails at most once a day | Server only |
+
+The prompt sent to the AI writer contains only the day's facts and draft lines: no name, no birth
+details, no account id (since 5 Dec 2026, commit `621ea5b`). Night batches use random request ids; the
+id-to-person map stays in `engine_runs`. The validator also rejects any output containing the person's
+first name, as a guard. People a user adds by hand never reach the server (D62).
+
+### 11.4 Secrets and where they live
+
+| Secret | Where | Notes |
+| --- | --- | --- |
+| `ANTHROPIC_API_KEY` | Supabase, Edge Functions, Secrets | Production key named `sitara-production`, no expiry. The 30-day test key (`SITARA_ANTHROPIC_KEY` in the cloud dev environment) is separate and is to be deleted when testing ends |
+| `CRON_SECRET` | Supabase secrets and the database vault (`cron_secret`) | pg_cron sends it; scheduled functions check it |
+| `project_url` | Database vault | Used by the cron jobs |
+| `RESEND_API_KEY`, `ALERT_EMAIL` | Supabase secrets | Sending-only key; alerts go to hello@sitara.today |
+| `FCM_SERVICE_ACCOUNT` | Supabase secrets (to add) | Firebase service account JSON for the daily note; backup copy at `~/.sitara/firebase-service-account.json` |
+| Supabase publishable key | `app/config/supabase.json` | Safe in the app; still gitignored |
+| Play upload key | `~/.sitara/sitara-upload.jks` + `key.properties` on the Mac | Back up offline (6) |
+| Website `SUPABASE_SERVICE_ROLE_KEY`, `TAP_SALT` | Cloudflare Pages env (to add) | For the iPhone invite match (13.3) |
+
+Never commit a secret, never paste one into chat, never put the service-role key in the app.
+
+### 11.5 Alerts
+
+The writer falls back to the template silently, so a revoked key, an empty balance or an outage
+would otherwise go unnoticed. `collect` checks every 15 minutes and emails hello@sitara.today (at
+most once per problem per day): `batch_failed`, `batch_slow` (over 6 hours), `fallback_rate` (over
+10% of the last day's readings kept the template), `nothing_written` (no AI reading in 26 hours),
+`api_error` (key, billing or server errors). Cost ₹0 on Resend's free tier. Resend sends from a
+`send` subdomain of sitara.today so the existing Cloudflare email forwarding is untouched.
+
+### 11.6 Deploying server changes
+
+Needs the Supabase CLI and a login, so it runs on Hitesh's Mac (through a Remote Control session when
+he says go): `sh engine/scripts/sync_supabase.sh` (copies `engine/src` into the functions), then
+`supabase functions deploy refresh --import-map supabase/functions/import_map.json --project-ref kjnpvzagetqrtottsiql`,
+and the same for `nightly` and `collect` with `--no-verify-jwt` (they check the cron secret instead).
+Full first-time steps: `docs/ENGINE.md` section 11, step 5.
+
+
+## 12. The daily note (push notifications)
+
+**What it is.** Once a day, at a time the person picks (7am unless they change it), Sitara sends one
+short notification with that day's good hour, for example "An ordinary day. 8:22am is a good hour
+for getting moving on something." It is the main habit loop behind the launch targets (D5:
+notification opt-in above 60%, day-7 retention above 25%, day-30 above 10%). Sitara is not a
+morning app; 7am is only the default.
+
+**Status (4 Dec 2026):** built and tested on branch `claude/project-thread-dt3xqp` (off
+`app-engine`), decided as D88 (the push design) and D89 (the tone). It cannot be switched on until
+Hitesh creates the Firebase project and the iPhone push key (12.6). The full page, with every file
+and the setup steps, is `docs/daily-note.md` on that branch; this section is its summary. Mockup:
+`design/mockups/daily-note.html` (4.5), published at https://claude.ai/artifact/X1LmauiwV7cXxruEDZEJya.
+
+### 12.1 Product rules, and why
+
+| Rule | Why |
+| --- | --- |
+| Never ask on the first visit. Ask only on Today, when the reader reaches the remedy, at most once a session and twice ever (D30) | Value before friction (G1). The first visit is for a good first impression |
+| The phone's own permission prompt appears only right after the person taps "Yes, please" | Android 13 and later let an app show the system prompt only twice in its life, and a cold "Allow notifications?" is mostly declined |
+| After "Allow": one line, "Your note comes at 7am each day." with "Change" | Most people keep defaults; one fewer step |
+| One note a day at a fixed time. No "just before my good hour" mode yet | A fixed time is the easier habit and the simpler test. The other mode can reuse the same plumbing if testers ask |
+| Times are in the person's profile city, in 15-minute steps | Hard rule: never the phone's zone. Quarter hours cover every real zone, including +5:30 and +5:45 |
+| Sitara's own soft bowl tone, about one second, no vibration (D89) | A silent note goes unseen, the default ping is jarring. D32 (sound off by default) is about sound inside the app, not the note |
+| People who said yes to the old "almost ready" card get "Your daily note is ready" once | Their yes was to a promise; the phone still needs its own prompt |
+| No iPhone "provisional" (quiet) notifications | They skip the ask but land silently in Notification Centre, where almost nobody sees them |
+
+### 12.2 What the person sees
+
+1. **The ask card** (`_NotifyAsk` on home): "Want your good hour each day?" / "One short note a day
+   with your good hour. You choose when it comes." / "Yes, please" or "Not now". Builds without
+   Firebase keep the older honest copy ("Daily notes are almost ready...").
+2. **The phone's prompt** (Android 13+ and iPhone; older Android allows by default).
+3. **Confirmation:** "Your note comes at 7am each day." with "Change", or, if declined, "No problem.
+   You can turn it on in Settings any time."
+4. **The time sheet** (`features/settings/note_time_sheet.dart`): "When should your note come?",
+   "Pune time. Your good hour can be any time of day, and the note always says when.", a wheel of
+   quarter hours, "Save" and "Pause daily notes".
+5. **Settings, "Daily note" row**, four states: Off; "7am, Pune time"; "Paused"; and "Off in your
+   phone's settings" with "Turn on", which opens the phone's notification settings for Sitara.
+6. **The note:** Bindu icon (`ic_stat_sitara`), no title on Android (the app name shows), the line
+   as the body. Tapping opens Sitara on Today. A note that arrives while Sitara is open is not shown
+   as a banner; the reader is already looking at the day.
+
+### 12.3 Which line is sent
+
+The engine writes every reading the evening before, so the line exists when the note goes out.
+`supabase/functions/notify/pick.ts`, `noteText()`, picks by where the good hour is at send time:
+
+| When the note goes out | Line from the reading | Example |
+| --- | --- | --- |
+| Before the good hour | `notification` | "Another slower one. If you can, keep the harder thing for 2:59pm." |
+| During it | `home.during` | "You're in your good hour now, until 10:10am." |
+| After it | `home.later.headline` | "Your good hour was at 9:18am. The rest of the day runs steady." |
+
+All three come from the engine and pass its validator, so the note tells the same story as the home
+screen. Without the after-hour line, someone who picked 10am on a day whose hour was 9:18am would be
+told to "keep the harder thing for 9:18am".
+
+### 12.4 How it works
+
+```
+Phone                                   Supabase                                        Google / Apple
+"Yes, please" -> phone prompt -> Allow
+FirebaseMessaging.getToken() ---------> save_push_device(token, platform, minutes, paused)
+                                         -> push_devices row (one per phone)
+                                        pg_cron every 15 min -> notify function
+                                         finds phones whose time just arrived in their
+                                         profile city, reads that date's reading,
+                                         picks the line ----------------------------> FCM HTTP v1 -> Android
+                                                                                      FCM -> APNs  -> iPhone
+```
+
+**Why the server sends it, not an alarm on the phone:** a phone alarm can only show what the app last
+downloaded. Someone who has not opened Sitara for three days would get a three-day-old line, and
+reaching people who did not open the app is the whole point of retention.
+
+- **Database, `supabase/0007_push.sql`:** `push_devices` (token as the key, `user_id` with
+  `on delete cascade`, platform, `note_minutes` default 420 = 7am, `paused`, `last_sent_date`,
+  `updated_at`). No direct access for app users; the app writes only through `save_push_device`, a
+  security-definer function. If a token belonged to an earlier account (after Delete my data, the
+  phone keeps its token but gets a new anonymous account), the row moves to the new account. The
+  `sitara-notify` cron job calls `notify` every 15 minutes.
+- **`notify` function (`supabase/functions/notify/`):** `index.ts` checks the cron secret, finds due
+  phones (chosen time arrived within the last 30 minutes, which covers one missed run, and nothing
+  sent today), marks `last_sent_date` *before* sending so a slow run can never double-send, sends,
+  and deletes dead tokens (app uninstalled). Several failures in one run email an alert. `fcm.ts`
+  talks to Firebase's HTTP v1 API without an SDK (signs a JWT with the service account, caches the
+  Google token for its hour). Android: channel `daily_note`, colour ink, 6-hour time to live. iPhone:
+  sound `sitara-bowl.caf`, collapse id `daily_note`. Without the `FCM_SERVICE_ACCOUNT` secret it does
+  nothing and says so, so deploying early is harmless. It imports the engine's shared files, so it
+  deploys from a tree with `engine-v1` merged.
+- **App, `services/push.dart` (`Push`):** starts Firebase from build-time values (no
+  `google-services.json` in the build or Gradle plugin), tracks `NoteState` (off, on, paused,
+  blocked), asks permission (`enable()`), re-sends the token on launch and when the app comes back
+  to the front (`refresh()`), and drops it after Delete my data (`forget()`). Never throws. On only
+  when the engine is on (`SITARA_SYNC`) **and** the Firebase values are in the build; otherwise the
+  app behaves exactly like v0.9.0. Phone flags in `LocalStore`: `daily_note_minutes`, `note_on`,
+  `note_paused`, `note_ready_shown`.
+
+### 12.5 The tone, and why Android locks it
+
+`design/sounds/sitara-bowl.wav` is the master, synthesised for Sitara by `design/sounds/make_tones.py`
+(a 432 Hz strike with singing-bowl overtones), so there is no licence to worry about. Hitesh picked
+it from three candidates. `res/raw/sitara_bowl.ogg` (Android) and `sitara-bowl.caf` (iPhone) are made
+from it with ffmpeg. Copies also sit in `/mnt/project-files/daily-note/tones/`.
+
+On Android, `MainActivity.kt` creates the "Daily note" channel with this tone and no vibration.
+**Android locks a channel's sound once the channel exists on a phone**, so changing the tone later
+needs a new channel id in both `MainActivity.kt` and `fcm.ts`. On iPhone the `.caf` must be added to
+the Runner target's Copy Bundle Resources, or iOS plays the default sound.
+
+### 12.6 One-time setup (Hitesh, about 20 minutes)
+
+1. Create the Firebase project "Sitara" at https://console.firebase.google.com as
+   sitaratoday@gmail.com, **Google Analytics off** (we add no analytics SDK).
+2. Add the Android app (`today.sitara.app`), download `google-services.json` to `app/config/`.
+3. Add the Apple app (`today.sitara.app`), download `GoogleService-Info.plist` to `app/config/`.
+4. Upload the APNs key (`.p8` file, its Key ID, Team ID `U74B27F6Y8`) under Project settings, Cloud
+   Messaging. Hitesh is creating this key in the Apple Developer account.
+5. Project settings, Service accounts, "Generate new private key"; save the JSON as
+   `~/.sitara/firebase-service-account.json` and back it up with the Play upload key. Never commit it.
+6. Supabase, Edge Functions, Secrets: add `FCM_SERVICE_ACCOUNT` with the whole JSON as its value.
+7. Run `supabase/0007_push.sql` in the SQL Editor.
+8. Deploy: `supabase functions deploy notify --no-verify-jwt`.
+
+Then fill `app/config/firebase.json` (gitignored; template `firebase.example.json`) with
+`FIREBASE_API_KEY`, `FIREBASE_PROJECT_ID`, `FIREBASE_SENDER_ID`, `FIREBASE_ANDROID_APP_ID` and
+`FIREBASE_IOS_APP_ID`. These ship inside every app and are not secret, but stay out of git. Build:
+
+```
+flutter run --dart-define-from-file=config/supabase.json --dart-define-from-file=config/firebase.json
+```
+
+iPhone also needs, in Xcode: the Push Notifications capability and Background Modes, Remote
+notifications (13).
+
+### 12.7 Privacy, testing, and what is not built
+
+- **Privacy:** a push token identifies a device, so it is personal data. Stored only for people who
+  said yes, only to send their note, deleted with the account. Before real users get it: a line in
+  the privacy policy, "Device or other IDs" in Play's Data safety form, and Identifiers, Device ID on
+  the App Store label and in `PrivacyInfo.xcprivacy` (14).
+- **Testing:** `flutter test` (includes `test/note_time_test.dart`) and
+  `node --test --experimental-strip-types supabase/functions/notify/pick.test.ts`. On a phone, pick a
+  time just after the next quarter hour and wait, or force a send from the SQL Editor (steps in
+  `docs/daily-note.md` section 8). Opt-in rate = distinct users in `push_devices` divided by rows in
+  `profiles`.
+- **Not built:** "a friend joined" pushes (the friend loop still shows a snackbar on next open), the
+  "just before my good hour" mode, and the newer `register()` API in `firebase_messaging`.
+
+## 13. iPhone (iOS) and smart links
+
+**Why iPhone now.** The original plan was Android first and iPhone only after retention was proven
+(D4). On 3 Dec 2026 that changed to building both in parallel (D70), because Hitesh expects most of
+the first 100 to 500 users (India metros, US, UK) to be on iPhones; on 4 Dec it was added that iPhone
+may even release first if Apple approves first. It is the same Flutter code; only the iOS project
+folder and a few platform guards differ.
+
+### 13.1 Where it stands (4 Dec 2026)
+
+| Item | State |
+| --- | --- |
+| Code | Branch `ios-setup` (pushed, commits 5219f69 and c47ae47). Merges cleanly into main. Merge it only **after** the v0.9.0 work (`app-engine`) lands, then delete the branch so there is one codebase |
+| Project settings | Bundle id `today.sitara.app`, iPhone only, iOS 15 minimum, Bindu paper icon, paper launch screen, privacy manifest (`ios/Runner/PrivacyInfo.xcprivacy`), Play Install Referrer guarded to Android only |
+| Signing | Apple Developer account, Individual, team `U74B27F6Y8` ("Hitesh Rai Rajwania"), Apple Account sitaratoday@gmail.com signed into Xcode. Steps in 6, "Signing and TestFlight" |
+| TestFlight | Build **0.8.0 (9)** uploaded. Internal group "Sitara Testers"; an External Testers group added, waiting on Apple's beta review (external testers need it, internal ones do not) |
+| App Store listing | Name reserved, SKU `sitara-ios`. All text and screenshots prepared in `store/appstore/` (14.3). Public submission waits for version 1.0.0 |
+| Test devices | Hitesh has **no iPhone** (an iPad and the Mac's iPhone 17 simulator). Richa's iPhone, on her own Apple ID, is the phone test device, through TestFlight |
+| Mac toolchain | macOS 27.2.1, Xcode 27.2, iOS 27.2 simulator. Local worktree `~/Projects/sitara-ios` on branch `ios-setup` |
+
+### 13.2 Still to do on iPhone
+
+- **v0.9.0 on iPhone:** after the merge, rebuild and upload (build number must be higher than 9).
+  The first public iPhone version will be 1.0.0 (14.6).
+- **Privacy manifest:** when the storage build lands, add
+  `NSPrivacyCollectedDataTypeCoarseLocation` (the typed current city) to `PrivacyInfo.xcprivacy`;
+  when the daily note ships, add Device ID if push tokens are stored per account.
+- **Capabilities in Xcode:** Push Notifications plus Background Modes, Remote notifications (the
+  `aps-environment` entitlement) for the daily note; Associated Domains (`applinks:sitara.today`) so
+  invite links open the app; Sign in with Apple only if Google sign-in ships, because Apple requires
+  it alongside other social logins.
+- **Tone:** add `design/sounds/sitara-bowl.caf` to Copy Bundle Resources (12.5).
+- **Known layout bug:** on the reveal screen the text ran about 30 points past the bottom on an
+  iPhone 17 sized screen. v0.9.0 pins the footnote and button (`_RevealLayout`, 8.1); recheck on the
+  simulator after the merge.
+- **iPad:** not supported (iPhone only). Revisit if testers ask.
+
+### 13.3 Friend invites on iPhone, and the smart links
+
+On Android an invite works through the Play Install Referrer: the Play link carries
+`invite=CODE&from=NAME`, and the newly installed app reads it on first launch (8.4). **iPhones have
+no install referrer**, so the App Store cannot pass the code to the new app. Hitesh chose to match
+invites ourselves rather than use a vendor (no Branch or AppsFlyer): first-party, private, ₹0.
+
+The website adds these links (pull request #1 on `hitrai007/sitara-web`, merged and live 5 Dec 2026):
+
+| Link | What it does |
+| --- | --- |
+| `sitara.today/get?c=<where>` | One "Get Sitara" link. Android goes to Play (the referrer carries the campaign), iPhone to the App Store, a laptop sees both |
+| `sitara.today/i/<code>?f=<name>` | Friend invite. Android goes to Play with `invite=<code>&from=<name>` in the referrer, the format the app already reads. iPhone: the tap is noted for one hour, then the App Store. If Sitara is already installed, the iPhone opens the app directly (`apple-app-site-association`, app id `U74B27F6Y8.today.sitara.app`, path `/i/*`) |
+| `/api/tap`, `/api/claim` | The first-open match on iPhone: a salted hash of the network address (IPv6 by /64), screen size and time zone. A code is returned only when exactly one recent tap matches; taps are deleted on match or after an hour |
+
+For the iPhone first-open match to work: `supabase/0003_invite_taps.sql` from the website repo (service-role only table and
+functions) must have run, and the Cloudflare Pages production variables `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`
+(secret) and `TAP_SALT` (secret) must be set (without them the links still route; only the iPhone match is off). Set `IOS_APP_STORE_ID` in `functions/_lib/stores.js` once the
+App Store id exists (until then iPhones see a "coming to iPhone" page). **App side, still to build
+(v0.9.x is on main now):** the Ask message links to `sitara.today/i/<code>` instead of the Play link,
+and on first launch the iPhone app calls `/api/claim` to pick up its code. Matching is probabilistic,
+so a miss simply means no "<name> added you" line; Settings, "Got an invite link?" stays as the manual
+fallback.
+
+## 14. Stores, testing, privacy and the road to 1.0.0
+
+### 14.1 Google Play
+
+- **Account:** personal developer account, developer name "Sitara Today", legal name Hitesh Rai
+  Rajwania, $25 paid. App "Sitara: How is your day?", `today.sitara.app`. Personal accounts created
+  after late 2023 must run a **closed test with at least 12 testers for 14 days in a row** before
+  Google allows a production release, so the clock matters.
+- **Status (5 Dec 2026):** closed-testing release **0.8.0 (9)** went in on 4 Dec with the full store
+  listing and every policy form; 16 testers listed (margin over 12, because the count is of people who
+  opted in and stayed). **12 testers had opted in on 5 Dec 2026**, so the 14-day clock runs to about
+  19 Dec, when "Apply for production" unlocks. v0.9.x (the build that stores data and talks to the
+  engine) replaces 0.8.0 in the closed test. Google Play's EU trader declaration (14.3) is next.
+- **Signing:** the upload key `~/.sitara/sitara-upload.jks` (alias `upload`) and `key.properties` live
+  only on Hitesh's Mac and must be backed up offline; Google holds the real app signing key (Play App
+  Signing). Lose the upload key and Google can reset it, slowly. Build: `flutter build appbundle`.
+- **Listing:** every field, image and the reasons in `store/play/README.md` (short and full
+  descriptions, 512 icon with the mark scaled for Play, 1024x500 feature graphic, 8 framed screenshots
+  of real v0.8.0 screens made with `tools/store-screens/`). Rules: Play's metadata policy (no "best",
+  no emoji, no keyword lists), only what the build really does (no daily notes, Ask Sitara answers,
+  paid reads or Google sign-in until they ship), lead with the good hour and the shared hour, Vedic
+  words only where needed.
+- **Data safety form:** filled on 4 Dec 2026 for the v0.9.0 storage build (D83), not for v0.8.0, so it
+  stays true once v0.9.0 replaces 0.8.0. Its answers mirror the App Store privacy label (14.3): the
+  person's name, birth details and typed current city, linked to their anonymous account, used only
+  to make readings, never shared or used for ads. Details a user types about someone else stay on the
+  phone and are not collected. Data deletion URL: https://sitara.today/delete. When the daily note
+  ships, add "Device or other IDs". The exact answers are in Play Console, App content, Data safety.
+- **Target audience:** 18 and over.
+
+### 14.2 Privacy and deletion pages (live)
+
+- https://sitara.today/privacy: the stored-chart policy went live on 4 Dec 2026. It says what is
+  stored in Supabase (first name, birth details, current city, chart, readings; only you can read
+  them), that the chart is computed on our own servers with no outside astrology service, that a
+  friend's details stay on your phone, and what the writer (Anthropic) receives.
+- https://sitara.today/delete (with `/delete-my-data` redirecting): how to delete in the app
+  (Settings, Delete my data) or by email, as Play requires.
+- **First name and the writer (fixed 5 Dec 2026):** the policy says Anthropic never receives your
+  name, but the writer prompt used to include the first name. Found while writing this handbook,
+  fixed the next morning: the name, birth details and account id never reach the model now (11.3),
+  deployed and tested on the server. Keep it that way; the policy depends on it.
+- **GDPR policy (parked):** a GDPR version of the policy (lawful basis, user rights, transfers out of
+  the EU) is ready on a preview, https://privacy-gdpr.sitara-today.pages.dev/privacy , approved by
+  Hitesh to go live with the storage build. An EU and UK representative (GDPR Article 27; Euverify,
+  about £490 a year, was the pick) is **not** being appointed yet: the trigger is about 100 users or
+  the first sale, whichever comes first.
+- Consent in the app (8.1) and Delete my data (8.5) were approved by Hitesh and ship in v0.9.0.
+- Rule (D83): no real person's data is stored until the consent line and this policy are live in the
+  same build. Birth data is personal data under India's DPDP Act 2023 and the UK GDPR.
+
+### 14.3 App Store (iPhone)
+
+Everything for App Store Connect is in `store/appstore/README.md`, with the text files and 8
+screenshots. The set actually uploaded is `screenshots-6.3/` at 1206x2622: App Store Connect asked for
+the 6.1 or 6.3 inch iPhone size and rejected 1320x2868 there (that larger set is kept in
+`screenshots/` in case a 6.9-inch slot is needed). Hitesh filled every field in App Store Connect on
+5 Dec 2026; "Add for Review" waits for the 1.0.0 build. Key points:
+
+- **The 4.3(b) risk.** Apple's guideline 4.3(b) rejects apps in "saturated categories", and astrology
+  is named. So the listing leads with what only Sitara does: the good hour, to the minute (subtitle
+  "Your good hour, to the minute", first screenshot) and the hour you share with someone close
+  (second screenshot, promotional text, review notes). If rejected, the answer is to show these more
+  plainly, not to argue.
+- **Keywords** (never shown to users, so they can carry the Vedic search terms the visible copy
+  avoids): `astrology,vedic,horoscope,kundli,jyotish,moon sign,zodiac,panchang,muhurat,rahu kaal,daily,timing`.
+  No word repeats one already in the name or subtitle, because Apple searches them together.
+- **Category** Lifestyle, no secondary. **Age rating** answers give 9+, then "Override to Higher Age
+  Rating", 18+, to match the terms and Play. **Sign-in required for review:** unticked (no login).
+- **App Privacy label:** Name, Coarse Location (typed city), Other User Content (birth details),
+  User ID; all linked, App Functionality only, no tracking. Keep in step with `PrivacyInfo.xcprivacy`.
+- **Countries:** every country except China mainland (extra licensing, and the AI writer is not
+  offered there), **EU included from day 1** (Hitesh, 5 Dec 2026, reversing an earlier "EU off at
+  launch"). Including the EU needs **DSA trader status** (the EU Digital Services Act: address, phone
+  and email shown on EU product pages): Apple's declaration was submitted 5 Dec 2026 and is in review
+  (can take weeks; the app is not sold in the EU until it is Active); Google Play's is next. And it
+  needs the GDPR policy (14.2) live before 1.0.0. Mac and Vision Pro availability is off.
+- **Release:** "Manually release this version", so the store launch can line up with Play and the
+  website. The App Store Connect version must be **1.0** to match a **1.0.0** build.
+
+### 14.4 Testing plan
+
+Hitesh and Claude are the testers for builds before the closed test; Hitesh reviews every copy and
+design change on a real phone. Closed testers: the 16 people listed on Play (Gmail addresses) and
+TestFlight invites to personal Apple IDs (Hitesh's iPad, Richa's iPhone). What to watch: the good hour
+landing at sensible times, unknown-birth-time readings, small screens, the daily note arriving on
+time, Delete my data, and the friend invite on both platforms.
+
+### 14.5 Phase 2: paid one-offs (designed, not built)
+
+D63 to D79: after the first release, two one-off purchases, no subscription. "Planning something
+big?" (₹499 / $7.99 / £6.99: the best days for a plan the person describes) and "How you two really
+are together" (₹299 / $4.99 / £4.99: a deeper read for two people). Payments built in-house with
+Flutter's `in_app_purchase` and a Supabase receipt check, no RevenueCat (D74). The ₹499 plan nets
+about ₹360 after store fees and tax. Build estimate 15 to 19 days. Mockup
+`design/mockups/paid-flows.html` (4.5); plan https://claude.ai/artifact/9EyAWqmNQRrieh7ftdV4mT .
+Until then the reading shows them as "Coming soon" doors that count taps.
+
+Phase 2 only (not needed for the free launch, Hitesh 4 Dec 2026): a business address for Play
+(required once an app sells things), a chartered accountant, GSTIN and LUT for export of services.
+
+### 14.6 Release checklist, from now to 1.0.0
+
+Version numbers: `version: X.Y.Z+N` in `app/pubspec.yaml`; N (the build number, Play's "version
+code") must go up on every upload to either store. 0.8.0 was build 9, 0.9.0 build 10, 0.9.1 build 11.
+
+Done on 5 Dec 2026: everything merged to main (5); server functions v3 deployed with the four fixes
+and the first-name privacy fix; website smart links merged; App Store Connect filled; Apple trader
+declaration submitted; 12 Play testers opted in. Still to go:
+
+1. Firebase setup (12.6), APNs key, then merge the daily note branch, run `0007_push.sql`, deploy
+   `notify` from main. Add the push token line to the privacy policy and Device ID to Play, Apple and
+   the privacy manifest.
+2. Confirm the website's `0003_invite_taps.sql` and Cloudflare variables are in place; build the app
+   side of iPhone invites (13.3).
+3. Put the GDPR privacy policy live with the storage build (14.2); Google Play trader declaration;
+   wait for Apple's trader status to turn Active.
+4. Build signed v0.9.x for Play closed testing and TestFlight; keep 12+ testers in until about 19 Dec.
+5. Bundle the fonts (currently fetched from Google at runtime), retake store screenshots from real
+   engine readings.
+6. Supabase to Pro ($25 a month) before real users, for backups and no pausing.
+7. Version 1.0.0 (build number higher than any before) to Play production and the App Store, released
+   manually on the same day as the website's launch.
+8. Appoint the EU and UK representative at about 100 users or the first sale (14.2).
+
+## 15. The website, sitara.today
+
+- **What:** a static Astro site (plain HTML, no client JavaScript), repo `hitrai007/sitara-web`,
+  hosted free on Cloudflare Pages. Every push to `main` goes live in about a minute. Plan doc:
+  https://claude.ai/artifact/PUNe1HacVZajeo9VRN1EE1 . Its README explains how to run and edit it.
+- **Pages:** landing, how it works, the 9 planet pages and 12 sign pages (`src/content/`), privacy,
+  terms, delete, 404. `www` redirects to the bare domain.
+- **Shared with the app:** `/glossary.json` is built from the same Markdown as the planet and sign
+  pages and copied into the app as `app/assets/content/glossary.json`, so the app's tap-to-explain
+  sheets and the site never disagree. "Read more" in those sheets opens the page with
+  `utm_source=app`. Update both together.
+- **Android app links:** `public/.well-known/assetlinks.json` names `today.sitara.app`; it needs the
+  Play App Signing SHA-256 fingerprint from Play Console so `sitara.today` links open the app.
+- **Smart links for iPhone and Android:** `/get`, `/i/<code>`, `/api/tap`, `/api/claim` and the
+  `apple-app-site-association` file, merged and live 5 Dec 2026 (13.3).
+- **Email:** Cloudflare Email Routing forwards hello@, privacy@ and grievance@sitara.today to the
+  project Gmail. Alerts are sent from a `send` subdomain through Resend, which leaves the forwarding
+  untouched.
+- **Queued:** a website section for the friend loop, proposed 3 Dec 2026
+  (https://claude.ai/artifact/GEnBYoR2dp5Pqya8TDUvxo); a lawyer's pass on the privacy policy before
+  public launch.
+
+## 16. Code reference: every file and public symbol
+
+All paths under `app/lib/`. Files marked (app-engine) arrive with v0.9.0; files marked (daily note) arrive with the daily note branch. Engine and server code is documented in `docs/ENGINE.md` and summarised in 10 and 11.
 
 **`main.dart`**: sets the system UI style and runs `SitaraApp`, which wraps `MaterialApp` in
 `ProfileScope` with a `ProfileController(MockRepository())`. Home is `OnboardingFlow`.
@@ -876,6 +1776,14 @@ Ask Sitara questions (`askQuestions`, `addAskQuestion`), `clearAll()` (Delete my
 **`features/settings/settings_sheet.dart`**: `showSettingsSheet`, `linkGoogleAccount`.
 **`features/settings/delete_data.dart`**: `showDeleteDataSheet`.
 
+**`data/cities.dart`** (v0.7.1): `City`, `loadCities()` (reads `assets/content/cities.tsv` once), `searchCities(all, query, limit, prefer)` (name prefix first, the preferred country first, old names such as Bombay map to new).
+
+**`features/home/reading_v5.dart`** (v0.5.0 redesign): the pieces of the reading layout in 8.3: `HoursBlockV5` (the good hour block), `DayPartsV5` and `_PastPart` (the day in parts, past parts folded), `MovedAreasV5`, `OneRemedyV5`, `WhyTaggedV5`; helper `minutesOnDay(iso, date)`.
+
+**`services/push.dart`** (daily note): `Push` with `NoteState` (off, on, paused, blocked), `enable()`, `refresh()`, `forget()`, time and pause saves (12.4). **`features/settings/note_time_sheet.dart`** (daily note): the quarter-hour time sheet with Pause.
+
+**`features/home/home_screen.dart`, first day** (app-engine, D84): `_NoYesterdayView` shows "Your first day with Sitara is today." / "Yesterday's reading isn't on your phone yet." / "See today" when there is no yesterday on the phone.
+
 **`widgets/starfield.dart`**: `Starfield` (sparse twinkling points, `CustomPainter`).
 
 **`widgets/intro_stars.dart`**: `IntroStars(target, color)`, the intro's twinkle-then-gather into the Bindu at `target`.
@@ -884,8 +1792,7 @@ Ask Sitara questions (`askQuestions`, `addAskQuestion`), `clearAll()` (Delete my
 stack, `_afterTime` picks persona and loads the natal chart, `_finish` goes to the reveal);
 `intro_step.dart` (`IntroStep`, `NameStep`); `birth_steps.dart` (`DobStep`, `TimeStep`,
 `TimeUnknownStep`, `PlaceStep.birth/current`, `_ChoiceTile`, `_PlaceTile`); `sign_reveal_steps.dart`
-(`_RevealLayout`: back arrow, footnote and button fixed, only the sign and its lines scroll (v0.9.0, so small
-phones and large text never push the button off screen), `SunRevealStep`, `MoonRevealStep`, `_MoonPicker`).
+(`_RevealLayout`, `SunRevealStep`, `MoonRevealStep`, `_MoonPicker`).
 
 **`features/reveal/reveal_screen.dart`**: `RevealScreen`, `_OrbitPainter`.
 
@@ -909,9 +1816,9 @@ warm or neutral only, never a flaw, D42), `assets/content/glossary.json`; `asset
 the site's `assetlinks.json` uses. The Kotlin namespace stays `app.sitara.sitara`.
 
 **Tests:** `test/core_test.dart` covers time formatting, Sun sign boundaries, parsing of every mock,
-the unknown-time persona, and the one-story rule.
+the unknown-time persona, and the one-story rule. `test/cities_test.dart` covers city search (prefix order, old names, preferred country). The daily note branch adds `test/note_time_test.dart`. Engine tests run with Node (`docs/ENGINE.md`).
 
-## 13. Conventions and hard rules
+## 17. Conventions and hard rules
 
 - No em dashes anywhere (copy, docs, code strings).
 - UI reads only the contracts. Vendors get adapters.
@@ -922,54 +1829,87 @@ the unknown-time persona, and the one-story rule.
 - Single quotes in Dart, `const` where possible, lints from `flutter_lints` plus a few extras
   (`analysis_options.yaml`).
 - No secrets in the repo (`key.properties`, keystores and `local.properties` are gitignored).
+- Never put a secret or the Supabase service-role key in the app; never paste a secret into chat.
+- Any new table holding a person's data references `auth.users (id) on delete cascade` and has
+  row-level security on, so Delete my data keeps deleting everything (11.2).
+- Decisions: nothing is a rule until it is a D-number in the decisions log; only Hitesh moves an item
+  to Decided. When citing a log item, add a one-line reminder of what it says.
+- Copy, design and flow changes are discussed with Hitesh first, with a mockup for UI changes, and
+  built only after his go-ahead. He reviews on a real phone.
+- Ask Hitesh before pushing to GitHub or doing anything destructive.
+- Nothing anchors to mornings: people open the app at any hour.
 
-## 14. Known gaps, debt and open questions
+## 18. Known gaps, open questions and who owes what
 
-**Built 2 Dec 2026 (v0.3.0, decisions D47 to D53 in the log):** intro subheading, name-only
-greeting, time-of-opening states, notification ask moved down, remedy bridge and no planet labels,
-tappable planet and sign explainers, edit details, morning-or-night question, "This day is for"
-people sheet, account interface (stub), no prices, warm-only trait lines, application id
-`today.sitara.app`.
+As of 5 Dec 2026. Update this section whenever an item closes.
 
-**Built 2 Dec 2026 (v0.5.0):** the approved daily reading redesign, the slow motion theme, honest
-notification copy, Coming soon moved to Settings, and Supabase anonymous accounts.
+### 18.1 Hitesh's open tasks (only he can do these)
 
-**Parked until the real engine exists** (from the redesign): "Ask about: Love, Family, Travel, Study"
-and an optional evening question "Anything on tomorrow?" that tomorrow's reading answers.
+| Task | Why it matters | Where the steps are |
+| --- | --- | --- |
+| Create the Firebase project and download the two config files | The daily note cannot switch on without it | 12.6 |
+| Create the APNs key (Apple push key) and upload it to Firebase | iPhone notes | 12.6, step 4 |
+| Keep 12+ Play testers opted in until about 19 Dec, then apply for production | Production release is locked until then | 14.1 |
+| Google Play EU trader declaration; watch Apple's trader status until Active | The EU is in from day 1 | 14.3 |
+| Confirm the website's invite SQL and three Cloudflare variables are in place | iPhone invite matching | 13.3 |
+| Appoint the EU and UK representative at about 100 users or the first sale | GDPR Article 27 | 14.2 |
+| Grok prompt for the Ask Sitara copy | The Ask Sitara door's wording | Ask the app thread |
+| Delete the 30-day test API key (`SITARA_ANTHROPIC_KEY`) when testing ends | Least access | Anthropic Console, API keys |
+| Back up `~/.sitara/` (Play upload key, its password, later the Firebase service account) offline | Losing the upload key slows every release | 6, 14.1 |
+| Supabase to Pro before real users | Backups, no pausing | 11 |
+| Phase 2 only: business address for Play, chartered accountant, GSTIN, LUT | Needed only when selling | 14.5 |
 
-**Built 2 Dec 2026 (v0.4.0, from Hitesh's phone review):** Bindu logo as the app and notification
-icon, small wordmark on the intro with "How is your day?" as the headline, footer wordmark, Edit per
-row in "This day is for", the "Get Sitara" visibility fix, third-person readings for other people.
+### 18.2 Engineering work still to do
 
-**Still to decide or do:** wire Supabase auth (setup steps in 8.5);  the in-depth remedies review with Hitesh; the "How you feel" area label on someone else's day
-(still second person).
+- **The good-hour mismatch** (10.4): the engine and the old mock disagreed on one test day
+  (12:25pm vs 6:39pm). Explained in 10.4; recheck on testers now that the four fixes are live.
+- **Google sign-in** (D51): built as an interface only (`linkGoogle` is a stub). Needed so a new
+  phone can get its account back. If it ships on iPhone, Sign in with Apple must ship with it.
+- **Daily note on iPhone:** Xcode capabilities and the `.caf` tone (13.2).
+- **iPhone invites in the app:** Ask links to `sitara.today/i/<code>`, first launch calls `/api/claim`
+  (13.3).
+- **Pair readings from both real charts** (a `pair` server function): "You and Riya" still scores
+  shared hours from mock data.
+- **"A friend joined" push:** the inviter now learns only on their next open (snackbar).
+- **Bundle the fonts** (Fraunces and Inter are fetched from Google at runtime); then the app needs no
+  font network call and works offline on first open.
+- **Analytics:** fake-door taps, notification opt-in, D7 and D30 are not wired to any dashboard. Taps
+  are counted on the phone only.
+- **Historical time zones** (Bombay Time, Calcutta Time, wartime clocks, P24) for old birth times.
+- **Privacy manifest and forms** for Coarse Location and Device ID (13.2, 14.1).
+- **Store screenshots** show mock readings; retake from real engine readings before 1.0.0.
+- **Cleanup:** unused tables in `tools/make_readings.py` (`ACTIONS`, `AREA_GUIDE`, `AREA_STRONG`,
+  `AREA_WEAK`, `AREA_LINE`, `SPLIT_FEEL`, `TARA_PLAIN`, `TOPIC`), and unused `Reading.dayShape`,
+  `signGlyph`, `bandColor`. Safe to remove in one commit.
+- **`flutter analyze`** does not start on Hitesh's Mac (macOS blocks the analyzer snapshot); use
+  `flutter test` and a debug build to catch errors until that is fixed.
 
-**iOS (4 Dec 2026, branch `ios-setup`):** runs on the iPhone simulator and a signed App Store IPA
-builds. On the reveal screen the text runs about 30 points past the bottom on an iPhone 17 sized
-screen (402 by 874 points), which debug builds show as a yellow and black stripe; it is shared code,
-so small Android phones may hit it too. Open: record the D4 change in the decisions log; invites from and to iPhones (8.4);
-push, Sign in with Apple and Associated Domains
-capabilities; whether to support iPad.
+### 18.3 Content and product questions still open
 
-**Engineering debt:**
-- The profile and people are kept on the phone (v0.7.0) but not synced; a new phone starts over.
-- The inviter learns a friend joined only on their next open (snackbar); push needs FCM.
-- Fonts fetched at runtime; bundle them before release.
-- Release signing not configured.
-- Real notification permission and scheduling not built.
-- No historical timezone handling yet (Bombay Time, Calcutta Time, P24). Mock times stay in the mock city's zone, so the header shows your city's name only when its zone matches (`cityLabel`).
-- `make_readings.py` still contains unused tables from earlier iterations (`ACTIONS`, `AREA_GUIDE`,
-  `AREA_STRONG`, `AREA_WEAK`, `AREA_LINE`, `SPLIT_FEEL`, `TARA_PLAIN`, `TOPIC` flavour text) and
-  `Reading.dayShape` / `day_shape` is no longer produced. Safe to remove in a cleanup commit.
-- `signGlyph`, `bandColor` and `Reading.dayShape` are now unused.
-- Remedies still show raw mantra names as titles and planet labels; pinned for Hitesh's review.
+- **Remedies review:** the in-depth pass with Hitesh is pending. Remedies still show raw mantra names
+  as titles; they must stay easy and free (D25).
+- **"How you feel" on someone else's day** is still written in the second person.
+- **Hindi or English only** (P14, with a Devanagari font question).
+- **The first 1,000 users plan:** markets and ad setup (P18 to P20); costs noted in 0 and in the log.
+- **Trademark filing:** before filing, the logo and the "Sitara" developer name need to be in place.
+- **Sidereal or tropical signs for Western users:** settled for now by D90 (Western Sun chip plus
+  Vedic Moon chip on the reveal); revisit if testers are confused.
+- **Writer cost:** Sonnet chosen (D82); re-check when the monthly bill passes about ₹10,000 (around
+  600 users with the night batch).
+- **iPad:** not supported; decide if testers ask.
+- Parked ideas from the reading redesign: "Ask about: Love, Family, Travel, Study" and an evening
+  question "Anything on tomorrow?". Do not build, do not design out.
 
-**Open product questions (decisions log):** brand voice details; English only or Hindi too (P14);
-first 1,000 users plan; fake-door tap targets; sidereal vs tropical signs for Western users; numeric
-score or bands only; five areas or fewer; anonymous auth (P4); markets and ad setup (P18 to P20);
-API pick (P22 to P26); content philosophy (P27).
+### 18.4 What earlier versions built (for orientation)
 
-## 15. History
+v0.3.0 (2 Dec 2026): intro subheading, name-only greeting, time-of-opening states, notification ask
+moved down, remedy bridge with no planet labels, tappable planet and sign explainers, edit details,
+the morning-or-night question, the "This day is for" people sheet, account interface, no prices,
+warm-only trait lines, application id `today.sitara.app`. v0.4.0: Bindu logo as app and notification
+icon, wordmark, third-person readings for other people. v0.5.0: the approved daily reading redesign,
+slow motion theme, honest notification copy, Supabase anonymous accounts. Every version is in 19.
+
+## 19. History
 
 | Date | Tag | What changed |
 | --- | --- | --- |
@@ -978,10 +1918,14 @@ API pick (P22 to P26); content philosophy (P27).
 | 1 Dec 2026 | v0.1.1 | After Grok's review: one story per day, type-only hour block, chapters, only moved areas, plain Why, wider window for unknown birth time, coming-soon follow-up question |
 | 1 Dec 2026 | v0.2.0 | Forecast-first voice ("It's the sky, not you, and it passes"), voice guide, what-the-hour-suits, when-it-gets-better look-ahead |
 | 1 Dec 2026 | | App named "Sitara" on the home screen; INTERNET permission for fonts; release APK side-loaded on Hitesh's phone; this handbook |
-| 5 Dec 2026 | v0.9.1 | Fixes from Hitesh's v0.9.0 review: Yesterday on day one says why, "Even all day" shown once instead of three labels, "A slow patch", new "Leave empty" line; the engine now writes yesterday on a person's first day |
-| 4 Dec 2026 | v0.9.0 | Real readings from the Sitara engine on the server (D83): profile sync after the consent line, Moon sign after the birth place, "Writing your day", readings kept on the phone, Delete my data, one-time consent for older profiles, sign reveal screens keep the button on screen on small phones |
-| 4 Dec 2026 | | App Store listing prepared: subtitle, promotional text, keywords, review notes, age rating (override 18+) and App Privacy answers, header asset, 8 screenshots at 1320x2868 (`store/appstore/`) |
-| 4 Dec 2026 | | Google Play store listing: short and full descriptions, 512 icon (mark scaled for Play), feature graphic, 8 framed screenshots of real v0.8.0 screens (`store/play/`) |
+| 5 Dec 2026 | | Everything merged to main (app v0.9.1, engine and server, iOS project, App Store listing, this handbook). Writer privacy fix: no name or account id sent to the model. Website smart links live. EU included from day 1; App Store Connect filled; Apple trader declaration submitted; GDPR policy parked until the storage build; brand and store asset pack with a tracker (`/mnt/project-files/assets/`) |
+| 5 Dec 2026 | v0.9.1 | Fixes from Hitesh's v0.9.0 review: Yesterday on day one says why, "Even all day" shown once instead of three labels, "A slow patch", new "Leave empty" line; server functions v3 live with D84 to D87 |
+| 4 Dec 2026 | | This handbook rewritten as the single hand-over document: start-here summary, every decision, brand kit, mockups and screenshots in the repo, backend, daily note, iPhone, stores, website, glossary |
+| 4 Dec 2026 | | Daily note built on its branch (D88, D89): server-sent push with the good hour, time picker, bowl tone; waits on Firebase |
+| 4 Dec 2026 | | Four reading fixes decided (D84 to D87: first-day Yesterday, day-part labels, "Even all day", stuck-stretch copy); D90 keeps both sign chips on the reveal |
+| 4 Dec 2026 | v0.9.0 | App wired to the real engine (version code 10): consent line, server storage (D83), Delete my data deletes the account, reveal reads the real chart, small-screen reveal fix |
+| 4 Dec 2026 | | Engine server deployed on Supabase (refresh, nightly, collect; Sonnet writer; alerts); privacy policy with stored chart and /delete page live |
+| 4 Dec 2026 | | Google Play store listing: short and full descriptions, 512 icon (mark scaled for Play), feature graphic, 8 framed screenshots of real v0.8.0 screens (`store/play/`); closed test 0.8.0 (9) submitted. App Store listing prepared (`store/appstore/`); TestFlight 0.8.0 (9) uploaded |
 | 4 Dec 2026 | | iOS signing (team U74B27F6Y8) and the first signed App Store IPA, 0.8.0 build 9 (6, "Signing and TestFlight") |
 | 4 Dec 2026 | | iOS project prepared on branch `ios-setup`: bundle id `today.sitara.app`, iPhone only, iOS 15, Bindu paper icon, paper launch screen, privacy manifest, Play Install Referrer guarded to Android (6, "Building for iOS") |
 | 4 Dec 2026 | v0.8.0 | Yesterday · Today · Tomorrow on home, yesterday check-in, Ask Sitara door, "The day" tag, intro stars gather into the Bindu, then the home declutter (day pill, date above the headline, no drift on reading screens, Ask Sitara after the day, reworked check-in, "Add someone close") |
@@ -991,3 +1935,78 @@ API pick (P22 to P26); content philosophy (P27).
 | 2 Dec 2026 | v0.5.0 | Daily reading redesign (time-aware headline, theme line, day in parts, moved areas, one remedy, tagged Why), slow motion theme, honest notification copy, Supabase anonymous accounts |
 | 2 Dec 2026 | v0.4.0 | Bindu logo and wordmark, intro headline fix, Edit in the people sheet, Get Sitara fix, third-person readings for others |
 | 2 Dec 2026 | v0.3.0 | Phone feedback round: time-of-opening states, people sheet, edit details, morning-or-night question, remedy bridge, glossary explainers, account interface, notification ask on scroll, application id `today.sitara.app` |
+
+## 20. Glossary
+
+Plain definitions of every term this handbook and the code use. Astrology terms never appear in the
+app's main copy (3); they live in the engine, in tappable explainers and in store keywords.
+
+**Astrology (the engine's vocabulary)**
+
+| Term | Meaning |
+| --- | --- |
+| Vedic astrology (Jyotish) | The Indian system Sitara uses underneath. It leans heavily on the Moon and on time-of-day cycles |
+| Sidereal zodiac | Signs measured against the fixed stars. Vedic astrology uses it; Western astrology uses the tropical zodiac, which today sits about 24 degrees away, so a Western "Leo" is often a Vedic "Cancer" |
+| Tropical zodiac | The Western zodiac, tied to the seasons. Sitara shows the Western Sun sign once, on the reveal, as a familiar anchor (D90) |
+| Lahiri ayanamsa | The standard correction (about 24 degrees in 2026) that converts tropical positions to sidereal ones. India's government almanac uses it |
+| Sun sign, Moon sign | The sign the Sun or the Moon was in at birth. Vedic readings lead with the Moon sign (D27, D28). Always labelled, never a bare "Leo" |
+| Lagna (ascendant) | The sign rising on the eastern horizon at the birth moment. Needs an exact birth time, so it is null when the time is unknown |
+| Nakshatra | One of 27 slices of the sky the Moon passes through, about one a day |
+| Tara (tara bala) | How today's Moon nakshatra relates to the birth nakshatra, in a cycle of nine; some are easy, some are hard. Needs the birth Moon, so it is skipped with an unknown time |
+| Chandra bala | How today's Moon sign sits relative to the birth Moon sign (which house it falls in, counted from it) |
+| Dasha (Vimshottari) | A 120-year timeline of planetary periods computed from the birth Moon; the current period colours longer stretches |
+| Hora | A planetary hour. From sunrise, the day is cut into 12 equal parts (and the night into 12), each ruled by a planet in a fixed order. The good hour is chosen from these |
+| Rahu Kaal, Yamaganda, Gulika | Daily stretches (about 90 minutes each) traditionally avoided for new starts. The engine keeps the good hour out of them |
+| Choghadiya | Another split of day and night into eight parts, each rated; used as a tie-breaker |
+| Tithi | The lunar day, from the angle between Sun and Moon (30 a month) |
+| Yoga (panchang) | A daily value from the Sun and Moon positions added together; one of the five almanac elements |
+| Panchang | The Hindu almanac: tithi, weekday, nakshatra, yoga and karana |
+| Muhurat | An auspicious moment chosen for an event. The paid "Planning something big?" read is a plain-language muhurat |
+| Rahu, Ketu | The Moon's two orbital nodes, treated as shadow planets |
+| Swiss Ephemeris | The reference astronomy library used to check the engine's accuracy (`tools/api-eval/`); not shipped, because of its AGPL licence |
+| Jagannatha Hora | Free Windows astrology software used as a public reference; the planned 8-chart check against it was skipped (no Windows PC) |
+
+**Product words**
+
+| Term | Meaning |
+| --- | --- |
+| The good hour | The stretch of the day, to the minute, that suits the person best, with what it suits. The heart of the product |
+| The day | The reading's one-line theme for the day (its label on screen) |
+| Band | The day's or a part's feel on a five-step scale, shown in words, never as numbers |
+| Day parts | The day cut where the Moon changes nakshatra or sign, each with a label (D85) |
+| Daily note | The one push notification a day (12) |
+| Fake door | A button for a feature that is not built yet, which counts taps to measure demand (Ask Sitara, Coming soon) |
+| Friend loop | Adding someone close, inviting them on WhatsApp and seeing the hour you share (8.4, D62) |
+| D-number, P-number | A decided rule, or a proposal only, in the decisions log (2) |
+| G1, G2 | The governing principles: value before friction and no dark patterns; login only when it gives real value |
+
+**Engineering and services**
+
+| Term | Meaning |
+| --- | --- |
+| Flutter, Dart | The cross-platform app framework and its language; one codebase for Android and iPhone |
+| Supabase | Hosted Postgres database with accounts, row-level security, server functions and scheduled jobs (11) |
+| Anonymous account | A real account created silently on first open, with no email or password (D47) |
+| RLS (row-level security) | Database rules that let each signed-in person read only their own rows |
+| Security-definer function | A database function that runs with its owner's rights, so the app can do one narrow thing (like accept an invite) without broad table access |
+| Edge Function | A small server program on Supabase (Deno, TypeScript): `refresh`, `nightly`, `collect`, `notify` |
+| pg_cron | The database's scheduler, which calls the Edge Functions on a timetable |
+| Vault | Supabase's encrypted store for secrets the database itself needs |
+| Message Batches API | Anthropic's half-price overnight batch mode, which the `nightly` job uses |
+| Validator, template fallback | The checks every AI-written line must pass (no invented times, banned words, dashes), and the plain templated reading kept if writing fails |
+| Resend | The email service that sends alerts |
+| FCM | Firebase Cloud Messaging, Google's push service; also relays to Apple's |
+| APNs | Apple Push Notification service; needs a `.p8` key from the Apple Developer account |
+| Notification channel | Android's per-type notification settings; its sound is fixed once created (12.5) |
+| Install Referrer | Play's way of passing link parameters to an app on first launch; iPhones have no equivalent (13.3) |
+| AASA, assetlinks.json | The files on sitara.today that let iPhone and Android open matching links in the app |
+| AAB, IPA | The Android App Bundle and iOS app archive uploaded to the stores |
+| Version code, build number | The whole number after `+` in `pubspec.yaml`; must rise on every upload |
+| Closed testing | Play's invite-only track; new personal accounts need 12 testers for 14 days before production |
+| TestFlight | Apple's beta app; internal testers need no review, external testers need a beta review |
+| Data safety, App Privacy label | The privacy forms Play and Apple show on the store page |
+| PrivacyInfo.xcprivacy | The privacy manifest inside the iPhone app, which must match the App Privacy label |
+| Guideline 4.3(b) | Apple's rule against apps in saturated categories such as astrology (14.3) |
+| DPDP Act | India's Digital Personal Data Protection Act 2023; birth details are personal data under it |
+| D7, D30 | The share of new users still opening the app 7 and 30 days later. Targets: above 25% and above 10% |
+| Opt-in rate | The share of users who allow the daily note. Target above 60% |

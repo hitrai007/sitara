@@ -1,0 +1,457 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Sitara paid flows</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,400..600,0..100;1,9..144,400..500,0..100&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* Layout: two storyboards. Each flow is a numbered run of phone screens (the order is the flow),
+   in the app's own paper look; reveal screens use the app's night palette. Notes sit under each step. */
+:root{
+  --bg:#EFEBE4; --fg:#26232F; --fg-soft:#5A5566; --rule:#D9D2C7; --card:#F8F5F0; --tag:#E4DDF2; --tag-fg:#4B3F86;
+  --paper:#F6F2EC; --paperDeep:#EDE7DE; --ink:#1F1D2B; --inkSoft:#4A4658; --muted:#8A8597; --dusk:#7B6FAE; --bindu:#6F5FA8; --duskSoft:#E6E1F3;
+  --gold:#C6A664; --night:#15142A; --nightSoft:#24223F;
+  --display:"Fraunces", Georgia, "Times New Roman", serif;
+  --body:"Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#17161F; --fg:#ECE8F2; --fg-soft:#A9A3B8; --rule:#34313F; --card:#201E2A; --tag:#2E2946; --tag-fg:#C9C0F0; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#17161F; --fg:#ECE8F2; --fg-soft:#A9A3B8; --rule:#34313F; --card:#201E2A; --tag:#2E2946; --tag-fg:#C9C0F0; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:15px;line-height:1.55;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:40px 72px}
+.wrap{max-width:1240px;margin:0 auto;display:flex;flex-direction:column;gap:56px}
+.hdr{display:flex;flex-direction:column;gap:10px;max-width:780px}
+.eyebrow{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--fg-soft)}
+h1{font-family:var(--display);font-variation-settings:"SOFT" 100;font-weight:500;font-size:clamp(30px,4vw,42px);line-height:1.12;margin:0;text-wrap:balance}
+h2{font-family:var(--display);font-variation-settings:"SOFT" 100;font-weight:500;font-size:28px;line-height:1.2;margin:0;text-wrap:balance}
+.lede{color:var(--fg-soft);margin:0;max-width:70ch}
+.sample{display:inline-block;background:var(--tag);color:var(--tag-fg);font-size:12.5px;padding:3px 10px;border-radius:99px;font-weight:500}
+section.flow{display:flex;flex-direction:column;gap:24px}
+.fh{display:flex;flex-direction:column;gap:6px;max-width:780px}
+.fh .n{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--dusk);font-weight:600}
+.fh p{margin:0;color:var(--fg-soft)}
+.row{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(286px,100%),1fr));gap:34px 26px;align-items:start}
+.step{display:flex;flex-direction:column;gap:10px;min-width:0;max-width:320px;width:100%;justify-self:center}
+.sc{display:flex;gap:10px;align-items:baseline}
+.sc .num{font-family:var(--display);font-size:22px;color:var(--dusk);font-weight:500;min-width:22px}
+.sc b{font-weight:600;font-size:14px}
+.sc span{display:block;color:var(--fg-soft);font-size:12.5px}
+.note{margin:0;color:var(--fg-soft);font-size:13px}
+.sc .alt,.alt{display:inline-block;width:auto;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;font-weight:600;background:var(--tag);color:var(--tag-fg);padding:2px 8px;border-radius:99px;margin-left:6px}
+
+/* phone */
+.phone{position:relative;width:100%;min-height:560px;background:var(--paper);color:var(--ink);border-radius:30px;
+  box-shadow:0 0 0 6px #1d1b24,0 0 0 7px #3a3744,0 22px 44px -22px rgba(20,16,40,.45);overflow:hidden;display:flex;flex-direction:column}
+.phone.night{background:var(--night);color:#F1EEF8}
+.sb{display:flex;justify-content:space-between;padding:11px 20px 0;font-size:11.5px;font-weight:600}
+.sb i{font-style:normal;letter-spacing:2px;font-size:9px}
+.scr{padding:14px 20px 22px;display:flex;flex-direction:column;flex:1}
+.back{display:flex;align-items:center;gap:6px;color:var(--muted);font-size:13px}
+.back svg{width:14px;height:14px;stroke:var(--muted)}
+.kick{margin-top:16px;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--dusk);font-weight:500}
+.hl{font-family:var(--display);font-variation-settings:"SOFT" 50;font-weight:500;font-size:25px;line-height:1.17;margin:6px 0 0;text-wrap:balance}
+.hl.sm{font-size:22px}
+.t{color:var(--dusk)}
+.under{margin:10px 0 0;color:var(--inkSoft);font-size:14px}
+.sl{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:20px 0 8px}
+.cta{margin-top:auto;padding-top:18px}
+.btn{display:block;text-align:center;background:var(--ink);color:var(--paper);border-radius:99px;padding:12px 0;font-size:14.5px;font-weight:500}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px var(--rule)}
+.btn+.btn{margin-top:8px}
+.fine{margin-top:8px;text-align:center;color:var(--muted);font-size:11.5px}
+.ex{text-decoration:underline dotted;text-underline-offset:3px;text-decoration-color:var(--muted)}
+
+/* home-ish */
+.mini{color:var(--muted);font-size:12.5px}
+.homeask{margin-top:12px;background:var(--paperDeep);border-radius:18px;padding:14px 16px}
+.card{margin-top:10px;background:var(--paperDeep);border-radius:18px;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.card b{display:block;font-weight:600;font-size:14.5px}
+.card small{display:block;color:var(--muted);font-size:12.5px}
+.card.hot{background:var(--paper);box-shadow:0 0 0 1.5px var(--dusk),0 8px 22px -12px rgba(111,95,168,.5)}
+.card svg{width:16px;height:16px;stroke:var(--inkSoft);flex:none}
+.tap{position:absolute;width:30px;height:30px;border-radius:50%;background:rgba(123,111,174,.25);box-shadow:0 0 0 6px rgba(123,111,174,.12)}
+
+/* chips */
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chip{padding:8px 13px;border-radius:99px;background:var(--paperDeep);font-size:13.5px;color:var(--ink)}
+.chip.on{background:var(--ink);color:var(--paper)}
+.person{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--paperDeep);font-size:14.5px}
+.person small{display:block;color:var(--muted);font-size:12px}
+.tick{width:20px;height:20px;border-radius:6px;background:var(--ink);display:grid;place-items:center}
+.tick svg{width:12px;height:12px;stroke:var(--paper)}
+.tick.off{background:transparent;box-shadow:inset 0 0 0 1.5px var(--rule)}
+.addp{color:var(--bindu);font-size:14px;padding:10px 0}
+
+/* month grid */
+.cal{margin-top:14px}
+.cal .mh{display:flex;justify-content:space-between;font-size:12.5px;color:var(--muted);margin-bottom:6px}
+.cal .g{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;font-size:12px;text-align:center;font-variant-numeric:tabular-nums}
+.cal .g span{padding:6px 0;border-radius:8px;color:var(--inkSoft);position:relative}
+.cal .g .dw{color:var(--muted);font-size:10.5px;padding:2px 0}
+.cal .g .o{color:#C8C1B6}
+.wk{grid-column:1/-1;display:grid;grid-template-columns:repeat(7,1fr);gap:2px;border-radius:10px}
+.wk.soft{background:linear-gradient(90deg,rgba(123,111,174,.10),rgba(123,111,174,.16),rgba(123,111,174,.10))}
+.wk.glow{background:linear-gradient(90deg,rgba(123,111,174,.20),rgba(123,111,174,.32),rgba(123,111,174,.20));box-shadow:0 0 18px rgba(123,111,174,.35);animation:gl 3.2s ease-in-out infinite}
+@keyframes gl{50%{box-shadow:0 0 26px rgba(123,111,174,.55)}}
+.wk.avoid span{color:#B9B1C4}
+.legend{display:flex;gap:14px;margin-top:8px;font-size:11.5px;color:var(--muted)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+
+/* sheet */
+.dim{background:#7a7672}
+.sheet{margin-top:auto;background:var(--paper);border-radius:24px 24px 0 0;padding:12px 20px 22px}
+.grab{width:38px;height:4px;border-radius:4px;background:#3a3744;margin:0 auto 14px}
+.sheet h4{font-family:var(--display);font-weight:500;font-size:20px;line-height:1.25;margin:0;font-variation-settings:"SOFT" 100;text-wrap:balance}
+.list{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-direction:column;gap:7px;font-size:13.5px;color:var(--inkSoft)}
+.list li{display:flex;gap:9px}
+.list li::before{content:"";flex:none;width:6px;height:6px;border-radius:50%;background:var(--dusk);margin-top:.55em}
+.price{margin-top:14px;font-family:var(--display);font-size:22px;font-weight:500}
+.price small{font-family:var(--body);font-size:13px;color:var(--muted);font-weight:400}
+.gift{margin-top:6px;font-size:12.5px;color:var(--inkSoft);display:flex;gap:6px;align-items:center}
+.gift i{width:7px;height:7px;border-radius:50%;background:var(--gold);flex:none}
+
+/* result */
+.big{font-family:var(--display);font-size:28px;font-weight:500;line-height:1.1;margin-top:6px}
+.hours{font-family:var(--display);font-size:20px;color:var(--dusk);margin-top:4px}
+.kv{display:flex;flex-direction:column;gap:2px;padding:9px 0;border-bottom:1px solid var(--paperDeep);font-size:13.5px}
+.kv b{font-weight:600}
+.kv span{color:var(--inkSoft)}
+.acts{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.act{flex:1;min-width:0;text-align:center;font-size:12px;padding:9px 4px;border-radius:12px;background:var(--paperDeep);color:var(--ink)}
+.para{font-size:13.5px;color:var(--inkSoft);margin:6px 0 0}
+.mantra{margin-top:12px;border:1px solid var(--paperDeep);border-radius:14px;padding:11px 13px}
+.mantra b{font-family:var(--display);font-weight:500;font-size:16px}
+.mantra p{margin:3px 0 0;font-size:12.5px;color:var(--muted)}
+
+/* plans list */
+.plan{margin-top:10px;border-radius:16px;background:var(--paperDeep);padding:13px 15px}
+.plan b{display:block;font-weight:600;font-size:14.5px}
+.plan .d{font-family:var(--display);color:var(--dusk);font-size:16px;margin-top:2px}
+.plan small{display:block;color:var(--muted);font-size:12px;margin-top:4px}
+.plan .chg{display:inline-block;margin-top:8px;font-size:12.5px;color:var(--ink);font-weight:600}
+.plan.past{background:transparent;box-shadow:inset 0 0 0 1px var(--paperDeep)}
+.plan.past b,.plan.past .d{color:var(--muted)}
+
+/* reveals */
+.rv{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px 22px 30px;gap:6px}
+.rv .rk{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:#A69FD0}
+.rv .rh{font-family:var(--display);font-size:27px;line-height:1.15;font-weight:500;font-variation-settings:"SOFT" 100;text-wrap:balance}
+.rv .rs{color:#BDB7D2;font-size:13.5px;max-width:28ch}
+.stage{position:relative;width:220px;height:170px;margin:8px 0 10px}
+.fgrid{position:absolute;inset:0;display:grid;grid-template-columns:repeat(7,1fr);gap:3px;font-size:11px;color:#57537A;align-content:start;font-variant-numeric:tabular-nums}
+.fgrid span{padding:4px 0}
+.fgrid .tgt{color:#F1EEF8}
+.fdot{position:absolute;width:6px;height:6px;border-radius:50%;background:var(--gold);left:var(--tx);top:var(--ty);margin:-3px 0 0 -3px;animation:gather 5s cubic-bezier(.5,0,.2,1) infinite}
+@keyframes gather{0%,10%{transform:translate(var(--x),var(--y));opacity:.5}55%,85%{transform:translate(0,0);opacity:1}100%{transform:translate(0,0);opacity:0}}
+.halo{position:absolute;left:var(--tx);top:var(--ty);width:28px;height:28px;margin:-14px 0 0 -14px;border-radius:50%;box-shadow:0 0 0 1.5px var(--gold);animation:halo 5s ease-out infinite;opacity:0}
+@keyframes halo{0%,52%{opacity:0;transform:scale(.4)}62%{opacity:1;transform:scale(1)}88%{opacity:.8}100%{opacity:0;transform:scale(1.4)}}
+.merge{position:relative;width:200px;height:120px;margin:6px 0 8px}
+.md{position:absolute;top:50%;width:14px;height:14px;margin-top:-7px;border-radius:50%}
+.md.a{left:20px;background:#B7AEE6;animation:ma 5s cubic-bezier(.6,0,.2,1) infinite}
+.md.b{right:20px;background:var(--gold);animation:mb 5s cubic-bezier(.6,0,.2,1) infinite}
+.md.c{left:50%;margin-left:-11px;width:22px;height:22px;margin-top:-11px;background:radial-gradient(circle,#F3E6C5,#C6A664 60%,#9E8FD8);animation:mc 5s ease-out infinite;opacity:0;box-shadow:0 0 30px rgba(198,166,100,.6)}
+@keyframes ma{0%,15%{transform:translateX(0);opacity:1}55%{transform:translateX(73px);opacity:1}60%,100%{transform:translateX(73px);opacity:0}}
+@keyframes mb{0%,15%{transform:translateX(0);opacity:1}55%{transform:translateX(-73px);opacity:1}60%,100%{transform:translateX(-73px);opacity:0}}
+@keyframes mc{0%,54%{opacity:0;transform:scale(.6)}64%{opacity:1;transform:scale(1.15)}75%,92%{opacity:1;transform:scale(1)}100%{opacity:0}}
+.names{display:flex;justify-content:space-between;width:200px;font-size:12px;color:#8F89B3;margin-top:-6px}
+
+/* relationship */
+.pagehead{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:13px}
+.shared{margin-top:16px;display:grid;grid-template-columns:76px 1fr;gap:10px;align-items:baseline}
+.shared .lab{color:var(--muted);font-size:12.5px}
+.shared .tm{font-family:var(--display);font-size:20px;color:var(--dusk)}
+.shared .what{font-size:13px;color:var(--inkSoft)}
+.rs-sec{padding:11px 0;border-bottom:1px solid var(--paperDeep)}
+.rs-sec h5{margin:0;font-family:var(--display);font-weight:500;font-size:17px;font-variation-settings:"SOFT" 100}
+.rs-sec p{margin:3px 0 0;font-size:13.5px;color:var(--inkSoft)}
+.rs-sec:last-child{border-bottom:0}
+.contents{list-style:none;padding:0;margin:8px 0 0;display:flex;flex-direction:column}
+.contents li{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--paperDeep);font-size:14px}
+.contents li svg{width:13px;height:13px;stroke:var(--muted)}
+.likely{display:inline-flex;align-items:center;gap:6px;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;font-weight:600;color:#8A6A2E;background:#F2E8D3;padding:3px 8px;border-radius:99px}
+.invite{margin-top:12px;background:var(--paperDeep);border-radius:14px;padding:12px 14px;font-size:13px;color:var(--inkSoft)}
+.invite b{display:block;color:var(--ink);font-size:14px;font-weight:600}
+.invite .row2{display:flex;gap:14px;margin-top:8px;font-size:13px;font-weight:600}
+.invite .row2 span:last-child{color:var(--muted);font-weight:500}
+.toggle{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid var(--paperDeep);font-size:14px}
+.toggle small{display:block;color:var(--muted);font-size:12px}
+.sw{width:38px;height:22px;border-radius:99px;background:var(--rule);position:relative;flex:none}
+.sw::after{content:"";position:absolute;left:3px;top:3px;width:16px;height:16px;border-radius:50%;background:#fff}
+.sw.on{background:var(--ink)}.sw.on::after{left:19px}
+.sharp{animation:sharp 5s ease-in-out infinite}
+@keyframes sharp{0%,20%{filter:blur(3px);opacity:.55}55%,90%{filter:blur(0);opacity:1}100%{filter:blur(0);opacity:1}}
+.upd{display:inline-block;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--bindu);background:var(--duskSoft);padding:1px 6px;border-radius:99px;margin-left:6px;vertical-align:2px;font-family:var(--body);font-weight:600}
+
+.boxes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(330px,100%),1fr));gap:22px}
+.box{background:var(--card);border:1px solid var(--rule);border-radius:16px;padding:20px 22px;min-width:0}
+.box h3{font-family:var(--display);font-weight:500;font-size:19px;margin:0 0 10px;font-variation-settings:"SOFT" 100}
+.box p,.box li{color:var(--fg-soft);font-size:14px}
+.box p{margin:0 0 8px}.box p:last-child{margin:0}
+.box ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:7px}
+.box b{color:var(--fg);font-weight:600}
+@media (prefers-reduced-motion:reduce){.fdot,.halo,.md,.wk.glow,.sharp{animation:none}.fdot{transform:none}.halo{opacity:1}.md.a,.md.b{opacity:0}.md.c{opacity:1}}
+</style>
+
+<div class="wrap">
+  <header class="hdr">
+    <div class="eyebrow">Sitara · monetization · mockups only, no code yet</div>
+    <h1>Two things worth paying for, step by step</h1>
+    <p class="lede">Both flows follow the same shape. A free preview that's true, a clear price that's yours to keep, then a reveal. The free extras (a date change, a sharper read) are reveals too, so they feel like a gift rather than a settings change. Prices are the ones from our discussion and aren't final.</p>
+    <div><span class="sample">Sample people: Ananya and Rohit in Bengaluru · Meera and Kabir in London</span></div>
+  </header>
+
+  <!-- ================= FLOW 1 ================= -->
+  <section class="flow">
+    <div class="fh"><span class="n">Flow 1 · ₹499 · one event</span><h2>Planning something big?</h2>
+      <p>Ananya and her husband Rohit are moving home sometime in January. She wants the right day.</p></div>
+    <div class="row">
+
+      <div class="step"><div class="sc"><span class="num">1</span><div><b>Entry from home</b><span>The card already sits below Ask Sitara</span></div></div>
+        <div class="phone"><div class="sb"><span>10:12</span><i>●●● ▮</i></div><div class="scr">
+          <div class="mini">… the day in parts, what moved today</div>
+          <div class="homeask"><b style="font-family:var(--display);font-weight:500;font-size:17px">Ask Sitara</b> <span style="font-size:10px;letter-spacing:.06em;text-transform:uppercase;font-weight:600;color:var(--bindu);background:var(--duskSoft);padding:2px 7px;border-radius:99px;margin-left:4px">Early access</span><div class="mini" style="margin-top:4px">Talk through your day, the people in it, or your home.</div></div>
+          <div class="card"><div><b>See your day with someone close</b><small>Partner, family or a friend</small></div><svg viewBox="0 0 16 16" fill="none" stroke-width="1.6"><path d="M3 8h10M9 4l4 4-4 4"/></svg></div>
+          <div class="card hot" style="position:relative"><div><b>Planning something big?</b><small>Find the best day for it, for you and the people in it.</small></div><svg viewBox="0 0 16 16" fill="none" stroke-width="1.6"><path d="M3 8h10M9 4l4 4-4 4"/></svg><span class="tap" style="right:38px;top:16px"></span></div>
+          <div class="mini" style="margin-top:14px">"Coming soon" comes off. The card is live.</div>
+        </div></div></div>
+
+      <div class="step"><div class="sc"><span class="num">2</span><div><b>What are you planning?</b><span>One tap. The type is fixed after paying</span></div></div>
+        <div class="phone"><div class="sb"><span>10:12</span><i>●●● ▮</i></div><div class="scr">
+          <div class="back"><svg viewBox="0 0 14 14" fill="none" stroke-width="1.8"><path d="M9 3L5 7l4 4"/></svg>Home</div>
+          <p class="hl" style="margin-top:22px">What are you planning?</p>
+          <p class="under">We'll look for the days the sky is on your side.</p>
+          <div class="chips"><span class="chip on">Moving home</span><span class="chip">New job</span><span class="chip">Launch</span><span class="chip">Signing</span><span class="chip">Wedding</span><span class="chip">Travel</span><span class="chip">Something else</span></div>
+          <div class="cta"><span class="btn">Next</span></div>
+        </div></div></div>
+
+      <div class="step"><div class="sc"><span class="num">3</span><div><b>When, and who's in it</b><span>People come from the "This day is for" list</span></div></div>
+        <div class="phone"><div class="sb"><span>10:13</span><i>●●● ▮</i></div><div class="scr">
+          <div class="back"><svg viewBox="0 0 14 14" fill="none" stroke-width="1.8"><path d="M9 3L5 7l4 4"/></svg>Moving home</div>
+          <p class="hl sm" style="margin-top:18px">When could it happen?</p>
+          <div class="chips"><span class="chip">December</span><span class="chip on">January</span><span class="chip">February</span><span class="chip">Pick dates</span></div>
+          <div class="sl">Who's moving?</div>
+          <div class="person"><div>Ananya<small>You</small></div><span class="tick"><svg viewBox="0 0 12 12" fill="none" stroke-width="2"><path d="M2.5 6.2l2.3 2.3 4.7-5"/></svg></span></div>
+          <div class="person"><div>Rohit<small>Partner</small></div><span class="tick"><svg viewBox="0 0 12 12" fill="none" stroke-width="2"><path d="M2.5 6.2l2.3 2.3 4.7-5"/></svg></span></div>
+          <div class="addp">+ Add someone close</div>
+          <div class="cta"><span class="btn">Find the days</span><div class="fine">Free to look. You only pay to see the exact days.</div></div>
+        </div></div></div>
+
+      <div class="step"><div class="sc"><span class="num">4</span><div><b>The free preview</b><span>True, specific, not the answer yet</span></div></div>
+        <div class="phone"><div class="sb"><span>10:13</span><i>●●● ▮</i></div><div class="scr">
+          <div class="kick">Moving home · Ananya and Rohit</div>
+          <p class="hl sm">January has 3 strong days for a move, for you both.</p>
+          <p class="under">The best falls in the week of 18 January.</p>
+          <div class="cal"><div class="mh"><span>January 2027</span><span>Bengaluru</span></div>
+            <div class="g">
+              <span class="dw">M</span><span class="dw">T</span><span class="dw">W</span><span class="dw">T</span><span class="dw">F</span><span class="dw">S</span><span class="dw">S</span>
+              <div class="wk"><span class="o">28</span><span class="o">29</span><span class="o">30</span><span class="o">31</span><span>1</span><span>2</span><span>3</span></div>
+              <div class="wk avoid"><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span></div>
+              <div class="wk soft"><span>11</span><span>12</span><span>13</span><span>14</span><span>15</span><span>16</span><span>17</span></div>
+              <div class="wk glow"><span>18</span><span>19</span><span>20</span><span>21</span><span>22</span><span>23</span><span>24</span></div>
+              <div class="wk"><span>25</span><span>26</span><span>27</span><span>28</span><span>29</span><span>30</span><span>31</span></div>
+            </div>
+            <div class="legend"><span><i style="background:rgba(123,111,174,.32)"></i>Best week</span><span><i style="background:rgba(123,111,174,.14)"></i>A good day in here</span></div>
+          </div>
+          <div class="cta"><span class="btn">See the exact days</span></div>
+        </div></div>
+        <p class="note">The glowing weeks are real engine output. The days inside them stay hidden until unlock.</p></div>
+
+      <div class="step"><div class="sc"><span class="num">4b</span><div><b>No good day in the window</b><span class="alt">Before payment</span><span style="display:block">A separate example: someone asks about March</span></div></div>
+        <div class="phone"><div class="sb"><span>10:13</span><i>●●● ▮</i></div><div class="scr">
+          <div class="kick">Moving home · Ananya and Rohit</div>
+          <p class="hl sm">March is a hard month for a move, for you both.</p>
+          <p class="under">There's no day in it we'd pick. It isn't you; the sky is slow for moves all month. April has two strong days.</p>
+          <div class="cal"><div class="mh"><span>March 2027</span><span>no strong days</span></div>
+            <div class="g">
+              <span class="dw">M</span><span class="dw">T</span><span class="dw">W</span><span class="dw">T</span><span class="dw">F</span><span class="dw">S</span><span class="dw">S</span>
+              <div class="wk avoid"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span></div>
+              <div class="wk avoid"><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span><span>13</span><span>14</span></div>
+              <div class="wk avoid"><span>15</span><span>16</span><span>17</span><span>18</span><span>19</span><span>20</span><span>21</span></div>
+              <div class="wk avoid"><span>22</span><span>23</span><span>24</span><span>25</span><span>26</span><span>27</span><span>28</span></div>
+              <div class="wk avoid"><span>29</span><span>30</span><span>31</span><span class="o">1</span><span class="o">2</span><span class="o">3</span><span class="o">4</span></div>
+            </div></div>
+          <div class="cta"><span class="btn">Look at March and April</span><span class="btn ghost">Change the window</span></div>
+        </div></div>
+        <p class="note">No price appears on this screen. We never sell an empty answer.</p></div>
+
+      <div class="step"><div class="sc"><span class="num">5</span><div><b>Unlock</b><span>Price once, plainly, with the free change up front</span></div></div>
+        <div class="phone dim"><div class="sb" style="color:#fff"><span>10:14</span><i>●●● ▮</i></div>
+          <div class="sheet"><div class="grab"></div>
+            <h4>See the exact days, the best hours and what to avoid.</h4>
+            <ul class="list"><li>The best day, and its best hours</li><li>Two backup days</li><li>The stretch to keep clear</li><li>Why, in plain words</li></ul>
+            <div class="price">₹499 <small>yours to keep</small></div>
+            <div class="gift"><i></i>Plans change. One date change is on us.</div>
+            <div class="cta" style="padding-top:14px"><span class="btn">Unlock for ₹499</span><div class="fine">Paid through Google Play. One payment, no subscription.</div></div>
+          </div></div></div>
+
+      <div class="step"><div class="sc"><span class="num">6</span><div><b>The result</b><span>Answer first, reasons after</span></div></div>
+        <div class="phone"><div class="sb"><span>10:14</span><i>●●● ▮</i></div><div class="scr">
+          <div class="kick" style="margin-top:4px">Moving home · Ananya and Rohit</div>
+          <div class="big">Thursday, 21 January</div>
+          <div class="hours">9:14 to 11:02am</div>
+          <p class="under" style="margin-top:6px">The best hours to carry the first things in.</p>
+          <div class="kv" style="margin-top:8px"><b>Backups</b><span>Tue 19 Jan, <span class="t">7:40 to 9:20am</span> · Wed 13 Jan, <span class="t">2:05 to 3:30pm</span></span></div>
+          <div class="kv"><b>Keep clear</b><span>4 to 10 January. Not for moving in or signing.</span></div>
+          <div class="sl" style="margin-top:12px">Why</div>
+          <p class="para">On the 21st the <span class="ex">Moon</span> sits in a steady sign that's friendly to both your Moon signs, and <span class="ex">Jupiter</span> looks kindly on the home part of both your charts.</p>
+          <div class="mantra"><b>Om Vastu Purushaya Namah</b><p>Optional. Say it 11 times as you first step in.</p></div>
+          <div class="acts"><span class="act">Add to calendar</span><span class="act">Remind me</span><span class="act">Share</span></div>
+        </div></div></div>
+
+      <div class="step"><div class="sc"><span class="num">7</span><div><b>Your plans</b><span>From Settings and the home card</span></div></div>
+        <div class="phone"><div class="sb"><span>18:40</span><i>●●● ▮</i></div><div class="scr">
+          <div class="back"><svg viewBox="0 0 14 14" fill="none" stroke-width="1.8"><path d="M9 3L5 7l4 4"/></svg>Home</div>
+          <p class="hl" style="margin-top:18px">Your plans</p>
+          <div class="plan"><b>Moving home</b><div class="d">Thu 21 Jan, 9:14am</div><small>Ananya and Rohit · Reminder on 20 Jan</small><span class="chg">Change dates · 1 free</span></div>
+          <div class="plan past"><b>New job</b><div class="d">Mon 7 Dec, 10:30am</div><small>Ananya · Done</small></div>
+          <div class="cta"><span class="btn ghost">+ Plan something new</span></div>
+        </div></div></div>
+
+      <div class="step"><div class="sc"><span class="num">8</span><div><b>The date change reveal</b><span>The move slipped to February. Free, once</span></div></div>
+        <div class="phone night"><div class="sb"><span>18:41</span><i>●●● ▮</i></div>
+          <div class="rv">
+            <div class="rk">Moving home · now February</div>
+            <div class="rh">Plans move. This one's on us.</div>
+            <div class="stage" style="--tx:62.5%;--ty:60px">
+              <div class="fgrid"><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span>
+                <span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span>
+                <span>8</span><span class="tgt" style="grid-column:2">9</span><span>10</span><span>11</span><span>12</span><span>13</span><span>14</span>
+                <span>15</span><span>16</span><span>17</span><span>18</span><span>19</span><span>20</span><span>21</span>
+                <span>22</span><span>23</span><span>24</span><span>25</span><span>26</span><span>27</span><span>28</span></div>
+              <span class="halo" style="--tx:21%;--ty:65px"></span>
+              <span class="fdot" style="--tx:21%;--ty:65px;--x:120px;--y:70px"></span>
+              <span class="fdot" style="--tx:21%;--ty:65px;--x:150px;--y:-40px"></span>
+              <span class="fdot" style="--tx:21%;--ty:65px;--x:-30px;--y:90px"></span>
+              <span class="fdot" style="--tx:21%;--ty:65px;--x:80px;--y:20px"></span>
+              <span class="fdot" style="--tx:21%;--ty:65px;--x:40px;--y:-50px"></span>
+              <span class="fdot" style="--tx:21%;--ty:65px;--x:-20px;--y:-45px"></span>
+              <span class="fdot" style="--tx:21%;--ty:65px;--x:160px;--y:95px"></span>
+            </div>
+            <div class="rs">Your new best day is <b style="color:#fff">Tuesday, 9 February</b>, <span style="color:#C9C0F0">8:02 to 9:45am</span>.</div>
+            <div class="rs" style="font-size:12px;color:#8F89B3;margin-top:6px">Still moving home. The event stays the same.</div>
+          </div></div>
+        <p class="note">The dots scatter from January and regather on the new day. A second change costs ₹99 (open question below).</p></div>
+    </div>
+  </section>
+
+  <!-- ================= FLOW 2 ================= -->
+  <section class="flow">
+    <div class="fh"><span class="n">Flow 2 · £4.99 · one person</span><h2>How you two really are together</h2>
+      <p>Meera in London has added her partner Kabir. His daily read and their shared hour are free. The deeper read is paid.</p></div>
+    <div class="row">
+
+      <div class="step"><div class="sc"><span class="num">1</span><div><b>Kabir's page</b><span>Free: his day and your shared hour</span></div></div>
+        <div class="phone"><div class="sb"><span>08:20</span><i>●●● ▮</i></div><div class="scr">
+          <div class="pagehead"><span>Kabir ⌄</span><span>Thursday, 3 December</span></div>
+          <div class="kick">Kabir · your partner</div>
+          <p class="hl sm">A busy day for Kabir, calmer after <span class="t">6:40pm</span>.</p>
+          <p class="under">The morning pulls him towards work.</p>
+          <div class="shared"><div class="lab">Your shared hour</div><div><div class="tm">7:20 to 8:05pm</div><div class="what">Good for an easy talk, not a hard one.</div></div></div>
+          <div class="mini" style="margin-top:auto;padding-top:20px">Scroll for the card ↓</div>
+        </div></div></div>
+
+      <div class="step"><div class="sc"><span class="num">2</span><div><b>The card</b><span>Under the shared hour, on his page only</span></div></div>
+        <div class="phone"><div class="sb"><span>08:20</span><i>●●● ▮</i></div><div class="scr">
+          <div class="mini">… Kabir's day in parts</div>
+          <div class="card hot" style="position:relative;margin-top:16px"><div><b>How you two really are together</b><small>How you talk, where you rub, and what each of you brings.</small></div><svg viewBox="0 0 16 16" fill="none" stroke-width="1.6"><path d="M3 8h10M9 4l4 4-4 4"/></svg><span class="tap" style="right:38px;top:20px"></span></div>
+          <div class="mini" style="margin-top:14px">Shown once per person you add. Never as a pop-up.</div>
+        </div></div></div>
+
+      <div class="step"><div class="sc"><span class="num">3</span><div><b>Free preview</b><span>One real line, and what's inside</span></div></div>
+        <div class="phone"><div class="sb"><span>08:21</span><i>●●● ▮</i></div><div class="scr">
+          <div class="kick">Meera and Kabir</div>
+          <p class="hl sm">You recharge differently.</p>
+          <p class="under">You fill up around people. Kabir fills up in quiet. Neither is wrong, and on good weeks it balances out.</p>
+          <div class="sl">The full read</div>
+          <ul class="contents">
+            <li>How you talk <svg viewBox="0 0 14 14" fill="none" stroke-width="1.6"><rect x="3" y="6" width="8" height="6" rx="1.5"/><path d="M5 6V4.5a2 2 0 014 0V6"/></svg></li>
+            <li>Where you rub, and how to ease it <svg viewBox="0 0 14 14" fill="none" stroke-width="1.6"><rect x="3" y="6" width="8" height="6" rx="1.5"/><path d="M5 6V4.5a2 2 0 014 0V6"/></svg></li>
+            <li>What each of you brings <svg viewBox="0 0 14 14" fill="none" stroke-width="1.6"><rect x="3" y="6" width="8" height="6" rx="1.5"/><path d="M5 6V4.5a2 2 0 014 0V6"/></svg></li>
+            <li>This month together <svg viewBox="0 0 14 14" fill="none" stroke-width="1.6"><rect x="3" y="6" width="8" height="6" rx="1.5"/><path d="M5 6V4.5a2 2 0 014 0V6"/></svg></li>
+          </ul>
+          <div class="fine" style="text-align:left">No scores, no verdicts.</div>
+          <div class="cta"><span class="btn">Read it all</span></div>
+        </div></div></div>
+
+      <div class="step"><div class="sc"><span class="num">4</span><div><b>Unlock</b></div></div>
+        <div class="phone dim"><div class="sb" style="color:#fff"><span>08:21</span><i>●●● ▮</i></div>
+          <div class="sheet"><div class="grab"></div>
+            <h4>The full read on you and Kabir.</h4>
+            <ul class="list"><li>How you talk</li><li>Where you rub, and how to ease it</li><li>What each of you brings</li><li>This month together</li></ul>
+            <div class="price">£4.99 <small>yours to keep</small></div>
+            <div class="gift"><i></i>Only you see it, unless you share it.</div>
+            <div class="cta" style="padding-top:14px"><span class="btn">Unlock for £4.99</span><div class="fine">Paid through Google Play. One payment, no subscription.</div></div>
+          </div></div></div>
+
+      <div class="step"><div class="sc"><span class="num">5</span><div><b>The reveal</b><span>About 3 seconds, then it fades to the read</span></div></div>
+        <div class="phone night"><div class="sb"><span>08:22</span><i>●●● ▮</i></div>
+          <div class="rv">
+            <div class="merge"><span class="md a"></span><span class="md b"></span><span class="md c"></span></div>
+            <div class="names"><span>Meera</span><span>Kabir</span></div>
+            <div class="rh" style="margin-top:16px">Two skies, read together.</div>
+          </div></div></div>
+
+      <div class="step"><div class="sc"><span class="num">6</span><div><b>The full read</b><span>Warm, specific, nothing graded</span></div></div>
+        <div class="phone"><div class="sb"><span>08:22</span><i>●●● ▮</i></div><div class="scr">
+          <div class="kick" style="margin-top:4px">Meera and Kabir</div>
+          <div class="rs-sec"><h5>How you talk</h5><p>You say things as you feel them. Kabir often needs time before he answers. A pause from him is usually thinking, not distance.</p></div>
+          <div class="rs-sec"><h5>Where you rub</h5><p>Plans. You like them made early; he likes them open. One thing that helps: fix one plan a week together and leave the rest loose.</p></div>
+          <div class="rs-sec"><h5>What each of you brings</h5><p>You bring warmth and momentum. He brings patience and a steady floor.</p></div>
+          <div class="rs-sec"><h5>This month together</h5><p>December is easier in its second half. Your best evenings together fall after <span class="t">14 December</span>.</p></div>
+          <p class="para" style="font-size:12px;color:var(--muted)">Why: your <span class="ex">Moon</span> is in Gemini, Kabir's is in Capricorn.</p>
+          <div class="acts"><span class="act">Share with Kabir</span></div>
+        </div></div></div>
+
+      <div class="step"><div class="sc"><span class="num">7</span><div><b>Share with Kabir</b><span>Off by default. Meera chooses</span></div></div>
+        <div class="phone dim"><div class="sb" style="color:#fff"><span>08:25</span><i>●●● ▮</i></div>
+          <div class="sheet"><div class="grab"></div>
+            <h4>Share this read with Kabir?</h4>
+            <p class="para" style="margin-top:8px">He doesn't see it unless you share it. Every section is written for both of you, so nothing in it points at one person.</p>
+            <div class="toggle"><div>Include "Where you rub"<small>You can leave it out</small></div><span class="sw on"></span></div>
+            <div class="cta" style="padding-top:14px"><span class="btn">Send to Kabir</span><div class="fine">He gets a link. If he isn't on Sitara, it opens a short web page.</div></div>
+          </div></div></div>
+
+      <div class="step"><div class="sc"><span class="num">8</span><div><b>The sharpen reveal</b><span>Kabir added his birth time. Free</span></div></div>
+        <div class="phone"><div class="sb"><span>21:10</span><i>●●● ▮</i></div><div class="scr">
+          <div class="kick" style="margin-top:4px">Meera and Kabir</div>
+          <p class="hl sm">Kabir added his birth time. Your read just got sharper.</p>
+          <p class="under">Two parts changed. No charge, it's the same read, clearer.</p>
+          <div class="rs-sec" style="margin-top:8px"><h5>How you talk <span class="upd">Updated</span></h5><p class="sharp">You say things as you feel them. Kabir answers best in the evening, once the day is off him. Bring the big things after dinner.</p></div>
+          <div class="rs-sec"><h5>This month together <span class="upd">Updated</span></h5><p class="sharp">Your best evenings together fall after <span class="t">14 December</span>, and the 18th and 19th stand out.</p></div>
+        </div></div>
+        <p class="note">The text comes into focus, like a lens. "Likely" labels disappear.</p></div>
+
+      <div class="step"><div class="sc"><span class="num">3b</span><div><b>Kabir isn't on Sitara</b><span class="alt">Variant</span></div></div>
+        <div class="phone"><div class="sb"><span>08:21</span><i>●●● ▮</i></div><div class="scr">
+          <div class="kick">Meera and Kabir</div>
+          <p class="hl sm">You likely recharge differently.</p>
+          <p class="under">You fill up around people. Kabir probably fills up in quiet.</p>
+          <div style="margin-top:12px"><span class="likely">Likely</span></div>
+          <p class="para" style="font-size:12.5px">We have Kabir's birth date but not his birth time, so some parts are likely rather than certain. We'll mark them.</p>
+          <div class="invite"><b>Invite Kabir to add his birth time</b>It makes the read sharper, at no cost to either of you.<div class="row2"><span>Send invite</span><span>Not now</span></div></div>
+          <div class="cta"><span class="btn">Read it all</span></div>
+        </div></div>
+        <p class="note">The invite is optional and never blocks the purchase. It shows once, here.</p></div>
+    </div>
+  </section>
+
+  <section class="flow">
+    <div class="fh"><span class="n">Before you approve</span><h2>What I'd push on</h2></div>
+    <div class="boxes">
+      <div class="box"><h3>"This month together" doesn't fit "yours to keep"</h3>
+        <p>A one-time read with a monthly section means either the section goes stale after December, or we write a new one every month for free, which is an LLM cost forever.</p>
+        <p><b>My pick:</b> take it out of the paid read and make it a free monthly line on Kabir's page. It brings people back each month and costs one short generation per couple.</p></div>
+      <div class="box"><h3>Smaller calls</h3>
+        <ul>
+          <li><b>Price of a second date change:</b> ₹99, or a full new plan. I'd go with ₹99.</li>
+          <li><b>Pricing:</b> ₹499 and £4.99 are about the same money, and Google takes 15% of each. Flow 2 in India would be ₹399 to stay under Flow 1.</li>
+          <li><b>Sharing:</b> every section has to be written for both people. That's a rule for the writer, not just this screen.</li>
+          <li><b>Free previews cost about ₹0.</b> D61 (our own engine, no API) runs the date search on our Supabase functions, so searching a whole month for two people costs us nothing extra.</li>
+        </ul></div>
+    </div>
+  </section>
+</div>
+
+</body></html>

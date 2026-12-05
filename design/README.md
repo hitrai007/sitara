@@ -24,9 +24,45 @@ Generated from these (do not edit by hand, regenerate with `rsvg-convert`):
 `app/android/app/src/main/res/mipmap-*/ic_launcher*.png`, `drawable-*/ic_stat_sitara.png`,
 `mipmap-anydpi-v26/ic_launcher.xml`, and `app/assets/brand/wordmark.png` (lockup at 192px high).
 
-## Mockups
+## Brand kit (`brand/`)
 
-- `mockups/logo-concepts.html`: the four logo directions explored (Arc, Bindu, Moon, Window).
-- `mockups/bindu-refinements.html`: Bindu refinements, including the paper tile and small sizes.
+Every exported logo, social profile picture, cover and developer-console image, made from the same
+sources so the brand looks identical everywhere. `brand/contact-sheet.png` shows them all on one page;
+`brand/README.md` lists each file, its size and where it is uploaded. `_source-generate.js` rebuilds
+them. Copied from the shared project folder on 4 Dec 2026 (the zip is left out; it holds the same files).
 
-Open them in a browser.
+| Folder | What |
+| --- | --- |
+| `brand/01-logo/` | App icon at 512, 1024 and 2048, the transparent mark, light and dark wordmarks, SVG sources |
+| `brand/02-profile-pictures/` | Square avatars sized for Facebook, Instagram, LinkedIn, WhatsApp Business, X and YouTube |
+| `brand/03-covers/` | Facebook, LinkedIn, X and YouTube banners |
+| `brand/04-dev-and-store/` | Icons for Apple, GitHub, Google OAuth and Firebase, Google Play, Meta Developer and Supabase consoles |
+
+## Mockups (`mockups/`, with full-page renders in `mockups/png/`)
+
+Open the HTML in a browser, or look at the PNG (1280 px wide, full page) in any viewer or on GitHub.
+Each was approved by Hitesh before it was built; the handbook (section 4.5) says what each decided.
+
+| File | What it shows |
+| --- | --- |
+| `logo-concepts.html` | The four logo directions explored (Arc, Bindu, Moon, Window) |
+| `bindu-refinements.html` | Bindu refinements, including the paper tile and small sizes |
+| `daily-reading-redesign.html` | The v0.5.0 daily reading: time-aware headline, day in parts, one remedy, tagged Why |
+| `home-declutter.html` | The v0.8.0 home: Yesterday, Today, Tomorrow pill, Ask Sitara, check-in, "Add someone close" |
+| `data-consent-and-delete.html` | The v0.9.0 consent line and Delete my data |
+| `daily-note.html` | The daily note: ask card, time sheet, Settings states, the notification (D88) |
+| `paid-flows.html` | Phase 2 paid one-offs, "Planning something big?" and "How you two really are together" |
+
+Re-render a PNG after editing a mockup: open it in Chromium at 1280 px wide and take a full-page
+screenshot (any headless browser works).
+
+## Screenshots (`screenshots/`)
+
+Captures of real builds from v0.2.0 to v0.7.0, kept as a visual history of how the app evolved. The
+prefix is the version (`v3-` is v0.3.0, and so on; `sitara-` are the earliest). Store screenshots
+live separately in `store/play/screenshots/` and `store/appstore/screenshots/`.
+
+## Sounds (`sounds/`, arrives with the daily note branch)
+
+`sitara-bowl.wav` (master), `.caf` (iPhone) and the Android `.ogg` copy of the daily note's bowl
+tone, plus `make_tones.py`, which synthesised it. Handbook section 12.5.
