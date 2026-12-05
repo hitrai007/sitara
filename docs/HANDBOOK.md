@@ -865,7 +865,7 @@ by the city's clock (`cityMinutesNow`, `hourStateFor`). Top to bottom:
      (on someone else's day it is a read, not a question to you: "How yesterday read for Riya.", v0.9.4,
      with no check-in). Every part of yesterday shows as done; Night, which runs past midnight, was
      wrongly marked NOW before v0.9.4, the line under says what we read
-     (`ourReadOfYesterday`: "We read it as a day that leaned towards the people around you."), then
+     (`ourReadOfYesterday`: "We read it as a day that leaned towards the people around you."; it also reads the mind theme's "leans inward, towards ...", which left the line blank about one day in five before v0.9.5), then
      Easy, Mixed, Hard as three equal pills (own day only, `_YesterdayCheck`, saved as `checkin_<date>`).
      Before a tap: "One tap helps Sitara learn how your days really go. Only you see your answers."
      After a tap, a warm reply card (`checkInReply`, using the engine's `tone` for that day): "Hard" on a

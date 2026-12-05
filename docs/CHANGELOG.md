@@ -2,6 +2,10 @@
 
 Versions match `app/pubspec.yaml` and annotated git tags. Details for developers: `docs/HANDBOOK.md`.
 
+## Unreleased
+
+- Yesterday's "We read it as..." line no longer goes blank on days whose theme "leans inward".
+
 ## v0.9.4 (5 Dec 2026)
 
 - Daily note (from its own branch, `docs/daily-note.md`) and smart invites (`sitara.today/i/` links)

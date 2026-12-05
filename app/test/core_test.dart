@@ -85,6 +85,14 @@ void main() {
     expect(ReadingV5.fromHome({...base, 'parts_summary': 'Even all day'}).partsSummary, 'Even all day');
   });
 
+  test('Yesterday reads both theme shapes (v0.9.5)', () {
+    expect(ourReadOfYesterday('Today leans towards money. More.'), 'We read it as a day that leaned towards money.');
+    expect(ourReadOfYesterday('Today leans inward, towards rest and thought. More.'),
+        'We read it as a day that leaned inward, towards rest and thought.');
+    expect(pastTheme('Today leans inward, towards rest.'), 'It leaned inward, towards rest.');
+    expect(ourReadOfYesterday('Something else.'), '');
+  });
+
   test('a part is slow by its band, not its words (v0.9.3)', () {
     Json part(String feel, [String? band]) =>
         {'id': 'morning', 'name': 'Morning', 'range': '6 to 12', 'start': 's', 'end': 'e', 'feel': feel, 'line': 'l', if (band != null) 'band': band};

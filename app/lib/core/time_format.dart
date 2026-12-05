@@ -87,13 +87,17 @@ String shiftContractDate(String yyyyMmDd, int days) {
 /// "Today leans towards the people around you. ..." becomes "It leaned towards the people around
 /// you." for the Yesterday view. Anything else is left out rather than guessed at.
 String? pastTheme(String theme) {
-  final m = RegExp(r'^Today leans towards ([^.]+)\.').firstMatch(theme);
-  return m == null ? null : 'It leaned towards ${m.group(1)}.';
+  final m = _lean.firstMatch(theme);
+  return m == null ? null : 'It leaned ${m.group(1) ?? ''}towards ${m.group(2)}.';
 }
 
 /// Yesterday's line under the question: what we read, in past tense ("We read it as a day that
 /// leaned towards the people around you."). Empty when the theme has no clear lean.
 String ourReadOfYesterday(String theme) {
-  final m = RegExp(r'^Today leans towards ([^.]+)\.').firstMatch(theme);
-  return m == null ? '' : 'We read it as a day that leaned towards ${m.group(1)}.';
+  final m = _lean.firstMatch(theme);
+  return m == null ? '' : 'We read it as a day that leaned ${m.group(1) ?? ''}towards ${m.group(2)}.';
 }
+
+/// "Today leans towards X." and the mind theme's "Today leans inward, towards X." (the second was
+/// missed until v0.9.5, which left Yesterday's line blank about one day in five).
+final _lean = RegExp(r'^Today leans (inward, )?towards ([^.]+)\.');
