@@ -886,16 +886,16 @@ by the city's clock (`cityMinutesNow`, `hourStateFor`). Top to bottom:
    one label, such as "Even all day"), it shows once under the section label and the per-part labels
    are hidden. The "Leave empty" text now comes from the server; the preview mocks use the same line. See 10.4.
 8b. **Ask Sitara** (`ask_sitara.dart`, own day, Today and Tomorrow): right after the day, where a
-   question is most likely. "Ask Sitara" in Fraunces with an "EARLY ACCESS" pill ("Early access", not
-   "Beta": it says you got in first, not that it is broken), the line "Talk through your day, the
+   question is most likely. "Ask Sitara" in Fraunces with a "COMING SOON" pill (was "Early access" until
+   5 Dec 2026; Hitesh chose "Coming soon" because answers are not open to anyone yet), the line "Talk through your day, the
    people in it, or your home.", and a field whose placeholder types example questions built from the
    reading (`askExamples`): one from the slowest part of the day ("Why does my morning feel low?"), one
    about the first person on your list ("Is tonight good to talk to Riya?"), "Should I speak up
    tomorrow?" and "Where should my desk face?". It types, holds 1.8 s, erases, and stops while the field
    has focus or text; with remove-animations on, whole questions swap every 3.5 s. Sending (arrow or the
    keyboard's send key) keeps the question on the phone (`ask_questions`, D12) and opens an honest
-   sheet: the question, then "We're opening this to a few people first." and "We've saved your question
-   and will reply here." No price. Answers are not built yet; when they are, the saved questions get
+   sheet: the question, then "Not open yet." and "You're on the list, and we'll tell you here when it
+   opens." (5 Dec 2026; the old "we'll reply here" promised an answer we cannot give yet). No price. Answers are not built yet; when they are, the saved questions get
    answered first.
 9. **What moved today** (`MovedAreasV5`): at most three areas (People, Work, Money, How you feel),
    a positive one first, each with a short italic word and one sentence. Evening uses its own lines
@@ -943,7 +943,7 @@ remove (X) sit beside it. Remove also calls `InviteService.forget`. The last row
 nudge "Don't know it? Ask <name>, or skip for now.", optional place of birth, and "Where is <name>
 these days?" (default "Same city as you"). DPDP line: "Only add someone who is happy for you to.
 Their details stay private, on this phone, and are used only to write their readings." Save is
-"See you two", which opens `FriendScreen`. `showProtectPrompt` still offers sign-in once after the
+"See you two", which opens `FriendScreen`. `showProtectPrompt` (hidden until phase 2, see 8.5) offers sign-in once after the
 second person.
 
 **`FriendScreen`** ("You and Riya"): JOINED or ADDED BY YOU, `pairLine` (`content/pairs.dart`, by
@@ -983,6 +983,11 @@ no percentages, no streaks, no invite-to-unlock.
 
 `AuthService` (P4 accepted 2 Dec 2026): every install is an anonymous account, with optional
 Google sign-in later so readings survive a new phone. Never say "nothing is lost".
+
+**Hidden until phase 2 (Hitesh, 5 Dec 2026):** Google sign-in comes back with payments. The const
+`kGoogleSignIn = false` in `settings_sheet.dart` hides the "Protect this if you change phones" row in
+Settings and the one-time prompt after adding a second person (`showProtectPrompt`). Set it to true
+when sign-in is built.
 
 **Status (2 Dec 2026): anonymous accounts are live.** Supabase project `kjnpvzagetqrtottsiql`
 (https://kjnpvzagetqrtottsiql.supabase.co). `SupabaseAuthService` calls `signInAnonymously()` on

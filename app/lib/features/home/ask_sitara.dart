@@ -8,7 +8,7 @@ import '../../data/models.dart';
 import '../../services/local_store.dart';
 import '../../widgets/common.dart';
 
-/// "Ask Sitara", an early-access door (approved by Hitesh 3 Dec 2026, redesigned 4 Dec 2026).
+/// "Ask Sitara", a coming-soon door (badge "Coming soon" since 5 Dec 2026; was "Early access") (approved by Hitesh 3 Dec 2026, redesigned 4 Dec 2026).
 /// It sits right after "The day in parts", where a question is most likely. The placeholder types
 /// example questions built from the reading, so people see what they can ask. Questions stay on
 /// the phone (D12) and the first reply says honestly that answers are not open yet. No price.
@@ -97,7 +97,7 @@ class _AskSitaraTileState extends State<AskSitaraTile> {
         child: Padding(
           padding: const EdgeInsets.fromLTRB(28, 0, 28, 24),
           child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Text('ASK SITARA  ·  EARLY ACCESS', style: SitaraType.label(11, color: SitaraColors.dusk)),
+            Text('ASK SITARA  ·  COMING SOON', style: SitaraType.label(11, color: SitaraColors.dusk)),
             const SizedBox(height: 14),
             Container(
               width: double.infinity,
@@ -106,9 +106,9 @@ class _AskSitaraTileState extends State<AskSitaraTile> {
               child: Text(q, style: SitaraType.body(15, color: SitaraColors.ink)),
             ),
             const SizedBox(height: 18),
-            Text("We're opening this to a few people first.", style: SitaraType.display(24)),
+            Text('Not open yet.', style: SitaraType.display(24)),
             const SizedBox(height: 10),
-            Text("We've saved your question and will reply here.",
+            Text("You're on the list, and we'll tell you here when it opens.",
                 style: SitaraType.body(15.5, color: SitaraColors.inkSoft, height: 1.5)),
             const SizedBox(height: 24),
             SitaraButton(label: 'Okay', onPressed: () => Navigator.of(ctx).pop()),
@@ -140,7 +140,7 @@ class _AskSitaraTileState extends State<AskSitaraTile> {
               color: SitaraColors.dusk.withValues(alpha: 0.14),
               borderRadius: BorderRadius.circular(99),
             ),
-            child: Text('EARLY ACCESS', style: SitaraType.label(10, color: SitaraColors.dusk)),
+            child: Text('COMING SOON', style: SitaraType.label(10, color: SitaraColors.dusk)),
           ),
         ]),
         const SizedBox(height: 4),

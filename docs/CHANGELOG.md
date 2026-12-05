@@ -2,8 +2,12 @@
 
 Versions match `app/pubspec.yaml` and annotated git tags. Details for developers: `docs/HANDBOOK.md`.
 
-## Unreleased
+## v0.9.2 (5 Dec 2026)
 
+- Settings: "Protect this if you change phones" (Google sign-in) is hidden until phase 2, when
+  payments arrive. The one-time sign-in prompt after adding a second person is hidden too.
+- Ask Sitara: the badge reads "Coming soon", and sending a question says "Not open yet. You're on the
+  list, and we'll tell you here when it opens."
 - Yesterday with no reading on the phone now says "Yesterday's reading isn't on your phone yet."
   (was "will be here tomorrow"), since the engine writes yesterday on day one and this screen now
   mostly shows offline (Hitesh, 5 Dec 2026).

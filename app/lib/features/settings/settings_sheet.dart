@@ -56,7 +56,8 @@ class _SettingsSheet extends StatelessWidget {
               ),
             ),
             _DailyNoteRow(),
-            ListTile(
+            // Google sign-in is phase 2, with payments (Hitesh, 5 Dec 2026): the row is hidden.
+            if (kGoogleSignIn) ListTile(
               contentPadding: const EdgeInsets.symmetric(horizontal: 4),
               leading: const Icon(Icons.shield_outlined, color: SitaraColors.inkSoft),
               title: Text('Protect this if you change phones',
@@ -118,6 +119,9 @@ class _SettingsSheet extends StatelessWidget {
 }
 
 /// Links Google to the anonymous account. Until Supabase is set up the stub returns false.
+/// Google sign-in rows and prompts stay hidden until phase 2 (payments). Flip to show them again.
+const kGoogleSignIn = false;
+
 Future<void> linkGoogleAccount(BuildContext context) async {
   final p = ProfileScope.read(context);
   final ok = await p.auth.linkGoogle();

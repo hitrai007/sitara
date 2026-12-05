@@ -139,7 +139,7 @@ the notification and home text, then push.
 | --- | --- |
 | Mobile | Flutter (chosen by Hitesh, 30 Nov 2026) |
 | Backend and DB | Supabase |
-| Auth | Supabase anonymous accounts, optional Google sign-in (P4 accepted) |
+| Auth | Supabase anonymous accounts; optional Google sign-in (P4 accepted) moves to phase 2 with payments (5 Dec 2026) |
 | Push | Firebase Cloud Messaging |
 | Calculations | Astrology API (proposed DivineAPI), adapter to chart contract v1 |
 | Prediction copy | Rules layer scores, small LLM (e.g. Gemini Flash-Lite) phrases, batch overnight |

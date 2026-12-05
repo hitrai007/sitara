@@ -57,7 +57,8 @@ class _DayForSheet extends StatelessWidget {
     // Straight to "You and Riya" (v0.7.0).
     Navigator.of(host).push(calmRoute(FriendScreen(personId: person.id), duration: SitaraMotion.calm));
     // P4: after adding a second person, offer once to protect these readings with an account.
-    if (p.people.length >= 2 && !p.protectPromptShown && !p.auth.isLinked) {
+    // Hidden until Google sign-in returns in phase 2 (Hitesh, 5 Dec 2026).
+    if (kGoogleSignIn && p.people.length >= 2 && !p.protectPromptShown && !p.auth.isLinked) {
       p.update((p) => p.protectPromptShown = true);
       showProtectPrompt(context);
     }
