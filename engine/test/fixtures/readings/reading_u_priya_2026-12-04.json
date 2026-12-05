@@ -247,7 +247,7 @@
    "best": {
     "start": "2026-12-04T11:00:00-08:00",
     "end": "2026-12-04T13:00:00-08:00",
-    "text": "Good for asking for what you need."
+    "text": "Good for asking for what they need."
    },
    "avoid": null
   },
@@ -272,7 +272,7 @@
   ],
   "remedy_callback": null,
   "remedy_heading": "To make the most of it",
-  "remedy_intro": "The sky is on their side today. A small ritual helps you keep it that way.",
+  "remedy_intro": "The sky is on their side today. A small ritual helps them keep it that way.",
   "during": "{name} is in their good hour now, until 1pm.",
   "later": {
    "headline": "{name}'s good window was around 11am to 1pm. The rest of the day keeps its pace.",
@@ -328,7 +328,7 @@
   "areas_now": [
    {
     "area": "feel",
-    "name": "How you feel",
+    "name": "How they feel",
     "word": "bright",
     "text": "Energy is good today, and it suits something active.",
     "lean": true
@@ -351,7 +351,7 @@
   "areas_evening": [
    {
     "area": "feel",
-    "name": "How you feel",
+    "name": "How they feel",
     "word": "bright",
     "text": "Still plenty in the tank this evening.",
     "lean": true

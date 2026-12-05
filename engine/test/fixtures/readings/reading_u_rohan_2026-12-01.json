@@ -220,7 +220,7 @@
  },
  "home_third": {
   "headline": "A strong morning, with its best hour at 8:26am.",
-  "summary": "A good hour for asking for what you need.",
+  "summary": "A good hour for asking for what they need.",
   "chapters": [
    {
     "label": "Until 8:26am",
@@ -259,7 +259,7 @@
    "best": {
     "start": "2026-12-01T08:26:08+00:00",
     "end": "2026-12-01T09:06:46+00:00",
-    "text": "Good for asking for what you need."
+    "text": "Good for asking for what they need."
    },
    "avoid": {
     "start": "2026-12-01T13:51:16+00:00",
@@ -278,7 +278,7 @@
    {
     "reason_id": "moon",
     "title": "{name}'s Moon sign is Leo",
-    "text": "{name} was born with the Moon in Leo. Today the Moon is in a spot where you feel things more strongly than usual."
+    "text": "{name} was born with the Moon in Leo. Today the Moon is in a spot where they feel things more strongly than usual."
    },
    {
     "reason_id": "hour",
@@ -288,7 +288,7 @@
   ],
   "remedy_callback": null,
   "remedy_heading": "To make the most of it",
-  "remedy_intro": "The sky is on their side today. A small ritual helps you keep it that way.",
+  "remedy_intro": "The sky is on their side today. A small ritual helps them keep it that way.",
   "during": "{name} is in their good hour now, until 9:06am.",
   "later": {
    "headline": "{name}'s good hour was at 8:26am. The rest of the day keeps its pace.",
@@ -356,7 +356,7 @@
    },
    {
     "area": "feel",
-    "name": "How you feel",
+    "name": "How they feel",
     "word": "bright",
     "text": "Energy is good today, and it suits something active.",
     "lean": true
@@ -379,7 +379,7 @@
    },
    {
     "area": "feel",
-    "name": "How you feel",
+    "name": "How they feel",
     "word": "bright",
     "text": "Still plenty in the tank this evening.",
     "lean": true
@@ -388,7 +388,7 @@
   "why_tagged": [
    {
     "tag": "The day",
-    "text": "Today's Moon sits in the part of their chart about savings, family and the way you speak."
+    "text": "Today's Moon sits in the part of their chart about savings, family and the way they speak."
    },
    {
     "tag": "Good hour",

@@ -107,6 +107,21 @@ export interface DayBrief {
   moon_house_first: number;
 }
 
+/** Score of one hora for a person: the Moon segment's valence at that time, plus friendship of the
+ *  hora lord with their reference lord, the headline area's karaka and a good choghadiya. Used for
+ *  the good hour (scoreDay) and for the hour two people share (pair.ts). */
+export function horaScore(
+  segV: number, lord: string, refLord: string, headlineArea: Area,
+  choghadiya: { start: string; end: string; quality: string }[], a: number, b: number,
+): number {
+  let sc = segV;
+  sc += FRIENDS[refLord]?.includes(lord) || lord === refLord ? 1 : 0;
+  sc -= ENEMIES[refLord]?.includes(lord) ? 1 : 0;
+  sc += KARAKA[headlineArea].includes(lord) ? 0.5 : 0;
+  if (choghadiya.some((c) => c.quality === "good" && overlaps(a, b, T(c.start), T(c.end)))) sc += 0.5;
+  return sc;
+}
+
 // deno-lint-ignore no-explicit-any
 export function scoreDay(natal: any, daily: any, prev: PrevDay | null = null): DayBrief {
   const uid: string = daily.user_id, date: string = daily.date;
@@ -196,11 +211,7 @@ export function scoreDay(natal: any, daily: any, prev: PrevDay | null = null): D
       const segV = segAt(a, vDay);
       if (strict && split && segV < bestSegV) continue;
       const lord: string = h.lord;
-      let sc = segV;
-      sc += FRIENDS[refLord]?.includes(lord) || lord === refLord ? 1 : 0;
-      sc -= ENEMIES[refLord]?.includes(lord) ? 1 : 0;
-      sc += KARAKA[headlineArea].includes(lord) ? 0.5 : 0;
-      if ((w.choghadiya ?? []).some((c: Win & { quality: string }) => c.quality === "good" && overlaps(a, b, T(c.start), T(c.end)))) sc += 0.5;
+      const sc = horaScore(segV, lord, refLord, headlineArea, w.choghadiya ?? [], a, b);
       if (sc > bestScore) { best = { start: h.start, end: h.end, lord }; bestScore = sc; }
     }
     // The hour had to fall outside the stronger part, so do not tell a split-day story.

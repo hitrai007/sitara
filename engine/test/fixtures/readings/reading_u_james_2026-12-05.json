@@ -220,7 +220,7 @@
  },
  "home_third": {
   "headline": "A strong evening, with its best hour at 5:11pm.",
-  "summary": "It's a good hour for family and the people closest to you.",
+  "summary": "It's a good hour for family and the people closest to them.",
   "chapters": [
    {
     "label": "Until 5:11pm",
@@ -259,7 +259,7 @@
    "best": {
     "start": "2026-12-05T17:11:09+00:00",
     "end": "2026-12-05T18:31:14+00:00",
-    "text": "Good for family and the people closest to you."
+    "text": "Good for family and the people closest to them."
    },
    "avoid": {
     "start": "2026-12-05T09:50:53+00:00",
@@ -278,7 +278,7 @@
    {
     "reason_id": "moon",
     "title": "{name}'s Moon sign is Taurus",
-    "text": "{name} was born with the Moon in Taurus. Today the Moon is in a spot where you are sharp at clearing problems and beating a to-do list."
+    "text": "{name} was born with the Moon in Taurus. Today the Moon is in a spot where they are sharp at clearing problems and beating a to-do list."
    },
    {
     "reason_id": "hour",
@@ -288,7 +288,7 @@
   ],
   "remedy_callback": null,
   "remedy_heading": "To make the most of it",
-  "remedy_intro": "The sky is on their side today. A small ritual helps you keep it that way.",
+  "remedy_intro": "The sky is on their side today. A small ritual helps them keep it that way.",
   "during": "{name} is in their good hour now, until 6:31pm.",
   "later": {
    "headline": "{name}'s good hour was at 5:11pm. The rest of the day keeps its pace.",
@@ -311,7 +311,7 @@
    "label": "Tomorrow's hour",
    "start": "2026-12-06T07:52:05+00:00",
    "end": "2026-12-06T08:31:58+00:00",
-   "text": "Good for saying what you mean, kindly."
+   "text": "Good for saying what they mean, kindly."
   },
   "parts": [
    {
@@ -349,7 +349,7 @@
   "areas_now": [
    {
     "area": "feel",
-    "name": "How you feel",
+    "name": "How they feel",
     "word": "bright",
     "text": "Energy is up today. A good day to get moving.",
     "lean": true
@@ -372,7 +372,7 @@
   "areas_evening": [
    {
     "area": "feel",
-    "name": "How you feel",
+    "name": "How they feel",
     "word": "bright",
     "text": "Still plenty in the tank this evening.",
     "lean": true

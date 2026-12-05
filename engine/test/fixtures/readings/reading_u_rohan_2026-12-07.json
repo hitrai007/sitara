@@ -193,7 +193,7 @@
  },
  "home_third": {
   "headline": "A heavy start, and it passes. It should feel lighter from 3:10pm.",
-  "summary": "3:10pm suits speaking up for yourself, if {name} feels like it.",
+  "summary": "3:10pm suits speaking up for themselves, if {name} feels like it.",
   "chapters": [
    {
     "label": "Until 3:10pm",
@@ -220,7 +220,7 @@
    "best": {
     "start": "2026-12-07T15:10:35+00:00",
     "end": "2026-12-07T15:50:20+00:00",
-    "text": "Good for speaking up for yourself."
+    "text": "Good for speaking up for themselves."
    },
    "avoid": {
     "start": "2026-12-07T08:52:55+00:00",
@@ -244,7 +244,7 @@
    {
     "reason_id": "moon",
     "title": "{name}'s Moon sign is Leo",
-    "text": "{name} was born with the Moon in Leo. Today the Moon is in a spot where you want comfort and home more than the outside world."
+    "text": "{name} was born with the Moon in Leo. Today the Moon is in a spot where they want comfort and home more than the outside world."
    },
    {
     "reason_id": "turn",
@@ -288,7 +288,7 @@
     "end": "2026-12-07T12:00:00+00:00",
     "feel": "Slow to get going",
     "band": "careful",
-    "line": "A stuck stretch from 8:52am to 9:52am. Otherwise, better for what's already on your list. It picks up later."
+    "line": "A stuck stretch from 8:52am to 9:52am. Otherwise, better for what's already on their list. It picks up later."
    },
    {
     "id": "afternoon",
@@ -315,7 +315,7 @@
   "areas_now": [
    {
     "area": "feel",
-    "name": "How you feel",
+    "name": "How they feel",
     "word": "low",
     "text": "Energy is lower than usual. Small breaks help.",
     "lean": false
@@ -324,7 +324,7 @@
   "areas_evening": [
    {
     "area": "feel",
-    "name": "How you feel",
+    "name": "How they feel",
     "word": "low",
     "text": "Wind down a little earlier than usual.",
     "lean": false

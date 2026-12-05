@@ -6,7 +6,7 @@ changes behaviour, copy rules, data shapes or setup updates this file in the sam
 rule, Hitesh, 4 Dec 2026).
 
 Last updated: 5 Dec 2026 (IST), when everything was merged to main. App version 0.9.1 (tag `v0.9.1`, version code 11). Covers
-everything built or decided up to decision D99 in the decisions log (write on open: branch `claude/engine-on-open`).
+everything built or decided up to decision D100 in the decisions log (write on open: branch `claude/engine-on-open`).
 
 Companion documents (read them when you work in that area; this handbook summarises each):
 
@@ -176,7 +176,7 @@ enough to see them.
 - Hitesh often gets a second opinion from Grok (xAI's model). When a Grok review comes back, reconcile
   it point by point rather than adopting it wholesale.
 
-### 2.1 Every decision so far, one line each (as of D99, 5 Dec 2026)
+### 2.1 Every decision so far, one line each (as of D100, 5 Dec 2026)
 
 This is an index so a newcomer knows what exists. The log has the reasoning and alternatives; when the
 two differ, the log wins.
@@ -242,7 +242,9 @@ Google sign-in moves to Phase 2. D94 Ask Sitara badge reads "Coming soon". D95 s
 website footer only. D96 write on open, never rewrite (a reading is written once and never changes,
 except after a birth-details or city edit). D97 the 6pm batch writes tomorrow only for people who
 opened in the last 3 days, or 7 with the daily note on. D98 "Still ..." for a repeated day-part
-label. D99 the writer's system prompt is cached.
+label. D99 the writer's system prompt is cached. D100 real days for people added by hand: their
+birth details (no name) go to the `person` function, which works out their day and the shared hour
+and stores nothing (changes D62's "stays on the phone" to "used to work out their day, never stored").
 
 **Still proposals, not rules:** P14 a hero font with Devanagari if Hindi comes; P18 geo-split ad
 sets; P19 markets India metros plus UK first; P20 target high-end Android; P21 store title (done)
@@ -1246,7 +1248,7 @@ computes a chart or a reading. `services/engine.dart` (`Engine`) is the whole cl
   "Your day, from your own chart", with the same consent sentence as the intro and Continue or "Not
   now". Not now keeps the preview day and asks again on a later open.
 - **Invites** never carry `me`: the inviter's details go with a preview persona, because the friend's
-  phone cannot read someone else's server reading (the `pair` function is planned).
+  phone cannot read someone else's server reading.
 - **Delete my data** also clears the engine cache.
 
 **Switch:** from v0.9.0 the engine is on in every build made with the Supabase config
@@ -1283,6 +1285,11 @@ written for people who do not open the app.
   records tokens and cost in `engine_runs`, and emails alerts.
 - The writer's system prompt is cached (about 50 percent cheaper per cached call). Estimated cost for
   100 installs over a month: about ₹550, against ₹1,350 for writing everyone's day every night.
+- `person` (called by the app for someone added by hand, D100, 5 Dec 2026): the app sends their birth
+  details without a name; the function returns their yesterday, today and tomorrow in third person
+  (template wording, no AI, no cost) and the hour they share with you, and stores nothing. The exact
+  shared hour needs their birth time; without it, the parts of the day easy for both come back.
+  Contract: `docs/server-api.md` section 5; how the shared hour is chosen: `docs/ENGINE.md` section 11.
 
 Every time zone reaches 6pm on a whole or half UTC hour, so one hourly job covers the world. Times
 always come from the person's current city, never the phone. Day parts carry a `band` for app logic,
@@ -1371,7 +1378,7 @@ Firebase once the daily note ships. Nothing else.
 | Delete my data | `delete_my_account()` deletes the auth user; every table cascades | **Live** |
 | Daily note | `push_devices`, `save_push_device`, `notify` function, `sitara-notify` cron | Built on a branch; needs Firebase (12) |
 | iPhone invite matching | `invite_taps` (website repo) | In website PR #1 (13.3) |
-| Pair readings | `pair` function so a friend's phone can see a shared hour from both real charts | Planned |
+| Added people's days and shared hour | `person` function: an added person's real days and the shared hour from both real charts, stored nowhere (D100) | Built 5 Dec 2026; the app wiring is next (app thread) |
 | Payments | Receipt verification function, ownership table (D74) | Phase 2 |
 | Analytics | Fake-door taps, opt-in, D7 and D30 | Not wired. Opt-in rate will be countable from `push_devices` vs `profiles` |
 
@@ -1413,7 +1420,7 @@ so the one `delete_my_account()` call keeps deleting everything, and turn row-le
 The prompt sent to the AI writer contains only the day's facts and draft lines: no name, no birth
 details, no account id (since 5 Dec 2026, commit `621ea5b`). Night batches use random request ids; the
 id-to-person map stays in `pending_readings` on the server. The validator also rejects any output containing the person's
-first name, as a guard. People a user adds by hand never reach the server (D62).
+first name, as a guard. People a user adds by hand are never stored on the server (D62); their day is worked out by `person` from details sent without a name, and nothing is saved (D100).
 
 ### 11.4 Secrets and where they live
 
@@ -1444,7 +1451,7 @@ most once per problem per day): `batch_failed`, `batch_slow` (over 6 hours), `fa
 Needs the Supabase CLI and a login, so it runs on Hitesh's Mac (through a Remote Control session when
 he says go): `sh engine/scripts/sync_supabase.sh` (copies `engine/src` into the functions), then
 `supabase functions deploy refresh --import-map supabase/functions/import_map.json --project-ref kjnpvzagetqrtottsiql`,
-and the same for `nightly` and `collect` with `--no-verify-jwt` (they check the cron secret instead).
+and the same for `person` (JWT on, like refresh), and for `nightly` and `collect` with `--no-verify-jwt` (they check the cron secret instead).
 Full first-time steps: `docs/ENGINE.md` section 11, step 5.
 
 
@@ -2031,10 +2038,8 @@ As of 5 Dec 2026. Update this section whenever an item closes.
 - **Google sign-in** (D51): built as an interface only (`linkGoogle` is a stub). Needed so a new
   phone can get its account back. If it ships on iPhone, Sign in with Apple must ship with it.
 - **Daily note on iPhone:** Xcode capabilities and the `.caf` tone (13.2).
-- **iPhone invites in the app:** built on branch `invites-smart-links` (13.3); merge, release, and
-  check once end to end on a real iPhone through TestFlight.
-- **Pair readings from both real charts** (a `pair` server function): "You and Riya" still scores
-  shared hours from mock data.
+- **iPhone invites in the app:** Ask links to `sitara.today/i/<code>`, first launch calls `/api/claim`
+  (13.3); check once end to end on a real iPhone through TestFlight.
 - **"A friend joined" push:** the inviter now learns only on their next open (snackbar).
 - **Bundle the fonts** (Fraunces and Inter are fetched from Google at runtime); then the app needs no
   font network call and works offline on first open.

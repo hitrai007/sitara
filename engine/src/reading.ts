@@ -511,8 +511,19 @@ const THIRD: [string, string][] = [
   ["part of your chart", "part of their chart"], ["If someone has been on your mind", "If someone has been on their mind"],
   ["Today's slower pace comes from where the Moon is, not from you", "Today's slower pace comes from where the Moon is, not from {name}"],
 ];
+// After the phrases above, any "you" left over: "they" takes the same verb forms as "you", so a
+// subject swaps word for word; after a preposition or a verb that takes an object it is "them".
+const OBJECT_BEFORE = /\b(to|for|with|around|about|at|on|of|from|helps?|let|lets|makes?|gives?|asked|tells?|told|suits?|keeps?)\s+$/i;
+function thirdWords(s: string): string {
+  s = s.replace(/\b([Yy])ou(['’])(re|ve|d|ll)\b/g, (_m, y, q, t) => `${y === "Y" ? "T" : "t"}hey${q}${t}`)
+    .replace(/\byourself\b/g, "themselves").replace(/\bYourself\b/g, "Themselves")
+    .replace(/\byours\b/g, "theirs").replace(/\bYours\b/g, "Theirs")
+    .replace(/\byour\b/g, "their").replace(/\bYour\b/g, "Their");
+  return s.replace(/\b([Yy])ou\b/g, (_m, y, off: number, all: string) =>
+    y === "Y" ? "They" : OBJECT_BEFORE.test(all.slice(0, off)) ? "them" : "they");
+}
 export function thirdPerson<T>(obj: T): T {
-  if (typeof obj === "string") return THIRD.reduce((s, [a, b]) => s.split(a).join(b), obj as string) as T;
+  if (typeof obj === "string") return thirdWords(THIRD.reduce((s, [a, b]) => s.split(a).join(b), obj as string)) as T;
   if (Array.isArray(obj)) return obj.map(thirdPerson) as T;
   if (obj && typeof obj === "object") return Object.fromEntries(Object.entries(obj).map(([k, v]) => [k, thirdPerson(v)])) as T;
   return obj;

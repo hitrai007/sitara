@@ -387,7 +387,7 @@
   "areas_now": [
    {
     "area": "feel",
-    "name": "How you feel",
+    "name": "How they feel",
     "word": "low",
     "text": "Energy is lower than usual. Small breaks help.",
     "lean": false
@@ -410,7 +410,7 @@
   "areas_evening": [
    {
     "area": "feel",
-    "name": "How you feel",
+    "name": "How they feel",
     "word": "low",
     "text": "Wind down a little earlier than usual.",
     "lean": false
