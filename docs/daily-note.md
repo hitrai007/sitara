@@ -1,6 +1,7 @@
 # The daily note (push notifications)
 
-Built 4 Dec 2026 on branch `claude/project-thread-dt3xqp` (off `app-engine`). Mockup and the
+Built 4 Dec 2026 on branch `claude/project-thread-dt3xqp`, rebased on `main` (v0.9.2) on 5 Dec.
+Hitesh finished the Firebase side on 5 Dec 2026 (section 6, steps 1 to 6). Mockup and the
 decisions behind it: `design/mockups/daily-note.html`, published at
 https://claude.ai/artifact/X1LmauiwV7cXxruEDZEJya. Hitesh approved "build as recommended" on
 4 Dec 2026.
@@ -131,8 +132,17 @@ line, and reaching people who did not open the app is the whole point of D7 and 
   and whenever the app comes back to the front (`refresh()`), saves time and pause changes, and drops
   the token after "Delete my data" (`forget()`). It never throws; offline or signed-out saves are
   retried on the next launch.
-- On only when the engine is on (`SITARA_SYNC=true`, because the note needs a server reading) **and**
-  the Firebase values are in the build. Otherwise everything behaves exactly as in v0.9.0.
+- On only when the engine is on (the default since v0.9.0; off with `SITARA_SYNC=false`, because the
+  note needs a server reading) **and** the Firebase values are in the build. Otherwise everything
+  behaves exactly as in v0.9.2.
+- `profiles.notes_on` (column from the engine's `0008_on_open.sql`): the app sets it true while the
+  note is on and the phone allows it, false otherwise, on every state change and launch
+  (`Push._syncNotesOn`). Since write-on-open (D96 to D99), readings are written only for people who
+  open the app; the nightly batch writes tomorrow ahead for people who opened in the last 3 days, or
+  the last 7 with notes on. Past that there is no reading and `notify` sends nothing.
+- `Push.openedFromNote`: true when the note was tapped to open the app (cold start or from the
+  background, `data.kind == "daily_note"`). The engine `refresh` call should send
+  `source: "note_tap"` and then clear it; that wiring comes with the app side of write-on-open.
 - Phone flags (`LocalStore`): `daily_note_minutes`, `note_on` (said yes to the real note),
   `note_paused`, `note_ready_shown`.
 - Android: `MainActivity.kt` creates the "Daily note" channel (`daily_note`) with the bowl tone
@@ -140,17 +150,19 @@ line, and reaching people who did not open the app is the whole point of D7 and 
   different tone later needs a new channel id in `MainActivity.kt` and `fcm.ts`. The manifest
   names the Bindu icon and that channel as Firebase's defaults. The `POST_NOTIFICATIONS` permission
   comes in with the `firebase_messaging` plugin.
-- iPhone (branch `ios-setup`): needs the Push Notifications capability and Background Modes, Remote
-  notifications, in Xcode, `design/sounds/sitara-bowl.caf` added to the Runner target (Copy Bundle
-  Resources), plus the APNs key uploaded to Firebase (section 6, step 4). The permission prompt asks
-  for sound too, so the tone can play.
+- iPhone (`app/ios/Runner`, 5 Dec): `Runner.entitlements` with `aps-environment` (the Push
+  Notifications capability; set on all three build configurations through `CODE_SIGN_ENTITLEMENTS`),
+  `UIBackgroundModes` `remote-notification` in `Info.plist`, `sitara-bowl.caf` in Copy Bundle
+  Resources, and Device ID (the push token) declared in `PrivacyInfo.xcprivacy`. The APNs key is in
+  Firebase (section 6, step 4). The permission prompt asks for sound too, so the tone can play.
+  iPhone uses its own Firebase API key (`FIREBASE_IOS_API_KEY`).
 - The tone: `design/sounds/sitara-bowl.wav` is the master; `.caf` (iPhone) and
   `res/raw/sitara_bowl.ogg` (Android) are made from it with ffmpeg. It was synthesised for Sitara by
   `design/sounds/make_tones.py` (a 432 Hz strike with singing-bowl overtones), so there is no licence.
 - A note that arrives while Sitara is open is not shown as a banner (Android and iPhone both hold
   back notifications for the app in front). The reader is already looking at the day.
 
-## 6. One-time setup (Hitesh, about 20 minutes)
+## 6. One-time setup (Hitesh, about 20 minutes; steps 1 to 6 done 5 Dec 2026)
 
 1. **Create the Firebase project.** https://console.firebase.google.com, signed in as
    sitaratoday@gmail.com. "Create a project", name **Sitara**. Turn **Google Analytics off** (we add
@@ -170,19 +182,25 @@ line, and reaching people who did not open the app is the whole point of D7 and 
    upload key. Never commit it.
 6. **Give the server its key.** Supabase dashboard, Edge Functions, Secrets, "Add new secret": name
    `FCM_SERVICE_ACCOUNT`, value: the whole contents of that JSON file. Save.
-7. **Run `supabase/0007_push.sql`** in the SQL Editor (after 0004 to 0006).
-8. **Deploy `notify`** from the merged tree: `supabase functions deploy notify --no-verify-jwt`.
+7. **Run `supabase/0007_push.sql`.** Supabase dashboard, SQL Editor, New query, paste the whole
+   file, Run. It reuses the vault secrets `project_url` and `cron_secret` from `0005`. Safe to run
+   twice; either order with `0008`.
+8. **Deploy `notify`** from the repo root on the Mac, with this branch checked out:
+   `sh engine/scripts/sync_supabase.sh && supabase functions deploy notify --no-verify-jwt --import-map supabase/functions/import_map.json --project-ref kjnpvzagetqrtottsiql`
 
-After steps 2 and 3, the build values go into `app/config/firebase.json` (gitignored; template
-`app/config/firebase.example.json`): `FIREBASE_API_KEY` and `FIREBASE_PROJECT_ID` and
-`FIREBASE_SENDER_ID` (the project number) and `FIREBASE_ANDROID_APP_ID` from
-`google-services.json`; `FIREBASE_IOS_APP_ID` (`GOOGLE_APP_ID`) from `GoogleService-Info.plist`.
-These values ship inside every app and are not secret, but they stay out of git like the Supabase
-config. Build with both files:
+**Build values.** From the repo root run `python3 tools/make_firebase_config.py`. It reads the two
+files from steps 2 and 3 and writes `app/config/firebase.json` (gitignored; template
+`app/config/firebase.example.json`): `FIREBASE_API_KEY`, `FIREBASE_PROJECT_ID`,
+`FIREBASE_SENDER_ID` (the project number), `FIREBASE_ANDROID_APP_ID`, `FIREBASE_IOS_APP_ID` and
+`FIREBASE_IOS_API_KEY`. These ship inside every app and are not secret, but they stay out of git
+like the Supabase config. Build with both files:
 
 ```
-flutter run --dart-define-from-file=config/supabase.json --dart-define-from-file=config/firebase.json --dart-define=SITARA_SYNC=true
+flutter run --dart-define-from-file=config/supabase.json --dart-define-from-file=config/firebase.json
 ```
+
+Release builds (`flutter build appbundle`, `flutter build ipa`) take the same two flags; a build
+without `firebase.json` simply has no daily note.
 
 ## 7. Privacy
 

@@ -45,6 +45,7 @@ class Push {
   static const _senderId = String.fromEnvironment('FIREBASE_SENDER_ID');
   static const _androidAppId = String.fromEnvironment('FIREBASE_ANDROID_APP_ID');
   static const _iosAppId = String.fromEnvironment('FIREBASE_IOS_APP_ID');
+  static const _iosApiKey = String.fromEnvironment('FIREBASE_IOS_API_KEY');
 
   /// Starts Firebase from the build's config. Never throws and never blocks on the network.
   static Future<void> init(SupabaseClient client, {required bool engineOn}) async {
@@ -55,7 +56,7 @@ class Push {
     try {
       await Firebase.initializeApp(
         options: FirebaseOptions(
-          apiKey: _apiKey,
+          apiKey: ios && _iosApiKey.isNotEmpty ? _iosApiKey : _apiKey,
           appId: appId,
           messagingSenderId: _senderId,
           projectId: _projectId,
@@ -65,11 +66,21 @@ class Push {
       final p = Push._(client);
       instance = p;
       FirebaseMessaging.instance.onTokenRefresh.listen((t) => p._save(token: t));
+      // Opened by tapping the note: from cold start, or from the background.
+      final first = await FirebaseMessaging.instance.getInitialMessage();
+      if (first?.data['kind'] == 'daily_note') p.openedFromNote = true;
+      FirebaseMessaging.onMessageOpenedApp.listen((m) {
+        if (m.data['kind'] == 'daily_note') p.openedFromNote = true;
+      });
       unawaited(p.refresh());
     } catch (e) {
       debugPrint('push: Firebase did not start: $e');
     }
   }
+
+  /// True when this launch (or return to the app) came from tapping the daily note. The engine's
+  /// `refresh` call reports it as `source: "note_tap"` (docs/server-api.md), then clears it.
+  bool openedFromNote = false;
 
   /// Bumped when the state may have changed, so Settings can redraw.
   final changes = ValueNotifier<int>(0);
@@ -94,6 +105,7 @@ class Push {
       } else {
         _set(store.notePaused ? NoteState.paused : NoteState.on);
         await _save();
+        unawaited(_syncNotesOn()); // also on unchanged launches, in case an earlier save was missed
       }
     } catch (e) {
       debugPrint('push: refresh failed: $e');
@@ -150,6 +162,21 @@ class Push {
     if (_state == s) return;
     _state = s;
     changes.value++;
+    unawaited(_syncNotesOn());
+  }
+
+  /// `profiles.notes_on` (supabase/0008_on_open.sql): true while the note is on and the phone allows
+  /// it. The nightly batch writes tomorrow ahead for people with notes on who opened in the last
+  /// 7 days (3 otherwise), so their note has a reading to send. Quietly skipped when there is no
+  /// profile row yet or the column does not exist; the next state change or launch tries again.
+  Future<void> _syncNotesOn() async {
+    final uid = _c.auth.currentUser?.id;
+    if (uid == null) return;
+    try {
+      await _c.from('profiles').update({'notes_on': _state == NoteState.on}).eq('user_id', uid);
+    } catch (e) {
+      debugPrint('push: notes_on not saved: $e');
+    }
   }
 
   /// Sends this phone's token, time and pause setting to the server. Quietly does nothing when
