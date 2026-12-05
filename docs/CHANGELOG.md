@@ -2,6 +2,12 @@
 
 Versions match `app/pubspec.yaml` and annotated git tags. Details for developers: `docs/HANDBOOK.md`.
 
+## Unreleased
+
+- Yesterday with no reading on the phone now says "Yesterday's reading isn't on your phone yet."
+  (was "will be here tomorrow"), since the engine writes yesterday on day one and this screen now
+  mostly shows offline (Hitesh, 5 Dec 2026).
+
 ## v0.9.1 (5 Dec 2026)
 
 - Yesterday on your first day: instead of a greyed tab, it says "Your first day with Sitara is

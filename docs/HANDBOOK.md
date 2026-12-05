@@ -706,8 +706,8 @@ computes a chart or a reading. `services/engine.dart` (`Engine`) is the whole cl
   reading's own times (never the phone's zone). Yesterday and Tomorrow are tappable only when the
   server has written them: a new user has no yesterday, and tomorrow appears after the nightly run
   from 6pm in their city. Yesterday is always tappable: with no reading on the phone it shows "Your
-  first day with Sitara is today. / Yesterday's reading will be here tomorrow." and "See today"
-  (approved by Hitesh 4 Dec 2026). The engine writes yesterday on a person's first day, so this is
+  first day with Sitara is today. / Yesterday's reading isn't on your phone yet." and "See today"
+  (approved by Hitesh 4 Dec 2026; second line changed from "will be here tomorrow" on 5 Dec 2026). The engine writes yesterday on a person's first day, so this is
   mostly the offline case.
 - **Onboarding order changes** with the engine on, because the Moon sign needs the birth place:
   name, date, Sun sign, birth time, birth place, current location, a short wait ("Finding your Moon

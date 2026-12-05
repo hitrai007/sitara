@@ -1161,7 +1161,7 @@ class _NoYesterdayView extends StatelessWidget {
             const Spacer(),
             Text('Your first day with Sitara is today.', style: SitaraType.display(26)),
             const SizedBox(height: 10),
-            Text("Yesterday's reading will be here tomorrow.",
+            Text("Yesterday's reading isn't on your phone yet.",
                 style: SitaraType.body(16, color: SitaraColors.inkSoft, height: 1.5)),
             const SizedBox(height: 8),
             TextButton(
