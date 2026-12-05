@@ -8,6 +8,7 @@ import '../../data/models.dart';
 import '../../data/repository.dart';
 import '../../services/invites.dart';
 import '../../services/engine.dart';
+import '../../services/person_days.dart';
 import '../../state/profile.dart';
 import '../../widgets/common.dart';
 import '../../widgets/starfield.dart';
@@ -26,7 +27,7 @@ class FriendScreen extends StatefulWidget {
   State<FriendScreen> createState() => _FriendScreenState();
 }
 
-/// What the two of you share today. Mock until the engine's pair scoring lands.
+/// What the two of you share today: from the engine's `person` function, or the preview data.
 class SharedDay {
   SharedDay({required this.part, required this.hour, required this.friendMoon, required this.friendMoonSure});
   final String? part; // "evening"
@@ -39,6 +40,24 @@ class SharedDay {
 }
 
 Future<SharedDay?> sharedDayFor(ProfileController p, Person f) async {
+  // Real engine (v0.9.4): the `person` function returns the hours you share, from both charts.
+  if (Engine.servesSelf(p)) {
+    final days = await PersonDays.of(f, fallbackCity: p.currentPlace);
+    if (days == null) return null;
+    final today = days.shared(0);
+    final now = DateTime.now();
+    bool ahead(String iso) => DateTime.parse(iso).isAfter(now);
+    final parts = ((today?['parts'] as List?) ?? const []).cast<Map>();
+    final easy = parts.where((x) => x['easy'] == true && ahead(x['end'] as String)).firstOrNull;
+    final hour = (today?['hour'] as Map?)?.cast<String, dynamic>();
+    final natal = days.natal;
+    return SharedDay(
+      part: easy?['id'] as String?,
+      hour: hour != null && ahead(hour['end'] as String) ? hour['start'] as String : null,
+      friendMoon: natal.moonSign ?? natal.moonSignOptions?.first ?? '',
+      friendMoonSure: natal.moonSign != null && !natal.moonIsAmbiguous,
+    );
+  }
   try {
     final date = Engine.servesSelf(p) ? Engine.instance!.cityToday() : p.mockDate ?? MockRepository.mockDateFor(DateTime.now());
     final myId = p.personaId ?? MockRepository.personasWithTime.first;
@@ -111,7 +130,7 @@ class _FriendScreenState extends State<FriendScreen> {
                   const SizedBox(height: 22),
                   Wrap(spacing: 10, runSpacing: 10, children: [
                     SignChip(kind: 'Your Moon sign', sign: myMoon),
-                    SignChip(kind: "${f.name}'s Moon sign", sign: s.friendMoonSure ? s.friendMoon : 'likely ${s.friendMoon}'),
+                    if (s.friendMoon.isNotEmpty) SignChip(kind: "${f.name}'s Moon sign", sign: s.friendMoonSure ? s.friendMoon : 'likely ${s.friendMoon}'),
                   ]),
                   const SizedBox(height: 34),
                   const SectionLabel('Today, together'),

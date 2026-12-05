@@ -1,0 +1,131 @@
+import 'dart:convert';
+
+import 'package:flutter/foundation.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
+
+import '../data/models.dart';
+import '../state/profile.dart';
+import 'engine.dart';
+
+/// The real day of someone the user added by hand (v0.9.4; docs/server-api.md section 5).
+/// Their birth details go to the `person` Edge Function without their name, which works out their
+/// yesterday, today and tomorrow plus the hour they share with the user, and stores nothing. Their
+/// details stay saved only on this phone (D62). The answer is template wording, so it is instant.
+class PersonDays {
+  PersonDays._(this.json);
+  final Json json;
+
+  static final _cache = <String, PersonDays>{};
+  static final _inflight = <String, Future<PersonDays?>>{};
+
+  /// The engine's three days, indexed -1 (yesterday), 0 (today), 1 (tomorrow).
+  Json? _day(int d) {
+    final days = (json['days'] as List?)?.cast<Map>() ?? const [];
+    final i = d + 1;
+    return i < 0 || i >= days.length ? null : days[i].cast<String, dynamic>();
+  }
+
+  bool get timeKnown => json['time_known'] as bool? ?? false;
+
+  String? dateAt(int d) => _day(d)?['date'] as String?;
+
+  /// The reading, already about the person ("{name}" is filled in by `personalised`).
+  Reading? reading(int d) {
+    final r = (_day(d)?['reading'] as Map?)?.cast<String, dynamic>();
+    // No account id is ever sent for them, so the reading has none: give it a placeholder.
+    return r == null ? null : Reading.fromJson({'user_id': 'person', ...r});
+  }
+
+  /// The same DailyContext the screens read for the user's own day: sunrise is the start of the
+  /// Morning part, and the city is where the person is now.
+  DailyContext? daily(int d, Place city) {
+    final r = (_day(d)?['reading'] as Map?)?.cast<String, dynamic>();
+    if (r == null) return null;
+    final parts = (((r['home'] as Map?)?['parts'] as List?) ?? const []).cast<Map>();
+    final morning = parts.where((x) => x['id'] == 'morning').firstOrNull;
+    final best = ((r['home'] as Map?)?['window_lines'] as Map?)?['best'];
+    return DailyContext(
+      userId: 'person',
+      date: _day(d)!['date'] as String,
+      city: city,
+      sunrise: morning?['start'] as String?,
+      moonSign: '',
+      moonNakshatra: '',
+      rahuKaal: null,
+      hasWindows: best != null,
+    );
+  }
+
+  NatalChart get natal {
+    final c = (json['chart'] as Map?)?.cast<String, dynamic>() ?? const {};
+    final p = c['time_precision'] as String?;
+    return NatalChart(
+      userId: 'person',
+      timePrecision: switch (p) {
+        'exact' => TimePrecision.exact,
+        'range' => TimePrecision.range,
+        _ => TimePrecision.unknown,
+      },
+      sunSignTropical: c['sun_sign_tropical'] as String? ?? '',
+      moonSign: c['moon_sign'] as String?,
+      moonNakshatra: null,
+      moonSignOptions: (c['moon_sign_options'] as List?)?.cast<String>(),
+      lagnaSign: null,
+    );
+  }
+
+  /// Today's (0) or tomorrow's (1) shared view: `hour` {start, end} or null, and the parts with
+  /// `easy` true when both people have an easy stretch.
+  Json? shared(int d) {
+    final s = (json['shared'] as List?)?.cast<Map>();
+    if (s == null || d < 0 || d >= s.length) return null;
+    return s[d].cast<String, dynamic>();
+  }
+
+  /// The person's BirthInput and city, as the function takes them. Never the name.
+  static Json body(Person f, Place? fallbackCity) => {
+        'birth': Engine.birthFrom(
+          dob: f.dob,
+          timeMode: f.timeMode,
+          birthTime: f.birthTime,
+          range: null,
+          place: f.birthPlace!,
+        ),
+        if ((f.currentPlace ?? fallbackCity) != null) 'city': (f.currentPlace ?? fallbackCity)!.toJson(),
+      };
+
+  /// Fetches (or returns the cached) days for this person. Null when offline or not configured.
+  static Future<PersonDays?> of(Person f, {Place? fallbackCity}) {
+    if (!Engine.on || f.birthPlace == null) return Future.value(null);
+    final b = body(f, fallbackCity);
+    // Keyed by the details and the phone's date, so an edit or a new day asks again.
+    final now = DateTime.now();
+    final key = '${jsonEncode(b)}|${now.year}-${now.month}-${now.day}';
+    final hit = _cache[key];
+    if (hit != null) return Future.value(hit);
+    return _inflight[key] ??= _fetch(b).then((v) {
+      if (v != null) _cache[key] = v;
+      return v;
+    }).whenComplete(() {
+      _inflight.remove(key);
+    });
+  }
+
+  static Future<PersonDays?> _fetch(Json body) async {
+    try {
+      await Engine.instance!.signedIn();
+      final res = await Supabase.instance.client.functions
+          .invoke('person', body: body)
+          .timeout(const Duration(seconds: 30));
+      final data = res.data;
+      if (res.status != 200 || data is! Map || data['ok'] != true) return null;
+      return PersonDays._(data.cast<String, dynamic>());
+    } catch (e) {
+      debugPrint('Sitara person: failed ($e)');
+      return null;
+    }
+  }
+
+  /// After Delete my data.
+  static void clear() => _cache.clear();
+}

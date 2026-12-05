@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 
 import '../../core/theme.dart';
 import '../../services/engine.dart';
+import '../../services/person_days.dart';
 import '../../services/push.dart';
 import '../../services/local_store.dart';
 import '../../state/profile.dart';
@@ -53,6 +54,7 @@ class _DeleteSheetState extends State<_DeleteSheet> {
     }
     await LocalStore.instance.clearAll();
     Engine.instance?.clear();
+    PersonDays.clear();
     await Push.instance?.forget(); // the server row went with the account (0007, on delete cascade)
     p.reset();
     if (!mounted) return;

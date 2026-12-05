@@ -263,8 +263,9 @@ class _DetailsFormState extends State<_DetailsForm> {
                     const SizedBox(height: 24),
                     // DPDP: adding someone else's birth details needs their say-so.
                     Text(
-                      'Only add someone who is happy for you to. Their details stay private, '
-                      'on this phone, and are used only to write their readings.',
+                      // v0.9.4: their details go to the engine to work out their day, and are never stored.
+                      'Only add someone who is happy for you to. Their details are saved only on this '
+                      'phone, and used to work out their day, never stored.',
                       style: SitaraType.body(12.5, color: SitaraColors.muted, height: 1.45),
                     ),
                   ],

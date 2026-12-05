@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:convert';
 
 import 'package:flutter/foundation.dart';
+import 'package:flutter/material.dart' show TimeOfDay;
 import 'package:http/http.dart' as http;
 import 'package:supabase_flutter/supabase_flutter.dart';
 
@@ -123,16 +124,24 @@ class Engine {
   }
 
   /// BirthInput (engine/src/natal.ts) from what the person entered.
-  static Json birthOf(ProfileController p) {
+  static Json birthOf(ProfileController p) => birthFrom(
+      dob: p.dob!, timeMode: p.timeMode, birthTime: p.birthTime, range: p.birthRange, place: p.birthPlace!);
+
+  /// BirthInput from birth details, for the user or someone they added (`person`, v0.9.4).
+  static Json birthFrom({
+    required DateTime dob,
+    required BirthTimeMode timeMode,
+    required TimeOfDay? birthTime,
+    required BirthTimeRange? range,
+    required Place place,
+  }) {
     String hhmm(int h, int m) => '${h.toString().padLeft(2, '0')}:${m.toString().padLeft(2, '0')}';
-    final d = p.dob!;
-    final (String precision, String? time, Json? range) = switch (p.timeMode) {
-      BirthTimeMode.exact when p.birthTime != null =>
-        ('exact', hhmm(p.birthTime!.hour, p.birthTime!.minute), null),
-      BirthTimeMode.range when p.birthRange != null => (
+    final (String precision, String? time, Json? r) = switch (timeMode) {
+      BirthTimeMode.exact when birthTime != null => ('exact', hhmm(birthTime.hour, birthTime.minute), null),
+      BirthTimeMode.range when range != null => (
           'range',
           null,
-          switch (p.birthRange!) {
+          switch (range) {
             BirthTimeRange.morning => {'from': '06:00', 'to': '11:59'},
             BirthTimeRange.afternoon => {'from': '12:00', 'to': '17:59'},
             BirthTimeRange.evening => {'from': '18:00', 'to': '23:59'},
@@ -141,14 +150,11 @@ class Engine {
         ),
       _ => ('unknown', null, null),
     };
-    return {
-      'date': _ymd(d),
-      'time': time,
-      'time_precision': precision,
-      'range': range,
-      'place': p.birthPlace!.toJson(),
-    };
+    return {'date': _ymd(dob), 'time': time, 'time_precision': precision, 'range': r, 'place': place.toJson()};
   }
+
+  /// Makes sure there is a signed-in (anonymous) session, for other server calls.
+  Future<void> signedIn() => _uid();
 
   /// Writes the person's own row. Returns false if offline or the details are incomplete.
   Future<bool> save(ProfileController p) async {

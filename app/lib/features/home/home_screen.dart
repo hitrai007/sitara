@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:async';
 
 import 'package:flutter/foundation.dart';
@@ -25,6 +26,7 @@ import '../../services/invites.dart';
 import '../people/invite_consent.dart';
 import '../../services/local_store.dart';
 import '../../services/engine.dart';
+import '../../services/person_days.dart';
 import '../../services/push.dart';
 import '../settings/note_time_sheet.dart';
 import 'engine_consent.dart';
@@ -282,6 +284,16 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
       if (_day >= 0) LocalStore.instance.lastWaitMs = waited.elapsedMilliseconds;
       if (_day < 0 && !Engine.instance!.readings.containsKey(date)) throw const _NoYesterday();
     }
+    // Someone added by hand: their real day from the engine, worked out on request and never stored
+    // (v0.9.4). Before, it was one of the preview people, which showed another city and made-up hours.
+    if (person != null && Engine.servesSelf(p)) {
+      final days = await PersonDays.of(person, fallbackCity: p.currentPlace);
+      final city = person.currentPlace ?? p.currentPlace;
+      final r = days?.reading(_day);
+      final d = city == null ? null : days?.daily(_day, city);
+      if (days == null || r == null || d == null) throw StateError('person day not available');
+      return (r.personalised(person.name), d, days.natal);
+    }
     final results = await Future.wait([
       p.repo.reading(persona, date, thirdPerson: person != null),
       p.repo.dailyContext(persona, date),
@@ -303,7 +315,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
     final p = ProfileScope.of(context);
     final person = p.activePerson;
     _shownBase = _baseDate(p);
-    final key = '${person?.personaId ?? p.personaId}|$_shownBase|$_day|${person?.name ?? p.name}|${person?.id}';
+    final key = '${person?.personaId ?? p.personaId}|$_shownBase|$_day|${person?.name ?? p.name}|${person == null ? '' : jsonEncode(person.toJson())}';
     if (_loadedKey != key) {
       _loadedKey = key;
       _data = _load(p);
@@ -333,11 +345,12 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
               return _NoYesterdayView(onDay: _setDay, hasDay: (d) => _dateAt(p, d) != null);
             }
             if (snap.hasError) {
+              debugPrint('Sitara home: ${snap.error}');
               return Center(
                 child: Padding(
                   padding: const EdgeInsets.all(32),
                   child: Column(mainAxisSize: MainAxisSize.min, children: [
-                    Text('We could not open ${_day > 0 ? 'tomorrow' : 'today'}\'s reading. Please try again in a moment.',
+                    Text('We could not open ${_day > 0 ? 'tomorrow' : _day < 0 ? 'yesterday' : 'today'}\'s reading. Please try again in a moment.',
                         textAlign: TextAlign.center, style: SitaraType.body(16)),
                     if (Engine.servesSelf(p)) ...[
                       const SizedBox(height: 16),
@@ -347,6 +360,8 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                         child: Text('Try again', style: SitaraType.body(15, color: SitaraColors.ink, weight: FontWeight.w600)),
                       ),
                       if (_day != 0) QuietButton(label: 'Back to today', onPressed: () => setState(() => _day = 0)),
+                      if (person != null)
+                        QuietButton(label: 'Back to your day', onPressed: () => p.update((p) => p.activePersonId = null)),
                     ],
                   ]),
                 ),
@@ -503,7 +518,8 @@ class _ReadingView extends StatelessWidget {
     final v5 = reading.v5;
     final name = person?.name ?? p.name;
     final headline = day < 0
-        ? (person == null ? 'How did yesterday feel to you?' : 'How did yesterday go for $name?')
+        // Someone else's yesterday is a read, not a question to you (Hitesh, 5 Dec 2026).
+        ? (person == null ? 'How did yesterday feel to you?' : 'How yesterday read for $name.')
         : v5?.headlines[textKey] ?? v5?.headlines[key] ?? reading.headline;
     final under = day < 0
         ? ourReadOfYesterday(v5?.theme ?? '')
@@ -563,7 +579,8 @@ class _ReadingView extends StatelessWidget {
                     ),
                     const Spacer(),
                     // Share today's headline as a Status card. Your own day only.
-                    if (person == null && day == 0)
+                    // Hidden until the share card is redesigned (Hitesh, 5 Dec 2026).
+                    if (kShareCard && person == null && day == 0)
                       IconButton(
                         tooltip: 'Share today',
                         visualDensity: VisualDensity.compact,
@@ -594,6 +611,11 @@ class _ReadingView extends StatelessWidget {
                     child: Text.rich(
                         TextSpan(children: timeSpans(under, SitaraType.body(16, color: SitaraColors.inkSoft)))),
                   ),
+                ],
+                // Someone added without a birth time: say plainly the read is rougher, and how to sharpen it.
+                if (person != null && !timeKnown) ...[
+                  const SizedBox(height: 18),
+                  _BirthTimeNudge(name: name, onAdd: onEdit),
                 ],
                 if (day < 0 && person == null) ...[
                   const SizedBox(height: 22),
@@ -638,7 +660,7 @@ class _ReadingView extends StatelessWidget {
                 ],
                 const SizedBox(height: 30),
                 Divider(key: remedyKey, height: 1, color: SitaraColors.paperDeep),
-                if (day >= 0 && remedy != null) ...[
+                if (day >= 0 && remedy != null && person == null) ...[
                   const SizedBox(height: 22),
                   OneRemedyV5(remedy: remedy),
                   const SizedBox(height: 12),
@@ -656,6 +678,28 @@ class _ReadingView extends StatelessWidget {
                 ),
                 if (person != null) _GetSitara(key: ValueKey(person.id), person: person, profile: p),
                 const SizedBox(height: 40),
+                // Someone else's day leads back to yours, or on to another person (Hitesh, 5 Dec 2026).
+                if (person != null) ...[
+                  FakeDoorTile(
+                    id: 'back_to_me',
+                    title: 'Back to your day',
+                    subtitle: 'Your own reading, from your own chart.',
+                    onTap: (id, title) {
+                      if (scroll.hasClients) scroll.jumpTo(0);
+                      p.update((p) {
+                        p.activePersonId = null;
+                        p.getSitaraVisibleNow = null;
+                      });
+                    },
+                  ),
+                  const SizedBox(height: 16),
+                  FakeDoorTile(
+                    id: 'see_other',
+                    title: 'See someone else\'s day',
+                    subtitle: 'Someone you added, or add someone new.',
+                    onTap: (id, title) => showDayForSheet(context),
+                  ),
+                ] else ...[
                 // Live since v0.7.0, so it sits above Coming soon (Hitesh, 3 Dec 2026).
                 FakeDoorTile(
                   id: 'pair_entry',
@@ -672,6 +716,7 @@ class _ReadingView extends StatelessWidget {
                   subtitle: 'Find the best day for it.',
                   onTap: onFakeDoor,
                 ),
+                ],
                 const SizedBox(height: 56),
                 Center(
                   child: Opacity(
@@ -1362,6 +1407,36 @@ class _WritingDay extends StatelessWidget {
           ),
         );
       },
+    );
+  }
+}
+
+
+/// The share icon on home. Hidden until the share card is redesigned (Hitesh, 5 Dec 2026).
+const kShareCard = false;
+
+/// Someone added without a birth time: their reading is rougher, and their birth time sharpens it.
+class _BirthTimeNudge extends StatelessWidget {
+  const _BirthTimeNudge({required this.name, required this.onAdd});
+  final String name;
+  final VoidCallback onAdd;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.fromLTRB(18, 14, 10, 10),
+      decoration: BoxDecoration(
+        color: SitaraColors.paperDeep.withValues(alpha: 0.6),
+        borderRadius: BorderRadius.circular(18),
+      ),
+      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        Text('Without $name\'s birth time, this is a rougher read. Ask $name for it, and the hours get sharper.',
+            style: SitaraType.body(14.5, color: SitaraColors.inkSoft)),
+        Align(
+          alignment: Alignment.centerLeft,
+          child: QuietButton(label: 'Add the birth time', color: SitaraColors.dusk, onPressed: onAdd),
+        ),
+      ]),
     );
   }
 }
