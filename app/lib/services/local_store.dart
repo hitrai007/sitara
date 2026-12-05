@@ -57,6 +57,16 @@ class LocalStore {
   List<String> get askQuestions => _p?.getStringList('ask_questions') ?? const [];
   void addAskQuestion(String q) => _p?.setStringList('ask_questions', [...askQuestions, q]);
 
+  /// When the person agreed to the consent line on the intro (tapping Begin), ISO UTC. The server
+  /// refuses to write readings without it (D83).
+  String? get consentAt => _p?.getString('consent_at');
+  set consentAt(String? v) => v == null ? _p?.remove('consent_at') : _p?.setString('consent_at', v);
+
+  /// The real engine's last answers, so the day opens at once and works offline: the birth chart
+  /// and the readings by date (JSON). See services/engine.dart.
+  String? get engineCache => _p?.getString('engine_cache');
+  set engineCache(String? v) => v == null ? _p?.remove('engine_cache') : _p?.setString('engine_cache', v);
+
   /// Testing aid, hidden in Settings: show the hints again and treat the next launch as a return visit.
   Future<void> resetHints() async {
     await _p?.setBool('arc_hint_seen', false);

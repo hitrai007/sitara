@@ -1,0 +1,329 @@
+{
+ "contract": "reading/v0",
+ "generator": "sitara-engine rules v1 + template writer",
+ "user_id": "u_james",
+ "first_name": "James",
+ "date": "2026-12-03",
+ "confidence": "high",
+ "tone": "steady",
+ "start_flag": "begin",
+ "headline_area": "work",
+ "hard": false,
+ "notification": "A steady day. 3:11pm is a good hour for emails, calls and paperwork.",
+ "lines_used": [
+  "A good hour for {use}.",
+  "An unhurried start, which suits routine work.",
+  "A smooth afternoon, fine for routine work.",
+  "A calm evening, fine at your own pace.",
+  "The day is at its easiest now, until {t}.",
+  "A plain, steady evening."
+ ],
+ "home": {
+  "headline": "A steady day, with its best hour at 3:11pm.",
+  "summary": "A good hour for emails, calls and paperwork.",
+  "chapters": [
+   {
+    "label": "Until 3:11pm",
+    "text": "Ordinary pace, good for small things."
+   },
+   {
+    "label": "3:11 to 3:52pm",
+    "text": "Your good hour, if something needs it."
+   },
+   {
+    "label": "After that",
+    "text": "A light pace suits it."
+   }
+  ],
+  "areas": [
+   {
+    "area": "money",
+    "band": "good",
+    "lean": true,
+    "text": "Money should be the easier subject today."
+   }
+  ],
+  "window_lines": {
+   "best": {
+    "start": "2026-12-03T15:11:42+00:00",
+    "end": "2026-12-03T15:52:01+00:00",
+    "text": "Good for emails, calls and paperwork."
+   },
+   "avoid": {
+    "start": "2026-12-03T12:50:36+00:00",
+    "end": "2026-12-03T13:51:04+00:00",
+    "text": "Better to hold fresh starts and big decisions until after."
+   }
+  },
+  "segments": [
+   {
+    "start": "2026-12-03T06:00:00+00:00",
+    "end": "2026-12-03T23:00:00+00:00",
+    "band": "steady"
+   }
+  ],
+  "why": [
+   {
+    "reason_id": "moon",
+    "title": "Your Moon sign is Taurus",
+    "text": "You were born with the Moon in Taurus. Today the Moon is in a spot where your heart leads, which is lovely for play and less good for big bets."
+   },
+   {
+    "reason_id": "hour",
+    "title": "Why 3:11pm",
+    "text": "3:11 to 3:52pm is the hour that works best with your chart today, and it stays clear of the day's slower windows."
+   }
+  ],
+  "remedies": [
+   {
+    "planet": "Mercury",
+    "kind": "mantra",
+    "title": "Om Budhaya Namah",
+    "text": "Say it 7 times before an important conversation or email.",
+    "why": "Mercury's mantra helps the right words arrive at the right time."
+   },
+   {
+    "planet": "Moon",
+    "kind": "colour",
+    "title": "Wear something white or silver",
+    "text": "A white shirt, a silver ring, even a pale scarf. Something soft and light, like moonlight.",
+    "why": "White is the Moon's colour, a quiet reminder to stay cool and kind."
+   }
+  ],
+  "remedy_callback": null,
+  "remedy_heading": "To make the most of it",
+  "remedy_intro": "The sky is on your side today. A small ritual helps you keep it that way.",
+  "during": "You're in your good hour now, until 3:52pm.",
+  "later": {
+   "headline": "Your good hour was at 3:11pm. The rest of the day runs steady.",
+   "summary": "Tomorrow's good hour opens at 6:31pm."
+  },
+  "theme": "Today leans towards work and getting things done. Steady effort counts more than talk.",
+  "headlines": {
+   "before": "A steady day, with its best hour at 3:11pm.",
+   "during": "The day is at its easiest now, until 3:52pm.",
+   "after": "A plain, steady evening.",
+   "after_day": "An even afternoon ahead."
+  },
+  "unders": {
+   "before": "Today leans towards work and getting things done. Steady effort counts more than talk.",
+   "during": "Today leans towards work and getting things done. Steady effort counts more than talk.",
+   "after": "The day still leans towards work and getting things done.",
+   "after_day": "Today leans towards work and getting things done. Steady effort counts more than talk."
+  },
+  "tomorrow": {
+   "label": "Tomorrow's hour",
+   "start": "2026-12-04T18:31:24+00:00",
+   "end": "2026-12-04T19:51:21+00:00",
+   "text": "Your good hour tomorrow."
+  },
+  "parts": [
+   {
+    "id": "morning",
+    "name": "Morning",
+    "range": "until 12pm",
+    "start": "2026-12-03T07:48:13+00:00",
+    "end": "2026-12-03T12:00:00+00:00",
+    "feel": "Even",
+    "line": "An unhurried start, which suits routine work."
+   },
+   {
+    "id": "afternoon",
+    "name": "Afternoon",
+    "range": "12 to 5pm",
+    "start": "2026-12-03T12:00:00+00:00",
+    "end": "2026-12-03T17:00:00+00:00",
+    "feel": "Patchy, then clear",
+    "line": "A stuck stretch from 12:50pm to 1:51pm. Then the clearest part of the day from 3:11pm."
+   },
+   {
+    "id": "evening",
+    "name": "Evening",
+    "range": "5 to 10pm",
+    "start": "2026-12-03T17:00:00+00:00",
+    "end": "2026-12-03T22:00:00+00:00",
+    "feel": "Even",
+    "line": "A calm evening, fine at your own pace."
+   }
+  ],
+  "parts_summary": null,
+  "areas_now": [
+   {
+    "area": "money",
+    "name": "Money",
+    "word": "steady",
+    "text": "A calm day for everyday money things, like bills and lists.",
+    "lean": true
+   }
+  ],
+  "areas_evening": [
+   {
+    "area": "money",
+    "name": "Money",
+    "word": "steady",
+    "text": "A calm evening to look over plans.",
+    "lean": true
+   }
+  ],
+  "why_tagged": [
+   {
+    "tag": "The day",
+    "text": "Today's Moon sits in the part of your chart about messages, outreach and short trips."
+   },
+   {
+    "tag": "Good hour",
+    "text": "From 3:11pm the hour is ruled by Mercury, a friendly planet for your Moon sign. It lasts until 3:52pm."
+   },
+   {
+    "tag": "Leave empty",
+    "text": "12:50pm to 1:51pm is Rahu kaal in London today, a daily stretch kept free of new starts."
+   }
+  ]
+ },
+ "home_third": {
+  "headline": "A steady day, with its best hour at 3:11pm.",
+  "summary": "A good hour for emails, calls and paperwork.",
+  "chapters": [
+   {
+    "label": "Until 3:11pm",
+    "text": "Ordinary pace, good for small things."
+   },
+   {
+    "label": "3:11 to 3:52pm",
+    "text": "{name}'s good hour, if something needs it."
+   },
+   {
+    "label": "After that",
+    "text": "A light pace suits it."
+   }
+  ],
+  "areas": [
+   {
+    "area": "money",
+    "band": "good",
+    "lean": true,
+    "text": "Money should be the easier subject today."
+   }
+  ],
+  "window_lines": {
+   "best": {
+    "start": "2026-12-03T15:11:42+00:00",
+    "end": "2026-12-03T15:52:01+00:00",
+    "text": "Good for emails, calls and paperwork."
+   },
+   "avoid": {
+    "start": "2026-12-03T12:50:36+00:00",
+    "end": "2026-12-03T13:51:04+00:00",
+    "text": "Better to hold fresh starts and big decisions until after."
+   }
+  },
+  "segments": [
+   {
+    "start": "2026-12-03T06:00:00+00:00",
+    "end": "2026-12-03T23:00:00+00:00",
+    "band": "steady"
+   }
+  ],
+  "why": [
+   {
+    "reason_id": "moon",
+    "title": "{name}'s Moon sign is Taurus",
+    "text": "{name} was born with the Moon in Taurus. Today the Moon is in a spot where their heart leads, which is lovely for play and less good for big bets."
+   },
+   {
+    "reason_id": "hour",
+    "title": "Why 3:11pm",
+    "text": "3:11 to 3:52pm is the hour that works best with {name}'s chart today, and it stays clear of the day's slower windows."
+   }
+  ],
+  "remedy_callback": null,
+  "remedy_heading": "To make the most of it",
+  "remedy_intro": "The sky is on their side today. A small ritual helps you keep it that way.",
+  "during": "{name} is in their good hour now, until 3:52pm.",
+  "later": {
+   "headline": "{name}'s good hour was at 3:11pm. The rest of the day runs steady.",
+   "summary": "Tomorrow's good hour opens at 6:31pm."
+  },
+  "theme": "Today leans towards work and getting things done. Steady effort counts more than talk.",
+  "headlines": {
+   "before": "A steady day, with its best hour at 3:11pm.",
+   "during": "The day is at its easiest now, until 3:52pm.",
+   "after": "A plain, steady evening.",
+   "after_day": "An even afternoon ahead."
+  },
+  "unders": {
+   "before": "Today leans towards work and getting things done. Steady effort counts more than talk.",
+   "during": "Today leans towards work and getting things done. Steady effort counts more than talk.",
+   "after": "The day still leans towards work and getting things done.",
+   "after_day": "Today leans towards work and getting things done. Steady effort counts more than talk."
+  },
+  "tomorrow": {
+   "label": "Tomorrow's hour",
+   "start": "2026-12-04T18:31:24+00:00",
+   "end": "2026-12-04T19:51:21+00:00",
+   "text": "{name}'s good hour tomorrow."
+  },
+  "parts": [
+   {
+    "id": "morning",
+    "name": "Morning",
+    "range": "until 12pm",
+    "start": "2026-12-03T07:48:13+00:00",
+    "end": "2026-12-03T12:00:00+00:00",
+    "feel": "Even",
+    "line": "An unhurried start, which suits routine work."
+   },
+   {
+    "id": "afternoon",
+    "name": "Afternoon",
+    "range": "12 to 5pm",
+    "start": "2026-12-03T12:00:00+00:00",
+    "end": "2026-12-03T17:00:00+00:00",
+    "feel": "Patchy, then clear",
+    "line": "A stuck stretch from 12:50pm to 1:51pm. Then the clearest part of the day from 3:11pm."
+   },
+   {
+    "id": "evening",
+    "name": "Evening",
+    "range": "5 to 10pm",
+    "start": "2026-12-03T17:00:00+00:00",
+    "end": "2026-12-03T22:00:00+00:00",
+    "feel": "Even",
+    "line": "A calm evening, fine at their own pace."
+   }
+  ],
+  "parts_summary": null,
+  "areas_now": [
+   {
+    "area": "money",
+    "name": "Money",
+    "word": "steady",
+    "text": "A calm day for everyday money things, like bills and lists.",
+    "lean": true
+   }
+  ],
+  "areas_evening": [
+   {
+    "area": "money",
+    "name": "Money",
+    "word": "steady",
+    "text": "A calm evening to look over plans.",
+    "lean": true
+   }
+  ],
+  "why_tagged": [
+   {
+    "tag": "The day",
+    "text": "Today's Moon sits in the part of their chart about messages, outreach and short trips."
+   },
+   {
+    "tag": "Good hour",
+    "text": "From 3:11pm the hour is ruled by Mercury, a friendly planet for their Moon sign. It lasts until 3:52pm."
+   },
+   {
+    "tag": "Leave empty",
+    "text": "12:50pm to 1:51pm is Rahu kaal in London today, a daily stretch kept free of new starts."
+   }
+  ]
+ }
+}

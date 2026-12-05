@@ -1,0 +1,386 @@
+{
+ "contract": "reading/v0",
+ "generator": "sitara-engine rules v1 + template writer",
+ "user_id": "u_priya",
+ "first_name": "Priya",
+ "date": "2026-12-06",
+ "confidence": "low",
+ "tone": "steady",
+ "start_flag": "maintain",
+ "headline_area": "money",
+ "hard": false,
+ "notification": "An ordinary day. Around 11am to 1pm is your good window.",
+ "lines_used": [
+  "A day to keep money things simple.",
+  "Even and workable.",
+  "A quiet evening, with nothing pressing.",
+  "An ordinary evening.",
+  "Energy is lower than usual. Small breaks help.",
+  "A slower work day, better for loose ends.",
+  "Money matters can keep for now."
+ ],
+ "home": {
+  "headline": "An ordinary day, easier in the morning.",
+  "summary": "Your good window is around 11am to 1pm.",
+  "chapters": [
+   {
+    "label": "Until 11am",
+    "text": "Ordinary pace, good for small things."
+   },
+   {
+    "label": "11am to 1pm",
+    "text": "Your good hour, if something needs it."
+   },
+   {
+    "label": "After that",
+    "text": "A light pace suits it."
+   }
+  ],
+  "areas": [
+   {
+    "area": "feel",
+    "band": "steady",
+    "lean": false,
+    "text": "Energy is lower. Plan fewer things today."
+   },
+   {
+    "area": "work",
+    "band": "steady",
+    "lean": false,
+    "text": "Better for finishing what you started."
+   },
+   {
+    "area": "money",
+    "band": "steady",
+    "lean": false,
+    "text": "A day to keep money things simple."
+   }
+  ],
+  "window_lines": {
+   "best": {
+    "start": "2026-12-06T11:00:00-08:00",
+    "end": "2026-12-06T13:00:00-08:00",
+    "text": "Good for meeting people who could help you grow."
+   },
+   "avoid": {
+    "start": "2026-12-06T15:35:51-08:00",
+    "end": "2026-12-06T16:48:16-08:00",
+    "text": "Better to hold fresh starts and big decisions until after."
+   }
+  },
+  "segments": [
+   {
+    "start": "2026-12-06T06:00:00-08:00",
+    "end": "2026-12-06T23:00:00-08:00",
+    "band": "steady"
+   }
+  ],
+  "why": [
+   {
+    "reason_id": "moon",
+    "title": "Your Moon sign is Scorpio",
+    "text": "You were born with the Moon in Scorpio. Today the Moon is in a spot where you need rest and quiet, and spending comes more easily."
+   },
+   {
+    "reason_id": "hour",
+    "title": "Why 11am",
+    "text": "Without a birth time we can only narrow it down to a two-hour window. Add even a rough birth time to sharpen it."
+   }
+  ],
+  "remedies": [
+   {
+    "planet": "Moon",
+    "kind": "mantra",
+    "title": "Om Som Somaya Namah",
+    "text": "Say it softly 11 times, morning or night. Let your breath slow down with the words.",
+    "why": "This is the Moon's own mantra, a gentle way to steady the heart."
+   },
+   {
+    "planet": "Jupiter",
+    "kind": "habit",
+    "title": "Thank a teacher",
+    "text": "Send a short note to someone who once taught you something. One line is plenty.",
+    "why": "Jupiter is the teacher. Honouring one invites good advice back to you."
+   }
+  ],
+  "remedy_callback": "Yesterday you had Om Som Somaya Namah too. Today a few quiet repetitions are enough, and you can add a white flower nearby for a little extra calm.",
+  "remedy_heading": "To make the most of it",
+  "remedy_intro": "The sky is on your side today. A small ritual helps you keep it that way.",
+  "during": "You're in your good hour now, until 1pm.",
+  "later": {
+   "headline": "Your good window was around 11am to 1pm. The rest of the day runs steady.",
+   "summary": "Tomorrow brings a new hour."
+  },
+  "theme": "Today leans towards money and the practical side of life. Small sums matter.",
+  "headlines": {
+   "before": "An ordinary day, easier in the morning.",
+   "during": "Your good window is now, until 1pm.",
+   "after": "An ordinary evening.",
+   "after_day": "An even afternoon ahead."
+  },
+  "unders": {
+   "before": "Today leans towards money and the practical side of life. Small sums matter.",
+   "during": "Today leans towards money and the practical side of life. Small sums matter.",
+   "after": "The day still leans towards money and the practical side of life.",
+   "after_day": "Today leans towards money and the practical side of life. Small sums matter."
+  },
+  "tomorrow": null,
+  "parts": [
+   {
+    "id": "morning",
+    "name": "Morning",
+    "range": "until 12pm",
+    "start": "2026-12-06T07:08:56-08:00",
+    "end": "2026-12-06T12:00:00-08:00",
+    "feel": "Easy",
+    "line": "The clearest part of the day from 11am. An easy start. The awkward task feels lighter early on."
+   },
+   {
+    "id": "afternoon",
+    "name": "Afternoon",
+    "range": "12 to 5pm",
+    "start": "2026-12-06T12:00:00-08:00",
+    "end": "2026-12-06T17:00:00-08:00",
+    "feel": "A slow patch",
+    "line": "A stuck stretch from 3:35pm to 4:48pm. Otherwise, even and workable."
+   },
+   {
+    "id": "evening",
+    "name": "Evening",
+    "range": "5 to 10pm",
+    "start": "2026-12-06T17:00:00-08:00",
+    "end": "2026-12-06T22:00:00-08:00",
+    "feel": "Even",
+    "line": "A quiet evening, with nothing pressing."
+   }
+  ],
+  "parts_summary": null,
+  "areas_now": [
+   {
+    "area": "feel",
+    "name": "How you feel",
+    "word": "low",
+    "text": "Energy is lower than usual. Small breaks help.",
+    "lean": false
+   },
+   {
+    "area": "work",
+    "name": "Work",
+    "word": "slow start",
+    "text": "A slower work day, better for loose ends.",
+    "lean": false
+   },
+   {
+    "area": "money",
+    "name": "Money",
+    "word": "hold back",
+    "text": "Money matters can keep for now.",
+    "lean": false
+   }
+  ],
+  "areas_evening": [
+   {
+    "area": "feel",
+    "name": "How you feel",
+    "word": "low",
+    "text": "Wind down a little earlier than usual.",
+    "lean": false
+   },
+   {
+    "area": "money",
+    "name": "Money",
+    "word": "hold back",
+    "text": "Leave spending decisions for tomorrow.",
+    "lean": false
+   }
+  ],
+  "why_tagged": [
+   {
+    "tag": "The day",
+    "text": "Today's Moon sits in the part of your chart about expenses, rest and closing loops."
+   },
+   {
+    "tag": "Good hour",
+    "text": "Without a birth time we can only narrow it to a two-hour window."
+   },
+   {
+    "tag": "Leave empty",
+    "text": "3:35pm to 4:48pm is Rahu kaal in San Jose today, a daily stretch kept free of new starts."
+   }
+  ]
+ },
+ "home_third": {
+  "headline": "An ordinary day, easier in the morning.",
+  "summary": "{name}'s good window is around 11am to 1pm.",
+  "chapters": [
+   {
+    "label": "Until 11am",
+    "text": "Ordinary pace, good for small things."
+   },
+   {
+    "label": "11am to 1pm",
+    "text": "{name}'s good hour, if something needs it."
+   },
+   {
+    "label": "After that",
+    "text": "A light pace suits it."
+   }
+  ],
+  "areas": [
+   {
+    "area": "feel",
+    "band": "steady",
+    "lean": false,
+    "text": "Energy is lower. Plan fewer things today."
+   },
+   {
+    "area": "work",
+    "band": "steady",
+    "lean": false,
+    "text": "Better for finishing what they started."
+   },
+   {
+    "area": "money",
+    "band": "steady",
+    "lean": false,
+    "text": "A day to keep money things simple."
+   }
+  ],
+  "window_lines": {
+   "best": {
+    "start": "2026-12-06T11:00:00-08:00",
+    "end": "2026-12-06T13:00:00-08:00",
+    "text": "Good for meeting people who could help you grow."
+   },
+   "avoid": {
+    "start": "2026-12-06T15:35:51-08:00",
+    "end": "2026-12-06T16:48:16-08:00",
+    "text": "Better to hold fresh starts and big decisions until after."
+   }
+  },
+  "segments": [
+   {
+    "start": "2026-12-06T06:00:00-08:00",
+    "end": "2026-12-06T23:00:00-08:00",
+    "band": "steady"
+   }
+  ],
+  "why": [
+   {
+    "reason_id": "moon",
+    "title": "{name}'s Moon sign is Scorpio",
+    "text": "{name} was born with the Moon in Scorpio. Today the Moon is in a spot where you need rest and quiet, and spending comes more easily."
+   },
+   {
+    "reason_id": "hour",
+    "title": "Why 11am",
+    "text": "Without a birth time we can only narrow it down to a two-hour window. Add even a rough birth time to sharpen it."
+   }
+  ],
+  "remedy_callback": "Yesterday you had Om Som Somaya Namah too. Today a few quiet repetitions are enough, and you can add a white flower nearby for a little extra calm.",
+  "remedy_heading": "To make the most of it",
+  "remedy_intro": "The sky is on their side today. A small ritual helps you keep it that way.",
+  "during": "{name} is in their good hour now, until 1pm.",
+  "later": {
+   "headline": "{name}'s good window was around 11am to 1pm. The rest of the day runs steady.",
+   "summary": "Tomorrow brings a new hour."
+  },
+  "theme": "Today leans towards money and the practical side of life. Small sums matter.",
+  "headlines": {
+   "before": "An ordinary day, easier in the morning.",
+   "during": "{name}'s good window is now, until 1pm.",
+   "after": "An ordinary evening.",
+   "after_day": "An even afternoon ahead."
+  },
+  "unders": {
+   "before": "Today leans towards money and the practical side of life. Small sums matter.",
+   "during": "Today leans towards money and the practical side of life. Small sums matter.",
+   "after": "The day still leans towards money and the practical side of life.",
+   "after_day": "Today leans towards money and the practical side of life. Small sums matter."
+  },
+  "tomorrow": null,
+  "parts": [
+   {
+    "id": "morning",
+    "name": "Morning",
+    "range": "until 12pm",
+    "start": "2026-12-06T07:08:56-08:00",
+    "end": "2026-12-06T12:00:00-08:00",
+    "feel": "Easy",
+    "line": "The clearest part of the day from 11am. An easy start. The awkward task feels lighter early on."
+   },
+   {
+    "id": "afternoon",
+    "name": "Afternoon",
+    "range": "12 to 5pm",
+    "start": "2026-12-06T12:00:00-08:00",
+    "end": "2026-12-06T17:00:00-08:00",
+    "feel": "A slow patch",
+    "line": "A stuck stretch from 3:35pm to 4:48pm. Otherwise, even and workable."
+   },
+   {
+    "id": "evening",
+    "name": "Evening",
+    "range": "5 to 10pm",
+    "start": "2026-12-06T17:00:00-08:00",
+    "end": "2026-12-06T22:00:00-08:00",
+    "feel": "Even",
+    "line": "A quiet evening, with nothing pressing."
+   }
+  ],
+  "parts_summary": null,
+  "areas_now": [
+   {
+    "area": "feel",
+    "name": "How you feel",
+    "word": "low",
+    "text": "Energy is lower than usual. Small breaks help.",
+    "lean": false
+   },
+   {
+    "area": "work",
+    "name": "Work",
+    "word": "slow start",
+    "text": "A slower work day, better for loose ends.",
+    "lean": false
+   },
+   {
+    "area": "money",
+    "name": "Money",
+    "word": "hold back",
+    "text": "Money matters can keep for now.",
+    "lean": false
+   }
+  ],
+  "areas_evening": [
+   {
+    "area": "feel",
+    "name": "How you feel",
+    "word": "low",
+    "text": "Wind down a little earlier than usual.",
+    "lean": false
+   },
+   {
+    "area": "money",
+    "name": "Money",
+    "word": "hold back",
+    "text": "Leave spending decisions for tomorrow.",
+    "lean": false
+   }
+  ],
+  "why_tagged": [
+   {
+    "tag": "The day",
+    "text": "Today's Moon sits in the part of their chart about expenses, rest and closing loops."
+   },
+   {
+    "tag": "Good hour",
+    "text": "Without a birth time we can only narrow it to a two-hour window."
+   },
+   {
+    "tag": "Leave empty",
+    "text": "3:35pm to 4:48pm is Rahu kaal in San Jose today, a daily stretch kept free of new starts."
+   }
+  ]
+ }
+}

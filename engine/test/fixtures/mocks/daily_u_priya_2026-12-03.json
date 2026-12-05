@@ -1,0 +1,376 @@
+{
+ "contract": "chart-contract/v1",
+ "user_id": "u_priya",
+ "date": "2026-12-03",
+ "city": {
+  "name": "San Jose",
+  "lat": 37.3382,
+  "lon": -121.8863,
+  "tz": "America/Los_Angeles"
+ },
+ "sun": {
+  "sunrise": "2026-12-03T07:06:16-08:00",
+  "sunset": "2026-12-03T16:48:25-08:00",
+  "next_sunrise": "2026-12-04T07:07:11-08:00"
+ },
+ "panchang": {
+  "vara": "Jupiter",
+  "tithi": "Krishna Dashami",
+  "tithi_index": 25,
+  "paksha": "Krishna",
+  "yoga": "Ayushman",
+  "karana": "Vishti",
+  "moon_nakshatra": "Hasta",
+  "moon_nakshatra_lord": "Moon",
+  "moon_nakshatra_ends": "2026-12-03T20:53:03-08:00",
+  "moon_sign": "Virgo",
+  "moon_sign_changes_at": null
+ },
+ "windows": {
+  "rahu_kaal": {
+   "start": "2026-12-03T13:10:07-08:00",
+   "end": "2026-12-03T14:22:53-08:00"
+  },
+  "yamaganda": {
+   "start": "2026-12-03T07:06:16-08:00",
+   "end": "2026-12-03T08:19:02-08:00"
+  },
+  "gulika": {
+   "start": "2026-12-03T09:31:48-08:00",
+   "end": "2026-12-03T10:44:35-08:00"
+  },
+  "abhijit": {
+   "start": "2026-12-03T11:37:56-08:00",
+   "end": "2026-12-03T12:16:45-08:00"
+  },
+  "hora": [
+   {
+    "start": "2026-12-03T07:06:16-08:00",
+    "end": "2026-12-03T07:54:47-08:00",
+    "lord": "Jupiter",
+    "part": "day"
+   },
+   {
+    "start": "2026-12-03T07:54:47-08:00",
+    "end": "2026-12-03T08:43:18-08:00",
+    "lord": "Mars",
+    "part": "day"
+   },
+   {
+    "start": "2026-12-03T08:43:18-08:00",
+    "end": "2026-12-03T09:31:48-08:00",
+    "lord": "Sun",
+    "part": "day"
+   },
+   {
+    "start": "2026-12-03T09:31:48-08:00",
+    "end": "2026-12-03T10:20:19-08:00",
+    "lord": "Venus",
+    "part": "day"
+   },
+   {
+    "start": "2026-12-03T10:20:19-08:00",
+    "end": "2026-12-03T11:08:50-08:00",
+    "lord": "Mercury",
+    "part": "day"
+   },
+   {
+    "start": "2026-12-03T11:08:50-08:00",
+    "end": "2026-12-03T11:57:21-08:00",
+    "lord": "Moon",
+    "part": "day"
+   },
+   {
+    "start": "2026-12-03T11:57:21-08:00",
+    "end": "2026-12-03T12:45:51-08:00",
+    "lord": "Saturn",
+    "part": "day"
+   },
+   {
+    "start": "2026-12-03T12:45:51-08:00",
+    "end": "2026-12-03T13:34:22-08:00",
+    "lord": "Jupiter",
+    "part": "day"
+   },
+   {
+    "start": "2026-12-03T13:34:22-08:00",
+    "end": "2026-12-03T14:22:53-08:00",
+    "lord": "Mars",
+    "part": "day"
+   },
+   {
+    "start": "2026-12-03T14:22:53-08:00",
+    "end": "2026-12-03T15:11:24-08:00",
+    "lord": "Sun",
+    "part": "day"
+   },
+   {
+    "start": "2026-12-03T15:11:24-08:00",
+    "end": "2026-12-03T15:59:54-08:00",
+    "lord": "Venus",
+    "part": "day"
+   },
+   {
+    "start": "2026-12-03T15:59:54-08:00",
+    "end": "2026-12-03T16:48:25-08:00",
+    "lord": "Mercury",
+    "part": "day"
+   },
+   {
+    "start": "2026-12-03T16:48:25-08:00",
+    "end": "2026-12-03T17:59:59-08:00",
+    "lord": "Moon",
+    "part": "night"
+   },
+   {
+    "start": "2026-12-03T17:59:59-08:00",
+    "end": "2026-12-03T19:11:33-08:00",
+    "lord": "Saturn",
+    "part": "night"
+   },
+   {
+    "start": "2026-12-03T19:11:33-08:00",
+    "end": "2026-12-03T20:23:06-08:00",
+    "lord": "Jupiter",
+    "part": "night"
+   },
+   {
+    "start": "2026-12-03T20:23:06-08:00",
+    "end": "2026-12-03T21:34:40-08:00",
+    "lord": "Mars",
+    "part": "night"
+   },
+   {
+    "start": "2026-12-03T21:34:40-08:00",
+    "end": "2026-12-03T22:46:14-08:00",
+    "lord": "Sun",
+    "part": "night"
+   },
+   {
+    "start": "2026-12-03T22:46:14-08:00",
+    "end": "2026-12-03T23:57:48-08:00",
+    "lord": "Venus",
+    "part": "night"
+   },
+   {
+    "start": "2026-12-03T23:57:48-08:00",
+    "end": "2026-12-04T01:09:22-08:00",
+    "lord": "Mercury",
+    "part": "night"
+   },
+   {
+    "start": "2026-12-04T01:09:22-08:00",
+    "end": "2026-12-04T02:20:55-08:00",
+    "lord": "Moon",
+    "part": "night"
+   },
+   {
+    "start": "2026-12-04T02:20:55-08:00",
+    "end": "2026-12-04T03:32:29-08:00",
+    "lord": "Saturn",
+    "part": "night"
+   },
+   {
+    "start": "2026-12-04T03:32:29-08:00",
+    "end": "2026-12-04T04:44:03-08:00",
+    "lord": "Jupiter",
+    "part": "night"
+   },
+   {
+    "start": "2026-12-04T04:44:03-08:00",
+    "end": "2026-12-04T05:55:37-08:00",
+    "lord": "Mars",
+    "part": "night"
+   },
+   {
+    "start": "2026-12-04T05:55:37-08:00",
+    "end": "2026-12-04T07:07:11-08:00",
+    "lord": "Sun",
+    "part": "night"
+   }
+  ],
+  "choghadiya": [
+   {
+    "start": "2026-12-03T07:06:16-08:00",
+    "end": "2026-12-03T08:19:02-08:00",
+    "name": "Shubh",
+    "quality": "good",
+    "part": "day"
+   },
+   {
+    "start": "2026-12-03T08:19:02-08:00",
+    "end": "2026-12-03T09:31:48-08:00",
+    "name": "Rog",
+    "quality": "bad",
+    "part": "day"
+   },
+   {
+    "start": "2026-12-03T09:31:48-08:00",
+    "end": "2026-12-03T10:44:35-08:00",
+    "name": "Udveg",
+    "quality": "bad",
+    "part": "day"
+   },
+   {
+    "start": "2026-12-03T10:44:35-08:00",
+    "end": "2026-12-03T11:57:21-08:00",
+    "name": "Char",
+    "quality": "neutral",
+    "part": "day"
+   },
+   {
+    "start": "2026-12-03T11:57:21-08:00",
+    "end": "2026-12-03T13:10:07-08:00",
+    "name": "Labh",
+    "quality": "good",
+    "part": "day"
+   },
+   {
+    "start": "2026-12-03T13:10:07-08:00",
+    "end": "2026-12-03T14:22:53-08:00",
+    "name": "Amrit",
+    "quality": "good",
+    "part": "day"
+   },
+   {
+    "start": "2026-12-03T14:22:53-08:00",
+    "end": "2026-12-03T15:35:39-08:00",
+    "name": "Kaal",
+    "quality": "bad",
+    "part": "day"
+   },
+   {
+    "start": "2026-12-03T15:35:39-08:00",
+    "end": "2026-12-03T16:48:25-08:00",
+    "name": "Shubh",
+    "quality": "good",
+    "part": "day"
+   },
+   {
+    "start": "2026-12-03T16:48:25-08:00",
+    "end": "2026-12-03T18:35:46-08:00",
+    "name": "Amrit",
+    "quality": "good",
+    "part": "night"
+   },
+   {
+    "start": "2026-12-03T18:35:46-08:00",
+    "end": "2026-12-03T20:23:06-08:00",
+    "name": "Char",
+    "quality": "neutral",
+    "part": "night"
+   },
+   {
+    "start": "2026-12-03T20:23:06-08:00",
+    "end": "2026-12-03T22:10:27-08:00",
+    "name": "Rog",
+    "quality": "bad",
+    "part": "night"
+   },
+   {
+    "start": "2026-12-03T22:10:27-08:00",
+    "end": "2026-12-03T23:57:48-08:00",
+    "name": "Kaal",
+    "quality": "bad",
+    "part": "night"
+   },
+   {
+    "start": "2026-12-03T23:57:48-08:00",
+    "end": "2026-12-04T01:45:08-08:00",
+    "name": "Labh",
+    "quality": "good",
+    "part": "night"
+   },
+   {
+    "start": "2026-12-04T01:45:08-08:00",
+    "end": "2026-12-04T03:32:29-08:00",
+    "name": "Udveg",
+    "quality": "bad",
+    "part": "night"
+   },
+   {
+    "start": "2026-12-04T03:32:29-08:00",
+    "end": "2026-12-04T05:19:50-08:00",
+    "name": "Shubh",
+    "quality": "good",
+    "part": "night"
+   },
+   {
+    "start": "2026-12-04T05:19:50-08:00",
+    "end": "2026-12-04T07:07:11-08:00",
+    "name": "Amrit",
+    "quality": "good",
+    "part": "night"
+   }
+  ]
+ },
+ "transits": {
+  "Sun": {
+   "sign": "Scorpio",
+   "lon": 227.22169,
+   "nakshatra": "Jyeshtha",
+   "retro": false
+  },
+  "Moon": {
+   "sign": "Virgo",
+   "lon": 166.01186,
+   "nakshatra": "Hasta",
+   "retro": false
+  },
+  "Mars": {
+   "sign": "Leo",
+   "lon": 128.65376,
+   "nakshatra": "Magha",
+   "retro": false
+  },
+  "Mercury": {
+   "sign": "Scorpio",
+   "lon": 211.67421,
+   "nakshatra": "Vishakha",
+   "retro": false
+  },
+  "Jupiter": {
+   "sign": "Leo",
+   "lon": 122.64444,
+   "nakshatra": "Magha",
+   "retro": false
+  },
+  "Venus": {
+   "sign": "Libra",
+   "lon": 185.31632,
+   "nakshatra": "Chitra",
+   "retro": false
+  },
+  "Saturn": {
+   "sign": "Pisces",
+   "lon": 343.74483,
+   "nakshatra": "Uttara Bhadrapada",
+   "retro": true
+  },
+  "Rahu": {
+   "sign": "Aquarius",
+   "lon": 300.11025,
+   "nakshatra": "Dhanishta",
+   "retro": true
+  },
+  "Ketu": {
+   "sign": "Leo",
+   "lon": 120.11025,
+   "nakshatra": "Magha",
+   "retro": true
+  }
+ },
+ "current_dasha": {
+  "maha": "Venus",
+  "maha_ends": "2033-05-02",
+  "antar": "Saturn",
+  "antar_ends": "2029-05-02"
+ },
+ "personal": {
+  "tara": {
+   "index": 5,
+   "name": "Pratyari"
+  },
+  "moon_house_from_natal_moon": 11
+ }
+}

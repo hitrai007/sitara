@@ -134,9 +134,13 @@ class HoursBlockV5 extends StatelessWidget {
 
 /// The day in parts. Now is open and shaded, past parts fold to one dimmed line (tap to reopen),
 /// future parts show in full.
+/// The day in parts. When the engine sends `parts_summary` (morning, afternoon and evening share one
+/// label, such as "Even all day"), it is shown once under the section label and the per-part labels
+/// are hidden, so the part lines carry the differences (Hitesh's v0.9.0 review, 4 Dec 2026).
 class DayPartsV5 extends StatelessWidget {
-  const DayPartsV5({super.key, required this.parts, required this.nowMinutes, required this.date});
+  const DayPartsV5({super.key, required this.parts, required this.nowMinutes, required this.date, this.summary});
   final List<DayPart> parts;
+  final String? summary;
   final int nowMinutes;
   final String date;
 
@@ -147,6 +151,10 @@ class DayPartsV5 extends StatelessWidget {
       children: [
         const SectionLabel('The day in parts'),
         const SizedBox(height: 12),
+        if (summary != null) ...[
+          Text(summary!, style: SitaraType.display(19).copyWith(fontStyle: FontStyle.italic)),
+          const SizedBox(height: 4),
+        ],
         for (final p in parts) _part(p),
       ],
     );
@@ -154,7 +162,7 @@ class DayPartsV5 extends StatelessWidget {
 
   Widget _part(DayPart p) {
     final s = minutesOnDay(p.start, date), e = minutesOnDay(p.end, date);
-    if (e <= nowMinutes) return _PastPart(part: p);
+    if (e <= nowMinutes) return _PastPart(part: p, showFeel: summary == null);
     final now = s <= nowMinutes && nowMinutes < e;
     final content = Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -169,8 +177,10 @@ class DayPartsV5 extends StatelessWidget {
           Text(p.name, style: SitaraType.body(14.5, color: SitaraColors.ink, weight: FontWeight.w600)),
           Text(p.range, style: SitaraType.body(12.5, color: SitaraColors.muted)),
         ]),
-        const SizedBox(height: 2),
-        Text(p.feel, style: SitaraType.display(19).copyWith(fontStyle: FontStyle.italic)),
+        if (summary == null) ...[
+          const SizedBox(height: 2),
+          Text(p.feel, style: SitaraType.display(19).copyWith(fontStyle: FontStyle.italic)),
+        ],
         const SizedBox(height: 3),
         Text.rich(TextSpan(children: timeSpans(p.line, SitaraType.body(15)))),
       ],
@@ -194,8 +204,9 @@ class DayPartsV5 extends StatelessWidget {
 }
 
 class _PastPart extends StatefulWidget {
-  const _PastPart({required this.part});
+  const _PastPart({required this.part, this.showFeel = true});
   final DayPart part;
+  final bool showFeel;
 
   @override
   State<_PastPart> createState() => _PastPartState();
@@ -222,7 +233,7 @@ class _PastPartState extends State<_PastPart> {
             Row(children: [
               Text(p.name, style: SitaraType.body(13.5, color: SitaraColors.muted, weight: FontWeight.w500)),
               const SizedBox(width: 8),
-              Expanded(child: Text(p.feel, style: SitaraType.body(13.5, color: SitaraColors.muted))),
+              Expanded(child: Text(widget.showFeel ? p.feel : '', style: SitaraType.body(13.5, color: SitaraColors.muted))),
               Text('done', style: SitaraType.body(11.5, color: SitaraColors.muted)),
             ]),
             AnimatedSize(

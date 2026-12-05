@@ -32,7 +32,8 @@ screenshot, promotional text, review notes). The first three screenshots show in
 | App Review: notes | `review-notes.txt` | 4,000 (863) |
 | App Review: contact | Hitesh's name, phone and an email he reads (Apple calls if review is stuck); not shown publicly | |
 | Version release | **Manually release this version**, so the store launch can line up with Play and the website | |
-| Header asset (Header and Search Results tab) | `header-3840x1646.png` (optional; source `header-3840x1646.html`) | 1 |
+| Header asset (Header tab) | `header-3840x1646.png` (optional; source `header-3840x1646.html`) | 1 |
+| Search Results asset | `search-3840x2560.png` (optional; Apple wants 5244x2950, 3840x2560 or 1920x1280 here). Leaving it empty shows the first screenshots instead | 1 |
 
 **Keywords, how Apple uses them:** Apple searches the name, subtitle and keyword field together, so
 no keyword repeats a word from the name or subtitle (sitara, how, your, day, good, hour, minute).
@@ -50,8 +51,9 @@ orientation. Rebuild it by opening the HTML in a browser at 3840x1646 and taking
 
 ## Screenshots
 
-`screenshots/01` to `08`, 1320x2868 PNG, the 6.9-inch iPhone size (App Store Connect scales it down
-for smaller iPhones, so one set is enough). Same real v0.8.0 screens and capture tooling as Play
+`screenshots-6.3/01` to `08`, 1206x2622 PNG: App Store Connect (Dec 2026) asks for "iPhone with
+Dynamic Island (medium display)", 6.1 or 6.3 inch, at 1206x2622 or 1179x2556, and rejected 1320x2868
+there. They are the 1320x2868 set in `screenshots/` scaled down (kept in case a 6.9-inch slot is needed). Same real v0.8.0 screens and capture tooling as Play
 (`tools/store-screens/`, preset `ios`), reordered so the distinct features come first:
 
 1. Your good hour, to the minute. 2. Find the hour you share with someone close. 3. Hard days, said
@@ -98,3 +100,15 @@ diagnostics, usage data, purchases. The Yesterday check-in and Ask Sitara questi
 (v0.8.0) lists User ID, Name and Other User Content, but not Coarse Location. Add
 `NSPrivacyCollectedDataTypeCoarseLocation` when the storage build ships. When daily notifications
 ship, add Identifiers > Device ID only if the push token is stored against the account.
+
+## Pricing, availability and EU trader status
+
+Decided by Hitesh on 5 Dec 2026: Sitara is free and launches in **every country except China mainland**, on both the App Store and Google Play, **including the 27 EU countries from day 1**.
+
+- **Why China mainland is excluded:** distribution there needs extra licensing, and the AI writer behind the readings (Anthropic) isn't offered there.
+- **What including the EU requires:**
+  1. **EU Digital Services Act (DSA) trader status.** A "trader" is anyone distributing apps as a business. Sitara qualifies, because ads and paid reads are planned.
+     - **Apple:** declared under Business > Agreements > Compliance > Digital Services Act. Apple checks the email and phone with codes, then needs a document proving your name and address. The address, phone and email show on EU product pages only. Developers report this review can take weeks, and the app isn't sold in the EU until the status is Active.
+     - **Google Play:** declared under Manage account > Account details > About you, then confirmed per app under App content. From 1 Mar 2027 Google shows a trader's phone and address to users worldwide, whatever countries the app is in.
+  2. **GDPR.** The privacy policy must cover GDPR (lawful basis, user rights, transfers out of the EU) before the 1.0.0 public release. An EU representative (GDPR Article 27) is likely needed, because Sitara handles EU users' data regularly.
+- **Mac and Vision Pro:** the "make available" boxes are unticked. The app hasn't been tested on either device.

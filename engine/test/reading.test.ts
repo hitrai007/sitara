@@ -1,0 +1,70 @@
+// Rules v1 + template writer against the approved reading mocks (mocks/readings, made by
+// tools/make_readings.py from the same chart mocks). Identical output proves the TypeScript port.
+
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { readdirSync, readFileSync } from "node:fs";
+import { buildReadings } from "../src/reading.ts";
+
+const dir = (d: string) => new URL(`./fixtures/${d}/`, import.meta.url);
+const read = (d: string, f: string) => JSON.parse(readFileSync(new URL(f, dir(d)), "utf8"));
+const NAMES: Record<string, string> = { u_asha: "Asha", u_rohan: "Rohan", u_meera: "Meera", u_james: "James", u_priya: "Priya" };
+
+test("readings match the approved mocks for 5 people x 7 days", () => {
+  let n = 0;
+  for (const uid of Object.keys(NAMES)) {
+    const natal = read("mocks", `natal_${uid}.json`);
+    const files = readdirSync(dir("mocks")).filter((f) => f.startsWith(`daily_${uid}_`)).sort();
+    const ours = buildReadings(natal, files.map((f) => read("mocks", f)), NAMES[uid]);
+    ours.forEach((r) => {
+      const want = read("readings", `reading_${uid}_${r.date}.json`);
+      delete want.generator; delete r.generator;
+      assert.deepEqual(JSON.parse(JSON.stringify(r)), want, `${uid} ${r.date}`);
+      n++;
+    });
+  }
+  assert.equal(n, 35);
+});
+
+test("rotating lines never repeat within 7 days when the pool allows, and never twice in one reading", async () => {
+  const { buildNatal } = await import("../src/natal.ts");
+  const { buildDaily } = await import("../src/daily.ts");
+  const { POOLS } = await import("../src/reading.ts");
+  const natal = buildNatal({
+    user_id: "t", date: "1990-06-11", time: "14:20", time_precision: "exact",
+    place: { name: "Mumbai", lat: 19.076, lon: 72.8777, tz: "Asia/Kolkata" },
+  });
+  const city = { name: "Pune", lat: 18.5204, lon: 73.8567, tz: "Asia/Kolkata" };
+  const dailies = Array.from({ length: 60 }, (_, k) =>
+    buildDaily(natal, new Date(Date.parse("2027-01-01T12:00:00Z") + k * 86400e3).toISOString().slice(0, 10), city));
+  const rs = buildReadings(natal, dailies, "Sam");
+  const poolOf = new Map<string, string>();
+  for (const [name, lines] of Object.entries(POOLS)) for (const l of lines) poolOf.set(l, name);
+  rs.forEach((r, i) => {
+    assert.equal(new Set(r.lines_used).size, r.lines_used.length, `${r.date} same line twice`);
+    const before = rs.slice(Math.max(0, i - 7), i).flatMap((x) => x.lines_used);
+    for (const l of r.lines_used) {
+      const pool = poolOf.get(l)!;
+      const usedOfPool = new Set(before.filter((x) => poolOf.get(x) === pool));
+      // A repeat is allowed only when every line in that pool was shown in the last 7 days.
+      if (before.includes(l)) assert.ok(usedOfPool.size >= POOLS[pool].length - 1, `${r.date} repeats "${l}" too early`);
+    }
+    assert.ok(r.notification.length <= 90, `${r.date} push ${r.notification.length}`);
+  });
+});
+
+test("no contradictions inside a reading (Grok round 2 review)", () => {
+  const rd = new URL("./fixtures/readings/", import.meta.url);
+  const toMin = (c: string) => { const m = c.match(/(\d+)(?::(\d\d))?(am|pm)/)!; return (Number(m[1]) % 12 + (m[3] === "pm" ? 12 : 0)) * 60 + Number(m[2] ?? 0); };
+  for (const f of readdirSync(rd)) {
+    const r = JSON.parse(readFileSync(new URL(f, rd), "utf8"));
+    for (const p of r.home.parts) {
+      const stuck = p.line.match(/stuck stretch from (\S+) to (\S+?)\./);
+      const clear = p.line.match(/clearest part of the day from (\S+?)\./);
+      if (stuck && clear) assert.ok(!(toMin(clear[1]) >= toMin(stuck[1]) && toMin(clear[1]) < toMin(stuck[2])), `${f}: clearest inside stuck`);
+      if (clear) assert.ok(!/slow start/i.test(p.line), `${f}: clearest part next to slow start`);
+    }
+    if (/slow start|heavy start/i.test(r.home.headline)) assert.ok(!["Easy", "Clear and bright"].includes(r.home.parts[0].feel), `${f}: slow headline over easy morning`);
+    assert.ok(!/clearing the air/.test(JSON.stringify(r)), `${f}: clearing the air`);
+  }
+});

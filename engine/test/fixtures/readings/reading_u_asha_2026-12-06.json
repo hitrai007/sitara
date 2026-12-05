@@ -1,0 +1,293 @@
+{
+ "contract": "reading/v0",
+ "generator": "sitara-engine rules v1 + template writer",
+ "user_id": "u_asha",
+ "first_name": "Asha",
+ "date": "2026-12-06",
+ "confidence": "high",
+ "tone": "steady",
+ "start_flag": "maintain",
+ "headline_area": "love",
+ "hard": false,
+ "notification": "A steady day. 5:51pm is a good hour for planning a family occasion.",
+ "lines_used": [
+  "That hour suits {use}.",
+  "An unhurried start, which suits routine work.",
+  "A smooth afternoon, fine for routine work.",
+  "An even evening that asks little of you.",
+  "Right now is the clearest it gets today, until {t}.",
+  "An ordinary evening."
+ ],
+ "home": {
+  "headline": "A steady day, with its best hour at 5:51pm.",
+  "summary": "That hour suits planning a family occasion.",
+  "chapters": [
+   {
+    "label": "Until 5:51pm",
+    "text": "Ordinary pace, good for small things."
+   },
+   {
+    "label": "5:51 to 6:54pm",
+    "text": "Your good hour, if something needs it."
+   },
+   {
+    "label": "After that",
+    "text": "A light pace suits it."
+   }
+  ],
+  "areas": [],
+  "window_lines": {
+   "best": {
+    "start": "2026-12-06T17:51:25+05:30",
+    "end": "2026-12-06T18:54:39+05:30",
+    "text": "Good for planning a family occasion."
+   },
+   "avoid": {
+    "start": "2026-12-06T16:26:12+05:30",
+    "end": "2026-12-06T17:51:25+05:30",
+    "text": "Better to hold fresh starts and big decisions until after."
+   }
+  },
+  "segments": [
+   {
+    "start": "2026-12-06T06:00:00+05:30",
+    "end": "2026-12-06T13:38:27+05:30",
+    "band": "steady"
+   },
+   {
+    "start": "2026-12-06T13:38:27+05:30",
+    "end": "2026-12-06T23:00:00+05:30",
+    "band": "steady"
+   }
+  ],
+  "why": [
+   {
+    "reason_id": "moon",
+    "title": "Your Moon sign is Aquarius",
+    "text": "You were born with the Moon in Aquarius. Today the Moon is in a spot where you look for meaning, advice and a bigger picture."
+   },
+   {
+    "reason_id": "hour",
+    "title": "Why 5:51pm",
+    "text": "5:51 to 6:54pm is the hour that works best with your chart today, and it stays clear of the day's slower windows."
+   }
+  ],
+  "remedies": [
+   {
+    "planet": "Moon",
+    "kind": "mantra",
+    "title": "Om Som Somaya Namah",
+    "text": "Say it softly 11 times, morning or night. Let your breath slow down with the words.",
+    "why": "This is the Moon's own mantra, a gentle way to steady the heart."
+   },
+   {
+    "planet": "Rahu",
+    "kind": "habit",
+    "title": "Unplug for twenty minutes",
+    "text": "Put the phone in another room and do one thing with your hands.",
+    "why": "Rahu stirs restlessness, and a short break from screens settles it."
+   }
+  ],
+  "remedy_callback": null,
+  "remedy_heading": "To make the most of it",
+  "remedy_intro": "The sky is on your side today. A small ritual helps you keep it that way.",
+  "during": "You're in your good hour now, until 6:54pm.",
+  "later": {
+   "headline": "Your good hour was at 5:51pm. The rest of the day runs steady.",
+   "summary": "Tomorrow's good hour opens at 9:20am."
+  },
+  "theme": "Today leans towards the people around you. Conversations go further than tasks.",
+  "headlines": {
+   "before": "A steady day, with its best hour at 5:51pm.",
+   "during": "Right now is the clearest it gets today, until 6:54pm.",
+   "after": "An ordinary evening.",
+   "after_day": "An even afternoon ahead."
+  },
+  "unders": {
+   "before": "Today leans towards the people around you. Conversations go further than tasks.",
+   "during": "Today leans towards the people around you. Conversations go further than tasks.",
+   "after": "The day still leans towards the people around you.",
+   "after_day": "Today leans towards the people around you. Conversations go further than tasks."
+  },
+  "tomorrow": {
+   "label": "Tomorrow's hour",
+   "start": "2026-12-07T09:20:32+05:30",
+   "end": "2026-12-07T10:17:20+05:30",
+   "text": "Good for doing something active with someone."
+  },
+  "parts": [
+   {
+    "id": "morning",
+    "name": "Morning",
+    "range": "until 12pm",
+    "start": "2026-12-06T06:29:34+05:30",
+    "end": "2026-12-06T12:00:00+05:30",
+    "feel": "Even",
+    "line": "An unhurried start, which suits routine work."
+   },
+   {
+    "id": "afternoon",
+    "name": "Afternoon",
+    "range": "12 to 5pm",
+    "start": "2026-12-06T12:00:00+05:30",
+    "end": "2026-12-06T17:00:00+05:30",
+    "feel": "Even",
+    "line": "A smooth afternoon, fine for routine work."
+   },
+   {
+    "id": "evening",
+    "name": "Evening",
+    "range": "5 to 10pm",
+    "start": "2026-12-06T17:00:00+05:30",
+    "end": "2026-12-06T22:00:00+05:30",
+    "feel": "Patchy, then clear",
+    "line": "A stuck stretch from 4:26pm to 5:51pm. Then the clearest part of the day from 5:51pm."
+   }
+  ],
+  "parts_summary": null,
+  "areas_now": [],
+  "areas_evening": [],
+  "why_tagged": [
+   {
+    "tag": "The day",
+    "text": "Today's Moon sits in the part of your chart about partners, deals and agreements."
+   },
+   {
+    "tag": "Good hour",
+    "text": "From 5:51pm the hour is ruled by Jupiter, a friendly planet for your Moon sign. It lasts until 6:54pm."
+   },
+   {
+    "tag": "Leave empty",
+    "text": "4:26pm to 5:51pm is Rahu kaal in Bengaluru today, a daily stretch kept free of new starts."
+   }
+  ]
+ },
+ "home_third": {
+  "headline": "A steady day, with its best hour at 5:51pm.",
+  "summary": "That hour suits planning a family occasion.",
+  "chapters": [
+   {
+    "label": "Until 5:51pm",
+    "text": "Ordinary pace, good for small things."
+   },
+   {
+    "label": "5:51 to 6:54pm",
+    "text": "{name}'s good hour, if something needs it."
+   },
+   {
+    "label": "After that",
+    "text": "A light pace suits it."
+   }
+  ],
+  "areas": [],
+  "window_lines": {
+   "best": {
+    "start": "2026-12-06T17:51:25+05:30",
+    "end": "2026-12-06T18:54:39+05:30",
+    "text": "Good for planning a family occasion."
+   },
+   "avoid": {
+    "start": "2026-12-06T16:26:12+05:30",
+    "end": "2026-12-06T17:51:25+05:30",
+    "text": "Better to hold fresh starts and big decisions until after."
+   }
+  },
+  "segments": [
+   {
+    "start": "2026-12-06T06:00:00+05:30",
+    "end": "2026-12-06T13:38:27+05:30",
+    "band": "steady"
+   },
+   {
+    "start": "2026-12-06T13:38:27+05:30",
+    "end": "2026-12-06T23:00:00+05:30",
+    "band": "steady"
+   }
+  ],
+  "why": [
+   {
+    "reason_id": "moon",
+    "title": "{name}'s Moon sign is Aquarius",
+    "text": "{name} was born with the Moon in Aquarius. Today the Moon is in a spot where you look for meaning, advice and a bigger picture."
+   },
+   {
+    "reason_id": "hour",
+    "title": "Why 5:51pm",
+    "text": "5:51 to 6:54pm is the hour that works best with {name}'s chart today, and it stays clear of the day's slower windows."
+   }
+  ],
+  "remedy_callback": null,
+  "remedy_heading": "To make the most of it",
+  "remedy_intro": "The sky is on their side today. A small ritual helps you keep it that way.",
+  "during": "{name} is in their good hour now, until 6:54pm.",
+  "later": {
+   "headline": "{name}'s good hour was at 5:51pm. The rest of the day runs steady.",
+   "summary": "Tomorrow's good hour opens at 9:20am."
+  },
+  "theme": "Today leans towards the people around them. Conversations go further than tasks.",
+  "headlines": {
+   "before": "A steady day, with its best hour at 5:51pm.",
+   "during": "Right now is the clearest it gets today, until 6:54pm.",
+   "after": "An ordinary evening.",
+   "after_day": "An even afternoon ahead."
+  },
+  "unders": {
+   "before": "Today leans towards the people around them. Conversations go further than tasks.",
+   "during": "Today leans towards the people around them. Conversations go further than tasks.",
+   "after": "The day still leans towards the people around them.",
+   "after_day": "Today leans towards the people around them. Conversations go further than tasks."
+  },
+  "tomorrow": {
+   "label": "Tomorrow's hour",
+   "start": "2026-12-07T09:20:32+05:30",
+   "end": "2026-12-07T10:17:20+05:30",
+   "text": "Good for doing something active with someone."
+  },
+  "parts": [
+   {
+    "id": "morning",
+    "name": "Morning",
+    "range": "until 12pm",
+    "start": "2026-12-06T06:29:34+05:30",
+    "end": "2026-12-06T12:00:00+05:30",
+    "feel": "Even",
+    "line": "An unhurried start, which suits routine work."
+   },
+   {
+    "id": "afternoon",
+    "name": "Afternoon",
+    "range": "12 to 5pm",
+    "start": "2026-12-06T12:00:00+05:30",
+    "end": "2026-12-06T17:00:00+05:30",
+    "feel": "Even",
+    "line": "A smooth afternoon, fine for routine work."
+   },
+   {
+    "id": "evening",
+    "name": "Evening",
+    "range": "5 to 10pm",
+    "start": "2026-12-06T17:00:00+05:30",
+    "end": "2026-12-06T22:00:00+05:30",
+    "feel": "Patchy, then clear",
+    "line": "A stuck stretch from 4:26pm to 5:51pm. Then the clearest part of the day from 5:51pm."
+   }
+  ],
+  "parts_summary": null,
+  "areas_now": [],
+  "areas_evening": [],
+  "why_tagged": [
+   {
+    "tag": "The day",
+    "text": "Today's Moon sits in the part of their chart about partners, deals and agreements."
+   },
+   {
+    "tag": "Good hour",
+    "text": "From 5:51pm the hour is ruled by Jupiter, a friendly planet for their Moon sign. It lasts until 6:54pm."
+   },
+   {
+    "tag": "Leave empty",
+    "text": "4:26pm to 5:51pm is Rahu kaal in Bengaluru today, a daily stretch kept free of new starts."
+   }
+  ]
+ }
+}

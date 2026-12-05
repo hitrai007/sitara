@@ -148,6 +148,7 @@ class ProfileController extends ChangeNotifier {
       'dob': dob?.toIso8601String(),
       'timeMode': timeMode.name,
       'time': birthTime == null ? null : birthTime!.hour * 60 + birthTime!.minute,
+      'birthRange': birthRange?.name,
       'birthPlace': birthPlace?.toJson(),
       'currentPlace': currentPlace?.toJson(),
       'moonSign': moonSign,
@@ -169,6 +170,7 @@ class ProfileController extends ChangeNotifier {
       timeMode = BirthTimeMode.values.byName(j['timeMode'] as String? ?? 'exact');
       final t = j['time'] as int?;
       birthTime = t == null ? null : TimeOfDay(hour: t ~/ 60, minute: t % 60);
+      birthRange = j['birthRange'] == null ? null : BirthTimeRange.values.byName(j['birthRange'] as String);
       birthPlace = j['birthPlace'] == null ? null : Place.fromJson(j['birthPlace'] as Json);
       currentPlace = j['currentPlace'] == null ? null : Place.fromJson(j['currentPlace'] as Json);
       moonSign = j['moonSign'] as String?;
