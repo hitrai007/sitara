@@ -291,16 +291,23 @@ class MovedAreasV5 extends StatelessWidget {
 }
 
 /// One remedy, shown open, under a heading that doesn't assume the day is heavy.
-class OneRemedyV5 extends StatelessWidget {
-  const OneRemedyV5({super.key, required this.remedy});
-  final Remedy remedy;
+/// "One small thing" (5 Dec 2026): one easy, free thing for the day, and the planet it suits. The
+/// planet's name is tappable for its explainer (`PlanetText`).
+class OneSmallThingV5 extends StatelessWidget {
+  const OneSmallThingV5({super.key, required this.thing, this.tomorrow = false});
+  final SmallThing thing;
+  final bool tomorrow; // "Suits tomorrow's Moon" on the Tomorrow tab
 
   @override
   Widget build(BuildContext context) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text('A small thing for today', style: SitaraType.display(21)),
+        Text('One small thing', style: SitaraType.display(21)),
+        if (thing.planet.isNotEmpty) ...[
+          const SizedBox(height: 4),
+          PlanetText("Suits ${tomorrow ? 'tomorrow' : 'today'}'s ${thing.planet}", style: SitaraType.body(14, color: SitaraColors.muted)),
+        ],
         const SizedBox(height: 12),
         Container(
           width: double.infinity,
@@ -309,17 +316,30 @@ class OneRemedyV5 extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(remedy.title, style: SitaraType.display(19)),
-              const SizedBox(height: 6),
-              PlanetText(remedy.text, style: SitaraType.body(15)),
-              const SizedBox(height: 8),
-              PlanetText(remedy.why, style: SitaraType.body(13, color: SitaraColors.muted)),
+              if (thing.title != null) ...[
+                Text(thing.title!, style: SitaraType.display(19)),
+                const SizedBox(height: 6),
+              ],
+              PlanetText(thing.text, style: SitaraType.body(15)),
+              if (thing.why.isNotEmpty) ...[
+                const SizedBox(height: 8),
+                PlanetText(thing.why, style: SitaraType.body(13, color: SitaraColors.muted)),
+              ],
             ],
           ),
         ),
       ],
     );
   }
+}
+
+/// Kept until home switches to `OneSmallThingV5` with `Reading.smallThingNow` (v0.9.5).
+class OneRemedyV5 extends StatelessWidget {
+  const OneRemedyV5({super.key, required this.remedy});
+  final Remedy remedy;
+
+  @override
+  Widget build(BuildContext context) => OneSmallThingV5(thing: SmallThing.fromRemedy(remedy));
 }
 
 /// "Why this reading?" content: each line tagged with what it explains, then Based on and Edit.

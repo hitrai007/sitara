@@ -937,7 +937,12 @@ by the city's clock (`cityMinutesNow`, `hourStateFor`). Top to bottom:
 9. **What moved today** (`MovedAreasV5`): at most three areas (People, Work, Money, How you feel),
    a positive one first, each with a short italic word and one sentence. Evening uses its own lines
    and drops Work.
-10. **A small thing for today** (`OneRemedyV5`): one remedy, open. Planet names are tappable.
+10. **One small thing** (`OneSmallThingV5`, v0.9.5): one easy, free thing to do, from the engine's
+    `home.small_thing` {id, planet, kind, title?, text, why, day, until}. Subline "Suits today's
+    <Planet>" (tappable). On today, after `until` (dusk) it shows `home.small_thing_after_dark`
+    instead, so an outdoor thing never shows at night (`Reading.smallThingNow`). Older readings
+    have no `small_thing`, so the card shows their first remedy (`SmallThing.fromRemedy`); someone
+    else's day shows no card.
 11. **Why this reading?** (collapsed, `WhyTaggedV5`): Moon and Sun sign chips, then lines tagged with
     what they explain (THE DAY, MORNING, GOOD HOUR, LEAVE EMPTY, NIGHT; tags name what the reader sees, never an internal slot), then "Based on ... Edit".
 12. Someone else's day: the "Get Sitara" invite (once per person, counted only when seen).
@@ -1989,7 +1994,7 @@ counter home listens to), `parse`, and best-effort `create`, `get`, `accept`, `j
 
 **`data/cities.dart`** (v0.7.1): `City`, `loadCities()` (reads `assets/content/cities.tsv` once), `searchCities(all, query, limit, prefer)` (name prefix first, the preferred country first, old names such as Bombay map to new).
 
-**`features/home/reading_v5.dart`** (v0.5.0 redesign): the pieces of the reading layout in 8.3: `HoursBlockV5` (the good hour block), `DayPartsV5` and `_PastPart` (the day in parts, past parts folded), `MovedAreasV5`, `OneRemedyV5`, `WhyTaggedV5`; helper `minutesOnDay(iso, date)`.
+**`features/home/reading_v5.dart`** (v0.5.0 redesign): the pieces of the reading layout in 8.3: `HoursBlockV5` (the good hour block), `DayPartsV5` and `_PastPart` (the day in parts, past parts folded), `MovedAreasV5`, `OneSmallThingV5` (with a thin `OneRemedyV5` wrapper until home switches over), `WhyTaggedV5`; helper `minutesOnDay(iso, date)`.
 
 **`services/push.dart`** (daily note): `Push` with `NoteState` (off, on, paused, blocked), `enable()`, `refresh()`, `forget()`, time and pause saves (12.4). **`features/settings/note_time_sheet.dart`** (daily note): the quarter-hour time sheet with Pause.
 

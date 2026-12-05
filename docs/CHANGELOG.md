@@ -12,6 +12,10 @@ Versions match `app/pubspec.yaml` and annotated git tags. Details for developers
   time") and scrolls, so "Pause daily notes" is no longer hidden under the navigation bar.
 - Mockups now draw the note's real icon, the S with bindu (they wrongly showed a bare dot; the app
   always used the right one).
+- "One small thing" (app side, ships with the engine's one-small-thing deploy): the card reads the
+  engine's `home.small_thing`, headed "One small thing" with "Suits today's <planet>". On today it
+  switches to `home.small_thing_after_dark` once the day thing's `until` time passes. Readings
+  written before the engine change still show their first remedy in the same card.
 
 ## v0.9.4 (5 Dec 2026)
 
