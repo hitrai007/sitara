@@ -2,6 +2,23 @@
 
 Versions match `app/pubspec.yaml` and annotated git tags. Details for developers: `docs/HANDBOOK.md`.
 
+## v0.9.4 (5 Dec 2026)
+
+- Daily note (from its own branch, `docs/daily-note.md`) and smart invites (`sitara.today/i/` links)
+  are in.
+- People you add get their real day from the engine: yesterday, today, tomorrow and the hours you
+  share, worked out on request and never stored. Before, their day came from preview data (another
+  city, made-up hours).
+- Someone else's day has its own cards: no remedy or Coming soon, and at the bottom "Back to your day"
+  and "See someone else's day". Their Yesterday reads "How yesterday read for Riya." with no
+  check-in. Without their birth time a card says the read is rougher and offers to add it.
+- Yesterday never marks a part NOW (Night runs past midnight and was marked NOW).
+- "How you two really are together" asks its own question.
+- Settings: the Sound switch is gone (no sounds in the app). The share icon is hidden until the share
+  card is redesigned.
+- The day arc sheet calls the dot the bindu. iPhone privacy file declares the current city (coarse
+  location) and the push token.
+
 ## v0.9.3 (5 Dec 2026)
 
 - The "Your Sun sign is..." reveal no longer runs off the bottom when long sign names wrap to two

@@ -386,8 +386,8 @@ the headline block, tighter inside pairs). Avoid stacks of rounded cards on home
 survive small phones and large system text: the Sun and Moon sign screens keep the button fixed
 and scroll only the sign (v0.9.0, after the text ran about 30 points off an iPhone 17 screen).
 
-**Sound** (D32, D89): no sound inside the app by default (a subtle toggle exists in Settings, no
-audio wired). The daily note is different: it plays Sitara's own ~1 second "bowl" tone with no
+**Sound** (D32, D89): no sound inside the app. The Settings switch was removed in v0.9.4 because no
+audio was ever wired and none is planned soon (Hitesh, 5 Dec 2026). The daily note is different: it plays Sitara's own ~1 second "bowl" tone with no
 vibration, because a silent note mostly goes unseen and the phone's default ping is jarring (12).
 
 ### 4.4 Brand kit (`design/brand/`)
@@ -769,8 +769,9 @@ main.dart
   state with `controller.update((p) { ... })`, which notifies listeners. The profile and people are
   saved on the phone (`LocalStore`, v0.7.0); your own details also go to your server row (v0.9.0).
 - **Data:** all reads go through the `SitaraRepository` interface. `MockRepository` serves your own
-  day from the engine (persona id `Engine.me`, via `services/engine.dart`) and everyone else's from
-  bundled preview JSON. Nothing above the repository knows which is which.
+  day from the engine (persona id `Engine.me`, via `services/engine.dart`) and the preview people from
+  bundled JSON. With the engine on, people you add get their real day from the `person` function
+  (`services/person_days.dart`, v0.9.4); preview builds still use the preview people for them.
 - **Contracts:** the UI only knows `NatalChart`, `DailyContext` (chart contract v1) and `Reading`
   (reading contract v0). Never a vendor's raw response.
 - **Navigation:** onboarding is one widget with an internal step stack and an `AnimatedSwitcher`
@@ -861,7 +862,9 @@ by the city's clock (`cityMinutesNow`, `hourStateFor`). Top to bottom:
    - **Tomorrow:** the full reading as it reads before the good hour, with "Today leans..." turned into
      "Tomorrow leans...". No share icon, shared hours or arc sheet.
    - **Yesterday:** a check-in, not a reading. The headline asks "How did yesterday feel to you?"
-     ("How did yesterday go for Riya?" on someone else's day), the line under says what we read
+     (on someone else's day it is a read, not a question to you: "How yesterday read for Riya.", v0.9.4,
+     with no check-in). Every part of yesterday shows as done; Night, which runs past midnight, was
+     wrongly marked NOW before v0.9.4, the line under says what we read
      (`ourReadOfYesterday`: "We read it as a day that leaned towards the people around you."), then
      Easy, Mixed, Hard as three equal pills (own day only, `_YesterdayCheck`, saved as `checkin_<date>`).
      Before a tap: "One tap helps Sitara learn how your days really go. Only you see your answers."
@@ -944,10 +947,18 @@ by the city's clock (`cityMinutesNow`, `hourStateFor`). Top to bottom:
 14. Footer wordmark.
 
 Also from v0.7.0: a share icon beside the name (own day only) opens `showShareCard`
-(`share_card.dart`), today's headline on a 9:16 paper card shared as a PNG. `SharedHoursLine` under
+(`share_card.dart`), today's headline on a 9:16 paper card shared as a PNG. Hidden from v0.9.4
+(`kShareCard = false`) until the card is redesigned: a bare "A bright evening." tells the receiver
+nothing (Hitesh, 5 Dec 2026). `SharedHoursLine` under
 the theme line: "Shared hours today: Riya 6:10pm", built from `sharedDayFor`, hidden when nothing
 shared is left today. The day arc sheet says "Good for the same kind of thing." when tomorrow's line
-would repeat today's.
+would repeat today's. Its foot line names the dot: "The bindu, our little dot, shows where you
+are in the day, from sunrise to night." (v0.9.4).
+
+Coming-soon doors (`showFakeDoorSheet`) each ask their own question before "Launching soon": Planning
+something big? asks "What is the big thing?"; "How you two really are together" asks "What would you
+most like to know about you two?" (Where we click, Where we clash, Our best days, The pattern over
+time). Before v0.9.4 the pair card fell through to the Planning question.
 
 While loading, `ConvergingDots` replaces a spinner. With the engine, if the day is not on the phone yet,
 home shows "Writing your day" (or "Writing tomorrow") with "This takes a few seconds." The server
@@ -979,9 +990,26 @@ remove (X) sit beside it. Remove also calls `InviteService.forget`. The last row
 **Adding** (`openDetailsForm(friendMode: true)`): name, date wheel, time starting as unknown with the
 nudge "Don't know it? Ask <name>, or skip for now.", optional place of birth, and "Where is <name>
 these days?" (default "Same city as you"). DPDP line: "Only add someone who is happy for you to.
-Their details stay private, on this phone, and are used only to write their readings." Save is
+Their details are saved only on this phone, and used to work out their day, never stored." (v0.9.4,
+when their details started going to the `person` function without a name.) Save is
 "See you two", which opens `FriendScreen`. `showProtectPrompt` (hidden until phase 2, see 8.5) offers sign-in once after the
 second person.
+
+**Their real day (v0.9.4, D100).** With the engine on, `PersonDays.of(person)` sends the person's
+birth details and current city, never the name, to the `person` Edge Function, which returns their
+yesterday, today and tomorrow (template wording in the third person, `{name}` filled in on the phone,
+no remedies) and the hours you share, and stores nothing. Cached in memory per details and day. Before
+this, an added person's day came from one of the five preview people: Hitesh added a friend in Pune
+and saw "San Jose time" and a made-up "6 to 8pm" (5 Dec 2026). Only for people who agreed to the
+consent line (`Engine.servesSelf`).
+
+**Someone else's day on home (v0.9.4, Hitesh: "that context needs to change the available cards"):**
+no remedy, no Ask Sitara, no "See your day with someone you love" or Coming soon card. At the bottom,
+"Back to your day" ("Your own reading, from your own chart.") and "See someone else's day" ("Someone
+you added, or add someone new."), under the one-time "Get Sitara" invite. Without their birth time a
+card under the headline says "Without Riya's birth time, this is a rougher read. Ask Riya for it, and
+the hours get sharper." with "Add the birth time" (opens their details). The error state offers "Back
+to your day".
 
 **`FriendScreen`** ("You and Riya"): JOINED or ADDED BY YOU, `pairLine` (`content/pairs.dart`, by
 element pair, warm or neutral, hard pairs as "Different rhythms"), Moon sign chips ("likely" when
@@ -1038,8 +1066,8 @@ no percentages, no streaks, no invite-to-unlock.
 
 ### 8.5 Settings and account (`features/settings/`, `services/auth.dart`)
 
-**Settings rows, top to bottom:** Daily note, Got an invite link?, Sound, Licences, then YOUR DATA with
-Delete my data. The Daily note row reads "Daily note" with a small "COMING SOON" badge and "A short
+**Settings rows, top to bottom:** Daily note, Licences, then YOUR DATA with Delete my data (Sound
+removed in v0.9.4; "Got an invite link?" removed with smart invites). The Daily note row reads "Daily note" with a small "COMING SOON" badge and "A short
 note about your day, each day at 7am. Tap to change the time." (the time shown is the one picked; 5 Dec
 2026, replacing "7am · starts once notes switch on", which Hitesh found unclear). Tapping opens the
 time picker; the time is stored (`LocalStore.dailyNoteMinutes`) for when notes switch on (section 12).
@@ -1229,8 +1257,8 @@ computes a chart or a reading. `services/engine.dart` (`Engine`) is the whole cl
 
 **Where it shows up:**
 - `MockRepository` serves the persona id `Engine.me` from the engine; every other id is still a
-  preview persona (people added by hand stay on the phone, D62), with dates clamped into the mock
-  week. `DailyContext` for the real day is made from the reading: sunrise is the start of the
+  preview persona, with dates clamped into the mock week. People added by hand are saved only on the
+  phone (D62) and get their real day from `person` (8.4). `DailyContext` for the real day is made from the reading: sunrise is the start of the
   Morning part, the city is the saved current city. Nothing else in it is read by the screens.
 - **Dates:** "today" is the city's date, worked out from the UTC offset written in the newest
   reading's own times (never the phone's zone). Yesterday, Today and Tomorrow are always tappable.

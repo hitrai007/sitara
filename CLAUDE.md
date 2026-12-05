@@ -61,7 +61,7 @@ disagree, the log wins; fix the PRD.
 - **"Why this" is plain and causal**; the dreamy, story-like voice is for remedies only (D39).
 - **Remedies are easy and free**: a mantra, water, a colour. No gemstones (D25).
 - **Design**: type is the hero. Soft, minimal colour, fluid motion. Nothing decorative (D14).
-- **Sound is off by default** with a subtle toggle (D32).
+- **No sound in the app** (D32; the Settings toggle was removed in v0.9.4). The daily note plays its bowl tone.
 - Birth data is personal data (DPDP Act): consent line before anything is stored. Since D83 your own
   birth details and chart live in your own Supabase row (row-level security); details you add about
   someone else stay on the phone; to show their day, the app sends their birth details without a name to
@@ -83,7 +83,7 @@ disagree, the log wins; fix the PRD.
 
 ## Running the app
 
-Current version 0.9.3 (tag `v0.9.3`), Android application id `today.sitara.app` (permanent once on
+Current version 0.9.4 (tag `v0.9.4`), Android application id `today.sitara.app` (permanent once on
 Play; matches sitara.today's assetlinks.json). Flutter (Homebrew) and Android Studio are installed on
 Hitesh's Mac (1 Dec 2026), with an emulator `Medium_Phone_API_37.0`. From `app/`: `flutter test`, `flutter run --dart-define-from-file=config/supabase.json` (config is gitignored;
 copy `config/supabase.example.json`). See `app/README.md`.

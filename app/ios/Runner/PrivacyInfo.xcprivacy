@@ -6,7 +6,8 @@
   to run the app: the account id; the name the user gives; their own birth details (Other User
   Content), stored in their own row since D83 and sent with friend invites; the city they say they are
   in now (Coarse Location, used to time the day's reading); and the daily note's push token (Device
-  ID). Details a user adds about a friend never leave the phone. Firebase's iOS SDK ships its own
+  ID). Details a user adds about a friend are saved only on the phone; the person function gets them
+  without a name to work out their day and stores nothing. Firebase's iOS SDK ships its own
   privacy manifest for the APIs it uses, so no extra required-reason entries are listed here.
   Keep this in step with the App Privacy answers in App Store Connect. See docs/HANDBOOK.md, iOS build.
 -->
