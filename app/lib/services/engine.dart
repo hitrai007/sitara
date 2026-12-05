@@ -246,11 +246,12 @@ class Engine {
 
   /// Every time the app opens: tell the server (it is also the activity signal), pick up the day if
   /// it changed, and read tomorrow or a rewritten yesterday. At most once a minute.
-  Future<void> opened() async {
+  /// `source` is "note_tap" when the daily note opened the app (that one is never skipped).
+  Future<void> opened({String source = 'open'}) async {
     final now = DateTime.now();
-    if (_lastOpen != null && now.difference(_lastOpen!) < const Duration(minutes: 1)) return;
+    if (source == 'open' && _lastOpen != null && now.difference(_lastOpen!) < const Duration(minutes: 1)) return;
     _lastOpen = now;
-    await refresh(source: 'open');
+    await refresh(source: source);
     await pull();
   }
 
