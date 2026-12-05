@@ -140,6 +140,8 @@ test("an added person's days: three days, third person, no name, no remedies, no
     }
   }
   assert.deepEqual(chartSummary(makeNatal(friend)).time_precision, "exact");
+  const unsure = chartSummary(makeNatal({ ...friend, date: "1985-11-02", time: null, time_precision: "unknown" }));
+  if ((unsure.moon_sign_options?.length ?? 0) > 1) assert.equal(unsure.moon_sign, null);
 });
 
 test("the shared hour suits both, is never in a blocked window, and needs their birth time", () => {

@@ -138,7 +138,8 @@ export function personDays(natal: any, city: City, from: string, days = 3) {
 export function chartSummary(natal: any) {
   return {
     time_precision: natal.birth.time_precision as string,
-    moon_sign: (natal.moon?.sign ?? null) as string | null,
+    // With two possible Moon signs, never state one as if sure (chart contract v1).
+    moon_sign: ((natal.moon_sign_options?.length ?? 0) > 1 ? null : natal.moon?.sign ?? null) as string | null,
     moon_sign_options: (natal.moon_sign_options ?? null) as string[] | null,
     sun_sign_tropical: natal.sun_sign_tropical as string,
   };
