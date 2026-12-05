@@ -251,7 +251,9 @@ List<String> askExamples(ReadingV5? v5, List<String> friends, int nowMinutes) {
   final pick = parts.where((x) => slow.hasMatch(x.feel)).firstOrNull ?? parts.firstOrNull;
   if (pick != null) {
     final feel = pick.feel.split(RegExp(r',| and | then ')).first.trim().toLowerCase();
-    out.add('Why does my ${pick.name.toLowerCase()} feel $feel?');
+    out.add(feel.startsWith('a ')
+        ? 'Why is my ${pick.name.toLowerCase()} $feel?' // "A slow patch"
+        : 'Why does my ${pick.name.toLowerCase()} feel $feel?');
   }
   out.add(friends.isNotEmpty ? 'Is tonight good to talk to ${friends.first}?' : 'Is tonight good for a hard conversation?');
   out.add('Should I speak up tomorrow?');

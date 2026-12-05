@@ -4,7 +4,11 @@ import '../../core/theme.dart';
 import '../../core/zodiac.dart';
 import '../../data/models.dart';
 import '../../data/repository.dart';
+import '../../services/engine.dart';
+import '../../services/local_store.dart';
 import '../../state/profile.dart';
+import '../../widgets/common.dart';
+import '../../widgets/starfield.dart';
 import '../reveal/reveal_screen.dart';
 import 'birth_steps.dart';
 import 'intro_step.dart';
@@ -13,7 +17,10 @@ import 'sign_reveal_steps.dart';
 /// Onboarding (D17, D31, D41): intro, then one input per screen with small reveals between.
 ///   intro, name, date of birth, Sun sign reveal, birth time (or "I don't know"),
 ///   Moon sign reveal (or pick between two, D43), birth place, current location, then the reveal.
-enum OnboardingStep { intro, name, dob, sunReveal, time, timeUnknown, moonReveal, birthPlace, currentPlace }
+enum OnboardingStep { intro, name, dob, sunReveal, time, timeUnknown, moonReveal, birthPlace, currentPlace, chart }
+
+// With the real engine (Engine.on) the Moon sign needs the birth place first, so the order is:
+//   ... birth time, birth place, current location, chart (a short wait), Moon sign reveal, reveal.
 
 class OnboardingFlow extends StatefulWidget {
   const OnboardingFlow({super.key});
@@ -60,6 +67,35 @@ class _OnboardingFlowState extends State<OnboardingFlow> {
     _go(OnboardingStep.moonReveal);
   }
 
+  void _afterTimeStep() => Engine.on ? _go(OnboardingStep.birthPlace) : _afterTime();
+
+  bool _chartFailed = false;
+
+  /// Real engine: save the details, start the first reading, and wait only for the chart.
+  Future<void> _chartFromServer() async {
+    final p = ProfileScope.read(context);
+    if (_step != OnboardingStep.chart) _go(OnboardingStep.chart);
+    setState(() => _chartFailed = false);
+    final json = await Engine.instance!.startAndWaitForChart(p);
+    if (!mounted) return;
+    if (json == null) {
+      setState(() => _chartFailed = true);
+      return;
+    }
+    final natal = NatalChart.fromJson(json);
+    p.update((p) {
+      p.personaId = Engine.me;
+      p.mockDate = null;
+      p.moonSign = natal.moonIsAmbiguous ? null : natal.moonSign;
+      p.moonSignUserPicked = false;
+    });
+    setState(() {
+      _natal = natal;
+      _history.removeLast(); // the wait is not a step to go back to
+    });
+    _go(OnboardingStep.moonReveal);
+  }
+
   void _finish() {
     Navigator.of(context).pushReplacement(calmRoute(const RevealScreen(), duration: SitaraMotion.slow));
   }
@@ -69,7 +105,11 @@ class _OnboardingFlowState extends State<OnboardingFlow> {
     final p = ProfileScope.of(context);
     final traits = _traits;
     final Widget body = switch (_step) {
-      OnboardingStep.intro => IntroStep(onBegin: () => _go(OnboardingStep.name)),
+      OnboardingStep.intro => IntroStep(onBegin: () {
+          // Tapping Begin under the consent line is the agreement (D83).
+          LocalStore.instance.consentAt = DateTime.now().toUtc().toIso8601String();
+          _go(OnboardingStep.name);
+        }),
       OnboardingStep.name => NameStep(onBack: _back, onNext: () => _go(OnboardingStep.dob)),
       OnboardingStep.dob => DobStep(onBack: _back, onNext: () => _go(OnboardingStep.sunReveal)),
       OnboardingStep.sunReveal => SunRevealStep(
@@ -80,19 +120,20 @@ class _OnboardingFlowState extends State<OnboardingFlow> {
         ),
       OnboardingStep.time => TimeStep(
           onBack: _back,
-          onNext: _afterTime,
+          onNext: _afterTimeStep,
           onDontKnow: () => _go(OnboardingStep.timeUnknown),
         ),
-      OnboardingStep.timeUnknown => TimeUnknownStep(onBack: _back, onNext: _afterTime),
+      OnboardingStep.timeUnknown => TimeUnknownStep(onBack: _back, onNext: _afterTimeStep),
       OnboardingStep.moonReveal => MoonRevealStep(
           natal: _natal,
           sunSign: tropicalSunSign(p.dob!),
           traits: traits,
           onBack: _back,
-          onNext: () => _go(OnboardingStep.birthPlace),
+          onNext: Engine.on ? _finish : () => _go(OnboardingStep.birthPlace),
         ),
       OnboardingStep.birthPlace => PlaceStep.birth(onBack: _back, onNext: () => _go(OnboardingStep.currentPlace)),
-      OnboardingStep.currentPlace => PlaceStep.current(onBack: _back, onNext: _finish),
+      OnboardingStep.currentPlace => PlaceStep.current(onBack: _back, onNext: Engine.on ? _chartFromServer : _finish),
+      OnboardingStep.chart => _ChartWait(failed: _chartFailed, onRetry: _chartFromServer, onBack: _back),
     };
 
     return PopScope(
@@ -108,6 +149,47 @@ class _OnboardingFlowState extends State<OnboardingFlow> {
           switchOutCurve: Curves.easeIn,
           transitionBuilder: (child, anim) => FadeTransition(opacity: anim, child: child),
           child: KeyedSubtree(key: ValueKey(_step), child: body),
+        ),
+      ),
+    );
+  }
+}
+
+/// The short wait while the server works out the chart (usually a second or two).
+class _ChartWait extends StatelessWidget {
+  const _ChartWait({required this.failed, required this.onRetry, required this.onBack});
+  final bool failed;
+  final VoidCallback onRetry;
+  final VoidCallback onBack;
+
+  @override
+  Widget build(BuildContext context) {
+    return SafeArea(
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 32),
+        child: Center(
+          child: Column(mainAxisSize: MainAxisSize.min, children: [
+            if (!failed) const ConvergingDots(),
+            const SizedBox(height: 28),
+            Text(failed ? "Couldn't reach Sitara just now." : 'Finding your Moon sign',
+                textAlign: TextAlign.center, style: SitaraType.display(24)),
+            const SizedBox(height: 10),
+            Text(
+                failed
+                    ? 'Check your connection and try again.'
+                    : 'It needs the exact sky at your birth. This takes a moment.',
+                textAlign: TextAlign.center,
+                style: SitaraType.body(15, color: SitaraColors.inkSoft, height: 1.5)),
+            if (failed) ...[
+              const SizedBox(height: 28),
+              SitaraButton(label: 'Try again', onPressed: onRetry),
+              TextButton(
+                onPressed: onBack,
+                style: TextButton.styleFrom(foregroundColor: SitaraColors.ink),
+                child: Text('Back', style: SitaraType.body(15, color: SitaraColors.ink)),
+              ),
+            ],
+          ]),
         ),
       ),
     );

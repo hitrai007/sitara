@@ -244,6 +244,14 @@ milestones (`v0.1.0`, `v0.1.1`, `v0.2.0`). Tag with `git tag -a vX.Y.Z -m "..."`
 - Build: `flutter build appbundle --release --dart-define-from-file=config/supabase.json` gives
   `build/app/outputs/bundle/release/app-release.aab`. Every upload needs a higher `versionCode` (the
   number after `+` in `pubspec.yaml`).
+- The Play app already exists as "Sitara: How is your day?" (package `today.sitara.app`, free,
+  en-US, created 3 Dec 2026). First closed-test upload: v0.8.0 (version code 9), 4 Dec 2026.
+- v0.9.0 (version code 10) is the real-engine build. The privacy policy (sitara.today/privacy),
+  sitara.today/delete and the updated data safety form were live before it was uploaded.
+- **Shipping the real-engine build (v0.9.0) was one step with three parts:**
+  the privacy policy on sitara.today goes live, the Play data safety form is updated (birth details
+  and the chart are now stored on the server in the person's own account, deletable in the app),
+  and the new bundle is uploaded. The v0.8.0 form only declares details sent with a friend invite.
 - Target SDK 36, min SDK 24 (Flutter defaults). The Play Install Referrer carries invites through
   install (8.4); it only works for installs from Play, so test the invite on the closed track.
 
@@ -375,6 +383,12 @@ by the city's clock (`cityMinutesNow`, `hourStateFor`). Top to bottom:
 8. **The day in parts** (`DayPartsV5`): Morning, Afternoon, Evening, plus Night only when the Moon
    changes sign or star after 10pm. Each has a feel word in italic Fraunces and one line. Now is
    shaded with a NOW tag; past parts fold to one dimmed line marked "done" (tap to reopen).
+   When the engine sends `parts_summary` (the three parts share one label, such as "Even all day";
+   v0.9.1, from Hitesh's review of three "Even" labels in a row reading like demo content), it shows
+   once under the section label and the per-part labels are hidden, so each part's line carries the
+   difference. The engine also labels a part holding only the stuck stretch "A slow patch", and the
+   "Leave empty" text now comes from the server ("Better to hold fresh starts and big decisions until
+   after."); the preview mocks use the same line.
 8b. **Ask Sitara** (`ask_sitara.dart`, own day, Today and Tomorrow): right after the day, where a
    question is most likely. "Ask Sitara" in Fraunces with an "EARLY ACCESS" pill ("Early access", not
    "Beta": it says you got in first, not that it is broken), the line "Talk through your day, the
@@ -509,8 +523,7 @@ account. That is true only once the engine's birth-details table and sync are li
 not for real users before then; the privacy policy goes live with that storage build. Until then birth
 details still stay on the phone. Friends' details stay on the phone (D83).
 
-**Next for data:** tables for profiles, people and remedy history with row-level security (each
-user sees only their own rows), then sync from the phone. Needs Hitesh's go (D12 consent copy).
+**Data on the server:** see 10.0 (profiles and readings from the engine, D83). People added by hand stay on the phone.
 
 ## 9. Data contracts
 
@@ -544,7 +557,72 @@ layer: `theme`, `headlines` and `unders` (before, during, after), `tomorrow`, `p
 (line while inside the hour), `later` (headline and summary once it has passed). Every clock time in prose must exist in
 `window_lines`.
 
-## 10. The reading engine (mock today, real later)
+## 10. The reading engine
+
+### 10.0 The app wired to the real engine (branch `app-engine`, 4 Dec 2026)
+
+The real engine runs on Supabase (Edge Functions `refresh`, `nightly`, `collect`; design in
+`docs/ENGINE.md` and the API in `docs/server-api.md`, both from the engine branch). The app never
+computes a chart or a reading. `services/engine.dart` (`Engine`) is the whole client:
+
+1. **Save** the person's own details to their `profiles` row: `first_name`, `birth` (BirthInput:
+   date, `time_precision` exact, range or unknown, the time or the range, and the birth place with
+   its IANA zone), `city` (where they are now) and `consent_at`. It updates first and inserts only
+   if there is no row, because the app may not write `user_id` on an existing row (column grants).
+   The last accepted row is remembered, so an unchanged profile is never written twice. Birth time
+   ranges map to clock ranges: morning 06:00 to 11:59, afternoon 12:00 to 17:59, evening 18:00 to
+   23:59, night 00:00 to 05:59.
+2. **Refresh**: `functions.invoke('refresh')` computes the chart (about a second) and writes today's
+   reading, plus tomorrow's after 6pm in the city (5 to 15 seconds each, the AI writer runs live).
+   Only one refresh runs at a time; a second call joins it. Timeout 75 seconds.
+3. **Pull**: reads the chart and `readings` for the phone's date plus or minus two days, and keeps
+   both on the phone (`LocalStore.engineCache`), so the day opens at once and works offline.
+
+**Where it shows up:**
+- `MockRepository` serves the persona id `Engine.me` from the engine; every other id is still a
+  preview persona (people added by hand stay on the phone, D62), with dates clamped into the mock
+  week. `DailyContext` for the real day is made from the reading: sunrise is the start of the
+  Morning part, the city is the saved current city. Nothing else in it is read by the screens.
+- **Dates:** "today" is the city's date, worked out from the UTC offset written in the newest
+  reading's own times (never the phone's zone). Yesterday and Tomorrow are tappable only when the
+  server has written them: a new user has no yesterday, and tomorrow appears after the nightly run
+  from 6pm in their city. Yesterday is always tappable: with no reading on the phone it shows "Your
+  first day with Sitara is today. / Yesterday's reading will be here tomorrow." and "See today"
+  (approved by Hitesh 4 Dec 2026). The engine writes yesterday on a person's first day, so this is
+  mostly the offline case.
+- **Onboarding order changes** with the engine on, because the Moon sign needs the birth place:
+  name, date, Sun sign, birth time, birth place, current location, a short wait ("Finding your Moon
+  sign", with "Try again" if offline), Moon sign, reveal. Tapping Begin under the consent line
+  stores `consent_at`. The wait saves the profile, starts `refresh` and polls only for the chart, so
+  the reading keeps being written during the Moon sign and the reveal.
+- **Home:** if today is not on the phone, it shows "Writing your day / This takes a few seconds."
+  while it saves, refreshes and pulls; on failure, the old error line plus "Try again". On a normal
+  open it pulls quietly in the background and reloads if anything changed (tomorrow arrived, a day
+  was rewritten). The debug persona bar is hidden for the real day.
+- **Editing your own details** saves them and rewrites the day ("Saved. Sitara is writing your day
+  again."); the server clears the old chart when birth details change.
+- **People who set up Sitara on an older build** (details on the phone only) see a one-time sheet,
+  "Your day, from your own chart", with the same consent sentence as the intro and Continue or "Not
+  now". Not now keeps the preview day and asks again on a later open.
+- **Invites** never carry `me`: the inviter's details go with a preview persona, because the friend's
+  phone cannot read someone else's server reading (the `pair` function is planned).
+- **Delete my data** also clears the engine cache.
+
+**Switch:** from v0.9.0 the engine is on in every build made with the Supabase config
+(`--dart-define=SITARA_SYNC=false` turns it off for a preview-data test build). Before that it needed
+`SITARA_SYNC=true`, because of rule zero below. The policy, the data safety form and the Delete pages
+went live on 4 Dec 2026. Previously: on only in builds made with `--dart-define=SITARA_SYNC=true` plus the
+Supabase config. Rule zero (server API): a real person's details are stored only once the consent
+line, Delete my data and the privacy policy on sitara.today are all live, so the flag goes on in the
+build that ships with the policy. Without the flag the app behaves exactly as before, on preview data.
+
+**Checked on the emulator (4 Dec 2026, test account):** onboarding saved the profile, the real Moon
+sign came back in about two seconds, the reading was on screen by the end of the reveal, a relaunch
+opened instantly from the phone, Tomorrow and Yesterday were greyed (before 6pm, new account), the
+older-build sheet appeared for a saved profile, and Delete my data removed the server account and
+returned to the intro.
+
+### 10.1 The mock engine (preview data)
 
 **Production plan** (rules layer doc): pipeline = birth place to coordinates to timezone at birth to
 UTC to natal chart (once). Each day: transits and current dasha, the deterministic rules layer scores
@@ -649,7 +727,7 @@ The file comes from the website project so app and site say the same thing.
 
 **`services/local_store.dart`**: `LocalStore` (shared_preferences): visit count, notification asks,
 arc hint seen, daily note time, `resetHints()`, yesterday check-ins (`checkIn`, `setCheckIn`),
-Ask Sitara questions (`askQuestions`, `addAskQuestion`), `clearAll()` (Delete my data). Loaded in `main`.
+Ask Sitara questions (`askQuestions`, `addAskQuestion`), `clearAll()` (Delete my data), `consentAt`, `engineCache`. Loaded in `main`.
 
 **`widgets/constellation.dart`**: `Constellation`, the 12 sign patterns.
 
@@ -662,6 +740,10 @@ Ask Sitara questions (`askQuestions`, `addAskQuestion`), `clearAll()` (Delete my
 **`features/people/friend_screen.dart`** (v0.7.0): `FriendScreen`, `SharedDay`, `sharedDayFor`,
 `askFriend`, `inviterDetails`. **`invite_consent.dart`**: `applyDetails`, `showInviteConsent`.
 **`features/home/share_card.dart`**: `showShareCard`.
+
+**`services/engine.dart`** (app-engine): `Engine` (`init`, `on`, `servesSelf`, `me`, `save`, `refresh`,
+`pull`, `ensureToday`, `startAndWaitForChart`, `resync`, `clear`, `cityToday`, `birthOf`, `reading`, `daily`,
+`generation`). **`features/home/engine_consent.dart`**: `showEngineConsent`.
 
 **`services/auth.dart`**: `AuthService`, `LocalAuthService` (offline fallback), `SupabaseAuthService`
 (anonymous sign-in; `deleteAccount` via the `delete_my_account` RPC; `linkGoogle` pending). `main.dart` picks one from the `--dart-define` config.
@@ -680,7 +762,8 @@ Ask Sitara questions (`askQuestions`, `addAskQuestion`), `clearAll()` (Delete my
 stack, `_afterTime` picks persona and loads the natal chart, `_finish` goes to the reveal);
 `intro_step.dart` (`IntroStep`, `NameStep`); `birth_steps.dart` (`DobStep`, `TimeStep`,
 `TimeUnknownStep`, `PlaceStep.birth/current`, `_ChoiceTile`, `_PlaceTile`); `sign_reveal_steps.dart`
-(`_RevealLayout`, `SunRevealStep`, `MoonRevealStep`, `_MoonPicker`).
+(`_RevealLayout`: back arrow, footnote and button fixed, only the sign and its lines scroll (v0.9.0, so small
+phones and large text never push the button off screen), `SunRevealStep`, `MoonRevealStep`, `_MoonPicker`).
 
 **`features/reveal/reveal_screen.dart`**: `RevealScreen`, `_OrbitPainter`.
 
@@ -766,6 +849,8 @@ API pick (P22 to P26); content philosophy (P27).
 | 1 Dec 2026 | v0.1.1 | After Grok's review: one story per day, type-only hour block, chapters, only moved areas, plain Why, wider window for unknown birth time, coming-soon follow-up question |
 | 1 Dec 2026 | v0.2.0 | Forecast-first voice ("It's the sky, not you, and it passes"), voice guide, what-the-hour-suits, when-it-gets-better look-ahead |
 | 1 Dec 2026 | | App named "Sitara" on the home screen; INTERNET permission for fonts; release APK side-loaded on Hitesh's phone; this handbook |
+| 5 Dec 2026 | v0.9.1 | Fixes from Hitesh's v0.9.0 review: Yesterday on day one says why, "Even all day" shown once instead of three labels, "A slow patch", new "Leave empty" line; the engine now writes yesterday on a person's first day |
+| 4 Dec 2026 | v0.9.0 | Real readings from the Sitara engine on the server (D83): profile sync after the consent line, Moon sign after the birth place, "Writing your day", readings kept on the phone, Delete my data, one-time consent for older profiles, sign reveal screens keep the button on screen on small phones |
 | 4 Dec 2026 | | App Store listing prepared: subtitle, promotional text, keywords, review notes, age rating (override 18+) and App Privacy answers, header asset, 8 screenshots at 1320x2868 (`store/appstore/`) |
 | 4 Dec 2026 | | Google Play store listing: short and full descriptions, 512 icon (mark scaled for Play), feature graphic, 8 framed screenshots of real v0.8.0 screens (`store/play/`) |
 | 4 Dec 2026 | v0.8.0 | Yesterday · Today · Tomorrow on home, yesterday check-in, Ask Sitara door, "The day" tag, intro stars gather into the Bindu, then the home declutter (day pill, date above the headline, no drift on reading screens, Ask Sitara after the day, reworked check-in, "Add someone close") |

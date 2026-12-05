@@ -17,7 +17,8 @@ void applyDetails(Person f, String name, Map<String, dynamic> d) {
   f.birthTime = t == null ? null : TimeOfDay(hour: t ~/ 60, minute: t % 60);
   if (d['birthPlace'] != null) f.birthPlace = Place.fromJson((d['birthPlace'] as Map).cast<String, dynamic>());
   if (d['currentPlace'] != null) f.currentPlace = Place.fromJson((d['currentPlace'] as Map).cast<String, dynamic>());
-  f.personaId = (d['personaId'] as String?) ?? MockRepository.personaFor(dob: f.dob, timeKnown: f.timeMode != BirthTimeMode.unknown);
+  final sent = d['personaId'] as String?;
+  f.personaId = sent != null && sent != 'me' ? sent : MockRepository.personaFor(dob: f.dob, timeKnown: f.timeMode != BirthTimeMode.unknown);
 }
 
 /// The invited friend, after onboarding: "Share your good hours with Hitesh?" Asked once.
