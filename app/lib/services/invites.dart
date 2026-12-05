@@ -19,7 +19,9 @@ class InviteService {
   static bool get available => _db != null;
 
   /// On first launch, keep any invite the Play Store install carried (`referrer=invite=...`).
+  /// Android only: Play Install Referrer does not exist on iOS, so iPhones skip it.
   static Future<String?> readInstallReferrer() async {
+    if (defaultTargetPlatform != TargetPlatform.android) return null;
     try {
       final d = await PlayInstallReferrer.installReferrer;
       final r = d.installReferrer;
