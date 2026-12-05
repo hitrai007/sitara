@@ -2,9 +2,12 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <!--
   Sitara privacy manifest (required by Apple for App Store uploads).
-  No tracking, no tracking domains. Data collected is only what the friend loop sends to Supabase
-  (supabase/0001_friend_links.sql): the anonymous account id, the name the user gives, and their own
-  birth details. Details a user adds about a friend never leave the phone.
+  No tracking, no tracking domains. Data collected, all linked to the anonymous account and used only
+  to run the app: the account id; the name the user gives; their own birth details (Other User
+  Content), stored in their own row since D83 and sent with friend invites; the city they say they are
+  in now (Coarse Location, used to time the day's reading); and the daily note's push token (Device
+  ID). Details a user adds about a friend never leave the phone. Firebase's iOS SDK ships its own
+  privacy manifest for the APIs it uses, so no extra required-reason entries are listed here.
   Keep this in step with the App Privacy answers in App Store Connect. See docs/HANDBOOK.md, iOS build.
 -->
 <plist version="1.0">
@@ -42,6 +45,30 @@
 		<dict>
 			<key>NSPrivacyCollectedDataType</key>
 			<string>NSPrivacyCollectedDataTypeOtherUserContent</string>
+			<key>NSPrivacyCollectedDataTypeLinked</key>
+			<true/>
+			<key>NSPrivacyCollectedDataTypeTracking</key>
+			<false/>
+			<key>NSPrivacyCollectedDataTypePurposes</key>
+			<array>
+				<string>NSPrivacyCollectedDataTypePurposeAppFunctionality</string>
+			</array>
+		</dict>
+		<dict>
+			<key>NSPrivacyCollectedDataType</key>
+			<string>NSPrivacyCollectedDataTypeCoarseLocation</string>
+			<key>NSPrivacyCollectedDataTypeLinked</key>
+			<true/>
+			<key>NSPrivacyCollectedDataTypeTracking</key>
+			<false/>
+			<key>NSPrivacyCollectedDataTypePurposes</key>
+			<array>
+				<string>NSPrivacyCollectedDataTypePurposeAppFunctionality</string>
+			</array>
+		</dict>
+		<dict>
+			<key>NSPrivacyCollectedDataType</key>
+			<string>NSPrivacyCollectedDataTypeDeviceID</string>
 			<key>NSPrivacyCollectedDataTypeLinked</key>
 			<true/>
 			<key>NSPrivacyCollectedDataTypeTracking</key>

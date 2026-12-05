@@ -662,11 +662,14 @@ Install CocoaPods only if a future plugin lacks a Swift package (Flutter will th
 - **Privacy manifest** (`Runner/PrivacyInfo.xcprivacy`, added to the Runner target's resources):
   no tracking, no tracking domains. Collected data, all linked to the user, used for app
   functionality only, never tracking: User ID (the Supabase anonymous account id), Name (the name
-  the friend loop stores with an invite) and Other User Content (your own birth details stored with
-  an invite, `supabase/0001_friend_links.sql`). Required reason API: UserDefaults, reason `CA92.1`
-  (the app reads and writes its own settings through `shared_preferences`). Plugins ship their own
-  manifests. When data use changes (for example D83's account storage), update this file and the App
-  Privacy answers in App Store Connect together.
+  you give, kept with your row and with an invite), Other User Content (your own birth details, in
+  your own row since D83 and sent with an invite), Coarse Location (the city you say you are in now,
+  stored so the server can time your day; added 5 Dec 2026 for v0.9.4) and Device ID (the daily
+  note's push token, stored per account; added 5 Dec 2026). Required reason API: UserDefaults,
+  reason `CA92.1` (the app reads and writes its own settings through `shared_preferences`). Plugins,
+  Firebase included, ship their own manifests for the APIs they use, so nothing extra is listed for
+  them; Xcode merges them into the app's privacy report at archive time. When data use changes,
+  update this file, the App Privacy answers in App Store Connect and Play's Data safety form together.
 - **Play Install Referrer** is Android only. `InviteService.readInstallReferrer` returns `null` on
   anything but Android before touching the plugin, so Android behaves exactly as before.
 - **Associated Domains (added 5 Dec 2026, smart invites):** `Runner/Runner.entitlements` holds
@@ -1552,9 +1555,8 @@ folder and a few platform guards differ.
 
 - **v0.9.0 on iPhone:** after the merge, rebuild and upload (build number must be higher than 9).
   The first public iPhone version will be 1.0.0 (14.6).
-- **Privacy manifest:** when the storage build lands, add
-  `NSPrivacyCollectedDataTypeCoarseLocation` (the typed current city) to `PrivacyInfo.xcprivacy`;
-  when the daily note ships, add Device ID if push tokens are stored per account.
+- **Privacy manifest:** Coarse Location and Device ID added 5 Dec 2026 (6, "Building for iOS").
+  Add Device ID to the App Store Connect privacy answers when the daily note ships.
 - **Capabilities in Xcode:** Push Notifications plus Background Modes, Remote notifications (the
   `aps-environment` entitlement) for the daily note; Sign in with Apple only if Google sign-in ships, because Apple requires
   it alongside other social logins.
@@ -1689,7 +1691,7 @@ the 6.1 or 6.3 inch iPhone size and rejected 1320x2868 there (that larger set is
 - **Category** Lifestyle, no secondary. **Age rating** answers give 9+, then "Override to Higher Age
   Rating", 18+, to match the terms and Play. **Sign-in required for review:** unticked (no login).
 - **App Privacy label:** Name, Coarse Location (typed city), Other User Content (birth details),
-  User ID; all linked, App Functionality only, no tracking. Keep in step with `PrivacyInfo.xcprivacy`.
+  User ID, and Device ID once the daily note ships (push token); all linked, App Functionality only, no tracking. Keep in step with `PrivacyInfo.xcprivacy`.
 - **Countries:** every country except China mainland (extra licensing, and the AI writer is not
   offered there), **EU included from day 1** (Hitesh, 5 Dec 2026, reversing an earlier "EU off at
   launch"). Including the EU needs **DSA trader status** (the EU Digital Services Act: address, phone
@@ -1943,7 +1945,8 @@ As of 5 Dec 2026. Update this section whenever an item closes.
 - **Analytics:** fake-door taps, notification opt-in, D7 and D30 are not wired to any dashboard. Taps
   are counted on the phone only.
 - **Historical time zones** (Bombay Time, Calcutta Time, wartime clocks, P24) for old birth times.
-- **Privacy manifest and forms** for Coarse Location and Device ID (13.2, 14.1).
+- **Privacy forms** for Device ID (Play Data safety, App Store answers) when the daily note ships;
+  the iPhone manifest already lists it and Coarse Location (13.2, 14.1).
 - **Store screenshots** show mock readings; retake from real engine readings before 1.0.0.
 - **Cleanup:** unused tables in `tools/make_readings.py` (`ACTIONS`, `AREA_GUIDE`, `AREA_STRONG`,
   `AREA_WEAK`, `AREA_LINE`, `SPLIT_FEEL`, `TARA_PLAIN`, `TOPIC`), and unused `Reading.dayShape`,
