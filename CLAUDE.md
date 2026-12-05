@@ -65,6 +65,7 @@ disagree, the log wins; fix the PRD.
 
 - Small, focused commits. Ask Hitesh before pushing to GitHub and before anything destructive.
 - **Update `docs/HANDBOOK.md` in the same commit** as any change to behaviour, copy rules, data shapes or setup.
+  Write docs so a new developer, or the CEO, understands what was built and why with no one explaining it (Hitesh, 4 Dec 2026).
 - Discuss copy, design and flow changes with Hitesh before coding them; he reviews on a real phone.
 - When a product decision changes, update the decisions log first, then `docs/PRD.md`.
 - Readings run fully on mocks. Supabase holds anonymous accounts and the friend loop's invites
@@ -75,7 +76,7 @@ disagree, the log wins; fix the PRD.
 
 ## Running the app
 
-Current version 0.7.1 (tag `v0.7.1`), Android application id `today.sitara.app` (permanent once on
+Current version 0.9.1 (tag `v0.9.1`), Android application id `today.sitara.app` (permanent once on
 Play; matches sitara.today's assetlinks.json). Flutter (Homebrew) and Android Studio are installed on
 Hitesh's Mac (1 Dec 2026), with an emulator `Medium_Phone_API_37.0`. From `app/`: `flutter test`, `flutter run --dart-define-from-file=config/supabase.json` (config is gitignored;
 copy `config/supabase.example.json`). See `app/README.md`.

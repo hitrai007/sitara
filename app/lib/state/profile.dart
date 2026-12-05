@@ -148,6 +148,7 @@ class ProfileController extends ChangeNotifier {
       'dob': dob?.toIso8601String(),
       'timeMode': timeMode.name,
       'time': birthTime == null ? null : birthTime!.hour * 60 + birthTime!.minute,
+      'birthRange': birthRange?.name,
       'birthPlace': birthPlace?.toJson(),
       'currentPlace': currentPlace?.toJson(),
       'moonSign': moonSign,
@@ -169,6 +170,7 @@ class ProfileController extends ChangeNotifier {
       timeMode = BirthTimeMode.values.byName(j['timeMode'] as String? ?? 'exact');
       final t = j['time'] as int?;
       birthTime = t == null ? null : TimeOfDay(hour: t ~/ 60, minute: t % 60);
+      birthRange = j['birthRange'] == null ? null : BirthTimeRange.values.byName(j['birthRange'] as String);
       birthPlace = j['birthPlace'] == null ? null : Place.fromJson(j['birthPlace'] as Json);
       currentPlace = j['currentPlace'] == null ? null : Place.fromJson(j['currentPlace'] as Json);
       moonSign = j['moonSign'] as String?;
@@ -187,6 +189,37 @@ class ProfileController extends ChangeNotifier {
   }
 
   bool get timeKnown => timeMode != BirthTimeMode.unknown;
+
+  /// After "Delete my data": back to a blank profile, as on a new install.
+  void reset() {
+    name = '';
+    dob = null;
+    timeMode = BirthTimeMode.exact;
+    birthTime = null;
+    birthRange = null;
+    birthPlace = null;
+    currentPlace = null;
+    moonSign = null;
+    moonSignUserPicked = false;
+    personaId = null;
+    mockDate = null;
+    onboarded = false;
+    notificationsAccepted = null;
+    soundOn = false;
+    notifyAsks = 0;
+    notifyAskedThisSession = false;
+    birthTimeNoteShown = false;
+    people.clear();
+    activePersonId = null;
+    getSitaraShown.clear();
+    getSitaraVisibleNow = null;
+    protectPromptShown = false;
+    debugMinutes = null;
+    fakeDoorTaps.clear();
+    fakeDoorNotify.clear();
+    fakeDoorAnswers.clear();
+    notifyListeners();
+  }
 }
 
 class ProfileScope extends InheritedNotifier<ProfileController> {

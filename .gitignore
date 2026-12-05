@@ -24,3 +24,7 @@ app/config/supabase.json
 
 # Copied from engine/src before each deploy (engine/scripts/sync_supabase.sh)
 supabase/functions/_shared/engine/
+
+# Store screenshot capture scratch
+tools/store-screens/raw/
+tools/store-screens/crops/

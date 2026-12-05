@@ -17,10 +17,11 @@ void applyDetails(Person f, String name, Map<String, dynamic> d) {
   f.birthTime = t == null ? null : TimeOfDay(hour: t ~/ 60, minute: t % 60);
   if (d['birthPlace'] != null) f.birthPlace = Place.fromJson((d['birthPlace'] as Map).cast<String, dynamic>());
   if (d['currentPlace'] != null) f.currentPlace = Place.fromJson((d['currentPlace'] as Map).cast<String, dynamic>());
-  f.personaId = (d['personaId'] as String?) ?? MockRepository.personaFor(dob: f.dob, timeKnown: f.timeMode != BirthTimeMode.unknown);
+  final sent = d['personaId'] as String?;
+  f.personaId = sent != null && sent != 'me' ? sent : MockRepository.personaFor(dob: f.dob, timeKnown: f.timeMode != BirthTimeMode.unknown);
 }
 
-/// The invited friend, after onboarding: "Share your easy hours with Hitesh?" Asked once.
+/// The invited friend, after onboarding: "Share your good hours with Hitesh?" Asked once.
 Future<void> showInviteConsent(BuildContext context, String code, String from) async {
   final yes = await showModalBottomSheet<bool>(
     context: context,
@@ -34,7 +35,7 @@ Future<void> showInviteConsent(BuildContext context, String code, String from) a
         child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
           Text('$from added you', style: SitaraType.label(11, color: SitaraColors.dusk)),
           const SizedBox(height: 10),
-          Text('Share your easy hours with $from?', style: SitaraType.display(26)),
+          Text('Share your good hours with $from?', style: SitaraType.display(26)),
           const SizedBox(height: 10),
           Text(
             '$from will see the hours you share each day. Your birth details go to $from only, '

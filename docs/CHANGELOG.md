@@ -2,13 +2,50 @@
 
 Versions match `app/pubspec.yaml` and annotated git tags. Details for developers: `docs/HANDBOOK.md`.
 
-## Next build (queued)
+## v0.9.1 (5 Dec 2026)
 
-- Home: Yesterday · Today · Tomorrow at the top. Tap a word or swipe the reading sideways; the day
-  fades over slowly. Tomorrow is the full reading under "TOMORROW, FRIDAY". Yesterday asks "How did
-  yesterday go?" with Easy, Mixed or Hard (kept on the phone), past-tense theme, parts folded, no remedy.
-- Ask Sitara: a coming-soon door near the end of the reading. Your question stays on the phone and
-  a sheet says what is coming (placeholder copy).
+- Yesterday on your first day: instead of a greyed tab, it says "Your first day with Sitara is
+  today. Yesterday's reading will be here tomorrow." with a way back to today. The engine now also
+  writes yesterday on your first day, so this mostly shows offline.
+- The day in parts: when all three parts read the same, one line such as "Even all day" shows once
+  and each part keeps its own sentence. A part holding only the stuck stretch reads "A slow patch".
+- "Leave empty" now says "Better to hold fresh starts and big decisions until after."
+
+## v0.9.0 (4 Dec 2026)
+
+- Intro consent line now says your birth details are kept in your private account so Sitara can
+  write your day, and that you can delete them any time in Settings (D83). The privacy policy on sitara.today went
+  live with this build.
+- Real readings: your own day now comes from the Sitara engine on the server, written from your own
+  chart. The Moon sign is asked after your birth place, a short "Finding your Moon sign" wait, then
+  "Writing your day" the first time. Days open instantly after that, offline too. People you add
+  still use preview data.
+- Settings: "Delete my data". One calm sheet lists exactly what goes; the server account is deleted
+  first, then the phone is cleared and Sitara starts fresh. Nothing is cleared if the server can't be
+  reached. Needs `supabase/0003_delete_account.sql` run once.
+- Sun sign and Moon sign screens: the button and the note under it stay on screen on small phones
+  or with large text; only the sign and its lines scroll (seen on an iPhone 17).
+
+## v0.8.0 (4 Dec 2026)
+
+- Home: Yesterday, Today, Tomorrow as one filled pill at the top. Tap a day or swipe the reading;
+  the day fades over slowly. On the first three opens a soft light passes over "Tomorrow" once.
+- The date moved into the small label above the headline. "Pune time" and the arc's "your day" are
+  gone; the city shows only when your phone is in another time zone.
+- In the evening, tomorrow's hour is labelled "Tomorrow's good hour" with the weekday, and opens
+  Tomorrow when tapped.
+- No drifting dots on the reading screens (home, Yesterday, Tomorrow).
+- Tomorrow is the full reading ("Tomorrow leans towards...").
+- Yesterday asks "How did yesterday feel to you?", says what we read, and answers each tap warmly
+  (Easy, Mixed, Hard, kept on the phone), with a link back to today.
+- Ask Sitara now sits right after "The day in parts", with an "Early access" pill, a line on what you
+  can ask, and example questions that type themselves from your reading. Sending saves the question
+  on the phone and says honestly that answers are opening to a few people first.
+- "Add a friend" is now "Add someone close: Partner, family or a friend".
+- One word everywhere: "good hour". The friend loop's "easy hour" lines now say "good hour" too.
+- Intro: a few soft stars twinkle in, then gather into the lavender Bindu above "How is your day?",
+  which breathes slowly. Replaces the faint drift that read as dirt on the screen. Still with
+  "remove animations" on.
 - Why this reading: the first tag reads "The day" instead of the internal "Line under" (Hitesh, 3 Dec 2026).
 
 ## v0.7.1 (3 Dec 2026)
@@ -41,7 +78,7 @@ website.
 - "Ask Riya" opens WhatsApp with a message you can edit. Nothing is sent on its own. The link goes
   to the Play Store and carries the invite through install.
 - The friend who installs from the link sees "Hitesh added you" on the intro, and after onboarding
-  is asked once: "Share your easy hours with Hitesh?" On yes, each of you appears in the other's list
+  is asked once: "Share your good hours with Hitesh?" On yes, each of you appears in the other's list
   as joined. Remove anyone with one tap; that also removes the link from the server.
 - Home: "Shared hours today: Riya 6:10pm" under the day's theme, when something shared is left.
 - Share today's headline as a 9:16 card for WhatsApp Status and Stories (own day only).

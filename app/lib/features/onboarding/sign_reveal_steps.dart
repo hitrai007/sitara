@@ -33,29 +33,17 @@ class _RevealLayout extends StatelessWidget {
   final VoidCallback onNext;
   final VoidCallback onBack;
 
+  // The back arrow, the footnote and the button stay put; only the sign and its lines scroll when
+  // a small screen or large text needs more room (fix 4 Dec 2026: the button was pushed off the
+  // bottom on an iPhone 17 and with large text on Android).
   @override
   Widget build(BuildContext context) {
     return Stack(children: [
       const Positioned.fill(child: Starfield(color: SitaraColors.dusk, density: 0.4, seed: 31)),
       SafeArea(
-      child: LayoutBuilder(
-        builder: (context, box) => SingleChildScrollView(
-          child: ConstrainedBox(
-            constraints: BoxConstraints(minHeight: box.maxHeight),
-            child: IntrinsicHeight(child: _column()),
-          ),
-        ),
-      ),
-    ),
-    ]);
-  }
-
-  Widget _column() {
-    return Padding(
-        padding: const EdgeInsets.fromLTRB(28, 8, 28, 20),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(28, 8, 28, 20),
+          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             SizedBox(
               height: 48,
               child: IconButton(
@@ -64,6 +52,38 @@ class _RevealLayout extends StatelessWidget {
                 tooltip: 'Back',
               ),
             ),
+            Expanded(
+              child: LayoutBuilder(
+                builder: (context, box) => SingleChildScrollView(
+                  child: ConstrainedBox(
+                    constraints: BoxConstraints(minHeight: box.maxHeight),
+                    child: IntrinsicHeight(child: _content()),
+                  ),
+                ),
+              ),
+            ),
+            if (footnote != null)
+              FadeRise(
+                delay: const Duration(milliseconds: 1600),
+                child: Padding(
+                  padding: const EdgeInsets.only(top: 12, bottom: 16),
+                  child: Text(footnote!, style: SitaraType.body(13, color: SitaraColors.muted)),
+                ),
+              ),
+            FadeRise(
+              delay: const Duration(milliseconds: 1200),
+              child: SitaraButton(label: actionLabel, onPressed: onNext),
+            ),
+          ]),
+        ),
+      ),
+    ]);
+  }
+
+  Widget _content() {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
             const Spacer(flex: 2),
             // The sign's constellation forms in the open space right above the word (v0.6.0).
             Builder(builder: (context) {
@@ -109,21 +129,8 @@ class _RevealLayout extends StatelessWidget {
               FadeRise(delay: const Duration(milliseconds: 1400), child: extra!),
             ],
             const Spacer(flex: 3),
-            if (footnote != null)
-              FadeRise(
-                delay: const Duration(milliseconds: 1600),
-                child: Padding(
-                  padding: const EdgeInsets.only(bottom: 16),
-                  child: Text(footnote!, style: SitaraType.body(13, color: SitaraColors.muted)),
-                ),
-              ),
-            FadeRise(
-              delay: const Duration(milliseconds: 1200),
-              child: SitaraButton(label: actionLabel, onPressed: onNext),
-            ),
           ],
-        ),
-      );
+        );
   }
 }
 

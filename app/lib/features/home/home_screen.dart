@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -22,6 +24,8 @@ import '../people/friend_screen.dart';
 import '../../services/invites.dart';
 import '../people/invite_consent.dart';
 import '../../services/local_store.dart';
+import '../../services/engine.dart';
+import 'engine_consent.dart';
 import '../../widgets/starfield.dart';
 
 /// Home (D22, D23, D35): headline big, fuller reading below by scrolling, then "What can you do"
@@ -46,12 +50,27 @@ class _HomeScreenState extends State<HomeScreen> {
   // Yesterday (-1), today (0) or tomorrow (1). Nothing further either way (Hitesh, 3 Dec 2026).
   int _day = 0;
 
-  String _baseDate(ProfileController p) => p.mockDate ?? MockRepository.mockDateFor(DateTime.now());
+  String _baseDate(ProfileController p) => Engine.servesSelf(p)
+      ? Engine.instance!.cityToday()
+      : p.mockDate ?? MockRepository.mockDateFor(DateTime.now());
 
-  /// The date for a day offset, or null when there is no reading for it (mocks cover 1 to 7 Dec).
+  /// The date for a day offset, or null when there is no reading for it. Real engine: the days the
+  /// server has written (a new user has no yesterday; tomorrow comes after 6pm in their city).
+  /// Preview data covers 1 to 7 Dec; people added by hand always have all three days.
   String? _dateAt(ProfileController p, int d) {
     final date = shiftContractDate(_baseDate(p), d);
+    if (Engine.servesSelf(p)) {
+      // Yesterday is always open: with no reading yet it says why (first day, or offline).
+      return p.activePerson != null || d <= 0 || Engine.instance!.readings.containsKey(date) ? date : null;
+    }
     return MockRepository.mockDates.contains(date) ? date : null;
+  }
+
+  bool _loading = false;
+
+  /// New data from the server (a pull after opening, or a rewritten day): load again.
+  void _onEngine() {
+    if (!_loading && mounted) setState(() => _loadedKey = null);
   }
 
   void _setDay(int d) {
@@ -69,11 +88,20 @@ class _HomeScreenState extends State<HomeScreen> {
   void initState() {
     super.initState();
     _scroll.addListener(_maybeAskForNotifications);
-    WidgetsBinding.instance.addPostFrameCallback((_) => _friendLoop());
+    Engine.instance?.generation.addListener(_onEngine);
+    WidgetsBinding.instance.addPostFrameCallback((_) async {
+      final p = ProfileScope.read(context);
+      if (Engine.on && !Engine.servesSelf(p) && p.onboarded && LocalStore.instance.consentAt == null) {
+        await showEngineConsent(context);
+      } else if (Engine.servesSelf(p) && Engine.instance!.hasToday) {
+        unawaited(Engine.instance!.pull()); // quietly pick up tomorrow or a rewritten day
+      }
+      if (mounted) _friendLoop();
+    });
   }
 
   /// v0.7.0 friend loop, on opening the day:
-  /// 1. Arrived from someone's link: ask once whether to share easy hours with them.
+  /// 1. Arrived from someone's link: ask once whether to share good hours with them.
   /// 2. Someone joined from your link: their real details replace the ones you typed.
   Future<void> _friendLoop() async {
     final p = ProfileScope.read(context);
@@ -109,6 +137,7 @@ class _HomeScreenState extends State<HomeScreen> {
 
   @override
   void dispose() {
+    Engine.instance?.generation.removeListener(_onEngine);
     _scroll.dispose();
     super.dispose();
   }
@@ -141,6 +170,15 @@ class _HomeScreenState extends State<HomeScreen> {
     final person = p.activePerson;
     final persona = person?.personaId ?? p.personaId ?? MockRepository.personasWithTime.first;
     final date = _dateAt(p, _day) ?? _baseDate(p);
+    if (Engine.servesSelf(p) && person == null && !Engine.instance!.readings.containsKey(date)) {
+      _loading = true;
+      try {
+        await Engine.instance!.ensureToday(p);
+      } finally {
+        _loading = false;
+      }
+      if (_day < 0 && !Engine.instance!.readings.containsKey(date)) throw const _NoYesterday();
+    }
     final results = await Future.wait([
       p.repo.reading(persona, date, thirdPerson: person != null),
       p.repo.dailyContext(persona, date),
@@ -176,34 +214,49 @@ class _HomeScreenState extends State<HomeScreen> {
         body: FutureBuilder<(Reading, DailyContext, NatalChart)>(
           future: _data,
           builder: (context, snap) {
+            if (snap.error is _NoYesterday) {
+              return _NoYesterdayView(onDay: _setDay, hasDay: (d) => _dateAt(p, d) != null);
+            }
             if (snap.hasError) {
               return Center(
                 child: Padding(
                   padding: const EdgeInsets.all(32),
-                  child: Text('We could not open today\'s reading. Please try again in a moment.',
-                      textAlign: TextAlign.center, style: SitaraType.body(16)),
+                  child: Column(mainAxisSize: MainAxisSize.min, children: [
+                    Text('We could not open today\'s reading. Please try again in a moment.',
+                        textAlign: TextAlign.center, style: SitaraType.body(16)),
+                    if (Engine.servesSelf(p)) ...[
+                      const SizedBox(height: 16),
+                      TextButton(
+                        onPressed: () => setState(() => _loadedKey = null),
+                        style: TextButton.styleFrom(foregroundColor: SitaraColors.ink),
+                        child: Text('Try again', style: SitaraType.body(15, color: SitaraColors.ink, weight: FontWeight.w600)),
+                      ),
+                    ],
+                  ]),
                 ),
               );
             }
-            if (!snap.hasData) return const Center(child: ConvergingDots());
+            if (!snap.hasData) {
+              if (!Engine.servesSelf(p) || person != null) return const Center(child: ConvergingDots());
+              // The server writes a new day in 5 to 15 seconds: say so, calmly.
+              return Center(
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 40),
+                  child: Column(mainAxisSize: MainAxisSize.min, children: [
+                    const ConvergingDots(),
+                    const SizedBox(height: 28),
+                    Text('Writing your day', style: SitaraType.display(24)),
+                    const SizedBox(height: 8),
+                    Text('This takes a few seconds.',
+                        textAlign: TextAlign.center, style: SitaraType.body(15, color: SitaraColors.inkSoft)),
+                  ]),
+                ),
+              );
+            }
             final (reading, daily, natal) = snap.data!;
             return Stack(
               children: [
-                // A faint drift above the headline only, fading as soon as reading starts.
-                Positioned(
-                  top: 0,
-                  left: 0,
-                  right: 0,
-                  height: 340,
-                  child: AnimatedBuilder(
-                    animation: _scroll,
-                    builder: (_, child) => Opacity(
-                      opacity: (1 - (_scroll.hasClients ? _scroll.offset : 0) / 160).clamp(0.0, 1.0) * 0.8,
-                      child: child,
-                    ),
-                    child: const Starfield(color: SitaraColors.dusk, density: 0.22, seed: 23),
-                  ),
-                ),
+                // No drifting dots on reading screens (D60, home declutter 4 Dec 2026).
                 // Swipe sideways, or tap the words at the top, to move between yesterday, today and
                 // tomorrow. The new day fades in; the old one stays until it is ready.
                 GestureDetector(
@@ -351,10 +404,10 @@ class _ReadingView extends StatelessWidget {
     final v5 = reading.v5;
     final name = person?.name ?? p.name;
     final headline = day < 0
-        ? (person == null ? 'How did yesterday go?' : 'How did yesterday go for $name?')
+        ? (person == null ? 'How did yesterday feel to you?' : 'How did yesterday go for $name?')
         : v5?.headlines[textKey] ?? v5?.headlines[key] ?? reading.headline;
     final under = day < 0
-        ? (pastTheme(v5?.theme ?? '') ?? '')
+        ? ourReadOfYesterday(v5?.theme ?? '')
         : (v5?.unders[textKey] ?? v5?.unders[key] ?? reading.summary)
             .replaceFirst(RegExp(r'^Today '), day > 0 ? 'Tomorrow ' : 'Today ');
     final areas = v5 == null ? const <MovedArea>[] : (state == HourState.after ? v5.areasEvening : v5.areasNow);
@@ -372,10 +425,10 @@ class _ReadingView extends StatelessWidget {
             sliver: SliverList.list(
               children: [
                 _TopBar(daily: daily, day: day, onDay: onDay, hasDay: hasDay),
-                if (kDebugMode) _DebugBar(profile: p),
+                if (kDebugMode && !Engine.servesSelf(p)) _DebugBar(profile: p),
                 const SizedBox(height: 18),
                 // The day as a thin arc with the Bindu dot at "now" (motion theme, 2 Dec 2026).
-                // Tap it for the day's hours. A faint "your day" label shows the first time only.
+                // Tap it for the day's hours.
                 GestureDetector(
                   behavior: HitTestBehavior.opaque,
                   onTap: day != 0 ? null : () {
@@ -390,7 +443,6 @@ class _ReadingView extends StatelessWidget {
                       final n = daily.sunrise == null ? nowMin : cityMinutesNow(daily.sunrise!, debugOverride: p.debugMinutes);
                       return (n - sr) / (22 * 60 - sr);
                     }),
-                    if (day == 0 && !LocalStore.instance.arcHintSeen) const _ArcHint(),
                   ]),
                 ),
                 const SizedBox(height: 26),
@@ -421,13 +473,17 @@ class _ReadingView extends StatelessWidget {
                       ),
                   ]),
                 ),
-                if (day != 0) ...[
-                  const SizedBox(height: 10),
-                  // So tomorrow is never mistaken for today.
-                  Text('${day > 0 ? 'TOMORROW' : 'YESTERDAY'}, ${weekdayOf(daily.date).toUpperCase()}',
-                      style: SitaraType.label(11, color: SitaraColors.dusk)),
-                ],
-                const SizedBox(height: 12),
+                const SizedBox(height: 10),
+                // The date sits above the headline on all three days; the switcher says which day.
+                // The city's name shows only when the phone is in another zone ("London time").
+                Text(
+                    [
+                      formatContractDate(daily.date).toUpperCase(),
+                      if (daily.sunrise != null && !sameOffsetAsPhone(daily.sunrise!))
+                        '${cityLabel(p, daily).toUpperCase()} TIME',
+                    ].join('  ·  '),
+                    style: SitaraType.label(11, color: SitaraColors.dusk)),
+                const SizedBox(height: 10),
                 FadeRise(
                   delay: const Duration(milliseconds: 250),
                   child: Text.rich(TextSpan(children: timeSpans(headline, SitaraType.display(31)))),
@@ -442,7 +498,7 @@ class _ReadingView extends StatelessWidget {
                 ],
                 if (day < 0 && person == null) ...[
                   const SizedBox(height: 22),
-                  _YesterdayCheck(date: daily.date),
+                  _YesterdayCheck(date: daily.date, tone: reading.tone, onToday: () => onDay(0)),
                 ],
                 if (day == 0 && person == null && p.people.isNotEmpty) ...[
                   const SizedBox(height: 12),
@@ -461,6 +517,8 @@ class _ReadingView extends StatelessWidget {
                       tomorrow: v5?.tomorrow,
                       nowMinutes: nowMin,
                       date: daily.date,
+                      tomorrowDay: weekdayOf(shiftContractDate(daily.date, 1)),
+                      onTomorrow: hasDay(1) ? () => onDay(1) : null,
                     ),
                   )
                 else
@@ -468,7 +526,12 @@ class _ReadingView extends StatelessWidget {
                       style: SitaraType.body(15, color: SitaraColors.muted)),
                 if (v5 != null && v5.parts.isNotEmpty) ...[
                   const SizedBox(height: 44),
-                  DayPartsV5(parts: v5.parts, nowMinutes: nowMin, date: daily.date),
+                  DayPartsV5(parts: v5.parts, nowMinutes: nowMin, date: daily.date, summary: v5.partsSummary),
+                ],
+                // Ask Sitara right after the day, when a question is most likely (4 Dec 2026).
+                if (person == null && day >= 0) ...[
+                  const SizedBox(height: 32),
+                  AskSitaraTile(questions: askExamples(v5, p.people.map((f) => f.name).toList(), nowMin)),
                 ],
                 if (day >= 0 && areas.isNotEmpty) ...[
                   const SizedBox(height: 40),
@@ -494,10 +557,6 @@ class _ReadingView extends StatelessWidget {
                 ),
                 if (person != null) _GetSitara(key: ValueKey(person.id), person: person, profile: p),
                 const SizedBox(height: 40),
-                if (person == null) ...[
-                  const AskSitaraTile(),
-                  const SizedBox(height: 12),
-                ],
                 // Live since v0.7.0, so it sits above Coming soon (Hitesh, 3 Dec 2026).
                 FakeDoorTile(
                   id: 'pair_entry',
@@ -615,42 +674,12 @@ class _TopBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    Widget word(String label, int d) {
-      final on = d == day;
-      final there = hasDay(d);
-      return GestureDetector(
-        behavior: HitTestBehavior.opaque,
-        onTap: there ? () => onDay(d) : null,
-        child: Padding(
-          padding: const EdgeInsets.symmetric(vertical: 6),
-          child: AnimatedDefaultTextStyle(
-            duration: SitaraMotion.quick,
-            style: SitaraType.body(14.5,
-                color: on ? SitaraColors.ink : SitaraColors.muted.withValues(alpha: there ? 0.85 : 0.3),
-                weight: on ? FontWeight.w600 : FontWeight.w400),
-            child: Text(label),
-          ),
-        ),
-      );
-    }
-
-    final dot = Text('  ·  ', style: SitaraType.body(14, color: SitaraColors.paperDeep));
     return Padding(
       padding: const EdgeInsets.only(top: 8),
       child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                // Yesterday · Today · Tomorrow, in the line the date used to have to itself.
-                Row(children: [word('Yesterday', -1), dot, word('Today', 0), dot, word('Tomorrow', 1)]),
-                Text('${formatContractDate(daily.date)}  ·  ${cityLabel(ProfileScope.of(context), daily)} time',
-                    style: SitaraType.body(12.5, color: SitaraColors.muted)),
-              ],
-            ),
-          ),
+          Expanded(child: DaySwitch(day: day, onDay: onDay, hasDay: hasDay)),
+          const SizedBox(width: 4),
           IconButton(
             tooltip: 'Settings',
             onPressed: () {
@@ -665,10 +694,125 @@ class _TopBar extends StatelessWidget {
   }
 }
 
-/// "How did yesterday go?" Three quiet answers, kept on the phone.
+/// Yesterday, Today, Tomorrow as one filled pill (home declutter, approved 4 Dec 2026). The chosen
+/// day sits on a raised paper chip that glides between the three. On the first three opens a soft
+/// light passes once over "Tomorrow", so people find it without being told.
+class DaySwitch extends StatefulWidget {
+  const DaySwitch({super.key, required this.day, required this.onDay, required this.hasDay});
+  final int day;
+  final ValueChanged<int> onDay;
+  final bool Function(int) hasDay;
+
+  @override
+  State<DaySwitch> createState() => _DaySwitchState();
+}
+
+class _DaySwitchState extends State<DaySwitch> with SingleTickerProviderStateMixin {
+  static bool _shimmeredThisOpen = false;
+  late final AnimationController _shine =
+      AnimationController(vsync: this, duration: const Duration(milliseconds: 1600));
+
+  @override
+  void initState() {
+    super.initState();
+    if (!_shimmeredThisOpen && LocalStore.instance.visits <= 3) {
+      _shimmeredThisOpen = true;
+      Future.delayed(const Duration(milliseconds: 1400), () {
+        if (mounted && widget.day == 0 && !MediaQuery.of(context).disableAnimations) _shine.forward();
+      });
+    }
+  }
+
+  @override
+  void dispose() {
+    _shine.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final still = MediaQuery.of(context).disableAnimations;
+    Widget seg(String label, int d) {
+      final on = d == widget.day;
+      final there = widget.hasDay(d);
+      Widget text = AnimatedDefaultTextStyle(
+        duration: SitaraMotion.quick,
+        style: SitaraType.body(13.5,
+            color: on ? SitaraColors.ink : SitaraColors.inkSoft.withValues(alpha: there ? 0.85 : 0.3),
+            weight: on ? FontWeight.w600 : FontWeight.w400),
+        child: Text(label, maxLines: 1),
+      );
+      if (d == 1) {
+        text = AnimatedBuilder(
+          animation: _shine,
+          builder: (_, child) => _shine.value == 0 || _shine.isCompleted
+              ? child!
+              : ShaderMask(
+                  blendMode: BlendMode.srcATop,
+                  shaderCallback: (r) {
+                    final x = -0.6 + 2.2 * Curves.easeInOutSine.transform(_shine.value);
+                    return LinearGradient(
+                      colors: const [SitaraColors.inkSoft, SitaraColors.dusk, SitaraColors.inkSoft],
+                      stops: [(x - 0.25).clamp(0.0, 1.0), x.clamp(0.0, 1.0), (x + 0.25).clamp(0.0, 1.0)],
+                    ).createShader(r);
+                  },
+                  child: child,
+                ),
+          child: text,
+        );
+      }
+      return Expanded(
+        child: Semantics(
+          button: true,
+          selected: on,
+          label: label,
+          child: GestureDetector(
+            behavior: HitTestBehavior.opaque,
+            onTap: there && !on ? () => widget.onDay(d) : null,
+            child: SizedBox(height: 34, child: Center(child: text)),
+          ),
+        ),
+      );
+    }
+
+    return Container(
+      padding: const EdgeInsets.all(3),
+      decoration: BoxDecoration(color: SitaraColors.paperDeep, borderRadius: BorderRadius.circular(99)),
+      child: Stack(children: [
+        Positioned.fill(
+          child: AnimatedAlign(
+            duration: still ? Duration.zero : SitaraMotion.calm,
+            curve: SitaraMotion.ease,
+            alignment: Alignment(widget.day.toDouble(), 0),
+            child: FractionallySizedBox(
+              widthFactor: 1 / 3,
+              heightFactor: 1,
+              child: DecoratedBox(
+                decoration: BoxDecoration(
+                  color: SitaraColors.paper,
+                  borderRadius: BorderRadius.circular(99),
+                  boxShadow: [
+                    BoxShadow(color: SitaraColors.ink.withValues(alpha: 0.10), blurRadius: 3, offset: const Offset(0, 1)),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        ),
+        Row(children: [seg('Yesterday', -1), seg('Today', 0), seg('Tomorrow', 1)]),
+      ]),
+    );
+  }
+}
+
+/// Yesterday's check-in (reworked 4 Dec 2026): we say what we read, ask how it felt, and answer
+/// warmly. Answers stay on the phone. Later they show how often Sitara gets your days right, once
+/// the real engine is in (the "trust mirror", hidden until then).
 class _YesterdayCheck extends StatefulWidget {
-  const _YesterdayCheck({required this.date});
+  const _YesterdayCheck({required this.date, required this.tone, required this.onToday});
   final String date;
+  final String tone; // the engine's read of the day: rough | careful | split | steady | good | strong
+  final VoidCallback onToday;
 
   @override
   State<_YesterdayCheck> createState() => _YesterdayCheckState();
@@ -679,40 +823,92 @@ class _YesterdayCheckState extends State<_YesterdayCheck> {
 
   @override
   Widget build(BuildContext context) {
+    final picked = _pick != null;
     Widget chip(String id, String label) {
       final on = _pick == id;
-      return Padding(
-        padding: const EdgeInsets.only(right: 10),
-        child: ChoiceChip(
-          label: Text(label),
-          selected: on,
-          showCheckmark: false,
-          labelStyle: SitaraType.body(14, color: on ? SitaraColors.paper : SitaraColors.inkSoft),
-          selectedColor: SitaraColors.ink,
-          backgroundColor: SitaraColors.ink.withValues(alpha: 0.04),
-          side: BorderSide.none,
-          shape: const StadiumBorder(),
-          onSelected: (_) {
-            HapticFeedback.selectionClick();
-            LocalStore.instance.setCheckIn(widget.date, id);
-            setState(() => _pick = id);
-          },
+      return Expanded(
+        child: Padding(
+          padding: EdgeInsets.zero,
+          child: Material(
+            color: on ? SitaraColors.ink : SitaraColors.paperDeep.withValues(alpha: picked ? 0.55 : 1),
+            shape: const StadiumBorder(),
+            child: InkWell(
+              customBorder: const StadiumBorder(),
+              onTap: () {
+                HapticFeedback.selectionClick();
+                LocalStore.instance.setCheckIn(widget.date, id);
+                setState(() => _pick = id);
+              },
+              child: SizedBox(
+                height: 44,
+                child: Center(
+                  child: Text(label,
+                      style: SitaraType.body(15,
+                          color: on ? SitaraColors.paper : SitaraColors.ink.withValues(alpha: picked ? 0.5 : 1))),
+                ),
+              ),
+            ),
+          ),
         ),
       );
     }
 
+    final reply = _pick == null ? null : checkInReply(_pick!, widget.tone);
     return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-      Row(children: [chip('easy', 'Easy'), chip('mixed', 'Mixed'), chip('hard', 'Hard')]),
+      Row(children: [
+        chip('easy', 'Easy'),
+        const SizedBox(width: 10),
+        chip('mixed', 'Mixed'),
+        const SizedBox(width: 10),
+        chip('hard', 'Hard'),
+      ]),
       AnimatedSize(
         duration: SitaraMotion.calm,
-        child: _pick == null
-            ? const SizedBox(width: double.infinity)
-            : Padding(
-                padding: const EdgeInsets.only(top: 10),
-                child: Text('Thank you. Today is a new one.', style: SitaraType.body(13.5, color: SitaraColors.muted)),
+        curve: SitaraMotion.ease,
+        alignment: Alignment.topLeft,
+        child: reply == null
+            ? Padding(
+                padding: const EdgeInsets.only(top: 12),
+                child: Text('One tap helps Sitara learn how your days really go. Only you see your answers.',
+                    style: SitaraType.body(12.5, color: SitaraColors.muted, height: 1.5)),
+              )
+            : Container(
+                width: double.infinity,
+                margin: const EdgeInsets.only(top: 18),
+                padding: const EdgeInsets.fromLTRB(16, 14, 16, 4),
+                decoration: BoxDecoration(color: SitaraColors.paperDeep, borderRadius: BorderRadius.circular(16)),
+                child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                  Text(reply, style: SitaraType.display(17)),
+                  const SizedBox(height: 6),
+                  Text('Today is a new one.', style: SitaraType.body(13.5, color: SitaraColors.inkSoft)),
+                  TextButton(
+                    style: TextButton.styleFrom(padding: EdgeInsets.zero, foregroundColor: SitaraColors.ink),
+                    onPressed: widget.onToday,
+                    child: Text('See today  →',
+                        style: SitaraType.body(13.5, color: SitaraColors.ink, weight: FontWeight.w600)),
+                  ),
+                ]),
               ),
       ),
     ]);
+  }
+}
+
+/// The warm line after a check-in. Never an argument, never a guilt line. "Hard" on a day we read
+/// as heavy says the sky was the cause; "Easy" on such a day is simply good news.
+String checkInReply(String pick, String tone) {
+  final heavy = tone == 'rough' || tone == 'careful';
+  switch (pick) {
+    case 'hard':
+      return heavy
+          ? 'Sorry it was a hard one. The heavy part was the sky, not you.'
+          : 'Sorry it was a hard one. Thank you for telling us. It helps us read your days better.';
+    case 'easy':
+      return heavy ? 'Easier than we read it. Good.' : 'Good. That is how we read it too.';
+    default:
+      return tone == 'split'
+          ? 'Mixed is how we read it too. Thank you for telling us.'
+          : 'Thank you for telling us. Mixed days are common.';
   }
 }
 
@@ -832,24 +1028,6 @@ class _NotifyAsk extends StatelessWidget {
   }
 }
 
-/// The first time, a faint "your day" label fades in under the arc, then stays until tapped.
-class _ArcHint extends StatelessWidget {
-  const _ArcHint();
-
-  @override
-  Widget build(BuildContext context) {
-    return TweenAnimationBuilder<double>(
-      tween: Tween(begin: 0, end: 1),
-      duration: const Duration(milliseconds: 1600),
-      curve: Curves.easeOut,
-      builder: (_, o, child) => Opacity(opacity: o * 0.7, child: child),
-      child: Padding(
-        padding: const EdgeInsets.only(top: 2),
-        child: Text('your day', style: SitaraType.body(11.5, color: SitaraColors.muted)),
-      ),
-    );
-  }
-}
 
 /// Tapping the day arc: where you are in the day, today's good hour (ahead or past), tomorrow's.
 Future<void> showDayArcSheet(BuildContext context,
@@ -950,6 +1128,51 @@ class _SharedHoursLineState extends State<SharedHoursLine> {
           ])),
         );
       },
+    );
+  }
+}
+
+/// No reading for yesterday on the phone: the account started today (the engine writes yesterday
+/// on day one, so this is mostly the offline case). Approved by Hitesh, 4 Dec 2026.
+class _NoYesterday implements Exception {
+  const _NoYesterday();
+}
+
+class _NoYesterdayView extends StatelessWidget {
+  const _NoYesterdayView({required this.onDay, required this.hasDay});
+  final ValueChanged<int> onDay;
+  final bool Function(int) hasDay;
+
+  @override
+  Widget build(BuildContext context) {
+    return SafeArea(
+      child: GestureDetector(
+        behavior: HitTestBehavior.translucent,
+        onHorizontalDragEnd: (d) {
+          if ((d.primaryVelocity ?? 0) < -250) onDay(0);
+        },
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(28, 12, 28, 24),
+          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Padding(
+              padding: const EdgeInsets.only(right: 52),
+              child: DaySwitch(day: -1, onDay: onDay, hasDay: hasDay),
+            ),
+            const Spacer(),
+            Text('Your first day with Sitara is today.', style: SitaraType.display(26)),
+            const SizedBox(height: 10),
+            Text("Yesterday's reading will be here tomorrow.",
+                style: SitaraType.body(16, color: SitaraColors.inkSoft, height: 1.5)),
+            const SizedBox(height: 8),
+            TextButton(
+              style: TextButton.styleFrom(padding: EdgeInsets.zero, foregroundColor: SitaraColors.ink),
+              onPressed: () => onDay(0),
+              child: Text('See today  →', style: SitaraType.body(14, color: SitaraColors.ink, weight: FontWeight.w600)),
+            ),
+            const Spacer(flex: 2),
+          ]),
+        ),
+      ),
     );
   }
 }

@@ -5,7 +5,7 @@ import '../../state/profile.dart';
 import '../../widgets/common.dart';
 import '../../services/invites.dart';
 import '../../services/local_store.dart';
-import '../../widgets/starfield.dart';
+import '../../widgets/intro_stars.dart';
 
 /// The name on an invite this install arrived with (v0.7.0 friend loop).
 String? _inviter() {
@@ -13,15 +13,23 @@ String? _inviter() {
   return r == null ? null : InviteService.parse(r)?.from;
 }
 
-class IntroStep extends StatelessWidget {
+class IntroStep extends StatefulWidget {
   const IntroStep({super.key, required this.onBegin});
   final VoidCallback onBegin;
 
   @override
+  State<IntroStep> createState() => _IntroStepState();
+}
+
+class _IntroStepState extends State<IntroStep> {
+  final _bindu = GlobalKey();
+
+  @override
   Widget build(BuildContext context) {
+    final onBegin = widget.onBegin;
     return Stack(
       children: [
-        const Positioned.fill(child: Starfield(color: SitaraColors.dusk, density: 0.5)),
+        Positioned.fill(child: IntroStars(target: _bindu, color: SitaraColors.dusk)),
         SafeArea(
           child: Padding(
             padding: const EdgeInsets.fromLTRB(28, 24, 28, 20),
@@ -32,6 +40,9 @@ class IntroStep extends StatelessWidget {
                 // looks like the user's name (Hitesh, 2 Dec 2026).
                 FadeRise(child: Image.asset('assets/brand/wordmark.png', height: 30, semanticLabel: 'Sitara')),
                 const Spacer(flex: 3),
+                // Where the stars gather into the Bindu (drawn by IntroStars).
+                SizedBox(key: _bindu, height: 12, width: double.infinity),
+                const SizedBox(height: 22),
                 if (_inviter() != null) ...[
                   FadeRise(
                     delay: const Duration(milliseconds: 150),
@@ -58,12 +69,19 @@ class IntroStep extends StatelessWidget {
                     children: [
                       SitaraButton(label: 'Begin', onPressed: onBegin),
                       const SizedBox(height: 16),
-                      // D12: consent before collecting birth data, as one quiet line.
-                      Text(
-                        'By continuing, you agree that Sitara uses your birth details only to write '
-                        'your readings. They stay private.',
+                      // D12 and D83: consent before collecting birth data, as one quiet line that
+                      // says where they are kept, why, and how to undo it (approved 4 Dec 2026).
+                      // "Settings" is tinted, not a link, so Begin stays the only action here.
+                      Text.rich(
+                        TextSpan(children: [
+                          const TextSpan(
+                              text: 'By continuing, you agree that your birth details are kept in your private '
+                                  'account so Sitara can write your day. Delete them any time in '),
+                          TextSpan(text: 'Settings', style: SitaraType.body(12, color: SitaraColors.dusk)),
+                          const TextSpan(text: '.'),
+                        ]),
                         textAlign: TextAlign.center,
-                        style: SitaraType.body(12, color: SitaraColors.muted, height: 1.45),
+                        style: SitaraType.body(12, color: SitaraColors.inkSoft, height: 1.45),
                       ),
                     ],
                   ),

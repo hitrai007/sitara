@@ -370,8 +370,9 @@ class ReadingV5 {
   final List<MovedArea> areasNow;
   final List<MovedArea> areasEvening;
   final List<TaggedWhy> why;
+  final String? partsSummary; // "Even all day" when the three parts share one label, else null
   const ReadingV5(this.theme, this.headlines, this.unders, this.tomorrow, this.parts, this.areasNow,
-      this.areasEvening, this.why);
+      this.areasEvening, this.why, [this.partsSummary]);
 
   static List<MovedArea> _areas(Object? l) => [
         for (final a in (l as List? ?? const []).cast<Json>())
@@ -392,6 +393,7 @@ class ReadingV5 {
         _areas(h['areas_now']),
         _areas(h['areas_evening']),
         [for (final w in (h['why_tagged'] as List? ?? const []).cast<Json>()) TaggedWhy(w['tag'] as String, w['text'] as String)],
+        h['parts_summary'] as String?,
       );
 
   ReadingV5 mapText(String Function(String) f) => ReadingV5(
@@ -403,5 +405,6 @@ class ReadingV5 {
         [for (final a in areasNow) MovedArea(a.area, a.name, a.word, f(a.text), a.lean)],
         [for (final a in areasEvening) MovedArea(a.area, a.name, a.word, f(a.text), a.lean)],
         [for (final w in why) TaggedWhy(w.tag, f(w.text))],
+        partsSummary == null ? null : f(partsSummary!),
       );
 }

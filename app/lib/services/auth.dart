@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'package:flutter/foundation.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
@@ -17,6 +18,10 @@ abstract class AuthService {
 
   /// Link a Google account to the current anonymous user. Returns false if cancelled or not available.
   Future<bool> linkGoogle();
+
+  /// "Delete my data": removes this account and everything stored with it on the server.
+  /// True when the server side is gone (or there never was one); false when it couldn't be reached.
+  Future<bool> deleteAccount();
 }
 
 class LocalAuthService implements AuthService {
@@ -37,6 +42,9 @@ class LocalAuthService implements AuthService {
   /// Not available until Supabase and Google sign-in are configured (see docs/HANDBOOK.md).
   @override
   Future<bool> linkGoogle() async => false;
+
+  @override
+  Future<bool> deleteAccount() async => true; // nothing on a server
 }
 
 /// Supabase-backed accounts. Every install signs in anonymously on first launch (no screen, D16).
@@ -74,4 +82,23 @@ class SupabaseAuthService implements AuthService {
   /// Until then this returns false and the app says sign-in is coming.
   @override
   Future<bool> linkGoogle() async => false;
+
+  /// Calls `delete_my_account` (supabase/0003_delete_account.sql), which deletes the auth user and,
+  /// by cascade, their invites, friend links and stored birth details. Then a fresh anonymous
+  /// session starts, so the app keeps working as a new install.
+  @override
+  Future<bool> deleteAccount() async {
+    if (_client.auth.currentUser == null) return true; // never reached the server: nothing stored
+    try {
+      await _client.rpc('delete_my_account');
+    } catch (e) {
+      debugPrint('Sitara: delete failed ($e)');
+      return false;
+    }
+    try {
+      await _client.auth.signOut();
+    } catch (_) {}
+    unawaited(ensureAnonymousSession());
+    return true;
+  }
 }
