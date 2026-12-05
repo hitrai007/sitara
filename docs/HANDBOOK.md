@@ -6,7 +6,7 @@ changes behaviour, copy rules, data shapes or setup updates this file in the sam
 rule, Hitesh, 4 Dec 2026).
 
 Last updated: 5 Dec 2026 (IST), when everything was merged to main. App version 0.9.1 (tag `v0.9.1`, version code 11). Covers
-everything built or decided up to decision D90 in the decisions log.
+everything built or decided up to decision D99 in the decisions log (write on open: branch `claude/engine-on-open`).
 
 Companion documents (read them when you work in that area; this handbook summarises each):
 
@@ -176,7 +176,7 @@ enough to see them.
 - Hitesh often gets a second opinion from Grok (xAI's model). When a Grok review comes back, reconcile
   it point by point rather than adopting it wholesale.
 
-### 2.1 Every decision so far, one line each (as of D90, 4 Dec 2026)
+### 2.1 Every decision so far, one line each (as of D99, 5 Dec 2026)
 
 This is an index so a newcomer knows what exists. The log has the reasoning and alternatives; when the
 two differ, the log wins.
@@ -236,7 +236,13 @@ in each person's own row. D84 the engine writes yesterday on a new user's first 
 labels match what is inside each part. D86 one "Even all day" line when all parts match. D87
 stuck-stretch copy "Better to hold fresh starts and big decisions until after." D88 daily note via
 FCM and APNs with a time picker. D89 custom "bowl" notification tone, no vibration. D90 reveal keeps
-both the Western Sun and the Vedic Moon chips.
+both the Western Sun and the Vedic Moon chips. D91 EU included from day 1 on both stores. D92 no EU
+or UK GDPR representative at launch (appoint at about 100 EU or UK users or the first sale). D93
+Google sign-in moves to Phase 2. D94 Ask Sitara badge reads "Coming soon". D95 social links in the
+website footer only. D96 write on open, never rewrite (a reading is written once and never changes,
+except after a birth-details or city edit). D97 the 6pm batch writes tomorrow only for people who
+opened in the last 3 days, or 7 with the daily note on. D98 "Still ..." for a repeated day-part
+label. D99 the writer's system prompt is cached.
 
 **Still proposals, not rules:** P14 a hero font with Devanagari if Hindi comes; P18 geo-split ad
 sets; P19 markets India metros plus UK first; P20 target high-end Android; P21 store title (done)
@@ -1089,6 +1095,13 @@ layer: `theme`, `headlines` and `unders` (before, during, after), `tomorrow`, `p
 (line while inside the hour), `later` (headline and summary once it has passed). Every clock time in prose must exist in
 `window_lines`.
 
+Each of `home.parts` is `{id, name, range, start, end, feel, band, line}`. Use `band` (strong, good,
+steady, careful, rough) for any logic, never the `feel` text. Since 5 Dec 2026, when a part would
+repeat the label of the part before it, it reads "Still ..." instead ("Clear and bright", then "Still
+clear and bright"), so the list never looks frozen; this is skipped when `parts_summary` is set. The
+`refresh` stream sends the engine-only "facts" (tone, good hour, parts, night times) before the
+written reading; they never change when the reading arrives (`docs/server-api.md`).
+
 ## 10. The reading engine
 
 ### 10.1 How a reading is made, in one page
@@ -1214,13 +1227,28 @@ returned to the intro.
 
 ### 10.3 Where the engine runs (server)
 
-All on Supabase (details, SQL and secrets in 11): `refresh` (called by the app: chart plus today, and
-tomorrow after 6pm), `nightly` (hourly; for everyone whose city has just reached 6pm, saves
-tomorrow's template at once, then sends all of them to Claude as one Message Batch at half price),
-`collect` (every 15 minutes; validates finished batch answers, replaces the template with the
-written reading, retries live up to 10 failures per run, records tokens and cost in `engine_runs`,
-and emails alerts). Every time zone reaches 6pm on a whole or half UTC hour, so one hourly job covers
-the world. Times always come from the person's current city, never the phone.
+All on Supabase (details, SQL and secrets in 11). Since 5 Dec 2026 the rule is **write on open,
+never rewrite** (Hitesh): a reading is written once, the first time it is needed, and never changes
+after that, because someone who read tomorrow tonight must see the same words tomorrow. Nothing is
+written for people who do not open the app.
+- `refresh` (called by the app on every open, on a daily note tap, on a Tomorrow tab tap and after an
+  edit): writes the asked-for day with a live call only if it has no reading yet. The engine's facts
+  (good hour, day-part labels, times) come back at once as the first line of a stream, and the
+  written reading follows in about 5 to 15 seconds. After a birth-details or city edit, today's and
+  later readings are deleted and written again (the only exception to "never changes"). It also
+  records the open (`last_open_at`) and a usage event (`engine_events`).
+- `nightly` (hourly): for people whose city has just reached 6pm and who opened in the last 3 days
+  (or 7 with the daily note on), sends tomorrow to Claude as one Message Batch at half price, unless
+  tomorrow already exists. Nothing is shown until the answer is checked.
+- `collect` (every 15 minutes): checks finished batch answers against their templates and saves them
+  only if the day still has no reading (first write wins), retries live up to 10 failures per run,
+  records tokens and cost in `engine_runs`, and emails alerts.
+- The writer's system prompt is cached (about 50 percent cheaper per cached call). Estimated cost for
+  100 installs over a month: about ₹550, against ₹1,350 for writing everyone's day every night.
+
+Every time zone reaches 6pm on a whole or half UTC hour, so one hourly job covers the world. Times
+always come from the person's current city, never the phone. Day parts carry a `band` for app logic,
+and a part with the same label as the one before it reads "Still ..." (9.2).
 
 **Deployed and smoke-tested on 4 Dec 2026** from the Mac worktree `~/Projects/sitara-engine`: SQL
 0003 to 0006 run, secrets and vault set, pg_cron on, a test reading written by Sonnet in one attempt.
@@ -1323,6 +1351,7 @@ each once in the Supabase SQL Editor, in this order:
 | `supabase/0005_schedules.sql` | sitara, engine-v1 | pg_cron: `nightly` hourly at :05, `collect` every 15 min | Yes |
 | `supabase/0006_server_grants.sql` | sitara, engine-v1 | Grants for `service_role` (found missing in the smoke test) | Yes |
 | `supabase/0007_push.sql` | sitara, daily note branch | Push devices and the `sitara-notify` job | Not yet |
+| `supabase/0008_on_open.sql` | sitara, `claude/engine-on-open` | Write on open: `profiles.last_open_at` and `notes_on`, `engine_events`, `pending_readings`. Independent of 0007; run before deploying the 5 Dec functions | Not yet |
 | `supabase/0003_invite_taps.sql` | **sitara-web**, PR #1 | iPhone invite tap matching | Not yet |
 
 Note the website's `0003_invite_taps.sql` shares a number with the app's `0003_delete_account.sql`
@@ -1335,15 +1364,17 @@ so the one `delete_my_account()` call keeps deleting everything, and turn row-le
 
 | Table | One row per | Holds | Who can read or write |
 | --- | --- | --- | --- |
-| `profiles` | person | first name, birth details (date, time or range or unknown, place with IANA zone), current city, consent time, the computed chart | The person reads and sets their five columns; only the server writes the chart |
+| `profiles` | person | first name, birth details (date, time or range or unknown, place with IANA zone), current city, consent time, the computed chart; since 5 Dec `notes_on` (daily note on) and `last_open_at` (last open, server only) | The person reads and sets their own columns and `notes_on`; only the server writes the chart and `last_open_at` |
 | `readings` | person and date | the reading JSON (reading contract v0), status `template` or `written`, writer record | The person reads; only the server writes |
 | `reading_memory` | person and date | good hour line and rotating lines shown that day, for the 7-day no-repeat rules | Server only |
-| `engine_runs` | nightly batch | batch id, counts, tokens, cost in US dollars | Server only (monitoring) |
+| `engine_runs` | nightly batch | batch id, counts, tokens (including cache), cost in US dollars | Server only (monitoring) |
+| `engine_events` | usage event | open, note tap, Tomorrow tab tap, edit or wait; days since the last open; wait in ms. To tune the batch windows | Server only |
+| `pending_readings` | batch request | the template each batch request was built from, until `collect` checks the answer | Server only |
 | `alerts_sent` | problem and day | so each alert emails at most once a day | Server only |
 
 The prompt sent to the AI writer contains only the day's facts and draft lines: no name, no birth
 details, no account id (since 5 Dec 2026, commit `621ea5b`). Night batches use random request ids; the
-id-to-person map stays in `engine_runs`. The validator also rejects any output containing the person's
+id-to-person map stays in `pending_readings` on the server. The validator also rejects any output containing the person's
 first name, as a guard. People a user adds by hand never reach the server (D62).
 
 ### 11.4 Secrets and where they live

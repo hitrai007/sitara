@@ -143,6 +143,7 @@
     "start": "2026-12-07T06:30:07+05:30",
     "end": "2026-12-07T12:00:00+05:30",
     "feel": "A slow patch",
+    "band": "steady",
     "line": "A stuck stretch from 7:55am to 9:20am. Otherwise, an ordinary start, good for small jobs."
    },
    {
@@ -152,6 +153,7 @@
     "start": "2026-12-07T12:00:00+05:30",
     "end": "2026-12-07T17:00:00+05:30",
     "feel": "Easy",
+    "band": "good",
     "line": "The clearest part of the day from 3:01pm. Things move without forcing."
    },
    {
@@ -161,6 +163,7 @@
     "start": "2026-12-07T17:00:00+05:30",
     "end": "2026-12-07T22:00:00+05:30",
     "feel": "Even",
+    "band": "steady",
     "line": "A plain evening, good for winding down."
    }
   ],
@@ -332,6 +335,7 @@
     "start": "2026-12-07T06:30:07+05:30",
     "end": "2026-12-07T12:00:00+05:30",
     "feel": "A slow patch",
+    "band": "steady",
     "line": "A stuck stretch from 7:55am to 9:20am. Otherwise, an ordinary start, good for small jobs."
    },
    {
@@ -341,6 +345,7 @@
     "start": "2026-12-07T12:00:00+05:30",
     "end": "2026-12-07T17:00:00+05:30",
     "feel": "Easy",
+    "band": "good",
     "line": "The clearest part of the day from 3:01pm. Things move without forcing."
    },
    {
@@ -350,6 +355,7 @@
     "start": "2026-12-07T17:00:00+05:30",
     "end": "2026-12-07T22:00:00+05:30",
     "feel": "Even",
+    "band": "steady",
     "line": "A plain evening, good for winding down."
    }
   ],

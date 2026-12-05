@@ -135,6 +135,11 @@ const PART_LINE: Record<string, Record<Band, string>> = {
 const PART_FEEL_OVERRIDE: Record<string, Partial<Record<Band, string>>> = {
   afternoon: { careful: "Patchy" }, evening: { careful: "Slow and quiet", rough: "Low-key" },
 };
+/** "Still ..." forms for a part that repeats the label before it. */
+const STILL: Record<string, string> = {
+  "Clear and bright": "Still clear and bright", Easy: "Still easy", Even: "Still even",
+  "Slow to get going": "Still slow", "Low and slow": "Still low and slow", Patchy: "Still patchy",
+};
 const PART_META = {
   morning: ["Morning", "until 12pm"], afternoon: ["Afternoon", "12 to 5pm"], evening: ["Evening", "5 to 10pm"],
 } as const;
@@ -338,7 +343,7 @@ export function renderReading(b: DayBrief, firstName: string, prev: any | null, 
         (pb.has_best && bS >= rS ? `Then the clearest part of the day from ${clock(clearFrom!)}.` : "Otherwise, " + lowerFirst(line));
     } else if (pb.has_best) line = `The clearest part of the day from ${clock(clearFrom!)}. ` + line;
     const [name, range] = PART_META[pb.id];
-    return { id: pb.id, name, range, start: pb.start, end: pb.end, feel, line };
+    return { id: pb.id, name, range, start: pb.start, end: pb.end, feel, band: pb.band, line };
   });
   // When morning, afternoon and evening still share one label, say it once (parts_summary) and the
   // app hides the per-part labels, so the lines carry the differences (4 Dec 2026).
@@ -347,6 +352,15 @@ export function renderReading(b: DayBrief, firstName: string, prev: any | null, 
     "Slow to get going": "Slower all day", "Low and slow": "Low and slow all day",
   };
   const partsSummary = parts.length === 3 && new Set(parts.map((p) => p.feel)).size === 1 ? ALL_DAY[parts[0].feel] ?? null : null;
+  // Two neighbouring parts with the same label: the second says "Still ..." (Hitesh, 5 Dec 2026,
+  // after "Clear and bright" twice on his Friday). Honest, because the first part's feel carries on.
+  // Not when all three match: then parts_summary says it once and the labels are hidden anyway.
+  if (!partsSummary) {
+    const orig = parts.map((p) => p.feel);
+    for (let i = 1; i < parts.length; i++) {
+      if (orig[i] === orig[i - 1]) parts[i].feel = STILL[orig[i]] ?? `Still ${lowerFirst(orig[i])}`;
+    }
+  }
   const ten = `${b.date}T22:00:00${b.off}`;
   if (b.night_event) {
     parts.push({
