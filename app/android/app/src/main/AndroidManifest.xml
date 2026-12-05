@@ -26,6 +26,16 @@
                 <action android:name="android.intent.action.MAIN"/>
                 <category android:name="android.intent.category.LAUNCHER"/>
             </intent-filter>
+            <!-- Invite links open the app when it is installed (App Links). Verified against
+                 sitara.today/.well-known/assetlinks.json, which needs the Play signing SHA-256. -->
+            <intent-filter android:autoVerify="true">
+                <action android:name="android.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <category android:name="android.intent.category.BROWSABLE"/>
+                <data android:scheme="https" android:host="sitara.today" android:pathPrefix="/i/"/>
+            </intent-filter>
+            <!-- app_links reads the link; Flutter's own router must not also try to open it. -->
+            <meta-data android:name="flutter_deeplinking_enabled" android:value="false"/>
         </activity>
         <!-- Daily note (4 Dec 2026): the Bindu silhouette and the channel (soft bowl tone) MainActivity creates,
              used when the server's message does not name them. -->

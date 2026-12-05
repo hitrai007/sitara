@@ -6,5 +6,9 @@
 	     "production" automatically when it exports with the distribution profile. -->
 	<key>aps-environment</key>
 	<string>development</string>
+	<key>com.apple.developer.associated-domains</key>
+	<array>
+		<string>applinks:sitara.today</string>
+	</array>
 </dict>
 </plist>

@@ -1,3 +1,6 @@
+import 'dart:async';
+import 'dart:convert';
+import 'dart:io';
 import 'dart:math';
 
 import 'package:flutter/foundation.dart';
@@ -39,11 +42,67 @@ class InviteService {
     return List.generate(12, (_) => chars[r.nextInt(chars.length)]).join();
   }
 
-  /// Play Store link that carries the invite through install (Play Install Referrer).
-  static String playLink(String code, String fromName) {
-    final referrer = Uri.encodeComponent('invite=$code&from=${Uri.encodeComponent(fromName)}');
-    return 'https://play.google.com/store/apps/details?id=today.sitara.app&referrer=$referrer';
+  /// Invite codes as the app makes them and sitara.today accepts them.
+  static final _codeRe = RegExp(r'^[a-z0-9]{8,32}$');
+
+  /// The first word of a name, at most 40 characters: all a share link carries.
+  static String firstName(String name) {
+    final w = name.trim().split(RegExp(r'\s+')).first;
+    return w.length > 40 ? w.substring(0, 40) : w;
   }
+
+  /// The one link every invite shares (decided 3 Dec 2026): sitara.today sends an Android phone to
+  /// Play with the invite in the install referrer, and an iPhone to the App Store after noting the
+  /// tap so the app can claim it on first open. With Sitara installed, the link opens the app.
+  static String shareLink(String code, String fromName) {
+    final f = firstName(fromName);
+    return 'https://sitara.today/i/$code${f.isEmpty ? '' : '?f=${Uri.encodeQueryComponent(f)}'}';
+  }
+
+  /// The raw form kept in `LocalStore.pendingInvite`, the same shape as the Play install referrer,
+  /// so [parse] reads every source the same way.
+  static String raw(String code, String from) =>
+      from.isEmpty ? 'invite=$code' : 'invite=$code&from=${Uri.encodeComponent(firstName(from))}';
+
+  /// A link that opened the app (`https://sitara.today/i/CODE?f=NAME`) as [raw], or null.
+  static String? fromLink(Uri uri) {
+    if (uri.scheme != 'https' || (uri.host != 'sitara.today' && uri.host != 'www.sitara.today')) return null;
+    final seg = uri.pathSegments.where((x) => x.isNotEmpty).toList();
+    if (seg.length != 2 || seg[0] != 'i' || !_codeRe.hasMatch(seg[1])) return null;
+    return raw(seg[1], uri.queryParameters['f'] ?? '');
+  }
+
+  /// The answer from `POST sitara.today/api/claim` as [raw], or null when nothing matched.
+  static String? fromClaim(Object? json) {
+    if (json is! Map) return null;
+    final code = json['code'];
+    if (code is! String || !_codeRe.hasMatch(code)) return null;
+    final from = json['from'];
+    return raw(code, from is String ? from : '');
+  }
+
+  /// iPhone only, first open: asks sitara.today whether an invite link was tapped on this network
+  /// in the last hour by a phone with this screen size and time zone (the App Store drops the link,
+  /// so this is how the code survives install). One try, 3 seconds, silent on any error.
+  static Future<String?> claim({required int sw, required int sh, required String tz}) async {
+    final client = HttpClient()..connectionTimeout = const Duration(seconds: 3);
+    try {
+      final req = await client.postUrl(Uri.parse('https://sitara.today/api/claim')).timeout(const Duration(seconds: 3));
+      req.headers.contentType = ContentType.json;
+      req.write(jsonEncode({'platform': 'ios', 'sw': sw, 'sh': sh, 'tz': tz}));
+      final res = await req.close().timeout(const Duration(seconds: 3));
+      if (res.statusCode != 200) return null;
+      final body = await res.transform(utf8.decoder).join().timeout(const Duration(seconds: 3));
+      return fromClaim(jsonDecode(body));
+    } catch (_) {
+      return null;
+    } finally {
+      client.close(force: true);
+    }
+  }
+
+  /// Bumped when an invite link opens the app while it runs, so the home screen can ask at once.
+  static final linkArrived = ValueNotifier<int>(0);
 
   /// Parses `invite=CODE&from=NAME` (the referrer), or any text containing a Sitara invite link.
   static ({String code, String from})? parse(String text) {
@@ -52,7 +111,17 @@ class InviteService {
     final code = RegExp(r'invite=([a-z0-9]{8,})').firstMatch(t)?.group(1);
     if (code == null) return null;
     final from = RegExp(r'from=([^&\s]+)').firstMatch(t)?.group(1);
-    return (code: code, from: from == null ? 'A friend' : Uri.decodeComponent(from));
+    return (code: code, from: from == null ? 'A friend' : _decode(from));
+  }
+
+  /// decodeFull has usually decoded the name already, and Dart refuses to decode text that holds
+  /// non-ASCII letters (José), so decode only what is still encoded.
+  static String _decode(String s) {
+    try {
+      return Uri.decodeComponent(s);
+    } catch (_) {
+      return s;
+    }
   }
 
   /// Called when you tap "Ask <name>": stores your name and birth details under the code.
