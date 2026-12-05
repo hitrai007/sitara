@@ -1,0 +1,293 @@
+{
+ "contract": "reading/v0",
+ "generator": "sitara-engine rules v1 + template writer",
+ "user_id": "u_asha",
+ "first_name": "Asha",
+ "date": "2026-12-05",
+ "confidence": "high",
+ "tone": "steady",
+ "start_flag": "maintain",
+ "headline_area": "love",
+ "hard": false,
+ "notification": "A steady day. 8:22am is a good hour for doing something active with someone.",
+ "lines_used": [
+  "It's a good hour for {use}.",
+  "A regular morning, good for getting small things out of the way.",
+  "An unremarkable afternoon, easy to get through.",
+  "A quiet evening, with nothing pressing.",
+  "You're in the best part of today, until {t}.",
+  "An even evening."
+ ],
+ "home": {
+  "headline": "A steady day, with its best hour at 8:22am.",
+  "summary": "It's a good hour for doing something active with someone.",
+  "chapters": [
+   {
+    "label": "Until 8:22am",
+    "text": "Ordinary pace, good for small things."
+   },
+   {
+    "label": "8:22 to 9:19am",
+    "text": "Your good hour, if something needs it."
+   },
+   {
+    "label": "After that",
+    "text": "A light pace suits it."
+   }
+  ],
+  "areas": [],
+  "window_lines": {
+   "best": {
+    "start": "2026-12-05T08:22:43+05:30",
+    "end": "2026-12-05T09:19:33+05:30",
+    "text": "Good for doing something active with someone."
+   },
+   "avoid": {
+    "start": "2026-12-05T09:19:33+05:30",
+    "end": "2026-12-05T10:44:49+05:30",
+    "text": "Better to hold fresh starts and big decisions until after."
+   }
+  },
+  "segments": [
+   {
+    "start": "2026-12-05T06:00:00+05:30",
+    "end": "2026-12-05T11:49:05+05:30",
+    "band": "steady"
+   },
+   {
+    "start": "2026-12-05T11:49:05+05:30",
+    "end": "2026-12-05T23:00:00+05:30",
+    "band": "steady"
+   }
+  ],
+  "why": [
+   {
+    "reason_id": "moon",
+    "title": "Your Moon sign is Aquarius",
+    "text": "You were born with the Moon in Aquarius. Today the Moon is in a spot where you look for meaning, advice and a bigger picture."
+   },
+   {
+    "reason_id": "hour",
+    "title": "Why 8:22am",
+    "text": "8:22 to 9:19am is the hour that works best with your chart today, and it stays clear of the day's slower windows."
+   }
+  ],
+  "remedies": [
+   {
+    "planet": "Moon",
+    "kind": "colour",
+    "title": "Wear something white or silver",
+    "text": "A white shirt, a silver ring, even a pale scarf. Something soft and light, like moonlight.",
+    "why": "White is the Moon's colour, a quiet reminder to stay cool and kind."
+   },
+   {
+    "planet": "Mars",
+    "kind": "mantra",
+    "title": "Om Angarakaya Namah",
+    "text": "Say it 9 times before a demanding task, steady and unhurried.",
+    "why": "Mars' mantra channels courage without the sharp edges."
+   }
+  ],
+  "remedy_callback": null,
+  "remedy_heading": "To make the most of it",
+  "remedy_intro": "The sky is on your side today. A small ritual helps you keep it that way.",
+  "during": "You're in your good hour now, until 9:19am.",
+  "later": {
+   "headline": "Your good hour was at 8:22am. The rest of the day runs steady.",
+   "summary": "Tomorrow's good hour opens at 5:51pm."
+  },
+  "theme": "Today leans towards the people around you. Conversations go further than tasks.",
+  "headlines": {
+   "before": "A steady day, with its best hour at 8:22am.",
+   "during": "You're in the best part of today, until 9:19am.",
+   "after": "An even evening.",
+   "after_day": "An even afternoon ahead."
+  },
+  "unders": {
+   "before": "Today leans towards the people around you. Conversations go further than tasks.",
+   "during": "Today leans towards the people around you. Conversations go further than tasks.",
+   "after": "The day still leans towards the people around you.",
+   "after_day": "Today leans towards the people around you. Conversations go further than tasks."
+  },
+  "tomorrow": {
+   "label": "Tomorrow's hour",
+   "start": "2026-12-06T17:51:25+05:30",
+   "end": "2026-12-06T18:54:39+05:30",
+   "text": "Good for a generous gesture."
+  },
+  "parts": [
+   {
+    "id": "morning",
+    "name": "Morning",
+    "range": "until 12pm",
+    "start": "2026-12-05T06:29:02+05:30",
+    "end": "2026-12-05T12:00:00+05:30",
+    "feel": "Clear, then patchy",
+    "line": "A stuck stretch from 9:19am to 10:44am. Otherwise, a regular morning, good for getting small things out of the way."
+   },
+   {
+    "id": "afternoon",
+    "name": "Afternoon",
+    "range": "12 to 5pm",
+    "start": "2026-12-05T12:00:00+05:30",
+    "end": "2026-12-05T17:00:00+05:30",
+    "feel": "Even",
+    "line": "An unremarkable afternoon, easy to get through."
+   },
+   {
+    "id": "evening",
+    "name": "Evening",
+    "range": "5 to 10pm",
+    "start": "2026-12-05T17:00:00+05:30",
+    "end": "2026-12-05T22:00:00+05:30",
+    "feel": "Even",
+    "line": "A quiet evening, with nothing pressing."
+   }
+  ],
+  "parts_summary": null,
+  "areas_now": [],
+  "areas_evening": [],
+  "why_tagged": [
+   {
+    "tag": "The day",
+    "text": "Today's Moon sits in the part of your chart about partners, deals and agreements."
+   },
+   {
+    "tag": "Good hour",
+    "text": "From 8:22am the hour is ruled by Mars, a friendly planet for your Moon sign. It lasts until 9:19am."
+   },
+   {
+    "tag": "Leave empty",
+    "text": "9:19am to 10:44am is Rahu kaal in Bengaluru today, a daily stretch kept free of new starts."
+   }
+  ]
+ },
+ "home_third": {
+  "headline": "A steady day, with its best hour at 8:22am.",
+  "summary": "It's a good hour for doing something active with someone.",
+  "chapters": [
+   {
+    "label": "Until 8:22am",
+    "text": "Ordinary pace, good for small things."
+   },
+   {
+    "label": "8:22 to 9:19am",
+    "text": "{name}'s good hour, if something needs it."
+   },
+   {
+    "label": "After that",
+    "text": "A light pace suits it."
+   }
+  ],
+  "areas": [],
+  "window_lines": {
+   "best": {
+    "start": "2026-12-05T08:22:43+05:30",
+    "end": "2026-12-05T09:19:33+05:30",
+    "text": "Good for doing something active with someone."
+   },
+   "avoid": {
+    "start": "2026-12-05T09:19:33+05:30",
+    "end": "2026-12-05T10:44:49+05:30",
+    "text": "Better to hold fresh starts and big decisions until after."
+   }
+  },
+  "segments": [
+   {
+    "start": "2026-12-05T06:00:00+05:30",
+    "end": "2026-12-05T11:49:05+05:30",
+    "band": "steady"
+   },
+   {
+    "start": "2026-12-05T11:49:05+05:30",
+    "end": "2026-12-05T23:00:00+05:30",
+    "band": "steady"
+   }
+  ],
+  "why": [
+   {
+    "reason_id": "moon",
+    "title": "{name}'s Moon sign is Aquarius",
+    "text": "{name} was born with the Moon in Aquarius. Today the Moon is in a spot where you look for meaning, advice and a bigger picture."
+   },
+   {
+    "reason_id": "hour",
+    "title": "Why 8:22am",
+    "text": "8:22 to 9:19am is the hour that works best with {name}'s chart today, and it stays clear of the day's slower windows."
+   }
+  ],
+  "remedy_callback": null,
+  "remedy_heading": "To make the most of it",
+  "remedy_intro": "The sky is on their side today. A small ritual helps you keep it that way.",
+  "during": "{name} is in their good hour now, until 9:19am.",
+  "later": {
+   "headline": "{name}'s good hour was at 8:22am. The rest of the day runs steady.",
+   "summary": "Tomorrow's good hour opens at 5:51pm."
+  },
+  "theme": "Today leans towards the people around them. Conversations go further than tasks.",
+  "headlines": {
+   "before": "A steady day, with its best hour at 8:22am.",
+   "during": "{name} is in the best part of today, until 9:19am.",
+   "after": "An even evening.",
+   "after_day": "An even afternoon ahead."
+  },
+  "unders": {
+   "before": "Today leans towards the people around them. Conversations go further than tasks.",
+   "during": "Today leans towards the people around them. Conversations go further than tasks.",
+   "after": "The day still leans towards the people around them.",
+   "after_day": "Today leans towards the people around them. Conversations go further than tasks."
+  },
+  "tomorrow": {
+   "label": "Tomorrow's hour",
+   "start": "2026-12-06T17:51:25+05:30",
+   "end": "2026-12-06T18:54:39+05:30",
+   "text": "Good for a generous gesture."
+  },
+  "parts": [
+   {
+    "id": "morning",
+    "name": "Morning",
+    "range": "until 12pm",
+    "start": "2026-12-05T06:29:02+05:30",
+    "end": "2026-12-05T12:00:00+05:30",
+    "feel": "Clear, then patchy",
+    "line": "A stuck stretch from 9:19am to 10:44am. Otherwise, a regular morning, good for getting small things out of the way."
+   },
+   {
+    "id": "afternoon",
+    "name": "Afternoon",
+    "range": "12 to 5pm",
+    "start": "2026-12-05T12:00:00+05:30",
+    "end": "2026-12-05T17:00:00+05:30",
+    "feel": "Even",
+    "line": "An unremarkable afternoon, easy to get through."
+   },
+   {
+    "id": "evening",
+    "name": "Evening",
+    "range": "5 to 10pm",
+    "start": "2026-12-05T17:00:00+05:30",
+    "end": "2026-12-05T22:00:00+05:30",
+    "feel": "Even",
+    "line": "A quiet evening, with nothing pressing."
+   }
+  ],
+  "parts_summary": null,
+  "areas_now": [],
+  "areas_evening": [],
+  "why_tagged": [
+   {
+    "tag": "The day",
+    "text": "Today's Moon sits in the part of their chart about partners, deals and agreements."
+   },
+   {
+    "tag": "Good hour",
+    "text": "From 8:22am the hour is ruled by Mars, a friendly planet for their Moon sign. It lasts until 9:19am."
+   },
+   {
+    "tag": "Leave empty",
+    "text": "9:19am to 10:44am is Rahu kaal in Bengaluru today, a daily stretch kept free of new starts."
+   }
+  ]
+ }
+}

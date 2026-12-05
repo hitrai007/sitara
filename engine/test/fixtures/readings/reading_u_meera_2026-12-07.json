@@ -1,0 +1,400 @@
+{
+ "contract": "reading/v0",
+ "generator": "sitara-engine rules v1 + template writer",
+ "user_id": "u_meera",
+ "first_name": "Meera",
+ "date": "2026-12-07",
+ "confidence": "high",
+ "tone": "good",
+ "start_flag": "maintain",
+ "headline_area": "mind",
+ "hard": false,
+ "notification": "A good day. 5:23pm is a good hour for work that needs a good eye.",
+ "lines_used": [
+  "That hour suits {use}.",
+  "A lively day, good for a workout or a long walk.",
+  "Work moves well today. A good day for the follow-up.",
+  "An ordinary start, good for small jobs.",
+  "You're in the best part of today, until {t}.",
+  "The evening keeps its pace.",
+  "More energy than usual, which suits something active.",
+  "A productive day, good for moving something already started forward."
+ ],
+ "home": {
+  "headline": "A good day, with your best hour at 5:23pm.",
+  "summary": "That hour suits work that needs a good eye.",
+  "chapters": [
+   {
+    "label": "Until 5:23pm",
+    "text": "Ordinary pace, good for small things."
+   },
+   {
+    "label": "5:23 to 6:31pm",
+    "text": "Your good hour, if something needs it."
+   },
+   {
+    "label": "After that",
+    "text": "Good for carrying on with what you started."
+   }
+  ],
+  "areas": [
+   {
+    "area": "feel",
+    "band": "good",
+    "lean": true,
+    "text": "A lively day, good for a workout or a long walk."
+   },
+   {
+    "area": "work",
+    "band": "good",
+    "lean": true,
+    "text": "Work moves well today. A good day for the follow-up."
+   },
+   {
+    "area": "money",
+    "band": "good",
+    "lean": true,
+    "text": "Money should be the easier subject today."
+   }
+  ],
+  "window_lines": {
+   "best": {
+    "start": "2026-12-07T17:23:05+05:30",
+    "end": "2026-12-07T18:31:22+05:30",
+    "text": "Good for work that needs a good eye."
+   },
+   "avoid": {
+    "start": "2026-12-07T08:19:27+05:30",
+    "end": "2026-12-07T09:37:07+05:30",
+    "text": "Better to hold fresh starts and big decisions until after."
+   }
+  },
+  "segments": [
+   {
+    "start": "2026-12-07T06:00:00+05:30",
+    "end": "2026-12-07T09:14:04+05:30",
+    "band": "steady"
+   },
+   {
+    "start": "2026-12-07T09:14:04+05:30",
+    "end": "2026-12-07T15:48:19+05:30",
+    "band": "steady"
+   },
+   {
+    "start": "2026-12-07T15:48:19+05:30",
+    "end": "2026-12-07T23:00:00+05:30",
+    "band": "strong"
+   }
+  ],
+  "why": [
+   {
+    "reason_id": "moon",
+    "title": "Your Moon sign is Aquarius",
+    "text": "You were born with the Moon in Aquarius. Today the Moon is in a spot where you look for meaning, advice and a bigger picture."
+   },
+   {
+    "reason_id": "hour",
+    "title": "Why 5:23pm",
+    "text": "5:23 to 6:31pm is the hour that works best with your chart today, and it stays clear of the day's slower windows."
+   }
+  ],
+  "remedies": [
+   {
+    "planet": "Jupiter",
+    "kind": "habit",
+    "title": "Thank a teacher",
+    "text": "Send a short note to someone who once taught you something. One line is plenty.",
+    "why": "Jupiter is the teacher. Honouring one invites good advice back to you."
+   }
+  ],
+  "remedy_callback": null,
+  "remedy_heading": "To make the most of it",
+  "remedy_intro": "The sky is on your side today. A small ritual helps you keep it that way.",
+  "during": "You're in your good hour now, until 6:31pm.",
+  "later": {
+   "headline": "Your good hour was at 5:23pm. The rest of the day keeps its pace.",
+   "summary": "Tomorrow brings a new hour."
+  },
+  "theme": "Today leans towards work and getting things done. Steady effort counts more than talk.",
+  "headlines": {
+   "before": "A good day, with your best hour at 5:23pm.",
+   "during": "You're in the best part of today, until 6:31pm.",
+   "after": "The evening keeps its pace.",
+   "after_day": "An even afternoon ahead."
+  },
+  "unders": {
+   "before": "Today leans towards work and getting things done. Steady effort counts more than talk.",
+   "during": "Today leans towards work and getting things done. Steady effort counts more than talk.",
+   "after": "The day still leans towards work and getting things done, and tonight is the best of it.",
+   "after_day": "Today leans towards work and getting things done. Steady effort counts more than talk."
+  },
+  "tomorrow": null,
+  "parts": [
+   {
+    "id": "morning",
+    "name": "Morning",
+    "range": "until 12pm",
+    "start": "2026-12-07T07:01:47+05:30",
+    "end": "2026-12-07T12:00:00+05:30",
+    "feel": "A slow patch",
+    "line": "A stuck stretch from 8:19am to 9:37am. Otherwise, an ordinary start, good for small jobs."
+   },
+   {
+    "id": "afternoon",
+    "name": "Afternoon",
+    "range": "12 to 5pm",
+    "start": "2026-12-07T12:00:00+05:30",
+    "end": "2026-12-07T17:00:00+05:30",
+    "feel": "Easy",
+    "line": "Things move without forcing."
+   },
+   {
+    "id": "evening",
+    "name": "Evening",
+    "range": "5 to 10pm",
+    "start": "2026-12-07T17:00:00+05:30",
+    "end": "2026-12-07T22:00:00+05:30",
+    "feel": "Clear and bright",
+    "line": "The clearest part of the day from 5:23pm. Good for plans and people, if any are on."
+   }
+  ],
+  "parts_summary": null,
+  "areas_now": [
+   {
+    "area": "feel",
+    "name": "How you feel",
+    "word": "bright",
+    "text": "More energy than usual, which suits something active.",
+    "lean": true
+   },
+   {
+    "area": "work",
+    "name": "Work",
+    "word": "moving",
+    "text": "A productive day, good for moving something already started forward.",
+    "lean": true
+   },
+   {
+    "area": "money",
+    "name": "Money",
+    "word": "steady",
+    "text": "A calm day for everyday money things, like bills and lists.",
+    "lean": true
+   }
+  ],
+  "areas_evening": [
+   {
+    "area": "feel",
+    "name": "How you feel",
+    "word": "bright",
+    "text": "Still plenty in the tank this evening.",
+    "lean": true
+   },
+   {
+    "area": "money",
+    "name": "Money",
+    "word": "steady",
+    "text": "A calm evening to look over plans.",
+    "lean": true
+   }
+  ],
+  "why_tagged": [
+   {
+    "tag": "The day",
+    "text": "Today's Moon sits in the part of your chart about chores, competition and health routines."
+   },
+   {
+    "tag": "Good hour",
+    "text": "From 5:23pm the hour is ruled by Venus, a friendly planet for your Moon sign. It lasts until 6:31pm."
+   },
+   {
+    "tag": "Leave empty",
+    "text": "8:19am to 9:37am is Rahu kaal in Delhi today, a daily stretch kept free of new starts."
+   }
+  ]
+ },
+ "home_third": {
+  "headline": "A good day, with {name}'s best hour at 5:23pm.",
+  "summary": "That hour suits work that needs a good eye.",
+  "chapters": [
+   {
+    "label": "Until 5:23pm",
+    "text": "Ordinary pace, good for small things."
+   },
+   {
+    "label": "5:23 to 6:31pm",
+    "text": "{name}'s good hour, if something needs it."
+   },
+   {
+    "label": "After that",
+    "text": "Good for carrying on with what they started."
+   }
+  ],
+  "areas": [
+   {
+    "area": "feel",
+    "band": "good",
+    "lean": true,
+    "text": "A lively day, good for a workout or a long walk."
+   },
+   {
+    "area": "work",
+    "band": "good",
+    "lean": true,
+    "text": "Work moves well today. A good day for the follow-up."
+   },
+   {
+    "area": "money",
+    "band": "good",
+    "lean": true,
+    "text": "Money should be the easier subject today."
+   }
+  ],
+  "window_lines": {
+   "best": {
+    "start": "2026-12-07T17:23:05+05:30",
+    "end": "2026-12-07T18:31:22+05:30",
+    "text": "Good for work that needs a good eye."
+   },
+   "avoid": {
+    "start": "2026-12-07T08:19:27+05:30",
+    "end": "2026-12-07T09:37:07+05:30",
+    "text": "Better to hold fresh starts and big decisions until after."
+   }
+  },
+  "segments": [
+   {
+    "start": "2026-12-07T06:00:00+05:30",
+    "end": "2026-12-07T09:14:04+05:30",
+    "band": "steady"
+   },
+   {
+    "start": "2026-12-07T09:14:04+05:30",
+    "end": "2026-12-07T15:48:19+05:30",
+    "band": "steady"
+   },
+   {
+    "start": "2026-12-07T15:48:19+05:30",
+    "end": "2026-12-07T23:00:00+05:30",
+    "band": "strong"
+   }
+  ],
+  "why": [
+   {
+    "reason_id": "moon",
+    "title": "{name}'s Moon sign is Aquarius",
+    "text": "{name} was born with the Moon in Aquarius. Today the Moon is in a spot where you look for meaning, advice and a bigger picture."
+   },
+   {
+    "reason_id": "hour",
+    "title": "Why 5:23pm",
+    "text": "5:23 to 6:31pm is the hour that works best with {name}'s chart today, and it stays clear of the day's slower windows."
+   }
+  ],
+  "remedy_callback": null,
+  "remedy_heading": "To make the most of it",
+  "remedy_intro": "The sky is on their side today. A small ritual helps you keep it that way.",
+  "during": "{name} is in their good hour now, until 6:31pm.",
+  "later": {
+   "headline": "{name}'s good hour was at 5:23pm. The rest of the day keeps its pace.",
+   "summary": "Tomorrow brings a new hour."
+  },
+  "theme": "Today leans towards work and getting things done. Steady effort counts more than talk.",
+  "headlines": {
+   "before": "A good day, with {name}'s best hour at 5:23pm.",
+   "during": "{name} is in the best part of today, until 6:31pm.",
+   "after": "The evening keeps its pace.",
+   "after_day": "An even afternoon ahead."
+  },
+  "unders": {
+   "before": "Today leans towards work and getting things done. Steady effort counts more than talk.",
+   "during": "Today leans towards work and getting things done. Steady effort counts more than talk.",
+   "after": "The day still leans towards work and getting things done, and tonight is the best of it.",
+   "after_day": "Today leans towards work and getting things done. Steady effort counts more than talk."
+  },
+  "tomorrow": null,
+  "parts": [
+   {
+    "id": "morning",
+    "name": "Morning",
+    "range": "until 12pm",
+    "start": "2026-12-07T07:01:47+05:30",
+    "end": "2026-12-07T12:00:00+05:30",
+    "feel": "A slow patch",
+    "line": "A stuck stretch from 8:19am to 9:37am. Otherwise, an ordinary start, good for small jobs."
+   },
+   {
+    "id": "afternoon",
+    "name": "Afternoon",
+    "range": "12 to 5pm",
+    "start": "2026-12-07T12:00:00+05:30",
+    "end": "2026-12-07T17:00:00+05:30",
+    "feel": "Easy",
+    "line": "Things move without forcing."
+   },
+   {
+    "id": "evening",
+    "name": "Evening",
+    "range": "5 to 10pm",
+    "start": "2026-12-07T17:00:00+05:30",
+    "end": "2026-12-07T22:00:00+05:30",
+    "feel": "Clear and bright",
+    "line": "The clearest part of the day from 5:23pm. Good for plans and people, if any are on."
+   }
+  ],
+  "parts_summary": null,
+  "areas_now": [
+   {
+    "area": "feel",
+    "name": "How you feel",
+    "word": "bright",
+    "text": "More energy than usual, which suits something active.",
+    "lean": true
+   },
+   {
+    "area": "work",
+    "name": "Work",
+    "word": "moving",
+    "text": "A productive day, good for moving something already started forward.",
+    "lean": true
+   },
+   {
+    "area": "money",
+    "name": "Money",
+    "word": "steady",
+    "text": "A calm day for everyday money things, like bills and lists.",
+    "lean": true
+   }
+  ],
+  "areas_evening": [
+   {
+    "area": "feel",
+    "name": "How you feel",
+    "word": "bright",
+    "text": "Still plenty in the tank this evening.",
+    "lean": true
+   },
+   {
+    "area": "money",
+    "name": "Money",
+    "word": "steady",
+    "text": "A calm evening to look over plans.",
+    "lean": true
+   }
+  ],
+  "why_tagged": [
+   {
+    "tag": "The day",
+    "text": "Today's Moon sits in the part of their chart about chores, competition and health routines."
+   },
+   {
+    "tag": "Good hour",
+    "text": "From 5:23pm the hour is ruled by Venus, a friendly planet for their Moon sign. It lasts until 6:31pm."
+   },
+   {
+    "tag": "Leave empty",
+    "text": "8:19am to 9:37am is Rahu kaal in Delhi today, a daily stretch kept free of new starts."
+   }
+  ]
+ }
+}

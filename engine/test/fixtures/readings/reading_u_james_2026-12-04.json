@@ -1,0 +1,414 @@
+{
+ "contract": "reading/v0",
+ "generator": "sitara-engine rules v1 + template writer",
+ "user_id": "u_james",
+ "first_name": "James",
+ "date": "2026-12-04",
+ "confidence": "high",
+ "tone": "careful",
+ "start_flag": "maintain",
+ "headline_area": "mind",
+ "hard": true,
+ "notification": "A heavy morning. It should feel easier from 6:31pm.",
+ "lines_used": [
+  "and that's the day, not you",
+  "Money matters can keep for now.",
+  "The clearest part of your day is now, until {t}.",
+  "An ordinary evening.",
+  "A lower-energy day, better for steady than fast.",
+  "Not a day for new starts at work. Wrapping up suits it.",
+  "Anything you don't need can wait a day."
+ ],
+ "home": {
+  "headline": "A heavy morning, and that's the day, not you. It should feel lighter from 6:31pm.",
+  "summary": "From 6:31pm, the day should ask less of you. Tomorrow starts lighter.",
+  "chapters": [
+   {
+    "label": "Until 6:31pm",
+    "text": "A slower stretch, better for finishing than starting."
+   },
+   {
+    "label": "6:31 to 7:51pm",
+    "text": "Your good hour, if something needs it."
+   },
+   {
+    "label": "After that",
+    "text": "A light pace suits it. Tomorrow starts lighter."
+   }
+  ],
+  "areas": [
+   {
+    "area": "feel",
+    "band": "careful",
+    "lean": false,
+    "text": "Energy is lower. Plan fewer things today."
+   },
+   {
+    "area": "work",
+    "band": "steady",
+    "lean": false,
+    "text": "Better for finishing what you started. New things sit better after 6:31pm."
+   },
+   {
+    "area": "money",
+    "band": "steady",
+    "lean": false,
+    "text": "Money matters can keep for now."
+   }
+  ],
+  "window_lines": {
+   "best": {
+    "start": "2026-12-04T18:31:24+00:00",
+    "end": "2026-12-04T19:51:21+00:00",
+    "text": "Your good hour today."
+   },
+   "avoid": {
+    "start": "2026-12-04T10:50:17+00:00",
+    "end": "2026-12-04T11:50:32+00:00",
+    "text": "Better to hold fresh starts and big decisions until after."
+   }
+  },
+  "segments": [
+   {
+    "start": "2026-12-04T06:00:00+00:00",
+    "end": "2026-12-04T17:32:57+00:00",
+    "band": "careful"
+   },
+   {
+    "start": "2026-12-04T17:32:57+00:00",
+    "end": "2026-12-04T23:00:00+00:00",
+    "band": "steady"
+   }
+  ],
+  "why": [
+   {
+    "reason_id": "moon",
+    "title": "Your Moon sign is Taurus",
+    "text": "You were born with the Moon in Taurus. Today the Moon is in a spot where your heart leads, which is lovely for play and less good for big bets."
+   },
+   {
+    "reason_id": "hour",
+    "title": "Why 6:31pm",
+    "text": "6:31 to 7:51pm is the hour that works best with your chart today, and it stays clear of the day's slower windows."
+   }
+  ],
+  "remedies": [
+   {
+    "planet": "Moon",
+    "kind": "mantra",
+    "title": "Om Som Somaya Namah",
+    "text": "Say it softly 11 times, morning or night. Let your breath slow down with the words.",
+    "why": "This is the Moon's own mantra, a gentle way to steady the heart."
+   },
+   {
+    "planet": "Mars",
+    "kind": "habit",
+    "title": "Move before noon",
+    "text": "A brisk walk, a few stairs, a short run. Let your body burn off the extra heat early.",
+    "why": "Mars is energy. Used early, it turns into drive instead of irritation."
+   }
+  ],
+  "remedy_callback": null,
+  "remedy_heading": "To make the heavy part lighter",
+  "remedy_intro": "Today's slower pace comes from where the Moon is, not from you. These small things help soften it.",
+  "during": "You're in your good hour now, until 7:51pm.",
+  "later": {
+   "headline": "Your good hour was at 6:31pm. The rest of the day runs steady.",
+   "summary": "Tomorrow starts lighter, and its good hour opens at 5:11pm."
+  },
+  "theme": "Today leans towards work and getting things done. Steady effort counts more than talk.",
+  "headlines": {
+   "before": "A heavy morning, and that's the day, not you. It should feel lighter from 6:31pm.",
+   "during": "The clearest part of your day is now, until 7:51pm.",
+   "after": "An ordinary evening.",
+   "after_day": "A slower afternoon, better kept light."
+  },
+  "unders": {
+   "before": "Today leans towards work and getting things done. Steady effort counts more than talk.",
+   "during": "Today leans towards work and getting things done. Steady effort counts more than talk.",
+   "after": "The day still leans towards work and getting things done.",
+   "after_day": "Today leans towards work and getting things done. Steady effort counts more than talk."
+  },
+  "tomorrow": {
+   "label": "Tomorrow's hour",
+   "start": "2026-12-05T17:11:09+00:00",
+   "end": "2026-12-05T18:31:14+00:00",
+   "text": "Good for family and the people closest to you."
+  },
+  "parts": [
+   {
+    "id": "morning",
+    "name": "Morning",
+    "range": "until 12pm",
+    "start": "2026-12-04T07:49:33+00:00",
+    "end": "2026-12-04T12:00:00+00:00",
+    "feel": "Slow to get going",
+    "line": "A stuck stretch from 10:50am to 11:50am. Otherwise, better for what's already on your list. It picks up later."
+   },
+   {
+    "id": "afternoon",
+    "name": "Afternoon",
+    "range": "12 to 5pm",
+    "start": "2026-12-04T12:00:00+00:00",
+    "end": "2026-12-04T17:00:00+00:00",
+    "feel": "Patchy",
+    "line": "Things may take longer than you want."
+   },
+   {
+    "id": "evening",
+    "name": "Evening",
+    "range": "5 to 10pm",
+    "start": "2026-12-04T17:00:00+00:00",
+    "end": "2026-12-04T22:00:00+00:00",
+    "feel": "Easy",
+    "line": "The clearest part of the day from 6:31pm. Good for unhurried time with people."
+   }
+  ],
+  "parts_summary": null,
+  "areas_now": [
+   {
+    "area": "feel",
+    "name": "How you feel",
+    "word": "low",
+    "text": "A lower-energy day, better for steady than fast.",
+    "lean": false
+   },
+   {
+    "area": "work",
+    "name": "Work",
+    "word": "slow start",
+    "text": "Not a day for new starts at work. Wrapping up suits it.",
+    "lean": false
+   },
+   {
+    "area": "money",
+    "name": "Money",
+    "word": "hold back",
+    "text": "Anything you don't need can wait a day.",
+    "lean": false
+   }
+  ],
+  "areas_evening": [
+   {
+    "area": "feel",
+    "name": "How you feel",
+    "word": "low",
+    "text": "Wind down a little earlier than usual.",
+    "lean": false
+   },
+   {
+    "area": "money",
+    "name": "Money",
+    "word": "hold back",
+    "text": "Leave spending decisions for tomorrow.",
+    "lean": false
+   }
+  ],
+  "why_tagged": [
+   {
+    "tag": "The day",
+    "text": "Today's Moon sits in the part of your chart about messages, outreach and short trips."
+   },
+   {
+    "tag": "Morning",
+    "text": "Until later in the day the Moon is at a weak angle to your birth Moon, which slows the start."
+   },
+   {
+    "tag": "Good hour",
+    "text": "From 6:31pm the hour is ruled by Venus, a friendly planet for your Moon sign. It lasts until 7:51pm."
+   },
+   {
+    "tag": "Leave empty",
+    "text": "10:50am to 11:50am is Rahu kaal in London today, a daily stretch kept free of new starts."
+   }
+  ]
+ },
+ "home_third": {
+  "headline": "A heavy morning, and that's the day, not {name}. It should feel lighter from 6:31pm.",
+  "summary": "From 6:31pm, the day should ask less of {name}. Tomorrow starts lighter.",
+  "chapters": [
+   {
+    "label": "Until 6:31pm",
+    "text": "A slower stretch, better for finishing than starting."
+   },
+   {
+    "label": "6:31 to 7:51pm",
+    "text": "{name}'s good hour, if something needs it."
+   },
+   {
+    "label": "After that",
+    "text": "A light pace suits it. Tomorrow starts lighter."
+   }
+  ],
+  "areas": [
+   {
+    "area": "feel",
+    "band": "careful",
+    "lean": false,
+    "text": "Energy is lower. Plan fewer things today."
+   },
+   {
+    "area": "work",
+    "band": "steady",
+    "lean": false,
+    "text": "Better for finishing what they started. New things sit better after 6:31pm."
+   },
+   {
+    "area": "money",
+    "band": "steady",
+    "lean": false,
+    "text": "Money matters can keep for now."
+   }
+  ],
+  "window_lines": {
+   "best": {
+    "start": "2026-12-04T18:31:24+00:00",
+    "end": "2026-12-04T19:51:21+00:00",
+    "text": "{name}'s good hour today."
+   },
+   "avoid": {
+    "start": "2026-12-04T10:50:17+00:00",
+    "end": "2026-12-04T11:50:32+00:00",
+    "text": "Better to hold fresh starts and big decisions until after."
+   }
+  },
+  "segments": [
+   {
+    "start": "2026-12-04T06:00:00+00:00",
+    "end": "2026-12-04T17:32:57+00:00",
+    "band": "careful"
+   },
+   {
+    "start": "2026-12-04T17:32:57+00:00",
+    "end": "2026-12-04T23:00:00+00:00",
+    "band": "steady"
+   }
+  ],
+  "why": [
+   {
+    "reason_id": "moon",
+    "title": "{name}'s Moon sign is Taurus",
+    "text": "{name} was born with the Moon in Taurus. Today the Moon is in a spot where their heart leads, which is lovely for play and less good for big bets."
+   },
+   {
+    "reason_id": "hour",
+    "title": "Why 6:31pm",
+    "text": "6:31 to 7:51pm is the hour that works best with {name}'s chart today, and it stays clear of the day's slower windows."
+   }
+  ],
+  "remedy_callback": null,
+  "remedy_heading": "To make the heavy part lighter",
+  "remedy_intro": "Today's slower pace comes from where the Moon is, not from {name}. These small things help soften it.",
+  "during": "{name} is in their good hour now, until 7:51pm.",
+  "later": {
+   "headline": "{name}'s good hour was at 6:31pm. The rest of the day runs steady.",
+   "summary": "Tomorrow starts lighter, and its good hour opens at 5:11pm."
+  },
+  "theme": "Today leans towards work and getting things done. Steady effort counts more than talk.",
+  "headlines": {
+   "before": "A heavy morning, and that's the day, not {name}. It should feel lighter from 6:31pm.",
+   "during": "The clearest part of {name}'s day is now, until 7:51pm.",
+   "after": "An ordinary evening.",
+   "after_day": "A slower afternoon, better kept light."
+  },
+  "unders": {
+   "before": "Today leans towards work and getting things done. Steady effort counts more than talk.",
+   "during": "Today leans towards work and getting things done. Steady effort counts more than talk.",
+   "after": "The day still leans towards work and getting things done.",
+   "after_day": "Today leans towards work and getting things done. Steady effort counts more than talk."
+  },
+  "tomorrow": {
+   "label": "Tomorrow's hour",
+   "start": "2026-12-05T17:11:09+00:00",
+   "end": "2026-12-05T18:31:14+00:00",
+   "text": "Good for family and the people closest to you."
+  },
+  "parts": [
+   {
+    "id": "morning",
+    "name": "Morning",
+    "range": "until 12pm",
+    "start": "2026-12-04T07:49:33+00:00",
+    "end": "2026-12-04T12:00:00+00:00",
+    "feel": "Slow to get going",
+    "line": "A stuck stretch from 10:50am to 11:50am. Otherwise, better for what's already on your list. It picks up later."
+   },
+   {
+    "id": "afternoon",
+    "name": "Afternoon",
+    "range": "12 to 5pm",
+    "start": "2026-12-04T12:00:00+00:00",
+    "end": "2026-12-04T17:00:00+00:00",
+    "feel": "Patchy",
+    "line": "Things may take longer than you want."
+   },
+   {
+    "id": "evening",
+    "name": "Evening",
+    "range": "5 to 10pm",
+    "start": "2026-12-04T17:00:00+00:00",
+    "end": "2026-12-04T22:00:00+00:00",
+    "feel": "Easy",
+    "line": "The clearest part of the day from 6:31pm. Good for unhurried time with people."
+   }
+  ],
+  "parts_summary": null,
+  "areas_now": [
+   {
+    "area": "feel",
+    "name": "How you feel",
+    "word": "low",
+    "text": "A lower-energy day, better for steady than fast.",
+    "lean": false
+   },
+   {
+    "area": "work",
+    "name": "Work",
+    "word": "slow start",
+    "text": "Not a day for new starts at work. Wrapping up suits it.",
+    "lean": false
+   },
+   {
+    "area": "money",
+    "name": "Money",
+    "word": "hold back",
+    "text": "Anything they don't need can wait a day.",
+    "lean": false
+   }
+  ],
+  "areas_evening": [
+   {
+    "area": "feel",
+    "name": "How you feel",
+    "word": "low",
+    "text": "Wind down a little earlier than usual.",
+    "lean": false
+   },
+   {
+    "area": "money",
+    "name": "Money",
+    "word": "hold back",
+    "text": "Leave spending decisions for tomorrow.",
+    "lean": false
+   }
+  ],
+  "why_tagged": [
+   {
+    "tag": "The day",
+    "text": "Today's Moon sits in the part of their chart about messages, outreach and short trips."
+   },
+   {
+    "tag": "Morning",
+    "text": "Until later in the day the Moon is at a weak angle to their birth Moon, which slows the start."
+   },
+   {
+    "tag": "Good hour",
+    "text": "From 6:31pm the hour is ruled by Venus, a friendly planet for their Moon sign. It lasts until 7:51pm."
+   },
+   {
+    "tag": "Leave empty",
+    "text": "10:50am to 11:50am is Rahu kaal in London today, a daily stretch kept free of new starts."
+   }
+  ]
+ }
+}
