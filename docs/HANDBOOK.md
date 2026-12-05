@@ -671,11 +671,10 @@ Install CocoaPods only if a future plugin lacks a Swift package (Flutter will th
   anything but Android before touching the plugin, so Android behaves exactly as before.
 - **Associated Domains (added 5 Dec 2026, smart invites):** `Runner/Runner.entitlements` holds
   `applinks:sitara.today`, wired in all three build configurations; the website serves the matching
-  `apple-app-site-association` file, the iOS twin of `assetlinks.json` (13.3). Before the next
-  TestFlight upload, make sure Associated Domains is ticked for the identifier `today.sitara.app` at
-  developer.apple.com (Certificates, Identifiers & Profiles, Identifiers). The export step's
-  `-allowProvisioningUpdates` usually turns it on by itself; if export fails with a profile or
-  entitlement error, tick it by hand and export again.
+  `apple-app-site-association` file, the iOS twin of `assetlinks.json` (13.3). Before every
+  TestFlight upload the archive must be signed with the entitlements file first (the `codesign` line in
+  "Signing and TestFlight" below); the export then turned Associated Domains on for the App ID by
+  itself on 5 Dec 2026.
 - **Not added yet, on purpose:** Push Notifications and Sign in with Apple. Each needs the capability
   turned on for `today.sitara.app` at developer.apple.com first, or signing fails. When it is, add it
   in Xcode (Runner target, Signing & Capabilities, "+ Capability"), which adds it to
@@ -696,9 +695,19 @@ Store profile on first use. From `app/`:
 
 ```
 flutter build ipa --release --no-codesign --dart-define-from-file=config/supabase.json
+codesign -f -s - --entitlements ios/Runner/Runner.entitlements \
+  build/ios/archive/Runner.xcarchive/Products/Applications/Runner.app
 xcodebuild -exportArchive -archivePath build/ios/archive/Runner.xcarchive \
   -exportOptionsPlist ios/export/ExportOptions.plist -exportPath build/ios/ipa -allowProvisioningUpdates
 ```
+
+The middle `codesign` line (added 5 Dec 2026) matters: an archive made with `--no-codesign` carries
+no entitlements, and the export copies only what the archived app asks for. Without that line the
+IPA silently loses `applinks:sitara.today` and invite links stop opening the iPhone app. To check
+an IPA, unzip it and run `codesign -d --entitlements - Payload/Runner.app`; the list must include
+`com.apple.developer.associated-domains`. The first export with it switched Associated Domains on
+for the App ID by itself (`-allowProvisioningUpdates`). Build `0.9.1 (12)` was the first made this
+way (`--build-number 12` on the first line, since 11 is the Android version code of 0.9.1).
 
 The result is `build/ios/ipa/Sitara.ipa`. `ios/export/ExportOptions.plist` says: method
 `app-store-connect`, team `U74B27F6Y8`, automatic signing, keep our own version and build numbers.
@@ -1581,8 +1590,8 @@ App Store id exists (until then iPhones see a "coming to iPhone" page).
   (`InviteService.shareLink`). The old Play Store link is gone.
 - **Opening the app from the link.** iPhone: `ios/Runner/Runner.entitlements` holds the Associated
   Domains entitlement `applinks:sitara.today`, set as `CODE_SIGN_ENTITLEMENTS` for Debug, Release and
-  Profile. The App ID needs the Associated Domains capability before a signed upload (6, "Building
-  for iOS"). There is deliberately no push (`aps-environment`) entitlement
+  Profile. Release archives must be signed with this file before export or the IPA loses it (6, "Signing and
+  TestFlight"). There is deliberately no push (`aps-environment`) entitlement
   yet; that comes with the daily note. Android: an `autoVerify` intent filter in
   `AndroidManifest.xml` for `https://sitara.today` paths starting `/i/`. Both feed `app_links` (8.4).
 - **The first-open match on iPhone.** On the first open (no invite yet, first visit), the app posts
