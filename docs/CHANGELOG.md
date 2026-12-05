@@ -2,6 +2,16 @@
 
 Versions match `app/pubspec.yaml` and annotated git tags. Details for developers: `docs/HANDBOOK.md`.
 
+## Next build (not yet versioned)
+
+- Daily note explained: the time sheet is now "Your daily note", says in one line what the note is,
+  and shows a sample note (today's real line when there is one) with the chosen time. The home ask
+  card shows the same sample. Settings says "Your good hour, each day at 7am".
+- The time sheet shows the city's first name ("Dehradun time", not "Dehradun, Uttarakhand, India
+  time") and scrolls, so "Pause daily notes" is no longer hidden under the navigation bar.
+- Mockups now draw the note's real icon, the S with bindu (they wrongly showed a bare dot; the app
+  always used the right one).
+
 ## v0.9.4 (5 Dec 2026)
 
 - Daily note (from its own branch, `docs/daily-note.md`) and smart invites (`sitara.today/i/` links)

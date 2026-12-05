@@ -90,6 +90,7 @@ section{display:flex;flex-direction:column;gap:22px}
 .box{background:var(--card);border:1px solid var(--rule);border-radius:16px;padding:20px 22px}
 .box h3{font:500 19px/1.3 var(--display);margin:0 0 10px;font-variation-settings:"SOFT" 100}
 .box p{color:var(--fg-soft);font-size:14px;margin:0 0 8px}.box p:last-child{margin:0}.box b{color:var(--fg)}
+.ap .sm{font:600 19px/1 "Fraunces",Georgia,serif;color:var(--ink);margin-top:-2px}
 </style>
 
 <div class="wrap">
@@ -183,19 +184,19 @@ section{display:flex;flex-direction:column;gap:22px}
     <div class="row">
       <div class="col">
         <div class="phone"><div class="lock"><div class="clock">7:00</div><div class="date">Friday, 5 December</div>
-          <div class="nt"><span class="ap"><i></i></span><div><div class="top"><b>Sitara</b><span>now</span></div><p>An ordinary day. 8:22am is a good hour for getting moving on something.</p></div></div>
+          <div class="nt"><span class="ap"><b class="sm">ṡ</b></span><div><div class="top"><b>Sitara</b><span>now</span></div><p>An ordinary day. 8:22am is a good hour for getting moving on something.</p></div></div>
         </div></div>
         <div class="cap"><b>a. Android, the usual case</b><span>Good hour still ahead. Tapping opens Today.</span></div>
       </div>
       <div class="col">
         <div class="phone"><div class="lock"><div class="clock">7:00</div><div class="date">Friday, 5 December</div>
-          <div class="nt ios"><span class="ap"><i></i></span><div><div class="top"><b>Sitara</b><span>now</span></div><p>Another slower one. If you can, keep the harder thing for 2:59pm.</p></div></div>
+          <div class="nt ios"><span class="ap"><b class="sm">ṡ</b></span><div><div class="top"><b>Sitara</b><span>now</span></div><p>Another slower one. If you can, keep the harder thing for 2:59pm.</p></div></div>
         </div></div>
         <div class="cap"><b>b. iPhone, same line</b><span>Delivered through Apple's push service, via Firebase, with the key the iPhone thread is setting up.</span></div>
       </div>
       <div class="col">
         <div class="phone"><div class="lock"><div class="clock">10:00</div><div class="date">Tuesday, 2 December</div>
-          <div class="nt"><span class="ap"><i></i></span><div><div class="top"><b>Sitara</b><span>now</span></div><p>Your good hour was at 9:18am. The rest of the day runs steady.</p></div></div>
+          <div class="nt"><span class="ap"><b class="sm">ṡ</b></span><div><div class="top"><b>Sitara</b><span>now</span></div><p>Your good hour was at 9:18am. The rest of the day runs steady.</p></div></div>
         </div></div>
         <div class="cap"><b>c. When the hour has already passed</b><span>Someone picks 10:00am and the hour was 9:18am. Sending "keep the harder thing for 9:18am" would be wrong, so the note uses the engine's own "your good hour was at" line instead (and "you're in your good hour now" during it).</span></div>
       </div>

@@ -1133,7 +1133,7 @@ class _NotifyAsk extends StatelessWidget {
       curve: SitaraMotion.ease,
       left: 16,
       right: 16,
-      bottom: visible ? 24 : -280,
+      bottom: visible ? 24 : -420, // fully off screen, sample note included
       child: SafeArea(
         top: false,
         child: Material(
@@ -1154,11 +1154,16 @@ class _NotifyAsk extends StatelessWidget {
                       ? 'You asked for this earlier. It comes at '
                           '${noteTimeLabel(LocalStore.instance.dailyNoteMinutes)} with your good hour.'
                       : real
-                          ? 'One short note a day with your good hour. You choose when it comes.'
+                          ? 'One short note a day, at a time you choose. Like this:'
                           : 'Daily notes are almost ready. Say yes and yours will start with your good hour, '
                               'around 7am, as soon as they switch on.',
                   style: SitaraType.body(14, color: SitaraColors.paper.withValues(alpha: 0.7)),
                 ),
+                if (real && !ready) ...[
+                  const SizedBox(height: 12),
+                  NotePreview(
+                      text: sampleNoteText(), time: noteTimeLabel(LocalStore.instance.dailyNoteMinutes), dark: true),
+                ],
                 const SizedBox(height: 14),
                 Row(
                   children: [
