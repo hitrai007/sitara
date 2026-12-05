@@ -32,7 +32,8 @@ screenshot, promotional text, review notes). The first three screenshots show in
 | App Review: notes | `review-notes.txt` | 4,000 (863) |
 | App Review: contact | Hitesh's name, phone and an email he reads (Apple calls if review is stuck); not shown publicly | |
 | Version release | **Manually release this version**, so the store launch can line up with Play and the website | |
-| Header asset (Header and Search Results tab) | `header-3840x1646.png` (optional; source `header-3840x1646.html`) | 1 |
+| Header asset (Header tab) | `header-3840x1646.png` (optional; source `header-3840x1646.html`) | 1 |
+| Search Results asset | `search-3840x2560.png` (optional; Apple wants 5244x2950, 3840x2560 or 1920x1280 here). Leaving it empty shows the first screenshots instead | 1 |
 
 **Keywords, how Apple uses them:** Apple searches the name, subtitle and keyword field together, so
 no keyword repeats a word from the name or subtitle (sitara, how, your, day, good, hour, minute).
