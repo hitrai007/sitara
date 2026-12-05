@@ -38,8 +38,6 @@ class SharedDay {
   String get partLine => part == null ? 'Most of today is done. Check back tomorrow.' : 'An easier $part for you both.';
 }
 
-const _hardFeels = {'Slow to get going', 'Low and slow', 'Patchy', 'Slow and quiet', 'Low-key', 'Unsettled', 'A slow patch'};
-
 Future<SharedDay?> sharedDayFor(ProfileController p, Person f) async {
   try {
     final date = Engine.servesSelf(p) ? Engine.instance!.cityToday() : p.mockDate ?? MockRepository.mockDateFor(DateTime.now());
@@ -55,7 +53,7 @@ Future<SharedDay?> sharedDayFor(ProfileController p, Person f) async {
     for (final id in const ['evening', 'afternoon', 'morning']) {
       final a = mine.v5?.parts.where((x) => x.id == id).firstOrNull;
       final b = theirs.v5?.parts.where((x) => x.id == id).firstOrNull;
-      if (a != null && b != null && ahead(a.end) && !_hardFeels.contains(a.feel) && !_hardFeels.contains(b.feel)) {
+      if (a != null && b != null && ahead(a.end) && !a.hard && !b.hard) {
         part = id;
         break;
       }

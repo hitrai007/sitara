@@ -340,7 +340,16 @@ class DayPart {
   final String end;
   final String feel; // "Patchy, then clear"
   final String line;
-  const DayPart(this.id, this.name, this.range, this.start, this.end, this.feel, this.line);
+  /// The engine's band for this part (v0.9.3). The feel words can repeat with "Still" in front, so
+  /// code that needs to know whether a part is easy reads the band, never the words. Null in the
+  /// preview data, which falls back to the words.
+  final Band? band;
+  const DayPart(this.id, this.name, this.range, this.start, this.end, this.feel, this.line, [this.band]);
+
+  static const _hardFeels = {'Slow to get going', 'Low and slow', 'Patchy', 'Slow and quiet', 'Low-key', 'Unsettled', 'A slow patch'};
+
+  /// A slower part of the day.
+  bool get hard => band == null ? _hardFeels.contains(feel) : band == Band.careful || band == Band.rough;
 }
 
 /// An area that moved today: name, a short italic word, one sentence.
@@ -388,7 +397,8 @@ class ReadingV5 {
         [
           for (final p in (h['parts'] as List? ?? const []).cast<Json>())
             DayPart(p['id'] as String, p['name'] as String, p['range'] as String, p['start'] as String,
-                p['end'] as String, p['feel'] as String, p['line'] as String),
+                p['end'] as String, p['feel'] as String, p['line'] as String,
+                p['band'] == null ? null : bandFrom(p['band'] as String)),
         ],
         _areas(h['areas_now']),
         _areas(h['areas_evening']),
@@ -401,7 +411,7 @@ class ReadingV5 {
         headlines.map((k, v) => MapEntry(k, f(v))),
         unders.map((k, v) => MapEntry(k, f(v))),
         tomorrow,
-        [for (final p in parts) DayPart(p.id, p.name, p.range, p.start, p.end, f(p.feel), f(p.line))],
+        [for (final p in parts) DayPart(p.id, p.name, p.range, p.start, p.end, f(p.feel), f(p.line), p.band)],
         [for (final a in areasNow) MovedArea(a.area, a.name, a.word, f(a.text), a.lean)],
         [for (final a in areasEvening) MovedArea(a.area, a.name, a.word, f(a.text), a.lean)],
         [for (final w in why) TaggedWhy(w.tag, f(w.text))],

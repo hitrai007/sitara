@@ -6,6 +6,16 @@ Versions match `app/pubspec.yaml` and annotated git tags. Details for developers
 
 - Settings: the Daily note row has a "Coming soon" badge and says "A short note about your day, each
   day at 7am. Tap to change the time."
+- Tomorrow opens at any hour: tapping it asks Sitara to write tomorrow there and then ("Writing
+  tomorrow", with "Back to today"). Before, it opened only after 6pm in your city.
+- While a day is being written, the good hour and how each part of the day feels show within about a
+  second, and the written reading follows. The wait is never a blank screen.
+- Every open, and every return to the app, tells the server (it returns at once when the day is
+  already written). Coming back on a new day opens on Today.
+- Repeated part labels can read "Still clear and bright"; the app decides which parts are slow from
+  the engine's band, not the words.
+- Needs the engine's write-on-open release on the server (the refresh contract in
+  `docs/server-api.md`). Against the older server, Tomorrow before 6pm shows the "could not open" line.
 
 ## v0.9.2 (5 Dec 2026)
 

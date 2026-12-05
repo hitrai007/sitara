@@ -6,6 +6,7 @@ import 'package:sitara/core/time_format.dart';
 import 'package:sitara/core/zodiac.dart';
 import 'package:sitara/data/models.dart';
 import 'package:sitara/features/home/home_screen.dart';
+import 'package:sitara/features/home/ask_sitara.dart';
 
 void main() {
   group('LocalClock', () {
@@ -82,6 +83,21 @@ void main() {
     final base = {'parts': [], 'headline': 'x'};
     expect(ReadingV5.fromHome(base).partsSummary, isNull);
     expect(ReadingV5.fromHome({...base, 'parts_summary': 'Even all day'}).partsSummary, 'Even all day');
+  });
+
+  test('a part is slow by its band, not its words (v0.9.3)', () {
+    Json part(String feel, [String? band]) =>
+        {'id': 'morning', 'name': 'Morning', 'range': '6 to 12', 'start': 's', 'end': 'e', 'feel': feel, 'line': 'l', if (band != null) 'band': band};
+    ReadingV5 v(List<Json> parts) => ReadingV5.fromHome({'parts': parts});
+    // "Still clear and bright" is easy; its band says so even though the words are new.
+    expect(v([part('Still clear and bright', 'good')]).parts.single.hard, isFalse);
+    expect(v([part('Still slow', 'careful')]).parts.single.hard, isTrue);
+    // Preview data has no band: the words decide.
+    expect(v([part('Patchy')]).parts.single.hard, isTrue);
+    expect(v([part('Clear')]).parts.single.band, isNull);
+    // The Ask Sitara example drops the "Still".
+    expect(askExamples(v([part('Still slow and quiet', 'careful')]), const [], 600).first,
+        'Why does my morning feel slow?');
   });
 
   group('Time of opening', () {

@@ -850,8 +850,10 @@ by the city's clock (`cityMinutesNow`, `hourStateFor`). Top to bottom:
      chart (about $0.009 more per new user). If that reading is not on the phone (mostly when offline),
      Yesterday shows "Your first day with Sitara is today." / "Yesterday's reading isn't on your
      phone yet." with "See today →" (`_NoYesterdayView` in `home_screen.dart`; approved by Hitesh 4 Dec
-     2026, second line changed from "will be here tomorrow" on 5 Dec because the screen now mostly shows offline). With the engine, Yesterday is always tappable; Tomorrow is
-     tappable only once the server has written it (from 6pm in the person's city).
+     2026, second line changed from "will be here tomorrow" on 5 Dec because the screen now mostly shows offline). With the engine, all three days are always tappable. Tomorrow
+     with no reading on the phone asks the server to write it there and then, at any hour, and shows
+     "Writing tomorrow" with "Back to today" while it does (v0.9.3; before, Tomorrow opened only after
+     6pm in the person's city, and Hitesh read the greyed tab as broken).
    - The notification ask shows only on Today.
 2. **Debug bar** (debug builds only, hidden on your own engine day): persona switcher, time override (Now, 9am, 1:30pm, 7pm), days.
 3. **Day arc** (`DayArc`): a thin arc from sunrise to 10pm with the lavender Bindu dot at "now",
@@ -885,6 +887,11 @@ by the city's clock (`cityMinutesNow`, `hourStateFor`). Top to bottom:
    after." (D87). In the app (v0.9.1), when the engine sends `parts_summary` (the three parts share
    one label, such as "Even all day"), it shows once under the section label and the per-part labels
    are hidden. The "Leave empty" text now comes from the server; the preview mocks use the same line. See 10.4.
+   From v0.9.3 each part also carries its engine `band` (strong, good, steady, careful, rough). A
+   label can now repeat with "Still" in front ("Still clear and bright"), so code that needs to know
+   whether a part is slow (the shared "easier evening" with a friend, the Ask Sitara example) reads
+   `DayPart.hard`, which uses the band, never the words. Preview data has no band and falls back to
+   the old list of slow labels.
 8b. **Ask Sitara** (`ask_sitara.dart`, own day, Today and Tomorrow): right after the day, where a
    question is most likely. "Ask Sitara" in Fraunces with a "COMING SOON" pill (was "Early access" until
    5 Dec 2026; Hitesh chose "Coming soon" because answers are not open to anyone yet), the line "Talk through your day, the
@@ -915,9 +922,12 @@ the theme line: "Shared hours today: Riya 6:10pm", built from `sharedDayFor`, hi
 shared is left today. The day arc sheet says "Good for the same kind of thing." when tomorrow's line
 would repeat today's.
 
-While loading, `ConvergingDots` replaces a spinner. With the engine, if today is not on the phone yet,
-home shows "Writing your day / This takes a few seconds." while it saves, refreshes and pulls; on a
-normal open it pulls quietly in the background and reloads if anything changed. No dots drift on
+While loading, `ConvergingDots` replaces a spinner. With the engine, if the day is not on the phone yet,
+home shows "Writing your day" (or "Writing tomorrow") with "This takes a few seconds." The server
+sends the engine's facts first, in about a second, and the screen then fills in the good hour (time
+and its line) and how each part of the day feels, under "The rest is on its way.", until the written
+reading arrives and fades in (`_WritingDay`, v0.9.3). On a normal open it tells the server and pulls
+quietly in the background, and reloads if anything changed. No dots drift on
 reading screens (removed 4 Dec 2026, D60).
 
 **Notification ask** (`_NotifyAsk`, D30, revised 2 Dec 2026): never on the first visit, which is
@@ -1140,9 +1150,24 @@ computes a chart or a reading. `services/engine.dart` (`Engine`) is the whole cl
    The last accepted row is remembered, so an unchanged profile is never written twice. Birth time
    ranges map to clock ranges: morning 06:00 to 11:59, afternoon 12:00 to 17:59, evening 18:00 to
    23:59, night 00:00 to 05:59.
-2. **Refresh**: `functions.invoke('refresh')` computes the chart (about a second) and writes today's
-   reading, plus tomorrow's after 6pm in the city (5 to 15 seconds each, the AI writer runs live).
-   Only one refresh runs at a time; a second call joins it. Timeout 75 seconds.
+2. **Refresh** (v0.9.3 contract, `docs/server-api.md`): a POST to the `refresh` Edge Function with
+   `{day: "today" | "tomorrow", source: "open" | "tab" | "edit" | "note_tap", stream: true, wait_ms}`.
+   The app calls the function URL with plain `http` and the session token, not `functions.invoke`,
+   because the Supabase client waits for the whole answer and the point is to read it as it comes.
+   The answer is one JSON object per line: `{"type":"facts", date, facts}` at once (only when the day
+   is being written), then `{"type":"reading", date, status, reading}`, 5 to 15 seconds later if the
+   AI writer runs, at once if the day already existed. Facts live only in memory
+   (`Engine.facts`); the reading is stored like a pulled one. If the answer has no reading (an older
+   server), a pull follows. One refresh per day at a time; a second call for the same day joins it.
+   Timeout 75 seconds. When it is called:
+   - **every open** (cold start, and coming back to the app, at most once a minute;
+     `Engine.opened()`): `source: "open"`. This is also how the server knows who is active. It
+     answers at once when today exists;
+   - **Tomorrow tapped** with no reading on the phone: `day: "tomorrow", source: "tab"`;
+   - **own details edited**: `source: "edit"`; the server drops today and later days and rewrites;
+   - **a daily note tapped**: `source: "note_tap"` (for when notes are switched on).
+   `wait_ms` is how long the last open waited for its reading, sent once with the next call so the
+   server can log it. All other logging is on the server (`engine_events`); the app writes none.
 3. **Pull**: reads the chart and `readings` for the phone's date plus or minus two days, and keeps
    both on the phone (`LocalStore.engineCache`), so the day opens at once and works offline.
 
@@ -1152,18 +1177,18 @@ computes a chart or a reading. `services/engine.dart` (`Engine`) is the whole cl
   week. `DailyContext` for the real day is made from the reading: sunrise is the start of the
   Morning part, the city is the saved current city. Nothing else in it is read by the screens.
 - **Dates:** "today" is the city's date, worked out from the UTC offset written in the newest
-  reading's own times (never the phone's zone). Yesterday and Tomorrow are tappable only when the
-  server has written them: a new user has no yesterday, and tomorrow appears after the nightly run
-  from 6pm in their city.
+  reading's own times (never the phone's zone). Yesterday, Today and Tomorrow are always tappable.
+  Yesterday with no reading says why (8.3); Tomorrow with no reading is written on the tap. Coming
+  back to the app on a new day in the city opens on Today.
 - **Onboarding order changes** with the engine on, because the Moon sign needs the birth place:
   name, date, Sun sign, birth time, birth place, current location, a short wait ("Finding your Moon
   sign", with "Try again" if offline), Moon sign, reveal. Tapping Begin under the consent line
   stores `consent_at`. The wait saves the profile, starts `refresh` and polls only for the chart, so
   the reading keeps being written during the Moon sign and the reveal.
-- **Home:** if today is not on the phone, it shows "Writing your day / This takes a few seconds."
-  while it saves, refreshes and pulls; on failure, the old error line plus "Try again". On a normal
-  open it pulls quietly in the background and reloads if anything changed (tomorrow arrived, a day
-  was rewritten). The debug persona bar is hidden for the real day.
+- **Home:** if the day is not on the phone, it shows "Writing your day" (or "Writing tomorrow") and
+  then the engine's facts while the words are written (8.3); on failure, the error line plus "Try
+  again", and "Back to today" when on Tomorrow. On a normal open it tells the server, pulls quietly
+  in the background and reloads if anything changed (tomorrow arrived, a day was rewritten). The debug persona bar is hidden for the real day.
 - **Editing your own details** saves them and rewrites the day ("Saved. Sitara is writing your day
   again."); the server clears the old chart when birth details change.
 - **People who set up Sitara on an older build** (details on the phone only) see a one-time sheet,
@@ -1775,8 +1800,8 @@ Ask Sitara questions (`askQuestions`, `addAskQuestion`), `clearAll()` (Delete my
 **`features/home/share_card.dart`**: `showShareCard`.
 
 **`services/engine.dart`** (app-engine): `Engine` (`init`, `on`, `servesSelf`, `me`, `save`, `refresh`,
-`pull`, `ensureToday`, `startAndWaitForChart`, `resync`, `clear`, `cityToday`, `birthOf`, `reading`, `daily`,
-`generation`). **`features/home/engine_consent.dart`**: `showEngineConsent`.
+`pull`, `opened`, `ensureToday`, `ensureTomorrow`, `startAndWaitForChart`, `resync`, `clear`, `cityToday`,
+`cityTomorrow`, `facts`, `birthOf`, `reading`, `daily`, `generation`). **`features/home/engine_consent.dart`**: `showEngineConsent`.
 
 **`services/auth.dart`**: `AuthService`, `LocalAuthService` (offline fallback), `SupabaseAuthService`
 (anonymous sign-in; `deleteAccount` via the `delete_my_account` RPC; `linkGoogle` pending). `main.dart` picks one from the `--dart-define` config.

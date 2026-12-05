@@ -41,7 +41,7 @@ class HomeScreen extends StatefulWidget {
 /// Where the user is relative to the good hour, by the city's clock right now.
 enum HourState { before, during, after }
 
-class _HomeScreenState extends State<HomeScreen> {
+class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
   final _scroll = ScrollController();
   final _remedyKey = GlobalKey();
   Future<(Reading, DailyContext, NatalChart)>? _data;
@@ -54,15 +54,12 @@ class _HomeScreenState extends State<HomeScreen> {
       ? Engine.instance!.cityToday()
       : p.mockDate ?? MockRepository.mockDateFor(DateTime.now());
 
-  /// The date for a day offset, or null when there is no reading for it. Real engine: the days the
-  /// server has written (a new user has no yesterday; tomorrow comes after 6pm in their city).
-  /// Preview data covers 1 to 7 Dec; people added by hand always have all three days.
+  /// The date for a day offset, or null when there is no reading for it. Real engine: all three
+  /// days are always open. Yesterday with no reading says why (first day, or offline); Tomorrow is
+  /// written when it is tapped, at any hour (v0.9.3). Preview data covers 1 to 7 Dec.
   String? _dateAt(ProfileController p, int d) {
     final date = shiftContractDate(_baseDate(p), d);
-    if (Engine.servesSelf(p)) {
-      // Yesterday is always open: with no reading yet it says why (first day, or offline).
-      return p.activePerson != null || d <= 0 || Engine.instance!.readings.containsKey(date) ? date : null;
-    }
+    if (Engine.servesSelf(p)) return date;
     return MockRepository.mockDates.contains(date) ? date : null;
   }
 
@@ -89,12 +86,15 @@ class _HomeScreenState extends State<HomeScreen> {
     super.initState();
     _scroll.addListener(_maybeAskForNotifications);
     Engine.instance?.generation.addListener(_onEngine);
+    WidgetsBinding.instance.addObserver(this);
     WidgetsBinding.instance.addPostFrameCallback((_) async {
       final p = ProfileScope.read(context);
       if (Engine.on && !Engine.servesSelf(p) && p.onboarded && LocalStore.instance.consentAt == null) {
         await showEngineConsent(context);
       } else if (Engine.servesSelf(p) && Engine.instance!.hasToday) {
-        unawaited(Engine.instance!.pull()); // quietly pick up tomorrow or a rewritten day
+        // Every open tells the server, and quietly picks up tomorrow or a rewritten day. With no
+        // day on the phone yet, loading it below is the open signal instead.
+        unawaited(Engine.instance!.opened());
       }
       if (mounted) _friendLoop();
     });
@@ -135,8 +135,22 @@ class _HomeScreenState extends State<HomeScreen> {
     }
   }
 
+  /// Back to the app from another one counts as an open too (v0.9.3). A new day in the city opens
+  /// on today.
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state != AppLifecycleState.resumed || !mounted) return;
+    final p = ProfileScope.read(context);
+    if (!Engine.servesSelf(p)) return;
+    unawaited(Engine.instance!.opened());
+    if (_shownBase != null && _shownBase != _baseDate(p)) setState(() => _day = 0);
+  }
+
+  String? _shownBase; // the city date the day tabs were built on
+
   @override
   void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
     Engine.instance?.generation.removeListener(_onEngine);
     _scroll.dispose();
     super.dispose();
@@ -172,11 +186,18 @@ class _HomeScreenState extends State<HomeScreen> {
     final date = _dateAt(p, _day) ?? _baseDate(p);
     if (Engine.servesSelf(p) && person == null && !Engine.instance!.readings.containsKey(date)) {
       _loading = true;
+      final waited = Stopwatch()..start();
       try {
-        await Engine.instance!.ensureToday(p);
+        if (_day > 0) {
+          await Engine.instance!.ensureTomorrow();
+        } else {
+          await Engine.instance!.ensureToday(p);
+        }
       } finally {
         _loading = false;
       }
+      // How long this open waited, for the server's log (sent with the next refresh).
+      if (_day >= 0) LocalStore.instance.lastWaitMs = waited.elapsedMilliseconds;
       if (_day < 0 && !Engine.instance!.readings.containsKey(date)) throw const _NoYesterday();
     }
     final results = await Future.wait([
@@ -199,7 +220,8 @@ class _HomeScreenState extends State<HomeScreen> {
   Widget build(BuildContext context) {
     final p = ProfileScope.of(context);
     final person = p.activePerson;
-    final key = '${person?.personaId ?? p.personaId}|${p.mockDate}|$_day|${person?.name ?? p.name}|${person?.id}';
+    _shownBase = _baseDate(p);
+    final key = '${person?.personaId ?? p.personaId}|$_shownBase|$_day|${person?.name ?? p.name}|${person?.id}';
     if (_loadedKey != key) {
       _loadedKey = key;
       _data = _load(p);
@@ -214,6 +236,17 @@ class _HomeScreenState extends State<HomeScreen> {
         body: FutureBuilder<(Reading, DailyContext, NatalChart)>(
           future: _data,
           builder: (context, snap) {
+            // A day still being written: the writing view, never the previous day kept on screen
+            // under the new tab's name (FutureBuilder keeps the old data while it waits).
+            final writing = snap.connectionState != ConnectionState.done && _day >= 0 && Engine.servesSelf(p) &&
+                person == null && !Engine.instance!.readings.containsKey(_dateAt(p, _day));
+            if (writing) {
+              return _WritingDay(
+                date: _dateAt(p, _day)!,
+                tomorrow: _day > 0,
+                onToday: _day == 0 ? null : () => setState(() => _day = 0),
+              );
+            }
             if (snap.error is _NoYesterday) {
               return _NoYesterdayView(onDay: _setDay, hasDay: (d) => _dateAt(p, d) != null);
             }
@@ -222,7 +255,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 child: Padding(
                   padding: const EdgeInsets.all(32),
                   child: Column(mainAxisSize: MainAxisSize.min, children: [
-                    Text('We could not open today\'s reading. Please try again in a moment.',
+                    Text('We could not open ${_day > 0 ? 'tomorrow' : 'today'}\'s reading. Please try again in a moment.',
                         textAlign: TextAlign.center, style: SitaraType.body(16)),
                     if (Engine.servesSelf(p)) ...[
                       const SizedBox(height: 16),
@@ -231,6 +264,7 @@ class _HomeScreenState extends State<HomeScreen> {
                         style: TextButton.styleFrom(foregroundColor: SitaraColors.ink),
                         child: Text('Try again', style: SitaraType.body(15, color: SitaraColors.ink, weight: FontWeight.w600)),
                       ),
+                      if (_day != 0) QuietButton(label: 'Back to today', onPressed: () => setState(() => _day = 0)),
                     ],
                   ]),
                 ),
@@ -238,19 +272,12 @@ class _HomeScreenState extends State<HomeScreen> {
             }
             if (!snap.hasData) {
               if (!Engine.servesSelf(p) || person != null) return const Center(child: ConvergingDots());
-              // The server writes a new day in 5 to 15 seconds: say so, calmly.
-              return Center(
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 40),
-                  child: Column(mainAxisSize: MainAxisSize.min, children: [
-                    const ConvergingDots(),
-                    const SizedBox(height: 28),
-                    Text('Writing your day', style: SitaraType.display(24)),
-                    const SizedBox(height: 8),
-                    Text('This takes a few seconds.',
-                        textAlign: TextAlign.center, style: SitaraType.body(15, color: SitaraColors.inkSoft)),
-                  ]),
-                ),
+              // The server writes a new day in 5 to 15 seconds. Its facts (the good hour, how each
+              // part feels) arrive first and show at once, so the wait is never blank (v0.9.3).
+              return _WritingDay(
+                date: _dateAt(p, _day)!,
+                tomorrow: _day > 0,
+                onToday: _day == 0 ? null : () => setState(() => _day = 0),
               );
             }
             final (reading, daily, natal) = snap.data!;
@@ -1173,6 +1200,85 @@ class _NoYesterdayView extends StatelessWidget {
           ]),
         ),
       ),
+    );
+  }
+}
+
+
+/// "Writing your day": the engine's facts while the written reading is on its way (v0.9.3).
+/// Before the facts arrive (or from a server without them) it is the calm loader on its own.
+class _WritingDay extends StatelessWidget {
+  const _WritingDay({required this.date, required this.tomorrow, this.onToday});
+  final String date;
+  final bool tomorrow;
+  final VoidCallback? onToday;
+
+  @override
+  Widget build(BuildContext context) {
+    return ValueListenableBuilder<int>(
+      valueListenable: Engine.instance!.generation,
+      builder: (context, _, __) {
+        final f = Engine.instance!.facts[date];
+        final hour = (f?['good_hour'] as Map?)?.cast<String, dynamic>();
+        final parts = ((f?['parts'] as List?) ?? const []).cast<Map>();
+        final summary = f?['parts_summary'] as String?;
+        return SafeArea(
+          child: Center(
+            child: SingleChildScrollView(
+              padding: const EdgeInsets.symmetric(horizontal: 40, vertical: 24),
+              child: Column(mainAxisSize: MainAxisSize.min, children: [
+                const ConvergingDots(),
+                const SizedBox(height: 28),
+                Text(tomorrow ? 'Writing tomorrow' : 'Writing your day', style: SitaraType.display(24)),
+                const SizedBox(height: 8),
+                Text(f == null ? 'This takes a few seconds.' : 'The rest is on its way.',
+                    textAlign: TextAlign.center, style: SitaraType.body(15, color: SitaraColors.inkSoft)),
+                AnimatedSize(
+                  duration: SitaraMotion.calm,
+                  curve: Curves.easeOutCubic,
+                  child: f == null
+                      ? const SizedBox(width: double.infinity)
+                      : Padding(
+                          padding: const EdgeInsets.only(top: 36),
+                          child: Column(children: [
+                            if (hour != null) ...[
+                              Text('GOOD HOUR', style: SitaraType.label(11)),
+                              const SizedBox(height: 6),
+                              Text(formatSpan(hour['start'] as String, hour['end'] as String),
+                                  style: SitaraType.display(26)),
+                              if (hour['text'] is String) ...[
+                                const SizedBox(height: 6),
+                                Text(hour['text'] as String,
+                                    textAlign: TextAlign.center, style: SitaraType.body(15, color: SitaraColors.inkSoft)),
+                              ],
+                              const SizedBox(height: 28),
+                            ],
+                            if (summary != null)
+                              Text(summary, textAlign: TextAlign.center, style: SitaraType.body(15, color: SitaraColors.inkSoft))
+                            else
+                              for (final part in parts)
+                                Padding(
+                                  padding: const EdgeInsets.symmetric(vertical: 5),
+                                  child: Row(children: [
+                                    Expanded(
+                                      child: Text('${part['name']}',
+                                          style: SitaraType.body(15, color: SitaraColors.ink, weight: FontWeight.w500)),
+                                    ),
+                                    Text('${part['feel']}', style: SitaraType.body(15, color: SitaraColors.inkSoft)),
+                                  ]),
+                                ),
+                          ]),
+                        ),
+                ),
+                if (onToday != null) ...[
+                  const SizedBox(height: 24),
+                  QuietButton(label: 'Back to today', onPressed: onToday!),
+                ],
+              ]),
+            ),
+          ),
+        );
+      },
     );
   }
 }
