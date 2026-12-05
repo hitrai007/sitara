@@ -947,9 +947,9 @@ by the city's clock (`cityMinutesNow`, `hourStateFor`). Top to bottom:
 14. Footer wordmark.
 
 Also from v0.7.0: a share icon beside the name (own day only) opens `showShareCard`
-(`share_card.dart`), today's headline on a 9:16 paper card shared as a PNG. Hidden from v0.9.4
-(`kShareCard = false`) until the card is redesigned: a bare "A bright evening." tells the receiver
-nothing (Hitesh, 5 Dec 2026). `SharedHoursLine` under
+(`share_card.dart`), today's headline on a 9:16 paper card shared as a PNG. The card's redesign is
+a pending task before release (a bare "A bright evening." tells the receiver nothing); the icon stays
+as it is until then (Hitesh, 5 Dec 2026). `SharedHoursLine` under
 the theme line: "Shared hours today: Riya 6:10pm", built from `sharedDayFor`, hidden when nothing
 shared is left today. The day arc sheet says "Good for the same kind of thing." when tomorrow's line
 would repeat today's. Its foot line names the dot: "The bindu, our little dot, shows where you

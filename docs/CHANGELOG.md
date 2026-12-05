@@ -14,8 +14,7 @@ Versions match `app/pubspec.yaml` and annotated git tags. Details for developers
   check-in. Without their birth time a card says the read is rougher and offers to add it.
 - Yesterday never marks a part NOW (Night runs past midnight and was marked NOW).
 - "How you two really are together" asks its own question.
-- Settings: the Sound switch is gone (no sounds in the app). The share icon is hidden until the share
-  card is redesigned.
+- Settings: the Sound switch is gone (no sounds in the app).
 - The day arc sheet calls the dot the bindu. iPhone privacy file declares the current city (coarse
   location) and the push token.
 

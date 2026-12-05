@@ -579,8 +579,7 @@ class _ReadingView extends StatelessWidget {
                     ),
                     const Spacer(),
                     // Share today's headline as a Status card. Your own day only.
-                    // Hidden until the share card is redesigned (Hitesh, 5 Dec 2026).
-                    if (kShareCard && person == null && day == 0)
+                    if (person == null && day == 0)
                       IconButton(
                         tooltip: 'Share today',
                         visualDensity: VisualDensity.compact,
@@ -1411,9 +1410,6 @@ class _WritingDay extends StatelessWidget {
   }
 }
 
-
-/// The share icon on home. Hidden until the share card is redesigned (Hitesh, 5 Dec 2026).
-const kShareCard = false;
 
 /// Someone added without a birth time: their reading is rougher, and their birth time sharpens it.
 class _BirthTimeNudge extends StatelessWidget {
