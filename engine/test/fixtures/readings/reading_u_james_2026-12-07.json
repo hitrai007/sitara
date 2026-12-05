@@ -137,6 +137,7 @@
     "start": "2026-12-07T07:53:18+00:00",
     "end": "2026-12-07T12:00:00+00:00",
     "feel": "A slow patch",
+    "band": "steady",
     "line": "A stuck stretch from 8:52am to 9:52am. Otherwise, an even start. Small tasks go quickly."
    },
    {
@@ -146,6 +147,7 @@
     "start": "2026-12-07T12:00:00+00:00",
     "end": "2026-12-07T17:00:00+00:00",
     "feel": "Clear and bright",
+    "band": "strong",
     "line": "The clearest part of the day from 3:10pm. A strong stretch, good for what matters most."
    },
    {
@@ -154,7 +156,8 @@
     "range": "5 to 10pm",
     "start": "2026-12-07T17:00:00+00:00",
     "end": "2026-12-07T22:00:00+00:00",
-    "feel": "Clear and bright",
+    "feel": "Still clear and bright",
+    "band": "strong",
     "line": "Good for plans and people, if any are on."
    }
   ],
@@ -321,6 +324,7 @@
     "start": "2026-12-07T07:53:18+00:00",
     "end": "2026-12-07T12:00:00+00:00",
     "feel": "A slow patch",
+    "band": "steady",
     "line": "A stuck stretch from 8:52am to 9:52am. Otherwise, an even start. Small tasks go quickly."
    },
    {
@@ -330,6 +334,7 @@
     "start": "2026-12-07T12:00:00+00:00",
     "end": "2026-12-07T17:00:00+00:00",
     "feel": "Clear and bright",
+    "band": "strong",
     "line": "The clearest part of the day from 3:10pm. A strong stretch, good for what matters most."
    },
    {
@@ -338,7 +343,8 @@
     "range": "5 to 10pm",
     "start": "2026-12-07T17:00:00+00:00",
     "end": "2026-12-07T22:00:00+00:00",
-    "feel": "Clear and bright",
+    "feel": "Still clear and bright",
+    "band": "strong",
     "line": "Good for plans and people, if any are on."
    }
   ],

@@ -35,6 +35,15 @@ export function nightlyDue(tz: string, now = new Date(), hasTomorrow = false): s
   return null;
 }
 
+/** Whether the nightly batch should write tomorrow ahead for this person (Hitesh, 5 Dec 2026):
+ *  opened the app in the last 3 days, or has the daily note on and opened in the last 7. Everyone
+ *  else gets nothing until they open the app again (then today is written live). */
+export function batchEligible(p: { last_open_at?: string | null; notes_on?: boolean }, now = new Date()): boolean {
+  if (!p.last_open_at) return false;
+  const days = (now.getTime() - Date.parse(p.last_open_at)) / 86400e3;
+  return days <= 3 || (!!p.notes_on && days <= 7);
+}
+
 /** The birth chart (step 1), stored once per person and redone only when their details change. */
 export function makeNatal(birth: BirthInput) {
   return buildNatal(birth);
@@ -59,6 +68,27 @@ export function makeReading(natal: any, city: City, date: string, firstName: str
   return { reading, brief, memory: mem };
 }
 
+/** The engine's facts for a reading: everything the AI writer never touches, so it can be shown at
+ *  once while the written reading is on its way, and never changes (5 Dec 2026). No headline, no
+ *  written lines. */
+// deno-lint-ignore no-explicit-any
+export function factsOf(reading: any) {
+  const h = reading.home ?? {};
+  const wl = h.window_lines ?? {};
+  // deno-lint-ignore no-explicit-any
+  const parts = (h.parts ?? []).filter((p: any) => p.id !== "night")
+    // deno-lint-ignore no-explicit-any
+    .map((p: any) => ({ id: p.id, name: p.name, range: p.range, start: p.start, end: p.end, feel: p.feel, band: p.band }));
+  // deno-lint-ignore no-explicit-any
+  const n = (h.parts ?? []).find((p: any) => p.id === "night");
+  // The night line is written by the AI too, so only its times and label are facts.
+  const night = n ? { start: n.start, end: n.end, feel: n.feel } : null;
+  return {
+    date: reading.date, tone: reading.tone, confidence: reading.confidence, hard: reading.hard,
+    good_hour: wl.best ?? null, avoid: wl.avoid ?? null, parts, parts_summary: h.parts_summary ?? null, night,
+  };
+}
+
 /** Batch request id for a person and date. Allowed characters only, at most 64 (uuid 36 + 1 + 10). */
 /** Batch request ids are random (5 Dec 2026), so no account id goes to Anthropic. The nightly run
  *  keeps the map from id to person and date in engine_runs.notes.map, on our side only. */
@@ -68,11 +98,14 @@ export const customId = (userId: string, date: string) => `${userId}_${date}`;
 export const parseCustomId = (id: string) => ({ user_id: id.slice(0, id.lastIndexOf("_")), date: id.slice(id.lastIndexOf("_") + 1) });
 
 /** US dollars for tokens, per model (prices 4 Dec 2026). The Batch API is half of these. */
-export const PRICES: Record<string, { inPerM: number; outPerM: number }> = {
-  "claude-sonnet-5-5": { inPerM: 2.0, outPerM: 10.0 },
+export const PRICES: Record<string, { inPerM: number; outPerM: number; readX?: number }> = {
+  "claude-sonnet-5-5": { inPerM: 2.0, outPerM: 10.0, readX: 0.05 },
   "claude-haiku-5-5": { inPerM: 0.10, outPerM: 0.50 },
 };
-export function usd(model: string, input: number, output: number, batch = false) {
+/** Cache writes cost 1.25x input (5-minute cache); cache reads 0.05x on Sonnet 5.5 ($0.10/M). The
+ *  API's input_tokens excludes cached tokens, so the three are added. */
+export function usd(model: string, input: number, output: number, batch = false, cacheRead = 0, cacheWrite = 0) {
   const p = PRICES[model] ?? PRICES["claude-sonnet-5-5"];
-  return ((input * p.inPerM + output * p.outPerM) / 1e6) * (batch ? 0.5 : 1);
+  const inTok = input + cacheWrite * 1.25 + cacheRead * (p.readX ?? 0.1);
+  return ((inTok * p.inPerM + output * p.outPerM) / 1e6) * (batch ? 0.5 : 1);
 }

@@ -123,6 +123,7 @@
     "start": "2026-12-06T06:29:34+05:30",
     "end": "2026-12-06T12:00:00+05:30",
     "feel": "Even",
+    "band": "steady",
     "line": "An unhurried start, which suits routine work."
    },
    {
@@ -131,7 +132,8 @@
     "range": "12 to 5pm",
     "start": "2026-12-06T12:00:00+05:30",
     "end": "2026-12-06T17:00:00+05:30",
-    "feel": "Even",
+    "feel": "Still even",
+    "band": "steady",
     "line": "A smooth afternoon, fine for routine work."
    },
    {
@@ -141,6 +143,7 @@
     "start": "2026-12-06T17:00:00+05:30",
     "end": "2026-12-06T22:00:00+05:30",
     "feel": "Patchy, then clear",
+    "band": "steady",
     "line": "A stuck stretch from 4:26pm to 5:51pm. Then the clearest part of the day from 5:51pm."
    }
   ],
@@ -251,6 +254,7 @@
     "start": "2026-12-06T06:29:34+05:30",
     "end": "2026-12-06T12:00:00+05:30",
     "feel": "Even",
+    "band": "steady",
     "line": "An unhurried start, which suits routine work."
    },
    {
@@ -259,7 +263,8 @@
     "range": "12 to 5pm",
     "start": "2026-12-06T12:00:00+05:30",
     "end": "2026-12-06T17:00:00+05:30",
-    "feel": "Even",
+    "feel": "Still even",
+    "band": "steady",
     "line": "A smooth afternoon, fine for routine work."
    },
    {
@@ -269,6 +274,7 @@
     "start": "2026-12-06T17:00:00+05:30",
     "end": "2026-12-06T22:00:00+05:30",
     "feel": "Patchy, then clear",
+    "band": "steady",
     "line": "A stuck stretch from 4:26pm to 5:51pm. Then the clearest part of the day from 5:51pm."
    }
   ],

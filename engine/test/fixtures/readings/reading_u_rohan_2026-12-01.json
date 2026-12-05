@@ -139,6 +139,7 @@
     "start": "2026-12-01T07:45:29+00:00",
     "end": "2026-12-01T12:00:00+00:00",
     "feel": "Clear and bright",
+    "band": "strong",
     "line": "The clearest part of the day from 8:26am. A good start, and a good time for the harder thing."
    },
    {
@@ -148,6 +149,7 @@
     "start": "2026-12-01T12:00:00+00:00",
     "end": "2026-12-01T17:00:00+00:00",
     "feel": "A slow patch",
+    "band": "steady",
     "line": "A stuck stretch from 1:51pm to 2:52pm. Otherwise, a steady afternoon, nothing out of the ordinary."
    },
    {
@@ -157,6 +159,7 @@
     "start": "2026-12-01T17:00:00+00:00",
     "end": "2026-12-01T22:00:00+00:00",
     "feel": "Clear and bright",
+    "band": "strong",
     "line": "Good for plans and people, if any are on."
    }
   ],
@@ -318,6 +321,7 @@
     "start": "2026-12-01T07:45:29+00:00",
     "end": "2026-12-01T12:00:00+00:00",
     "feel": "Clear and bright",
+    "band": "strong",
     "line": "The clearest part of the day from 8:26am. A good start, and a good time for the harder thing."
    },
    {
@@ -327,6 +331,7 @@
     "start": "2026-12-01T12:00:00+00:00",
     "end": "2026-12-01T17:00:00+00:00",
     "feel": "A slow patch",
+    "band": "steady",
     "line": "A stuck stretch from 1:51pm to 2:52pm. Otherwise, a steady afternoon, nothing out of the ordinary."
    },
    {
@@ -336,6 +341,7 @@
     "start": "2026-12-01T17:00:00+00:00",
     "end": "2026-12-01T22:00:00+00:00",
     "feel": "Clear and bright",
+    "band": "strong",
     "line": "Good for plans and people, if any are on."
    }
   ],

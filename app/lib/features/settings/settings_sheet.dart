@@ -4,11 +4,13 @@ import 'package:flutter/services.dart';
 import '../../core/theme.dart';
 import '../../data/cities.dart' show citiesCredit;
 import '../../state/profile.dart';
-import '../../core/time_format.dart';
 import '../../services/local_store.dart';
 import '../../services/invites.dart';
 import '../people/invite_consent.dart';
 import 'delete_data.dart';
+import 'note_time_sheet.dart';
+import '../../services/push.dart';
+import 'package:app_settings/app_settings.dart';
 
 /// A small settings sheet from the top bar: protect your readings (P4), sound (D32).
 Future<void> showSettingsSheet(BuildContext context) {
@@ -137,43 +139,72 @@ Future<void> linkGoogleAccount(BuildContext context) async {
   ));
 }
 
-/// Daily note time (default 7am). Stored only for now: notifications are not switched on yet.
+/// Daily note (4 Dec 2026, mockup design/mockups/daily-note.html, section 2b). Four states: off
+/// (tap to say yes), on (shows the time and city), paused, and blocked by the phone ("Turn on"
+/// opens the phone's own notification settings for Sitara). Builds without the daily note keep the
+/// old honest line, "starts once notes switch on".
 class _DailyNoteRow extends StatefulWidget {
   @override
   State<_DailyNoteRow> createState() => _DailyNoteRowState();
 }
 
 class _DailyNoteRowState extends State<_DailyNoteRow> {
-  int get _m => LocalStore.instance.dailyNoteMinutes;
-
   @override
   Widget build(BuildContext context) {
-    final label = LocalClock(_m ~/ 60, _m % 60).format();
+    final push = Push.instance;
+    if (push == null) return _row(context, null);
+    return ValueListenableBuilder<int>(valueListenable: push.changes, builder: (context, _, __) => _row(context, push));
+  }
+
+  Widget _row(BuildContext context, Push? push) {
+    final p = ProfileScope.read(context);
+    final m = LocalStore.instance.dailyNoteMinutes;
+    final time = noteTimeLabel(m);
+    final city = p.currentPlace?.name;
+    final state = push?.state;
+    final subtitle = switch (state) {
+      null => 'A short note about your day, each day at $time. Tap to change the time.',
+      NoteState.off => 'Off',
+      NoteState.on => city == null ? time : '$time, $city time',
+      NoteState.paused => 'Paused',
+      NoteState.blocked => "Off in your phone's settings",
+    };
     return ListTile(
       contentPadding: const EdgeInsets.symmetric(horizontal: 4),
-      leading: const Icon(Icons.notifications_none_rounded, color: SitaraColors.inkSoft),
-      // Notes are not switched on yet (Firebase pending), so the row says so plainly (Hitesh, 5 Dec 2026).
-      title: Row(children: [
-        Text('Daily note', style: SitaraType.body(16, color: SitaraColors.ink, weight: FontWeight.w500)),
-        const SizedBox(width: 8),
-        Container(
-          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-          decoration: BoxDecoration(
-            color: SitaraColors.dusk.withValues(alpha: 0.14),
-            borderRadius: BorderRadius.circular(99),
-          ),
-          child: Text('COMING SOON', style: SitaraType.label(10, color: SitaraColors.dusk)),
-        ),
-      ]),
-      subtitle: Text('A short note about your day, each day at $label. Tap to change the time.',
-          style: SitaraType.body(13, color: SitaraColors.muted)),
+      leading: Icon(state == NoteState.blocked ? Icons.notifications_off_outlined : Icons.notifications_none_rounded,
+          color: SitaraColors.inkSoft),
+      // Builds without Firebase keep the plain "Coming soon" row (Hitesh, 5 Dec 2026); builds with it
+      // show the real state.
+      title: push == null
+          ? Row(children: [
+              Text('Daily note', style: SitaraType.body(16, color: SitaraColors.ink, weight: FontWeight.w500)),
+              const SizedBox(width: 8),
+              Container(
+                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                decoration: BoxDecoration(
+                  color: SitaraColors.dusk.withValues(alpha: 0.14),
+                  borderRadius: BorderRadius.circular(99),
+                ),
+                child: Text('COMING SOON', style: SitaraType.label(10, color: SitaraColors.dusk)),
+              ),
+            ])
+          : Text('Daily note', style: SitaraType.body(16, color: SitaraColors.ink, weight: FontWeight.w500)),
+      subtitle: Text(subtitle, style: SitaraType.body(13, color: SitaraColors.muted)),
+      trailing: state == NoteState.blocked
+          ? Text('Turn on', style: SitaraType.body(13.5, color: SitaraColors.dusk, weight: FontWeight.w600))
+          : null,
       onTap: () async {
-        final t = await showTimePicker(
-          context: context,
-          initialTime: TimeOfDay(hour: _m ~/ 60, minute: _m % 60),
-          helpText: 'Daily note time',
-        );
-        if (t != null) setState(() => LocalStore.instance.dailyNoteMinutes = t.hour * 60 + t.minute);
+        if (state == NoteState.blocked) {
+          await AppSettings.openAppSettings(type: AppSettingsType.notification);
+          return;
+        }
+        if (state == NoteState.off) {
+          // Tapping the row is an explicit yes, so the phone's prompt may follow straight away.
+          final ok = await push!.enable();
+          if (!ok || !context.mounted) return;
+        }
+        if (context.mounted) await showNoteTimeSheet(context);
+        if (mounted) setState(() {});
       },
     );
   }

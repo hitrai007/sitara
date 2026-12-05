@@ -150,6 +150,7 @@
     "start": "2026-12-03T06:27:56+05:30",
     "end": "2026-12-03T12:00:00+05:30",
     "feel": "Low and slow",
+    "band": "rough",
     "line": "A slow start. The essentials are enough."
    },
    {
@@ -159,6 +160,7 @@
     "start": "2026-12-03T12:00:00+05:30",
     "end": "2026-12-03T17:00:00+05:30",
     "feel": "Patchy, then clear",
+    "band": "steady",
     "line": "A stuck stretch from 1:34pm to 2:59pm. Then the clearest part of the day from 2:59pm."
    },
    {
@@ -168,6 +170,7 @@
     "start": "2026-12-03T17:00:00+05:30",
     "end": "2026-12-03T22:00:00+05:30",
     "feel": "Even",
+    "band": "steady",
     "line": "A calm evening, fine at your own pace."
    }
   ],
@@ -343,6 +346,7 @@
     "start": "2026-12-03T06:27:56+05:30",
     "end": "2026-12-03T12:00:00+05:30",
     "feel": "Low and slow",
+    "band": "rough",
     "line": "A slow start. The essentials are enough."
    },
    {
@@ -352,6 +356,7 @@
     "start": "2026-12-03T12:00:00+05:30",
     "end": "2026-12-03T17:00:00+05:30",
     "feel": "Patchy, then clear",
+    "band": "steady",
     "line": "A stuck stretch from 1:34pm to 2:59pm. Then the clearest part of the day from 2:59pm."
    },
    {
@@ -361,6 +366,7 @@
     "start": "2026-12-03T17:00:00+05:30",
     "end": "2026-12-03T22:00:00+05:30",
     "feel": "Even",
+    "band": "steady",
     "line": "A calm evening, fine at their own pace."
    }
   ],

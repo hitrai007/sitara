@@ -26,9 +26,22 @@ class LocalStore {
   bool get arcHintSeen => _p?.getBool('arc_hint_seen') ?? false;
   set arcHintSeen(bool v) => _p?.setBool('arc_hint_seen', v);
 
-  /// Daily note time in minutes after midnight (default 7am). Stored only; nothing is scheduled yet.
+  /// Daily note time in minutes after midnight in the profile city (default 7am, D30), in 15 minute
+  /// steps. Sent to the server with the push token (services/push.dart).
   int get dailyNoteMinutes => _p?.getInt('daily_note_minutes') ?? 7 * 60;
   set dailyNoteMinutes(int v) => _p?.setInt('daily_note_minutes', v);
+
+  /// The person said yes to the real daily note (not just the old "almost ready" card).
+  bool get noteOn => _p?.getBool('note_on') ?? false;
+  set noteOn(bool v) => _p?.setBool('note_on', v);
+
+  /// "Pause daily notes" in the time sheet. The time is kept.
+  bool get notePaused => _p?.getBool('note_paused') ?? false;
+  set notePaused(bool v) => _p?.setBool('note_paused', v);
+
+  /// "Your daily note is ready" was shown to someone who said yes to the old card. Once only.
+  bool get noteReadyShown => _p?.getBool('note_ready_shown') ?? false;
+  set noteReadyShown(bool v) => _p?.setBool('note_ready_shown', v);
 
   Map<String, dynamic>? loadProfile() {
     final s = _p?.getString('profile');

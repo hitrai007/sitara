@@ -132,6 +132,7 @@
     "start": "2026-12-02T06:58:03+05:30",
     "end": "2026-12-02T12:00:00+05:30",
     "feel": "Easy",
+    "band": "good",
     "line": "An easy start. The awkward task feels lighter early on."
    },
    {
@@ -141,6 +142,7 @@
     "start": "2026-12-02T12:00:00+05:30",
     "end": "2026-12-02T17:00:00+05:30",
     "feel": "Patchy, then clear",
+    "band": "good",
     "line": "A stuck stretch from 12:10pm to 1:28pm. Then the clearest part of the day from 2:46pm."
    },
    {
@@ -150,6 +152,7 @@
     "start": "2026-12-02T17:00:00+05:30",
     "end": "2026-12-02T22:00:00+05:30",
     "feel": "Even",
+    "band": "steady",
     "line": "A gentle evening, with no rush in it."
    }
   ],
@@ -286,6 +289,7 @@
     "start": "2026-12-02T06:58:03+05:30",
     "end": "2026-12-02T12:00:00+05:30",
     "feel": "Easy",
+    "band": "good",
     "line": "An easy start. The awkward task feels lighter early on."
    },
    {
@@ -295,6 +299,7 @@
     "start": "2026-12-02T12:00:00+05:30",
     "end": "2026-12-02T17:00:00+05:30",
     "feel": "Patchy, then clear",
+    "band": "good",
     "line": "A stuck stretch from 12:10pm to 1:28pm. Then the clearest part of the day from 2:46pm."
    },
    {
@@ -304,6 +309,7 @@
     "start": "2026-12-02T17:00:00+05:30",
     "end": "2026-12-02T22:00:00+05:30",
     "feel": "Even",
+    "band": "steady",
     "line": "A gentle evening, with no rush in it."
    }
   ],

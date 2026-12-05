@@ -123,6 +123,7 @@
     "start": "2026-12-05T06:29:02+05:30",
     "end": "2026-12-05T12:00:00+05:30",
     "feel": "Clear, then patchy",
+    "band": "steady",
     "line": "A stuck stretch from 9:19am to 10:44am. Otherwise, a regular morning, good for getting small things out of the way."
    },
    {
@@ -132,6 +133,7 @@
     "start": "2026-12-05T12:00:00+05:30",
     "end": "2026-12-05T17:00:00+05:30",
     "feel": "Even",
+    "band": "steady",
     "line": "An unremarkable afternoon, easy to get through."
    },
    {
@@ -140,7 +142,8 @@
     "range": "5 to 10pm",
     "start": "2026-12-05T17:00:00+05:30",
     "end": "2026-12-05T22:00:00+05:30",
-    "feel": "Even",
+    "feel": "Still even",
+    "band": "steady",
     "line": "A quiet evening, with nothing pressing."
    }
   ],
@@ -251,6 +254,7 @@
     "start": "2026-12-05T06:29:02+05:30",
     "end": "2026-12-05T12:00:00+05:30",
     "feel": "Clear, then patchy",
+    "band": "steady",
     "line": "A stuck stretch from 9:19am to 10:44am. Otherwise, a regular morning, good for getting small things out of the way."
    },
    {
@@ -260,6 +264,7 @@
     "start": "2026-12-05T12:00:00+05:30",
     "end": "2026-12-05T17:00:00+05:30",
     "feel": "Even",
+    "band": "steady",
     "line": "An unremarkable afternoon, easy to get through."
    },
    {
@@ -268,7 +273,8 @@
     "range": "5 to 10pm",
     "start": "2026-12-05T17:00:00+05:30",
     "end": "2026-12-05T22:00:00+05:30",
-    "feel": "Even",
+    "feel": "Still even",
+    "band": "steady",
     "line": "A quiet evening, with nothing pressing."
    }
   ],

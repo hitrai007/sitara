@@ -123,6 +123,7 @@
     "start": "2026-12-05T07:00:19+05:30",
     "end": "2026-12-05T12:00:00+05:30",
     "feel": "A slow patch",
+    "band": "steady",
     "line": "A stuck stretch from 9:35am to 10:53am. Otherwise, a regular morning, good for getting small things out of the way."
    },
    {
@@ -132,6 +133,7 @@
     "start": "2026-12-05T12:00:00+05:30",
     "end": "2026-12-05T17:00:00+05:30",
     "feel": "Even",
+    "band": "steady",
     "line": "An unremarkable afternoon, easy to get through."
    },
    {
@@ -141,6 +143,7 @@
     "start": "2026-12-05T17:00:00+05:30",
     "end": "2026-12-05T22:00:00+05:30",
     "feel": "Easy",
+    "band": "good",
     "line": "The clearest part of the day from 5:22pm. Good for unhurried time with people."
    }
   ],
@@ -267,6 +270,7 @@
     "start": "2026-12-05T07:00:19+05:30",
     "end": "2026-12-05T12:00:00+05:30",
     "feel": "A slow patch",
+    "band": "steady",
     "line": "A stuck stretch from 9:35am to 10:53am. Otherwise, a regular morning, good for getting small things out of the way."
    },
    {
@@ -276,6 +280,7 @@
     "start": "2026-12-05T12:00:00+05:30",
     "end": "2026-12-05T17:00:00+05:30",
     "feel": "Even",
+    "band": "steady",
     "line": "An unremarkable afternoon, easy to get through."
    },
    {
@@ -285,6 +290,7 @@
     "start": "2026-12-05T17:00:00+05:30",
     "end": "2026-12-05T22:00:00+05:30",
     "feel": "Easy",
+    "band": "good",
     "line": "The clearest part of the day from 5:22pm. Good for unhurried time with people."
    }
   ],

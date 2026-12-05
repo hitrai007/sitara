@@ -33,7 +33,7 @@ export async function callerId(req: Request, db: SupabaseClient): Promise<string
 
 export interface ProfileRow {
   user_id: string; first_name: string; birth: Record<string, unknown>; city: { name: string; lat: number; lon: number; tz: string };
-  consent_at: string | null; natal: unknown | null;
+  consent_at: string | null; natal: unknown | null; last_open_at?: string | null; notes_on?: boolean;
 }
 
 /** The 7 days of memory before `date`, oldest first. */
@@ -56,22 +56,51 @@ export async function prepare(db: SupabaseClient, p: ProfileRow, date: string) {
   return makeReading(p.natal, p.city, date, p.first_name, memory, prev);
 }
 
-/** Saves a reading and its memory row. */
+/** Saves a reading and its memory row only if no reading exists for that person and date yet.
+ *  First write wins: a reading is never changed once written (Hitesh, 5 Dec 2026). Returns true if
+ *  this call saved it. The memory row is saved only with the reading that won. */
 // deno-lint-ignore no-explicit-any
-export async function save(db: SupabaseClient, uid: string, date: string, reading: any, status: "template" | "written", writer: unknown, memory?: DayMemory) {
-  const r = await db.from("readings").upsert({ user_id: uid, date, reading, status, writer, updated_at: new Date().toISOString() });
+export async function saveIfAbsent(db: SupabaseClient, uid: string, date: string, reading: any, status: "template" | "written", writer: unknown, memory?: DayMemory) {
+  const r = await db.from("readings")
+    .upsert({ user_id: uid, date, reading, status, writer, updated_at: new Date().toISOString() }, { onConflict: "user_id,date", ignoreDuplicates: true })
+    .select("date");
   if (r.error) throw r.error;
-  if (memory) {
+  const won = (r.data ?? []).length > 0;
+  if (won && memory) {
     const m = await db.from("reading_memory").upsert({ user_id: uid, date, good_for: memory.good_for, lines_used: memory.lines_used });
     if (m.error) throw m.error;
   }
+  return won;
 }
 
-/** Writes one reading now with a live call (first reading, edits, batch retries). Always saves a
- *  reading: the AI version if it passes the validator, otherwise the template. */
-export async function writeLive(db: SupabaseClient, client: Anthropic, p: ProfileRow, date: string) {
+/** The stored reading for a person and date, or null. */
+export async function storedReading(db: SupabaseClient, uid: string, date: string) {
+  const { data, error } = await db.from("readings").select("reading, status").eq("user_id", uid).eq("date", date).maybeSingle();
+  if (error) throw error;
+  return data as { reading: unknown; status: "template" | "written" } | null;
+}
+
+/** Deletes a person's readings and memory from `date` on, after they edit their birth details or
+ *  city (the one case where a reading is written again). */
+export async function clearFrom(db: SupabaseClient, uid: string, date: string) {
+  const a = await db.from("readings").delete().eq("user_id", uid).gte("date", date);
+  if (a.error) throw a.error;
+  const b = await db.from("reading_memory").delete().eq("user_id", uid).gte("date", date);
+  if (b.error) throw b.error;
+}
+
+/** Writes one reading now with a live call, unless one already exists. Saves the AI version if it
+ *  passes the validator, otherwise the template, and never overwrites. Returns the reading that is
+ *  stored afterwards (this one, or the one that got there first), its status and the writer record. */
+export async function writeLive(db: SupabaseClient, client: Anthropic, p: ProfileRow, date: string, onFacts?: (template: unknown) => void) {
+  const existing = await storedReading(db, p.user_id, date);
+  if (existing) return { ...existing, meta: null, existed: true };
   const { reading, brief, memory } = await prepare(db, p, date);
+  onFacts?.(reading);
   const res = await writeReading(client, brief, reading);
-  await save(db, p.user_id, date, res.reading, res.meta.fallback ? "template" : "written", res.meta, memory);
-  return res.meta;
+  const status = res.meta.fallback ? "template" : "written";
+  const won = await saveIfAbsent(db, p.user_id, date, res.reading, status, res.meta, memory);
+  if (won) return { reading: res.reading, status, meta: res.meta, existed: false };
+  const now = await storedReading(db, p.user_id, date);
+  return { ...(now ?? { reading: res.reading, status }), meta: res.meta, existed: true };
 }
