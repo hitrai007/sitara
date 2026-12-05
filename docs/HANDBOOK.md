@@ -1418,10 +1418,12 @@ for getting moving on something." It is the main habit loop behind the launch ta
 notification opt-in above 60%, day-7 retention above 25%, day-30 above 10%). Sitara is not a
 morning app; 7am is only the default.
 
-**Status (4 Dec 2026):** built and tested on branch `claude/project-thread-dt3xqp` (off
-`app-engine`), decided as D88 (the push design) and D89 (the tone). It cannot be switched on until
-Hitesh creates the Firebase project and the iPhone push key (12.6). The full page, with every file
-and the setup steps, is `docs/daily-note.md` on that branch; this section is its summary. Mockup:
+**Status (5 Dec 2026):** built and tested on branch `claude/project-thread-dt3xqp` (rebased on
+`main` at v0.9.2), decided as D88 (the push design) and D89 (the tone). Hitesh finished the Firebase
+side on 5 Dec (project, both apps, APNs key, service account, Supabase secret; 12.6 steps 1 to 6).
+Still to do before it works: fill `app/config/firebase.json`, run `0007_push.sql`, deploy `notify`,
+then a real-phone test. The full page, with every file and the setup steps, is `docs/daily-note.md`;
+this section is its summary. Mockup:
 `design/mockups/daily-note.html` (4.5), published at https://claude.ai/artifact/X1LmauiwV7cXxruEDZEJya.
 
 ### 12.1 Product rules, and why
@@ -1509,6 +1511,21 @@ reaching people who did not open the app is the whole point of retention.
   when the engine is on (`SITARA_SYNC`) **and** the Firebase values are in the build; otherwise the
   app behaves exactly like v0.9.0. Phone flags in `LocalStore`: `daily_note_minutes`, `note_on`,
   `note_paused`, `note_ready_shown`.
+- **`profiles.notes_on`** (added by the engine's `0008_on_open.sql`, write-on-open, D96 to D99): the
+  app sets it true while the note is on and the phone allows it, false otherwise (`Push._syncNotesOn`,
+  on every state change and every launch). It matters because readings are now written only for
+  people who open the app: the nightly batch writes tomorrow ahead for people who opened in the last
+  3 days, or the last 7 with notes on. Someone with notes on who has not opened for more than 7 days
+  has no reading, so `notify` sends nothing (it never invents a line).
+- **Note taps:** `Push.openedFromNote` is true when the app was opened by tapping the note. Home's
+  open signal (`Engine.opened`, on launch and on every return to the app) then sends
+  `source: "note_tap"` instead of `"open"` and clears the flag (`_openSource` in `home_screen.dart`).
+  The same return-to-app hook re-reads the phone's notification permission (`Push.refresh`).
+- **Settings row without Firebase:** builds with no `firebase.json` keep the "COMING SOON" badge and
+  "A short note about your day, each day at 7am. Tap to change the time." (Hitesh, 5 Dec 2026).
+- **iPhone project** (`app/ios/Runner`): `Runner.entitlements` with `aps-environment` (the Push
+  Notifications capability), `UIBackgroundModes` `remote-notification` in `Info.plist`,
+  `sitara-bowl.caf` in Copy Bundle Resources, and Device ID declared in `PrivacyInfo.xcprivacy`.
 
 ### 12.5 The tone, and why Android locks it
 
@@ -1519,10 +1536,11 @@ from it with ffmpeg. Copies also sit in `/mnt/project-files/daily-note/tones/`.
 
 On Android, `MainActivity.kt` creates the "Daily note" channel with this tone and no vibration.
 **Android locks a channel's sound once the channel exists on a phone**, so changing the tone later
-needs a new channel id in both `MainActivity.kt` and `fcm.ts`. On iPhone the `.caf` must be added to
-the Runner target's Copy Bundle Resources, or iOS plays the default sound.
+needs a new channel id in both `MainActivity.kt` and `fcm.ts`. On iPhone the `.caf` is in the Runner
+target's Copy Bundle Resources (`app/ios/Runner/sitara-bowl.caf`); without it iOS plays the default
+sound.
 
-### 12.6 One-time setup (Hitesh, about 20 minutes)
+### 12.6 One-time setup (Hitesh, about 20 minutes; steps 1 to 6 done 5 Dec 2026)
 
 1. Create the Firebase project "Sitara" at https://console.firebase.google.com as
    sitaratoday@gmail.com, **Google Analytics off** (we add no analytics SDK).
@@ -1533,19 +1551,24 @@ the Runner target's Copy Bundle Resources, or iOS plays the default sound.
 5. Project settings, Service accounts, "Generate new private key"; save the JSON as
    `~/.sitara/firebase-service-account.json` and back it up with the Play upload key. Never commit it.
 6. Supabase, Edge Functions, Secrets: add `FCM_SERVICE_ACCOUNT` with the whole JSON as its value.
-7. Run `supabase/0007_push.sql` in the SQL Editor.
-8. Deploy: `supabase functions deploy notify --no-verify-jwt`.
+7. Run `supabase/0007_push.sql`: Supabase dashboard, SQL Editor, New query, paste the whole file,
+   Run. It needs the vault secrets `project_url` and `cron_secret` that `0005` created. Safe to run
+   twice; independent of `0008`.
+8. Deploy from the repo root on the Mac, on this branch:
+   `sh engine/scripts/sync_supabase.sh && supabase functions deploy notify --no-verify-jwt --import-map supabase/functions/import_map.json --project-ref kjnpvzagetqrtottsiql`.
 
-Then fill `app/config/firebase.json` (gitignored; template `firebase.example.json`) with
-`FIREBASE_API_KEY`, `FIREBASE_PROJECT_ID`, `FIREBASE_SENDER_ID`, `FIREBASE_ANDROID_APP_ID` and
-`FIREBASE_IOS_APP_ID`. These ship inside every app and are not secret, but stay out of git. Build:
+Then run `python3 tools/make_firebase_config.py` from the repo root: it reads the two downloaded
+files and writes `app/config/firebase.json` (gitignored; template `firebase.example.json`) with
+`FIREBASE_API_KEY`, `FIREBASE_PROJECT_ID`, `FIREBASE_SENDER_ID`, `FIREBASE_ANDROID_APP_ID`,
+`FIREBASE_IOS_APP_ID` and `FIREBASE_IOS_API_KEY`. These ship inside every app and are not secret, but stay out of git. Build:
 
 ```
 flutter run --dart-define-from-file=config/supabase.json --dart-define-from-file=config/firebase.json
 ```
 
-iPhone also needs, in Xcode: the Push Notifications capability and Background Modes, Remote
-notifications (13).
+The iPhone push capability, background mode and tone are already in `app/ios/Runner` (12.4). If Xcode
+reports a provisioning error after the first build, open Runner, Signing & Capabilities, and let
+automatic signing refresh the profile (the App ID gains Push Notifications).
 
 ### 12.7 Privacy, testing, and what is not built
 
@@ -1815,7 +1838,7 @@ times with the city. `greetingFor(hour)`. `weekdayOf(date)`, `shiftContractDate(
 The file comes from the website project so app and site say the same thing.
 
 **`services/local_store.dart`**: `LocalStore` (shared_preferences): visit count, notification asks,
-arc hint seen, daily note time, `resetHints()`, yesterday check-ins (`checkIn`, `setCheckIn`),
+arc hint seen, daily note time, `noteOn`, `notePaused`, `noteReadyShown`, `resetHints()`, yesterday check-ins (`checkIn`, `setCheckIn`),
 Ask Sitara questions (`askQuestions`, `addAskQuestion`), `clearAll()` (Delete my data), `consentAt`, `engineCache`. Loaded in `main`.
 
 **`widgets/constellation.dart`**: `Constellation`, the 12 sign patterns.
@@ -1840,7 +1863,11 @@ Ask Sitara questions (`askQuestions`, `addAskQuestion`), `clearAll()` (Delete my
 **`features/people/`**: `details_form.dart` (`BirthDetails`, `openDetailsForm`, `describeBirth`),
 `day_for_sheet.dart` (`showDayForSheet`, `showProtectPrompt`).
 
-**`features/settings/settings_sheet.dart`**: `showSettingsSheet`, `linkGoogleAccount`.
+**`features/settings/settings_sheet.dart`**: `showSettingsSheet`, `linkGoogleAccount`. `_DailyNoteRow` shows the daily note's four states (off, time and city, paused, "Off in your phone's settings" with "Turn on").
+
+**`features/settings/note_time_sheet.dart`** (daily note): `showNoteTimeSheet`, `NoteTimeSheet` (a looping wheel of quarter hours, Save, Pause daily notes), `noteSlots`, `noteTimeLabel`.
+
+**`services/push.dart`** (daily note): `Push` (`init` from build-time Firebase values, `on`, `state` as `NoteState` off, on, paused or blocked, `refresh`, `enable`, `setMinutes`, `setPaused`, `forget`, `changes`). Registers the phone's push token with the server through `save_push_device`; the server sends the note. Full guide `docs/daily-note.md`.
 **`features/settings/delete_data.dart`**: `showDeleteDataSheet`.
 
 **`data/cities.dart`** (v0.7.1): `City`, `loadCities()` (reads `assets/content/cities.tsv` once), `searchCities(all, query, limit, prefer)` (name prefix first, the preferred country first, old names such as Bombay map to new).

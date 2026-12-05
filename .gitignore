@@ -28,3 +28,9 @@ supabase/functions/_shared/engine/
 # Store screenshot capture scratch
 tools/store-screens/raw/
 tools/store-screens/crops/
+# Daily note: Firebase build values and the files they come from (not secret, kept out of git anyway).
+app/config/firebase.json
+app/config/google-services.json
+app/config/GoogleService-Info.plist
+# The Firebase service account key belongs in ~/.sitara and the Supabase secret, never here.
+*firebase-service-account*.json
