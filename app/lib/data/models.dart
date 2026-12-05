@@ -180,6 +180,66 @@ class Remedy {
   const Remedy(this.planet, this.kind, this.title, this.text, this.why);
 }
 
+/// One small thing (D101, 5 Dec 2026): one easy, free action tied to a planet in today's sky.
+/// `until` is set for a daylight-only item: after it (local sunset) show the after-dark one instead.
+class SmallThing {
+  final String id;
+  final String planet;
+  final String kind; // action | wear | kindness | mantra
+  final String text;
+  final String why;
+  final String? until;
+  const SmallThing(this.id, this.planet, this.kind, this.text, this.why, this.until);
+
+  static SmallThing? maybe(Object? j) {
+    if (j is! Json || j['text'] is! String) return null;
+    return SmallThing(j['id'] as String? ?? '', j['planet'] as String? ?? '', j['kind'] as String? ?? 'action',
+        j['text'] as String, j['why'] as String? ?? '', j['until'] as String?);
+  }
+}
+
+/// A line from the good wish bank (engine/src/wishlines.ts). Person lines may hold `{name}`.
+class WishLine {
+  final String id;
+  final String text;
+  final String tag; // starters only: any | day | afternoon | evening | night
+  const WishLine(this.id, this.text, [this.tag = 'any']);
+  static WishLine from(Json j) => WishLine(j['id'] as String, j['text'] as String, j['tag'] as String? ?? 'any');
+  bool get hasName => text.contains('{name}');
+  String withName(String name) => text.replaceAll('{name}', name);
+}
+
+/// Today's good wish block (`home.wish`, 6 Dec 2026, docs/good-wish.md): Jupiter's hours the card may
+/// suggest, and the lines picked for this person. Null on days with no suitable hour.
+class WishBlock {
+  final List<TimeWindow> hours;
+  final bool thursday;
+  final WishLine story;
+  final List<WishLine> persons;
+  final WishLine open;
+  final List<WishLine> starters;
+  const WishBlock(this.hours, this.thursday, this.story, this.persons, this.open, this.starters);
+
+  static WishBlock? maybe(Object? j) {
+    if (j is! Json || j['hours'] is! List || j['story'] is! Json || j['open'] is! Json) return null;
+    final hours = [
+      for (final h in (j['hours'] as List).cast<Json>()) TimeWindow(h['start'] as String, h['end'] as String),
+    ];
+    if (hours.isEmpty) return null;
+    return WishBlock(
+      hours,
+      j['thursday'] == true,
+      WishLine.from(j['story'] as Json),
+      [for (final x in (j['persons'] as List? ?? const []).cast<Json>()) WishLine.from(x)],
+      WishLine.from(j['open'] as Json),
+      [for (final x in (j['starters'] as List? ?? const []).cast<Json>()) WishLine.from(x)],
+    );
+  }
+
+  /// Every line id the card shows, for the no-repeat memory (sent as `wish_shown`).
+  List<String> shownIds({WishLine? person}) => [story.id, if (person != null) person.id else open.id];
+}
+
 class Reading {
   final String userId;
   final String firstName; // the persona's name in mocks; swapped for the user's name in the UI
@@ -205,6 +265,9 @@ class Reading {
   final String? laterHeadline; // shown once the good hour has passed
   final String? laterSummary;
   final ReadingV5? v5; // the time-aware layout layer, when the engine provides it
+  final SmallThing? smallThing;
+  final SmallThing? smallThingAfterDark;
+  final WishBlock? wish;
 
   const Reading({
     required this.userId,
@@ -231,6 +294,9 @@ class Reading {
     this.laterHeadline,
     this.laterSummary,
     this.v5,
+    this.smallThing,
+    this.smallThingAfterDark,
+    this.wish,
   });
 
   /// `thirdPerson`: use the `home_third` copy, written about someone else ("it isn't {name}").
@@ -281,6 +347,10 @@ class Reading {
       laterHeadline: (h['later'] as Json?)?['headline'] as String?,
       laterSummary: (h['later'] as Json?)?['summary'] as String?,
       v5: h['parts'] is List ? ReadingV5.fromHome(h) : null,
+      smallThing: SmallThing.maybe(h['small_thing']),
+      smallThingAfterDark: SmallThing.maybe(h['small_thing_after_dark']),
+      // Your own day only: never in someone else's (home_third has none either).
+      wish: thirdPerson ? null : WishBlock.maybe(h['wish']),
     );
   }
 
@@ -316,6 +386,10 @@ class Reading {
       laterHeadline: laterHeadline == null ? null : swap(laterHeadline!),
       laterSummary: laterSummary == null ? null : swap(laterSummary!),
       v5: v5?.mapText(swap),
+      smallThing: smallThing,
+      smallThingAfterDark: smallThingAfterDark,
+      // Not swapped: its {name} is the person a wish is for, filled in on the card.
+      wish: wish,
     );
   }
 }

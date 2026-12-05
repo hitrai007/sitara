@@ -153,6 +153,13 @@ Call it as a signed-in POST with a JSON body:
   only the coordinates and zone are used.
 - `city` is where the person is now ("Where is Riya these days?"). Leave it out to use the caller's
   own city.
+- `link` (optional, 6 Dec 2026): for a friend who **joined from the caller's invite**, that invite's
+  code. Since 6 Dec a joining friend's birth time is not sent to the inviter's phone (the join screen
+  promises "Hitesh won't see your birth time"), so the app sends `birth` with `time_precision`
+  `unknown`. With `link`, the function checks `friend_links` (this code, this caller as inviter), reads
+  the friend's own saved chart from their profile row, and uses it for `shared` only, so the exact
+  shared hour still comes back while the time never leaves the server. `days` stay the version without
+  a birth time. The answer then has `linked: true`.
 
 Response `200`:
 

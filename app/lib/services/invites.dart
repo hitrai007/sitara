@@ -124,14 +124,24 @@ class InviteService {
     }
   }
 
-  /// Called when you tap "Ask <name>": stores your name and birth details under the code.
-  static Future<bool> create(String code, String inviterName, Map<String, dynamic> inviterDetails) async {
+  /// Called when you send an invite: stores your name and birth details under the code. `story` is
+  /// 'birth_time' (asking someone you added for their birth time) or 'new'; `prefill` (story 1 only)
+  /// is the birth date and place you typed for them, so they only add the time (6 Dec 2026). The
+  /// server clears it when they join, or after 30 days.
+  static Future<bool> create(String code, String inviterName, Map<String, dynamic> inviterDetails,
+      {String? story, Map<String, dynamic>? prefill}) async {
     final db = _db;
     if (db == null) return false;
     try {
       // Safe to repeat: a code that is already stored is left as it is.
       await db.from('invites').upsert(
-        {'code': code, 'inviter_name': inviterName, 'inviter_details': inviterDetails},
+        {
+          'code': code,
+          'inviter_name': inviterName,
+          'inviter_details': inviterDetails,
+          if (story != null) 'story': story,
+          if (prefill != null) 'prefill': prefill,
+        },
         onConflict: 'code',
         ignoreDuplicates: true,
       );
@@ -142,14 +152,22 @@ class InviteService {
     }
   }
 
-  static Future<({String name, Map<String, dynamic> details})?> get(String code) async {
+  /// The invite as the invited friend sees it: who sent it, their details (for the shared hour),
+  /// which story it is, and any pre-filled birth date and place.
+  static Future<({String name, Map<String, dynamic> details, String? story, Map<String, dynamic>? prefill})?> get(
+      String code) async {
     final db = _db;
     if (db == null) return null;
     try {
       final rows = await db.rpc('get_invite', params: {'p_code': code}) as List;
       if (rows.isEmpty) return null;
       final r = rows.first as Map<String, dynamic>;
-      return (name: r['inviter_name'] as String, details: (r['inviter_details'] as Map).cast<String, dynamic>());
+      return (
+        name: r['inviter_name'] as String,
+        details: (r['inviter_details'] as Map).cast<String, dynamic>(),
+        story: r['story'] as String?,
+        prefill: (r['prefill'] as Map?)?.cast<String, dynamic>(),
+      );
     } catch (e) {
       debugPrint('Sitara: invite lookup failed ($e)');
       return null;

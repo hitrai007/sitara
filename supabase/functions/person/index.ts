@@ -4,6 +4,11 @@
 // only (no AI call, no cost per call), in third person with "{name}" for the app to fill in.
 // Body (JSON): { birth: BirthInput without user_id, city?: {name, lat, lon, tz} }. city is where the
 // person is now; it defaults to the caller's city. Contract: docs/server-api.md section 2b.
+// Optional `link`: the invite code of a friend who joined from the caller's invite (6 Dec 2026). The
+// friend's birth time never reaches the caller's phone ("Hitesh won't see your birth time"), so the
+// app sends their details without a time; with `link`, the shared hour is worked out here from the
+// friend's own saved chart (their profile row), and only the hour comes back. Their own days stay the
+// version without a birth time.
 // Deploy with JWT verification on (the default).
 
 import { admin, callerId, json, type ProfileRow } from "../_shared/common.ts";
@@ -37,6 +42,17 @@ Deno.serve(async (req) => {
   const city = body.city ?? me?.city;
   if (!city) return json({ error: "no city" }, 400);
 
+  // A friend who joined from the caller's invite: their own chart, for the shared hour only.
+  // deno-lint-ignore no-explicit-any
+  let linked: any = null;
+  if (typeof body.link === "string" && /^[a-z0-9]{8,32}$/.test(body.link)) {
+    const { data: l } = await db.from("friend_links").select("invitee").eq("code", body.link).eq("inviter", uid).maybeSingle();
+    if (l?.invitee) {
+      const { data: f } = await db.from("profiles").select("natal, consent_at").eq("user_id", l.invitee).maybeSingle();
+      if (f?.natal && f.consent_at) linked = f.natal;
+    }
+  }
+
   try {
     const natal = makeNatal({
       user_id: "added", date: b.date, time: precision === "exact" ? b.time : null, time_precision: precision,
@@ -48,9 +64,10 @@ Deno.serve(async (req) => {
     let shared = null;
     if (me?.natal && me.city && me.consent_at) {
       const myToday = localNow(me.city.tz).date;
+      const them = linked ?? natal;
       shared = [
-        { ...pairDay(me.natal, me.city, natal, city, myToday, new Date().toISOString()), day: "today" },
-        { ...pairDay(me.natal, me.city, natal, city, addDays(myToday, 1)), day: "tomorrow" },
+        { ...pairDay(me.natal, me.city, them, city, myToday, new Date().toISOString()), day: "today" },
+        { ...pairDay(me.natal, me.city, them, city, addDays(myToday, 1)), day: "tomorrow" },
       ];
     }
     return json({
@@ -58,6 +75,8 @@ Deno.serve(async (req) => {
       chart: chartSummary(natal),
       confidence: days[1].reading.confidence,
       time_known: precision !== "unknown",
+      // The shared hour used the friend's own chart (birth time included) without revealing it.
+      linked: linked !== null,
       days,
       shared,
     });

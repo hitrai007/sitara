@@ -6,6 +6,9 @@ import '../../widgets/common.dart';
 import '../../services/invites.dart';
 import '../../services/local_store.dart';
 import '../../widgets/intro_stars.dart';
+import '../../data/models.dart';
+import '../../services/analytics.dart';
+import '../../services/engine.dart';
 
 /// The name on an invite this install arrived with (v0.7.0 friend loop).
 String? _inviter() {
@@ -23,6 +26,37 @@ class IntroStep extends StatefulWidget {
 
 class _IntroStepState extends State<IntroStep> {
   final _bindu = GlobalKey();
+  String? _story; // 'birth_time' or 'new' when this install came from an invite (6 Dec 2026)
+
+  @override
+  void initState() {
+    super.initState();
+    Analytics.log('onboard_step', {'step': 'intro'});
+    _readInvite();
+  }
+
+  /// The invite's story, and for story 1 the birth date and place the inviter typed, which pre-fill
+  /// onboarding so the friend only adds the time (they can change both).
+  Future<void> _readInvite() async {
+    final raw = LocalStore.instance.pendingInvite;
+    final inv = raw == null ? null : InviteService.parse(raw);
+    if (inv == null) return;
+    try {
+      if (Engine.on) await Engine.instance!.signedIn();
+      final got = await InviteService.get(inv.code);
+      if (got == null || !mounted) return;
+      final pre = got.prefill;
+      final p = ProfileScope.read(context);
+      if (got.story == 'birth_time' && pre != null && p.dob == null) {
+        p.update((p) {
+          if (pre['dob'] is String) p.dob = DateTime.tryParse(pre['dob'] as String);
+          if (pre['birthPlace'] is Map) p.birthPlace = Place.fromJson((pre['birthPlace'] as Map).cast<String, dynamic>());
+          p.prefilledBy = InviteService.firstName(got.name);
+        });
+      }
+      setState(() => _story = got.story);
+    } catch (_) {}
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -43,31 +77,63 @@ class _IntroStepState extends State<IntroStep> {
                 // Where the stars gather into the Bindu (drawn by IntroStars).
                 SizedBox(key: _bindu, height: 12, width: double.infinity),
                 const SizedBox(height: 22),
-                if (_inviter() != null) ...[
+                // An invite (6 Dec 2026): story 1 asks for the birth time; any other invite says who
+                // wants to find your shared hour. Either way the inviter never sees the birth time.
+                if (_inviter() != null && _story == 'birth_time') ...[
                   FadeRise(
                     delay: const Duration(milliseconds: 150),
-                    child: Text('${_inviter()} added you', style: SitaraType.body(15, color: SitaraColors.dusk)),
+                    child: Text('FROM ${_inviter()!.toUpperCase()}', style: SitaraType.label(11, color: SitaraColors.dusk)),
                   ),
                   const SizedBox(height: 10),
-                ],
-                FadeRise(
-                  delay: const Duration(milliseconds: 300),
-                  child: Text('How is your day?', style: SitaraType.display(44)),
-                ),
-                const SizedBox(height: 18),
-                FadeRise(
-                  delay: const Duration(milliseconds: 600),
-                  child: Text(
-                    'What the day ahead is like, and when it turns.',
-                    style: SitaraType.body(17),
+                  FadeRise(
+                    delay: const Duration(milliseconds: 300),
+                    child: Text('${_inviter()} asked for your birth time', style: SitaraType.display(36)),
                   ),
-                ),
+                  const SizedBox(height: 16),
+                  FadeRise(
+                    delay: const Duration(milliseconds: 600),
+                    child: Text(
+                      'Add your birth time, and Sitara finds the exact hour that suits you both today. '
+                      'You also get your own good hours, every day.',
+                      style: SitaraType.body(17),
+                    ),
+                  ),
+                  const SizedBox(height: 12),
+                  FadeRise(
+                    delay: const Duration(milliseconds: 750),
+                    child: Text("${_inviter()} won't see your birth time. ${_inviter()} only sees the hour you share.",
+                        style: SitaraType.body(14, color: SitaraColors.muted)),
+                  ),
+                ] else ...[
+                  if (_inviter() != null) ...[
+                    FadeRise(
+                      delay: const Duration(milliseconds: 150),
+                      child: Text('${_inviter()} wants to find your shared hour',
+                          style: SitaraType.body(15, color: SitaraColors.dusk)),
+                    ),
+                    const SizedBox(height: 10),
+                  ],
+                  FadeRise(
+                    delay: const Duration(milliseconds: 300),
+                    child: Text('How is your day?', style: SitaraType.display(44)),
+                  ),
+                  const SizedBox(height: 18),
+                  FadeRise(
+                    delay: const Duration(milliseconds: 600),
+                    child: Text(
+                      _inviter() == null
+                          ? 'What the day ahead is like, and when it turns.'
+                          : "What the day ahead is like, and when it turns. ${_inviter()} won't see your birth time.",
+                      style: SitaraType.body(17),
+                    ),
+                  ),
+                ],
                 const Spacer(flex: 4),
                 FadeRise(
                   delay: const Duration(milliseconds: 900),
                   child: Column(
                     children: [
-                      SitaraButton(label: 'Begin', onPressed: onBegin),
+                      SitaraButton(label: _story == 'birth_time' ? 'Add my birth time' : 'Begin', onPressed: onBegin),
                       const SizedBox(height: 16),
                       // D12 and D83: consent before collecting birth data, as one quiet line that
                       // says where they are kept, why, and how to undo it (approved 4 Dec 2026).

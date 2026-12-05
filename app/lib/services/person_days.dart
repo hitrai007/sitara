@@ -27,6 +27,9 @@ class PersonDays {
 
   bool get timeKnown => json['time_known'] as bool? ?? false;
 
+  /// The shared hour came from a joined friend's own chart (their birth time stays with them).
+  bool get linked => json['linked'] as bool? ?? false;
+
   String? dateAt(int d) => _day(d)?['date'] as String?;
 
   /// The reading, already about the person ("{name}" is filled in by `personalised`).
@@ -92,6 +95,9 @@ class PersonDays {
           place: f.birthPlace!,
         ),
         if ((f.currentPlace ?? fallbackCity) != null) 'city': (f.currentPlace ?? fallbackCity)!.toJson(),
+        // Joined from your invite (6 Dec 2026): their birth time stays with them, so the server works
+        // out the shared hour from their own saved chart. The code proves the link; no name is sent.
+        if (f.joined && f.inviteCode != null) 'link': f.inviteCode,
       };
 
   /// Fetches (or returns the cached) days for this person. Null when offline or not configured.

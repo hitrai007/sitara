@@ -35,7 +35,9 @@ class _DobStepState extends State<DobStep> {
       step: 2,
       onBack: widget.onBack,
       question: 'When were you born?',
-      hint: 'Your date of birth tells us your Sun sign.',
+      hint: ProfileScope.read(context).prefilledBy != null
+          ? 'From ${ProfileScope.read(context).prefilledBy}\'s entry. You can change it.'
+          : 'Your date of birth tells us your Sun sign.',
       action: SitaraButton(
         label: 'Continue',
         onPressed: () {
@@ -290,7 +292,9 @@ class _PlaceStepState extends State<PlaceStep> {
       onBack: widget.onBack,
       question: widget.isBirth ? 'Where were you born?' : 'Where are you now?',
       hint: widget.isBirth
-          ? 'The town or city is enough.'
+          ? (p.prefilledBy != null && p.birthPlace != null
+              ? 'From ${p.prefilledBy}\'s entry. You can change it.'
+              : 'The town or city is enough.')
           : 'Your best hours each day depend on sunrise where you live. You can change this when you travel.',
       action: SitaraButton(
         label: widget.isBirth ? 'Continue' : 'Show me my day',

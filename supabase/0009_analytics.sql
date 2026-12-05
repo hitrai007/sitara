@@ -20,7 +20,11 @@
 --   invites.taps         how many times an invite link was opened by a person (not a bot). The tap
 --                        rows themselves are deleted after an hour, so this is the lasting count.
 --   invites.story        which invite message was sent: 'birth_time' (asking a person already added
---                        for their birth time) or 'new'. Set by the app; used only for counts.
+--                        for their birth time) or 'new'. Set by the app; used for counts and for
+--                        the friend's join screen wording.
+--   invites.prefill      story 1 only: the birth date and place the inviter typed for the friend, so
+--                        the friend only adds the time. Cleared on join or after 30 days.
+--   get_invite           now also returns prefill and story; accept_invite clears prefill.
 --   storage invite-cards public bucket for each invite's card image (file name = invite code), shown
 --                        as the link preview in WhatsApp, iMessage and others. The card shows the
 --                        inviter's first name and good hour only, never birth details.
@@ -53,8 +57,45 @@ alter table public.profiles add column if not exists wish_seen text[] not null d
 alter table public.invites add column if not exists taps int not null default 0;
 alter table public.invites add column if not exists story text
   check (story is null or story in ('birth_time', 'new'));
--- The app inserts invites itself (0001 grants insert to authenticated), so it may set story.
-grant insert (story) on public.invites to authenticated;
+-- The app inserts invites itself (0001 grants insert on the table to authenticated), so it may set
+-- story and prefill.
+
+-- Story 1 invites ("I added you, could you add your birth time?") carry the birth date and birth
+-- place the inviter typed for the friend, so the friend does not type them again. Never a birth
+-- time, never a name. Shown only to whoever opens the invite code, cleared when the friend joins,
+-- and cleared after 30 days by the daily job below. Covered by a privacy policy sentence.
+alter table public.invites add column if not exists prefill jsonb;
+
+drop function if exists public.get_invite(text);
+create function public.get_invite(p_code text)
+returns table (inviter_name text, inviter_details jsonb, prefill jsonb, story text)
+language sql security definer set search_path = public as $$
+  select i.inviter_name, i.inviter_details,
+         case when i.created_at > now() - interval '30 days' then i.prefill end, i.story
+  from public.invites i where i.code = p_code;
+$$;
+revoke all on function public.get_invite(text) from public, anon;
+grant execute on function public.get_invite(text) to authenticated;
+
+create or replace function public.accept_invite(p_code text, p_name text, p_details jsonb)
+returns boolean
+language plpgsql security definer set search_path = public as $$
+declare v_inviter uuid;
+begin
+  select inviter into v_inviter from public.invites where code = p_code;
+  if v_inviter is null or v_inviter = auth.uid() then return false; end if;
+  insert into public.friend_links (code, inviter, invitee, invitee_name, invitee_details)
+  values (p_code, v_inviter, auth.uid(), p_name, p_details)
+  on conflict (code) do nothing;
+  update public.invites set prefill = null where code = p_code;  -- used: the pre-filled details go
+  return true;
+end;
+$$;
+
+-- Daily at 03:20 UTC: pre-filled details older than 30 days are removed.
+select cron.unschedule('sitara-invite-prefill') where exists (select 1 from cron.job where jobname = 'sitara-invite-prefill');
+select cron.schedule('sitara-invite-prefill', '20 3 * * *',
+  $$update public.invites set prefill = null where prefill is not null and created_at < now() - interval '30 days'$$);
 
 create or replace function public.record_invite_tap(
   p_code text, p_from text, p_ip_hash text, p_platform text, p_sw int, p_sh int, p_tz text)
@@ -94,6 +135,17 @@ create policy "invite card upload" on storage.objects for insert to authenticate
     and exists (select 1 from public.invites i
                 where i.inviter = auth.uid() and storage.objects.name = i.code || '.png')
   );
+
+-- Re-sending an invite on another day replaces its card (the good hour changes), so the creator may
+-- also read and overwrite their own card (Storage upsert needs both).
+drop policy if exists "invite card replace" on storage.objects;
+create policy "invite card replace" on storage.objects for update to authenticated
+  using (bucket_id = 'invite-cards'
+         and exists (select 1 from public.invites i where i.inviter = auth.uid() and storage.objects.name = i.code || '.png'));
+drop policy if exists "invite card read own" on storage.objects;
+create policy "invite card read own" on storage.objects for select to authenticated
+  using (bucket_id = 'invite-cards'
+         and exists (select 1 from public.invites i where i.inviter = auth.uid() and storage.objects.name = i.code || '.png'));
 
 -- 5. Report views (read with the service role or in the SQL Editor; closed to the app) -------------
 

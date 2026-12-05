@@ -1,4 +1,5 @@
 import 'dart:async';
+import '../../services/analytics.dart';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -86,6 +87,7 @@ class _AskSitaraTileState extends State<AskSitaraTile> {
     if (q.isEmpty) return;
     HapticFeedback.lightImpact();
     LocalStore.instance.addAskQuestion(q);
+    Analytics.log('ask_sent'); // the question itself never leaves the phone
     _c.clear();
     FocusScope.of(context).unfocus();
     await showModalBottomSheet<void>(
