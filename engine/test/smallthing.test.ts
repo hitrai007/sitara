@@ -23,6 +23,7 @@ test("the bank: 10 per planet, unique ids, safe and plain wording", () => {
       assert.ok(!ids.has(t.id), t.id); ids.add(t.id);
       assert.ok(t.id.startsWith(planet.toLowerCase() + "-"), t.id);
       assert.ok(!banned.test(t.text) && !banned.test(t.why), `${t.id}: ${t.text} / ${t.why}`);
+      if (t.kind === "kindness") assert.ok(!/\b(food|eat\w*|drink\w*|sweet\w*|snack\w*|tea|coffee|meal)\b/i.test(t.text), `${t.id}: no food or drink in a kindness (allergies)`);
       assert.ok(/[.!"]$/.test(t.text) && t.text.length <= 100, `${t.id} reads as one short sentence`);
     }
   }

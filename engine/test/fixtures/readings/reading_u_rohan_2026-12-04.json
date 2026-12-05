@@ -210,8 +210,8 @@
   "small_thing": {
    "id": "moon-9",
    "kind": "kindness",
-   "text": "Offer someone a little of what you're eating, if you can.",
-   "why": "Rice and milk were the Moon's traditional gifts; sharing food is the modern version.",
+   "text": "Offer to do one small chore for someone at home.",
+   "why": "The Moon stands for care and home, and looking after someone is its part in the tradition of giving.",
    "planet": "Moon"
   },
   "small_thing_after_dark": null
