@@ -18,7 +18,8 @@
   "You're in the best part of today, until {t}.",
   "The evening keeps its pace.",
   "More energy than usual, which suits something active.",
-  "A productive day, good for moving something already started forward."
+  "A productive day, good for moving something already started forward.",
+  "small:jupiter-8"
  ],
  "home": {
   "headline": "A good day, with your best hour at 5:23pm.",
@@ -98,18 +99,6 @@
     "text": "5:23 to 6:31pm is the hour that works best with your chart today, and it stays clear of the day's slower windows."
    }
   ],
-  "remedies": [
-   {
-    "planet": "Jupiter",
-    "kind": "habit",
-    "title": "Thank a teacher",
-    "text": "Send a short note to someone who once taught you something. One line is plenty.",
-    "why": "Jupiter is the teacher. Honouring one invites good advice back to you."
-   }
-  ],
-  "remedy_callback": null,
-  "remedy_heading": "To make the most of it",
-  "remedy_intro": "The sky is on your side today. A small ritual helps you keep it that way.",
   "during": "You're in your good hour now, until 6:31pm.",
   "later": {
    "headline": "Your good hour was at 5:23pm. The rest of the day keeps its pace.",
@@ -214,7 +203,15 @@
     "tag": "Leave empty",
     "text": "8:19am to 9:37am is Rahu kaal in Delhi today, a daily stretch kept free of new starts."
    }
-  ]
+  ],
+  "small_thing": {
+   "id": "jupiter-8",
+   "kind": "kindness",
+   "text": "Teach someone a small thing you know well.",
+   "why": "Sharing knowledge is Jupiter's traditional gift.",
+   "planet": "Jupiter"
+  },
+  "small_thing_after_dark": null
  },
  "home_third": {
   "headline": "A good day, with {name}'s best hour at 5:23pm.",
@@ -294,9 +291,6 @@
     "text": "5:23 to 6:31pm is the hour that works best with {name}'s chart today, and it stays clear of the day's slower windows."
    }
   ],
-  "remedy_callback": null,
-  "remedy_heading": "To make the most of it",
-  "remedy_intro": "The sky is on their side today. A small ritual helps them keep it that way.",
   "during": "{name} is in their good hour now, until 6:31pm.",
   "later": {
    "headline": "{name}'s good hour was at 5:23pm. The rest of the day keeps its pace.",

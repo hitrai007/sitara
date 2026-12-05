@@ -31,7 +31,7 @@ const count: Record<string, Record<string, number>> = { tone: {}, headline_area:
 const inc = (k: string, v: string) => (count[k][v] = (count[k][v] ?? 0) + 1);
 const suitsCount: Record<string, number> = {};
 let suitsRepeat7 = 0, suitsDays = 0;
-let days = 0, hard = 0, noBest = 0, friendly = 0, avoid = 0, night = 0, sameArea = 0, sameRemedy = 0;
+let days = 0, hard = 0, noBest = 0, friendly = 0, avoid = 0, night = 0, sameArea = 0, sameSmallPlanets = 0;
 const hardRuns: number[] = [];
 const t0 = Date.now();
 for (let i = 0; i < N; i++) {
@@ -57,9 +57,9 @@ for (let i = 0; i < N; i++) {
     if (b.avoid) avoid++;
     if (b.night_event) night++;
     if (prev && prev.headline_area === b.headline_area) sameArea++;
-    const rem = b.remedies.map((r) => `${r.planet}${r.index}`).join();
-    if (rem === prevRem) sameRemedy++;
-    prevRem = rem;
+    const sp = b.small_planets.join();
+    if (sp === prevRem) sameSmallPlanets++;
+    prevRem = sp;
     if (b.hard) { hard++; run++; } else if (run) { hardRuns.push(run); run = 0; }
     if (b.suits) {
       suitsDays++;
@@ -79,7 +79,7 @@ console.log(JSON.stringify({ tuning: TUNING, people: N, days_each: D, start: STA
 console.log("tone:", dist(count.tone));
 console.log("hard days:", pct(hard), "| hard runs (length: count, 5 = 5+):", JSON.stringify(runHist), "| longest:", Math.max(...hardRuns));
 console.log("headline area:", dist(count.headline_area));
-console.log("same headline area as yesterday:", pct(sameArea), "| same remedies as yesterday:", pct(sameRemedy));
+console.log("same headline area as yesterday:", pct(sameArea), "| same small-thing planets as yesterday:", pct(sameSmallPlanets));
 console.log("start flag:", dist(count.start_flag));
 console.log("best hour found:", pct(days - noBest), "| hour lord friendly (gets a 'suits' line):", pct(friendly));
 console.log("best hour part of day:", dist(count.part_of_day));

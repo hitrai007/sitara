@@ -1,131 +1,216 @@
-// Sitara's content tables: remedies and plain-English meanings. Product copy, so this file is
+// Sitara's content tables: one small thing per planet, and plain-English meanings. Product copy, so this file is
 // Sitara specific (another app would bring its own). Generated once from tools/make_readings.py;
 // edit here from now on. No em dashes.
 
-export interface Remedy { kind: string; title: string; text: string; why: string }
+export type SmallThingKind = "action" | "wear" | "kindness" | "mantra";
+/** One small thing (5 Dec 2026, replaces the old remedies; the word "remedy" is not used). `id` is
+ *  stable: it is stored per person for the 14-day no-repeat, so add new items at the end of a planet's
+ *  list and never reorder or reuse ids. `day`: daylight only, hidden after local sunset. */
+export interface SmallThing { id: string; kind: SmallThingKind; text: string; why: string; day?: boolean }
 
-/** Free, easy remedies per planet (D25: no gemstones, nothing paid). */
-export const REMEDIES: Record<string, Remedy[]> = {
+/** "One small thing" per planet: 10 each, free and easy (D25), drafted with Grok and edited by
+ *  Hitesh (5 Dec 2026). Safety rule for every item: nothing involving unfamiliar places, strangers,
+ *  physical strain, or food or health claims, and wording a first-time reader cannot misread.
+ *  Mantras are shown only in India, never in a person's first 14 days, at most once in 10 days. */
+export const SMALL_THINGS: Record<string, SmallThing[]> = {
+  "Sun": [
+    { id: "sun-1", kind: "action", text: "Stand in daylight for two minutes.",
+      why: "The Sun stands for light and vitality.", day: true },
+    { id: "sun-2", kind: "action", text: "Open a curtain or window and let the light in.",
+      why: "The Sun is light itself; letting it in suits its day.", day: true },
+    { id: "sun-3", kind: "action", text: "Sit up tall and take three slow breaths.",
+      why: "The Sun is tied to confidence and how you carry yourself." },
+    { id: "sun-4", kind: "action", text: "Write down one thing you did well recently, on paper or your phone.",
+      why: "The Sun stands for your sense of self." },
+    { id: "sun-5", kind: "action", text: "Make one small decision you've been putting off.",
+      why: "The Sun rules leadership, starting with leading yourself." },
+    { id: "sun-6", kind: "wear", text: "Wear or keep something orange or gold near you.",
+      why: "Orange and gold are the Sun's traditional colours." },
+    { id: "sun-7", kind: "kindness", text: "Tell someone exactly what they did well.",
+      why: "The Sun stands for recognition, and giving it is a modern take on the tradition of giving." },
+    { id: "sun-8", kind: "kindness", text: "Give credit to someone who helped you.",
+      why: "The Sun is about being seen; help someone else be seen." },
+    { id: "sun-9", kind: "kindness", text: "Message someone you look up to, just to say thanks.",
+      why: "The Sun is linked to elders and mentors." },
+    { id: "sun-10", kind: "mantra", text: "If you like, say \"Om Suryaya Namah\" softly, a few times. It means \"I bow to the Sun\".",
+      why: "A traditional greeting to the Sun as the source of light." },
+  ],
   "Moon": [
-    {
-      "kind": "water",
-      "title": "Drink water slowly",
-      "text": "Keep a glass of water close and take slow sips through the day. Let each one feel like a small pause.",
-      "why": "The Moon rules water and the mind, so calm water helps calm the mood."
-    },
-    {
-      "kind": "mantra",
-      "title": "Om Som Somaya Namah",
-      "text": "Say it softly 11 times, morning or night. Let your breath slow down with the words.",
-      "why": "This is the Moon's own mantra, a gentle way to steady the heart."
-    },
-    {
-      "kind": "colour",
-      "title": "Wear something white or silver",
-      "text": "A white shirt, a silver ring, even a pale scarf. Something soft and light, like moonlight.",
-      "why": "White is the Moon's colour, a quiet reminder to stay cool and kind."
-    }
+    { id: "moon-1", kind: "action", text: "Sip a glass of water slowly.",
+      why: "The Moon rules water and the body's rhythms." },
+    { id: "moon-2", kind: "action", text: "Take five slow breaths, longer out than in.",
+      why: "The Moon stands for the mind, and a slow moment suits it." },
+    { id: "moon-3", kind: "action", text: "Put your feet up for five minutes.",
+      why: "The Moon is linked to rest and comfort." },
+    { id: "moon-4", kind: "action", text: "Name how you feel right now in one word.",
+      why: "The Moon stands for feelings." },
+    { id: "moon-5", kind: "action", text: "Make yourself a warm drink and drink it slowly.",
+      why: "The Moon is nourishment and comfort." },
+    { id: "moon-6", kind: "wear", text: "Wear or keep something white or pale near you.",
+      why: "White and silver are the Moon's traditional colours." },
+    { id: "moon-7", kind: "kindness", text: "Message someone who has looked after you.",
+      why: "The Moon stands for care, and returning it is its part in the tradition of giving." },
+    { id: "moon-8", kind: "kindness", text: "Ask someone how they really are, and listen.",
+      why: "The Moon rules emotions, yours and other people's." },
+    { id: "moon-9", kind: "kindness", text: "Offer someone a little of what you're eating, if you can.",
+      why: "Rice and milk were the Moon's traditional gifts; sharing food is the modern version." },
+    { id: "moon-10", kind: "mantra", text: "If you like, say \"Om Chandraya Namah\" softly, a few times. It means \"I bow to the Moon\".",
+      why: "A traditional greeting to the Moon, keeper of the mind." },
   ],
   "Mars": [
-    {
-      "kind": "habit",
-      "title": "Move before noon",
-      "text": "A brisk walk, a few stairs, a short run. Let your body burn off the extra heat early.",
-      "why": "Mars is energy. Used early, it turns into drive instead of irritation."
-    },
-    {
-      "kind": "mantra",
-      "title": "Om Angarakaya Namah",
-      "text": "Say it 9 times before a demanding task, steady and unhurried.",
-      "why": "Mars' mantra channels courage without the sharp edges."
-    }
+    { id: "mars-1", kind: "action", text: "Walk at an easy pace for five minutes, wherever you are.",
+      why: "Mars stands for energy and moving your body." },
+    { id: "mars-2", kind: "action", text: "Reach your arms up gently, then let them drop. Do it three times.",
+      why: "Mars stands for strength." },
+    { id: "mars-3", kind: "action", text: "Spend five minutes on the task you've been dodging.",
+      why: "Mars is courage and getting started." },
+    { id: "mars-4", kind: "action", text: "Stand up and shake out your hands and shoulders.",
+      why: "Mars stands for physical energy, and a little movement suits it." },
+    { id: "mars-5", kind: "action", text: "Press your palms together gently for ten seconds, then let go.",
+      why: "Mars stands for strength; a short, steady press suits it." },
+    { id: "mars-6", kind: "wear", text: "Wear or keep something red near you.",
+      why: "Red is Mars's traditional colour." },
+    { id: "mars-7", kind: "kindness", text: "Offer to help someone with a small practical task.",
+      why: "Lending your strength is Mars's part in the tradition of giving." },
+    { id: "mars-8", kind: "kindness", text: "Message a sibling, or someone who feels like one.",
+      why: "Mars is traditionally linked to siblings." },
+    { id: "mars-9", kind: "kindness", text: "Tell someone you've got their back.",
+      why: "Mars stands for protection." },
+    { id: "mars-10", kind: "mantra", text: "If you like, say \"Om Mangalaya Namah\" softly, a few times. It means \"I bow to Mars\".",
+      why: "A traditional greeting to Mars, the planet of courage." },
   ],
   "Mercury": [
-    {
-      "kind": "colour",
-      "title": "Wear a touch of green",
-      "text": "A green top, a leaf on your desk, a green pen. Small is enough.",
-      "why": "Green belongs to Mercury, the planet of clear words and quick thinking."
-    },
-    {
-      "kind": "mantra",
-      "title": "Om Budhaya Namah",
-      "text": "Say it 7 times before an important conversation or email.",
-      "why": "Mercury's mantra helps the right words arrive at the right time."
-    }
+    { id: "mercury-1", kind: "action", text: "Write down three things on your mind, on paper or your phone.",
+      why: "Mercury rules thought and writing." },
+    { id: "mercury-2", kind: "action", text: "Look up one new word and use it once today.",
+      why: "Mercury is language and learning." },
+    { id: "mercury-3", kind: "action", text: "Read one page of something you enjoy.",
+      why: "Mercury is the curious, reading mind." },
+    { id: "mercury-4", kind: "action", text: "Reply to one message you've been putting off.",
+      why: "Mercury rules communication." },
+    { id: "mercury-5", kind: "action", text: "Do one small puzzle, like a crossword clue or a riddle.",
+      why: "Mercury is wit and a quick mind." },
+    { id: "mercury-6", kind: "wear", text: "Wear or keep something green near you, even a plant.",
+      why: "Green is Mercury's traditional colour." },
+    { id: "mercury-7", kind: "kindness", text: "Share something useful you know with someone.",
+      why: "Passing knowledge on is Mercury's part in the tradition of giving." },
+    { id: "mercury-8", kind: "kindness", text: "Answer someone's question with extra patience.",
+      why: "Mercury rules speech and how we explain things." },
+    { id: "mercury-9", kind: "kindness", text: "Send someone something that will make them laugh.",
+      why: "Mercury is wit and humour." },
+    { id: "mercury-10", kind: "mantra", text: "If you like, say \"Om Budhaya Namah\" softly, a few times. It means \"I bow to Mercury\".",
+      why: "A traditional greeting to Mercury, the planet of the mind." },
   ],
   "Jupiter": [
-    {
-      "kind": "habit",
-      "title": "Thank a teacher",
-      "text": "Send a short note to someone who once taught you something. One line is plenty.",
-      "why": "Jupiter is the teacher. Honouring one invites good advice back to you."
-    },
-    {
-      "kind": "colour",
-      "title": "Wear something yellow",
-      "text": "A soft yellow, like early sun. A scarf, a shirt or a flower on the table.",
-      "why": "Yellow is Jupiter's colour, linked with growth and good judgement."
-    }
+    { id: "jupiter-1", kind: "action", text: "Write down one thing you're grateful for, on paper or your phone.",
+      why: "Jupiter is gratitude and abundance." },
+    { id: "jupiter-2", kind: "action", text: "Read a few lines of something wise or uplifting.",
+      why: "Jupiter stands for wisdom." },
+    { id: "jupiter-3", kind: "action", text: "Write down one thing you learned this week, on paper or your phone.",
+      why: "Jupiter is growth and learning." },
+    { id: "jupiter-4", kind: "action", text: "Think of one hopeful thing about the days ahead.",
+      why: "Jupiter is hope and optimism." },
+    { id: "jupiter-5", kind: "action", text: "Ask yourself what a wise friend would say right now.",
+      why: "Jupiter is the teacher and guide." },
+    { id: "jupiter-6", kind: "wear", text: "Wear or keep something yellow near you.",
+      why: "Yellow is Jupiter's traditional colour." },
+    { id: "jupiter-7", kind: "kindness", text: "Thank someone who taught you something.",
+      why: "Jupiter rules teachers, and saying thanks is its part in the tradition of giving." },
+    { id: "jupiter-8", kind: "kindness", text: "Teach someone a small thing you know well.",
+      why: "Sharing knowledge is Jupiter's traditional gift." },
+    { id: "jupiter-9", kind: "kindness", text: "Give someone ten minutes of your time, just for them.",
+      why: "Jupiter is generosity." },
+    { id: "jupiter-10", kind: "mantra", text: "If you like, say \"Om Brihaspataye Namah\" softly, a few times. It means \"I bow to Jupiter\".",
+      why: "A traditional greeting to Jupiter, the planet of wisdom." },
   ],
   "Venus": [
-    {
-      "kind": "habit",
-      "title": "Bring fresh flowers home",
-      "text": "Even one stem in a glass. Put it where you will see it this evening.",
-      "why": "Venus loves beauty and ease, and small beauty softens the whole day."
-    },
-    {
-      "kind": "mantra",
-      "title": "Om Shukraya Namah",
-      "text": "Say it 6 times in the evening, slowly, with your eyes closed.",
-      "why": "Venus' mantra invites warmth into relationships."
-    }
+    { id: "venus-1", kind: "action", text: "Put on a song you love and just listen.",
+      why: "Venus is music and pleasure." },
+    { id: "venus-2", kind: "action", text: "Tidy one corner of your space so it looks nice to you.",
+      why: "Venus is beauty and harmony." },
+    { id: "venus-3", kind: "action", text: "Smell something you love, like tea, soap or a flower.",
+      why: "Venus rules the senses." },
+    { id: "venus-4", kind: "action", text: "Doodle anything for five minutes, on paper or your phone.",
+      why: "Venus is art and making things beautiful." },
+    { id: "venus-5", kind: "action", text: "Eat something you enjoy slowly, really tasting it.",
+      why: "Venus is pleasure and taste." },
+    { id: "venus-6", kind: "wear", text: "Wear or keep something white or soft pink near you.",
+      why: "White and soft pastels belong to Venus." },
+    { id: "venus-7", kind: "kindness", text: "Pay someone a sincere compliment.",
+      why: "Venus is love and appreciation." },
+    { id: "venus-8", kind: "kindness", text: "Tell someone you love one thing you like about them.",
+      why: "Venus rules affection." },
+    { id: "venus-9", kind: "kindness", text: "Offer someone a little of something sweet you have, if you can.",
+      why: "Sweets were Venus's traditional gift." },
+    { id: "venus-10", kind: "mantra", text: "If you like, say \"Om Shukraya Namah\" softly, a few times. It means \"I bow to Venus\".",
+      why: "A traditional greeting to Venus, the planet of beauty." },
   ],
   "Saturn": [
-    {
-      "kind": "habit",
-      "title": "Clear one small corner",
-      "text": "A drawer, a desk, a shelf. Finish it completely, then stop.",
-      "why": "Saturn rewards patient, finished work, even tiny pieces of it."
-    },
-    {
-      "kind": "mantra",
-      "title": "Om Shanaischaraya Namah",
-      "text": "Say it 8 times, slowly. Saturn likes things done without rush.",
-      "why": "Saturn's mantra turns heaviness into steadiness."
-    }
-  ],
-  "Sun": [
-    {
-      "kind": "habit",
-      "title": "Catch the morning light",
-      "text": "Step outside within an hour of sunrise and let the light reach your face for a few minutes.",
-      "why": "The Sun is vitality and confidence, and its light is the simplest way to borrow some."
-    },
-    {
-      "kind": "mantra",
-      "title": "Om Suryaya Namah",
-      "text": "Say it 12 times facing east in the morning.",
-      "why": "The Sun's mantra wakes up energy and self-belief."
-    }
+    { id: "saturn-1", kind: "action", text: "Clear one small corner or surface.",
+      why: "Saturn is order and structure." },
+    { id: "saturn-2", kind: "action", text: "Finish one small task you started earlier.",
+      why: "Saturn is about seeing things through." },
+    { id: "saturn-3", kind: "action", text: "Do one everyday thing slowly, like making tea or folding a shirt.",
+      why: "Saturn is patience." },
+    { id: "saturn-4", kind: "action", text: "Throw away or recycle three things you don't need.",
+      why: "Saturn is about keeping only what matters." },
+    { id: "saturn-5", kind: "action", text: "Write down your top three things for tomorrow, on paper or your phone.",
+      why: "Saturn rules time and planning." },
+    { id: "saturn-6", kind: "wear", text: "Wear or keep something dark blue or black near you.",
+      why: "Dark blue and black are Saturn's traditional colours." },
+    { id: "saturn-7", kind: "kindness", text: "Thank someone whose work usually goes unnoticed.",
+      why: "Saturn stands for quiet, steady work." },
+    { id: "saturn-8", kind: "kindness", text: "Help someone with a dull task they're stuck on.",
+      why: "Helping out is Saturn's part in the tradition of giving." },
+    { id: "saturn-9", kind: "kindness", text: "Check in on someone older you haven't spoken to lately.",
+      why: "Saturn is linked to age and elders." },
+    { id: "saturn-10", kind: "mantra", text: "If you like, say \"Om Shanaischaraya Namah\" softly, a few times. It means \"I bow to Saturn\".",
+      why: "A traditional greeting to Saturn, the slow, patient planet." },
   ],
   "Rahu": [
-    {
-      "kind": "habit",
-      "title": "Unplug for twenty minutes",
-      "text": "Put the phone in another room and do one thing with your hands.",
-      "why": "Rahu stirs restlessness, and a short break from screens settles it."
-    }
+    { id: "rahu-1", kind: "action", text: "Put your phone face down for ten minutes.",
+      why: "Rahu, the restless shadow point, is linked to endless scrolling." },
+    { id: "rahu-2", kind: "action", text: "Close every tab or app you aren't using.",
+      why: "Rahu is distraction; fewer open things, a quieter mind." },
+    { id: "rahu-3", kind: "action", text: "Turn off one notification you don't need.",
+      why: "Rahu thrives on interruptions." },
+    { id: "rahu-4", kind: "action", text: "Look at something far away for one minute.",
+      why: "Rahu pulls attention close; looking far away gives it room." },
+    { id: "rahu-5", kind: "action", text: "Write down the one thing pulling at your attention, on paper or your phone.",
+      why: "Rahu is fixation; naming it loosens its grip." },
+    { id: "rahu-6", kind: "action", text: "Listen to a song you've never heard before.",
+      why: "Rahu is drawn to what is new to you." },
+    { id: "rahu-7", kind: "wear", text: "Wear or keep something grey or smoky blue near you.",
+      why: "Smoky, hazy shades are linked to Rahu." },
+    { id: "rahu-8", kind: "kindness", text: "Reply warmly to a message from someone you don't know well.",
+      why: "Rahu is linked to people outside your usual circle." },
+    { id: "rahu-9", kind: "kindness", text: "Help someone sort out something on their phone or computer.",
+      why: "Rahu rules technology, and sharing that know-how is its part in the tradition of giving." },
+    { id: "rahu-10", kind: "mantra", text: "If you like, say \"Om Rahave Namah\" softly, a few times. It means \"I bow to Rahu\".",
+      why: "A traditional greeting to Rahu, the restless shadow point." },
   ],
   "Ketu": [
-    {
-      "kind": "habit",
-      "title": "Sit quietly for five minutes",
-      "text": "No goal, no app. Just sit and notice your breath.",
-      "why": "Ketu is the inner world, and stillness is its remedy."
-    }
-  ]
+    { id: "ketu-1", kind: "action", text: "Sit quietly for five minutes, doing nothing.",
+      why: "Ketu, the quiet shadow point, stands for stillness." },
+    { id: "ketu-2", kind: "action", text: "Delete a few old photos or files you don't need.",
+      why: "Ketu is letting go." },
+    { id: "ketu-3", kind: "action", text: "Notice ten breaths without changing them.",
+      why: "Ketu is attention turned inward." },
+    { id: "ketu-4", kind: "action", text: "Write down one worry, on paper or your phone, then put it away.",
+      why: "Ketu is release." },
+    { id: "ketu-5", kind: "action", text: "Do one task in silence, without music or screens.",
+      why: "Ketu is quiet." },
+    { id: "ketu-6", kind: "wear", text: "Wear or keep something grey or earthy brown near you.",
+      why: "Earthy, muted shades are linked to Ketu." },
+    { id: "ketu-7", kind: "kindness", text: "Set aside one thing you no longer use, to give away.",
+      why: "Ketu stands for letting go, and passing things on is its part in the tradition of giving." },
+    { id: "ketu-8", kind: "kindness", text: "Listen to someone without offering advice.",
+      why: "Ketu is quiet presence." },
+    { id: "ketu-9", kind: "kindness", text: "Hold a door, or let someone go first, quietly.",
+      why: "Ketu stands for giving without wanting credit." },
+    { id: "ketu-10", kind: "mantra", text: "If you like, say \"Om Ketave Namah\" softly, a few times. It means \"I bow to Ketu\".",
+      why: "A traditional greeting to Ketu, the quiet shadow point." },
+  ],
 };
 
 /** What an hour is good for, from the planet that rules it. Each line reads after "a good hour for".

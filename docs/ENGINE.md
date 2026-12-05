@@ -48,13 +48,13 @@ Birth details (date, time, place)          Where the person is today (city)
               Step 4: Writer  (an AI model writes the words, a validator checks every fact)
                               |
                               v
-              The reading the app shows (headline, best hour, areas of life, remedy)
+              The reading the app shows (headline, best hour, areas of life, one small thing)
 ```
 
 Steps 1 and 2 are pure astronomy and arithmetic: given the same inputs they always give the same
 outputs, and we can check them against the industry reference. Step 3 is our product judgement
 written as code (also deterministic). Step 4 is the only part that uses an AI model, and it is not
-allowed to choose any fact, time or remedy; it only phrases what step 3 decided.
+allowed to choose any fact, time or small thing; it only phrases what step 3 decided.
 
 Status on 4 Dec 2026:
 
@@ -163,8 +163,14 @@ choosing the best hour.
 **yoga** (one of 27, from the sum of Sun and Moon longitudes) and **karana** (half a tithi). We
 compute all of them; the rules use tithi lightly.
 
-**Remedies.** Small, free actions linked to a planet: a mantra, drinking water slowly, wearing a
-colour. Sitara never recommends gemstones or anything paid (D25).
+**One small thing** (5 Dec 2026, replaced the old "remedies"; the word "remedy" is no longer used
+anywhere the user reads). One small, free action a day linked to a planet in today's sky: an action
+("Sip a glass of water slowly"), a colour to wear, a small kindness, or rarely a mantra. 90 items,
+10 per planet, in `content.ts` (`SMALL_THINGS`), drafted with Grok and edited by Hitesh. Sitara never
+recommends gemstones or anything paid (D25). Standing safety rule (Hitesh): nothing involving
+unfamiliar places, strangers, physical strain, or food or health claims, and wording a first-time
+reader cannot misread ("on paper or your phone", "at an easy pace"). The app shows it under "One
+small thing" with "Suits today's <Planet>", the planet a tappable explainer.
 
 ---
 
@@ -216,7 +222,8 @@ engine/
     daily.ts          step 2: the day facts for a city (DailyContext)
     rules.ts          step 3: scores the day and makes every decision (DayBrief). Sitara specific
     pair.ts           two people's day side by side: parts easy for both and the shared hour (reusable)
-    content.ts        Sitara's remedies and plain-English meanings (product copy)
+    content.ts        Sitara's "one small thing" bank and plain-English meanings (product copy)
+    smallthing.ts     picks the day's small thing: 14-day no-repeat, mantra rules, daylight-only items
     reading.ts        template writer: DayBrief to the reading JSON the app shows. Sitara specific
   test/
     natal.test.ts     53-chart comparison with Swiss Ephemeris
@@ -595,14 +602,22 @@ guesses and are expected to change with real use.
     on none in the same 300-person, 120-day sample (`scripts/parts_stats.ts`). If all three still
     match, `home.parts_summary` says it once ("Even all day"). The stuck-stretch card reads "Better
     to hold fresh starts and big decisions until after." (was "No fresh starts. No big decisions.").
-12. **Remedies.** The Moon on a weaker day (average below +1), otherwise the first natural ruler of
-    the headline area; plus the ruler of today's Moon nakshatra. One remedy per planet from
-    `content.ts`, chosen by a hash of person, date and planet, so it is stable and varied.
+12. **One small thing.** Planets tried in order: the Moon on a weaker day (average below +1), otherwise the first natural ruler of the headline
+    area; then the ruler of today's Moon nakshatra; then the weekday's planet. `smallthing.ts`
+    (`pickSmallThing`) takes the first item, in a rotation hashed from person, date and planet, that
+    passes these rules: nothing repeats within 14 days for the person (ids stored in the day's
+    memory row as `small:<id>` inside `lines_used`; if the rules' planets have nothing left, any other
+    planet); a mantra only if the person's current city is in India (zone Asia/Kolkata), it is at
+    least 14 days after their consent date, and no mantra was shown in the last 10 days; a
+    daylight-only item (`day: true`, for example "Stand in daylight for two minutes") is skipped on a
+    day without sunset (polar) and otherwise comes with `until` (sunset) and an `after_dark`
+    alternative from the same planet, which the app shows after local sunset (as D81 does for
+    day-only good hour lines).
 
 **The template writer** (`engine/src/reading.ts`, `renderReading`) turns a DayBrief into the reading
 JSON with fixed sentences that follow the voice guide: headline, the line under it, the push
 notification (90 characters at most), chapters, areas, parts, headlines for before, during and after
-the hour, the "why" lines and remedies. `thirdPerson` rewrites it for someone else's day ("it isn't
+the hour and the "why" lines; `buildReadings` adds the small thing. `thirdPerson` rewrites it for someone else's day ("it isn't
 {name}"). `buildReadings` runs a sequence of days so a hard day can say when it gets lighter and the
 evening view can show tomorrow's hour. In step 4 an AI writer replaces the fixed sentences, and this
 template stays as the fallback.
@@ -683,7 +698,7 @@ computing 500 users' days takes about one second).
 | Hard streaks | 1 day 45,905; 2 days 11,809; 3 days 5,125; 4 days 612; 5 or more 132; longest 6 | About 6 streaks of 3 or more hard days per person per year |
 | Headline area | mind 21.8%, money 20.7%, love 20.4%, work 20.0%, health 17.0% | Balanced |
 | Same headline area as yesterday | 33.2% | Expected: the Moon stays in a sign for about 2.5 days |
-| Same remedies as yesterday | 0.5% | Remedies vary well |
+| Same remedies as yesterday | 0.5% | Remedies vary well (before 5 Dec 2026; one small thing now never repeats within 14 days) |
 | Good for beginnings | 28.8% of days | |
 | Best hour found | 100% of days outside polar night | |
 | Hour planet friendly, so the reading says what the hour suits | 92.8% | Almost every day gets a "good hour for ..." line |
@@ -720,7 +735,7 @@ fact. Code: `engine/src/writer/`.
 theme, best hour with its "good for" line, the window to leave empty, the night shift time, the band
 of each part of the day) and the template's version of every line it may rewrite (`draftFrom`):
 headline, the line under it, push notification, the during, after and after-day headlines, one line
-per part of the day and one per area. Everything else (times, windows, why, remedies, chapters,
+per part of the day and one per area. Everything else (times, windows, why, small thing, chapters,
 structure) is never touched by the model. `applyDraft` puts the rewritten lines back.
 
 **What the model never gets** (privacy, 5 Dec 2026, matches the privacy policy on sitara.today:
@@ -952,7 +967,7 @@ How the app calls the server (tables, `refresh`, readings, deletion): `docs/serv
 **People added by hand: `person` (5 Dec 2026, D100).** The app sends an added person's birth details
 (no name) and current city. `person` builds their chart in memory, makes yesterday, today and
 tomorrow with the template writer only (`personDays` in `engine/src/server/day.ts`: third person via
-`thirdPerson`, `{name}` placeholders, no remedies) and the shared day with the caller (`pairDay`, using
+`thirdPerson`, `{name}` placeholders, no small thing) and the shared day with the caller (`pairDay`, using
 `engine/src/pair.ts`), returns them and stores nothing. Cost: no AI call, so nothing per call.
 
 How the shared day works (`sharedDay` in `pair.ts`, reusable for any two people):

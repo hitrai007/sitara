@@ -16,7 +16,8 @@
   "A smooth afternoon, fine for routine work.",
   "A calm evening, fine at your own pace.",
   "The day is at its easiest now, until {t}.",
-  "A plain, steady evening."
+  "A plain, steady evening.",
+  "small:mercury-3"
  ],
  "home": {
   "headline": "A steady day, with its best hour at 3:11pm.",
@@ -74,25 +75,6 @@
     "text": "3:11 to 3:52pm is the hour that works best with your chart today, and it stays clear of the day's slower windows."
    }
   ],
-  "remedies": [
-   {
-    "planet": "Mercury",
-    "kind": "mantra",
-    "title": "Om Budhaya Namah",
-    "text": "Say it 7 times before an important conversation or email.",
-    "why": "Mercury's mantra helps the right words arrive at the right time."
-   },
-   {
-    "planet": "Moon",
-    "kind": "colour",
-    "title": "Wear something white or silver",
-    "text": "A white shirt, a silver ring, even a pale scarf. Something soft and light, like moonlight.",
-    "why": "White is the Moon's colour, a quiet reminder to stay cool and kind."
-   }
-  ],
-  "remedy_callback": null,
-  "remedy_heading": "To make the most of it",
-  "remedy_intro": "The sky is on your side today. A small ritual helps you keep it that way.",
   "during": "You're in your good hour now, until 3:52pm.",
   "later": {
    "headline": "Your good hour was at 3:11pm. The rest of the day runs steady.",
@@ -181,7 +163,15 @@
     "tag": "Leave empty",
     "text": "12:50pm to 1:51pm is Rahu kaal in London today, a daily stretch kept free of new starts."
    }
-  ]
+  ],
+  "small_thing": {
+   "id": "mercury-3",
+   "kind": "action",
+   "text": "Read one page of something you enjoy.",
+   "why": "Mercury is the curious, reading mind.",
+   "planet": "Mercury"
+  },
+  "small_thing_after_dark": null
  },
  "home_third": {
   "headline": "A steady day, with its best hour at 3:11pm.",
@@ -239,9 +229,6 @@
     "text": "3:11 to 3:52pm is the hour that works best with {name}'s chart today, and it stays clear of the day's slower windows."
    }
   ],
-  "remedy_callback": null,
-  "remedy_heading": "To make the most of it",
-  "remedy_intro": "The sky is on their side today. A small ritual helps them keep it that way.",
   "during": "{name} is in their good hour now, until 3:52pm.",
   "later": {
    "headline": "{name}'s good hour was at 3:11pm. The rest of the day runs steady.",

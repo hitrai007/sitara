@@ -1,6 +1,6 @@
 // AI writer (step 4): rewrites the template reading's prose with a Claude model, validates it, and
 // falls back to the template so a person always gets a reading. The model never chooses a fact,
-// time or remedy; it only phrases what the rules decided.
+// time or small thing; it only phrases what the rules decided.
 //
 // Default model: Claude Sonnet 5.5 (decided by Hitesh 4 Dec 2026, D82, after it won both blind tests:
 // 24 of 35, then 27 of 35 days; measured about US$0.009 per reading). Claude Haiku 5.5 (about

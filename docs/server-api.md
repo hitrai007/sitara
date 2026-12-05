@@ -173,7 +173,7 @@ Response `200`:
 
 - `days`: yesterday, today and tomorrow in the person's city. Each `reading` is reading contract v0
   in **third person**: `home` holds the third-person lines (the same text as `home_third` in the
-  mocks), with `{name}` where the app puts the person's name, and no remedies (those are for the
+  mocks), with `{name}` where the app puts the person's name, and no small thing (that is for the
   person themselves). `facts` is the same shape as in section 2.
 - `chart`: for the sign chips. With an unknown birth time `moon_sign` may be null and
   `moon_sign_options` holds the two signs it could be ("likely Leo").

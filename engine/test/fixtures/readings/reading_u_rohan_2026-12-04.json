@@ -17,7 +17,8 @@
   "A plain, steady evening.",
   "Energy runs a little low today, so a gentler pace suits it.",
   "Not a day for new starts at work. Wrapping up suits it.",
-  "Money matters can keep for now."
+  "Money matters can keep for now.",
+  "small:moon-9"
  ],
  "home": {
   "headline": "A heavy morning, and it's the sky, not you. It should feel lighter from 6:31pm.",
@@ -92,25 +93,6 @@
     "text": "6:31 to 7:51pm is the hour that works best with your chart today, and it stays clear of the day's slower windows."
    }
   ],
-  "remedies": [
-   {
-    "planet": "Moon",
-    "kind": "colour",
-    "title": "Wear something white or silver",
-    "text": "A white shirt, a silver ring, even a pale scarf. Something soft and light, like moonlight.",
-    "why": "White is the Moon's colour, a quiet reminder to stay cool and kind."
-   },
-   {
-    "planet": "Mars",
-    "kind": "habit",
-    "title": "Move before noon",
-    "text": "A brisk walk, a few stairs, a short run. Let your body burn off the extra heat early.",
-    "why": "Mars is energy. Used early, it turns into drive instead of irritation."
-   }
-  ],
-  "remedy_callback": null,
-  "remedy_heading": "To make the heavy part lighter",
-  "remedy_intro": "Today's slower pace comes from where the Moon is, not from you. These small things help soften it.",
   "during": "You're in your good hour now, until 7:51pm.",
   "later": {
    "headline": "Your good hour was at 6:31pm. The rest of the day runs steady.",
@@ -224,7 +206,15 @@
     "tag": "Leave empty",
     "text": "10:50am to 11:50am is Rahu kaal in London today, a daily stretch kept free of new starts."
    }
-  ]
+  ],
+  "small_thing": {
+   "id": "moon-9",
+   "kind": "kindness",
+   "text": "Offer someone a little of what you're eating, if you can.",
+   "why": "Rice and milk were the Moon's traditional gifts; sharing food is the modern version.",
+   "planet": "Moon"
+  },
+  "small_thing_after_dark": null
  },
  "home_third": {
   "headline": "A heavy morning, and it's the sky, not {name}. It should feel lighter from 6:31pm.",
@@ -299,9 +289,6 @@
     "text": "6:31 to 7:51pm is the hour that works best with {name}'s chart today, and it stays clear of the day's slower windows."
    }
   ],
-  "remedy_callback": null,
-  "remedy_heading": "To make the heavy part lighter",
-  "remedy_intro": "Today's slower pace comes from where the Moon is, not from {name}. These small things help soften it.",
   "during": "{name} is in their good hour now, until 7:51pm.",
   "later": {
    "headline": "{name}'s good hour was at 6:31pm. The rest of the day runs steady.",

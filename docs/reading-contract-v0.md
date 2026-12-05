@@ -2,7 +2,7 @@
 
 The written reading the home screen shows. Draft written 30 Nov 2026 for the mock UI; not yet
 reviewed by Hitesh. It follows the LLM output schema in the rules layer doc
-(https://claude.ai/artifact/25hMkicS8kTQK6EwXt8UTb) and adds the bands, windows and remedies the
+(https://claude.ai/artifact/25hMkicS8kTQK6EwXt8UTb) and adds the bands, windows and the small thing the
 home screen needs.
 
 In production the rules layer fills everything except the prose, and the LLM fills only the prose
@@ -31,10 +31,8 @@ so the UI has realistic data. Mocks live in `mocks/readings/`.
     },
     "segments": [{"start": "ISO", "end": "ISO", "band": "steady"}],
     "why": [{"reason_id": "moon | turn | hour", "title": "...", "text": "plain, no houses, stars or rising sign"}],
-    "remedies": [{"planet": "Moon", "kind": "mantra | water | colour | habit", "title": "...", "text": "...", "why": "..."}],
-    "remedy_callback": "optional line that refers to yesterday by pattern, never personifies a planet",
-    "remedy_heading": "To make the heavy part lighter | To make the most of it",
-    "remedy_intro": "one plain line that names the cause",
+    "small_thing": {"id": "moon-1", "planet": "Moon", "kind": "action | wear | kindness | mantra", "text": "one short instruction", "why": "one line", "day": true, "until": "ISO sunset, only when day"},
+    "small_thing_after_dark": "same shape without day/until, or null; shown instead after until",
     "during": "You're in your good hour now, until 1:55pm.",
     "later": {"headline": "Your good hour was at 1:03pm. The rest of the day ...", "summary": "Tomorrow starts lighter, and its good hour opens at 5:22pm."}
   }
@@ -58,6 +56,11 @@ Rules (agreed with Hitesh after the Grok review, 1 Dec 2026):
   `home.parts_summary` is null unless morning, afternoon and evening still share one label; then it
   holds one line such as "Even all day" and the app shows it once and hides the per-part labels, so
   the part lines carry the differences.
+- **One small thing** (`home.small_thing`, 5 Dec 2026, replaced `remedies`, `remedy_callback`,
+  `remedy_heading` and `remedy_intro`): one item, shown under "One small thing" with "Suits today's
+  <Planet>". When `day` is true, show `small_thing_after_dark` instead once the city's clock passes
+  `until` (sunset). Not present in `home_third` or in the `person` function's days. Readings written
+  before 5 Dec 2026 still carry `remedies`: show the first one, or nothing.
 - Each part also carries `band` (`strong | good | steady | careful | rough`), the score band behind
   its label. Apps use `band` for logic (hard parts, shared hours), never the `feel` text.
 - **"Still ..." (5 Dec 2026):** when two neighbouring parts would carry the same label, the second

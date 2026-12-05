@@ -14,7 +14,8 @@
   "Anything you don't need can wait a day.",
   "Right now is the clearest it gets today, until {t}.",
   "Money can stay in the background today.",
-  "A lower-energy day, better for steady than fast."
+  "A lower-energy day, better for steady than fast.",
+  "small:moon-2"
  ],
  "home": {
   "headline": "A strong start, with its best hour at 8:42am.",
@@ -94,25 +95,6 @@
     "text": "8:42 to 9:34am is the hour that works best with your chart today, and it stays clear of the day's slower windows."
    }
   ],
-  "remedies": [
-   {
-    "planet": "Moon",
-    "kind": "water",
-    "title": "Drink water slowly",
-    "text": "Keep a glass of water close and take slow sips through the day. Let each one feel like a small pause.",
-    "why": "The Moon rules water and the mind, so calm water helps calm the mood."
-   },
-   {
-    "planet": "Sun",
-    "kind": "habit",
-    "title": "Catch the morning light",
-    "text": "Step outside within an hour of sunrise and let the light reach your face for a few minutes.",
-    "why": "The Sun is vitality and confidence, and its light is the simplest way to borrow some."
-   }
-  ],
-  "remedy_callback": null,
-  "remedy_heading": "To make the most of it",
-  "remedy_intro": "The sky is on your side today. A small ritual helps you keep it that way.",
   "during": "You're in your good hour now, until 9:34am.",
   "later": {
    "headline": "Your good hour was at 8:42am. The rest of the day stays slower, so a light pace suits it.",
@@ -229,7 +211,15 @@
     "tag": "Leave empty",
     "text": "1:28pm to 2:46pm is Rahu kaal in Delhi today, a daily stretch kept free of new starts."
    }
-  ]
+  ],
+  "small_thing": {
+   "id": "moon-2",
+   "kind": "action",
+   "text": "Take five slow breaths, longer out than in.",
+   "why": "The Moon stands for the mind, and a slow moment suits it.",
+   "planet": "Moon"
+  },
+  "small_thing_after_dark": null
  },
  "home_third": {
   "headline": "A strong start, with its best hour at 8:42am.",
@@ -309,9 +299,6 @@
     "text": "8:42 to 9:34am is the hour that works best with {name}'s chart today, and it stays clear of the day's slower windows."
    }
   ],
-  "remedy_callback": null,
-  "remedy_heading": "To make the most of it",
-  "remedy_intro": "The sky is on their side today. A small ritual helps them keep it that way.",
   "during": "{name} is in their good hour now, until 9:34am.",
   "later": {
    "headline": "{name}'s good hour was at 8:42am. The rest of the day stays slower, so a light pace suits it.",

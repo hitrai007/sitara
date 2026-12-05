@@ -6,7 +6,8 @@
 // identical to the approved mocks in mocks/readings/.
 
 import { band, type Band, type DayBrief, pickIndex, type PrevDay, scoreDay, type ShownArea } from "./rules.ts";
-import { CHANDRA_PLAIN, REMEDIES, TOPIC_FLAVOUR } from "./content.ts";
+import { CHANDRA_PLAIN, TOPIC_FLAVOUR } from "./content.ts";
+import { pickSmallThing, SMALL_PREFIX, type SmallContext } from "./smallthing.ts";
 
 /** "2026-12-01T16:05:00+05:30" to "4:05pm", read from the string's own local time. */
 export function clock(s: string): string {
@@ -283,11 +284,6 @@ export function renderReading(b: DayBrief, firstName: string, prev: any | null, 
     later = { headline: `${leadLater} ${rest}`, summary: nxt };
   }
 
-  const remedyHeading = hard ? "To make the heavy part lighter" : "To make the most of it";
-  const remedyIntro = hard
-    ? "Today's slower pace comes from where the Moon is, not from you. These small things help soften it."
-    : "The sky is on your side today. A small ritual helps you keep it that way.";
-
   const bestLine = best
     ? { start: hs!, end: he!, text: suits ? `Good for ${suits}.` : "Your good hour today." }
     : null;
@@ -442,20 +438,6 @@ export function renderReading(b: DayBrief, firstName: string, prev: any | null, 
     });
   }
 
-  const remedies = b.remedies.map(({ planet, index }) => ({ planet, ...REMEDIES[planet][index] }));
-  let callback: string | null = null;
-  if (prev && ["careful", "rough"].includes(prev.tone) && (tone === "careful" || tone === "rough")) {
-    callback = "Yesterday also asked you to go slower. Today is the same kind of day, so keep the lighter plan.";
-  } else if (prev) {
-    const prevTitles = new Set((prev.home.remedies as { title: string }[]).map((r) => r.title));
-    for (const r of remedies) {
-      if (prevTitles.has(r.title) && r.kind === "mantra") {
-        callback = `Yesterday you had ${r.title} too. Today a few quiet repetitions are enough, and you can add a white flower nearby for a little extra calm.`;
-        break;
-      }
-    }
-  }
-
   return {
     contract: "reading/v0",
     generator: "sitara-engine rules v1 + template writer",
@@ -466,7 +448,7 @@ export function renderReading(b: DayBrief, firstName: string, prev: any | null, 
       headline, summary: under, chapters, areas,
       window_lines: { best: bestLine, avoid: avoidLine },
       segments: b.segs.map((s) => ({ start: s.start, end: s.end, band: band(s.v) })),
-      why, remedies, remedy_callback: callback, remedy_heading: remedyHeading, remedy_intro: remedyIntro,
+      why,
       during, later, theme,
       headlines: { before: headlineBefore, during: headlineDuring, after: headlineAfter, after_day: headlineAfterDay },
       unders: { before: theme, during: theme, after: underAfter, after_day: theme },
@@ -532,13 +514,14 @@ export function thirdPerson<T>(obj: T): T {
 const WEEKDAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
 
 /** Readings for consecutive days of one person, with look-ahead (when a hard day eases, tomorrow's
- *  hour) and look-back (anti-repetition, remedy callbacks). `dailies` must be in date order.
+ *  hour) and look-back (anti-repetition, the small thing's 14-day memory). `dailies` must be in date order.
  *  `recentSuits`: "good hour for" lines shown on the days before the first one (the server stores them).
- *  `recentLinesBefore`: each earlier day's reading.lines_used (the rotating lines), oldest day first. */
+ *  `recentLinesBefore`: each earlier day's reading.lines_used (the rotating lines), oldest day first.
+ *  `small`: what "one small thing" needs to know (last 14 days' picks, India, first day). */
 // deno-lint-ignore no-explicit-any
 export function buildReadings(
   natal: any, dailies: any[], firstName: string, prevReading: any | null = null, recentSuits: string[] = [],
-  recentLinesBefore: string[][] = [],
+  recentLinesBefore: string[][] = [], small: SmallContext = {},
 ) {
   const first = dailies.map((d) => renderReading(scoreDay(natal, d, null), firstName, null));
   const light = first.map((r) => !r.hard);
@@ -548,6 +531,7 @@ export function buildReadings(
   let prev = prevReading;
   const recent = [...recentSuits];
   const recentLines: string[][] = [...recentLinesBefore];
+  const smallHistory = [...(small.history ?? [])];
   dailies.forEach((daily, i) => {
     let lighterNext: string | null = null;
     const nxt = light.findIndex((l, j) => j > i && l);
@@ -558,8 +542,15 @@ export function buildReadings(
     const brief = scoreDay(natal, daily, pd);
     if (brief.suits) recent.push(brief.suits);
     const r: any = renderReading(brief, firstName, prev, { lighter_next: lighterNext, next_hour: nh, recent: recentLines.slice(-7).flat() });
+    // One small thing, with its 14-day memory carried across the days built here.
+    const st = pickSmallThing(brief.user_id, brief.date, brief.small_planets, daily.sun?.sunset ?? null, { ...small, history: smallHistory });
+    r.home.small_thing = st.small_thing;
+    r.home.small_thing_after_dark = st.after_dark;
+    r.lines_used = [...r.lines_used, ...st.ids.map((id) => SMALL_PREFIX + id)];
+    smallHistory.push({ date: brief.date, ids: st.ids });
     recentLines.push(r.lines_used);
-    const { remedies: _r, ...rest } = r.home;
+    // For someone else's day (home_third) there is no small thing: it is for the person themselves.
+    const { small_thing: _s, small_thing_after_dark: _a, ...rest } = r.home;
     r.home_third = thirdPerson(rest);
     // The DayBrief rides along, hidden from JSON, for the AI writer and the server's memory.
     Object.defineProperty(r, "brief", { value: brief, enumerable: false });

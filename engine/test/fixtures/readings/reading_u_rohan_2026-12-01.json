@@ -18,7 +18,8 @@
   "Right now is the clearest it gets today, until {t}.",
   "A lively end to the day.",
   "Energy is good today, and it suits something active.",
-  "Work moves well today. A good day for the follow-up."
+  "Work moves well today. A good day for the follow-up.",
+  "small:jupiter-4"
  ],
  "home": {
   "headline": "A strong morning, with its best hour at 8:26am.",
@@ -88,25 +89,6 @@
     "text": "8:26 to 9:06am is the hour that works best with your chart today, and it stays clear of the day's slower windows."
    }
   ],
-  "remedies": [
-   {
-    "planet": "Jupiter",
-    "kind": "habit",
-    "title": "Thank a teacher",
-    "text": "Send a short note to someone who once taught you something. One line is plenty.",
-    "why": "Jupiter is the teacher. Honouring one invites good advice back to you."
-   },
-   {
-    "planet": "Venus",
-    "kind": "mantra",
-    "title": "Om Shukraya Namah",
-    "text": "Say it 6 times in the evening, slowly, with your eyes closed.",
-    "why": "Venus' mantra invites warmth into relationships."
-   }
-  ],
-  "remedy_callback": null,
-  "remedy_heading": "To make the most of it",
-  "remedy_intro": "The sky is on your side today. A small ritual helps you keep it that way.",
   "during": "You're in your good hour now, until 9:06am.",
   "later": {
    "headline": "Your good hour was at 8:26am. The rest of the day keeps its pace.",
@@ -216,7 +198,15 @@
     "tag": "Leave empty",
     "text": "1:51pm to 2:52pm is Rahu kaal in London today, a daily stretch kept free of new starts."
    }
-  ]
+  ],
+  "small_thing": {
+   "id": "jupiter-4",
+   "kind": "action",
+   "text": "Think of one hopeful thing about the days ahead.",
+   "why": "Jupiter is hope and optimism.",
+   "planet": "Jupiter"
+  },
+  "small_thing_after_dark": null
  },
  "home_third": {
   "headline": "A strong morning, with its best hour at 8:26am.",
@@ -286,9 +276,6 @@
     "text": "8:26 to 9:06am is the hour that works best with {name}'s chart today, and it stays clear of the day's slower windows."
    }
   ],
-  "remedy_callback": null,
-  "remedy_heading": "To make the most of it",
-  "remedy_intro": "The sky is on their side today. A small ritual helps them keep it that way.",
   "during": "{name} is in their good hour now, until 9:06am.",
   "later": {
    "headline": "{name}'s good hour was at 8:26am. The rest of the day keeps its pace.",

@@ -15,7 +15,8 @@
   "Effort goes further today, good for following up on something already moving.",
   "A good evening to round things off.",
   "Energy is good today, and it suits something active.",
-  "Things you've started move more easily today."
+  "Things you've started move more easily today.",
+  "small:jupiter-1"
  ],
  "home": {
   "headline": "A bright day, at its best in the morning.",
@@ -81,25 +82,6 @@
     "text": "Without a birth time we can only narrow it down to a two-hour window. Add even a rough birth time to sharpen it."
    }
   ],
-  "remedies": [
-   {
-    "planet": "Jupiter",
-    "kind": "colour",
-    "title": "Wear something yellow",
-    "text": "A soft yellow, like early sun. A scarf, a shirt or a flower on the table.",
-    "why": "Yellow is Jupiter's colour, linked with growth and good judgement."
-   },
-   {
-    "planet": "Mars",
-    "kind": "mantra",
-    "title": "Om Angarakaya Namah",
-    "text": "Say it 9 times before a demanding task, steady and unhurried.",
-    "why": "Mars' mantra channels courage without the sharp edges."
-   }
-  ],
-  "remedy_callback": null,
-  "remedy_heading": "To make the most of it",
-  "remedy_intro": "The sky is on your side today. A small ritual helps you keep it that way.",
   "during": "You're in your good hour now, until 1pm.",
   "later": {
    "headline": "Your good window was around 11am to 1pm. The rest of the day keeps its pace.",
@@ -204,7 +186,15 @@
     "tag": "Leave empty",
     "text": "10:45am to 11:57am is Rahu kaal in San Jose today, a daily stretch kept free of new starts."
    }
-  ]
+  ],
+  "small_thing": {
+   "id": "jupiter-1",
+   "kind": "action",
+   "text": "Write down one thing you're grateful for, on paper or your phone.",
+   "why": "Jupiter is gratitude and abundance.",
+   "planet": "Jupiter"
+  },
+  "small_thing_after_dark": null
  },
  "home_third": {
   "headline": "A bright day, at its best in the morning.",
@@ -270,9 +260,6 @@
     "text": "Without a birth time we can only narrow it down to a two-hour window. Add even a rough birth time to sharpen it."
    }
   ],
-  "remedy_callback": null,
-  "remedy_heading": "To make the most of it",
-  "remedy_intro": "The sky is on their side today. A small ritual helps them keep it that way.",
   "during": "{name} is in their good hour now, until 1pm.",
   "later": {
    "headline": "{name}'s good window was around 11am to 1pm. The rest of the day keeps its pace.",

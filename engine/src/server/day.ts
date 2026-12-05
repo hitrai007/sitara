@@ -6,9 +6,14 @@ import { buildNatal, type BirthInput } from "../natal.ts";
 import { buildDaily, type City } from "../daily.ts";
 import { buildReadings } from "../reading.ts";
 import { scoreDay } from "../rules.ts";
+import { SMALL_PREFIX, smallIdsOf } from "../smallthing.ts";
+
+/** Mantras in "one small thing" are shown only to people whose current city is in India. */
+export const inIndia = (city: City) => city.tz === "Asia/Kolkata" || city.tz === "Asia/Calcutta";
 import { sharedDay } from "../pair.ts";
 
-/** What the server remembers about each day of a person, so nothing repeats within 7 days. */
+/** What the server remembers about each day of a person, so nothing repeats within 7 days (14 for
+ *  "one small thing", whose ids ride in lines_used with the "small:" prefix). */
 export interface DayMemory {
   date: string;
   /** The "good hour for" line shown that day (DayBrief.suits), or null. */
@@ -57,13 +62,22 @@ export function makeNatal(birth: BirthInput) {
  *  `prevReading`: the stored reading for the day before, if any (for callbacks and "hard yesterday").
  *  Returns the reading, its DayBrief (for the AI writer) and the memory row to store. */
 // deno-lint-ignore no-explicit-any
-export function makeReading(natal: any, city: City, date: string, firstName: string, memory: DayMemory[] = [], prevReading: any = null) {
-  const recent = memory.filter((m) => m.date < date && m.date >= addDays(date, -7)).sort((a, b) => a.date.localeCompare(b.date));
+export function makeReading(
+  natal: any, city: City, date: string, firstName: string, memory: DayMemory[] = [], prevReading: any = null,
+  person: { consent_at?: string | null } = {},
+) {
+  const sorted = [...memory].filter((m) => m.date < date).sort((a, b) => a.date.localeCompare(b.date));
+  const recent = sorted.filter((m) => m.date >= addDays(date, -7));
+  const small = {
+    history: sorted.filter((m) => m.date >= addDays(date, -14)).map((m) => ({ date: m.date, ids: smallIdsOf(m.lines_used) })),
+    india: inIndia(city),
+    startedOn: person.consent_at ? localNow(city.tz, new Date(person.consent_at)).date : null,
+  };
   const dailies = Array.from({ length: 7 }, (_, k) => buildDaily(natal, addDays(date, k), city));
   const [reading] = buildReadings(
     natal, dailies, firstName, prevReading,
     recent.map((m) => m.good_for).filter((x): x is string => !!x),
-    recent.map((m) => m.lines_used),
+    recent.map((m) => m.lines_used.filter((l) => !l.startsWith(SMALL_PREFIX))), small,
   );
   const brief = reading.brief;
   const mem: DayMemory = { date, good_for: brief.suits ?? null, lines_used: reading.lines_used };
@@ -120,15 +134,13 @@ export function usd(model: string, input: number, output: number, batch = false,
 export const NAME = "{name}";
 
 /** An added person's readings for `from` and the next `days - 1` days, in third person, with the
- *  engine facts. No remedies (they are for the person themselves), no account or name fields. */
+ *  engine facts. No small thing (it is for the person themselves), no account or name fields. */
 // deno-lint-ignore no-explicit-any
 export function personDays(natal: any, city: City, from: string, days = 3) {
   const dailies = Array.from({ length: days + 6 }, (_, k) => buildDaily(natal, addDays(from, k), city));
   return buildReadings(natal, dailies, NAME).slice(0, days).map((r) => {
     const { home: _h, home_third, user_id: _u, first_name: _f, lines_used: _l, notification: _n, ...rest } = r;
-    // Remedies are for the person themselves, so their lead-in lines go too.
-    const { remedy_callback: _rc, remedy_heading: _rh, remedy_intro: _ri, ...home } = home_third;
-    const reading = { ...rest, home };
+    const reading = { ...rest, home: home_third };
     return { date: r.date as string, facts: factsOf(reading), reading };
   });
 }

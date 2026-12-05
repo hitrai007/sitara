@@ -6,7 +6,7 @@ changes behaviour, copy rules, data shapes or setup updates this file in the sam
 rule, Hitesh, 4 Dec 2026).
 
 Last updated: 5 Dec 2026 (IST), when everything was merged to main. App version 0.9.1 (tag `v0.9.1`, version code 11). Covers
-everything built or decided up to decision D100 in the decisions log (write on open: branch `claude/engine-on-open`).
+everything built or decided up to decision D101 in the decisions log (write on open: branch `claude/engine-on-open`).
 
 Companion documents (read them when you work in that area; this handbook summarises each):
 
@@ -176,7 +176,7 @@ enough to see them.
 - Hitesh often gets a second opinion from Grok (xAI's model). When a Grok review comes back, reconcile
   it point by point rather than adopting it wholesale.
 
-### 2.1 Every decision so far, one line each (as of D100, 5 Dec 2026)
+### 2.1 Every decision so far, one line each (as of D101, 5 Dec 2026)
 
 This is an index so a newcomer knows what exists. The log has the reasoning and alternatives; when the
 two differ, the log wins.
@@ -244,7 +244,8 @@ except after a birth-details or city edit). D97 the 6pm batch writes tomorrow on
 opened in the last 3 days, or 7 with the daily note on. D98 "Still ..." for a repeated day-part
 label. D99 the writer's system prompt is cached. D100 real days for people added by hand: their
 birth details (no name) go to the `person` function, which works out their day and the shared hour
-and stores nothing (changes D62's "stays on the phone" to "used to work out their day, never stored").
+and stores nothing (changes D62's "stays on the phone" to "used to work out their day, never stored"). D101 "One small thing" replaces the remedies (90 items,
+14-day no-repeat, mantras only in India after 14 days and at most once in 10, daylight items swap after sunset).
 
 **Still proposals, not rules:** P14 a hero font with Devanagari if Hindi comes; P18 geo-split ad
 sets; P19 markets India metros plus UK first; P20 target high-end Android; P21 store title (done)
@@ -314,10 +315,13 @@ something about them (D90, 4 Dec 2026). The Vedic (sidereal) Sun usually falls o
 Sun, and nothing in a reading depends on the Western sign. An engine review suggested dropping or
 relabelling the chip because a Vedic-literate user may find the mix odd; Hitesh chose to keep it.
 
-**Remedies** ("What can you do"): easy and free only (mantra, water, colour, small habit), gentle and
-story-like voice (D25, D39). Variation comes from the engine with a reason, never from the AI (D36,
-D37). Repeats are fine if the engine says so, and are referred to by pattern (D26). This section is
-pinned for Hitesh's in-depth review; do not redesign without him.
+**One small thing** (replaced "remedies" on 5 Dec 2026, D101; the word "remedy" is not used): one
+easy, free action a day tied to a planet in today's sky, under "One small thing" with "Suits today's
+<Planet>" (planet tappable). 90 items, 10 per planet (`engine/src/content.ts`). Never repeats within
+14 days; mantras only for people in India, never in their first 14 days, at most once in 10 days;
+daylight-only items swap for an after-dark one after sunset. Safety rule: nothing involving
+unfamiliar places, strangers, physical strain, or food or health claims; wording must be "dumb
+proof". Details: `docs/ENGINE.md` section 11, rule 12.
 
 ## 4. Design system, brand and mockups
 
@@ -1157,8 +1161,9 @@ alternate spellings (Pratyari, Sadhaka, Vadha); key on `index`.
 What home shows: `confidence` (high|low), `tone` (strong|good|steady|careful|rough|split),
 `headline_area`, `hard`, `notification`, and under `home`: `headline`, `summary` (the line under),
 `chapters` (label, text), `areas` (area, band, lean, text), `window_lines` (best and avoid, with
-start, end, text), `segments` (coarse Moon segments), `why` (reason id, title, text), `remedies`
-(planet, kind, title, text, why), `remedy_callback`, `remedy_heading`, `remedy_intro`, and the v0.5
+start, end, text), `segments` (coarse Moon segments), `why` (reason id, title, text), `small_thing`
+and `small_thing_after_dark` (id, planet, kind, text, why, day, until; replaced `remedies` and the
+`remedy_*` lines on 5 Dec 2026), and the v0.5
 layer: `theme`, `headlines` and `unders` (before, during, after), `tomorrow`, `parts`, `areas_now`,
 `areas_evening`, `why_tagged`; plus `home_third` for someone else's day; older fields `during`
 (line while inside the hour), `later` (headline and summary once it has passed). Every clock time in prose must exist in
@@ -1380,8 +1385,8 @@ doc closely enough to feel real:
 8. **Unknown birth time:** no tara, one segment, the hour widens to a two-hour window on round hours,
    the birth time note appears on the first day only.
 9. **Copy:** templates in `make()` follow the voice guide (headline angles: second hard day, heavy
-   start, strong until, slower day, strong, good, ordinary). Why has three plain reasons. Remedies are
-   picked deterministically per planet (`REMEDIES`), the callback refers to yesterday by pattern.
+   start, strong until, slower day, strong, good, ordinary). Why has three plain reasons. The small
+   thing is picked in `smallthing.ts` (14-day no-repeat, mantra rules, daylight-only items).
 
 Run it after any change to mocks or templates, then `flutter test` (which checks every reading
 parses, has at most 3 areas, 0 or 3 chapters, and that the push and headline share the hour).
@@ -2088,8 +2093,8 @@ As of 5 Dec 2026. Update this section whenever an item closes.
 
 ### 18.3 Content and product questions still open
 
-- **Remedies review:** the in-depth pass with Hitesh is pending. Remedies still show raw mantra names
-  as titles; they must stay easy and free (D25).
+- **One small thing:** the remedies were replaced on 5 Dec 2026 (D101) with a reviewed 90-item bank;
+  the app's section (`OneRemedyV5`) is to be renamed and reworded with the next build.
 - **"How you feel" on someone else's day** is still written in the second person.
 - **Hindi or English only** (P14, with a Devanagari font question).
 - **The first 1,000 users plan:** markets and ad setup (P18 to P20); costs noted in 0 and in the log.
