@@ -248,9 +248,12 @@ List<String> askExamples(ReadingV5? v5, List<String> friends, int nowMinutes) {
   final out = <String>[];
   final parts = v5?.parts ?? const <DayPart>[];
   final slow = RegExp(r'low|slow|patchy|heavy|stuck|quiet|careful', caseSensitive: false);
-  final pick = parts.where((x) => slow.hasMatch(x.feel)).firstOrNull ?? parts.firstOrNull;
+  // The band says which part is slow (v0.9.3); the words are the fallback for preview data.
+  final pick = parts.where((x) => x.band != null ? x.hard : slow.hasMatch(x.feel)).firstOrNull ?? parts.firstOrNull;
   if (pick != null) {
-    final feel = pick.feel.split(RegExp(r',| and | then ')).first.trim().toLowerCase();
+    // "Still clear and bright" asks about "clear", not "still clear".
+    final feel = pick.feel.replaceFirst(RegExp(r'^Still ', caseSensitive: false), '')
+        .split(RegExp(r',| and | then ')).first.trim().toLowerCase();
     out.add(feel.startsWith('a ')
         ? 'Why is my ${pick.name.toLowerCase()} $feel?' // "A slow patch"
         : 'Why does my ${pick.name.toLowerCase()} feel $feel?');

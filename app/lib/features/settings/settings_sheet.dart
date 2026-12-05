@@ -163,7 +163,7 @@ class _DailyNoteRowState extends State<_DailyNoteRow> {
     final city = p.currentPlace?.name;
     final state = push?.state;
     final subtitle = switch (state) {
-      null => '$time  \u00B7  starts once notes switch on',
+      null => 'A short note about your day, each day at $time. Tap to change the time.',
       NoteState.off => 'Off',
       NoteState.on => city == null ? time : '$time, $city time',
       NoteState.paused => 'Paused',
@@ -173,7 +173,22 @@ class _DailyNoteRowState extends State<_DailyNoteRow> {
       contentPadding: const EdgeInsets.symmetric(horizontal: 4),
       leading: Icon(state == NoteState.blocked ? Icons.notifications_off_outlined : Icons.notifications_none_rounded,
           color: SitaraColors.inkSoft),
-      title: Text('Daily note', style: SitaraType.body(16, color: SitaraColors.ink, weight: FontWeight.w500)),
+      // Builds without Firebase keep the plain "Coming soon" row (Hitesh, 5 Dec 2026); builds with it
+      // show the real state.
+      title: push == null
+          ? Row(children: [
+              Text('Daily note', style: SitaraType.body(16, color: SitaraColors.ink, weight: FontWeight.w500)),
+              const SizedBox(width: 8),
+              Container(
+                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                decoration: BoxDecoration(
+                  color: SitaraColors.dusk.withValues(alpha: 0.14),
+                  borderRadius: BorderRadius.circular(99),
+                ),
+                child: Text('COMING SOON', style: SitaraType.label(10, color: SitaraColors.dusk)),
+              ),
+            ])
+          : Text('Daily note', style: SitaraType.body(16, color: SitaraColors.ink, weight: FontWeight.w500)),
       subtitle: Text(subtitle, style: SitaraType.body(13, color: SitaraColors.muted)),
       trailing: state == NoteState.blocked
           ? Text('Turn on', style: SitaraType.body(13.5, color: SitaraColors.dusk, weight: FontWeight.w600))

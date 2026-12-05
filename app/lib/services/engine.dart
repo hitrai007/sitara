@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:convert';
 
 import 'package:flutter/foundation.dart';
+import 'package:http/http.dart' as http;
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../data/models.dart';
@@ -12,8 +13,10 @@ import 'local_store.dart';
 /// The real engine on the server (D83, wired 4 Dec 2026). Contract: docs/server-api.md on the
 /// engine branch. The app never computes a chart or a reading itself:
 ///   1. save the person's own details to their `profiles` row (only theirs, row-level security);
-///   2. call the `refresh` Edge Function, which computes the chart and writes today's reading
-///      (and tomorrow's after 6pm in their city). It takes 5 to 15 seconds per reading;
+///   2. call the `refresh` Edge Function on every open (and for Tomorrow when it is tapped). It
+///      answers at once when the day is already written. Otherwise it streams two lines: the
+///      engine's facts first (good hour, how each part feels), shown on "Writing your day" right
+///      away, then the written reading 5 to 15 seconds later (v0.9.3);
 ///   3. read `readings` (yesterday, today, tomorrow) and keep them on the phone, so the day opens
 ///      at once next time and still opens offline.
 /// People a user adds by hand never come here (D62): their days stay on the preview data.
@@ -47,13 +50,18 @@ class Engine {
 
   Json? natal;
   final readings = <String, Json>{};
+
+  /// The engine's facts for a day still being written (good hour, part feels), by date. Kept in
+  /// memory only: they are shown while the words arrive, and the reading replaces them.
+  final facts = <String, Json>{};
   String? _savedRow; // the last profile row the server accepted, to skip needless writes
-  Future<bool>? _refreshing;
+  final _inflight = <String, Future<bool>>{}; // one refresh per day ("today", "tomorrow")
+  DateTime? _lastOpen;
 
   /// Bumped whenever the cached data changes, so screens reload.
   final generation = ValueNotifier<int>(0);
 
-  bool get busy => _refreshing != null;
+  bool get busy => _inflight.isNotEmpty;
 
   void _loadCache() {
     final s = LocalStore.instance.engineCache;
@@ -75,6 +83,7 @@ class Engine {
   void clear({bool keepSaved = false}) {
     natal = null;
     readings.clear();
+    facts.clear();
     if (!keepSaved) _savedRow = null;
     _persist();
   }
@@ -103,6 +112,8 @@ class Engine {
       '${t.year.toString().padLeft(4, '0')}-${t.month.toString().padLeft(2, '0')}-${t.day.toString().padLeft(2, '0')}';
 
   bool get hasToday => readings.containsKey(cityToday());
+
+  String cityTomorrow() => _ymd(DateTime.parse(cityToday()).add(const Duration(days: 1)));
 
   // ---- server calls ----
 
@@ -166,22 +177,82 @@ class Engine {
     }
   }
 
-  /// Asks the server to write today's reading (and tomorrow's after 6pm). Only one at a time: a
-  /// second call joins the one already running.
-  Future<bool> refresh() => _refreshing ??= _refresh().whenComplete(() => _refreshing = null);
+  /// Asks the server for a day's reading, writing it if needed (docs/server-api.md, v0.9.3).
+  /// `day` is "today" or "tomorrow"; `source` says why ("open", "tab", "edit", "note_tap"), which
+  /// the server logs. Only one call per day at a time: a second one joins the call already running.
+  Future<bool> refresh({String day = 'today', String source = 'open'}) =>
+      _inflight[day] ??= _refresh(day, source).whenComplete(() {
+        _inflight.remove(day); // a block, not =>: remove returns this same future, which would wait on itself
+      });
 
-  Future<bool> _refresh() async {
+  static const _url = String.fromEnvironment('SUPABASE_URL');
+  static const _key = String.fromEnvironment('SUPABASE_PUBLISHABLE_KEY');
+
+  Future<bool> _refresh(String day, String source) async {
     generation.value++;
+    final client = http.Client();
     try {
       if (await _uid() == null) return false;
-      final res = await _c.functions.invoke('refresh').timeout(const Duration(seconds: 75));
-      return res.status == 200;
+      final token = _c.auth.currentSession?.accessToken;
+      if (token == null) return false;
+      final wait = LocalStore.instance.lastWaitMs;
+      final req = http.Request('POST', Uri.parse('$_url/functions/v1/refresh'))
+        ..headers.addAll({'Authorization': 'Bearer $token', 'apikey': _key, 'Content-Type': 'application/json'})
+        ..body = jsonEncode({'day': day, 'source': source, 'stream': true, if (wait != null) 'wait_ms': wait});
+      return await () async {
+        final res = await client.send(req);
+        if (res.statusCode != 200) {
+          debugPrint('Sitara engine: refresh $day answered ${res.statusCode} (${await res.stream.bytesToString()})');
+          return false;
+        }
+        if (wait != null) LocalStore.instance.lastWaitMs = null;
+        // One JSON object per line: {"type":"facts",...} then {"type":"reading",...}. A server
+        // without streaming sends one object, with or without the reading; a pull covers that.
+        await for (final line in res.stream.transform(utf8.decoder).transform(const LineSplitter())) {
+          if (line.trim().isEmpty) continue;
+          _take((jsonDecode(line) as Map).cast<String, dynamic>());
+        }
+        return true;
+      }()
+          .timeout(const Duration(seconds: 75));
     } catch (e) {
-      debugPrint('Sitara engine: refresh failed ($e)');
+      debugPrint('Sitara engine: refresh $day failed ($e)');
       return false;
     } finally {
+      client.close();
       generation.value++;
     }
+  }
+
+  /// One line of the refresh answer.
+  void _take(Json m) {
+    final date = m['date'] as String?;
+    if (date == null) return;
+    final f = (m['facts'] as Map?)?.cast<String, dynamic>();
+    final r = (m['reading'] as Map?)?.cast<String, dynamic>();
+    if (r != null) {
+      facts.remove(date);
+      if (jsonEncode(readings[date]) != jsonEncode(r)) {
+        readings[date] = r;
+        _persist();
+      } else {
+        generation.value++;
+      }
+    } else if (f != null && !readings.containsKey(date)) {
+      facts[date] = f;
+      generation.value++;
+    }
+  }
+
+  /// Every time the app opens: tell the server (it is also the activity signal), pick up the day if
+  /// it changed, and read tomorrow or a rewritten yesterday. At most once a minute.
+  /// `source` is "note_tap" when the daily note opened the app (that one is never skipped).
+  Future<void> opened({String source = 'open'}) async {
+    final now = DateTime.now();
+    if (source == 'open' && _lastOpen != null && now.difference(_lastOpen!) < const Duration(minutes: 1)) return;
+    _lastOpen = now;
+    await refresh(source: source);
+    await pull();
   }
 
   /// Reads the chart and the readings around today. Returns true when something changed.
@@ -217,13 +288,24 @@ class Engine {
   /// Makes sure today's reading is on the phone: reads first, and asks the server to write it only
   /// if it is missing. Returns whether today is there now.
   Future<bool> ensureToday([ProfileController? p]) async {
-    if (busy) await refresh();
+    if (_inflight['today'] != null) await _inflight['today'];
     if (p != null) await save(p); // cheap when nothing changed
-    await pull();
+    if (!hasToday) await pull();
     if (hasToday) return true;
-    await refresh();
-    await pull();
+    _lastOpen = DateTime.now(); // this call is the open signal
+    await refresh(source: 'open');
+    if (!hasToday) await pull();
     return hasToday;
+  }
+
+  /// Tomorrow, when its tab is tapped: written on the spot at any hour (from v0.9.3; before, only
+  /// after 6pm in the city). Returns whether it is on the phone now.
+  Future<bool> ensureTomorrow() async {
+    final date = cityTomorrow();
+    if (readings.containsKey(date)) return true;
+    await refresh(day: 'tomorrow', source: 'tab');
+    if (!readings.containsKey(date)) await pull();
+    return readings.containsKey(date);
   }
 
   /// Onboarding: save, start the reading, and wait just for the chart (written first, in about a
@@ -231,7 +313,7 @@ class Engine {
   Future<Json?> startAndWaitForChart(ProfileController p) async {
     clear();
     if (!await save(p)) return null;
-    unawaited(refresh());
+    unawaited(refresh(source: 'open'));
     final uid = _c.auth.currentUser?.id;
     final until = DateTime.now().add(const Duration(seconds: 40));
     while (DateTime.now().isBefore(until)) {
@@ -252,16 +334,17 @@ class Engine {
 
   /// After the person edits their own details: drop the old day and write a new one.
   Future<void> resync(ProfileController p) async {
-    if (busy) await refresh();
+    await Future.wait(_inflight.values.toList());
     clear(keepSaved: true);
-    // Claim the refresh slot at once, so a screen asking for today waits for the new day instead
-    // of reading the old one back.
-    _refreshing ??= () async {
-      final ok = await save(p) && await _refresh();
-      return ok;
+    // Claim today's refresh slot at once, so a screen asking for today waits for the new day
+    // instead of reading the old one back. "edit" tells the server to drop today and later days.
+    _inflight['today'] = () async {
+      return await save(p) && await _refresh('today', 'edit');
     }()
-        .whenComplete(() => _refreshing = null);
-    await refresh();
+        .whenComplete(() {
+          _inflight.remove('today');
+        });
+    await _inflight['today'];
     await pull();
   }
 

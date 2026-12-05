@@ -77,6 +77,10 @@ class LocalStore {
 
   /// The real engine's last answers, so the day opens at once and works offline: the birth chart
   /// and the readings by date (JSON). See services/engine.dart.
+  /// How long the last open waited for a reading to be written, sent once with the next refresh.
+  int? get lastWaitMs => _p?.getInt('last_wait_ms');
+  set lastWaitMs(int? v) => v == null ? _p?.remove('last_wait_ms') : _p?.setInt('last_wait_ms', v);
+
   String? get engineCache => _p?.getString('engine_cache');
   set engineCache(String? v) => v == null ? _p?.remove('engine_cache') : _p?.setString('engine_cache', v);
 

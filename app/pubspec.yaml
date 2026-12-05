@@ -16,6 +16,8 @@ dependencies:
   url_launcher: ^6.3.0
   # Accounts (P4): anonymous sign-in now, Google link later.
   supabase_flutter: ^2.8.0
+  # The refresh call streams its answer (facts first, then the reading), which the Supabase client buffers.
+  http: ^1.2.0
   # Small on-device flags: visit count, hints seen, daily note time.
   shared_preferences: ^2.3.0
   # Friend loop: read the invite code a Play Store install arrived with.

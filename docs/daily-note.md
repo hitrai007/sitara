@@ -141,8 +141,9 @@ line, and reaching people who did not open the app is the whole point of D7 and 
   open the app; the nightly batch writes tomorrow ahead for people who opened in the last 3 days, or
   the last 7 with notes on. Past that there is no reading and `notify` sends nothing.
 - `Push.openedFromNote`: true when the note was tapped to open the app (cold start or from the
-  background, `data.kind == "daily_note"`). The engine `refresh` call should send
-  `source: "note_tap"` and then clear it; that wiring comes with the app side of write-on-open.
+  background, `data.kind == "daily_note"`). Home's open signal (`Engine.opened`) then sends
+  `source: "note_tap"` and clears it (`_openSource` in `home_screen.dart`). Builds without Firebase
+  keep the Settings row's "COMING SOON" badge.
 - Phone flags (`LocalStore`): `daily_note_minutes`, `note_on` (said yes to the real note),
   `note_paused`, `note_ready_shown`.
 - Android: `MainActivity.kt` creates the "Daily note" channel (`daily_note`) with the bowl tone
