@@ -807,7 +807,9 @@ before consent (D83).
 About 5.4 seconds on deep indigo (D29, D42). `_OrbitPainter` draws 12 points orbiting with trails
 that speed up (easeInCubic), collapse into one gold star with a glow, then a check mark draws. Trait
 lines fade in one by one: Sun sign with nickname, Moon sign with nickname, the Moon trait line, and
-the element-pair line. At 70% a medium haptic fires; then "Your day is ready, {name}." The reading
+the element-pair line. The lines sit in a box at least 230 points tall that grows when long sign
+names wrap (v0.9.3; a fixed 230 let the last line run 30 points past it on a normal Android phone).
+At 70% a medium haptic fires; then "Your day is ready, {name}." The reading
 and daily context are pre-loaded so home opens instantly. Sets `onboarded = true` and replaces
 itself with `HomeScreen(firstReading: true)`. The Sun and Moon chips stay side by side here and in
 "Why this" (D28, reaffirmed by D90).
@@ -1565,8 +1567,8 @@ folder and a few platform guards differ.
   it alongside other social logins.
 - **Tone:** add `design/sounds/sitara-bowl.caf` to Copy Bundle Resources (12.5).
 - **Known layout bug:** on the reveal screen the text ran about 30 points past the bottom on an
-  iPhone 17 sized screen. v0.9.0 pins the footnote and button (`_RevealLayout`, 8.1); recheck on the
-  simulator after the merge.
+  iPhone 17 sized screen. v0.9.0 pins the footnote and button (`_RevealLayout`, 8.1), and v0.9.3
+  lets the final reveal's text box grow (8.2); recheck on the simulator.
 - **iPad:** not supported (iPhone only). Revisit if testers ask.
 
 ### 13.3 Friend invites on iPhone, and the smart links

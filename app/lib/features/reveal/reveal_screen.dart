@@ -106,8 +106,10 @@ class _RevealScreenState extends State<RevealScreen> with SingleTickerProviderSt
                         ),
                       ),
                       const SizedBox(height: 48),
-                      SizedBox(
-                        height: 230,
+                      // At least 230 tall, and taller when long Sun and Moon names wrap (overflow fix,
+                      // v0.9.3: the words ran 30 points past a fixed 230 box on a Pixel-size phone).
+                      ConstrainedBox(
+                        constraints: const BoxConstraints(minHeight: 230),
                         child: Stack(
                           children: [
                             // Trait lines, fading in one by one, fading out at the end.

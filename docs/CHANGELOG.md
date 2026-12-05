@@ -4,6 +4,8 @@ Versions match `app/pubspec.yaml` and annotated git tags. Details for developers
 
 ## v0.9.3 (5 Dec 2026)
 
+- The "Your Sun sign is..." reveal no longer runs off the bottom when long sign names wrap to two
+  lines (seen on a normal-size Android phone).
 - Settings: the Daily note row has a "Coming soon" badge and says "A short note about your day, each
   day at 7am. Tap to change the time."
 - Tomorrow opens at any hour: tapping it asks Sitara to write tomorrow there and then ("Writing
