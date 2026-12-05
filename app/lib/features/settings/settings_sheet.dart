@@ -10,7 +10,7 @@ import 'note_time_sheet.dart';
 import '../../services/push.dart';
 import 'package:app_settings/app_settings.dart';
 
-/// A small settings sheet from the top bar: protect your readings (P4), sound (D32).
+/// A small settings sheet from the top bar: daily note, licences, delete my data.
 Future<void> showSettingsSheet(BuildContext context) {
   return showModalBottomSheet<void>(
     context: context,
@@ -67,17 +67,8 @@ class _SettingsSheet extends StatelessWidget {
               onTap: p.auth.isLinked ? null : () => linkGoogleAccount(context),
             ),
             // Coming soon moved back to the reading in v0.7.0, so it is not repeated here.
-            SwitchListTile(
-              contentPadding: const EdgeInsets.symmetric(horizontal: 4),
-              secondary: const Icon(Icons.volume_up_outlined, color: SitaraColors.inkSoft),
-              title: Text('Sound', style: SitaraType.body(16, color: SitaraColors.ink, weight: FontWeight.w500)),
-              value: p.soundOn,
-              activeThumbColor: SitaraColors.dusk,
-              onChanged: (v) {
-                HapticFeedback.selectionClick();
-                p.update((p) => p.soundOn = v);
-              },
-            ),
+            // The Sound switch was removed in v0.9.4: the app plays no sounds and none are planned soon
+            // (Hitesh, 5 Dec 2026). The daily note's bowl tone is the phone's notification sound.
             // Credits for open data and packages; GeoNames asks for attribution (CC BY 4.0).
             ListTile(
               contentPadding: const EdgeInsets.symmetric(horizontal: 4),
@@ -86,7 +77,7 @@ class _SettingsSheet extends StatelessWidget {
               subtitle: Text(citiesCredit, style: SitaraType.body(13, color: SitaraColors.muted)),
               onTap: () => showLicensePage(context: context, applicationName: 'Sitara'),
             ),
-            // Last, under its own label, so nobody taps it while changing the sound (D83, 4 Dec 2026).
+            // Last, under its own label, so nobody taps it by accident (D83, 4 Dec 2026).
             Padding(
               padding: const EdgeInsets.fromLTRB(4, 18, 4, 2),
               child: Text('YOUR DATA', style: SitaraType.label(11, color: SitaraColors.muted)),

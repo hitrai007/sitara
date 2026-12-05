@@ -515,6 +515,16 @@ class _FakeDoorSheetState extends State<_FakeDoorSheet> {
 
   bool get _isCompat => widget.id == 'compatibility';
 
+  /// Each door asks its own question (v0.9.4: the pair card used to fall through to "What is the
+  /// big thing?", the Planning card's question).
+  (String, List<String>) get _ask => switch (widget.id) {
+        'pair_deep' => (
+            'What would you most like to know about you two?',
+            const ['Where we click', 'Where we clash', 'Our best days', 'The pattern over time'],
+          ),
+        _ => ('What is the big thing?', const ['A move', 'A new job', 'A wedding', 'A signing', 'Something else']),
+      };
+
   @override
   void dispose() {
     _name.dispose();
@@ -544,7 +554,7 @@ class _FakeDoorSheetState extends State<_FakeDoorSheet> {
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(_isCompat ? 'Whose date should we use?' : 'What is the big thing?', style: SitaraType.display(26)),
+          Text(_isCompat ? 'Whose date should we use?' : _ask.$1, style: SitaraType.display(26)),
           const SizedBox(height: 18),
           if (_isCompat) ...[
             TextField(
@@ -571,7 +581,7 @@ class _FakeDoorSheetState extends State<_FakeDoorSheet> {
               spacing: 10,
               runSpacing: 10,
               children: [
-                for (final o in const ['A move', 'A new job', 'A wedding', 'A signing', 'Something else'])
+                for (final o in _ask.$2)
                   ActionChip(
                     label: Text(o, style: SitaraType.body(15, color: SitaraColors.ink)),
                     backgroundColor: SitaraColors.paperDeep.withValues(alpha: 0.6),

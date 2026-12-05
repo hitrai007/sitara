@@ -2,9 +2,9 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <!--
   Sitara privacy manifest (required by Apple for App Store uploads).
-  No tracking, no tracking domains. Data collected is only what the friend loop sends to Supabase
-  (supabase/0001_friend_links.sql): the anonymous account id, the name the user gives, and their own
-  birth details. Details a user adds about a friend never leave the phone.
+  No tracking, no tracking domains. Data collected (Supabase): the anonymous account id, the first
+  name the user gives, their own birth details and chart, the current city they type (D83), and the
+  daily note's push token. Details a user adds about a friend are not stored on the server.
   Keep this in step with the App Privacy answers in App Store Connect. See docs/HANDBOOK.md, iOS build.
 -->
 <plist version="1.0">
@@ -43,6 +43,20 @@
 			<!-- Daily note: the push token, stored only for people who turn the note on (supabase/0007_push.sql). -->
 			<key>NSPrivacyCollectedDataType</key>
 			<string>NSPrivacyCollectedDataTypeDeviceID</string>
+			<key>NSPrivacyCollectedDataTypeLinked</key>
+			<true/>
+			<key>NSPrivacyCollectedDataTypeTracking</key>
+			<false/>
+			<key>NSPrivacyCollectedDataTypePurposes</key>
+			<array>
+				<string>NSPrivacyCollectedDataTypePurposeAppFunctionality</string>
+			</array>
+		</dict>
+		<dict>
+			<!-- The current city the user types (never GPS), stored with their profile so the engine
+			     can work out sunrise and the good hour (D83). -->
+			<key>NSPrivacyCollectedDataType</key>
+			<string>NSPrivacyCollectedDataTypeCoarseLocation</string>
 			<key>NSPrivacyCollectedDataTypeLinked</key>
 			<true/>
 			<key>NSPrivacyCollectedDataTypeTracking</key>

@@ -488,7 +488,9 @@ class _ReadingView extends StatelessWidget {
     // Three states by the city's clock: before the good hour, inside it, after it.
     // Tomorrow reads as if the day has not started; yesterday as if it is over.
     final todayMin = daily.sunrise == null ? 9 * 60 : cityMinutesNow(daily.sunrise!, debugOverride: p.debugMinutes);
-    final nowMin = day > 0 ? 0 : (day < 0 ? 24 * 60 : todayMin);
+    // Yesterday is over: 48h puts every part, Night past midnight included, behind "now" (v0.9.4;
+    // 24h left the Night part marked NOW).
+    final nowMin = day > 0 ? 0 : (day < 0 ? 48 * 60 : todayMin);
     final state = day > 0
         ? HourState.before
         : day < 0
@@ -1173,7 +1175,7 @@ Future<void> showDayArcSheet(BuildContext context,
         child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
           Text('Your day', style: SitaraType.display(24)),
           const SizedBox(height: 6),
-          Text('The dot shows where you are in the day, from sunrise to night.',
+          Text('The bindu, our little dot, shows where you are in the day, from sunrise to night.',
               style: SitaraType.body(14, color: SitaraColors.muted)),
           const SizedBox(height: 20),
           row('Now', now, '${cityLabel(ProfileScope.read(context), daily)} time', accent: false),
