@@ -60,6 +60,10 @@ export function makeReading(natal: any, city: City, date: string, firstName: str
 }
 
 /** Batch request id for a person and date. Allowed characters only, at most 64 (uuid 36 + 1 + 10). */
+/** Batch request ids are random (5 Dec 2026), so no account id goes to Anthropic. The nightly run
+ *  keeps the map from id to person and date in engine_runs.notes.map, on our side only. */
+export const newRequestId = () => crypto.randomUUID().replace(/-/g, "");
+/** Old format (account id + date), kept only to read batches sent before 5 Dec 2026. */
 export const customId = (userId: string, date: string) => `${userId}_${date}`;
 export const parseCustomId = (id: string) => ({ user_id: id.slice(0, id.lastIndexOf("_")), date: id.slice(id.lastIndexOf("_") + 1) });
 

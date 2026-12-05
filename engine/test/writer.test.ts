@@ -41,17 +41,17 @@ test("validator catches dashes, invented times, dropped times, jargon and banned
 
 test("a valid rewrite is used; a broken one is retried, then the template is used", async () => {
   const good = { ...structuredClone(draft), under: "No rush today. " + draft.under };
-  const ok = await writeReading(fake([good]), brief, template, "Asha");
+  const ok = await writeReading(fake([good]), brief, template);
   assert.equal(ok.meta.fallback, false);
   assert.equal(ok.reading.home.summary, good.under);
   assert.equal(ok.meta.input_tokens, 900);
 
   const broken = { ...structuredClone(draft), headline: "A day \u2014 nice." };
-  const fixed = await writeReading(fake([broken, good]), brief, template, "Asha");
+  const fixed = await writeReading(fake([broken, good]), brief, template);
   assert.equal(fixed.meta.attempts, 2);
   assert.equal(fixed.meta.fallback, false);
 
-  const fb = await writeReading(fake([broken, broken]), brief, template, "Asha");
+  const fb = await writeReading(fake([broken, broken]), brief, template);
   assert.equal(fb.meta.fallback, true);
   assert.equal(fb.reading.home.headline, template.home.headline);
 });

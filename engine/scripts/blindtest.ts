@@ -43,7 +43,7 @@ for (const uid of Object.keys(NAMES)) {
     if (brief.suits) recent.push(brief.suits);
     const template = renderReading(brief, NAMES[uid], prevReading, { recent: recentLines.slice(-7).flat() });
     recentLines.push(template.lines_used);
-    const versions = await Promise.all(MODELS.map((m) => writeReading(client, brief, template, NAMES[uid], m.id)));
+    const versions = await Promise.all(MODELS.map((m) => writeReading(client, brief, template, m.id)));
     versions.forEach((v, i) => {
       const s = stats[MODELS[i].id];
       s.calls += v.meta.attempts; s.retries += v.meta.attempts - 1; s.fallbacks += v.meta.fallback ? 1 : 0;

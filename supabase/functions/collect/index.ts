@@ -27,7 +27,8 @@ Deno.serve(async (req) => {
     if (batch.processing_status !== "ended") continue;
     let written = 0, kept = 0, input = 0, output = 0;
     for await (const r of await client.messages.batches.results(run.batch_id)) {
-      const { user_id, date } = parseCustomId(r.custom_id);
+      const m0 = run.notes?.map?.[r.custom_id] as [string, string] | undefined;
+      const { user_id, date } = m0 ? { user_id: m0[0], date: m0[1] } : parseCustomId(r.custom_id);
       const { data: row } = await db.from("readings").select("reading").eq("user_id", user_id).eq("date", date).maybeSingle();
       if (!row) continue; // the person deleted their data in the meantime
       let problems: string[] = [`batch result ${r.result.type}`];

@@ -2,7 +2,7 @@
 
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { addDays, customId, localNow, makeNatal, makeReading, nightlyDue, parseCustomId, type DayMemory } from "../src/server/day.ts";
+import { addDays, customId, localNow, makeNatal, makeReading, newRequestId, nightlyDue, parseCustomId, type DayMemory } from "../src/server/day.ts";
 import { checkOutput, writerParams } from "../src/writer/writer.ts";
 import { draftFrom } from "../src/writer/brief.ts";
 
@@ -45,7 +45,7 @@ test("batch ids round-trip, and a batch answer is validated like a live one", ()
 
   const natal = makeNatal(birth);
   const { reading, brief } = makeReading(natal, city, "2027-03-01", "Asha");
-  const params = writerParams(brief, reading, "Asha");
+  const params = writerParams(brief, reading);
   assert.equal(params.model, "claude-sonnet-5-5");
   assert.ok(JSON.stringify(params).includes("DRAFT"));
   const draft = draftFrom(reading);
@@ -53,6 +53,26 @@ test("batch ids round-trip, and a batch answer is validated like a live one", ()
   assert.deepEqual(checkOutput("not json", reading).problems, ["unparseable output"]);
   const bad = { ...draft, headline: "A lucky day." };
   assert.ok(checkOutput(JSON.stringify(bad), reading).problems.length > 0);
+});
+
+test("privacy: the writer request carries no name, birth details or account id (5 Dec 2026)", () => {
+  const natal = makeNatal(birth);
+  const { reading, brief } = makeReading(natal, city, "2027-03-01", "Zephyrine");
+  const body = JSON.stringify(writerParams(brief, reading));
+  assert.ok(!body.includes("Zephyrine"), "first name sent");
+  assert.ok(!/first_name|birth_date|place|latitude|"lat"|"lon"/.test(body), "a personal field name was sent");
+  assert.ok(!body.includes(birth.date), "birth date sent");
+  if (birth.time) assert.ok(!body.includes(birth.time), "birth time sent");
+  assert.ok(!body.includes(birth.place.name), "birth place sent");
+  assert.ok(!body.includes(birth.user_id), "account id sent");
+  const id = newRequestId();
+  assert.ok(/^[a-f0-9]{32}$/.test(id) && !id.includes(birth.user_id));
+  // The validator rejects output that names the person, but not ordinary words.
+  const draft = draftFrom(reading);
+  const named = { ...draft, under: draft.under.replace(/\.$/, ", Zephyrine.") };
+  assert.ok(checkOutput(JSON.stringify(named), reading).problems.includes("output contains the person's name"));
+  const { reading: r2 } = makeReading(natal, city, "2027-03-01", "Will");
+  assert.ok(checkOutput(JSON.stringify(draftFrom(r2)), r2).reading, "a name that is also a word must not trip the guard");
 });
 
 test("alerts: failed or slow batches, high fallback rate, nothing written, API errors", async () => {

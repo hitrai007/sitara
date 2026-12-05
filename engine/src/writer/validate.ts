@@ -91,9 +91,20 @@ function checkField(name: string, out: string, draft: string, allowedClocks: Set
 }
 
 /** Returns a list of problems; empty means the reading may be shown. */
-export function validate(out: WriterDraft, draft: WriterDraft): string[] {
+export function validate(out: WriterDraft, draft: WriterDraft, firstName?: string): string[] {
   const errors: string[] = [];
   if (!out || typeof out !== "object") return ["no output"];
+  // The model never receives the name, so it should never appear (privacy guard, 5 Dec 2026). To
+  // avoid false alarms on names that are also words (Will, Joy, May), it only counts the capitalised
+  // name mid-sentence or as an opening "Name,", and only when the draft did not already use that word.
+  if (firstName && firstName.trim().length >= 2) {
+    const n = firstName.trim().replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    const mid = new RegExp(`(?:[^.!?\\s]\\s+${n}\\b)|(?:^${n},)`);
+    const fields = [out.headline, out.under, out.notification, out.during, out.after, out.after_day,
+      ...(out.parts ?? []).map((p) => p?.line), ...(out.areas ?? []).map((a) => a?.text)].filter((x) => typeof x === "string");
+    const draftAll = JSON.stringify(draft);
+    if (!new RegExp(`\\b${n}\\b`, "i").test(draftAll) && fields.some((f) => mid.test(f))) errors.push("output contains the person's name");
+  }
   const all = [draft.headline, draft.under, draft.notification, draft.during, draft.after, draft.after_day,
     ...draft.parts.map((p) => p.line), ...draft.areas.map((a) => a.text)].join(" ");
   const allowed = new Set(clocks(all));

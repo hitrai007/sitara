@@ -721,6 +721,16 @@ headline, the line under it, push notification, the during, after and after-day 
 per part of the day and one per area. Everything else (times, windows, why, remedies, chapters,
 structure) is never touched by the model. `applyDraft` puts the rewritten lines back.
 
+**What the model never gets** (privacy, 5 Dec 2026, matches the privacy policy on sitara.today:
+Anthropic never receives a person's name, birth date, time or place). No first name, no birth
+details, no chart or Moon sign, no account id. The only times sent are today's sky times in the
+person's current city. Nightly batch requests use a random `custom_id` (`newRequestId`); the map
+from id to person and date stays in `engine_runs.notes.map` (`collect` still reads the old
+`<user id>_<date>` format for batches sent before the change). The validator rejects any output
+that contains the person's first name (read from the template reading on our side; it only counts
+the capitalised name mid-sentence or as an opening "Name,", so names that are also words do not
+trip it). `test/server.test.ts` asserts the request body carries none of these.
+
 **The prompt** (`prompt.ts`, version `writer-v3`, 4 Dec 2026; the blind test's first run used
 `writer-v1`, the second `writer-v2`; v3 adds: never a "so..." add-on after what the hour suits, never
 an object, fact or feeling the draft lacks, no coaching, and the engine's "stuck stretch" stays
@@ -829,8 +839,8 @@ Plan with the options compared: https://claude.ai/artifact/X5YkGZkjfHSt8nZnH7LMy
 
 "Delete my data" in the app calls `delete_my_account()` (`supabase/0003_delete_account.sql`, from the
 app thread), which deletes the auth user; every table above references `auth.users(id) on delete
-cascade`, so the profile, readings and memory go with it, as do invites and friend links. The prompt sent to the AI writer contains the person's first name and the day's
-facts and draft lines, never birth details.
+cascade`, so the profile, readings and memory go with it, as do invites and friend links. The prompt sent to the AI writer contains only the day's facts and draft lines: no name,
+birth details, chart or account id (see Step 4, "What the model never gets").
 
 **How a day is made:**
 1. The app saves the `profiles` row, then calls the `refresh` function (signed in). It computes the

@@ -71,7 +71,7 @@ export async function save(db: SupabaseClient, uid: string, date: string, readin
  *  reading: the AI version if it passes the validator, otherwise the template. */
 export async function writeLive(db: SupabaseClient, client: Anthropic, p: ProfileRow, date: string) {
   const { reading, brief, memory } = await prepare(db, p, date);
-  const res = await writeReading(client, brief, reading, p.first_name);
+  const res = await writeReading(client, brief, reading);
   await save(db, p.user_id, date, res.reading, res.meta.fallback ? "template" : "written", res.meta, memory);
   return res.meta;
 }

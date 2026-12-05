@@ -5,7 +5,7 @@
 // Deploy with --no-verify-jwt: it checks the cron secret instead.
 
 import { admin, anthropic, fromCron, json, prepare, type ProfileRow, save } from "../_shared/common.ts";
-import { customId, nightlyDue } from "../_shared/engine/server/day.ts";
+import { newRequestId, nightlyDue } from "../_shared/engine/server/day.ts";
 import { writerParams } from "../_shared/engine/writer/writer.ts";
 import { sendAlerts } from "../_shared/alert.ts";
 
@@ -35,13 +35,16 @@ Deno.serve(async (req) => {
   if (!due.length) return json({ ok: true, due: 0 });
 
   const requests = [];
+  const map: Record<string, [string, string]> = {};
   const failed: string[] = [];
   for (const { p, date } of due) {
     try {
       const { reading, brief, memory } = await prepare(db, p, date);
       await save(db, p.user_id, date, reading, "template", null, memory);
       // Plain JSON (the zod helper carries a parse function that must not be sent).
-      requests.push({ custom_id: customId(p.user_id, date), params: JSON.parse(JSON.stringify(writerParams(brief, reading, p.first_name))) });
+      const id = newRequestId();
+      map[id] = [p.user_id, date];
+      requests.push({ custom_id: id, params: JSON.parse(JSON.stringify(writerParams(brief, reading))) });
     } catch (e) {
       failed.push(`${p.user_id} ${date}: ${String(e)}`);
     }
@@ -58,7 +61,7 @@ Deno.serve(async (req) => {
   }
   await db.from("engine_runs").insert({
     kind: "nightly", batch_id: batchId, requested: requests.length, status: batchId ? "submitted" : "failed",
-    notes: failed.length ? { failed } : null,
+    notes: failed.length ? { map, failed } : { map },
   });
   return json({ ok: true, due: due.length, requested: requests.length, batch: batchId, failed: failed.length });
 });

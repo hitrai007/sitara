@@ -52,10 +52,11 @@ export function applyDraft(reading: any, d: WriterDraft) {
   return r;
 }
 
-/** Plain facts for the writer, in words it can use directly. No scores, no astrology terms. */
-export function factsFrom(b: DayBrief, firstName: string) {
+/** Plain facts for the writer, in words it can use directly. No scores, no astrology terms.
+ *  Privacy (policy on sitara.today, 5 Dec 2026): nothing personal goes to the model. No name, no
+ *  birth date, time or place, no chart. Only today's sky times in the person's current city. */
+export function factsFrom(b: DayBrief) {
   return {
-    first_name: firstName,
     birth_time_known: b.known,
     day: b.tone === "split" ? (b.after.v > b.before.v ? "starts slow, gets better" : "starts strong, eases off") : b.tone,
     hard_day: b.hard,

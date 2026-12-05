@@ -40,14 +40,14 @@ export interface WriteResult {
 /** The Messages API request for one reading. Used for live calls and, unchanged, as one request in a
  *  Message Batch (the nightly run, half price). */
 export function writerParams(
-  brief: DayBrief, templateReading: unknown, firstName: string, model = DEFAULT_MODEL, problems?: string[],
+  brief: DayBrief, templateReading: unknown, model = DEFAULT_MODEL, problems?: string[],
 ) {
   return {
     model,
     max_tokens: 4000,
     output_config: { effort: "low" as const, format: zodOutputFormat(DraftSchema) },
     system: SYSTEM_PROMPT,
-    messages: [{ role: "user" as const, content: userMessage(factsFrom(brief, firstName), draftFrom(templateReading), problems) }],
+    messages: [{ role: "user" as const, content: userMessage(factsFrom(brief), draftFrom(templateReading), problems) }],
   };
 }
 
@@ -61,9 +61,14 @@ export function checkOutput(text: string, templateReading: unknown): { reading: 
   } catch {
     return { reading: null, problems: ["unparseable output"] };
   }
-  const problems = validate(out, draftFrom(templateReading));
+  const problems = validate(out, draftFrom(templateReading), nameOf(templateReading));
   return problems.length ? { reading: null, problems } : { reading: applyDraft(templateReading, out), problems };
 }
+
+/** The person's first name, read from the template reading on our side only, so the validator can
+ *  reject any output that contains it. It is never sent to the model. */
+// deno-lint-ignore no-explicit-any
+const nameOf = (templateReading: unknown): string | undefined => (templateReading as any)?.first_name || undefined;
 
 /** One model call. Returns the parsed draft, or null with a reason. */
 async function callModel(client: Anthropic, model: string, facts: unknown, draft: WriterDraft, problems?: string[]) {
@@ -82,10 +87,11 @@ async function callModel(client: Anthropic, model: string, facts: unknown, draft
 
 /** Write one reading. `templateReading` is renderReading's output for the same DayBrief. */
 export async function writeReading(
-  client: Anthropic, brief: DayBrief, templateReading: unknown, firstName: string, model = DEFAULT_MODEL,
+  client: Anthropic, brief: DayBrief, templateReading: unknown, model = DEFAULT_MODEL,
 ): Promise<WriteResult> {
   const draft = draftFrom(templateReading);
-  const facts = factsFrom(brief, firstName);
+  const facts = factsFrom(brief);
+  const name = nameOf(templateReading);
   const meta: WriteResult["meta"] = {
     model, prompt: WRITER_PROMPT_VERSION, attempts: 0, fallback: false, problems: [], input_tokens: 0, output_tokens: 0,
   };
@@ -96,7 +102,7 @@ export async function writeReading(
       const { out, reason, usage } = await callModel(client, model, facts, draft, lastProblems);
       meta.input_tokens += usage.input;
       meta.output_tokens += usage.output;
-      const problems = out ? validate(out, draft) : [reason!];
+      const problems = out ? validate(out, draft, name) : [reason!];
       meta.problems.push(problems);
       if (problems.length === 0) return { reading: { ...applyDraft(templateReading, out!), writer: meta }, meta };
       lastProblems = problems;
