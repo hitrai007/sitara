@@ -21,3 +21,7 @@ app/android/app/upload-keystore.jks
 
 # Supabase config (copy config/supabase.example.json)
 app/config/supabase.json
+
+# Store screenshot capture scratch
+tools/store-screens/raw/
+tools/store-screens/crops/
