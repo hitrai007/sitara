@@ -145,6 +145,7 @@
     "start": "2026-12-03T06:58:49+05:30",
     "end": "2026-12-03T12:00:00+05:30",
     "feel": "Clearer",
+    "band": "rough",
     "line": "The clearest part of the day from 8:42am. Slower after that, so a light pace suits it."
    },
    {
@@ -154,6 +155,7 @@
     "start": "2026-12-03T12:00:00+05:30",
     "end": "2026-12-03T17:00:00+05:30",
     "feel": "Low and slow",
+    "band": "rough",
     "line": "A stuck stretch from 1:28pm to 2:46pm. Otherwise, energy dips. A light afternoon suits it."
    },
    {
@@ -163,6 +165,7 @@
     "start": "2026-12-03T17:00:00+05:30",
     "end": "2026-12-03T22:00:00+05:30",
     "feel": "Low-key",
+    "band": "rough",
     "line": "An evening for rest. Tomorrow is a fresh day."
    }
   ],
@@ -341,6 +344,7 @@
     "start": "2026-12-03T06:58:49+05:30",
     "end": "2026-12-03T12:00:00+05:30",
     "feel": "Clearer",
+    "band": "rough",
     "line": "The clearest part of the day from 8:42am. Slower after that, so a light pace suits it."
    },
    {
@@ -350,6 +354,7 @@
     "start": "2026-12-03T12:00:00+05:30",
     "end": "2026-12-03T17:00:00+05:30",
     "feel": "Low and slow",
+    "band": "rough",
     "line": "A stuck stretch from 1:28pm to 2:46pm. Otherwise, energy dips. A light afternoon suits it."
    },
    {
@@ -359,6 +364,7 @@
     "start": "2026-12-03T17:00:00+05:30",
     "end": "2026-12-03T22:00:00+05:30",
     "feel": "Low-key",
+    "band": "rough",
     "line": "An evening for rest. Tomorrow is a fresh day."
    }
   ],

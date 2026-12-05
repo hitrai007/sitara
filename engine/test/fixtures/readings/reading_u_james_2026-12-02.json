@@ -145,6 +145,7 @@
     "start": "2026-12-02T07:46:52+00:00",
     "end": "2026-12-02T12:00:00+00:00",
     "feel": "Easy",
+    "band": "good",
     "line": "The clearest part of the day from 7:46am. An easy start. The awkward task feels lighter early on."
    },
    {
@@ -154,6 +155,7 @@
     "start": "2026-12-02T12:00:00+00:00",
     "end": "2026-12-02T17:00:00+00:00",
     "feel": "A slow patch",
+    "band": "steady",
     "line": "A stuck stretch from 11:49am to 12:50pm. Otherwise, an unremarkable afternoon, easy to get through."
    },
    {
@@ -163,6 +165,7 @@
     "start": "2026-12-02T17:00:00+00:00",
     "end": "2026-12-02T22:00:00+00:00",
     "feel": "Even",
+    "band": "steady",
     "line": "A plain evening, good for winding down."
    }
   ],
@@ -329,6 +332,7 @@
     "start": "2026-12-02T07:46:52+00:00",
     "end": "2026-12-02T12:00:00+00:00",
     "feel": "Easy",
+    "band": "good",
     "line": "The clearest part of the day from 7:46am. An easy start. The awkward task feels lighter early on."
    },
    {
@@ -338,6 +342,7 @@
     "start": "2026-12-02T12:00:00+00:00",
     "end": "2026-12-02T17:00:00+00:00",
     "feel": "A slow patch",
+    "band": "steady",
     "line": "A stuck stretch from 11:49am to 12:50pm. Otherwise, an unremarkable afternoon, easy to get through."
    },
    {
@@ -347,6 +352,7 @@
     "start": "2026-12-02T17:00:00+00:00",
     "end": "2026-12-02T22:00:00+00:00",
     "feel": "Even",
+    "band": "steady",
     "line": "A plain evening, good for winding down."
    }
   ],

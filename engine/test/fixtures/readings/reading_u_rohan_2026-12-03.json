@@ -111,6 +111,7 @@
     "start": "2026-12-03T07:48:13+00:00",
     "end": "2026-12-03T12:00:00+00:00",
     "feel": "Even",
+    "band": "steady",
     "line": "A regular morning, good for getting small things out of the way."
    },
    {
@@ -120,6 +121,7 @@
     "start": "2026-12-03T12:00:00+00:00",
     "end": "2026-12-03T17:00:00+00:00",
     "feel": "Patchy, then clear",
+    "band": "steady",
     "line": "A stuck stretch from 12:50pm to 1:51pm. Then the clearest part of the day from 3:11pm."
    },
    {
@@ -129,6 +131,7 @@
     "start": "2026-12-03T17:00:00+00:00",
     "end": "2026-12-03T22:00:00+00:00",
     "feel": "Even",
+    "band": "steady",
     "line": "An even evening that asks little of you."
    }
   ],
@@ -234,6 +237,7 @@
     "start": "2026-12-03T07:48:13+00:00",
     "end": "2026-12-03T12:00:00+00:00",
     "feel": "Even",
+    "band": "steady",
     "line": "A regular morning, good for getting small things out of the way."
    },
    {
@@ -243,6 +247,7 @@
     "start": "2026-12-03T12:00:00+00:00",
     "end": "2026-12-03T17:00:00+00:00",
     "feel": "Patchy, then clear",
+    "band": "steady",
     "line": "A stuck stretch from 12:50pm to 1:51pm. Then the clearest part of the day from 3:11pm."
    },
    {
@@ -252,6 +257,7 @@
     "start": "2026-12-03T17:00:00+00:00",
     "end": "2026-12-03T22:00:00+00:00",
     "feel": "Even",
+    "band": "steady",
     "line": "An even evening that asks little of {name}."
    }
   ],
