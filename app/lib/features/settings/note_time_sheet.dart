@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 
 import '../../core/theme.dart';
 import '../../core/time_format.dart';
+import '../../services/engine.dart';
 import '../../services/local_store.dart';
 import '../../services/push.dart';
 import '../../state/profile.dart';
@@ -16,6 +17,7 @@ Future<void> showNoteTimeSheet(BuildContext context) {
     context: context,
     backgroundColor: SitaraColors.paper,
     showDragHandle: true,
+    isScrollControlled: true, // tall enough for the sample, the wheel and Pause on small phones
     shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(28))),
     builder: (_) => const NoteTimeSheet(),
   );
@@ -25,6 +27,68 @@ Future<void> showNoteTimeSheet(BuildContext context) {
 final noteSlots = [for (var m = 0; m < 24 * 60; m += 15) m];
 
 String noteTimeLabel(int minutes) => LocalClock(minutes ~/ 60, minutes % 60).format();
+
+/// Used when the phone has no reading for today yet.
+const sampleNoteFallback = 'An ordinary day. 8:22am is a good hour for getting moving on something.';
+
+/// Today's real note line when the phone has today's reading, else the fixed example. Shows people
+/// exactly what the daily note is (Hitesh's v0.9.4 review: "what is a daily note?").
+String sampleNoteText() {
+  final e = Engine.instance;
+  if (e == null || e.readings.isEmpty) return sampleNoteFallback;
+  try {
+    final line = e.readings[e.cityToday()]?['notification'];
+    return line is String && line.isNotEmpty ? line : sampleNoteFallback;
+  } catch (_) {
+    return sampleNoteFallback;
+  }
+}
+
+/// The city's first name ("Dehradun" from "Dehradun, Uttarakhand, India").
+String? shortCity(String? name) => name?.split(',').first.trim();
+
+/// A small picture of the note as it lands on the phone: the S-with-bindu notification icon,
+/// "Sitara", the time, and the line. `dark` for the ink ask card on home.
+class NotePreview extends StatelessWidget {
+  const NotePreview({super.key, required this.text, required this.time, this.dark = false});
+  final String text;
+  final String time;
+  final bool dark;
+
+  @override
+  Widget build(BuildContext context) {
+    final fg = dark ? SitaraColors.paper : SitaraColors.ink;
+    final soft = dark ? SitaraColors.paper.withValues(alpha: 0.6) : SitaraColors.muted;
+    return Container(
+      padding: const EdgeInsets.fromLTRB(12, 11, 12, 12),
+      decoration: BoxDecoration(
+        color: dark ? SitaraColors.paper.withValues(alpha: 0.1) : const Color(0xFFEDE7DE),
+        borderRadius: BorderRadius.circular(18),
+      ),
+      child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        Container(
+          width: 30,
+          height: 30,
+          padding: const EdgeInsets.all(5),
+          decoration: BoxDecoration(color: SitaraColors.paper, borderRadius: BorderRadius.circular(8)),
+          child: Image.asset('assets/brand/note_icon.png', color: SitaraColors.ink, semanticLabel: 'Sitara'),
+        ),
+        const SizedBox(width: 10),
+        Expanded(
+          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Row(children: [
+              Text('Sitara', style: SitaraType.body(12, color: fg, weight: FontWeight.w600)),
+              const Spacer(),
+              Text(time, style: SitaraType.body(11.5, color: soft)),
+            ]),
+            const SizedBox(height: 2),
+            Text(text, style: SitaraType.body(13.5, color: fg)),
+          ]),
+        ),
+      ]),
+    );
+  }
+}
 
 class NoteTimeSheet extends StatefulWidget {
   const NoteTimeSheet({super.key});
@@ -55,24 +119,29 @@ class _NoteTimeSheetState extends State<NoteTimeSheet> {
   @override
   Widget build(BuildContext context) {
     final p = ProfileScope.read(context);
-    final city = p.currentPlace?.name;
+    final city = shortCity(p.currentPlace?.name);
     final paused = Push.instance?.state == NoteState.paused;
     return SafeArea(
-      child: Padding(
+      child: SingleChildScrollView(
         padding: const EdgeInsets.fromLTRB(24, 0, 24, 16),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text('When should your note come?', style: SitaraType.display(24)),
+            Text('Your daily note', style: SitaraType.display(24)),
             const SizedBox(height: 8),
             Text(
-              '${city == null ? '' : '$city time. '}Your good hour can be any time of day, and the note always says when.',
+              'Once a day, a short note with your good hour, so you know when the day is easiest. '
+              'It looks like this:',
               style: SitaraType.body(14, color: SitaraColors.inkSoft),
             ),
-            const SizedBox(height: 8),
+            const SizedBox(height: 12),
+            NotePreview(text: sampleNoteText(), time: noteTimeLabel(noteSlots[_index])),
+            const SizedBox(height: 16),
+            Text('When should it come?', style: SitaraType.body(14, color: SitaraColors.ink, weight: FontWeight.w600)),
+            if (city != null) Text('$city time', style: SitaraType.body(12.5, color: SitaraColors.muted)),
             SizedBox(
-              height: 200,
+              height: 156, // three rows, so the sheet fits small phones
               child: Stack(
                 alignment: Alignment.center,
                 children: [

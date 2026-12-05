@@ -1517,20 +1517,30 @@ this section is its summary. Mockup:
 
 ### 12.2 What the person sees
 
-1. **The ask card** (`_NotifyAsk` on home): "Want your good hour each day?" / "One short note a day
-   with your good hour. You choose when it comes." / "Yes, please" or "Not now". Builds without
-   Firebase keep the older honest copy ("Daily notes are almost ready...").
+1. **The ask card** (`_NotifyAsk` on home): "Want your good hour each day?" / "One short note a
+   day, at a time you choose. Like this:" / a sample note / "Yes, please" or "Not now". Builds
+   without Firebase keep the older honest copy ("Daily notes are almost ready...").
 2. **The phone's prompt** (Android 13+ and iPhone; older Android allows by default).
 3. **Confirmation:** "Your note comes at 7am each day." with "Change", or, if declined, "No problem.
    You can turn it on in Settings any time."
-4. **The time sheet** (`features/settings/note_time_sheet.dart`): "When should your note come?",
-   "Pune time. Your good hour can be any time of day, and the note always says when.", a wheel of
-   quarter hours, "Save" and "Pause daily notes".
-5. **Settings, "Daily note" row**, four states: Off; "7am, Pune time"; "Paused"; and "Off in your
-   phone's settings" with "Turn on", which opens the phone's notification settings for Sitara.
-6. **The note:** Bindu icon (`ic_stat_sitara`), no title on Android (the app name shows), the line
-   as the body. Tapping opens Sitara on Today. A note that arrives while Sitara is open is not shown
-   as a banner; the reader is already looking at the day.
+4. **The time sheet** (`features/settings/note_time_sheet.dart`): "Your daily note", a one-line
+   explanation ("Once a day, a short note with your good hour, so you know when the day is easiest.
+   It looks like this:"), the sample note, "When should it come?" with the city's first name
+   ("Pune time"), a wheel of quarter hours, "Save" and "Pause daily notes". The sheet scrolls and is
+   sized to its content (`isScrollControlled`), so Pause is never hidden under the navigation bar.
+5. **Settings, "Daily note" row**, four states: "Off. Your good hour, once a day"; "Your good hour,
+   each day at 7am"; "Paused. Your good hour, once a day"; and "Off in your phone's settings" with
+   "Turn on", which opens the phone's notification settings for Sitara.
+6. **The note:** the S with bindu icon (`ic_stat_sitara`: a serif S with a dot above; never the bare
+   Bindu dot), no title on Android (the app name shows), the line as the body. Tapping opens Sitara
+   on Today. A note that arrives while Sitara is open is not shown as a banner; the reader is
+   already looking at the day.
+
+**Why a sample note.** Hitesh's v0.9.4 review asked "what is a daily note?". People should see
+exactly what they are saying yes to before the phone's prompt appears (G1). `NotePreview` draws the
+note as it lands: the icon (`assets/brand/note_icon.png`, copied from the Android artwork), "Sitara",
+the chosen time and today's real `notification` line when the phone has today's reading, else the
+fixed example "An ordinary day. 8:22am is a good hour for getting moving on something."
 
 ### 12.3 Which line is sent
 

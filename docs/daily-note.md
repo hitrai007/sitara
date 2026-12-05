@@ -35,22 +35,36 @@ note is the daily habit) set it.
 
 1. **The ask card** (`_NotifyAsk` in `app/lib/features/home/home_screen.dart`), same rules as
    before. Copy in builds with the daily note: "Want your good hour each day?" / "One short note a
-   day with your good hour. You choose when it comes." / "Yes, please" or "Not now". Builds
-   without it keep the old honest copy ("Daily notes are almost ready...").
+   day, at a time you choose. Like this:" followed by a **sample note** (below), then "Yes, please"
+   or "Not now". Builds without it keep the old honest copy ("Daily notes are almost ready...").
 2. **The phone's prompt** (Android 13+ and iPhone; older Android allows by default).
 3. **Confirmation**: allowed gives "Your note comes at 7am each day." with "Change" (opens the time
    sheet). Declined gives "No problem. You can turn it on in Settings any time."
-4. **The time sheet** (`app/lib/features/settings/note_time_sheet.dart`): "When should your note
-   come?", "Pune time. Your good hour can be any time of day, and the note always says when.", a
-   wheel of quarter hours, "Save", and "Pause daily notes" (keeps the time). Save while paused
-   resumes.
-5. **Settings, "Daily note" row**, four states: Off (tap: the phone's prompt, then the time sheet),
-   "7am, Pune time", "Paused", and "Off in your phone's settings" with "Turn on", which opens the
-   phone's own notification settings for Sitara (`app_settings` package).
+4. **The time sheet** (`app/lib/features/settings/note_time_sheet.dart`): title "Your daily note",
+   then "Once a day, a short note with your good hour, so you know when the day is easiest. It
+   looks like this:", the sample note, "When should it come?" with "Pune time" under it (the
+   profile city's first name only, so "Dehradun, Uttarakhand, India" shows as "Dehradun"), a wheel
+   of quarter hours, "Save", and "Pause daily notes" (keeps the time). Save while paused resumes.
+   The sheet scrolls and sizes itself to its content, so "Pause daily notes" is never hidden under
+   the phone's navigation bar on small screens (seen on v0.9.4).
+5. **Settings, "Daily note" row**, four states: "Off. Your good hour, once a day" (tap: the phone's
+   prompt, then the time sheet), "Your good hour, each day at 7am", "Paused. Your good hour, once a
+   day", and "Off in your phone's settings" with "Turn on", which opens the phone's own notification
+   settings for Sitara (`app_settings` package). Builds without Firebase show "COMING SOON".
 6. **"Your daily note is ready"**: for people who said yes to the old card. Shown once, on Today,
    when the day opens. "Turn it on" or "Not now".
-7. **The note itself**: Bindu icon (`ic_stat_sitara`), no title on Android (the app name shows),
-   the line as the body. Tapping opens Sitara on Today.
+7. **The note itself**: the **S with bindu** icon (`ic_stat_sitara`, a serif S with a dot above it;
+   not the bare Bindu dot, Hitesh 5 Dec 2026), no title on Android (the app name shows), the line
+   as the body. Tapping opens Sitara on Today.
+
+**The sample note** (`NotePreview` in `note_time_sheet.dart`, added after Hitesh's v0.9.4 review
+asked "what is a daily note?"). A small drawing of the note as it lands on the phone: the S with
+bindu icon (`app/assets/brand/note_icon.png`, a copy of the Android `ic_stat_sitara` artwork, tinted
+ink), "Sitara", the chosen time (it follows the wheel), and a line. The line is today's real
+`notification` line when the phone already has today's reading, otherwise a fixed example: "An
+ordinary day. 8:22am is a good hour for getting moving on something." Showing the real line means
+people see exactly what they are agreeing to, which is the honest way to ask (G1, no dark
+patterns). Mockup: `design/mockups/daily-note-explainer.html`.
 
 ## 4. Which line is sent
 
@@ -149,7 +163,7 @@ line, and reaching people who did not open the app is the whole point of D7 and 
 - Android: `MainActivity.kt` creates the "Daily note" channel (`daily_note`) with the bowl tone
   (`res/raw/sitara_bowl.ogg`) and no vibration. Android locks a channel's sound once it exists, so a
   different tone later needs a new channel id in `MainActivity.kt` and `fcm.ts`. The manifest
-  names the Bindu icon and that channel as Firebase's defaults. The `POST_NOTIFICATIONS` permission
+  names the S with bindu icon (`ic_stat_sitara`) and that channel as Firebase's defaults. The `POST_NOTIFICATIONS` permission
   comes in with the `firebase_messaging` plugin.
 - iPhone (`app/ios/Runner`, 5 Dec): `Runner.entitlements` with `aps-environment` (the Push
   Notifications capability; set on all three build configurations through `CODE_SIGN_ENTITLEMENTS`),
