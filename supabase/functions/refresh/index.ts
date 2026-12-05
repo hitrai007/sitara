@@ -65,11 +65,13 @@ Deno.serve(async (req) => {
 
   const today = localNow(profile.city.tz).date;
   const date = want === "tomorrow" ? addDays(today, 1) : today;
-  if (edited) {
+  // Counted before any clearing: a brand-new person also has no chart yet (so looks like an edit),
+  // but has no readings, and gets yesterday backfilled.
+  const { count } = await db.from("readings").select("date", { count: "exact", head: true }).eq("user_id", uid);
+  const firstCall = !count;
+  if (edited && count) {
     try { await clearFrom(db, uid, today); } catch (e) { return json({ error: String(e) }, 500); }
   }
-  const { count } = await db.from("readings").select("date", { count: "exact", head: true }).eq("user_id", uid);
-  const firstCall = !count && !edited;
   const client = anthropic();
 
   const work = async (send: (line: unknown) => void) => {
