@@ -274,7 +274,7 @@
    "best": {
     "start": "2026-12-03T14:59:56+05:30",
     "end": "2026-12-03T15:56:49+05:30",
-    "text": "Good for putting your work out there."
+    "text": "Good for putting their work out there."
    },
    "avoid": {
     "start": "2026-12-03T13:34:36+05:30",
@@ -336,7 +336,7 @@
    "label": "Tomorrow's hour",
    "start": "2026-12-04T12:09:40+05:30",
    "end": "2026-12-04T13:06:32+05:30",
-   "text": "Good for putting your work out there."
+   "text": "Good for putting their work out there."
   },
   "parts": [
    {
@@ -374,7 +374,7 @@
   "areas_now": [
    {
     "area": "feel",
-    "name": "How you feel",
+    "name": "How they feel",
     "word": "low",
     "text": "Energy is lower than usual, and the first hours may not tell the whole story.",
     "lean": false
@@ -397,7 +397,7 @@
   "areas_evening": [
    {
     "area": "feel",
-    "name": "How you feel",
+    "name": "How they feel",
     "word": "low",
     "text": "Wind down a little earlier than usual.",
     "lean": false

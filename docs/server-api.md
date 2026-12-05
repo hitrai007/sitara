@@ -126,12 +126,72 @@ supabase.from('readings').select('date, reading, status')
 `supabase.rpc('delete_my_account')` (0003). Deletes the auth user; profile, readings and memory
 cascade. Then sign out and clear local data.
 
-## 5. What stays on the phone
+## 5. Someone you added: `person` Edge Function (5 Dec 2026)
 
-People a user adds by hand (friends, D62) never go to the server. Their readings are out of scope for
-this wiring until a later `pair` function exists; keep today's behaviour for them.
+People a user adds by hand (D62) are kept on the phone: name, birth details and city are never stored
+on the server. To show their real day, the app sends their birth details, **without the name**, to
+`person`. The function works out their yesterday, today and tomorrow, plus the hour they share with
+the caller, returns it and stores nothing (no table write, no log of the details). Wording comes from
+the template, not the AI writer, so a call costs nothing and returns in well under a second when warm.
+
+Call it as a signed-in POST with a JSON body:
+
+```json
+{
+  "birth": {
+    "date": "1992-08-21",
+    "time": "18:40",
+    "time_precision": "exact",
+    "range": null,
+    "place": { "name": "Delhi", "lat": 28.6139, "lon": 77.209, "tz": "Asia/Kolkata" }
+  },
+  "city": { "name": "Pune", "lat": 18.5204, "lon": 73.8567, "tz": "Asia/Kolkata" }
+}
+```
+
+- `birth` is the same BirthInput as section 1, without `user_id`. `place.name` may be any short label;
+  only the coordinates and zone are used.
+- `city` is where the person is now ("Where is Riya these days?"). Leave it out to use the caller's
+  own city.
+
+Response `200`:
+
+```json
+{
+  "ok": true,
+  "chart": { "time_precision": "exact", "moon_sign": "Taurus", "moon_sign_options": null, "sun_sign_tropical": "Leo" },
+  "confidence": "high",
+  "time_known": true,
+  "days": [ { "date": "2026-12-04", "facts": {}, "reading": {} }, { "date": "2026-12-05" }, { "date": "2026-12-06" } ],
+  "shared": [
+    { "day": "today", "date": "2026-12-05", "hour": { "start": "...", "end": "..." },
+      "parts": [ { "id": "morning", "start": "...", "end": "...", "mine": "steady", "theirs": "good", "easy": true } ] },
+    { "day": "tomorrow", "date": "2026-12-06", "hour": null, "parts": [] }
+  ]
+}
+```
+
+- `days`: yesterday, today and tomorrow in the person's city. Each `reading` is reading contract v0
+  in **third person**: `home` holds the third-person lines (the same text as `home_third` in the
+  mocks), with `{name}` where the app puts the person's name, and no remedies (those are for the
+  person themselves). `facts` is the same shape as in section 2.
+- `chart`: for the sign chips. With an unknown birth time `moon_sign` may be null and
+  `moon_sign_options` holds the two signs it could be ("likely Leo").
+- `confidence` is `"low"` and `time_known` false when the birth time is unknown: show the rougher-read
+  nudge ("With Riya's birth time, Sitara can find the exact hour you share"). The reading's own lines
+  already say "a window rather than an exact hour".
+- `shared` (null if the caller has no profile or consent yet): for today and tomorrow, each part of
+  the day with both people's bands (`easy` = steady or better for both, with no stuck stretch), and
+  `hour`, the one hora that suits both best, in the caller's city time. Today's `hour` is only ever
+  one that has not ended yet. `hour` is null when nothing suits both, or when the person's birth time
+  is unknown (D62: their birth time unlocks the exact hour); then use the first `easy` part still
+  ahead ("An easier evening for you both").
+
+Errors: `401` not signed in; `400 {error: "bad birth details" | "bad city" | "no city"}`; `500 {error}`.
+
+Privacy line for the add-someone screen and the policy (5 Dec 2026): their details are "used to work
+out their day, never stored".
 
 ## 6. Not built yet
 
-Push at the good hour (FCM), the `pair` function for the shared hour, reading history beyond
-yesterday.
+Push at the good hour (FCM), reading history beyond yesterday.

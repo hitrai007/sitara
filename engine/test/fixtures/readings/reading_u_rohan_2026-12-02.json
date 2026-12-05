@@ -286,7 +286,7 @@
    {
     "reason_id": "moon",
     "title": "{name}'s Moon sign is Leo",
-    "text": "{name} was born with the Moon in Leo. Today the Moon is in a spot where you feel things more strongly than usual."
+    "text": "{name} was born with the Moon in Leo. Today the Moon is in a spot where they feel things more strongly than usual."
    },
    {
     "reason_id": "hour",
@@ -340,7 +340,7 @@
     "end": "2026-12-02T17:00:00+00:00",
     "feel": "Patchy",
     "band": "careful",
-    "line": "A stuck stretch from 11:49am to 12:50pm. Otherwise, things may take longer than you want."
+    "line": "A stuck stretch from 11:49am to 12:50pm. Otherwise, things may take longer than they want."
    },
    {
     "id": "evening",
@@ -357,7 +357,7 @@
   "areas_now": [
    {
     "area": "feel",
-    "name": "How you feel",
+    "name": "How they feel",
     "word": "low",
     "text": "A lower-energy day, better for steady than fast.",
     "lean": false
@@ -380,7 +380,7 @@
   "areas_evening": [
    {
     "area": "feel",
-    "name": "How you feel",
+    "name": "How they feel",
     "word": "low",
     "text": "Wind down a little earlier than usual.",
     "lean": false
@@ -396,7 +396,7 @@
   "why_tagged": [
    {
     "tag": "The day",
-    "text": "Today's Moon sits in the part of their chart about savings, family and the way you speak."
+    "text": "Today's Moon sits in the part of their chart about savings, family and the way they speak."
    },
    {
     "tag": "Good hour",

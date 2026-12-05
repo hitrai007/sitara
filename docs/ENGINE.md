@@ -215,6 +215,7 @@ engine/
     natal.ts          step 1: the birth chart and dasha table (NatalChart)
     daily.ts          step 2: the day facts for a city (DailyContext)
     rules.ts          step 3: scores the day and makes every decision (DayBrief). Sitara specific
+    pair.ts           two people's day side by side: parts easy for both and the shared hour (reusable)
     content.ts        Sitara's remedies and plain-English meanings (product copy)
     reading.ts        template writer: DayBrief to the reading JSON the app shows. Sitara specific
   test/
@@ -223,12 +224,12 @@ engine/
     reading.test.ts   35 readings compared with the approved mock readings, field by field
     rules.test.ts     good hour lines: time-of-day tags and no repeat within 7 days
     writer.test.ts    AI writer without network: validator, retry and template fallback
-    server.test.ts    step 5 helpers: local time slots, 7-day memory across stored days, batch ids and checks
+    server.test.ts    step 5 helpers: local time slots, 7-day memory across stored days, batch ids and checks, added people and the shared hour
     pipeline.test.ts  end to end for a week: exact time, unknown time, polar night
     fixtures/         baseline.json (Swiss results), mocks/ (reference days), readings/ (approved readings)
     writer/           step 4: AI writer. brief.ts (facts and draft), prompt.ts, validate.ts, writer.ts. Sitara specific
     server/alerts.ts  step 5 health checks: which problems deserve an alert email (pure, tested)
-    server/day.ts     step 5 helpers with no Supabase code: makeNatal, makeReading (one person, one date, with memory), nightly time slots, batch ids, prices
+    server/day.ts     step 5 helpers with no Supabase code: makeNatal, makeReading (one person, one date, with memory), personDays and pairDay (people added by hand), nightly time slots, batch ids, prices
   scripts/
     blindtest.ts      writes 35 days with Haiku and Sonnet for a blind comparison (needs an API key)
     make_readings.ts  regenerates the reading fixtures after an intentional rules or copy change
@@ -244,6 +245,7 @@ supabase/ (repo root, step 5)
     _shared/common.ts loading and saving rows, live writing; _shared/engine/ is the synced copy (not in git)
     _shared/alert.ts  sends alert emails through Resend, at most once per problem per day
     refresh/          app calls it on every open: writes the asked-for day once if missing, facts first
+    person/           someone added by hand: their days and the shared hour, stores nothing (D100)
     nightly/          hourly: recent openers at 6pm local get tomorrow sent as one Message Batch
     collect/          every 15 minutes: checks finished batch answers, never overwrites, records cost
 ```
@@ -825,7 +827,8 @@ Sonnet is about ₹3,300 a month (₹1,700 batched).
 server, in the person's own Supabase row, so readings are ready the moment the app opens and the
 nightly run can use the Message Batches API at half price. Conditions: a plain consent line, a
 "Delete my data" row in Settings and an updated privacy policy on sitara.today must all be live
-before any real user's details are stored. People a user adds by hand still stay on the phone (D62).
+before any real user's details are stored. People a user adds by hand are stored only on the phone (D62);
+since 5 Dec 2026 the `person` function works out their day from details sent without a name, and stores nothing.
 Plan with the options compared: https://claude.ai/artifact/X5YkGZkjfHSt8nZnH7LMyG .
 
 **What is stored** (`supabase/0004_engine.sql`, row-level security on every table):
@@ -929,7 +932,7 @@ Control session when he says go). From the repo root:
    (dashboard, Edge Functions, Secrets).
 4. `sh engine/scripts/sync_supabase.sh`, then
    `supabase functions deploy refresh --import-map supabase/functions/import_map.json --project-ref kjnpvzagetqrtottsiql`
-   and the same for `nightly` and `collect` with `--no-verify-jwt` added (they check the cron secret).
+   and the same for `person` (JWT on, like refresh), and for `nightly` and `collect` with `--no-verify-jwt` added (they check the cron secret).
 5. Run `supabase/0006_server_grants.sql` (gives the server role, service_role, access to the five
    engine tables; this project grants nothing by default, so without it every function fails with
    "permission denied"). Then add the two vault secrets with `select vault.create_secret(...)`
@@ -946,7 +949,26 @@ the first open.
 
 How the app calls the server (tables, `refresh`, readings, deletion): `docs/server-api.md`.
 
-Planned later: a `pair` function for the friend loop's shared hour (D62), and push at the good hour
+**People added by hand: `person` (5 Dec 2026, D100).** The app sends an added person's birth details
+(no name) and current city. `person` builds their chart in memory, makes yesterday, today and
+tomorrow with the template writer only (`personDays` in `engine/src/server/day.ts`: third person via
+`thirdPerson`, `{name}` placeholders, no remedies) and the shared day with the caller (`pairDay`, using
+`engine/src/pair.ts`), returns them and stores nothing. Cost: no AI call, so nothing per call.
+
+How the shared day works (`sharedDay` in `pair.ts`, reusable for any two people):
+- Parts: each of morning, afternoon and evening with both people's bands; `easy` when both are steady
+  or better and neither part holds only a stuck stretch.
+- Hour: the caller's horas from 07:30 to 20:00 are the slots. A slot is skipped if it touches either
+  person's rahu kaal, yamaganda or gulika, or either person's Moon stretch is below steady. Each slot is
+  scored for each person exactly as their own good hour is (`horaScore` in `rules.ts`: Moon valence,
+  hora lord's friendship with their reference lord, headline-area karaka, a good choghadiya), using
+  that person's own hora at that time. The slot with the best lower score of the two wins (ties go to
+  the higher total); a slot where either score is below 0 never wins, so some days have no shared
+  hour. Today's hour is only chosen from slots still ahead.
+- The exact hour needs the other person's birth time (D62); with an unknown time only the parts come
+  back. On a 30-day test with two exact charts a shared hour exists on most days.
+
+Planned later: push at the good hour
 (FCM).
 
 ---

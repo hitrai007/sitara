@@ -302,7 +302,7 @@
    {
     "reason_id": "moon",
     "title": "{name}'s Moon sign is Aquarius",
-    "text": "{name} was born with the Moon in Aquarius. Today the Moon is in a spot where their attention goes to partners and the people you deal with."
+    "text": "{name} was born with the Moon in Aquarius. Today the Moon is in a spot where their attention goes to partners and the people they deal with."
    },
    {
     "reason_id": "hour",
@@ -335,7 +335,7 @@
    "label": "Tomorrow's hour",
    "start": "2026-12-03T14:59:56+05:30",
    "end": "2026-12-03T15:56:49+05:30",
-   "text": "Good for putting your work out there."
+   "text": "Good for putting their work out there."
   },
   "parts": [
    {
@@ -356,7 +356,7 @@
     "end": "2026-12-02T17:00:00+05:30",
     "feel": "Patchy",
     "band": "careful",
-    "line": "A stuck stretch from 12:08pm to 1:34pm. Otherwise, things may take longer than you want."
+    "line": "A stuck stretch from 12:08pm to 1:34pm. Otherwise, things may take longer than they want."
    },
    {
     "id": "evening",
@@ -373,7 +373,7 @@
   "areas_now": [
    {
     "area": "feel",
-    "name": "How you feel",
+    "name": "How they feel",
     "word": "low",
     "text": "Energy is lower than usual. Small breaks help.",
     "lean": false
@@ -396,7 +396,7 @@
   "areas_evening": [
    {
     "area": "feel",
-    "name": "How you feel",
+    "name": "How they feel",
     "word": "low",
     "text": "Wind down a little earlier than usual.",
     "lean": false
