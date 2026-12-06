@@ -100,7 +100,7 @@
    "before": "An ordinary day, easier in the morning.",
    "during": "Your good window is now, until 1pm.",
    "after": "An ordinary evening.",
-   "after_day": "An even afternoon ahead."
+   "after_day": "An even afternoon ahead, with a slow patch from 3:35pm to 4:48pm."
   },
   "unders": {
    "before": "Today is still a day for money and practical things. This time, it suits checking rather than spending.",
@@ -283,7 +283,7 @@
    "before": "An ordinary day, easier in the morning.",
    "during": "{name}'s good window is now, until 1pm.",
    "after": "An ordinary evening.",
-   "after_day": "An even afternoon ahead."
+   "after_day": "An even afternoon ahead, with a slow patch from 3:35pm to 4:48pm."
   },
   "unders": {
    "before": "Today is still a day for money and practical things. This time, it suits checking rather than spending.",

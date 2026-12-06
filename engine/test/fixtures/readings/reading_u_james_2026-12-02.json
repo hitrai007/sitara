@@ -108,7 +108,7 @@
    "before": "An even day. Its clearest hour is 7:46am.",
    "during": "You're in the best part of today, until 8:27am.",
    "after": "A settled evening.",
-   "after_day": "An even afternoon ahead."
+   "after_day": "An even afternoon ahead, with a slow patch until 12:50pm."
   },
   "unders": {
    "before": "Today is still a day for money and practical things. This time, it suits checking rather than spending.",
@@ -301,7 +301,7 @@
    "before": "An even day. Its clearest hour is 7:46am.",
    "during": "{name} is in the best part of today, until 8:27am.",
    "after": "A settled evening.",
-   "after_day": "An even afternoon ahead."
+   "after_day": "An even afternoon ahead, with a slow patch until 12:50pm."
   },
   "unders": {
    "before": "Today is still a day for money and practical things. This time, it suits checking rather than spending.",

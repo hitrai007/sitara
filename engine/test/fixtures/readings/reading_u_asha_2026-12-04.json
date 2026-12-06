@@ -92,7 +92,7 @@
    "before": "A steady day, with its best hour at 12:09pm.",
    "during": "The day is at its easiest now, until 1:06pm.",
    "after": "A quiet evening, steady until 11:02pm.",
-   "after_day": "An even afternoon ahead."
+   "after_day": "An even afternoon ahead, with a slow patch until 12:09pm."
   },
   "unders": {
    "before": "Today is still a work day. This time, the details are where the progress is.",
@@ -265,7 +265,7 @@
    "before": "A steady day, with its best hour at 12:09pm.",
    "during": "The day is at its easiest now, until 1:06pm.",
    "after": "A quiet evening, steady until 11:02pm.",
-   "after_day": "An even afternoon ahead."
+   "after_day": "An even afternoon ahead, with a slow patch until 12:09pm."
   },
   "unders": {
    "before": "Today is still a work day. This time, the details are where the progress is.",

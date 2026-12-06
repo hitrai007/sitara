@@ -99,7 +99,7 @@
    "before": "A good day, at its best in the morning.",
    "during": "Your good window is now, until 9am.",
    "after": "A warm, easy evening.",
-   "after_day": "An easy afternoon ahead."
+   "after_day": "An even afternoon ahead, with a slow patch from 2:22pm to 3:35pm."
   },
   "unders": {
    "before": "Today leans towards work and getting things done. Steady effort counts more than talk.",
@@ -295,7 +295,7 @@
    "before": "A good day, at its best in the morning.",
    "during": "{name}'s good window is now, until 9am.",
    "after": "A warm, easy evening.",
-   "after_day": "An easy afternoon ahead."
+   "after_day": "An even afternoon ahead, with a slow patch from 2:22pm to 3:35pm."
   },
   "unders": {
    "before": "Today leans towards work and getting things done. Steady effort counts more than talk.",

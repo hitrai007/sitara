@@ -453,19 +453,35 @@ export function renderReading(b: DayBrief, firstName: string, prev: any | null, 
   }
   const headlineDuring = best && !known ? `Your good window is now, until ${clock(he!)}.`
     : best ? pick("during").replace("{t}", clock(he!)) : headline;
-  const eveWord = { strong: "A bright", good: "A warm, easy", steady: "A quiet", careful: "A slow", rough: "A low-key" }[b.evening_band];
+  // The evening and afternoon headlines take their mood from the part row as it is shown (its band
+  // after the stuck-stretch cap, rules.ts), never from a separate reading of the sky at one moment.
+  // Before v0.9.7 they used evening_band (the value at 7:30pm), so "An even evening." could sit above
+  // an Evening row reading "A slow patch" (Hitesh, 6 Dec 2026). A part that holds the stuck stretch
+  // names it in the headline, worded to read right before and after it.
+  const shownPart = (id: "afternoon" | "evening") => b.parts.find((p) => p.id === id);
+  const slowPatch = (pb?: { start: string; has_rk: boolean; band: Band }) => {
+    if (!pb || !pb.has_rk || !rk || pb.band === "careful" || pb.band === "rough") return "";
+    return Date.parse(rk.start) < Date.parse(pb.start)
+      ? `, with a slow patch until ${clock(rk.end)}` : `, with a slow patch from ${clock(rk.start)} to ${clock(rk.end)}`;
+  };
+  const eve = shownPart("evening"), aft = shownPart("afternoon");
+  const eveBand: Band = eve?.band ?? b.evening_band;
+  const aftBand: Band = aft?.band ?? b.afternoon_band;
+  const evePatch = slowPatch(eve), aftPatch = slowPatch(aft);
+  const eveWord = { strong: "A bright", good: "A warm, easy", steady: "A quiet", careful: "A slow", rough: "A low-key" }[eveBand];
   const late = !!b.night_event && Date.parse(b.night_event) < Date.parse(`${b.date}T23:59:00${b.off}`);
-  const afterPool = { strong: "after_strong", good: "after_good", steady: "after_steady" }[b.evening_band as "strong" | "good" | "steady"];
-  const headlineAfter = late && afterPool ? `${eveWord} evening, steady until ${clock(b.night_event!)}.`
+  const afterPool = { strong: "after_strong", good: "after_good", steady: "after_steady" }[eveBand as "strong" | "good" | "steady"];
+  const headlineAfter = evePatch ? `${{ strong: "A bright", good: "An easy", steady: "An even" }[eveBand as "strong" | "good" | "steady"]} evening${evePatch}.`
+    : late && afterPool ? `${eveWord} evening, steady until ${clock(b.night_event!)}.`
     : afterPool ? pick(afterPool) : `${eveWord} evening.`;
-  const headlineAfterDay = {
+  const headlineAfterDay = aftPatch ? `${{ strong: "A strong", good: "An easy", steady: "An even" }[aftBand as "strong" | "good" | "steady"]} afternoon ahead${aftPatch}.` : {
     strong: "A strong afternoon, with momentum on your side.", good: "An easy afternoon ahead.",
     steady: "An even afternoon ahead.", careful: "A slower afternoon, better kept light.",
     rough: "A low-energy afternoon. The essentials are enough.",
-  }[b.afternoon_band];
+  }[aftBand];
   const underAfter = (theme.startsWith("Today is still") ? theme.split(".")[0].replace("Today is still", "The day is still").replace(/, (but|and) [a-z]+ than yesterday$/, "")
     : theme.split(".")[0].replace("Today leans", "The day still leans")) +
-    (b.evening_band === "strong" || b.evening_band === "good" ? ", and tonight is the best of it." : ".");
+    ((eveBand === "strong" || eveBand === "good") && !evePatch ? ", and tonight is the best of it." : ".");
 
   let tomorrow = null;
   if (look.next_hour?.start && known) {
