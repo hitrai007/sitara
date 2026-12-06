@@ -180,38 +180,6 @@ class Remedy {
   const Remedy(this.planet, this.kind, this.title, this.text, this.why);
 }
 
-/// "One small thing" (5 Dec 2026, replaced remedies): one easy, free thing that suits the day's
-/// planet. `day` items switch to the after-dark one once the city's clock passes `until` (sunset).
-class SmallThing {
-  final String id;
-  final String planet;
-  final String kind; // action | wear | kindness | mantra
-  final String? title; // only on old readings' remedies
-  final String text;
-  final String why;
-  final bool day;
-  final String? until; // ISO, city offset
-  const SmallThing({required this.id, required this.planet, required this.kind, this.title, required this.text,
-      required this.why, this.day = false, this.until});
-
-  static SmallThing? maybe(Object? j) {
-    if (j is! Map || j['text'] == null) return null;
-    return SmallThing(
-      id: j['id'] as String? ?? '',
-      planet: j['planet'] as String? ?? '',
-      kind: j['kind'] as String? ?? 'action',
-      text: j['text'] as String,
-      why: j['why'] as String? ?? '',
-      day: j['day'] as bool? ?? false,
-      until: j['until'] as String?,
-    );
-  }
-
-  /// A remedy from a reading written before 5 Dec 2026, shown the same way.
-  factory SmallThing.fromRemedy(Remedy r) =>
-      SmallThing(id: '', planet: r.planet, kind: r.kind, title: r.title, text: r.text, why: r.why);
-}
-
 class Reading {
   final String userId;
   final String firstName; // the persona's name in mocks; swapped for the user's name in the UI
@@ -237,20 +205,6 @@ class Reading {
   final String? laterHeadline; // shown once the good hour has passed
   final String? laterSummary;
   final ReadingV5? v5; // the time-aware layout layer, when the engine provides it
-  final SmallThing? smallThing;
-  final SmallThing? smallThingAfterDark;
-
-  /// What to show under "One small thing" now: the after-dark item once `until` has passed (only
-  /// for today, `today: true`), else the day's item, else an old reading's first remedy.
-  SmallThing? smallThingNow({required bool today, DateTime? now}) {
-    final t = smallThing;
-    if (t != null) {
-      final until = t.until == null ? null : DateTime.tryParse(t.until!);
-      final dark = today && t.day && until != null && (now ?? DateTime.now()).isAfter(until);
-      return dark ? (smallThingAfterDark ?? t) : t;
-    }
-    return remedies.isEmpty ? null : SmallThing.fromRemedy(remedies.first);
-  }
 
   const Reading({
     required this.userId,
@@ -277,8 +231,6 @@ class Reading {
     this.laterHeadline,
     this.laterSummary,
     this.v5,
-    this.smallThing,
-    this.smallThingAfterDark,
   });
 
   /// `thirdPerson`: use the `home_third` copy, written about someone else ("it isn't {name}").
@@ -329,8 +281,6 @@ class Reading {
       laterHeadline: (h['later'] as Json?)?['headline'] as String?,
       laterSummary: (h['later'] as Json?)?['summary'] as String?,
       v5: h['parts'] is List ? ReadingV5.fromHome(h) : null,
-      smallThing: SmallThing.maybe(h['small_thing']),
-      smallThingAfterDark: SmallThing.maybe(h['small_thing_after_dark']),
     );
   }
 
@@ -366,8 +316,6 @@ class Reading {
       laterHeadline: laterHeadline == null ? null : swap(laterHeadline!),
       laterSummary: laterSummary == null ? null : swap(laterSummary!),
       v5: v5?.mapText(swap),
-      smallThing: smallThing,
-      smallThingAfterDark: smallThingAfterDark,
     );
   }
 }

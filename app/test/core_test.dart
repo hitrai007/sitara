@@ -85,19 +85,6 @@ void main() {
     expect(ReadingV5.fromHome({...base, 'parts_summary': 'Even all day'}).partsSummary, 'Even all day');
   });
 
-  test('One small thing switches after dark, and old remedies still show (v0.9.5)', () {
-    Reading r(Json home) => Reading.fromJson({'user_id': 'u', 'date': '2026-12-06', 'home': {'headline': 'h', ...home}});
-    final day = {'id': 'sun-1', 'planet': 'Sun', 'kind': 'action', 'text': 'Step outside.', 'why': 'w', 'day': true, 'until': '2026-12-06T17:40:00+05:30'};
-    final dark = {'id': 'moon-2', 'planet': 'Moon', 'kind': 'action', 'text': 'Drink water.', 'why': 'w'};
-    final x = r({'small_thing': day, 'small_thing_after_dark': dark});
-    expect(x.smallThingNow(today: true, now: DateTime.parse('2026-12-06T10:00:00+05:30'))!.text, 'Step outside.');
-    expect(x.smallThingNow(today: true, now: DateTime.parse('2026-12-06T19:00:00+05:30'))!.text, 'Drink water.');
-    expect(x.smallThingNow(today: false, now: DateTime.parse('2026-12-06T19:00:00+05:30'))!.text, 'Step outside.');
-    final old = r({'remedies': [{'planet': 'Moon', 'kind': 'water', 'title': 'T', 'text': 'Old.', 'why': 'w'}]});
-    expect(old.smallThingNow(today: true)!.title, 'T');
-    expect(r({}).smallThingNow(today: true), isNull);
-  });
-
   test('Yesterday reads both theme shapes (v0.9.5)', () {
     expect(ourReadOfYesterday('Today leans towards money. More.'), 'We read it as a day that leaned towards money.');
     expect(ourReadOfYesterday('Today leans inward, towards rest and thought. More.'),
