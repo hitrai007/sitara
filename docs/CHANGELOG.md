@@ -2,6 +2,20 @@
 
 Versions match `app/pubspec.yaml` and annotated git tags. Details for developers: `docs/HANDBOOK.md`.
 
+## v0.9.6 (6 Dec 2026)
+
+- **When things go wrong:** calm lines for offline, slow and save-failed; the app retries by itself
+  when the connection comes back; a 10 second fallback so a day always shows; an Update card when a
+  build is too old. Failures are logged without any account id (SQL 0010).
+- **Reading:** day words follow the tab ("Suits tomorrow's Moon" on Tomorrow); headlines no longer
+  repeat yesterday's shape; a repeated theme says so and adds a new angle.
+- **Share card** in the first person with the date, plus text and an invite link. The share sheet
+  now opens on newer iPhones.
+- **Settings:** an About Sitara row (version, privacy, terms, contact, licences). One "Coming soon"
+  pill, with honest copy on doors that are not open yet.
+- **Fixes:** someone added with a blank birthplace no longer hangs their day; "You and Riya" never
+  waits forever; tall sheets have a close (×), since iPhones have no back gesture for sheets.
+
 ## v0.9.5 (6 Dec 2026)
 
 - **A good wish** (docs/good-wish.md): about once a week, a card in your people space suggests
