@@ -6,7 +6,7 @@ changes behaviour, copy rules, data shapes or setup updates this file in the sam
 rule, Hitesh, 4 Dec 2026).
 
 Last updated: 5 Dec 2026 (IST), when everything was merged to main. App version 0.9.1 (tag `v0.9.1`, version code 11). Covers
-everything built or decided up to decision D100 in the decisions log (write on open: branch `claude/engine-on-open`).
+everything built or decided up to decision D101 in the decisions log (write on open: branch `claude/engine-on-open`).
 
 Companion documents (read them when you work in that area; this handbook summarises each):
 
@@ -176,7 +176,7 @@ enough to see them.
 - Hitesh often gets a second opinion from Grok (xAI's model). When a Grok review comes back, reconcile
   it point by point rather than adopting it wholesale.
 
-### 2.1 Every decision so far, one line each (as of D100, 5 Dec 2026)
+### 2.1 Every decision so far, one line each (as of D101, 5 Dec 2026)
 
 This is an index so a newcomer knows what exists. The log has the reasoning and alternatives; when the
 two differ, the log wins.
@@ -244,7 +244,8 @@ except after a birth-details or city edit). D97 the 6pm batch writes tomorrow on
 opened in the last 3 days, or 7 with the daily note on. D98 "Still ..." for a repeated day-part
 label. D99 the writer's system prompt is cached. D100 real days for people added by hand: their
 birth details (no name) go to the `person` function, which works out their day and the shared hour
-and stores nothing (changes D62's "stays on the phone" to "used to work out their day, never stored").
+and stores nothing (changes D62's "stays on the phone" to "used to work out their day, never stored"). D101 "One small thing" replaces the remedies (90 items,
+14-day no-repeat, mantras only in India after 14 days and at most once in 10, daylight items swap after sunset).
 
 **Still proposals, not rules:** P14 a hero font with Devanagari if Hindi comes; P18 geo-split ad
 sets; P19 markets India metros plus UK first; P20 target high-end Android; P21 store title (done)
@@ -314,10 +315,13 @@ something about them (D90, 4 Dec 2026). The Vedic (sidereal) Sun usually falls o
 Sun, and nothing in a reading depends on the Western sign. An engine review suggested dropping or
 relabelling the chip because a Vedic-literate user may find the mix odd; Hitesh chose to keep it.
 
-**Remedies** ("What can you do"): easy and free only (mantra, water, colour, small habit), gentle and
-story-like voice (D25, D39). Variation comes from the engine with a reason, never from the AI (D36,
-D37). Repeats are fine if the engine says so, and are referred to by pattern (D26). This section is
-pinned for Hitesh's in-depth review; do not redesign without him.
+**One small thing** (replaced "remedies" on 5 Dec 2026, D101; the word "remedy" is not used): one
+easy, free action a day tied to a planet in today's sky, under "One small thing" with "Suits today's
+<Planet>" (planet tappable). 90 items, 10 per planet (`engine/src/content.ts`). Never repeats within
+14 days; mantras only for people in India, never in their first 14 days, at most once in 10 days;
+daylight-only items swap for an after-dark one after sunset. Safety rule: nothing involving
+unfamiliar places, strangers, physical strain, or food or health claims; wording must be "dumb
+proof". Details: `docs/ENGINE.md` section 11, rule 12.
 
 ## 4. Design system, brand and mockups
 
@@ -898,8 +902,14 @@ by the city's clock (`cityMinutesNow`, `hourStateFor`). Top to bottom:
 6. **The line under it:** what the day is about (the engine's theme, e.g. "Today leans towards the
    people around you. Conversations go further than tasks."); in the evening "The day still leans...".
 7. **Hours** (`HoursBlockV5`): before, "Good hour" plus "Leave empty" if still ahead; during, the hour
-   with a thin progress bar and "N min left"; after, "Tomorrow's good hour" with the weekday under it
-   ("Friday"), so it never reads as today's hour. Tapping it opens the Tomorrow tab.
+   with a thin progress bar and "N min left"; after the hour but before 5pm in the city (state
+   `after_day`, 6 Dec 2026), "Good hour, earlier" (not accented) plus "Leave empty" if still ahead;
+   from 5pm, "Tomorrow's good hour" with the weekday under it ("Friday"), so it never reads as today's
+   hour. Tapping it opens the Tomorrow tab. **Why 5pm:** until 6 Dec the block switched to tomorrow the
+   minute today's good hour ended, so a morning good hour (say 9 to 10am) put tomorrow's hour on top
+   at 10am and hid a Leave empty window still ahead that afternoon. 5pm matches the headline's own
+   afternoon state (`after_day`). Hitesh left the call to Claude. "What moved today" turns to its
+   evening lines at the same moment.
    One word for this everywhere the reader sees it: "good hour" (Hitesh left the call to Claude, 4 Dec 2026;
    the mockup's "easy hour" became "good hour" to match the hours block, Why tags, notification copy and
    the friend loop, which used to say "easy hour").
@@ -922,8 +932,9 @@ by the city's clock (`cityMinutesNow`, `hourStateFor`). Top to bottom:
    whether a part is slow (the shared "easier evening" with a friend, the Ask Sitara example) reads
    `DayPart.hard`, which uses the band, never the words. Preview data has no band and falls back to
    the old list of slow labels.
-8b. **Ask Sitara** (`ask_sitara.dart`, own day, Today and Tomorrow): right after the day, where a
-   question is most likely. "Ask Sitara" in Fraunces with a "COMING SOON" pill (was "Early access" until
+8b. **Ask Sitara** (`ask_sitara.dart`, own day, Today and Tomorrow): since 6 Dec 2026 it sits after
+   "Why this reading?", so your own reading reads in one go (Hitesh disliked it in the middle of the
+   reading; agreed 6 Dec). Before, it sat right after the day parts. "Ask Sitara" in Fraunces with a "COMING SOON" pill (was "Early access" until
    5 Dec 2026; Hitesh chose "Coming soon" because answers are not open to anyone yet), the line "Talk through your day, the
    people in it, or your home.", and a field whose placeholder types example questions built from the
    reading (`askExamples`): one from the slowest part of the day ("Why does my morning feel low?"), one
@@ -937,21 +948,34 @@ by the city's clock (`cityMinutesNow`, `hourStateFor`). Top to bottom:
 9. **What moved today** (`MovedAreasV5`): at most three areas (People, Work, Money, How you feel),
    a positive one first, each with a short italic word and one sentence. Evening uses its own lines
    and drops Work.
-10. **A small thing for today** (`OneRemedyV5`): one remedy, open. Planet names are tappable.
+10. **One small thing** (`SmallThingV5`, 6 Dec 2026, D101): the engine's `home.small_thing`, its text,
+    then "Suits today's <Planet>" (planet tappable) and the why line. A daylight-only item swaps for
+    `small_thing_after_dark` once the city's clock passes `until` (sunset). Readings written before
+    5 Dec still carry `remedies` and show the first one with the old `OneRemedyV5`.
 11. **Why this reading?** (collapsed, `WhyTaggedV5`): Moon and Sun sign chips, then lines tagged with
     what they explain (THE DAY, MORNING, GOOD HOUR, LEAVE EMPTY, NIGHT; tags name what the reader sees, never an internal slot), then "Based on ... Edit".
 12. Someone else's day: the "Get Sitara" invite (once per person, counted only when seen).
-13. **"See your day with someone you love"** (opens 8.4), then **Coming soon** with "Planning
-    something big? Find the best day for it." (fake door, no price, D3). Both back on the reading in
-    v0.7.0. In Phase 2 this card becomes the real purchase (14.5).
+13. **The people space** (`PeopleSpace` in `good_wish.dart`, Today only, 6 Dec 2026): one space about
+    other people, after your own reading, that shows one thing:
+    - nobody added: the tile "See your day with someone you love" (opens 8.4), exactly as before;
+    - people added: "Your people today", at most two people (the ones switched on under "Shown on
+      your Today screen" in 8.4), each "You and Riya" with the shared hour ("6:10 to 7:05pm") or the
+      broad line ("An easier evening"), then "See everyone's day →". With nothing shared left today:
+      "No shared hours left today.";
+    - on a good wish day: the good wish card (8.6) with one line of shared hours under it.
+    Yesterday and Tomorrow keep the plain tile. **Why:** Hitesh's rule "read about me first". The old
+    shared hours line sat under the headline and grew with every person added, so with three or four
+    people it was a long line about others inside your own reading. Settings would bury it; one space
+    after the reading keeps Today the same length every day.
+    Then **Coming soon** with "Planning something big? Find the best day for it." (fake door, no
+    price, D3). In Phase 2 this card becomes the real purchase (14.5).
 14. Footer wordmark.
 
-Also from v0.7.0: a share icon beside the name (own day only) opens `showShareCard`
-(`share_card.dart`), today's headline on a 9:16 paper card shared as a PNG. The card's redesign is
-a pending task before release (a bare "A bright evening." tells the receiver nothing); the icon stays
-as it is until then (Hitesh, 5 Dec 2026). `SharedHoursLine` under
-the theme line: "Shared hours today: Riya 6:10pm", built from `sharedDayFor`, hidden when nothing
-shared is left today. The day arc sheet says "Good for the same kind of thing." when tomorrow's line
+**The share icon** beside the name (own day, Today only) opens the share menu (`showShareMenu`, 6 Dec
+2026): "Send a good wish" (8.6), "Find our hour" (the invite for a friend you have not added, 8.4) and
+"Share today's card" (`showShareCard`, today's headline on a 9:16 card, as in v0.7.0). The menu gives
+the icon a job instead of adding rows to Today. The old `SharedHoursLine` under the headline was
+removed on 6 Dec 2026 (its job moved to the people space). The day arc sheet says "Good for the same kind of thing." when tomorrow's line
 would repeat today's. Its foot line names the dot: "The bindu, our little dot, shows where you
 are in the day, from sunrise to night." (v0.9.4).
 
@@ -985,7 +1009,12 @@ them"), swapped in by `Reading.personalised`; "How you feel" becomes "How Richa 
 
 `showDayForSheet`: rows for you (labelled "You"), then each friend with an avatar and "Joined" or
 "Added by you, only on this phone". Tapping a friend opens `FriendScreen`; Edit and a one-tap
-remove (X) sit beside it. Remove also calls `InviteService.forget`. The last row is "Add someone close" with the grey line "Partner, family or a friend" (4 Dec 2026), which matches the home card's "Add a partner, family or a friend".
+remove (X) sit beside it. Below the people, **"Shown on your Today screen"** (6 Dec 2026): a switch per
+person, at most two on (a third stays disabled until one is turned off). The first two people added
+start on (`ProfileController.addPerson`; profiles saved before this get their first two switched on).
+The line "Pick up to two people. Their shared hours appear under your reading." shows only with three
+or more people (Hitesh: with one or two it is noise). Someone switched off is never named on the good
+wish card either. The sheet scrolls when the list is long. Remove also calls `InviteService.forget`. The last row is "Add someone close" with the grey line "Partner, family or a friend" (4 Dec 2026), which matches the home card's "Add a partner, family or a friend".
 
 **Adding** (`openDetailsForm(friendMode: true)`): name, date wheel, time starting as unknown with the
 nudge "Don't know it? Ask <name>, or skip for now.", optional place of birth, and "Where is <name>
@@ -1008,7 +1037,10 @@ no remedy, no Ask Sitara, no "See your day with someone you love" or Coming soon
 "Back to your day" ("Your own reading, from your own chart.") and "See someone else's day" ("Someone
 you added, or add someone new."), under the one-time "Get Sitara" invite. Without their birth time a
 card under the headline says "Without Riya's birth time, this is a rougher read. Ask Riya for it, and
-the hours get sharper." with "Add the birth time" (opens their details). The error state offers "Back
+the hours get sharper." with "Ask Riya" (the birth-time invite below) and "Add the birth time" (opens
+their details). Someone who joined from your invite has no birth time on your phone (below), so their
+day instead says "Riya's own hours use Riya's birth time, so only Riya sees those. You see the hour you
+share." Today on someone's day also has "Send Riya a good wish" (8.6). The error state offers "Back
 to your day".
 
 **`FriendScreen`** ("You and Riya"): JOINED or ADDED BY YOU, `pairLine` (`content/pairs.dart`, by
@@ -1019,11 +1051,28 @@ evening for you both."), or "Most of today is done. Check back tomorrow." Below:
 without the exact hour), "See Riya's day", the `pair_deep` fake door, and "Only you can see this.
 Riya isn't told unless you send the link." Pair scoring is mock until the engine lands.
 
-**Ask** (`askFriend`): makes a 12-character code, stores your name and details with it
-(`InviteService.create`), and opens WhatsApp (`whatsapp://send`, falling back to `wa.me`) with an
-editable draft and the smart link `https://sitara.today/i/CODE?f=FirstName`
-(`InviteService.shareLink`; only the first word of your name, at most 40 characters, because the
-link is visible in the chat). Never sends itself. One link works for both phones: the website sends
+**Invites: two stories, two messages** (`invite_compose.dart`, 6 Dec 2026, replacing the WhatsApp-only
+draft). The app picks the message by where you tap:
+
+1. **"Ask Riya"** (on `FriendScreen` or Riya's day, when Riya's birth time is missing): story
+   `birth_time`. "Hi Riya, I've been using an app called Sitara that shows the best hours in each day. I
+   added your birth date to find the hours that suit us both. For the exact hour it needs your birth
+   time. Could you add it here? I won't see it. <link>". Riya's birth date and place (typed by you) go
+   with the invite as `prefill`, so Riya only adds the time.
+2. **"Find our hour"** (share menu): story `new`, for a friend not on your list. "I've been using
+   Sitara, an app that shows the best hour in each day. My good hour today is 4:40 to 5:35pm. Want to
+   find an hour that suits us both? Add your birth details here. I won't see your birth time. <link>".
+   Stale-hour rule: today's hour if it has not ended, else tomorrow's ("My good hour tomorrow is..."),
+   else the sentence is left out. When that friend joins, they are added to your list automatically.
+
+Why two: Hitesh's review found the old draft ("Apparently we both have an easier evening") broke the
+real story, which is "I added you without your birth time, and now I'm asking for it". The sheet
+shows the message and a link preview card (`InviteCardImage`, 1.91:1: "OUR HOUR TODAY", your first name
+and good hour, "You ?" with "needs your birth time" in story 1; nothing about the friend). Send uploads
+that card to Storage (`invite-cards/<code>.png`, best effort, 6 s) and opens the phone's own share
+options with **text only**, because WhatsApp and Instagram may drop the text (and the link) when an
+image is attached. The website serves the card as the preview image (13.3, website README). The link
+is `https://sitara.today/i/CODE?f=FirstName&s=b|n` (`s` picks the preview's title). Never sends itself. One link works for both phones: the website sends
 Android to Play with the invite in the referrer and iPhones to the App Store, or straight into the
 app when it is already installed (13.3).
 
@@ -1047,10 +1096,25 @@ Only links of the exact shape `https://sitara.today/i/<code>` (or `www.`) with a
 lowercase letters and digits are accepted; anything else is ignored. Names are decoded safely, so
 "José" works (before 5 Dec 2026 any non-English letter in a name made the invite fail to read).
 
-Then the intro shows "<from> added you". After onboarding, home's
-`_friendLoop` shows `showInviteConsent` once ("Share your good hours with Hitesh?"). On yes,
-`accept_invite` stores the friend's details for the inviter and the inviter is added on this phone as
-joined. If the server can't be reached it says "Couldn't connect just now" and adds nothing. The
+Then the intro (6 Dec 2026): for story `birth_time` it becomes the join screen, "FROM HITESH", "Hitesh
+asked for your birth time", "Add your birth time, and Sitara finds the exact hour that suits you both
+today. You also get your own good hours, every day.", "Hitesh won't see your birth time. Hitesh only
+sees the hour you share." and the button "Add my birth time". The birth date and place arrive
+pre-filled (`get_invite` returns `prefill`), and those steps say "From Hitesh's entry. You can change
+it." Other invites show "Hitesh wants to find your shared hour" above "How is your day?". (The design's
+"I don't know it" button was left out: the birth time step already has "I don't know".) After
+onboarding, home's `_friendLoop` shows `showInviteConsent` once ("Share your hours with Hitesh?",
+"Hitesh will see the hour you share each day. Hitesh won't see your birth time."). On yes,
+`accept_invite` stores the friend's details for the inviter **without the birth time**
+(`joinerDetails`), and the inviter is added on this phone as joined.
+
+**Keeping the birth time private (6 Dec 2026).** Before, a joining friend's full details, birth time
+included, were copied to the inviter's phone. The join screen now promises "Hitesh won't see your birth
+time", so the time is no longer sent. The exact shared hour still works: for a joined friend the app
+calls `person` with `link` (the invite code), and the server works out the shared hour from the
+friend's own saved chart, returning only the hour (server API section 5). The inviter's view of the
+friend's own day is the version without a birth time. People who joined before this change keep the
+details already on the inviter's phone. If the server can't be reached it says "Couldn't connect just now" and adds nothing. The
 inviter's app syncs `friend_links` on each open and turns the friend into JOINED with a snackbar.
 
 There is no "paste an invite" option any more (removed 5 Dec 2026): tapping the link does the job
@@ -1132,6 +1196,26 @@ details still stay on the phone. Friends' details stay on the phone (D83).
 "Protect this if you change phones" (Google sign-in, pending), sound, reset
 hints (debug), Licences (GeoNames credit), and YOUR DATA, "Delete my data".
 
+### 8.6 The good wish and analytics (6 Dec 2026)
+
+Full guides: `docs/good-wish.md` (the feature, its rules and every piece of code) and
+`docs/analytics.md` (what Sitara counts). In short:
+
+- **The good wish.** In Vedic tradition each hour of the day (a hora) belongs to a planet, and
+  Jupiter's is the hour of blessings and generosity. About once a week, in the people space after your
+  reading, a soft card says so, names someone you added (or nobody) and shows Jupiter's hour on its own
+  row: "Remind me at 4:08pm" (a local reminder, `services/reminder.dart`) or, during the hour, "Send
+  Riya a good wish"; "Not today" hides it. Sending is always possible from the share menu and from each
+  person's day. The writing sheet (`showWishComposer`) offers three starters that fit the time of day,
+  your own words, and a card preview; Send opens the phone's share options with the card (words
+  printed on it) and the words as text. The engine writes the hour and the lines into Today
+  (`home.wish`); the phone decides whether the card shows and who it names, so names never reach the
+  server. Approved design: https://claude.ai/artifact/6EQYJjaEtfErMTNUYSin4p (Hitesh, 6 Dec 2026).
+- **Analytics.** First-party usage counts: the app queues events (`services/analytics.dart`) and sends
+  them to the `events` function, which keeps only whitelisted kinds and fields (never names, birth
+  details or typed text). Report views live in the `analytics` schema (0009). Every event and why is in
+  `docs/analytics.md`.
+
 ## 9. Data contracts
 
 ### 9.1 Chart contract v1 (`docs/chart-contract-v1.md`, examples in `mocks/`)
@@ -1157,8 +1241,9 @@ alternate spellings (Pratyari, Sadhaka, Vadha); key on `index`.
 What home shows: `confidence` (high|low), `tone` (strong|good|steady|careful|rough|split),
 `headline_area`, `hard`, `notification`, and under `home`: `headline`, `summary` (the line under),
 `chapters` (label, text), `areas` (area, band, lean, text), `window_lines` (best and avoid, with
-start, end, text), `segments` (coarse Moon segments), `why` (reason id, title, text), `remedies`
-(planet, kind, title, text, why), `remedy_callback`, `remedy_heading`, `remedy_intro`, and the v0.5
+start, end, text), `segments` (coarse Moon segments), `why` (reason id, title, text), `small_thing`
+and `small_thing_after_dark` (id, planet, kind, text, why, day, until; replaced `remedies` and the
+`remedy_*` lines on 5 Dec 2026), and the v0.5
 layer: `theme`, `headlines` and `unders` (before, during, after), `tomorrow`, `parts`, `areas_now`,
 `areas_evening`, `why_tagged`; plus `home_third` for someone else's day; older fields `during`
 (line while inside the hour), `later` (headline and summary once it has passed). Every clock time in prose must exist in
@@ -1380,8 +1465,8 @@ doc closely enough to feel real:
 8. **Unknown birth time:** no tara, one segment, the hour widens to a two-hour window on round hours,
    the birth time note appears on the first day only.
 9. **Copy:** templates in `make()` follow the voice guide (headline angles: second hard day, heavy
-   start, strong until, slower day, strong, good, ordinary). Why has three plain reasons. Remedies are
-   picked deterministically per planet (`REMEDIES`), the callback refers to yesterday by pattern.
+   start, strong until, slower day, strong, good, ordinary). Why has three plain reasons. The small
+   thing is picked in `smallthing.ts` (14-day no-repeat, mantra rules, daylight-only items).
 
 Run it after any change to mocks or templates, then `flutter test` (which checks every reading
 parses, has at most 3 areas, 0 or 3 chapters, and that the push and headline share the hour).
@@ -1411,7 +1496,8 @@ Firebase once the daily note ships. Nothing else.
 | iPhone invite matching | `invite_taps` (website repo) | In website PR #1 (13.3) |
 | Added people's days and shared hour | `person` function: an added person's real days and the shared hour from both real charts, stored nowhere (D100) | Built 5 Dec 2026; the app wiring is next (app thread) |
 | Payments | Receipt verification function, ownership table (D74) | Phase 2 |
-| Analytics | Fake-door taps, opt-in, D7 and D30 | Not wired. Opt-in rate will be countable from `push_devices` vs `profiles` |
+| Analytics | First-party usage events: `events` function (whitelist), `engine_events.props`, report views in schema `analytics`, `invites.taps` (`docs/analytics.md`) | Built 6 Dec 2026; needs 0009 run and `events` deployed |
+| Good wish | `home.wish` written into Today by the engine; `profiles.wish_seen` no-repeat memory (`docs/good-wish.md`) | Built 6 Dec 2026; needs 0009 and the engine redeploy |
 
 ### 11.2 SQL migrations and the order to run them
 
@@ -1428,7 +1514,8 @@ each once in the Supabase SQL Editor, in this order:
 | `supabase/0006_server_grants.sql` | sitara, engine-v1 | Grants for `service_role` (found missing in the smoke test) | Yes |
 | `supabase/0007_push.sql` | sitara, daily note branch | Push devices and the `sitara-notify` job | Not yet |
 | `supabase/0008_on_open.sql` | sitara, `claude/engine-on-open` | Write on open: `profiles.last_open_at` and `notes_on`, `engine_events`, `pending_readings`. Independent of 0007; run before deploying the 5 Dec functions | Not yet |
-| `supabase/0003_invite_taps.sql` | **sitara-web**, PR #1 | iPhone invite tap matching | Not yet |
+| `supabase/0003_invite_taps.sql` | **sitara-web**, PR #1 | iPhone invite tap matching | Yes (5 Dec 2026) |
+| `supabase/0009_analytics.sql` | sitara, `claude/project-thread-c7xj4i` | Analytics (new `engine_events` kinds + `props`, report views in schema `analytics`), `profiles.wish_seen` for the good wish, `invites.taps` + `invites.story` + `count_invite_tap` (and a `record_invite_tap` that counts), Storage bucket `invite-cards` for invite link previews. Run after 0008 and the website's 0003, before deploying `events` | Not yet |
 
 Note the website's `0003_invite_taps.sql` shares a number with the app's `0003_delete_account.sql`
 but lives in another repo; both go into the same database.
@@ -1444,7 +1531,7 @@ so the one `delete_my_account()` call keeps deleting everything, and turn row-le
 | `readings` | person and date | the reading JSON (reading contract v0), status `template` or `written`, writer record | The person reads; only the server writes |
 | `reading_memory` | person and date | good hour line and rotating lines shown that day, for the 7-day no-repeat rules | Server only |
 | `engine_runs` | nightly batch | batch id, counts, tokens (including cache), cost in US dollars | Server only (monitoring) |
-| `engine_events` | usage event | open, note tap, Tomorrow tab tap, edit or wait; days since the last open; wait in ms. To tune the batch windows | Server only |
+| `engine_events` | usage event | open, note tap, Tomorrow tab tap, edit or wait (server); since 6 Dec also the app's whitelisted events (`props` JSON: counts and choices, never names or typed text; `docs/analytics.md`) | Server only |
 | `pending_readings` | batch request | the template each batch request was built from, until `collect` checks the answer | Server only |
 | `alerts_sent` | problem and day | so each alert emails at most once a day | Server only |
 
@@ -1482,7 +1569,7 @@ most once per problem per day): `batch_failed`, `batch_slow` (over 6 hours), `fa
 Needs the Supabase CLI and a login, so it runs on Hitesh's Mac (through a Remote Control session when
 he says go): `sh engine/scripts/sync_supabase.sh` (copies `engine/src` into the functions), then
 `supabase functions deploy refresh --import-map supabase/functions/import_map.json --project-ref kjnpvzagetqrtottsiql`,
-and the same for `person` (JWT on, like refresh), and for `nightly` and `collect` with `--no-verify-jwt` (they check the cron secret instead).
+and the same for `person` and `events` (JWT on, like refresh), and for `nightly` and `collect` with `--no-verify-jwt` (they check the cron secret instead).
 Full first-time steps: `docs/ENGINE.md` section 11, step 5.
 
 
@@ -1808,6 +1895,12 @@ which forwards to Play; new installs still work through the referrer.
   about £490 a year, was the pick) is **not** being appointed yet: the trigger is about 100 users or
   the first sale, whichever comes first.
 - Consent in the app (8.1) and Delete my data (8.5) were approved by Hitesh and ship in v0.9.0.
+- **Lines for the good wish build (approved by Hitesh 6 Dec 2026; on sitara-web branch
+  `claude/privacy-goodwish-1796526470` with the GDPR draft, merged to main when v0.9.5 ships):** usage events (`docs/analytics.md` section 7), invite
+  pre-fill and the joining friend's birth time staying private (`docs/good-wish.md` section 7). Store
+  labels to add at the same time: Google Play Data safety "App activity > App interactions" (collected,
+  not shared, App functionality + Analytics); App Store App Privacy "Usage Data > Product Interaction" (linked to the user,
+  Analytics + App Functionality, not tracking; App Functionality because the same events stop good-wish lines repeating) and `NSPrivacyCollectedDataTypeProductInteraction` in `PrivacyInfo.xcprivacy`.
 - Rule (D83): no real person's data is stored until the consent line and this policy are live in the
   same build. Birth data is personal data under India's DPDP Act 2023 and the UK GDPR.
 
@@ -1864,7 +1957,9 @@ Phase 2 only (not needed for the free launch, Hitesh 4 Dec 2026): a business add
 ### 14.6 Release checklist, from now to 1.0.0
 
 Version numbers: `version: X.Y.Z+N` in `app/pubspec.yaml`; N (the build number, Play's "version
-code") must go up on every upload to either store. 0.8.0 was build 9, 0.9.0 build 10, 0.9.1 build 11.
+code") must go up on every upload to either store. 0.8.0 was build 9, 0.9.0 build 10, 0.9.1 build 11. When the version
+changes, also change `kAppVersion` in `app/lib/services/analytics.dart` (the version the usage counts
+report; the server accepts 0.9.0 to 0.19.99 and 1.0.0 to 1.9.99, `engine/src/server/events.ts`).
 
 Done on 5 Dec 2026: everything merged to main (5); server functions v3 deployed with the four fixes
 and the first-name privacy fix; website smart links merged; App Store Connect filled; Apple trader
@@ -1969,6 +2064,14 @@ counter home listens to), `parse`, and best-effort `create`, `get`, `accept`, `j
 **`features/people/friend_screen.dart`** (v0.7.0): `FriendScreen`, `SharedDay`, `sharedDayFor`,
 `askFriend`, `inviterDetails`. **`invite_consent.dart`**: `applyDetails`, `showInviteConsent`.
 **`features/home/share_card.dart`**: `showShareCard`.
+**`features/home/good_wish.dart`** (6 Dec 2026): `decideWish` (the weekly card's rules), `WishCardData`,
+`GoodWishCard`, `showJupiterSheet`, `startersFor`, `showWishComposer`, `WishCardImage`, `showShareMenu`,
+`PeopleSpace`, `nextJupiterHour`, `inHour`. Guide: `docs/good-wish.md`.
+**`features/people/invite_compose.dart`** (6 Dec 2026): `showInviteComposer`, `inviteMessage` (the two
+stories), `myHourForInvite` (stale-hour rule), `InviteCardImage` (link preview card).
+**`services/analytics.dart`** (6 Dec 2026): `Analytics.log`, `once`, `flush`, `started`, `kAppVersion`
+(keep equal to the pubspec version). Guide: `docs/analytics.md`.
+**`services/reminder.dart`** (6 Dec 2026): `Reminder.at`, the good wish's one local reminder.
 
 **`services/engine.dart`** (app-engine): `Engine` (`init`, `on`, `servesSelf`, `me`, `save`, `refresh`,
 `pull`, `opened`, `ensureToday`, `ensureTomorrow`, `startAndWaitForChart`, `resync`, `clear`, `cityToday`,
@@ -2069,6 +2172,7 @@ As of 5 Dec 2026. Update this section whenever an item closes.
 | Delete the 30-day test API key (`SITARA_ANTHROPIC_KEY`) when testing ends | Least access | Anthropic Console, API keys |
 | Back up `~/.sitara/` (Play upload key, its password, later the Firebase service account) offline | Losing the upload key slows every release | 6, 14.1 |
 | Supabase to Pro before real users | Backups, no pausing | 11 |
+| Good wish build (6 Dec 2026): run `supabase/0009_analytics.sql`; say "deploy" (refresh, nightly, collect, person, events); "merge web"; approve the privacy lines and add the store labels | The good wish, invites and analytics need them | 11.2, 14.2, `docs/good-wish.md` |
 | Phase 2 only: business address for Play, chartered accountant, GSTIN, LUT | Needed only when selling | 14.5 |
 
 ### 18.2 Engineering work still to do
@@ -2083,8 +2187,12 @@ As of 5 Dec 2026. Update this section whenever an item closes.
 - **"A friend joined" push:** the inviter now learns only on their next open (snackbar).
 - **Bundle the fonts** (Fraunces and Inter are fetched from Google at runtime); then the app needs no
   font network call and works offline on first open.
-- **Analytics:** fake-door taps, notification opt-in, D7 and D30 are not wired to any dashboard. Taps
-  are counted on the phone only.
+- **Analytics:** built 6 Dec 2026 (`docs/analytics.md`): events, report views in schema `analytics`.
+  Still to do: a weekly report (run `analytics.growth`, `retention`, `fake_doors`), and check the counts
+  after the first real week.
+- **Good wish build checks on a real phone (6 Dec 2026):** the reminder plugin added Android desugaring
+  and two receivers; build the APK and the iOS archive on the Mac and test "Remind me" on both. The
+  cloud session could analyse and test the Dart code but not run a Gradle or Xcode build.
 - **Historical time zones** (Bombay Time, Calcutta Time, wartime clocks, P24) for old birth times.
 - **Privacy forms** for Device ID (Play Data safety, App Store answers) when the daily note ships;
   the iPhone manifest already lists it and Coarse Location (13.2, 14.1).
@@ -2098,8 +2206,8 @@ As of 5 Dec 2026. Update this section whenever an item closes.
 
 ### 18.3 Content and product questions still open
 
-- **Remedies review:** the in-depth pass with Hitesh is pending. Remedies still show raw mantra names
-  as titles; they must stay easy and free (D25).
+- **One small thing:** the remedies were replaced on 5 Dec 2026 (D101) with a reviewed 90-item bank;
+  the app shows it as "One small thing" (`SmallThingV5`) since the 6 Dec build.
 - **"How you feel" on someone else's day** is still written in the second person.
 - **Hindi or English only** (P14, with a Devanagari font question).
 - **The first 1,000 users plan:** markets and ad setup (P18 to P20); costs noted in 0 and in the log.
@@ -2130,6 +2238,7 @@ slow motion theme, honest notification copy, Supabase anonymous accounts. Every 
 | 1 Dec 2026 | v0.1.1 | After Grok's review: one story per day, type-only hour block, chapters, only moved areas, plain Why, wider window for unknown birth time, coming-soon follow-up question |
 | 1 Dec 2026 | v0.2.0 | Forecast-first voice ("It's the sky, not you, and it passes"), voice guide, what-the-hour-suits, when-it-gets-better look-ahead |
 | 1 Dec 2026 | | App named "Sitara" on the home screen; INTERNET permission for fonts; release APK side-loaded on Hitesh's phone; this handbook |
+| 6 Dec 2026 | | Good wish build (branch `claude/project-thread-c7xj4i`, merged with the daily note explainer and One small thing): Jupiter's hour good wish card about once a week, share menu, writing sheet, "Remind me"; one people space after the reading with "Shown on your Today screen" switches; Ask Sitara after Why; hours and "What moved today" switch at 5pm; One small thing card; two invite messages with pre-filled date and place and a link preview card; joining friends' birth time kept private; first-party analytics (`events` function, SQL 0009, report views) |
 | 5 Dec 2026 | | Everything merged to main (app v0.9.1, engine and server, iOS project, App Store listing, this handbook). Writer privacy fix: no name or account id sent to the model. Website smart links live. EU included from day 1; App Store Connect filled; Apple trader declaration submitted; GDPR policy parked until the storage build; brand and store asset pack with a tracker (`/mnt/project-files/assets/`) |
 | 5 Dec 2026 | v0.9.2 | Google sign-in hidden until phase 2 (payments); Ask Sitara badge "Coming soon" and the sheet says "Not open yet. You're on the list, and we'll tell you here when it opens."; Yesterday's empty line reworded |
 | 5 Dec 2026 | | Smart invites, app side (branch `invites-smart-links`): Ask shares `sitara.today/i/<code>`, invite links open the installed app on iPhone and Android, iPhone first open claims its invite, "Got an invite link?" removed, names with accents fixed |

@@ -38,11 +38,15 @@ class Person {
     this.currentPlace,
     this.joined = false,
     this.inviteCode,
+    this.showOnToday = false,
   });
   final String id;
   Place? currentPlace; // "Where is Riya these days?", defaults to your city
   bool joined; // false: added by you, details on this phone only. true: they joined from your link.
   String? inviteCode; // set once you send them a link
+  /// "Shown on your Today screen" (6 Dec 2026): at most two people show in the people space after
+  /// your reading, and only they can be named on the good wish card. The first two added start on.
+  bool showOnToday;
   String name;
   DateTime dob;
   BirthTimeMode timeMode;
@@ -62,6 +66,7 @@ class Person {
         'personaId': personaId,
         'joined': joined,
         'inviteCode': inviteCode,
+        'onToday': showOnToday,
       };
 
   static Person fromJson(Json j) => Person(
@@ -75,6 +80,7 @@ class Person {
         personaId: j['personaId'] as String,
         joined: j['joined'] as bool? ?? false,
         inviteCode: j['inviteCode'] as String?,
+        showOnToday: j['onToday'] as bool? ?? false,
       );
 }
 
@@ -92,6 +98,10 @@ class ProfileController extends ChangeNotifier {
   BirthTimeRange? birthRange;
   Place? birthPlace;
   Place? currentPlace;
+
+  /// Set when an invite pre-filled the birth date and place (story 1, 6 Dec 2026): the inviter's
+  /// first name, so onboarding can say "From Hitesh's entry". Not saved.
+  String? prefilledBy;
 
   /// Set when the Moon sign is chosen (or picked between two, D43).
   String? moonSign;
@@ -123,6 +133,15 @@ class ProfileController extends ChangeNotifier {
 
   /// Debug only: pretend it is this many minutes past midnight in the city, to test time states.
   int? debugMinutes;
+
+  /// The people shown in the people space on Today (at most two, in the order they were added).
+  List<Person> get onToday => people.where((f) => f.showOnToday).take(2).toList();
+
+  /// Adds someone, switched on for Today while fewer than two are.
+  void addPerson(Person f) {
+    f.showOnToday = people.where((x) => x.showOnToday).length < 2;
+    people.add(f);
+  }
 
   Person? get activePerson =>
       activePersonId == null ? null : people.where((p) => p.id == activePersonId).firstOrNull;
@@ -177,9 +196,16 @@ class ProfileController extends ChangeNotifier {
       personaId = j['personaId'] as String?;
       notificationsAccepted = j['notificationsAccepted'] as bool?;
       soundOn = j['soundOn'] as bool? ?? false;
+      final saved = (j['people'] as List? ?? const []).cast<Json>();
       people
         ..clear()
-        ..addAll([for (final x in (j['people'] as List? ?? const []).cast<Json>()) Person.fromJson(x)]);
+        ..addAll([for (final x in saved) Person.fromJson(x)]);
+      // Saved before "Shown on your Today screen" existed (6 Dec 2026): the first two start on.
+      if (saved.isNotEmpty && saved.every((x) => !x.containsKey('onToday'))) {
+        for (final f in people.take(2)) {
+          f.showOnToday = true;
+        }
+      }
       getSitaraShown.addAll(((j['getSitaraShown'] as List?) ?? const []).cast<String>());
       onboarded = true;
       return true;

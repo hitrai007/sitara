@@ -16,7 +16,8 @@
   "An ordinary afternoon, easy to work through.",
   "A warm, easy evening.",
   "More energy than usual, which suits something active.",
-  "Effort goes further today, good for following up on something already moving."
+  "Effort goes further today, good for following up on something already moving.",
+  "small:mercury-6"
  ],
  "home": {
   "headline": "A good day, at its best in the morning.",
@@ -86,25 +87,6 @@
     "text": "Without a birth time we can only narrow it down to a two-hour window. Add even a rough birth time to sharpen it."
    }
   ],
-  "remedies": [
-   {
-    "planet": "Mercury",
-    "kind": "colour",
-    "title": "Wear a touch of green",
-    "text": "A green top, a leaf on your desk, a green pen. Small is enough.",
-    "why": "Green belongs to Mercury, the planet of clear words and quick thinking."
-   },
-   {
-    "planet": "Venus",
-    "kind": "mantra",
-    "title": "Om Shukraya Namah",
-    "text": "Say it 6 times in the evening, slowly, with your eyes closed.",
-    "why": "Venus' mantra invites warmth into relationships."
-   }
-  ],
-  "remedy_callback": null,
-  "remedy_heading": "To make the most of it",
-  "remedy_intro": "The sky is on your side today. A small ritual helps you keep it that way.",
   "during": "You're in your good hour now, until 9am.",
   "later": {
    "headline": "Your good window was around 7 to 9am. The rest of the day stays easy.",
@@ -222,7 +204,15 @@
     "tag": "Night",
     "text": "The Moon moves into a new sign at 1:29am."
    }
-  ]
+  ],
+  "small_thing": {
+   "id": "mercury-6",
+   "kind": "wear",
+   "text": "Wear or keep something green near you, even a plant.",
+   "why": "Green is Mercury's traditional colour.",
+   "planet": "Mercury"
+  },
+  "small_thing_after_dark": null
  },
  "home_third": {
   "headline": "A good day, at its best in the morning.",
@@ -292,9 +282,6 @@
     "text": "Without a birth time we can only narrow it down to a two-hour window. Add even a rough birth time to sharpen it."
    }
   ],
-  "remedy_callback": null,
-  "remedy_heading": "To make the most of it",
-  "remedy_intro": "The sky is on their side today. A small ritual helps them keep it that way.",
   "during": "{name} is in their good hour now, until 9am.",
   "later": {
    "headline": "{name}'s good window was around 7 to 9am. The rest of the day stays easy.",

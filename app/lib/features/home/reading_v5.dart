@@ -35,7 +35,10 @@ class HoursBlockV5 extends StatelessWidget {
     this.tomorrowDay,
     this.onTomorrow,
   });
-  final String state; // before | during | after
+  /// before | during | after_day | after. after_day: the good hour has passed but it is not yet 5pm
+  /// in the city, so today's hours stay (a Leave empty window may still be ahead); tomorrow's good
+  /// hour takes over at 5pm, like the headline (decided 6 Dec 2026).
+  final String state;
   final String? tomorrowDay; // "Friday", under "Tomorrow's good hour" in the evening
   final VoidCallback? onTomorrow; // tapping tomorrow's hour opens the Tomorrow tab
   final WindowLine? best;
@@ -62,8 +65,12 @@ class HoursBlockV5 extends StatelessWidget {
         ));
       }
     } else {
-      if (best != null) rows.add(_row('Good hour', best!, true, live: state == 'during'));
-      if (state == 'before' && avoid != null && minutesOnDay(avoid!.window.end, date) > nowMinutes) {
+      if (best != null) {
+        rows.add(state == 'after_day'
+            ? _row('Good hour, earlier', best!, false)
+            : _row('Good hour', best!, true, live: state == 'during'));
+      }
+      if ((state == 'before' || state == 'after_day') && avoid != null && minutesOnDay(avoid!.window.end, date) > nowMinutes) {
         rows.add(_row('Leave empty', avoid!, false));
       }
     }
@@ -291,6 +298,44 @@ class MovedAreasV5 extends StatelessWidget {
 }
 
 /// One remedy, shown open, under a heading that doesn't assume the day is heavy.
+/// One small thing (D101, 5 Dec 2026): one easy, free action tied to a planet in today's sky, under
+/// "One small thing" with "Suits today's <Planet>" (the planet tappable). Replaces the old remedy
+/// card; readings written before 5 Dec still carry remedies and keep using [OneRemedyV5].
+class SmallThingV5 extends StatelessWidget {
+  const SmallThingV5({super.key, required this.thing});
+  final SmallThing thing;
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text('One small thing', style: SitaraType.display(21)),
+        const SizedBox(height: 12),
+        Container(
+          width: double.infinity,
+          padding: const EdgeInsets.all(18),
+          decoration: BoxDecoration(borderRadius: BorderRadius.circular(18), border: Border.all(color: SitaraColors.paperDeep)),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              PlanetText(thing.text, style: SitaraType.body(16, color: SitaraColors.ink)),
+              if (thing.planet.isNotEmpty) ...[
+                const SizedBox(height: 10),
+                PlanetText('Suits today\'s ${thing.planet}', style: SitaraType.body(13, color: SitaraColors.dusk)),
+              ],
+              if (thing.why.isNotEmpty) ...[
+                const SizedBox(height: 4),
+                PlanetText(thing.why, style: SitaraType.body(13, color: SitaraColors.muted)),
+              ],
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+}
+
 class OneRemedyV5 extends StatelessWidget {
   const OneRemedyV5({super.key, required this.remedy});
   final Remedy remedy;

@@ -1,4 +1,5 @@
 import 'package:flutter/gestures.dart';
+import '../../services/analytics.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
@@ -345,7 +346,11 @@ class _PlanetTextState extends State<PlanetText> {
     for (final m in re.allMatches(widget.text)) {
       if (m.start > i) spans.add(TextSpan(text: widget.text.substring(i, m.start)));
       final info = terms[m.group(1)]!;
-      final rec = TapGestureRecognizer()..onTap = () => showPlanetSheet(context, info);
+      final rec = TapGestureRecognizer()
+        ..onTap = () {
+          if (info.kind == 'planet') Analytics.log('planet_tap', {'planet': info.name});
+          showPlanetSheet(context, info);
+        };
       _recognizers.add(rec);
       spans.add(TextSpan(
         text: m.group(0),
@@ -531,8 +536,21 @@ class _FakeDoorSheetState extends State<_FakeDoorSheet> {
     super.dispose();
   }
 
+  /// The answer as an option id for the usage count ("opt2"), never the words or a typed name.
+  String get _answerId {
+    final i = _ask.$2.indexOf(_answer ?? '');
+    return i < 0 ? 'other' : 'opt$i';
+  }
+
+  void _count({bool notify = false}) {
+    if (!const {'muhurat', 'pair_deep', 'compatibility', 'ask_sitara'}.contains(widget.id)) return;
+    Analytics.log('fake_door', {'door': widget.id, 'answer': _answerId, 'notify': notify});
+  }
+
   void _setAnswer(String a) {
     ProfileScope.read(context).update((p) => p.fakeDoorAnswers[widget.id] = a);
+    _answer = a;
+    _count();
     setState(() => _answer = a);
   }
 
@@ -618,6 +636,7 @@ class _FakeDoorSheetState extends State<_FakeDoorSheet> {
                     label: 'Notify me',
                     onPressed: () {
                       ProfileScope.read(context).update((p) => p.fakeDoorNotify.add(widget.id));
+                      _count(notify: true);
                       setState(() => _notified = true);
                     },
                   ),

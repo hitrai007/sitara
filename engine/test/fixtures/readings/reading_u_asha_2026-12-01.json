@@ -17,7 +17,8 @@
   "Right now is the clearest it gets today, until {t}.",
   "An evening with energy left in it.",
   "More energy than usual, which suits something active.",
-  "A good day for work that's already in motion."
+  "A good day for work that's already in motion.",
+  "small:moon-4"
  ],
  "home": {
   "headline": "A good day, at its best from 4:53pm.",
@@ -97,25 +98,6 @@
     "text": "4:53 to 5:50pm is the hour that works best with your chart today, and it stays clear of the day's slower windows."
    }
   ],
-  "remedies": [
-   {
-    "planet": "Moon",
-    "kind": "colour",
-    "title": "Wear something white or silver",
-    "text": "A white shirt, a silver ring, even a pale scarf. Something soft and light, like moonlight.",
-    "why": "White is the Moon's colour, a quiet reminder to stay cool and kind."
-   },
-   {
-    "planet": "Ketu",
-    "kind": "habit",
-    "title": "Sit quietly for five minutes",
-    "text": "No goal, no app. Just sit and notice your breath.",
-    "why": "Ketu is the inner world, and stillness is its remedy."
-   }
-  ],
-  "remedy_callback": null,
-  "remedy_heading": "To make the heavy part lighter",
-  "remedy_intro": "Today's slower pace comes from where the Moon is, not from you. These small things help soften it.",
   "during": "You're in your good hour now, until 5:50pm.",
   "later": {
    "headline": "Your good hour was at 4:53pm. The rest of the day keeps its pace.",
@@ -225,7 +207,15 @@
     "tag": "Leave empty",
     "text": "2:59pm to 4:24pm is Rahu kaal in Bengaluru today, a daily stretch kept free of new starts."
    }
-  ]
+  ],
+  "small_thing": {
+   "id": "moon-4",
+   "kind": "action",
+   "text": "Name how you feel right now in one word.",
+   "why": "The Moon stands for feelings.",
+   "planet": "Moon"
+  },
+  "small_thing_after_dark": null
  },
  "home_third": {
   "headline": "A good day, at its best from 4:53pm.",
@@ -305,9 +295,6 @@
     "text": "4:53 to 5:50pm is the hour that works best with {name}'s chart today, and it stays clear of the day's slower windows."
    }
   ],
-  "remedy_callback": null,
-  "remedy_heading": "To make the heavy part lighter",
-  "remedy_intro": "Today's slower pace comes from where the Moon is, not from {name}. These small things help soften it.",
   "during": "{name} is in their good hour now, until 5:50pm.",
   "later": {
    "headline": "{name}'s good hour was at 4:53pm. The rest of the day keeps its pace.",

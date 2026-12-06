@@ -9,7 +9,7 @@
 import { createHash } from "node:crypto";
 import { SIGNS, SIGN_LORDS } from "./constants.ts";
 import { isoLocal } from "./daily.ts";
-import { HOUR_LINES, type Line, lineText, lineWhen, REMEDIES } from "./content.ts";
+import { HOUR_LINES, type Line, lineText, lineWhen } from "./content.ts";
 
 /** Tara (count from birth nakshatra to today's, mod 9) to a score. 7 (low energy) is the worst. */
 export const TARA_SCORE: Record<number, number> = { 1: -1, 2: 2, 3: -2, 4: 1, 5: -2, 6: 2, 7: -3, 8: 1, 9: 2 };
@@ -103,7 +103,8 @@ export interface DayBrief {
   parts: PartBrief[];
   evening_band: Band; afternoon_band: Band;
   chapter_before_band: Band; chapter_after_band: Band; rest_band: Band;
-  remedies: { planet: string; index: number }[];
+  /** Planets for "one small thing", in the order to try them (smallthing.ts picks the item). */
+  small_planets: string[];
   moon_house_first: number;
 }
 
@@ -298,11 +299,13 @@ export function scoreDay(natal: any, daily: any, prev: PrevDay | null = null): D
     feel: hv < 0 && mv < 0 ? Math.min(hv, mv) : Math.abs(hv) >= Math.abs(mv) ? hv : mv,
   };
 
-  // Remedies: the Moon on a weaker day, else the headline area's first karaka; plus the lord of
-  // today's Moon nakshatra. One remedy per planet, picked deterministically per person and day.
-  const planets = vDay < 1 ? ["Moon"] : [[...KARAKA[headlineArea]].sort()[0]];
-  if (!planets.includes(p.moon_nakshatra_lord)) planets.push(p.moon_nakshatra_lord);
-  const remedies = planets.slice(0, 2).map((pl) => ({ planet: pl, index: pickIndex(REMEDIES[pl].length, uid, date, pl) }));
+  // One small thing: the Moon on a weaker day, else the headline area's first karaka; then the lord
+  // of today's Moon nakshatra; then the weekday's planet. The item itself is picked in smallthing.ts (it needs the person's
+  // last 14 days).
+  const smallPlanets = vDay < 1 ? ["Moon"] : [[...KARAKA[headlineArea]].sort()[0]];
+  if (!smallPlanets.includes(p.moon_nakshatra_lord)) smallPlanets.push(p.moon_nakshatra_lord);
+  // Then the weekday's planet, a third sky reason, so the 14-day no-repeat rarely runs dry.
+  if (p.vara && !smallPlanets.includes(p.vara)) smallPlanets.push(p.vara);
 
   const chapterAfterT = Math.min(hourEnd ? T(hourEnd) : Infinity, T(dayEnd) - (T(dayEnd) - T(dayStart)) / 1000);
   return {
@@ -316,6 +319,6 @@ export function scoreDay(natal: any, daily: any, prev: PrevDay | null = null): D
     chapter_before_band: band(segAt(T(dayStart), vDay)),
     chapter_after_band: band(segAt(chapterAfterT, vDay)),
     rest_band: band(hourEnd ? segAt(T(hourEnd), vDay) : vDay),
-    remedies, moon_house_first: segs[0].house,
+    small_planets: smallPlanets.slice(0, 3), moon_house_first: segs[0].house,
   };
 }

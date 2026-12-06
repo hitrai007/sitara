@@ -1,4 +1,5 @@
 import 'dart:math';
+import '../../services/analytics.dart';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -52,6 +53,7 @@ class _RevealScreenState extends State<RevealScreen> with SingleTickerProviderSt
   void _toHome() {
     if (!mounted) return;
     ProfileScope.read(context).update((p) => p.onboarded = true);
+    Analytics.log('onboard_step', {'step': 'home'});
     Navigator.of(context).pushReplacement(calmRoute(const HomeScreen(firstReading: true)));
   }
 

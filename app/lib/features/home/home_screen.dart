@@ -20,8 +20,9 @@ import '../settings/settings_sheet.dart';
 import 'home_widgets.dart';
 import 'reading_v5.dart';
 import 'ask_sitara.dart';
-import 'share_card.dart';
-import '../people/friend_screen.dart';
+import 'good_wish.dart';
+import '../people/invite_compose.dart';
+import '../../services/analytics.dart';
 import '../../services/invites.dart';
 import '../people/invite_consent.dart';
 import '../../services/local_store.dart';
@@ -48,6 +49,9 @@ enum HourState { before, during, after }
 class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
   final _scroll = ScrollController();
   final _remedyKey = GlobalKey();
+  // Sections of the reading, for "how far down did people read" (analytics, counts only).
+  final _sections = {for (final s in kReadSections) s: GlobalKey()};
+  static bool _startedLogged = false;
   Future<(Reading, DailyContext, NatalChart)>? _data;
   String? _loadedKey;
   bool _showNotifyAsk = false;
@@ -91,6 +95,11 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
   void initState() {
     super.initState();
     _scroll.addListener(_maybeAskForNotifications);
+    _scroll.addListener(_logDepth);
+    if (!_startedLogged) {
+      _startedLogged = true;
+      Analytics.started();
+    }
     Engine.instance?.generation.addListener(_onEngine);
     WidgetsBinding.instance.addObserver(this);
     WidgetsBinding.instance.addPostFrameCallback((_) async {
@@ -104,6 +113,15 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
       }
       if (mounted) await _friendLoop();
       if (mounted) _maybeNoteReady();
+      if (mounted) {
+        final p = ProfileScope.read(context);
+        Analytics.once('people', 'people_count', {
+          'count': p.people.length.clamp(0, 50),
+          'with_time': p.people.where((f) => f.timeKnown() || f.joined).length.clamp(0, 50),
+          'on_today': p.onToday.length,
+        });
+        _logDepth();
+      }
     });
     InviteService.linkArrived.addListener(_onInviteLink);
   }
@@ -134,8 +152,22 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
     final newly = <String>[];
     p.update((p) {
       for (final l in links) {
-        final f = p.people.where((x) => x.inviteCode == l['code']).firstOrNull;
-        if (f == null || f.joined) continue;
+        var f = p.people.where((x) => x.inviteCode == l['code']).firstOrNull;
+        if (f == null) {
+          // Joined from a "Find our hour" invite, sent before this person was on the phone
+          // (6 Dec 2026): add them now. Removed people's invites are deleted on the server, so an
+          // unmatched link is always a new friend.
+          f = Person(
+            id: 'p${DateTime.now().microsecondsSinceEpoch}${newly.length}',
+            name: l['invitee_name'] as String? ?? 'Your friend',
+            dob: DateTime(1995, 1, 15),
+            timeMode: BirthTimeMode.unknown,
+            personaId: MockRepository.personasWithTime.last,
+            inviteCode: l['code'] as String?,
+          );
+          p.addPerson(f);
+        }
+        if (f.joined) continue;
         applyDetails(f, l['invitee_name'] as String, (l['invitee_details'] as Map).cast<String, dynamic>());
         f.joined = true;
         newly.add(f.name);
@@ -172,6 +204,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
     final p = ProfileScope.read(context);
     final ready = _readyCard;
     p.update((p) => p.notificationsAccepted = yes);
+    Analytics.log('note_prompt', {'result': yes ? 'yes' : 'later'});
     setState(() {
       _showNotifyAsk = false;
       _readyCard = false;
@@ -184,6 +217,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
       return;
     }
     final ok = await push.enable();
+    Analytics.log('note_prompt', {'result': ok ? 'granted' : 'denied'});
     if (!mounted) return;
     if (ok) {
       _snack('Your note comes at ${noteTimeLabel(LocalStore.instance.dailyNoteMinutes)} each day.',
@@ -220,6 +254,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
   /// on today.
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.paused) unawaited(Analytics.flush());
     if (state != AppLifecycleState.resumed || !mounted) return;
     // The person may have allowed or blocked notifications in the phone's settings meanwhile.
     unawaited(Push.instance?.refresh());
@@ -292,6 +327,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
       final r = days?.reading(_day);
       final d = city == null ? null : days?.daily(_day, city);
       if (days == null || r == null || d == null) throw StateError('person day not available');
+      Analytics.log('person_view', {'day': _day < 0 ? 'yesterday' : (_day > 0 ? 'tomorrow' : 'today')});
       return (r.personalised(person.name), d, days.natal);
     }
     final results = await Future.wait([
@@ -304,6 +340,22 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
       results[1] as DailyContext,
       results[2] as NatalChart,
     );
+  }
+
+  /// Logs each section of the reading the first time it scrolls into view, once per day and tab.
+  void _logDepth() {
+    if (!mounted) return;
+    final p = ProfileScope.read(context);
+    if (p.activePerson != null) return;
+    final day = _day < 0 ? 'yesterday' : (_day > 0 ? 'tomorrow' : 'today');
+    final h = MediaQuery.sizeOf(context).height;
+    for (final e in _sections.entries) {
+      final box = e.value.currentContext?.findRenderObject() as RenderBox?;
+      if (box == null || !box.attached) continue;
+      if (box.localToGlobal(Offset.zero).dy < h * 0.9) {
+        Analytics.once('depth|$day|${e.key}', 'read_depth', {'section': e.key, 'day': day});
+      }
+    }
   }
 
   void _openFakeDoor(String id, String title) => showFakeDoorSheet(context, id: id, title: title);
@@ -402,6 +454,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                   hasDay: (d) => _dateAt(p, d) != null,
                   scroll: _scroll,
                   remedyKey: _remedyKey,
+                  sections: _sections,
                   reading: reading,
                   daily: daily,
                   natal: natal,
@@ -466,6 +519,7 @@ class _ReadingView extends StatelessWidget {
     required this.hasDay,
     required this.scroll,
     required this.remedyKey,
+    required this.sections,
     required this.reading,
     required this.daily,
     required this.natal,
@@ -481,6 +535,7 @@ class _ReadingView extends StatelessWidget {
   final ValueChanged<HourState> onState;
   final ScrollController scroll;
   final GlobalKey remedyKey;
+  final Map<String, GlobalKey> sections;
   final Reading reading;
   final DailyContext daily;
   final NatalChart natal;
@@ -525,8 +580,17 @@ class _ReadingView extends StatelessWidget {
         ? ourReadOfYesterday(v5?.theme ?? '')
         : (v5?.unders[textKey] ?? v5?.unders[key] ?? reading.summary)
             .replaceFirst(RegExp(r'^Today '), day > 0 ? 'Tomorrow ' : 'Today ');
-    final areas = v5 == null ? const <MovedArea>[] : (state == HourState.after ? v5.areasEvening : v5.areasNow);
+    // "What moved today" and the hours block turn to the evening and tomorrow at 5pm in the city,
+    // like the headline, not the minute the good hour ends (decided 6 Dec 2026): a morning good hour
+    // used to hide a Leave empty window still ahead.
+    final evening = state == HourState.after && nowMin >= 17 * 60;
+    final areas = v5 == null ? const <MovedArea>[] : (evening ? v5.areasEvening : v5.areasNow);
     final remedy = reading.remedies.isEmpty ? null : reading.remedies.first;
+    // One small thing (D101): a daylight-only item swaps for its after-dark one at sunset.
+    final until = reading.smallThing?.until;
+    final small = until != null && day == 0 && minutesOnDay(until, daily.date) <= nowMin
+        ? (reading.smallThingAfterDark ?? reading.smallThing)
+        : reading.smallThing;
     final sr = daily.sunrise == null ? 6 * 60 : LocalClock.fromIso(daily.sunrise!).hour * 60 + LocalClock.fromIso(daily.sunrise!).minute;
 
     return CustomScrollView(
@@ -578,12 +642,13 @@ class _ReadingView extends StatelessWidget {
                       ),
                     ),
                     const Spacer(),
-                    // Share today's headline as a Status card. Your own day only.
+                    // The share menu (6 Dec 2026): send a good wish, find your hour with someone, or
+                    // share today's card. Your own day only.
                     if (person == null && day == 0)
                       IconButton(
-                        tooltip: 'Share today',
+                        tooltip: 'Share',
                         visualDensity: VisualDensity.compact,
-                        onPressed: () => showShareCard(context, headline),
+                        onPressed: () => showShareMenu(context, headline: headline, block: reading.wish, date: daily.date),
                         icon: const Icon(Icons.ios_share_rounded, size: 20, color: SitaraColors.muted),
                       ),
                   ]),
@@ -612,26 +677,29 @@ class _ReadingView extends StatelessWidget {
                   ),
                 ],
                 // Someone added without a birth time: say plainly the read is rougher, and how to sharpen it.
-                if (person != null && !timeKnown) ...[
+                if (person != null && !timeKnown && !person.joined) ...[
                   const SizedBox(height: 18),
-                  _BirthTimeNudge(name: name, onAdd: onEdit),
+                  _BirthTimeNudge(name: name, onAdd: onEdit, onAsk: () => showInviteComposer(context, person: person)),
+                ],
+                // Joined from your invite: their birth time stays with them (6 Dec 2026).
+                if (person != null && person.joined && !timeKnown) ...[
+                  const SizedBox(height: 14),
+                  Text("$name's own hours use $name's birth time, so only $name sees those. You see the hour you share.",
+                      style: SitaraType.body(13.5, color: SitaraColors.muted)),
                 ],
                 if (day < 0 && person == null) ...[
                   const SizedBox(height: 22),
                   _YesterdayCheck(date: daily.date, tone: reading.tone, onToday: () => onDay(0)),
-                ],
-                if (day == 0 && person == null && p.people.isNotEmpty) ...[
-                  const SizedBox(height: 12),
-                  SharedHoursLine(profile: p),
                 ],
                 const SizedBox(height: 34),
                 if (day < 0)
                   const SizedBox.shrink()
                 else if (daily.hasWindows)
                   FadeRise(
+                    key: sections['hours'],
                     delay: const Duration(milliseconds: 900),
                     child: HoursBlockV5(
-                      state: key,
+                      state: day == 0 && state == HourState.after && nowMin < 17 * 60 ? 'after_day' : key,
                       best: reading.best,
                       avoid: reading.avoid,
                       tomorrow: v5?.tomorrow,
@@ -645,27 +713,24 @@ class _ReadingView extends StatelessWidget {
                   Text('No clear sunrise in ${cityLabel(p, daily)} today, so no hours to pick. Go by how you feel.',
                       style: SitaraType.body(15, color: SitaraColors.muted)),
                 if (v5 != null && v5.parts.isNotEmpty) ...[
-                  const SizedBox(height: 44),
+                  SizedBox(key: sections['parts'], height: 44),
                   DayPartsV5(parts: v5.parts, nowMinutes: nowMin, date: daily.date, summary: v5.partsSummary),
                 ],
-                // Ask Sitara right after the day, when a question is most likely (4 Dec 2026).
-                if (person == null && day >= 0) ...[
-                  const SizedBox(height: 32),
-                  AskSitaraTile(questions: askExamples(v5, p.people.map((f) => f.name).toList(), nowMin)),
-                ],
                 if (day >= 0 && areas.isNotEmpty) ...[
-                  const SizedBox(height: 40),
+                  SizedBox(key: sections['areas'], height: 40),
                   MovedAreasV5(areas: areas, personName: person?.name),
                 ],
                 const SizedBox(height: 30),
                 Divider(key: remedyKey, height: 1, color: SitaraColors.paperDeep),
-                if (day >= 0 && remedy != null && person == null) ...[
-                  const SizedBox(height: 22),
-                  OneRemedyV5(remedy: remedy),
+                if (day >= 0 && person == null && (small != null || remedy != null)) ...[
+                  SizedBox(key: sections['small'], height: 22),
+                  if (small != null) SmallThingV5(thing: small) else OneRemedyV5(remedy: remedy!),
                   const SizedBox(height: 12),
                 ],
                 if (day >= 0) ExpandSection(
+                  key: sections['why'],
                   title: 'Why this reading?',
+                  onOpen: () => Analytics.log('why_open', {'day': day > 0 ? 'tomorrow' : 'today'}),
                   child: WhyTaggedV5(
                     why: v5?.why ?? const [],
                     sunSign: sunSign,
@@ -675,6 +740,22 @@ class _ReadingView extends StatelessWidget {
                     timeKnown: timeKnown,
                   ),
                 ),
+                // Ask Sitara after the whole reading, so your day reads in one go (agreed 6 Dec 2026).
+                if (person == null && day >= 0) ...[
+                  SizedBox(key: sections['ask'], height: 32),
+                  AskSitaraTile(questions: askExamples(v5, p.people.map((f) => f.name).toList(), nowMin)),
+                ],
+                if (person != null && day == 0) ...[
+                  const SizedBox(height: 24),
+                  Align(
+                    alignment: Alignment.centerLeft,
+                    child: QuietButton(
+                      label: 'Send $name a good wish',
+                      color: SitaraColors.dusk,
+                      onPressed: () => showWishComposer(context, to: person, from: 'person', block: Engine.servesSelf(p) ? _ownWish(p) : null),
+                    ),
+                  ),
+                ],
                 if (person != null) _GetSitara(key: ValueKey(person.id), person: person, profile: p),
                 const SizedBox(height: 40),
                 // Someone else's day leads back to yours, or on to another person (Hitesh, 5 Dec 2026).
@@ -699,13 +780,24 @@ class _ReadingView extends StatelessWidget {
                     onTap: (id, title) => showDayForSheet(context),
                   ),
                 ] else ...[
-                // Live since v0.7.0, so it sits above Coming soon (Hitesh, 3 Dec 2026).
-                FakeDoorTile(
-                  id: 'pair_entry',
-                  title: 'See your day with someone you love',
-                  subtitle: 'Add a partner, family or a friend and see the hours you share.',
-                  onTap: (id, title) => showDayForSheet(context),
-                ),
+                // The people space (6 Dec 2026): on Today it shows your people and shared hours, the
+                // good wish card on its day, or this tile when nobody is added. Other days keep the tile.
+                if (day == 0)
+                  PeopleSpace(
+                    key: sections['people'],
+                    profile: p,
+                    reading: reading,
+                    date: daily.date,
+                    nowMin: nowMin,
+                    cityName: cityLabel(p, daily),
+                  )
+                else
+                  FakeDoorTile(
+                    id: 'pair_entry',
+                    title: 'See your day with someone you love',
+                    subtitle: 'Add a partner, family or a friend and see the hours you share.',
+                    onTap: (id, title) => showDayForSheet(context),
+                  ),
                 const SizedBox(height: 32),
                 const SectionLabel('Coming soon'),
                 const SizedBox(height: 12),
@@ -716,7 +808,7 @@ class _ReadingView extends StatelessWidget {
                   onTap: onFakeDoor,
                 ),
                 ],
-                const SizedBox(height: 56),
+                SizedBox(key: sections['end'], height: 56),
                 Center(
                   child: Opacity(
                     opacity: 0.45,
@@ -1244,53 +1336,6 @@ Future<void> showDayArcSheet(BuildContext context,
   );
 }
 
-/// "Shared hours today: Riya 6:10pm · Mom easier evening" (v0.7.0). Exact hours only for friends
-/// whose birth time Sitara knows; the rest stay broad.
-class SharedHoursLine extends StatefulWidget {
-  const SharedHoursLine({super.key, required this.profile});
-  final ProfileController profile;
-
-  @override
-  State<SharedHoursLine> createState() => _SharedHoursLineState();
-}
-
-class _SharedHoursLineState extends State<SharedHoursLine> {
-  late Future<List<String>> _items = _load();
-  int _count = 0;
-
-  Future<List<String>> _load() async {
-    final out = <String>[];
-    for (final f in widget.profile.people.take(4)) {
-      final s = await sharedDayFor(widget.profile, f);
-      if (s == null || (s.hour == null && s.part == null)) continue; // nothing shared left today
-      out.add(s.hour != null ? '${f.name} ${LocalClock.fromIso(s.hour!).format()}' : '${f.name}, ${s.part}');
-    }
-    return out;
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    if (_count != widget.profile.people.length) {
-      _count = widget.profile.people.length;
-      _items = _load();
-    }
-    return FutureBuilder<List<String>>(
-      future: _items,
-      builder: (context, snap) {
-        final items = snap.data ?? const [];
-        if (items.isEmpty) return const SizedBox.shrink();
-        return GestureDetector(
-          onTap: () => showDayForSheet(context),
-          child: Text.rich(TextSpan(children: [
-            TextSpan(text: 'Shared hours today: ', style: SitaraType.body(13.5, color: SitaraColors.muted)),
-            ...timeSpans(items.join('  \u00B7  '), SitaraType.body(13.5, color: SitaraColors.inkSoft)),
-          ])),
-        );
-      },
-    );
-  }
-}
-
 /// No reading for yesterday on the phone: the account started today (the engine writes yesterday
 /// on day one, so this is mostly the offline case). Approved by Hitesh, 4 Dec 2026.
 class _NoYesterday implements Exception {
@@ -1418,9 +1463,11 @@ class _WritingDay extends StatelessWidget {
 
 /// Someone added without a birth time: their reading is rougher, and their birth time sharpens it.
 class _BirthTimeNudge extends StatelessWidget {
-  const _BirthTimeNudge({required this.name, required this.onAdd});
+  const _BirthTimeNudge({required this.name, required this.onAdd, required this.onAsk});
   final String name;
   final VoidCallback onAdd;
+  final VoidCallback onAsk; // story 1 invite: "I added your birth date... could you add your birth time?"
+
 
   @override
   Widget build(BuildContext context) {
@@ -1433,11 +1480,20 @@ class _BirthTimeNudge extends StatelessWidget {
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Text('Without $name\'s birth time, this is a rougher read. Ask $name for it, and the hours get sharper.',
             style: SitaraType.body(14.5, color: SitaraColors.inkSoft)),
-        Align(
-          alignment: Alignment.centerLeft,
-          child: QuietButton(label: 'Add the birth time', color: SitaraColors.dusk, onPressed: onAdd),
-        ),
+        Wrap(children: [
+          QuietButton(label: 'Ask $name', color: SitaraColors.dusk, onPressed: onAsk),
+          QuietButton(label: 'Add the birth time', color: SitaraColors.dusk, onPressed: onAdd),
+        ]),
       ]),
     );
   }
+}
+
+/// Sections of a day's reading, top to bottom, for the reading-depth count (docs/analytics.md).
+const kReadSections = ['hours', 'parts', 'areas', 'small', 'why', 'ask', 'people', 'end'];
+
+/// Today's good wish block from your own reading (for sending a wish from someone else's screen).
+WishBlock? _ownWish(ProfileController p) {
+  final j = Engine.instance?.readings[Engine.instance!.cityToday()];
+  return j == null ? null : Reading.fromJson(j).wish;
 }

@@ -34,12 +34,15 @@ export async function callerId(req: Request, db: SupabaseClient): Promise<string
 export interface ProfileRow {
   user_id: string; first_name: string; birth: Record<string, unknown>; city: { name: string; lat: number; lon: number; tz: string };
   consent_at: string | null; natal: unknown | null; last_open_at?: string | null; notes_on?: boolean;
+  /** Good wish line ids the person was shown, oldest first (0009, filled by the events function). */
+  wish_seen?: string[] | null;
 }
 
-/** The 7 days of memory before `date`, oldest first. */
+/** The 14 days of memory before `date`, oldest first (rotating lines use the last 7; "one small
+ *  thing" uses all 14). */
 export async function loadMemory(db: SupabaseClient, uid: string, date: string): Promise<DayMemory[]> {
   const { data, error } = await db.from("reading_memory").select("date, good_for, lines_used")
-    .eq("user_id", uid).gte("date", addDays(date, -7)).lt("date", date).order("date");
+    .eq("user_id", uid).gte("date", addDays(date, -14)).lt("date", date).order("date");
   if (error) throw error;
   return (data ?? []) as DayMemory[];
 }
@@ -53,7 +56,7 @@ export async function loadPrev(db: SupabaseClient, uid: string, date: string) {
 /** Makes one reading from stored rows. Returns the template reading, its DayBrief and the memory row. */
 export async function prepare(db: SupabaseClient, p: ProfileRow, date: string) {
   const [memory, prev] = await Promise.all([loadMemory(db, p.user_id, date), loadPrev(db, p.user_id, date)]);
-  return makeReading(p.natal, p.city, date, p.first_name, memory, prev);
+  return makeReading(p.natal, p.city, date, p.first_name, memory, prev, { consent_at: p.consent_at, wish_seen: p.wish_seen ?? [] });
 }
 
 /** Saves a reading and its memory row only if no reading exists for that person and date yet.

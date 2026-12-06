@@ -32,6 +32,8 @@ dependencies:
   # Smart invites: sitara.today/i links open the app; the phone's zone name for the first-open claim.
   app_links: ^7.2.2
   flutter_timezone: ^5.1.1
+  flutter_local_notifications: ^23.0.4
+  timezone: ^0.11.2
 
 dev_dependencies:
   flutter_test:

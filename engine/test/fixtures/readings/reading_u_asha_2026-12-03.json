@@ -19,7 +19,8 @@
   "A plain, steady evening.",
   "Energy is lower than usual, and the first hours may not tell the whole story.",
   "Not a day for new starts at work. Wrapping up suits it.",
-  "Nothing about money needs deciding in a rush."
+  "Nothing about money needs deciding in a rush.",
+  "small:moon-1"
  ],
  "home": {
   "headline": "A slower day, and it's the sky, not you. Your good hour is 2:59pm.",
@@ -99,25 +100,6 @@
     "text": "2:59 to 3:56pm is the hour that works best with your chart today, and it stays clear of the day's slower windows."
    }
   ],
-  "remedies": [
-   {
-    "planet": "Moon",
-    "kind": "mantra",
-    "title": "Om Som Somaya Namah",
-    "text": "Say it softly 11 times, morning or night. Let your breath slow down with the words.",
-    "why": "This is the Moon's own mantra, a gentle way to steady the heart."
-   },
-   {
-    "planet": "Sun",
-    "kind": "habit",
-    "title": "Catch the morning light",
-    "text": "Step outside within an hour of sunrise and let the light reach your face for a few minutes.",
-    "why": "The Sun is vitality and confidence, and its light is the simplest way to borrow some."
-   }
-  ],
-  "remedy_callback": null,
-  "remedy_heading": "To make the heavy part lighter",
-  "remedy_intro": "Today's slower pace comes from where the Moon is, not from you. These small things help soften it.",
   "during": "You're in your good hour now, until 3:56pm.",
   "later": {
    "headline": "Your good hour was at 2:59pm. The rest of the day runs steady.",
@@ -231,7 +213,15 @@
     "tag": "Leave empty",
     "text": "1:34pm to 2:59pm is Rahu kaal in Bengaluru today, a daily stretch kept free of new starts."
    }
-  ]
+  ],
+  "small_thing": {
+   "id": "moon-1",
+   "kind": "action",
+   "text": "Sip a glass of water slowly.",
+   "why": "The Moon rules water and the body's rhythms.",
+   "planet": "Moon"
+  },
+  "small_thing_after_dark": null
  },
  "home_third": {
   "headline": "A slower day, and it's the sky, not {name}. {name}'s good hour is 2:59pm.",
@@ -311,9 +301,6 @@
     "text": "2:59 to 3:56pm is the hour that works best with {name}'s chart today, and it stays clear of the day's slower windows."
    }
   ],
-  "remedy_callback": null,
-  "remedy_heading": "To make the heavy part lighter",
-  "remedy_intro": "Today's slower pace comes from where the Moon is, not from {name}. These small things help soften it.",
   "during": "{name} is in their good hour now, until 3:56pm.",
   "later": {
    "headline": "{name}'s good hour was at 2:59pm. The rest of the day runs steady.",

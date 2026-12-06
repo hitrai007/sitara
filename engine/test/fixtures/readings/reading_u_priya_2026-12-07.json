@@ -15,7 +15,8 @@
   "An unremarkable afternoon, easy to get through.",
   "An even evening that asks little of you.",
   "A calm end to the day.",
-  "A lively day, good for a workout or a long walk."
+  "A lively day, good for a workout or a long walk.",
+  "small:mars-3"
  ],
  "home": {
   "headline": "An ordinary day, easier in the morning.",
@@ -62,25 +63,6 @@
     "text": "Without a birth time we can only narrow it down to a two-hour window. Add even a rough birth time to sharpen it."
    }
   ],
-  "remedies": [
-   {
-    "planet": "Mars",
-    "kind": "mantra",
-    "title": "Om Angarakaya Namah",
-    "text": "Say it 9 times before a demanding task, steady and unhurried.",
-    "why": "Mars' mantra channels courage without the sharp edges."
-   },
-   {
-    "planet": "Saturn",
-    "kind": "habit",
-    "title": "Clear one small corner",
-    "text": "A drawer, a desk, a shelf. Finish it completely, then stop.",
-    "why": "Saturn rewards patient, finished work, even tiny pieces of it."
-   }
-  ],
-  "remedy_callback": null,
-  "remedy_heading": "To make the most of it",
-  "remedy_intro": "The sky is on your side today. A small ritual helps you keep it that way.",
   "during": "You're in your good hour now, until 11am.",
   "later": {
    "headline": "Your good window was around 9 to 11am. The rest of the day runs steady.",
@@ -164,7 +146,15 @@
     "tag": "Leave empty",
     "text": "8:22am to 9:34am is Rahu kaal in San Jose today, a daily stretch kept free of new starts."
    }
-  ]
+  ],
+  "small_thing": {
+   "id": "mars-3",
+   "kind": "action",
+   "text": "Spend five minutes on the task you've been dodging.",
+   "why": "Mars is courage and getting started.",
+   "planet": "Mars"
+  },
+  "small_thing_after_dark": null
  },
  "home_third": {
   "headline": "An ordinary day, easier in the morning.",
@@ -211,9 +201,6 @@
     "text": "Without a birth time we can only narrow it down to a two-hour window. Add even a rough birth time to sharpen it."
    }
   ],
-  "remedy_callback": null,
-  "remedy_heading": "To make the most of it",
-  "remedy_intro": "The sky is on their side today. A small ritual helps them keep it that way.",
   "during": "{name} is in their good hour now, until 11am.",
   "later": {
    "headline": "{name}'s good window was around 9 to 11am. The rest of the day runs steady.",

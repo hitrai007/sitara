@@ -84,6 +84,26 @@ class LocalStore {
   String? get engineCache => _p?.getString('engine_cache');
   set engineCache(String? v) => v == null ? _p?.remove('engine_cache') : _p?.setString('engine_cache', v);
 
+  /// Usage events waiting to be sent (services/analytics.dart), JSON. Counts only, never names.
+  String? get eventQueue => _p?.getString('event_queue');
+  set eventQueue(String? v) => v == null ? _p?.remove('event_queue') : _p?.setString('event_queue', v);
+
+  /// The good wish card's memory (features/home/good_wish.dart), JSON: when the last card showed,
+  /// whether anyone acted on it, cards in a row with no action, who was named when (by person id),
+  /// and today's decision. On this phone only; Delete my data clears it.
+  String? get wishState => _p?.getString('wish_state');
+  set wishState(String? v) => v == null ? _p?.remove('wish_state') : _p?.setString('wish_state', v);
+
+  /// First day this install was used, for "never in your first 3 days" (set once).
+  String get firstDay {
+    final s = _p?.getString('first_day');
+    if (s != null) return s;
+    final now = DateTime.now();
+    final d = '${now.year}-${now.month.toString().padLeft(2, '0')}-${now.day.toString().padLeft(2, '0')}';
+    _p?.setString('first_day', d);
+    return d;
+  }
+
   /// Testing aid, hidden in Settings: show the hints again and treat the next launch as a return visit.
   Future<void> resetHints() async {
     await _p?.setBool('arc_hint_seen', false);

@@ -6,6 +6,7 @@ import '../../data/models.dart';
 import '../../data/repository.dart';
 import '../../services/engine.dart';
 import '../../services/local_store.dart';
+import '../../services/analytics.dart';
 import '../../state/profile.dart';
 import '../../widgets/common.dart';
 import '../../widgets/starfield.dart';
@@ -46,7 +47,26 @@ class _OnboardingFlowState extends State<OnboardingFlow> {
     }
   }
 
-  void _go(OnboardingStep next) => setState(() => _history.add(next));
+  void _go(OnboardingStep next) {
+    // Onboarding funnel (docs/analytics.md): the screens that ask something, counts only.
+    final step = switch (next) {
+      OnboardingStep.name => 'name',
+      OnboardingStep.dob => 'dob',
+      OnboardingStep.time => 'time',
+      OnboardingStep.birthPlace => 'place',
+      OnboardingStep.currentPlace => 'city',
+      _ => null,
+    };
+    if (step != null) {
+      final p = ProfileScope.read(context);
+      Analytics.log('onboard_step', {
+        'step': step,
+        if (step == 'place' || step == 'city')
+          'time': p.timeMode == BirthTimeMode.unknown ? 'unknown' : (p.timeMode == BirthTimeMode.exact ? 'exact' : 'range'),
+      });
+    }
+    setState(() => _history.add(next));
+  }
 
   void _back() {
     if (_history.length > 1) setState(() => _history.removeLast());
@@ -97,6 +117,7 @@ class _OnboardingFlowState extends State<OnboardingFlow> {
   }
 
   void _finish() {
+    Analytics.log('onboard_step', {'step': 'reveal'});
     Navigator.of(context).pushReplacement(calmRoute(const RevealScreen(), duration: SitaraMotion.slow));
   }
 
@@ -108,6 +129,7 @@ class _OnboardingFlowState extends State<OnboardingFlow> {
       OnboardingStep.intro => IntroStep(onBegin: () {
           // Tapping Begin under the consent line is the agreement (D83).
           LocalStore.instance.consentAt = DateTime.now().toUtc().toIso8601String();
+          Analytics.log('onboard_step', {'step': 'consent'});
           _go(OnboardingStep.name);
         }),
       OnboardingStep.name => NameStep(onBack: _back, onNext: () => _go(OnboardingStep.dob)),

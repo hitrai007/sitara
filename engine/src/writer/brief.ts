@@ -5,7 +5,7 @@
 import type { DayBrief } from "../rules.ts";
 import { clock } from "../reading.ts";
 
-/** The fields the writer rewrites. Everything else in the reading (times, windows, why, remedies,
+/** The fields the writer rewrites. Everything else in the reading (times, windows, why, small thing,
  *  chapters, structure) stays exactly as the engine made it. */
 export interface WriterDraft {
   headline: string;

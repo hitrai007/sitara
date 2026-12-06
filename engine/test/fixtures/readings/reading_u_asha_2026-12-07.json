@@ -19,7 +19,8 @@
   "The clearest part of your day is now, until {t}.",
   "A calm end to the day.",
   "You have energy to spare, good for a walk or a fresh routine.",
-  "Effort goes further today, good for following up on something already moving."
+  "Effort goes further today, good for following up on something already moving.",
+  "small:jupiter-9"
  ],
  "home": {
   "headline": "A strong start, with its best hour at 3:01pm.",
@@ -104,18 +105,6 @@
     "text": "3:01 to 3:58pm is the hour that works best with your chart today, and it stays clear of the day's slower windows."
    }
   ],
-  "remedies": [
-   {
-    "planet": "Jupiter",
-    "kind": "colour",
-    "title": "Wear something yellow",
-    "text": "A soft yellow, like early sun. A scarf, a shirt or a flower on the table.",
-    "why": "Yellow is Jupiter's colour, linked with growth and good judgement."
-   }
-  ],
-  "remedy_callback": null,
-  "remedy_heading": "To make the most of it",
-  "remedy_intro": "The sky is on your side today. A small ritual helps you keep it that way.",
   "during": "You're in your good hour now, until 3:58pm.",
   "later": {
    "headline": "Your good hour was at 3:01pm. The rest of the day runs steady.",
@@ -220,7 +209,15 @@
     "tag": "Leave empty",
     "text": "7:55am to 9:20am is Rahu kaal in Bengaluru today, a daily stretch kept free of new starts."
    }
-  ]
+  ],
+  "small_thing": {
+   "id": "jupiter-9",
+   "kind": "kindness",
+   "text": "Give someone ten minutes of your time, just for them.",
+   "why": "Jupiter is generosity.",
+   "planet": "Jupiter"
+  },
+  "small_thing_after_dark": null
  },
  "home_third": {
   "headline": "A strong start, with its best hour at 3:01pm.",
@@ -305,9 +302,6 @@
     "text": "3:01 to 3:58pm is the hour that works best with {name}'s chart today, and it stays clear of the day's slower windows."
    }
   ],
-  "remedy_callback": null,
-  "remedy_heading": "To make the most of it",
-  "remedy_intro": "The sky is on their side today. A small ritual helps them keep it that way.",
   "during": "{name} is in their good hour now, until 3:58pm.",
   "later": {
    "headline": "{name}'s good hour was at 3:01pm. The rest of the day runs steady.",

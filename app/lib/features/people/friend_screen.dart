@@ -1,12 +1,10 @@
 import 'package:flutter/material.dart';
-import 'package:url_launcher/url_launcher.dart';
 
 import '../../content/pairs.dart';
 import '../../core/theme.dart';
 import '../../core/time_format.dart';
 import '../../data/models.dart';
 import '../../data/repository.dart';
-import '../../services/invites.dart';
 import '../../services/engine.dart';
 import '../../services/person_days.dart';
 import '../../state/profile.dart';
@@ -15,6 +13,7 @@ import '../../widgets/starfield.dart';
 import '../home/home_screen.dart' show cityMinutesNow;
 import '../home/home_widgets.dart';
 import '../home/reading_v5.dart' show minutesOnDay;
+import 'invite_compose.dart';
 
 /// "You and Riya" (v0.7.0 friend loop). Shown right after adding someone, and from the friend list.
 /// Before they join it speaks broadly ("an easier evening for you both"); their birth time, which
@@ -29,9 +28,10 @@ class FriendScreen extends StatefulWidget {
 
 /// What the two of you share today: from the engine's `person` function, or the preview data.
 class SharedDay {
-  SharedDay({required this.part, required this.hour, required this.friendMoon, required this.friendMoonSure});
+  SharedDay({required this.part, required this.hour, this.hourEnd, required this.friendMoon, required this.friendMoonSure});
   final String? part; // "evening"
   final String? hour; // ISO start of the shared good hour (only when the friend's time is known)
+  final String? hourEnd; // ISO end of that hour
   final String friendMoon;
   final bool friendMoonSure;
 
@@ -54,6 +54,7 @@ Future<SharedDay?> sharedDayFor(ProfileController p, Person f) async {
     return SharedDay(
       part: easy?['id'] as String?,
       hour: hour != null && ahead(hour['end'] as String) ? hour['start'] as String : null,
+      hourEnd: hour?['end'] as String?,
       friendMoon: natal.moonSign ?? natal.moonSignOptions?.first ?? '',
       friendMoonSure: natal.moonSign != null && !natal.moonIsAmbiguous,
     );
@@ -81,6 +82,7 @@ Future<SharedDay?> sharedDayFor(ProfileController p, Person f) async {
     return SharedDay(
       part: part,
       hour: exact && mine.best != null && ahead(mine.best!.window.end) ? mine.best!.window.start : null,
+      hourEnd: mine.best?.window.end,
       friendMoon: natal.moonSign ?? natal.moonSignOptions?.first ?? 'Leo',
       friendMoonSure: !(natal.moonIsAmbiguous || !f.timeKnown()),
     );
@@ -187,23 +189,9 @@ class _FriendScreenState extends State<FriendScreen> {
   }
 }
 
-/// Opens WhatsApp with a message the user can edit before sending. Never sends on its own.
-Future<void> askFriend(BuildContext context, Person f, SharedDay? s) async {
-  final p = ProfileScope.read(context);
-  final code = f.inviteCode ?? InviteService.newCode();
-  if (f.inviteCode == null) p.update((_) => f.inviteCode = code);
-  // Your name and details go with the invite, so the friend sees your shared hours when they join.
-  // Sent on every tap, so an invite made while offline still reaches the server later.
-  await InviteService.create(code, p.name, inviterDetails(p));
-  final link = InviteService.shareLink(code, p.name);
-  final opener = s?.part != null
-      ? 'Apparently we both have an easier ${s!.part} today \u{1F604}'
-      : 'Sitara can find the hours we both have easy \u{1F604}';
-  final text = "$opener Get Sitara and add your birth time, it'll show the exact hour: $link";
-  final wa = Uri.parse('whatsapp://send?text=${Uri.encodeComponent(text)}');
-  final ok = await canLaunchUrl(wa) && await launchUrl(wa);
-  if (!ok) await launchUrl(Uri.parse('https://wa.me/?text=${Uri.encodeComponent(text)}'), mode: LaunchMode.externalApplication);
-}
+/// "Ask Riya": the birth-time invite (story 1, 6 Dec 2026). The sheet shows the message and the
+/// link preview card; Send opens the phone's own share options. Never sends on its own.
+Future<void> askFriend(BuildContext context, Person f, SharedDay? s) => showInviteComposer(context, person: f);
 
 /// The inviter's own details, stored with the invite (consented by sending it).
 Map<String, dynamic> inviterDetails(ProfileController p) => {

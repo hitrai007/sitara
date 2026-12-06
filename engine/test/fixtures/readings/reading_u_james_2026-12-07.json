@@ -18,7 +18,8 @@
   "You're in the best part of today, until {t}.",
   "An evening with energy left in it.",
   "You have energy to spare, good for a walk or a fresh routine.",
-  "Work moves well today. A good day for the follow-up."
+  "Work moves well today. A good day for the follow-up.",
+  "small:jupiter-7"
  ],
  "home": {
   "headline": "A slow start that should feel easier from 3:10pm.",
@@ -98,18 +99,6 @@
     "text": "3:10 to 3:50pm is the hour that works best with your chart today, and it stays clear of the day's slower windows."
    }
   ],
-  "remedies": [
-   {
-    "planet": "Jupiter",
-    "kind": "colour",
-    "title": "Wear something yellow",
-    "text": "A soft yellow, like early sun. A scarf, a shirt or a flower on the table.",
-    "why": "Yellow is Jupiter's colour, linked with growth and good judgement."
-   }
-  ],
-  "remedy_callback": null,
-  "remedy_heading": "To make the heavy part lighter",
-  "remedy_intro": "Today's slower pace comes from where the Moon is, not from you. These small things help soften it.",
   "during": "You're in your good hour now, until 3:50pm.",
   "later": {
    "headline": "Your good hour was at 3:10pm. The rest of the day keeps its pace.",
@@ -214,7 +203,15 @@
     "tag": "Leave empty",
     "text": "8:52am to 9:52am is Rahu kaal in London today, a daily stretch kept free of new starts."
    }
-  ]
+  ],
+  "small_thing": {
+   "id": "jupiter-7",
+   "kind": "kindness",
+   "text": "Thank someone who taught you something.",
+   "why": "Jupiter rules teachers, and saying thanks is its part in the tradition of giving.",
+   "planet": "Jupiter"
+  },
+  "small_thing_after_dark": null
  },
  "home_third": {
   "headline": "A slow start that should feel easier from 3:10pm.",
@@ -294,9 +291,6 @@
     "text": "3:10 to 3:50pm is the hour that works best with {name}'s chart today, and it stays clear of the day's slower windows."
    }
   ],
-  "remedy_callback": null,
-  "remedy_heading": "To make the heavy part lighter",
-  "remedy_intro": "Today's slower pace comes from where the Moon is, not from {name}. These small things help soften it.",
   "during": "{name} is in their good hour now, until 3:50pm.",
   "later": {
    "headline": "{name}'s good hour was at 3:10pm. The rest of the day keeps its pace.",

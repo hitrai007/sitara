@@ -15,7 +15,8 @@
   "An even start. Small tasks go quickly.",
   "A gentle evening, with no rush in it.",
   "The day is at its easiest now, until {t}.",
-  "Energy runs a little low today, so a gentler pace suits it."
+  "Energy runs a little low today, so a gentler pace suits it.",
+  "small:moon-2"
  ],
  "home": {
   "headline": "A steady day, with its best hour at 12:09pm.",
@@ -78,18 +79,6 @@
     "text": "12:09 to 1:06pm is the hour that works best with your chart today, and it stays clear of the day's slower windows."
    }
   ],
-  "remedies": [
-   {
-    "planet": "Moon",
-    "kind": "water",
-    "title": "Drink water slowly",
-    "text": "Keep a glass of water close and take slow sips through the day. Let each one feel like a small pause.",
-    "why": "The Moon rules water and the mind, so calm water helps calm the mood."
-   }
-  ],
-  "remedy_callback": null,
-  "remedy_heading": "To make the most of it",
-  "remedy_intro": "The sky is on your side today. A small ritual helps you keep it that way.",
   "during": "You're in your good hour now, until 1:06pm.",
   "later": {
    "headline": "Your good hour was at 12:09pm. The rest of the day runs steady.",
@@ -191,7 +180,15 @@
     "tag": "Night",
     "text": "The Moon moves into a new sign at 11:02pm."
    }
-  ]
+  ],
+  "small_thing": {
+   "id": "moon-2",
+   "kind": "action",
+   "text": "Take five slow breaths, longer out than in.",
+   "why": "The Moon stands for the mind, and a slow moment suits it.",
+   "planet": "Moon"
+  },
+  "small_thing_after_dark": null
  },
  "home_third": {
   "headline": "A steady day, with its best hour at 12:09pm.",
@@ -254,9 +251,6 @@
     "text": "12:09 to 1:06pm is the hour that works best with {name}'s chart today, and it stays clear of the day's slower windows."
    }
   ],
-  "remedy_callback": null,
-  "remedy_heading": "To make the most of it",
-  "remedy_intro": "The sky is on their side today. A small ritual helps them keep it that way.",
   "during": "{name} is in their good hour now, until 1:06pm.",
   "later": {
    "headline": "{name}'s good hour was at 12:09pm. The rest of the day runs steady.",

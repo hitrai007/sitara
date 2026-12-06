@@ -12,6 +12,7 @@ import '../settings/settings_sheet.dart';
 import 'details_form.dart';
 import 'friend_screen.dart';
 import '../../services/invites.dart';
+import '../../services/analytics.dart';
 
 /// "This day is for": tap the name on home to see your own day or someone else's.
 /// Rows: you, people you added, and "Someone else".
@@ -51,7 +52,9 @@ class _DayForSheet extends StatelessWidget {
       personaId: _distinctPersona(p, details),
       currentPlace: details.currentPlace,
     );
-    p.update((p) => p.people.add(person));
+    p.update((p) => p.addPerson(person));
+    Analytics.log('person_added', {'time': details.timeKnown ? 'exact' : 'unknown'});
+    logPeopleCount(p);
     if (!context.mounted) return;
     Navigator.of(context).pop();
     // Straight to "You and Riya" (v0.7.0).
@@ -111,6 +114,8 @@ class _DayForSheet extends StatelessWidget {
                     if (p.activePersonId == person.id) p.activePersonId = null;
                   });
                   if (code != null) InviteService.forget(code);
+                  Analytics.log('person_removed');
+                  logPeopleCount(p);
                 },
               ),
           ]),
@@ -120,7 +125,7 @@ class _DayForSheet extends StatelessWidget {
           },
         );
     return SafeArea(
-      child: Padding(
+      child: SingleChildScrollView(
         padding: const EdgeInsets.fromLTRB(24, 0, 24, 20),
         child: Column(
           mainAxisSize: MainAxisSize.min,
@@ -149,6 +154,38 @@ class _DayForSheet extends StatelessWidget {
                 Navigator.of(context).pop();
                 Navigator.of(host).push(calmRoute(FriendScreen(personId: person.id), duration: SitaraMotion.calm));
               }, person),
+            // Who shows in the people space after your reading (6 Dec 2026). Up to two switches on;
+            // the helper line appears only once there are three or more people to choose from.
+            if (p.people.isNotEmpty) ...[
+              const Divider(height: 24, color: SitaraColors.paperDeep),
+              Padding(
+                padding: const EdgeInsets.only(left: 4, bottom: 2),
+                child: Text('Shown on your Today screen', style: SitaraType.body(15, color: SitaraColors.ink, weight: FontWeight.w600)),
+              ),
+              if (p.people.length >= 3)
+                Padding(
+                  padding: const EdgeInsets.only(left: 4, bottom: 4),
+                  child: Text('Pick up to two people. Their shared hours appear under your reading.',
+                      style: SitaraType.body(13, color: SitaraColors.muted)),
+                ),
+              for (final person in p.people)
+                SwitchListTile.adaptive(
+                  contentPadding: const EdgeInsets.symmetric(horizontal: 4),
+                  dense: true,
+                  activeTrackColor: SitaraColors.dusk,
+                  title: Text(person.name, style: SitaraType.body(16, color: SitaraColors.ink)),
+                  value: person.showOnToday,
+                  // A third switch stays off until one of the two is turned off.
+                  onChanged: !person.showOnToday && p.onToday.length >= 2
+                      ? null
+                      : (on) {
+                          HapticFeedback.selectionClick();
+                          p.update((_) => person.showOnToday = on);
+                          Analytics.log('person_today', {'on': on});
+                          logPeopleCount(p);
+                        },
+                ),
+            ],
             const Divider(height: 24, color: SitaraColors.paperDeep),
             ListTile(
               contentPadding: const EdgeInsets.symmetric(horizontal: 4),
@@ -163,6 +200,13 @@ class _DayForSheet extends StatelessWidget {
     );
   }
 }
+
+/// Counts only, never who: how many people are added, how many with a birth time, how many on Today.
+void logPeopleCount(ProfileController p) => Analytics.log('people_count', {
+      'count': p.people.length.clamp(0, 50),
+      'with_time': p.people.where((f) => f.timeKnown() || f.joined).length.clamp(0, 50),
+      'on_today': p.onToday.length,
+    });
 
 /// Edit the details a reading is built on, for you (`person` null) or someone you added.
 Future<void> editDetailsFor(BuildContext context, Person? person) async {

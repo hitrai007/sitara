@@ -77,6 +77,29 @@ my day be?" Then, if it helps, you say what to make of it.
 - Day parts: a short feel word ("Patchy, then clear") and one line each. Night only when real.
 - No sentence twice on one screen; every section agrees with the headline.
 
+## Copy anyone can read (Hitesh, 6 Dec 2026)
+
+These apply to every line in the app, and are tested for the good wish bank (`engine/test/wish.test.ts`).
+
+- **Dumb proof.** Every sentence makes sense on its own, on one read. No "it", "one", "this", "that" or
+  "yours" that points back to another sentence: name the thing again ("Jupiter's hour", "your day",
+  "a good wish"). Test: would a 12-year-old, or someone whose first language isn't English, understand
+  it on one read?
+- **Times on their own row.** On cards, a time is never inside a sentence. It sits on its own row as a
+  range ("Jupiter's hour  4:08 to 5:03pm").
+- **No figurative images.** Wishes don't travel, drift or get held; an hour isn't soft or warm. Story
+  lines state the tradition plainly ("In Vedic tradition, Jupiter's hour is the hour of blessings and
+  generosity."). Softness comes from the design: the serif, the colour and the space. No idioms such as
+  "a little uphill".
+- **Never say why a person is named.** A card about someone else never reports on their day ("Riya's day
+  looks slower"); that person never agreed to it. Say only what the reader could do ("Riya might like a
+  kind word today.").
+- **Fit the clock.** Nothing says "this evening" at 10am; time-tagged lines show only at their time.
+- **Never suggest anything that could lead to harm** (6 Dec 2026): no unfamiliar places, strangers,
+  physical strain, food or health claims.
+- **Only true promises.** "Hitesh won't see your birth time" is said because the birth time really never
+  reaches Hitesh; do not widen it to "birth details" unless that becomes true.
+
 ## Never
 
 1. Give an order in the headline, or invent a task to fill the line under it.

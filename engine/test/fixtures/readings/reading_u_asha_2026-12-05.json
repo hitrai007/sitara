@@ -16,7 +16,8 @@
   "An unremarkable afternoon, easy to get through.",
   "A quiet evening, with nothing pressing.",
   "You're in the best part of today, until {t}.",
-  "An even evening."
+  "An even evening.",
+  "small:moon-9"
  ],
  "home": {
   "headline": "A steady day, with its best hour at 8:22am.",
@@ -72,25 +73,6 @@
     "text": "8:22 to 9:19am is the hour that works best with your chart today, and it stays clear of the day's slower windows."
    }
   ],
-  "remedies": [
-   {
-    "planet": "Moon",
-    "kind": "colour",
-    "title": "Wear something white or silver",
-    "text": "A white shirt, a silver ring, even a pale scarf. Something soft and light, like moonlight.",
-    "why": "White is the Moon's colour, a quiet reminder to stay cool and kind."
-   },
-   {
-    "planet": "Mars",
-    "kind": "mantra",
-    "title": "Om Angarakaya Namah",
-    "text": "Say it 9 times before a demanding task, steady and unhurried.",
-    "why": "Mars' mantra channels courage without the sharp edges."
-   }
-  ],
-  "remedy_callback": null,
-  "remedy_heading": "To make the most of it",
-  "remedy_intro": "The sky is on your side today. A small ritual helps you keep it that way.",
   "during": "You're in your good hour now, until 9:19am.",
   "later": {
    "headline": "Your good hour was at 8:22am. The rest of the day runs steady.",
@@ -163,7 +145,15 @@
     "tag": "Leave empty",
     "text": "9:19am to 10:44am is Rahu kaal in Bengaluru today, a daily stretch kept free of new starts."
    }
-  ]
+  ],
+  "small_thing": {
+   "id": "moon-9",
+   "kind": "kindness",
+   "text": "Offer to do one small chore for someone at home.",
+   "why": "The Moon stands for care and home, and looking after someone is its part in the tradition of giving.",
+   "planet": "Moon"
+  },
+  "small_thing_after_dark": null
  },
  "home_third": {
   "headline": "A steady day, with its best hour at 8:22am.",
@@ -219,9 +209,6 @@
     "text": "8:22 to 9:19am is the hour that works best with {name}'s chart today, and it stays clear of the day's slower windows."
    }
   ],
-  "remedy_callback": null,
-  "remedy_heading": "To make the most of it",
-  "remedy_intro": "The sky is on their side today. A small ritual helps them keep it that way.",
   "during": "{name} is in their good hour now, until 9:19am.",
   "later": {
    "headline": "{name}'s good hour was at 8:22am. The rest of the day runs steady.",

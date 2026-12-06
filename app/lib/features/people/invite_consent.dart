@@ -33,13 +33,15 @@ Future<void> showInviteConsent(BuildContext context, String code, String from) a
       child: Padding(
         padding: const EdgeInsets.fromLTRB(28, 0, 28, 24),
         child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Text('$from added you', style: SitaraType.label(11, color: SitaraColors.dusk)),
+          Text('FROM ${from.toUpperCase()}', style: SitaraType.label(11, color: SitaraColors.dusk)),
           const SizedBox(height: 10),
-          Text('Share your good hours with $from?', style: SitaraType.display(26)),
+          Text('Share your hours with $from?', style: SitaraType.display(26)),
           const SizedBox(height: 10),
+          // Since 6 Dec 2026 the birth time is never sent to the inviter: only your birth date and
+          // place (so $from can see your day) and the hour you share, worked out on the server.
           Text(
-            '$from will see the hours you share each day. Your birth details go to $from only, '
-            'and you can remove them anytime.',
+            '$from will see the hour you share each day. $from won\'t see your birth time. '
+            'You can remove the link anytime.',
             style: SitaraType.body(15),
           ),
           const SizedBox(height: 24),
@@ -52,7 +54,7 @@ Future<void> showInviteConsent(BuildContext context, String code, String from) a
   );
   if (yes != true || !context.mounted) return;
   final p = ProfileScope.read(context);
-  final ok = await InviteService.accept(code, p.name, inviterDetails(p));
+  final ok = await InviteService.accept(code, p.name, joinerDetails(p));
   final inv = await InviteService.get(code);
   if (!context.mounted) return;
   if (!ok || inv == null) {
@@ -68,7 +70,7 @@ Future<void> showInviteConsent(BuildContext context, String code, String from) a
   // Two-way: the inviter appears in this person's list as joined.
   final f = Person(
     id: 'p${DateTime.now().microsecondsSinceEpoch}',
-    name: inv?.name ?? from,
+    name: inv.name,
     dob: DateTime(1995, 1, 15),
     timeMode: BirthTimeMode.unknown,
     personaId: MockRepository.personasWithTime.last,
@@ -76,7 +78,8 @@ Future<void> showInviteConsent(BuildContext context, String code, String from) a
     inviteCode: code,
   );
   applyDetails(f, inv.name, inv.details);
-  p.update((p) => p.people.add(f));
+  p.update((p) => p.addPerson(f));
+  p.prefilledBy = null;
   ScaffoldMessenger.of(context).showSnackBar(SnackBar(
     behavior: SnackBarBehavior.floating,
     backgroundColor: SitaraColors.ink,
@@ -84,3 +87,12 @@ Future<void> showInviteConsent(BuildContext context, String code, String from) a
         style: SitaraType.body(14, color: SitaraColors.paper)),
   ));
 }
+
+/// What a person who joins from an invite shares with the inviter (6 Dec 2026): birth date, birth
+/// place and city, never the birth time ("Hitesh won't see your birth time"). The exact hour you
+/// share is worked out on the server from your own saved chart (`person` with `link`).
+Map<String, dynamic> joinerDetails(ProfileController p) => {
+      ...inviterDetails(p),
+      'timeMode': BirthTimeMode.unknown.name,
+      'time': null,
+    };
