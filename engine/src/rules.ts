@@ -97,6 +97,8 @@ export interface DayBrief {
   friendly: boolean;
   /** What the hour is good for (reads after "a good hour for"), or null when the lord is not friendly. */
   suits: string | null;
+  /** The day before's headline as stored (set by buildReadings), so the writer never repeats it. */
+  prev_headline?: string | null;
   part_of_day: "morning" | "afternoon" | "evening";
   rahu: Win | null; avoid: Win | null;
   night_event: string | null; next_sunrise: string;
@@ -279,9 +281,10 @@ export function scoreDay(natal: any, daily: any, prev: PrevDay | null = null): D
   const part = (id: PartBrief["id"], s: string, e: string): PartBrief => {
     const S = T(s), E = T(e);
     const v = (vAt(S) + vAt(E - (E - S) / 2) + vAt(E - (E - S) / 10)) / 3;
-    // The stuck stretch belongs to the part holding most of it (11:49am to 12:50pm is afternoon).
-    const bS = hourStart ? T(hourStart) : null, rM = rk ? (T(rk.start) + T(rk.end)) / 2 : null;
-    const has_best = !!best && bS !== null && S <= bS && bS < E, has_rk = rM !== null && S <= rM && rM < E;
+    // The stuck stretch shows in every part it touches (6 Dec 2026: 4:33 to 5:56pm used to show only
+    // under Evening, leaving an "Even" afternoon with no warning about its last half hour).
+    const bS = hourStart ? T(hourStart) : null;
+    const has_best = !!best && bS !== null && S <= bS && bS < E, has_rk = !!rk && T(rk.start) < E && T(rk.end) > S;
     // The label describes what is inside the part (Hitesh, 4 Dec 2026): the part holding the good
     // hour is at least "Easy", and a part holding only the stuck stretch is never above "Even".
     // Slower parts that hold the good hour keep their band and read "Clearer" (reading.ts).

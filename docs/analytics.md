@@ -77,7 +77,7 @@ Sent by the app (whitelist in `engine/src/server/events.ts`; anything else is dr
 | `person_view` | day | someone's day opened | do added people get looked at? |
 | `person_today` | on | "Shown on your Today screen" switch changed | is the people space wanted? |
 | `share_menu` | none | share icon opened | |
-| `share_card` | none | today's card shared | |
+| `share_card` | none | today's card handed to the share sheet (since v0.9.6; before, logged when the card opened) | |
 | `invite_sent` | story (birth_time/new), with_hour | an invite handed to the share sheet | which invite story is used |
 | `wish_shown` | mode (person/open), ids | the good wish card first appears that day | weekly reach; feeds no-repeat |
 | `wish_remind` | none | "Remind me" tapped | |
@@ -87,6 +87,7 @@ Sent by the app (whitelist in `engine/src/server/events.ts`; anything else is dr
 | `fake_door` | door, answer (option id), notify | a coming-soon question answered | demand for each future feature |
 | `ask_sent` | none | an Ask Sitara question sent | demand (the typed question is never sent) |
 | `note_prompt` | result | daily note ask answered | opt-in funnel |
+| `app_error` | where, code, platform, version, os_major, wait_s | a fault on the phone (v0.9.6, error plan). **Stored in `ops_events` without the account id**, not in `engine_events`; kept 90 days | what breaks, how often, on which build (`analytics.errors`) |
 
 "Sent to the share sheet" is the most we can know: the phone does not tell an app whether the person then
 actually pressed send in WhatsApp or Messages.
@@ -107,11 +108,17 @@ Open Supabase, SQL Editor, and run for example `select * from analytics.growth;`
 | `analytics.wishes` | per week: cards shown, reminders, "Not today", writer opened, sent, sent in the hour, own words |
 | `analytics.fake_doors` | per coming-soon door and answer: taps, people, how many want to hear when it is ready |
 | `analytics.writer` | per week: share of readings where the AI writer's version passed (else the template) |
+| `analytics.errors` | per day: failures by source (app or server), place, code, version and platform (0010, v0.9.6) |
 
 Days are UTC dates. The views are closed to the app (only the service role and the SQL Editor can read
 them). A weekly report is a matter of running `growth`, `retention` and `fake_doors`.
 
 ## 7. Privacy and store labels
+
+- **Error reports (v0.9.6)**, separate from usage: not linked to the account. Privacy line for Hitesh to
+  approve: "If something goes wrong, the app sends a short error report (what failed and the app version,
+  never your details), kept for 90 days." Play Data safety: "App info and performance > Diagnostics",
+  collected, not shared, not linked. App Store: already declared as "Other Diagnostic Data, not linked".
 
 - **Privacy policy** needs a line (draft, for Hitesh to approve, website thread puts it live with the build):
   "When you use the app we record simple usage events, such as which sections you open, how many people

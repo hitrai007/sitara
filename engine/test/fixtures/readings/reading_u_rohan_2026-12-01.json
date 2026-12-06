@@ -8,6 +8,7 @@
  "tone": "strong",
  "start_flag": "begin",
  "headline_area": "money",
+ "topic_area": "money",
  "hard": false,
  "notification": "A strong morning. 8:26am is a good hour for asking for what you need.",
  "lines_used": [
@@ -18,7 +19,7 @@
   "Right now is the clearest it gets today, until {t}.",
   "A lively end to the day.",
   "Energy is good today, and it suits something active.",
-  "Work moves well today. A good day for the follow-up.",
+  "Work moves well today. A good day for following up.",
   "small:jupiter-4"
  ],
  "home": {
@@ -27,7 +28,7 @@
   "chapters": [
    {
     "label": "Until 8:26am",
-    "text": "Steady work. The bigger thing fits your hour better."
+    "text": "Steady work. Anything big fits your hour better."
    },
    {
     "label": "8:26 to 9:06am",
@@ -95,6 +96,7 @@
    "summary": "Tomorrow's good hour opens at 7:46am."
   },
   "theme": "Today leans towards money and the practical side of life. Small sums matter.",
+  "theme_past": "We read it as a day that leaned towards money and the practical side of life.",
   "headlines": {
    "before": "A strong morning, with its best hour at 8:26am.",
    "during": "Right now is the clearest it gets today, until 9:06am.",
@@ -122,7 +124,7 @@
     "end": "2026-12-01T12:00:00+00:00",
     "feel": "Clear and bright",
     "band": "strong",
-    "line": "The clearest part of the day from 8:26am. A good start, and a good time for the harder thing."
+    "line": "The clearest part of the day from 8:26am. If something hard is waiting, the morning is a good time for it."
    },
    {
     "id": "afternoon",
@@ -165,7 +167,7 @@
     "area": "work",
     "name": "Work",
     "word": "moving",
-    "text": "Work moves well today. A good day for the follow-up.",
+    "text": "Work moves well today. A good day for following up.",
     "lean": true
    }
   ],
@@ -214,7 +216,7 @@
   "chapters": [
    {
     "label": "Until 8:26am",
-    "text": "Steady work. The bigger thing fits {name}'s hour better."
+    "text": "Steady work. Anything big fits {name}'s hour better."
    },
    {
     "label": "8:26 to 9:06am",
@@ -282,6 +284,7 @@
    "summary": "Tomorrow's good hour opens at 7:46am."
   },
   "theme": "Today leans towards money and the practical side of life. Small sums matter.",
+  "theme_past": "We read it as a day that leaned towards money and the practical side of life.",
   "headlines": {
    "before": "A strong morning, with its best hour at 8:26am.",
    "during": "Right now is the clearest it gets today, until 9:06am.",
@@ -309,7 +312,7 @@
     "end": "2026-12-01T12:00:00+00:00",
     "feel": "Clear and bright",
     "band": "strong",
-    "line": "The clearest part of the day from 8:26am. A good start, and a good time for the harder thing."
+    "line": "The clearest part of the day from 8:26am. If something hard is waiting, the morning is a good time for it."
    },
    {
     "id": "afternoon",
@@ -352,7 +355,7 @@
     "area": "work",
     "name": "Work",
     "word": "moving",
-    "text": "Work moves well today. A good day for the follow-up.",
+    "text": "Work moves well today. A good day for following up.",
     "lean": true
    }
   ],

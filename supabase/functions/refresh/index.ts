@@ -12,11 +12,12 @@
 //     tab and check-in work from the first open.
 // Body (JSON, every field optional): { day: "today"|"tomorrow", source: "open"|"note_tap"|"tab"|"edit",
 //   wait_ms: number, stream: boolean }. Contract: docs/server-api.md.
+// Failures are recorded in ops_events (0010_errors.sql), without the account id.
 // Deploy with JWT verification on (the default).
 
 declare const EdgeRuntime: { waitUntil(p: Promise<unknown>): void } | undefined;
 
-import { admin, anthropic, callerId, clearFrom, json, type ProfileRow, writeLive } from "../_shared/common.ts";
+import { admin, anthropic, callerId, clearFrom, json, opsEvent, type ProfileRow, WRITE_LIMIT_MS, writeLive } from "../_shared/common.ts";
 import { addDays, factsOf, localNow, makeNatal } from "../_shared/engine/server/day.ts";
 import { apiProblem } from "../_shared/engine/server/alerts.ts";
 import { sendAlerts } from "../_shared/alert.ts";
@@ -75,7 +76,8 @@ Deno.serve(async (req) => {
   const client = anthropic();
 
   const work = async (send: (line: unknown) => void) => {
-    const res = await writeLive(db, client, profile, date, (template) => send({ type: "facts", date, facts: factsOf(template) }));
+    // 10 seconds after the facts, the template is sent and kept (error plan, 6 Dec 2026).
+    const res = await writeLive(db, client, profile, date, (template) => send({ type: "facts", date, facts: factsOf(template) }), WRITE_LIMIT_MS);
     if (res.meta) {
       const api = apiProblem(res.meta.problems);
       if (api) await sendAlerts(db, [api]);
@@ -95,7 +97,7 @@ Deno.serve(async (req) => {
     const body = new ReadableStream({
       async start(ctrl) {
         const send = (line: unknown) => ctrl.enqueue(enc.encode(JSON.stringify(line) + "\n"));
-        try { await work(send); } catch (e) { send({ type: "error", error: String(e) }); }
+        try { await work(send); } catch (e) { await opsEvent(db, "refresh", "server_error", { detail: String(e) }); send({ type: "error", error: String(e) }); }
         ctrl.close();
       },
     });
@@ -108,6 +110,7 @@ Deno.serve(async (req) => {
     // deno-lint-ignore no-explicit-any
     await work((line: any) => { if (line.type === "facts") facts = line.facts; else out = line; });
   } catch (e) {
+    await opsEvent(db, "refresh", "server_error", { detail: String(e) });
     return json({ error: String(e) }, 500);
   }
   return json({ ok: true, date, status: out.status, facts: facts ?? factsOf(out.reading), reading: out.reading, written: [date] });

@@ -8,7 +8,11 @@ import '../../services/local_store.dart';
 import 'delete_data.dart';
 import 'note_time_sheet.dart';
 import '../../services/push.dart';
+import '../../widgets/common.dart';
 import 'package:app_settings/app_settings.dart';
+import 'package:url_launcher/url_launcher.dart';
+
+import '../../services/analytics.dart' show kAppVersion;
 
 /// A small settings sheet from the top bar: daily note, licences, delete my data.
 Future<void> showSettingsSheet(BuildContext context) {
@@ -18,7 +22,7 @@ Future<void> showSettingsSheet(BuildContext context) {
     showDragHandle: true,
     shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(28))),
     isScrollControlled: true, // tall enough for every row; scrolls on small phones
-    builder: (_) => const _SettingsSheet(),
+    builder: (_) => const SheetClose(child: _SettingsSheet()),
   );
 }
 
@@ -69,14 +73,6 @@ class _SettingsSheet extends StatelessWidget {
             // Coming soon moved back to the reading in v0.7.0, so it is not repeated here.
             // The Sound switch was removed in v0.9.4: the app plays no sounds and none are planned soon
             // (Hitesh, 5 Dec 2026). The daily note's bowl tone is the phone's notification sound.
-            // Credits for open data and packages; GeoNames asks for attribution (CC BY 4.0).
-            ListTile(
-              contentPadding: const EdgeInsets.symmetric(horizontal: 4),
-              leading: const Icon(Icons.info_outline_rounded, color: SitaraColors.inkSoft),
-              title: Text('Licences', style: SitaraType.body(16, color: SitaraColors.ink, weight: FontWeight.w500)),
-              subtitle: Text(citiesCredit, style: SitaraType.body(13, color: SitaraColors.muted)),
-              onTap: () => showLicensePage(context: context, applicationName: 'Sitara'),
-            ),
             // Last, under its own label, so nobody taps it by accident (D83, 4 Dec 2026).
             Padding(
               padding: const EdgeInsets.fromLTRB(4, 18, 4, 2),
@@ -93,6 +89,17 @@ class _SettingsSheet extends StatelessWidget {
                 Navigator.of(context).pop();
                 showDeleteDataSheet(root);
               },
+            ),
+            // One quiet row at the very bottom (6 Dec 2026, Hitesh: the Licences row was too
+            // prominent). Inside: version, privacy policy, terms, contact and the licences, where
+            // GeoNames gets its CC BY 4.0 credit. Social links stay on the website only.
+            const Divider(height: 28, color: SitaraColors.paperDeep),
+            ListTile(
+              contentPadding: const EdgeInsets.symmetric(horizontal: 4),
+              title: Text('About Sitara', style: SitaraType.body(15, color: SitaraColors.inkSoft)),
+              subtitle: Text('Version $kAppVersion', style: SitaraType.body(13, color: SitaraColors.muted)),
+              trailing: const Icon(Icons.chevron_right_rounded, color: SitaraColors.muted),
+              onTap: () => showAboutSitara(context),
             ),
           ],
         ),
@@ -187,4 +194,42 @@ class _DailyNoteRowState extends State<_DailyNoteRow> {
       },
     );
   }
+}
+
+/// About Sitara (6 Dec 2026): the things people expect to find in an app's settings, kept out of the
+/// main list. Links open on sitara.today; contact opens the phone's mail app.
+Future<void> showAboutSitara(BuildContext context) {
+  Widget link(String label, String sub, VoidCallback onTap) => ListTile(
+        contentPadding: const EdgeInsets.symmetric(horizontal: 4),
+        title: Text(label, style: SitaraType.body(16, color: SitaraColors.ink, weight: FontWeight.w500)),
+        subtitle: Text(sub, style: SitaraType.body(13, color: SitaraColors.muted)),
+        onTap: onTap,
+      );
+  Future<void> open(String url) => launchUrl(Uri.parse(url), mode: LaunchMode.inAppBrowserView);
+  return showModalBottomSheet<void>(
+    context: context,
+    backgroundColor: SitaraColors.paper,
+    showDragHandle: true,
+    shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(28))),
+    builder: (ctx) => SafeArea(
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(24, 0, 24, 20),
+        child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Padding(
+            padding: const EdgeInsets.only(left: 4, bottom: 4),
+            child: Text('About Sitara', style: SitaraType.display(24)),
+          ),
+          Padding(
+            padding: const EdgeInsets.only(left: 4, bottom: 8),
+            child: Text('Version $kAppVersion', style: SitaraType.body(14, color: SitaraColors.muted)),
+          ),
+          link('Privacy policy', 'sitara.today/privacy', () => open('https://sitara.today/privacy')),
+          link('Terms', 'sitara.today/terms', () => open('https://sitara.today/terms')),
+          link('Contact us', 'hello@sitara.today', () => launchUrl(Uri.parse('mailto:hello@sitara.today'))),
+          link('Licences', citiesCredit,
+              () => showLicensePage(context: ctx, applicationName: 'Sitara', applicationVersion: kAppVersion, applicationLegalese: citiesCredit)),
+        ]),
+      ),
+    ),
+  );
 }

@@ -8,17 +8,18 @@
  "tone": "split",
  "start_flag": "maintain",
  "headline_area": "mind",
+ "topic_area": "love",
  "hard": true,
  "notification": "A slow start. It should feel easier from 3:10pm.",
  "lines_used": [
   "and it's the sky, not you",
   "Energy is good today, and it suits something active.",
   "Effort goes further today, good for following up on something already moving.",
-  "An even start. Small tasks go quickly.",
+  "Small tasks go quickly this morning.",
   "You're in the best part of today, until {t}.",
   "An evening with energy left in it.",
   "You have energy to spare, good for a walk or a fresh routine.",
-  "Work moves well today. A good day for the follow-up.",
+  "Work moves well today. A good day for following up.",
   "small:jupiter-7"
  ],
  "home": {
@@ -104,7 +105,8 @@
    "headline": "Your good hour was at 3:10pm. The rest of the day keeps its pace.",
    "summary": "Tomorrow brings a new hour."
   },
-  "theme": "Today leans towards the people around you. Conversations go further than tasks.",
+  "theme": "Today is still a people day. This time, small gestures say more than big plans.",
+  "theme_past": "We read it as another people day.",
   "headlines": {
    "before": "A slow start that should feel easier from 3:10pm.",
    "during": "You're in the best part of today, until 3:50pm.",
@@ -112,10 +114,10 @@
    "after_day": "A strong afternoon, with momentum on your side."
   },
   "unders": {
-   "before": "Today leans towards the people around you. Conversations go further than tasks.",
-   "during": "Today leans towards the people around you. Conversations go further than tasks.",
-   "after": "The day still leans towards the people around you, and tonight is the best of it.",
-   "after_day": "Today leans towards the people around you. Conversations go further than tasks."
+   "before": "Today is still a people day. This time, small gestures say more than big plans.",
+   "during": "Today is still a people day. This time, small gestures say more than big plans.",
+   "after": "The day is still a people day, and tonight is the best of it.",
+   "after_day": "Today is still a people day. This time, small gestures say more than big plans."
   },
   "tomorrow": null,
   "parts": [
@@ -127,7 +129,7 @@
     "end": "2026-12-07T12:00:00+00:00",
     "feel": "A slow patch",
     "band": "steady",
-    "line": "A stuck stretch from 8:52am to 9:52am. Otherwise, an even start. Small tasks go quickly."
+    "line": "A stuck stretch from 8:52am to 9:52am. Otherwise, small tasks go quickly this morning."
    },
    {
     "id": "afternoon",
@@ -163,7 +165,7 @@
     "area": "work",
     "name": "Work",
     "word": "moving",
-    "text": "Work moves well today. A good day for the follow-up.",
+    "text": "Work moves well today. A good day for following up.",
     "lean": true
    },
    {
@@ -296,7 +298,8 @@
    "headline": "{name}'s good hour was at 3:10pm. The rest of the day keeps its pace.",
    "summary": "Tomorrow brings a new hour."
   },
-  "theme": "Today leans towards the people around them. Conversations go further than tasks.",
+  "theme": "Today is still a people day. This time, small gestures say more than big plans.",
+  "theme_past": "We read it as another people day.",
   "headlines": {
    "before": "A slow start that should feel easier from 3:10pm.",
    "during": "{name} is in the best part of today, until 3:50pm.",
@@ -304,10 +307,10 @@
    "after_day": "A strong afternoon, with momentum on their side."
   },
   "unders": {
-   "before": "Today leans towards the people around them. Conversations go further than tasks.",
-   "during": "Today leans towards the people around them. Conversations go further than tasks.",
-   "after": "The day still leans towards the people around them, and tonight is the best of it.",
-   "after_day": "Today leans towards the people around them. Conversations go further than tasks."
+   "before": "Today is still a people day. This time, small gestures say more than big plans.",
+   "during": "Today is still a people day. This time, small gestures say more than big plans.",
+   "after": "The day is still a people day, and tonight is the best of it.",
+   "after_day": "Today is still a people day. This time, small gestures say more than big plans."
   },
   "tomorrow": null,
   "parts": [
@@ -319,7 +322,7 @@
     "end": "2026-12-07T12:00:00+00:00",
     "feel": "A slow patch",
     "band": "steady",
-    "line": "A stuck stretch from 8:52am to 9:52am. Otherwise, an even start. Small tasks go quickly."
+    "line": "A stuck stretch from 8:52am to 9:52am. Otherwise, small tasks go quickly this morning."
    },
    {
     "id": "afternoon",
@@ -355,7 +358,7 @@
     "area": "work",
     "name": "Work",
     "word": "moving",
-    "text": "Work moves well today. A good day for the follow-up.",
+    "text": "Work moves well today. A good day for following up.",
     "lean": true
    },
    {

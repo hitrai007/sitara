@@ -15,6 +15,10 @@ class PersonDays {
   PersonDays._(this.json);
   final Json json;
 
+  /// For tests: the days from a stored server answer.
+  @visibleForTesting
+  static PersonDays fromJson(Json j) => PersonDays._(j);
+
   static final _cache = <String, PersonDays>{};
   static final _inflight = <String, Future<PersonDays?>>{};
 
@@ -89,10 +93,11 @@ class PersonDays {
   static Json body(Person f, Place? fallbackCity) => {
         'birth': Engine.birthFrom(
           dob: f.dob,
-          timeMode: f.timeMode,
-          birthTime: f.birthTime,
+          // With no birthplace, the time can't be placed either, so it counts as unknown.
+          timeMode: f.birthPlace == null ? BirthTimeMode.unknown : f.timeMode,
+          birthTime: f.birthPlace == null ? null : f.birthTime,
           range: null,
-          place: f.birthPlace!,
+          place: birthPlaceFor(f, fallbackCity)!,
         ),
         if ((f.currentPlace ?? fallbackCity) != null) 'city': (f.currentPlace ?? fallbackCity)!.toJson(),
         // Joined from your invite (6 Dec 2026): their birth time stays with them, so the server works
@@ -100,9 +105,18 @@ class PersonDays {
         if (f.joined && f.inviteCode != null) 'link': f.inviteCode,
       };
 
-  /// Fetches (or returns the cached) days for this person. Null when offline or not configured.
+  /// The place their chart is worked out for. The birthplace is optional when you add someone
+  /// (6 Dec 2026 fix: a blank one used to stop their day loading at all). Without it we use where
+  /// they live now, else your city. With no birth time (always the case here) the place only sets
+  /// the time zone the birth date is read in. Someone born in another country than they live in
+  /// now can come out a few hours off, which can tip the Moon into the next sign or star on days
+  /// near a change: an approximation, so the screen should say which place it used.
+  static Place? birthPlaceFor(Person f, Place? fallbackCity) => f.birthPlace ?? f.currentPlace ?? fallbackCity;
+
+  /// Fetches (or returns the cached) days for this person. Null when offline, not configured, or
+  /// there is no place at all to work from.
   static Future<PersonDays?> of(Person f, {Place? fallbackCity}) {
-    if (!Engine.on || f.birthPlace == null) return Future.value(null);
+    if (!Engine.on || birthPlaceFor(f, fallbackCity) == null) return Future.value(null);
     final b = body(f, fallbackCity);
     // Keyed by the details and the phone's date, so an edit or a new day asks again.
     final now = DateTime.now();

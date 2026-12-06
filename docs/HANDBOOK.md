@@ -911,6 +911,17 @@ by the city's clock (`cityMinutesNow`, `hourStateFor`). Top to bottom:
    A past hour never leads. Times in dusk violet.
 6. **The line under it:** what the day is about (the engine's theme, e.g. "Today leans towards the
    people around you. Conversations go further than tasks."); in the evening "The day still leans...".
+   **Theme carry-over (v0.9.6, Hitesh's v0.9.5 review):** the Moon stays about 2.25 days in a sign, so
+   the same area (people, work, money...) often leads two or three days running, and the old line
+   read word for word the same on Yesterday, Today and Tomorrow, which felt broken. Now, when the area
+   repeats, the line says so and adds what is different: "Today is still a people day, but quieter
+   than yesterday." (or "and easier than yesterday", from the day's tone) plus a new angle from
+   `THEME_ANGLES` (4 per area, e.g. family rather than friends). The Yesterday tab shows
+   `home.theme_past` ("We read it as another people day."). The headline also never repeats
+   yesterday's shape (`headlineShape`, times ignored): templates pick an alternative, and the AI
+   writer gets `yesterday_headline` with rule 14 and a validator check. Readings never change once
+   seen; only the day words follow the tab (`dayWords`: "Today is still" reads "Tomorrow is still"
+   on the Tomorrow tab, "than yesterday" reads "than today").
 7. **Hours** (`HoursBlockV5`): before, "Good hour" plus "Leave empty" if still ahead; during, the hour
    with a thin progress bar and "N min left"; after the hour but before 5pm in the city (state
    `after_day`, 6 Dec 2026), "Good hour, earlier" (not accented) plus "Leave empty" if still ahead;
@@ -937,6 +948,15 @@ by the city's clock (`cityMinutesNow`, `hourStateFor`). Top to bottom:
    after." (D87). In the app (v0.9.1), when the engine sends `parts_summary` (the three parts share
    one label, such as "Even all day"), it shows once under the section label and the per-part labels
    are hidden. The "Leave empty" text now comes from the server; the preview mocks use the same line. See 10.4.
+   **v0.9.6 fixes (Hitesh's v0.9.5 review):** part lines never presume something the person may not
+   have: "The awkward task feels lighter early on." became "If there's a task you've been putting
+   off, the morning suits it." (and "If something hard is waiting, the morning is a good time for
+   it."); every part line was audited for "the X" presumptions. Lines that only echoed their label
+   ("Easy" / "An easy start", "Even" / "Even and workable.") now say something useful ("Small tasks
+   go quickly this morning.", "Fine for routine work and small jobs."). A stuck stretch that starts in
+   one part and runs into the next (for example 4:33 to 5:56pm, Afternoon into Evening) now shows in
+   both: the first part names it, the next says "The stuck stretch runs on until 5:56pm.", and the
+   first part's label is capped at "Even" (overlap, not the stretch's midpoint, decides).
    From v0.9.3 each part also carries its engine `band` (strong, good, steady, careful, rough). A
    label can now repeat with "Still" in front ("Still clear and bright"), so code that needs to know
    whether a part is slow (the shared "easier evening" with a friend, the Ask Sitara example) reads
@@ -959,7 +979,7 @@ by the city's clock (`cityMinutesNow`, `hourStateFor`). Top to bottom:
    a positive one first, each with a short italic word and one sentence. Evening uses its own lines
    and drops Work.
 10. **One small thing** (`SmallThingV5`, 6 Dec 2026, D101): the engine's `home.small_thing`, its text,
-    then "Suits today's <Planet>" (planet tappable) and the why line. A daylight-only item swaps for
+    then "Suits today's <Planet>" ("tomorrow's" or "yesterday's" on those tabs, v0.9.6; planet tappable) and the why line. A daylight-only item swaps for
     `small_thing_after_dark` once the city's clock passes `until` (sunset). Readings written before
     5 Dec still carry `remedies` and show the first one with the old `OneRemedyV5`.
 11. **Why this reading?** (collapsed, `WhyTaggedV5`): Moon and Sun sign chips, then lines tagged with
@@ -983,13 +1003,23 @@ by the city's clock (`cityMinutesNow`, `hourStateFor`). Top to bottom:
 
 **The share icon** beside the name (own day, Today only) opens the share menu (`showShareMenu`, 6 Dec
 2026): "Send a good wish" (8.6), "Find our hour" (the invite for a friend you have not added, 8.4) and
-"Share today's card" (`showShareCard`, today's headline on a 9:16 card, as in v0.7.0). The menu gives
+"Share today's card" (`showShareCard`, a 9:16 card). **Since v0.9.6** the card is in the first
+person with clock times and the date: "SATURDAY, 6 DECEMBER" / "My clearest hour today: 9:40 to
+10:35am." ("window" without a birth time), and the share carries one line of text with the
+person's own invite link: "Sitara shows the best hour in each day. Find yours: sitara.today/i/CODE?f=Name&s=d".
+**Why:** the old card used the live headline ("The clearest part of your day is now, until 10:35am"),
+which the receiver read as THEIR day, and "now" was wrong by the time they opened it; and an image
+with no link grew nothing. Each share makes a fresh "find our hour" invite (story `new`), so a
+friend who joins from it is linked. The `share_card` event is logged when the share sheet confirms. The menu gives
 the icon a job instead of adding rows to Today. The old `SharedHoursLine` under the headline was
 removed on 6 Dec 2026 (its job moved to the people space). The day arc sheet says "Good for the same kind of thing." when tomorrow's line
 would repeat today's. Its foot line names the dot: "The bindu, our little dot, shows where you
 are in the day, from sunrise to night." (v0.9.4).
 
-Coming-soon doors (`showFakeDoorSheet`) each ask their own question before "Launching soon": Planning
+Coming-soon doors (`showFakeDoorSheet`) carry the same "COMING SOON" pill as Ask Sitara and the daily
+note row, and end with "Want a quiet note when it's ready?" (v0.9.6; the old "Launching soon" label
+and "We are putting the finishing touches on this" overclaimed, since these are phase 2 and not
+built). Each asks its own question first: Planning
 something big? asks "What is the big thing?"; "How you two really are together" asks "What would you
 most like to know about you two?" (Where we click, Where we clash, Our best days, The pattern over
 time). Before v0.9.4 the pair card fell through to the Planning question.
@@ -1041,6 +1071,38 @@ no remedies) and the hours you share, and stores nothing. Cached in memory per d
 this, an added person's day came from one of the five preview people: Hitesh added a friend in Pune
 and saw "San Jose time" and a made-up "6 to 8pm" (5 Dec 2026). Only for people who agreed to the
 consent line (`Engine.servesSelf`).
+
+**Blank birthplace (fixed 6 Dec 2026, v0.9.6).** The place of birth is optional when you add someone,
+but until this fix `PersonDays.of` returned nothing when it was blank, without ever calling the server,
+and "You and Riya" showed its loading dots forever (Hitesh added Richa with no birthplace and no time,
+6 Dec, 9:47am). Now `PersonDays.birthPlaceFor` uses, in order: their birthplace, where they live now,
+your city. Without a birthplace the time is treated as unknown too. Trade-off: with no birth time the
+place only sets the time zone the birth date is read in, so someone born in another country than they
+live in now can come out a few hours off, which on days near a change can tip their Moon into the next
+sign or star. It is an approximation; a line saying which place was used is proposed (not built yet).
+
+**Never an endless wait (6 Dec 2026).** `FriendScreen` gives `sharedDayFor` at most 20 seconds and
+catches every error. An empty answer or an error shows "We could not open your day with Riya right now.
+Please try again in a moment." with Try again and Back. The reason is printed to the device log
+(`Sitara you-two: ...`); the app-wide error plan is being written (see 18).
+
+**Share sheet on iPhone (fixed 6 Dec 2026).** Every share (good wish, invite, today's card) passes
+`sharePositionOrigin` (`lib/core/share_sheet.dart`). iOS 26 and later refuse to open the share sheet
+without it, not only on iPad: on Richa's iPhone, Send on a good wish flickered "Getting it ready" and did
+nothing, because share_plus 10 threw and the error was swallowed. Now a failure shows "Your phone's
+share options did not open. Please try again." and logs `Sitara share (where): ...`. Upgrading
+share_plus (13.x) is the longer-term fix.
+
+**A close (×) on tall sheets (6 Dec 2026).** An iPhone has no back gesture for bottom sheets, and a sheet
+that fills the screen leaves almost no dim strip to tap: on Richa's iPhone there was no way out of "Send a
+good wish". `SheetClose` (`lib/widgets/common.dart`) puts a muted × at the top right of the tall sheets:
+Send a good wish, the invite composer, This day is for, Settings and the Coming soon (fake door) sheets.
+Short sheets keep the drag handle and the dim strip.
+
+**Invite card in link previews (6 Dec 2026).** The app uploads the card fine (Storage held
+`h7dk8pzrsw6s.png`), but sitara.today looked for it with a HEAD request, which came back as not found, so
+the preview fell back to the general image. The site now reads one byte with a GET instead (sitara-web).
+WhatsApp keeps a preview per link, so test with a fresh invite.
 
 **Someone else's day on home (v0.9.4, Hitesh: "that context needs to change the available cards"):**
 no remedy, no Ask Sitara, no "See your day with someone you love" or Coming soon card. At the bottom,
@@ -1140,8 +1202,13 @@ no percentages, no streaks, no invite-to-unlock.
 
 ### 8.5 Settings and account (`features/settings/`, `services/auth.dart`)
 
-**Settings rows, top to bottom:** Daily note, Licences, then YOUR DATA with Delete my data (Sound
-removed in v0.9.4; "Got an invite link?" removed with smart invites). The Daily note row reads "Daily note" with a small "COMING SOON" badge and "A short
+**Settings rows, top to bottom:** Daily note, then YOUR DATA with Delete my data, then **About Sitara**
+at the bottom (v0.9.6; Sound removed in v0.9.4; "Got an invite link?" removed with smart invites).
+About Sitara (`showAboutSitara`) shows the version and opens Privacy policy, Terms, Contact us
+(hello@sitara.today) and Licences (Flutter's licence page, with the GeoNames CC BY 4.0 credit at the
+top). **Why:** a top-level Licences row looked odd to Hitesh and other apps don't do it; CC BY needs
+the credit to exist, not to be prominent; and Settings lacked the privacy policy, contact and version
+that people do expect. No social links in the app (website footer only, Hitesh 6 Dec 2026). The Daily note row reads "Daily note" with a small "COMING SOON" badge and "A short
 note about your day, each day at 7am. Tap to change the time." (the time shown is the one picked; 5 Dec
 2026, replacing "7am · starts once notes switch on", which Hitesh found unclear). Tapping opens the
 time picker; the time is stored (`LocalStore.dailyNoteMinutes`) for when notes switch on (section 12).
@@ -1204,7 +1271,7 @@ details still stay on the phone. Friends' details stay on the phone (D83).
 
 **Settings rows today:** daily note time (becomes the four-state row of 12.2 with the daily note),
 "Protect this if you change phones" (Google sign-in, pending), sound, reset
-hints (debug), Licences (GeoNames credit), and YOUR DATA, "Delete my data".
+hints (debug), YOUR DATA, "Delete my data", and About Sitara (with Licences, v0.9.6).
 
 ### 8.6 The good wish and analytics (6 Dec 2026)
 
@@ -1525,7 +1592,8 @@ each once in the Supabase SQL Editor, in this order:
 | `supabase/0007_push.sql` | sitara, daily note branch | Push devices and the `sitara-notify` job | Not yet |
 | `supabase/0008_on_open.sql` | sitara, `claude/engine-on-open` | Write on open: `profiles.last_open_at` and `notes_on`, `engine_events`, `pending_readings`. Independent of 0007; run before deploying the 5 Dec functions | Not yet |
 | `supabase/0003_invite_taps.sql` | **sitara-web**, PR #1 | iPhone invite tap matching | Yes (5 Dec 2026) |
-| `supabase/0009_analytics.sql` | sitara, `claude/project-thread-c7xj4i` | Analytics (new `engine_events` kinds + `props`, report views in schema `analytics`), `profiles.wish_seen` for the good wish, `invites.taps` + `invites.story` + `count_invite_tap` (and a `record_invite_tap` that counts), Storage bucket `invite-cards` for invite link previews. Run after 0008 and the website's 0003, before deploying `events` | Not yet |
+| `supabase/0009_analytics.sql` | sitara, `claude/project-thread-c7xj4i` | Analytics (new `engine_events` kinds + `props`, report views in schema `analytics`), `profiles.wish_seen` for the good wish, `invites.taps` + `invites.story` + `count_invite_tap` (and a `record_invite_tap` that counts), Storage bucket `invite-cards` for invite link previews. Run after 0008 and the website's 0003, before deploying `events` | Yes (6 Dec 2026) |
+| `supabase/0010_errors.sql` | sitara, `claude/error-states-*` (v0.9.6) | Error plan: `ops_events` (failures, no account id, 90 days), `app_config` (min app versions, usage limits; the app may read it), `ops_usage()`, view `analytics.errors`, daily clean-up job `sitara-ops-clean`. Run before deploying the v0.9.6 functions | Not yet |
 
 Note the website's `0003_invite_taps.sql` shares a number with the app's `0003_delete_account.sql`
 but lives in another repo; both go into the same database.
@@ -1544,6 +1612,8 @@ so the one `delete_my_account()` call keeps deleting everything, and turn row-le
 | `engine_events` | usage event | open, note tap, Tomorrow tab tap, edit or wait (server); since 6 Dec also the app's whitelisted events (`props` JSON: counts and choices, never names or typed text; `docs/analytics.md`) | Server only |
 | `pending_readings` | batch request | the template each batch request was built from, until `collect` checks the answer | Server only |
 | `alerts_sent` | problem and day | so each alert emails at most once a day | Server only |
+| `ops_events` | failure (v0.9.6) | what failed, where, app version and platform, seconds waited; from the app (`app_error`) or a server function. **No account id, ever** (error plan decision 1); deleted after 90 days | Server only |
+| `app_config` | setting (v0.9.6) | `min_version_android`, `min_version_ios`, `limit_db_bytes`, `limit_storage_bytes`; change values in the SQL Editor | Anyone may read; only the SQL Editor writes |
 
 The prompt sent to the AI writer contains only the day's facts and draft lines: no name, no birth
 details, no account id (since 5 Dec 2026, commit `621ea5b`). Night batches use random request ids; the
@@ -1571,7 +1641,11 @@ The writer falls back to the template silently, so a revoked key, an empty balan
 would otherwise go unnoticed. `collect` checks every 15 minutes and emails hello@sitara.today (at
 most once per problem per day): `batch_failed`, `batch_slow` (over 6 hours), `fallback_rate` (over
 10% of the last day's readings kept the template), `nothing_written` (no AI reading in 26 hours),
-`api_error` (key, billing or server errors). Cost ₹0 on Resend's free tier. Resend sends from a
+`api_error` (key, billing or server errors). Since v0.9.6 (error plan) also: `server_errors` (5 or
+more server failures in 15 minutes), `app_error_<code>` (20 or more of one app error in an hour),
+`slow_write` (5 or more readings in an hour hit the 10-second template fallback), `usage_database`
+and `usage_storage` (80% of the limits in `app_config`), and `push_failed` now fires at more than 10%
+of a notify run. Supabase bandwidth cannot be read from SQL, so watch it on the dashboard. Cost ₹0 on Resend's free tier. Resend sends from a
 `send` subdomain of sitara.today so the existing Cloudflare email forwarding is untouched.
 
 ### 11.6 Deploying server changes
@@ -1579,9 +1653,51 @@ most once per problem per day): `batch_failed`, `batch_slow` (over 6 hours), `fa
 Needs the Supabase CLI and a login, so it runs on Hitesh's Mac (through a Remote Control session when
 he says go): `sh engine/scripts/sync_supabase.sh` (copies `engine/src` into the functions), then
 `supabase functions deploy refresh --import-map supabase/functions/import_map.json --project-ref kjnpvzagetqrtottsiql`,
-and the same for `person` and `events` (JWT on, like refresh), and for `nightly` and `collect` with `--no-verify-jwt` (they check the cron secret instead).
+and the same for `person` and `events` (JWT on, like refresh), and for `nightly`, `collect` and `notify` with `--no-verify-jwt` (they check the cron secret instead).
 Full first-time steps: `docs/ENGINE.md` section 11, step 5.
 
+
+### 11.7 When things go wrong (error plan, v0.9.6, decided by Hitesh 6 Dec 2026)
+
+Plan and decisions: https://claude.ai/artifact/VTrcW3fVdovEnij5DRpB7a . The rule: every fault ends
+on a calm screen that still gives the person something, never an endless spinner, and every fault
+leaves a trace we can read, without personal details. On 6 Dec 2026 two bugs (someone's day loading
+forever, Send doing nothing on an iPhone) left no trace at all; this is why it exists.
+
+**What the person sees.**
+
+| Fault | What happens | Where in code |
+| --- | --- | --- |
+| AI writer fails (no credit, key, outage, failed checks) | Template wording, nothing else different; `api_error` email | `writer/writer.ts`, `_shared/common.ts` `writeLive` |
+| AI writer slow | Facts show at once. After 10 s the writing view adds "Taking a little longer than usual." At 10 s after the facts the server stops waiting, saves and sends the template, and that day stays in template wording (a reading never changes once seen). Measured 6 Dec: the writer takes 1.9 to 2.6 s, so this trips only in an outage | `WRITE_LIMIT_MS` in `_shared/common.ts`; `_SlowLine` in `home_screen.dart` |
+| No connection, today already on the phone | The reading shows, with "Offline. Showing what you saw earlier." under the date | `Engine.trouble`, home date header |
+| No connection, nothing on the phone | "No connection right now. Your reading will be here as soon as you are back online." It tries again by itself every 20 s and on Try again | `_onTrouble` in `home_screen.dart` |
+| Server error | "We could not open today's reading. Please try again in a moment." with Try again | home error view |
+| Someone's day fails | 20 s limit, then "We could not open your day with X right now..." with Try again and Back | `friend_screen.dart` `_guarded` |
+| Saving edited details fails | "We could not save that just now. Your details are safe on this phone, and we will try again." The next open saves again | `Engine.saveFailed`, `_onSaveFailed` |
+| Share sheet fails | "Your phone's share options did not open. Please try again." | `core/share_sheet.dart` |
+| App older than the server allows | A card pinned at the bottom of Home: "A new version of Sitara is ready. Update to keep your readings coming." with Update (opens sitara.today/get, which picks the right store). The reading stays readable | `services/version_gate.dart`, `app_config` |
+
+Never shown: an AI failure (the template covers it), a missed daily note, a missing invite picture.
+
+**What we record.** The phone sends `app_error` events (`Analytics.error(where, code)`) through the
+usual events queue: a place and a code from fixed lists (`APP_ERROR_WHERE`, `APP_ERROR_CODES` in
+`engine/src/server/events.ts`), app version, platform, the OS major number and seconds waited. Never
+an error message (it could quote a name or a place). The `events` function stores them in
+`ops_events` **without the account id** (decision 1: not linked; App Store label "Other Diagnostic
+Data, not linked"). Server functions record their own failures with `opsEvent()`: `slow_write`,
+`server_error`, `person_failed` (no detail at all, because that function handles birth details),
+`writer_api_error`, `writer_failed_checks`, `note_failed`. Read it all in `analytics.errors`.
+
+**Raising the minimum version.** Only after the new build is live in the store, and only when old
+builds would break: `update app_config set value = '0.9.6' where key = 'min_version_android';` (and
+`min_version_ios`). Crash reporting (Crashlytics) is decision 2: later; Play Console and App Store
+Connect crash reports cover crashes for now.
+
+**Hitesh's steps for v0.9.6:** run `0010_errors.sql`, say "deploy" (refresh, person, events, notify,
+collect), approve the privacy line ("If something goes wrong, the app sends a short error report
+(what failed and the app version, never your details), kept for 90 days."), and in Play Console Data
+safety add App info and performance > Diagnostics (collected, not shared, not linked).
 
 ## 12. The daily note (push notifications)
 
@@ -1615,7 +1731,10 @@ this section is its summary. Mockup:
 ### 12.2 What the person sees
 
 1. **The ask card** (`_NotifyAsk` on home): "Want your good hour each day?" / "One short note a
-   day, at a time you choose. Like this:" / a sample note / "Yes, please" or "Not now". Builds
+   day, at a time you choose. Like this:" / a sample note / "Yes, please" or "Not now". Since v0.9.6
+   the sample previews **tomorrow's** note ("Tomorrow's good hour is 4:06pm. Good for doing
+   something active with someone.", `tomorrowNoteText`), because repeating today's line, which the
+   person had just read, gave no reason to say yes. The time picker sheet still shows today's line. Builds
    without Firebase keep the older honest copy ("Daily notes are almost ready...").
 2. **The phone's prompt** (Android 13+ and iPhone; older Android allows by default).
 3. **Confirmation:** "Your note comes at 7am each day." with "Change", or, if declined, "No problem.
@@ -2077,13 +2196,17 @@ counter home listens to), `parse`, and best-effort `create`, `get`, `accept`, `j
 
 **`features/people/friend_screen.dart`** (v0.7.0): `FriendScreen`, `SharedDay`, `sharedDayFor`,
 `askFriend`, `inviterDetails`. **`invite_consent.dart`**: `applyDetails`, `showInviteConsent`.
-**`features/home/share_card.dart`**: `showShareCard`.
+**`features/home/share_card.dart`**: `showShareCard`, `dayCardFor` (the first-person line and date, v0.9.6), `dayCardText` (the text with the invite link).
+
+**`services/version_gate.dart`** (v0.9.6): `VersionGate.check` (reads `app_config` once per start), `blocked`, `isOlder`, `updateUrl`.
+
+**`core/share_sheet.dart`** (v0.9.6): `shareOrigin`, `shareFailed` (calm line plus an `app_error` report).
 **`features/home/good_wish.dart`** (6 Dec 2026): `decideWish` (the weekly card's rules), `WishCardData`,
 `GoodWishCard`, `showJupiterSheet`, `startersFor`, `showWishComposer`, `WishCardImage`, `showShareMenu`,
 `PeopleSpace`, `nextJupiterHour`, `inHour`. Guide: `docs/good-wish.md`.
 **`features/people/invite_compose.dart`** (6 Dec 2026): `showInviteComposer`, `inviteMessage` (the two
 stories), `myHourForInvite` (stale-hour rule), `InviteCardImage` (link preview card).
-**`services/analytics.dart`** (6 Dec 2026): `Analytics.log`, `once`, `flush`, `started`, `kAppVersion`
+**`services/analytics.dart`** (6 Dec 2026): `Analytics.log`, `once`, `flush`, `started`, `error` and `codeFor` (v0.9.6 error reports, unlinked), `kAppVersion`
 (keep equal to the pubspec version). Guide: `docs/analytics.md`.
 **`services/reminder.dart`** (6 Dec 2026): `Reminder.at`, the good wish's one local reminder.
 
@@ -2252,6 +2375,7 @@ slow motion theme, honest notification copy, Supabase anonymous accounts. Every 
 | 1 Dec 2026 | v0.1.1 | After Grok's review: one story per day, type-only hour block, chapters, only moved areas, plain Why, wider window for unknown birth time, coming-soon follow-up question |
 | 1 Dec 2026 | v0.2.0 | Forecast-first voice ("It's the sky, not you, and it passes"), voice guide, what-the-hour-suits, when-it-gets-better look-ahead |
 | 1 Dec 2026 | | App named "Sitara" on the home screen; INTERNET permission for fonts; release APK side-loaded on Hitesh's phone; this handbook |
+| 6 Dec 2026 | v0.9.6 | Fixes from the v0.9.5 tests (branch `claude/error-states-*`): blank birthplace for an added person no longer hangs (falls back to their current city, then yours), 20 s limit with Try again on someone's day, iPhone share sheet (iOS 26 origin), close × on tall sheets, invite link preview image. Theme carry-over and no repeated headline across Yesterday, Today, Tomorrow; "if" part lines; stuck stretch in both parts; "Suits tomorrow's Moon"; one Coming soon pill on fake doors; About Sitara row; daily note ask previews tomorrow's note; share card in first person with the date and an invite link. Error plan (11.7): offline and slow lines, 10 s template fallback, unlinked error reports, Update screen, new alerts, SQL 0010 |
 | 6 Dec 2026 | v0.9.5 | Good wish build (version code 15; also the Yesterday "leans inward" fix and the daily note explainer) (branch `claude/project-thread-c7xj4i`, merged with the daily note explainer and One small thing): Jupiter's hour good wish card about once a week, share menu, writing sheet, "Remind me"; one people space after the reading with "Shown on your Today screen" switches; Ask Sitara after Why; hours and "What moved today" switch at 5pm; One small thing card; two invite messages with pre-filled date and place and a link preview card; joining friends' birth time kept private; first-party analytics (`events` function, SQL 0009, report views) |
 | 5 Dec 2026 | | Everything merged to main (app v0.9.1, engine and server, iOS project, App Store listing, this handbook). Writer privacy fix: no name or account id sent to the model. Website smart links live. EU included from day 1; App Store Connect filled; Apple trader declaration submitted; GDPR policy parked until the storage build; brand and store asset pack with a tracker (`/mnt/project-files/assets/`) |
 | 5 Dec 2026 | v0.9.2 | Google sign-in hidden until phase 2 (payments); Ask Sitara badge "Coming soon" and the sheet says "Not open yet. You're on the list, and we'll tell you here when it opens."; Yesterday's empty line reworded |

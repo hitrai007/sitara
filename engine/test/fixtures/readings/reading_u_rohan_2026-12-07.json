@@ -8,6 +8,7 @@
  "tone": "split",
  "start_flag": "maintain",
  "headline_area": "health",
+ "topic_area": "love",
  "hard": true,
  "notification": "A heavy start. It should feel easier from 3:10pm.",
  "lines_used": [
@@ -89,7 +90,8 @@
    "headline": "Your good hour was at 3:10pm. The rest of the day runs steady.",
    "summary": "Tomorrow brings a new hour."
   },
-  "theme": "Today leans towards the people around you. Conversations go further than tasks.",
+  "theme": "Today is still a people day. This time, listening counts more than talking.",
+  "theme_past": "We read it as another people day.",
   "headlines": {
    "before": "A heavy start, and it passes. It should feel lighter from 3:10pm.",
    "during": "The clearest part of your day is now, until 3:50pm.",
@@ -97,10 +99,10 @@
    "after_day": "An even afternoon ahead."
   },
   "unders": {
-   "before": "Today leans towards the people around you. Conversations go further than tasks.",
-   "during": "Today leans towards the people around you. Conversations go further than tasks.",
-   "after": "The day still leans towards the people around you.",
-   "after_day": "Today leans towards the people around you. Conversations go further than tasks."
+   "before": "Today is still a people day. This time, listening counts more than talking.",
+   "during": "Today is still a people day. This time, listening counts more than talking.",
+   "after": "The day is still a people day.",
+   "after_day": "Today is still a people day. This time, listening counts more than talking."
   },
   "tomorrow": null,
   "parts": [
@@ -252,7 +254,8 @@
    "headline": "{name}'s good hour was at 3:10pm. The rest of the day runs steady.",
    "summary": "Tomorrow brings a new hour."
   },
-  "theme": "Today leans towards the people around them. Conversations go further than tasks.",
+  "theme": "Today is still a people day. This time, listening counts more than talking.",
+  "theme_past": "We read it as another people day.",
   "headlines": {
    "before": "A heavy start, and it passes. It should feel lighter from 3:10pm.",
    "during": "The clearest part of {name}'s day is now, until 3:50pm.",
@@ -260,10 +263,10 @@
    "after_day": "An even afternoon ahead."
   },
   "unders": {
-   "before": "Today leans towards the people around them. Conversations go further than tasks.",
-   "during": "Today leans towards the people around them. Conversations go further than tasks.",
-   "after": "The day still leans towards the people around them.",
-   "after_day": "Today leans towards the people around them. Conversations go further than tasks."
+   "before": "Today is still a people day. This time, listening counts more than talking.",
+   "during": "Today is still a people day. This time, listening counts more than talking.",
+   "after": "The day is still a people day.",
+   "after_day": "Today is still a people day. This time, listening counts more than talking."
   },
   "tomorrow": null,
   "parts": [

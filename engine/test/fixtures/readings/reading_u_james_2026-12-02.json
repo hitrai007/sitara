@@ -8,11 +8,13 @@
  "tone": "steady",
  "start_flag": "maintain",
  "headline_area": "mind",
+ "topic_area": "money",
  "hard": false,
- "notification": "A steady day. 7:46am is a good hour for numbers, bills and forms.",
+ "notification": "An even day. 7:46am is a good hour for numbers, bills and forms.",
  "lines_used": [
   "That hour suits {use}.",
   "Nothing about money needs deciding in a rush.",
+  "A plain start, fine for the everyday list.",
   "An unremarkable afternoon, easy to get through.",
   "A plain evening, good for winding down.",
   "You're in the best part of today, until {t}.",
@@ -23,7 +25,7 @@
   "small:moon-5"
  ],
  "home": {
-  "headline": "A steady day, with its best hour at 7:46am.",
+  "headline": "An even day. Its clearest hour is 7:46am.",
   "summary": "That hour suits numbers, bills and forms.",
   "chapters": [
    {
@@ -100,18 +102,19 @@
    "headline": "Your good hour was at 7:46am. The rest of the day runs steady.",
    "summary": "Tomorrow's good hour opens at 3:11pm."
   },
-  "theme": "Today leans towards money and the practical side of life. Small sums matter.",
+  "theme": "Today is still a day for money and practical things. This time, it suits checking rather than spending.",
+  "theme_past": "We read it as another day for money and practical things.",
   "headlines": {
-   "before": "A steady day, with its best hour at 7:46am.",
+   "before": "An even day. Its clearest hour is 7:46am.",
    "during": "You're in the best part of today, until 8:27am.",
    "after": "A settled evening.",
    "after_day": "An even afternoon ahead."
   },
   "unders": {
-   "before": "Today leans towards money and the practical side of life. Small sums matter.",
-   "during": "Today leans towards money and the practical side of life. Small sums matter.",
-   "after": "The day still leans towards money and the practical side of life.",
-   "after_day": "Today leans towards money and the practical side of life. Small sums matter."
+   "before": "Today is still a day for money and practical things. This time, it suits checking rather than spending.",
+   "during": "Today is still a day for money and practical things. This time, it suits checking rather than spending.",
+   "after": "The day is still a day for money and practical things.",
+   "after_day": "Today is still a day for money and practical things. This time, it suits checking rather than spending."
   },
   "tomorrow": {
    "label": "Tomorrow's hour",
@@ -126,9 +129,9 @@
     "range": "until 12pm",
     "start": "2026-12-02T07:46:52+00:00",
     "end": "2026-12-02T12:00:00+00:00",
-    "feel": "Easy",
-    "band": "good",
-    "line": "The clearest part of the day from 7:46am. An easy start. The awkward task feels lighter early on."
+    "feel": "Clear, then patchy",
+    "band": "steady",
+    "line": "A stuck stretch from 11:49am to 12:50pm. Otherwise, a plain start, fine for the everyday list."
    },
    {
     "id": "afternoon",
@@ -138,7 +141,7 @@
     "end": "2026-12-02T17:00:00+00:00",
     "feel": "A slow patch",
     "band": "steady",
-    "line": "A stuck stretch from 11:49am to 12:50pm. Otherwise, an unremarkable afternoon, easy to get through."
+    "line": "The stuck stretch runs on until 12:50pm. Otherwise, an unremarkable afternoon, easy to get through."
    },
    {
     "id": "evening",
@@ -215,7 +218,7 @@
   "small_thing_after_dark": null
  },
  "home_third": {
-  "headline": "A steady day, with its best hour at 7:46am.",
+  "headline": "An even day. Its clearest hour is 7:46am.",
   "summary": "That hour suits numbers, bills and forms.",
   "chapters": [
    {
@@ -292,18 +295,19 @@
    "headline": "{name}'s good hour was at 7:46am. The rest of the day runs steady.",
    "summary": "Tomorrow's good hour opens at 3:11pm."
   },
-  "theme": "Today leans towards money and the practical side of life. Small sums matter.",
+  "theme": "Today is still a day for money and practical things. This time, it suits checking rather than spending.",
+  "theme_past": "We read it as another day for money and practical things.",
   "headlines": {
-   "before": "A steady day, with its best hour at 7:46am.",
+   "before": "An even day. Its clearest hour is 7:46am.",
    "during": "{name} is in the best part of today, until 8:27am.",
    "after": "A settled evening.",
    "after_day": "An even afternoon ahead."
   },
   "unders": {
-   "before": "Today leans towards money and the practical side of life. Small sums matter.",
-   "during": "Today leans towards money and the practical side of life. Small sums matter.",
-   "after": "The day still leans towards money and the practical side of life.",
-   "after_day": "Today leans towards money and the practical side of life. Small sums matter."
+   "before": "Today is still a day for money and practical things. This time, it suits checking rather than spending.",
+   "during": "Today is still a day for money and practical things. This time, it suits checking rather than spending.",
+   "after": "The day is still a day for money and practical things.",
+   "after_day": "Today is still a day for money and practical things. This time, it suits checking rather than spending."
   },
   "tomorrow": {
    "label": "Tomorrow's hour",
@@ -318,9 +322,9 @@
     "range": "until 12pm",
     "start": "2026-12-02T07:46:52+00:00",
     "end": "2026-12-02T12:00:00+00:00",
-    "feel": "Easy",
-    "band": "good",
-    "line": "The clearest part of the day from 7:46am. An easy start. The awkward task feels lighter early on."
+    "feel": "Clear, then patchy",
+    "band": "steady",
+    "line": "A stuck stretch from 11:49am to 12:50pm. Otherwise, a plain start, fine for the everyday list."
    },
    {
     "id": "afternoon",
@@ -330,7 +334,7 @@
     "end": "2026-12-02T17:00:00+00:00",
     "feel": "A slow patch",
     "band": "steady",
-    "line": "A stuck stretch from 11:49am to 12:50pm. Otherwise, an unremarkable afternoon, easy to get through."
+    "line": "The stuck stretch runs on until 12:50pm. Otherwise, an unremarkable afternoon, easy to get through."
    },
    {
     "id": "evening",

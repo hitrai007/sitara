@@ -1,6 +1,6 @@
 import 'dart:async';
 import 'dart:convert';
-import 'dart:io' show Platform;
+import 'dart:io' show Platform, SocketException;
 
 import 'package:flutter/foundation.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
@@ -10,7 +10,7 @@ import 'local_store.dart';
 
 /// The app version reported in the `client` event. Keep in step with `version:` in pubspec.yaml
 /// (the release checklist in docs/HANDBOOK.md section 14.6 says so).
-const kAppVersion = '0.9.5';
+const kAppVersion = '0.9.6';
 
 /// First-party usage counts (6 Dec 2026, docs/analytics.md). Events go to our own Supabase project
 /// through the `events` function, never to an analytics company. Only counts and choices: never a
@@ -79,6 +79,41 @@ class Analytics {
     } finally {
       _sending = false;
     }
+  }
+
+  /// A fault on the phone (error plan, 6 Dec 2026). Not linked to the person: the server stores it
+  /// without the account id, kept 90 days. `where` and `code` come from fixed lists
+  /// (engine/src/server/events.ts, APP_ERROR_WHERE and APP_ERROR_CODES); never pass an error
+  /// message, a name or anything typed. Queued like usage events, so offline faults go later.
+  static void error(String where, String code, {int? waitS}) {
+    log('app_error', {
+      'where': where,
+      'code': code,
+      'platform': Platform.isIOS ? 'ios' : 'android',
+      'version': kAppVersion,
+      if (_osMajor != null) 'os_major': _osMajor,
+      if (waitS != null) 'wait_s': waitS.clamp(0, 600),
+    });
+  }
+
+  /// "26" from iOS "Version 26.1 (Build ...)", "14" from Android "... 14 ...": the first number.
+  static int? get _osMajor {
+    try {
+      final m = RegExp(r'(\d+)').firstMatch(Platform.operatingSystemVersion);
+      final n = m == null ? null : int.tryParse(m.group(1)!);
+      return n != null && n >= 1 && n <= 99 ? n : null;
+    } catch (_) {
+      return null;
+    }
+  }
+
+  /// The error code for an exception from a network call: no connection, a timeout, or anything
+  /// else (the server answered badly). Only the kind is kept, never the message.
+  static String codeFor(Object e) {
+    final t = e.runtimeType.toString();
+    if (e is TimeoutException) return 'timeout';
+    if (e is SocketException || t.contains('ClientException') || t.contains('HandshakeException')) return 'offline';
+    return 'server_error';
   }
 
   /// Once per app start: which build is in use.

@@ -8,6 +8,7 @@
  "tone": "steady",
  "start_flag": "begin",
  "headline_area": "work",
+ "topic_area": "work",
  "hard": false,
  "notification": "A steady day. 3:11pm is a good hour for emails, calls and paperwork.",
  "lines_used": [
@@ -81,6 +82,7 @@
    "summary": "Tomorrow's good hour opens at 6:31pm."
   },
   "theme": "Today leans towards work and getting things done. Steady effort counts more than talk.",
+  "theme_past": "We read it as a day that leaned towards work and getting things done.",
   "headlines": {
    "before": "A steady day, with its best hour at 3:11pm.",
    "during": "The day is at its easiest now, until 3:52pm.",
@@ -235,6 +237,7 @@
    "summary": "Tomorrow's good hour opens at 6:31pm."
   },
   "theme": "Today leans towards work and getting things done. Steady effort counts more than talk.",
+  "theme_past": "We read it as a day that leaned towards work and getting things done.",
   "headlines": {
    "before": "A steady day, with its best hour at 3:11pm.",
    "during": "The day is at its easiest now, until 3:52pm.",

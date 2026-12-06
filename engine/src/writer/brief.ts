@@ -65,5 +65,7 @@ export function factsFrom(b: DayBrief) {
     leave_empty: b.avoid ? { from: clock(b.avoid.start), to: clock(b.avoid.end) } : null,
     night_shift_at: b.night_event ? clock(b.night_event) : null,
     parts: Object.fromEntries(b.parts.map((p) => [p.id, p.band])),
+    // Yesterday's headline, so today's never reads the same (6 Dec 2026). Times may repeat.
+    ...(b.prev_headline ? { yesterday_headline: b.prev_headline } : {}),
   };
 }

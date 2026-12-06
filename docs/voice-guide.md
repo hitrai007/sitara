@@ -97,6 +97,16 @@ These apply to every line in the app, and are tested for the good wish bank (`en
 - **Fit the clock.** Nothing says "this evening" at 10am; time-tagged lines show only at their time.
 - **Never suggest anything that could lead to harm** (6 Dec 2026): no unfamiliar places, strangers,
   physical strain, food or health claims.
+- **Unplanned things carry "if"** (v0.9.5 review): "If there's a task you've been putting off, the
+  morning suits it.", never "The awkward task feels lighter early on." Concrete lines land (Richa's
+  "one small thing" about a put-off task got her thinking); presumed ones grate. Keep the concrete
+  thing, phrase it as an invitation.
+- **A line must say more than its label.** Under "Easy", "An easy start" says nothing; "Small tasks go
+  quickly this morning." does.
+- **Same theme two days running: say so, and say what changed** ("Today is still a people day, but
+  quieter than yesterday."). Never the same headline or theme line on Yesterday, Today and Tomorrow.
+- **Shared cards are first person with clock times** ("My clearest hour today: 9:40 to 10:35am."),
+  never "your day" or "now": the receiver reads it later, and as themselves.
 - **Only true promises.** "Hitesh won't see your birth time" is said because the birth time really never
   reaches Hitesh; do not widen it to "birth details" unless that becomes true.
 

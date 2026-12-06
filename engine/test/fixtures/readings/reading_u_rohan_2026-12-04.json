@@ -8,6 +8,7 @@
  "tone": "careful",
  "start_flag": "maintain",
  "headline_area": "mind",
+ "topic_area": "work",
  "hard": true,
  "notification": "A heavy morning. It should feel easier from 6:31pm.",
  "lines_used": [
@@ -98,7 +99,8 @@
    "headline": "Your good hour was at 6:31pm. The rest of the day runs steady.",
    "summary": "Tomorrow starts lighter, and its good hour opens at 5:11pm."
   },
-  "theme": "Today leans towards work and getting things done. Steady effort counts more than talk.",
+  "theme": "Today is still a work day, but quieter than yesterday. This time, the details are where the progress is.",
+  "theme_past": "We read it as another work day.",
   "headlines": {
    "before": "A heavy morning, and it's the sky, not you. It should feel lighter from 6:31pm.",
    "during": "The day is at its easiest now, until 7:51pm.",
@@ -106,10 +108,10 @@
    "after_day": "A slower afternoon, better kept light."
   },
   "unders": {
-   "before": "Today leans towards work and getting things done. Steady effort counts more than talk.",
-   "during": "Today leans towards work and getting things done. Steady effort counts more than talk.",
-   "after": "The day still leans towards work and getting things done.",
-   "after_day": "Today leans towards work and getting things done. Steady effort counts more than talk."
+   "before": "Today is still a work day, but quieter than yesterday. This time, the details are where the progress is.",
+   "during": "Today is still a work day, but quieter than yesterday. This time, the details are where the progress is.",
+   "after": "The day is still a work day.",
+   "after_day": "Today is still a work day, but quieter than yesterday. This time, the details are where the progress is."
   },
   "tomorrow": {
    "label": "Tomorrow's hour",
@@ -294,7 +296,8 @@
    "headline": "{name}'s good hour was at 6:31pm. The rest of the day runs steady.",
    "summary": "Tomorrow starts lighter, and its good hour opens at 5:11pm."
   },
-  "theme": "Today leans towards work and getting things done. Steady effort counts more than talk.",
+  "theme": "Today is still a work day, but quieter than yesterday. This time, the details are where the progress is.",
+  "theme_past": "We read it as another work day.",
   "headlines": {
    "before": "A heavy morning, and it's the sky, not {name}. It should feel lighter from 6:31pm.",
    "during": "The day is at its easiest now, until 7:51pm.",
@@ -302,10 +305,10 @@
    "after_day": "A slower afternoon, better kept light."
   },
   "unders": {
-   "before": "Today leans towards work and getting things done. Steady effort counts more than talk.",
-   "during": "Today leans towards work and getting things done. Steady effort counts more than talk.",
-   "after": "The day still leans towards work and getting things done.",
-   "after_day": "Today leans towards work and getting things done. Steady effort counts more than talk."
+   "before": "Today is still a work day, but quieter than yesterday. This time, the details are where the progress is.",
+   "during": "Today is still a work day, but quieter than yesterday. This time, the details are where the progress is.",
+   "after": "The day is still a work day.",
+   "after_day": "Today is still a work day, but quieter than yesterday. This time, the details are where the progress is."
   },
   "tomorrow": {
    "label": "Tomorrow's hour",

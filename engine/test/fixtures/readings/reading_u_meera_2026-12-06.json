@@ -8,8 +8,9 @@
  "tone": "steady",
  "start_flag": "maintain",
  "headline_area": "work",
+ "topic_area": "work",
  "hard": false,
- "notification": "A steady day. 10:28am is a good hour for steady, careful work.",
+ "notification": "An even day. 10:28am is a good hour for steady, careful work.",
  "lines_used": [
   "It's a good hour for {use}.",
   "A steady afternoon, nothing out of the ordinary.",
@@ -19,7 +20,7 @@
   "small:moon-4"
  ],
  "home": {
-  "headline": "A steady day, with its best hour at 10:28am.",
+  "headline": "An even day. Its clearest hour is 10:28am.",
   "summary": "It's a good hour for steady, careful work.",
   "chapters": [
    {
@@ -77,18 +78,19 @@
    "headline": "Your good hour was at 10:28am. The rest of the day runs steady.",
    "summary": "Tomorrow's good hour opens at 6:31pm."
   },
-  "theme": "Today leans towards work and getting things done. Steady effort counts more than talk.",
+  "theme": "Today is still a work day. This time, the details are where the progress is.",
+  "theme_past": "We read it as another work day.",
   "headlines": {
-   "before": "A steady day, with its best hour at 10:28am.",
+   "before": "An even day. Its clearest hour is 10:28am.",
    "during": "This is the easiest stretch of your day, until 11:20am.",
    "after": "An ordinary evening.",
    "after_day": "An even afternoon ahead."
   },
   "unders": {
-   "before": "Today leans towards work and getting things done. Steady effort counts more than talk.",
-   "during": "Today leans towards work and getting things done. Steady effort counts more than talk.",
-   "after": "The day still leans towards work and getting things done.",
-   "after_day": "Today leans towards work and getting things done. Steady effort counts more than talk."
+   "before": "Today is still a work day. This time, the details are where the progress is.",
+   "during": "Today is still a work day. This time, the details are where the progress is.",
+   "after": "The day is still a work day.",
+   "after_day": "Today is still a work day. This time, the details are where the progress is."
   },
   "tomorrow": {
    "label": "Tomorrow's hour",
@@ -105,7 +107,7 @@
     "end": "2026-12-06T12:00:00+05:30",
     "feel": "Easy",
     "band": "good",
-    "line": "The clearest part of the day from 10:28am. An easy start. The awkward task feels lighter early on."
+    "line": "The clearest part of the day from 10:28am. If there's a task you've been putting off, the morning suits it."
    },
    {
     "id": "afternoon",
@@ -123,9 +125,9 @@
     "range": "5 to 10pm",
     "start": "2026-12-06T17:00:00+05:30",
     "end": "2026-12-06T22:00:00+05:30",
-    "feel": "Even",
+    "feel": "Still a slow patch",
     "band": "steady",
-    "line": "A quiet evening, with nothing pressing."
+    "line": "The stuck stretch runs on until 5:22pm. Otherwise, a quiet evening, with nothing pressing."
    }
   ],
   "parts_summary": null,
@@ -155,7 +157,7 @@
   "small_thing_after_dark": null
  },
  "home_third": {
-  "headline": "A steady day, with its best hour at 10:28am.",
+  "headline": "An even day. Its clearest hour is 10:28am.",
   "summary": "It's a good hour for steady, careful work.",
   "chapters": [
    {
@@ -213,18 +215,19 @@
    "headline": "{name}'s good hour was at 10:28am. The rest of the day runs steady.",
    "summary": "Tomorrow's good hour opens at 6:31pm."
   },
-  "theme": "Today leans towards work and getting things done. Steady effort counts more than talk.",
+  "theme": "Today is still a work day. This time, the details are where the progress is.",
+  "theme_past": "We read it as another work day.",
   "headlines": {
-   "before": "A steady day, with its best hour at 10:28am.",
+   "before": "An even day. Its clearest hour is 10:28am.",
    "during": "This is the easiest stretch of {name}'s day, until 11:20am.",
    "after": "An ordinary evening.",
    "after_day": "An even afternoon ahead."
   },
   "unders": {
-   "before": "Today leans towards work and getting things done. Steady effort counts more than talk.",
-   "during": "Today leans towards work and getting things done. Steady effort counts more than talk.",
-   "after": "The day still leans towards work and getting things done.",
-   "after_day": "Today leans towards work and getting things done. Steady effort counts more than talk."
+   "before": "Today is still a work day. This time, the details are where the progress is.",
+   "during": "Today is still a work day. This time, the details are where the progress is.",
+   "after": "The day is still a work day.",
+   "after_day": "Today is still a work day. This time, the details are where the progress is."
   },
   "tomorrow": {
    "label": "Tomorrow's hour",
@@ -241,7 +244,7 @@
     "end": "2026-12-06T12:00:00+05:30",
     "feel": "Easy",
     "band": "good",
-    "line": "The clearest part of the day from 10:28am. An easy start. The awkward task feels lighter early on."
+    "line": "The clearest part of the day from 10:28am. If there's a task they've been putting off, the morning suits it."
    },
    {
     "id": "afternoon",
@@ -259,9 +262,9 @@
     "range": "5 to 10pm",
     "start": "2026-12-06T17:00:00+05:30",
     "end": "2026-12-06T22:00:00+05:30",
-    "feel": "Even",
+    "feel": "Still a slow patch",
     "band": "steady",
-    "line": "A quiet evening, with nothing pressing."
+    "line": "The stuck stretch runs on until 5:22pm. Otherwise, a quiet evening, with nothing pressing."
    }
   ],
   "parts_summary": null,

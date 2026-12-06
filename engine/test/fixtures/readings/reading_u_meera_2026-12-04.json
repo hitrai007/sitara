@@ -8,12 +8,14 @@
  "tone": "split",
  "start_flag": "maintain",
  "headline_area": "health",
+ "topic_area": "love",
  "hard": true,
  "notification": "A heavy start. It should feel easier from 1:03pm.",
  "lines_used": [
   "and that's the day, not you",
   "A day to keep money things simple.",
-  "An even evening that asks little of you.",
+  "An unremarkable afternoon, easy to get through.",
+  "An evening that asks little of you.",
   "The day is at its easiest now, until {t}.",
   "Energy is lower than usual. Small breaks help.",
   "Better for finishing than starting. Replies can wait until later.",
@@ -103,7 +105,8 @@
    "headline": "Your good hour was at 1:03pm. The rest of the day runs steady.",
    "summary": "Tomorrow starts lighter, and its good hour opens at 5:22pm."
   },
-  "theme": "Today leans towards the people around you. Conversations go further than tasks.",
+  "theme": "Today is still a people day. This time, small gestures say more than big plans.",
+  "theme_past": "We read it as another people day.",
   "headlines": {
    "before": "A heavy start, and that's the day, not you. It should feel lighter from 1:03pm.",
    "during": "The day is at its easiest now, until 1:55pm.",
@@ -111,10 +114,10 @@
    "after_day": "An even afternoon ahead."
   },
   "unders": {
-   "before": "Today leans towards the people around you. Conversations go further than tasks.",
-   "during": "Today leans towards the people around you. Conversations go further than tasks.",
-   "after": "The day still leans towards the people around you.",
-   "after_day": "Today leans towards the people around you. Conversations go further than tasks."
+   "before": "Today is still a people day. This time, small gestures say more than big plans.",
+   "during": "Today is still a people day. This time, small gestures say more than big plans.",
+   "after": "The day is still a people day.",
+   "after_day": "Today is still a people day. This time, small gestures say more than big plans."
   },
   "tomorrow": {
    "label": "Tomorrow's hour",
@@ -139,9 +142,9 @@
     "range": "12 to 5pm",
     "start": "2026-12-04T12:00:00+05:30",
     "end": "2026-12-04T17:00:00+05:30",
-    "feel": "Easy",
-    "band": "good",
-    "line": "The clearest part of the day from 1:03pm. Things move without forcing."
+    "feel": "Patchy, then clear",
+    "band": "steady",
+    "line": "The stuck stretch runs on until 12:11pm. Then the clearest part of the day from 1:03pm."
    },
    {
     "id": "evening",
@@ -151,7 +154,7 @@
     "end": "2026-12-04T22:00:00+05:30",
     "feel": "Even",
     "band": "steady",
-    "line": "An even evening that asks little of you."
+    "line": "An evening that asks little of you."
    },
    {
     "id": "night",
@@ -317,7 +320,8 @@
    "headline": "{name}'s good hour was at 1:03pm. The rest of the day runs steady.",
    "summary": "Tomorrow starts lighter, and its good hour opens at 5:22pm."
   },
-  "theme": "Today leans towards the people around them. Conversations go further than tasks.",
+  "theme": "Today is still a people day. This time, small gestures say more than big plans.",
+  "theme_past": "We read it as another people day.",
   "headlines": {
    "before": "A heavy start, and that's the day, not {name}. It should feel lighter from 1:03pm.",
    "during": "The day is at its easiest now, until 1:55pm.",
@@ -325,10 +329,10 @@
    "after_day": "An even afternoon ahead."
   },
   "unders": {
-   "before": "Today leans towards the people around them. Conversations go further than tasks.",
-   "during": "Today leans towards the people around them. Conversations go further than tasks.",
-   "after": "The day still leans towards the people around them.",
-   "after_day": "Today leans towards the people around them. Conversations go further than tasks."
+   "before": "Today is still a people day. This time, small gestures say more than big plans.",
+   "during": "Today is still a people day. This time, small gestures say more than big plans.",
+   "after": "The day is still a people day.",
+   "after_day": "Today is still a people day. This time, small gestures say more than big plans."
   },
   "tomorrow": {
    "label": "Tomorrow's hour",
@@ -353,9 +357,9 @@
     "range": "12 to 5pm",
     "start": "2026-12-04T12:00:00+05:30",
     "end": "2026-12-04T17:00:00+05:30",
-    "feel": "Easy",
-    "band": "good",
-    "line": "The clearest part of the day from 1:03pm. Things move without forcing."
+    "feel": "Patchy, then clear",
+    "band": "steady",
+    "line": "The stuck stretch runs on until 12:11pm. Then the clearest part of the day from 1:03pm."
    },
    {
     "id": "evening",
@@ -365,7 +369,7 @@
     "end": "2026-12-04T22:00:00+05:30",
     "feel": "Even",
     "band": "steady",
-    "line": "An even evening that asks little of {name}."
+    "line": "An evening that asks little of {name}."
    },
    {
     "id": "night",

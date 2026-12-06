@@ -8,6 +8,7 @@
  "tone": "strong",
  "start_flag": "begin",
  "headline_area": "love",
+ "topic_area": "love",
  "hard": false,
  "notification": "A strong evening. 5:11pm is a good hour for family and the people closest to you.",
  "lines_used": [
@@ -27,7 +28,7 @@
   "chapters": [
    {
     "label": "Until 5:11pm",
-    "text": "Steady work. The bigger thing fits your hour better."
+    "text": "Steady work. Anything big fits your hour better."
    },
    {
     "label": "5:11 to 6:31pm",
@@ -95,6 +96,7 @@
    "summary": "Tomorrow's good hour opens at 7:52am."
   },
   "theme": "Today leans towards the people around you. Conversations go further than tasks.",
+  "theme_past": "We read it as a day that leaned towards the people around you.",
   "headlines": {
    "before": "A strong evening, with its best hour at 5:11pm.",
    "during": "You're in the best part of today, until 6:31pm.",
@@ -214,7 +216,7 @@
   "chapters": [
    {
     "label": "Until 5:11pm",
-    "text": "Steady work. The bigger thing fits {name}'s hour better."
+    "text": "Steady work. Anything big fits {name}'s hour better."
    },
    {
     "label": "5:11 to 6:31pm",
@@ -282,6 +284,7 @@
    "summary": "Tomorrow's good hour opens at 7:52am."
   },
   "theme": "Today leans towards the people around them. Conversations go further than tasks.",
+  "theme_past": "We read it as a day that leaned towards the people around them.",
   "headlines": {
    "before": "A strong evening, with its best hour at 5:11pm.",
    "during": "{name} is in the best part of today, until 6:31pm.",

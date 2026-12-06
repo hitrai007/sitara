@@ -8,6 +8,7 @@
  "tone": "split",
  "start_flag": "maintain",
  "headline_area": "love",
+ "topic_area": "love",
  "hard": true,
  "notification": "A good day. 2:46pm is a good hour for keeping a promise.",
  "lines_used": [
@@ -87,7 +88,8 @@
    "headline": "Your good hour was at 2:46pm. The rest of the day runs steady.",
    "summary": "Tomorrow's good hour opens at 8:42am."
   },
-  "theme": "Today leans towards the people around you. Conversations go further than tasks.",
+  "theme": "Today is still a people day. This time, listening counts more than talking.",
+  "theme_past": "We read it as another people day.",
   "headlines": {
    "before": "A good day, at its best from 2:46pm.",
    "during": "You're in the best part of today, until 3:38pm.",
@@ -95,10 +97,10 @@
    "after_day": "A strong afternoon, with momentum on your side."
   },
   "unders": {
-   "before": "Today leans towards the people around you. Conversations go further than tasks.",
-   "during": "Today leans towards the people around you. Conversations go further than tasks.",
-   "after": "The day still leans towards the people around you.",
-   "after_day": "Today leans towards the people around you. Conversations go further than tasks."
+   "before": "Today is still a people day. This time, listening counts more than talking.",
+   "during": "Today is still a people day. This time, listening counts more than talking.",
+   "after": "The day is still a people day.",
+   "after_day": "Today is still a people day. This time, listening counts more than talking."
   },
   "tomorrow": {
    "label": "Tomorrow's hour",
@@ -115,7 +117,7 @@
     "end": "2026-12-02T12:00:00+05:30",
     "feel": "Easy",
     "band": "good",
-    "line": "An easy start. The awkward task feels lighter early on."
+    "line": "If there's a task you've been putting off, the morning suits it."
    },
    {
     "id": "afternoon",
@@ -249,7 +251,8 @@
    "headline": "{name}'s good hour was at 2:46pm. The rest of the day runs steady.",
    "summary": "Tomorrow's good hour opens at 8:42am."
   },
-  "theme": "Today leans towards the people around them. Conversations go further than tasks.",
+  "theme": "Today is still a people day. This time, listening counts more than talking.",
+  "theme_past": "We read it as another people day.",
   "headlines": {
    "before": "A good day, at its best from 2:46pm.",
    "during": "{name} is in the best part of today, until 3:38pm.",
@@ -257,10 +260,10 @@
    "after_day": "A strong afternoon, with momentum on their side."
   },
   "unders": {
-   "before": "Today leans towards the people around them. Conversations go further than tasks.",
-   "during": "Today leans towards the people around them. Conversations go further than tasks.",
-   "after": "The day still leans towards the people around them.",
-   "after_day": "Today leans towards the people around them. Conversations go further than tasks."
+   "before": "Today is still a people day. This time, listening counts more than talking.",
+   "during": "Today is still a people day. This time, listening counts more than talking.",
+   "after": "The day is still a people day.",
+   "after_day": "Today is still a people day. This time, listening counts more than talking."
   },
   "tomorrow": {
    "label": "Tomorrow's hour",
@@ -277,7 +280,7 @@
     "end": "2026-12-02T12:00:00+05:30",
     "feel": "Easy",
     "band": "good",
-    "line": "An easy start. The awkward task feels lighter early on."
+    "line": "If there's a task they've been putting off, the morning suits it."
    },
    {
     "id": "afternoon",

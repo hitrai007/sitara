@@ -23,7 +23,7 @@ Future<void> showDayForSheet(BuildContext context) {
     showDragHandle: true,
     isScrollControlled: true,
     shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(28))),
-    builder: (_) => _DayForSheet(host: context),
+    builder: (_) => SheetClose(child: _DayForSheet(host: context)),
   );
 }
 

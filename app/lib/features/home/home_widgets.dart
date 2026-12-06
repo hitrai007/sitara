@@ -499,7 +499,7 @@ Future<void> showFakeDoorSheet(BuildContext context, {required String id, requir
     shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(28))),
     builder: (ctx) => Padding(
       padding: EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(ctx).bottom),
-      child: _FakeDoorSheet(id: id, title: title),
+      child: SheetClose(child: _FakeDoorSheet(id: id, title: title)),
     ),
   );
 }
@@ -616,12 +616,20 @@ class _FakeDoorSheetState extends State<_FakeDoorSheet> {
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text('Launching soon', style: SitaraType.label(11, color: SitaraColors.dusk)),
+          // The same "COMING SOON" pill as Ask Sitara and the daily note row, and no promise the
+          // feature is nearly done: it is phase 2 (6 Dec 2026).
+          Container(
+            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+            decoration: BoxDecoration(
+              color: SitaraColors.dusk.withValues(alpha: 0.14),
+              borderRadius: BorderRadius.circular(99),
+            ),
+            child: Text('COMING SOON', style: SitaraType.label(10, color: SitaraColors.dusk)),
+          ),
           const SizedBox(height: 10),
           Text(widget.title, style: SitaraType.display(26)),
           const SizedBox(height: 10),
-          Text('We are putting the finishing touches on this. Want a quiet note when it is ready?',
-              style: SitaraType.body(16)),
+          Text('Want a quiet note when it\'s ready?', style: SitaraType.body(16)),
           const SizedBox(height: 28),
           AnimatedSwitcher(
             duration: SitaraMotion.calm,

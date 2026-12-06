@@ -8,6 +8,7 @@
  "tone": "steady",
  "start_flag": "begin",
  "headline_area": "money",
+ "topic_area": "money",
  "hard": false,
  "notification": "A steady day. 8:26am is a good hour for asking for what you need.",
  "lines_used": [
@@ -74,6 +75,7 @@
    "summary": "Tomorrow's good hour opens at 7:46am."
   },
   "theme": "Today leans towards money and the practical side of life. Small sums matter.",
+  "theme_past": "We read it as a day that leaned towards money and the practical side of life.",
   "headlines": {
    "before": "A steady day, with its best hour at 8:26am.",
    "during": "This is the easiest stretch of your day, until 9:06am.",
@@ -101,7 +103,7 @@
     "end": "2026-12-01T12:00:00+00:00",
     "feel": "Easy",
     "band": "good",
-    "line": "The clearest part of the day from 8:26am. An easy start. The awkward task feels lighter early on."
+    "line": "The clearest part of the day from 8:26am. If there's a task you've been putting off, the morning suits it."
    },
    {
     "id": "afternoon",
@@ -221,6 +223,7 @@
    "summary": "Tomorrow's good hour opens at 7:46am."
   },
   "theme": "Today leans towards money and the practical side of life. Small sums matter.",
+  "theme_past": "We read it as a day that leaned towards money and the practical side of life.",
   "headlines": {
    "before": "A steady day, with its best hour at 8:26am.",
    "during": "This is the easiest stretch of {name}'s day, until 9:06am.",
@@ -248,7 +251,7 @@
     "end": "2026-12-01T12:00:00+00:00",
     "feel": "Easy",
     "band": "good",
-    "line": "The clearest part of the day from 8:26am. An easy start. The awkward task feels lighter early on."
+    "line": "The clearest part of the day from 8:26am. If there's a task they've been putting off, the morning suits it."
    },
    {
     "id": "afternoon",

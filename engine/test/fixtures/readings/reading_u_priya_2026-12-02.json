@@ -8,14 +8,16 @@
  "tone": "strong",
  "start_flag": "maintain",
  "headline_area": "money",
+ "topic_area": "money",
  "hard": false,
  "notification": "A bright day. Around 3 to 5pm is your good window.",
  "lines_used": [
   "Energy is good today, and it suits something active.",
   "Things you've started move more easily today.",
+  "A regular morning, good for getting small things out of the way.",
   "A lively end to the day.",
   "A lively day, good for a workout or a long walk.",
-  "Work moves well today. A good day for the follow-up.",
+  "Work moves well today. A good day for following up.",
   "small:jupiter-7"
  ],
  "home": {
@@ -24,7 +26,7 @@
   "chapters": [
    {
     "label": "Until 3pm",
-    "text": "Steady work. The bigger thing fits your hour better."
+    "text": "Steady work. Anything big fits your hour better."
    },
    {
     "label": "3 to 5pm",
@@ -92,6 +94,7 @@
    "summary": "Tomorrow brings a new hour."
   },
   "theme": "Today leans towards money and the practical side of life. Small sums matter.",
+  "theme_past": "We read it as a day that leaned towards money and the practical side of life.",
   "headlines": {
    "before": "A bright day, at its best in the afternoon.",
    "during": "Your good window is now, until 5pm.",
@@ -112,9 +115,9 @@
     "range": "until 12pm",
     "start": "2026-12-02T07:05:21-08:00",
     "end": "2026-12-02T12:00:00-08:00",
-    "feel": "Clear and bright",
-    "band": "strong",
-    "line": "A good start, and a good time for the harder thing."
+    "feel": "A slow patch",
+    "band": "steady",
+    "line": "A stuck stretch from 11:56am to 1:09pm. Otherwise, a regular morning, good for getting small things out of the way."
    },
    {
     "id": "afternoon",
@@ -124,7 +127,7 @@
     "end": "2026-12-02T17:00:00-08:00",
     "feel": "Patchy, then clear",
     "band": "strong",
-    "line": "A stuck stretch from 11:56am to 1:09pm. Then the clearest part of the day from 3pm."
+    "line": "The stuck stretch runs on until 1:09pm. Then the clearest part of the day from 3pm."
    },
    {
     "id": "evening",
@@ -150,7 +153,7 @@
     "area": "work",
     "name": "Work",
     "word": "moving",
-    "text": "Work moves well today. A good day for the follow-up.",
+    "text": "Work moves well today. A good day for following up.",
     "lean": true
    },
    {
@@ -206,7 +209,7 @@
   "chapters": [
    {
     "label": "Until 3pm",
-    "text": "Steady work. The bigger thing fits {name}'s hour better."
+    "text": "Steady work. Anything big fits {name}'s hour better."
    },
    {
     "label": "3 to 5pm",
@@ -274,6 +277,7 @@
    "summary": "Tomorrow brings a new hour."
   },
   "theme": "Today leans towards money and the practical side of life. Small sums matter.",
+  "theme_past": "We read it as a day that leaned towards money and the practical side of life.",
   "headlines": {
    "before": "A bright day, at its best in the afternoon.",
    "during": "{name}'s good window is now, until 5pm.",
@@ -294,9 +298,9 @@
     "range": "until 12pm",
     "start": "2026-12-02T07:05:21-08:00",
     "end": "2026-12-02T12:00:00-08:00",
-    "feel": "Clear and bright",
-    "band": "strong",
-    "line": "A good start, and a good time for the harder thing."
+    "feel": "A slow patch",
+    "band": "steady",
+    "line": "A stuck stretch from 11:56am to 1:09pm. Otherwise, a regular morning, good for getting small things out of the way."
    },
    {
     "id": "afternoon",
@@ -306,7 +310,7 @@
     "end": "2026-12-02T17:00:00-08:00",
     "feel": "Patchy, then clear",
     "band": "strong",
-    "line": "A stuck stretch from 11:56am to 1:09pm. Then the clearest part of the day from 3pm."
+    "line": "The stuck stretch runs on until 1:09pm. Then the clearest part of the day from 3pm."
    },
    {
     "id": "evening",
@@ -332,7 +336,7 @@
     "area": "work",
     "name": "Work",
     "word": "moving",
-    "text": "Work moves well today. A good day for the follow-up.",
+    "text": "Work moves well today. A good day for following up.",
     "lean": true
    },
    {

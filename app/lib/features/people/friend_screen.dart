@@ -5,6 +5,7 @@ import '../../core/theme.dart';
 import '../../core/time_format.dart';
 import '../../data/models.dart';
 import '../../data/repository.dart';
+import '../../services/analytics.dart';
 import '../../services/engine.dart';
 import '../../services/person_days.dart';
 import '../../state/profile.dart';
@@ -43,7 +44,10 @@ Future<SharedDay?> sharedDayFor(ProfileController p, Person f) async {
   // Real engine (v0.9.4): the `person` function returns the hours you share, from both charts.
   if (Engine.servesSelf(p)) {
     final days = await PersonDays.of(f, fallbackCity: p.currentPlace);
-    if (days == null) return null;
+    if (days == null) {
+      debugPrint('Sitara you-two: no days (offline, server error, or no place to work from)');
+      return null;
+    }
     final today = days.shared(0);
     final now = DateTime.now();
     bool ahead(String iso) => DateTime.parse(iso).isAfter(now);
@@ -94,12 +98,27 @@ Future<SharedDay?> sharedDayFor(ProfileController p, Person f) async {
 class _FriendScreenState extends State<FriendScreen> {
   Future<SharedDay?>? _shared;
 
+  /// Never an endless wait (6 Dec 2026): at most 20 seconds, and any error or empty answer shows a
+  /// calm message with Try again and Back instead of the loading dots.
+  static Future<SharedDay?> _guarded(ProfileController p, Person f) async {
+    final started = DateTime.now();
+    try {
+      final s = await sharedDayFor(p, f).timeout(const Duration(seconds: 20));
+      if (s == null) Analytics.error('person', 'server_error', waitS: DateTime.now().difference(started).inSeconds);
+      return s;
+    } catch (e) {
+      debugPrint('Sitara you-two: failed ($e)');
+      Analytics.error('person', Analytics.codeFor(e), waitS: DateTime.now().difference(started).inSeconds);
+      return null;
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final p = ProfileScope.of(context);
     final f = p.people.where((x) => x.id == widget.personId).firstOrNull;
     if (f == null) return const Scaffold(body: SizedBox.shrink());
-    _shared ??= sharedDayFor(p, f);
+    _shared ??= _guarded(p, f);
     final myMoon = p.moonSign ?? 'Leo';
     return Scaffold(
       body: Stack(children: [
@@ -109,8 +128,26 @@ class _FriendScreenState extends State<FriendScreen> {
           child: FutureBuilder<SharedDay?>(
             future: _shared,
             builder: (context, snap) {
-              if (!snap.hasData) return const Center(child: ConvergingDots());
-              final s = snap.data!;
+              if (snap.connectionState != ConnectionState.done) return const Center(child: ConvergingDots());
+              final s = snap.data;
+              if (s == null) {
+                return Center(
+                  child: Padding(
+                    padding: const EdgeInsets.all(32),
+                    child: Column(mainAxisSize: MainAxisSize.min, children: [
+                      Text('We could not open your day with ${f.name} right now. Please try again in a moment.',
+                          textAlign: TextAlign.center, style: SitaraType.body(16)),
+                      const SizedBox(height: 16),
+                      TextButton(
+                        onPressed: () => setState(() => _shared = null),
+                        style: TextButton.styleFrom(foregroundColor: SitaraColors.ink),
+                        child: Text('Try again', style: SitaraType.body(15, color: SitaraColors.ink, weight: FontWeight.w600)),
+                      ),
+                      QuietButton(label: 'Back', onPressed: () => Navigator.of(context).pop()),
+                    ]),
+                  ),
+                );
+              }
               final exact = s.hour != null;
               return ListView(
                 padding: const EdgeInsets.fromLTRB(28, 8, 28, 32),

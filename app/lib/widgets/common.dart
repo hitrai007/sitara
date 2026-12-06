@@ -225,3 +225,25 @@ class SignChip extends StatelessWidget {
     );
   }
 }
+
+/// A quiet close (×) at the top right of a tall bottom sheet (6 Dec 2026). An iPhone has no back
+/// gesture for sheets, and a sheet that fills the screen leaves almost no dim strip to tap, so Richa
+/// had no way out of "Send a good wish". Same on Android and iPhone; muted, nothing decorative.
+class SheetClose extends StatelessWidget {
+  const SheetClose({super.key, required this.child});
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) => Stack(children: [
+        child,
+        Positioned(
+          top: 0,
+          right: 6,
+          child: IconButton(
+            onPressed: () => Navigator.of(context).maybePop(),
+            icon: const Icon(Icons.close_rounded, color: SitaraColors.muted, size: 22),
+            tooltip: 'Close',
+          ),
+        ),
+      ]);
+}

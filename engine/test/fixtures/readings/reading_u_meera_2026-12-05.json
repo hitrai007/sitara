@@ -8,12 +8,13 @@
  "tone": "steady",
  "start_flag": "maintain",
  "headline_area": "work",
+ "topic_area": "work",
  "hard": false,
  "notification": "A steady day. 5:22pm is a good hour for emails, calls and paperwork.",
  "lines_used": [
   "A good hour for {use}.",
   "A regular morning, good for getting small things out of the way.",
-  "An unremarkable afternoon, easy to get through.",
+  "Fine for routine work and small jobs.",
   "The clearest part of your day is now, until {t}.",
   "A plain, steady evening.",
   "Energy is up today. A good day to get moving.",
@@ -79,6 +80,7 @@
    "summary": "Tomorrow's good hour opens at 10:28am."
   },
   "theme": "Today leans towards work and getting things done. Steady effort counts more than talk.",
+  "theme_past": "We read it as a day that leaned towards work and getting things done.",
   "headlines": {
    "before": "A steady day, with its best hour at 5:22pm.",
    "during": "The clearest part of your day is now, until 6:31pm.",
@@ -116,7 +118,7 @@
     "end": "2026-12-05T17:00:00+05:30",
     "feel": "Even",
     "band": "steady",
-    "line": "An unremarkable afternoon, easy to get through."
+    "line": "Fine for routine work and small jobs."
    },
    {
     "id": "evening",
@@ -231,6 +233,7 @@
    "summary": "Tomorrow's good hour opens at 10:28am."
   },
   "theme": "Today leans towards work and getting things done. Steady effort counts more than talk.",
+  "theme_past": "We read it as a day that leaned towards work and getting things done.",
   "headlines": {
    "before": "A steady day, with its best hour at 5:22pm.",
    "during": "The clearest part of {name}'s day is now, until 6:31pm.",
@@ -268,7 +271,7 @@
     "end": "2026-12-05T17:00:00+05:30",
     "feel": "Even",
     "band": "steady",
-    "line": "An unremarkable afternoon, easy to get through."
+    "line": "Fine for routine work and small jobs."
    },
    {
     "id": "evening",

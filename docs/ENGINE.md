@@ -765,7 +765,10 @@ that contains the person's first name (read from the template reading on our sid
 the capitalised name mid-sentence or as an opening "Name,", so names that are also words do not
 trip it). `test/server.test.ts` asserts the request body carries none of these.
 
-**The prompt** (`prompt.ts`, version `writer-v3`, 4 Dec 2026; the blind test's first run used
+**The prompt** (`prompt.ts`, version `writer-v4` since 6 Dec 2026, which adds rule 14: the headline must
+not read the same as `yesterday_headline` from the facts, and must not lean on "again" or "still";
+`writer.ts` also rejects an output whose headline has the same shape as yesterday's, times ignored.
+Before that `writer-v3`, 4 Dec 2026; the blind test's first run used
 `writer-v1`, the second `writer-v2`; v3 adds: never a "so..." add-on after what the hour suits, never
 an object, fact or feeling the draft lacks, no coaching, and the engine's "stuck stretch" stays
 "stuck"): the voice guide's philosophy and rules (`docs/voice-guide.md`), plus: keep every time
@@ -922,6 +925,16 @@ counts them, so the hit rate can be checked.
 about ₹550 a month against about ₹1,350 when every person got today and tomorrow written each
 night whether they opened or not. Inactive people cost nothing.
 
+**The 10-second limit** (error plan decision 4, Hitesh 6 Dec 2026). On a live open, `writeLive` in
+`supabase/functions/_shared/common.ts` races the writer against `WRITE_LIMIT_MS` (10 s), counted from
+the moment the facts are sent to the phone. If the writer has not answered, the template version is
+saved and sent, the late answer is dropped, and that day stays in template wording, because a
+reading never changes once seen. Measured 6 Dec 2026: 20 Sonnet calls took 1.9 to 2.6 s (median 2.3);
+a retry adds about 2.5 s, so the limit trips only in an outage or a hang. The writer returns the
+whole reading after validation (it is not token-streamed), so "first text" and "reading ready" are
+the same moment. Recorded as `slow_write` in `ops_events`. The nightly batch and `collect` retries
+have no limit (nobody is waiting).
+
 **Alerts** (approved by Hitesh 4 Dec 2026). The writer falls back to the template silently, so a
 revoked key, an empty balance or an Anthropic outage would otherwise go unnoticed. `collect` runs
 these checks every 15 minutes (`engine/src/server/alerts.ts`) and emails hello@sitara.today (which
@@ -933,6 +946,13 @@ forwards to the project Gmail) through Resend, at most once per problem per day 
 - `nothing_written`: no AI-written reading saved in 26 hours while people have charts (the
   schedules or functions have stopped);
 - `api_error`: a live writer call failed on the API itself (401 or 403 key, billing, 5xx or 529).
+Added in v0.9.6 (error plan, `opsProblems` and `noteProblem` in `alerts.ts`, counts from the
+`ops_events` table of `supabase/0010_errors.sql`):
+- `server_errors`: 5 or more server failures in 15 minutes;
+- `app_error_<code>`: 20 or more of one app error code in an hour (from phones, unlinked);
+- `slow_write`: 5 or more readings in an hour hit the 10-second template fallback;
+- `usage_database`, `usage_storage`: 80% of the limits in `app_config`;
+- `push_failed` (notify): more than 10% of a run's daily notes failed (at least 2).
 Cost: ₹0 (Resend's free tier is 3,000 emails a month; alerts are a handful at most).
 
 Every time zone reaches 6pm at one whole UTC hour (India's +5:30 at 12:30 UTC, picked up by the

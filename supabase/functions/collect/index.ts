@@ -8,7 +8,7 @@
 
 import { admin, anthropic, fromCron, json, type ProfileRow, saveIfAbsent, storedReading, writeLive } from "../_shared/common.ts";
 import { usd } from "../_shared/engine/server/day.ts";
-import { apiProblem, findProblems, type Problem } from "../_shared/engine/server/alerts.ts";
+import { apiProblem, findProblems, opsProblems, type Problem } from "../_shared/engine/server/alerts.ts";
 import { sendAlerts } from "../_shared/alert.ts";
 import { checkOutput, DEFAULT_MODEL } from "../_shared/engine/writer/writer.ts";
 import { WRITER_PROMPT_VERSION } from "../_shared/engine/writer/prompt.ts";
@@ -95,6 +95,37 @@ Deno.serve(async (req) => {
     db.from("readings").select("updated_at").eq("status", "written").order("updated_at", { ascending: false }).limit(1),
   ]);
   alerts.push(...findProblems(recentRuns ?? [], new Date(), people ?? 0, last?.[0]?.updated_at ?? null));
+  try { alerts.push(...opsProblems(await opsCounts(db))); } catch (e) { console.error("ops checks", String(e)); }
   await sendAlerts(db, alerts);
   return json({ ok: true, collected: report, alerts: alerts.map((p) => p.key) });
 });
+
+/** What the error checks need (error plan, 6 Dec 2026): recent failures from ops_events, and
+ *  database and storage size against the limits in app_config (0010_errors.sql). */
+// deno-lint-ignore no-explicit-any
+async function opsCounts(db: any) {
+  const t = Date.now();
+  const m15 = new Date(t - 15 * 60e3).toISOString(), h1 = new Date(t - 3600e3).toISOString();
+  const [srv, slow, app, usage, cfg] = await Promise.all([
+    db.from("ops_events").select("id", { count: "exact", head: true }).eq("source", "server")
+      .not("code", "in", "(slow_write,writer_failed_checks,note_failed)").gte("at", m15),
+    db.from("ops_events").select("id", { count: "exact", head: true }).eq("code", "slow_write").gte("at", h1),
+    db.from("ops_events").select("code, where_").eq("source", "app").gte("at", h1).limit(5000),
+    db.rpc("ops_usage"),
+    db.from("app_config").select("key, value").in("key", ["limit_db_bytes", "limit_storage_bytes"]),
+  ]);
+  const tally = new Map<string, { code: string; where: string | null; n: number }>();
+  for (const r of app.data ?? []) {
+    const k = `${r.code}|${r.where_ ?? ""}`;
+    const v = tally.get(k) ?? { code: r.code, where: r.where_ ?? null, n: 0 };
+    v.n++; tally.set(k, v);
+  }
+  const top = [...tally.values()].sort((a, b) => b.n - a.n)[0] ?? null;
+  const lim = Object.fromEntries((cfg.data ?? []).map((r: { key: string; value: string }) => [r.key, Number(r.value)]));
+  const u = Array.isArray(usage.data) ? usage.data[0] : usage.data;
+  return {
+    server15m: srv.count ?? 0, slow1h: slow.count ?? 0, topAppError: top,
+    db: u ? { used: Number(u.db_bytes), limit: lim.limit_db_bytes ?? 0 } : null,
+    storage: u ? { used: Number(u.storage_bytes), limit: lim.limit_storage_bytes ?? 0 } : null,
+  };
+}

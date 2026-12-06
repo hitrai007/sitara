@@ -8,6 +8,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../data/models.dart';
 import '../state/profile.dart';
+import 'analytics.dart';
 import 'auth.dart';
 import 'local_store.dart';
 
@@ -55,6 +56,23 @@ class Engine {
   /// The engine's facts for a day still being written (good hour, part feels), by date. Kept in
   /// memory only: they are shown while the words arrive, and the reading replaces them.
   final facts = <String, Json>{};
+
+  /// What went wrong on the last server call, for the calm lines on Today (error plan, 6 Dec 2026):
+  /// "offline" (no connection or no answer in time), "server" (the server answered with an error),
+  /// or null once a call works again.
+  final trouble = ValueNotifier<String?>(null);
+
+  void _failed(String where, Object? e, {int? waitS}) {
+    final code = e == null ? 'server_error' : Analytics.codeFor(e);
+    trouble.value = code == 'server_error' ? 'server' : 'offline';
+    Analytics.error(where, code, waitS: waitS);
+  }
+
+  /// True after an edit of the person's own details could not be saved (error plan, 6 Dec 2026).
+  /// Home shows "We could not save that just now..." once and sets it back. The details stay on
+  /// the phone, and the next open saves them again (ensureToday calls save).
+  final saveFailed = ValueNotifier<bool>(false);
+
   String? _savedRow; // the last profile row the server accepted, to skip needless writes
   final _inflight = <String, Future<bool>>{}; // one refresh per day ("today", "tomorrow")
   DateTime? _lastOpen;
@@ -179,6 +197,7 @@ class Engine {
       return true;
     } catch (e) {
       debugPrint('Sitara engine: save failed ($e)');
+      Analytics.error('save', Analytics.codeFor(e) == 'server_error' ? 'save_failed' : Analytics.codeFor(e));
       return false;
     }
   }
@@ -196,6 +215,8 @@ class Engine {
 
   Future<bool> _refresh(String day, String source) async {
     generation.value++;
+    final started = DateTime.now();
+    int waited() => DateTime.now().difference(started).inSeconds;
     final client = http.Client();
     try {
       if (await _uid() == null) return false;
@@ -213,6 +234,7 @@ class Engine {
         final res = await client.send(req);
         if (res.statusCode != 200) {
           debugPrint('Sitara engine: refresh $day answered ${res.statusCode} (${await res.stream.bytesToString()})');
+          _failed(day, null, waitS: waited());
           return false;
         }
         if (wait != null) LocalStore.instance.lastWaitMs = null;
@@ -220,13 +242,21 @@ class Engine {
         // without streaming sends one object, with or without the reading; a pull covers that.
         await for (final line in res.stream.transform(utf8.decoder).transform(const LineSplitter())) {
           if (line.trim().isEmpty) continue;
-          _take((jsonDecode(line) as Map).cast<String, dynamic>());
+          final m = (jsonDecode(line) as Map).cast<String, dynamic>();
+          if (m['type'] == 'error') {
+            // The server failed after the facts (it records the reason itself).
+            _failed(day, null, waitS: waited());
+            return false;
+          }
+          _take(m);
         }
+        trouble.value = null;
         return true;
       }()
           .timeout(const Duration(seconds: 75));
     } catch (e) {
       debugPrint('Sitara engine: refresh $day failed ($e)');
+      _failed(day, e, waitS: waited());
       return false;
     } finally {
       client.close();
@@ -291,6 +321,7 @@ class Engine {
       return changed;
     } catch (e) {
       debugPrint('Sitara engine: pull failed ($e)');
+      trouble.value = Analytics.codeFor(e) == 'server_error' ? 'server' : 'offline';
       return false;
     }
   }
@@ -349,7 +380,11 @@ class Engine {
     // Claim today's refresh slot at once, so a screen asking for today waits for the new day
     // instead of reading the old one back. "edit" tells the server to drop today and later days.
     _inflight['today'] = () async {
-      return await save(p) && await _refresh('today', 'edit');
+      if (!await save(p)) {
+        saveFailed.value = true;
+        return false;
+      }
+      return await _refresh('today', 'edit');
     }()
         .whenComplete(() {
           _inflight.remove('today');

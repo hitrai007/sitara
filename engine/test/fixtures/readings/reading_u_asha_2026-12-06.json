@@ -8,13 +8,14 @@
  "tone": "steady",
  "start_flag": "maintain",
  "headline_area": "love",
+ "topic_area": "love",
  "hard": false,
  "notification": "A steady day. 5:51pm is a good hour for planning a family occasion.",
  "lines_used": [
   "That hour suits {use}.",
   "An unhurried start, which suits routine work.",
   "A smooth afternoon, fine for routine work.",
-  "An even evening that asks little of you.",
+  "An evening that asks little of you.",
   "Right now is the clearest it gets today, until {t}.",
   "An ordinary evening.",
   "small:moon-3"
@@ -78,7 +79,8 @@
    "headline": "Your good hour was at 5:51pm. The rest of the day runs steady.",
    "summary": "Tomorrow's good hour opens at 9:20am."
   },
-  "theme": "Today leans towards the people around you. Conversations go further than tasks.",
+  "theme": "Today is still a people day. This time, listening counts more than talking.",
+  "theme_past": "We read it as another people day.",
   "headlines": {
    "before": "A steady day, with its best hour at 5:51pm.",
    "during": "Right now is the clearest it gets today, until 6:54pm.",
@@ -86,10 +88,10 @@
    "after_day": "An even afternoon ahead."
   },
   "unders": {
-   "before": "Today leans towards the people around you. Conversations go further than tasks.",
-   "during": "Today leans towards the people around you. Conversations go further than tasks.",
-   "after": "The day still leans towards the people around you.",
-   "after_day": "Today leans towards the people around you. Conversations go further than tasks."
+   "before": "Today is still a people day. This time, listening counts more than talking.",
+   "during": "Today is still a people day. This time, listening counts more than talking.",
+   "after": "The day is still a people day.",
+   "after_day": "Today is still a people day. This time, listening counts more than talking."
   },
   "tomorrow": {
    "label": "Tomorrow's hour",
@@ -114,9 +116,9 @@
     "range": "12 to 5pm",
     "start": "2026-12-06T12:00:00+05:30",
     "end": "2026-12-06T17:00:00+05:30",
-    "feel": "Still even",
+    "feel": "A slow patch",
     "band": "steady",
-    "line": "A smooth afternoon, fine for routine work."
+    "line": "A stuck stretch from 4:26pm to 5:51pm. Otherwise, a smooth afternoon, fine for routine work."
    },
    {
     "id": "evening",
@@ -126,7 +128,7 @@
     "end": "2026-12-06T22:00:00+05:30",
     "feel": "Patchy, then clear",
     "band": "steady",
-    "line": "A stuck stretch from 4:26pm to 5:51pm. Then the clearest part of the day from 5:51pm."
+    "line": "The stuck stretch runs on until 5:51pm. Then the clearest part of the day from 5:51pm."
    }
   ],
   "parts_summary": null,
@@ -214,7 +216,8 @@
    "headline": "{name}'s good hour was at 5:51pm. The rest of the day runs steady.",
    "summary": "Tomorrow's good hour opens at 9:20am."
   },
-  "theme": "Today leans towards the people around them. Conversations go further than tasks.",
+  "theme": "Today is still a people day. This time, listening counts more than talking.",
+  "theme_past": "We read it as another people day.",
   "headlines": {
    "before": "A steady day, with its best hour at 5:51pm.",
    "during": "Right now is the clearest it gets today, until 6:54pm.",
@@ -222,10 +225,10 @@
    "after_day": "An even afternoon ahead."
   },
   "unders": {
-   "before": "Today leans towards the people around them. Conversations go further than tasks.",
-   "during": "Today leans towards the people around them. Conversations go further than tasks.",
-   "after": "The day still leans towards the people around them.",
-   "after_day": "Today leans towards the people around them. Conversations go further than tasks."
+   "before": "Today is still a people day. This time, listening counts more than talking.",
+   "during": "Today is still a people day. This time, listening counts more than talking.",
+   "after": "The day is still a people day.",
+   "after_day": "Today is still a people day. This time, listening counts more than talking."
   },
   "tomorrow": {
    "label": "Tomorrow's hour",
@@ -250,9 +253,9 @@
     "range": "12 to 5pm",
     "start": "2026-12-06T12:00:00+05:30",
     "end": "2026-12-06T17:00:00+05:30",
-    "feel": "Still even",
+    "feel": "A slow patch",
     "band": "steady",
-    "line": "A smooth afternoon, fine for routine work."
+    "line": "A stuck stretch from 4:26pm to 5:51pm. Otherwise, a smooth afternoon, fine for routine work."
    },
    {
     "id": "evening",
@@ -262,7 +265,7 @@
     "end": "2026-12-06T22:00:00+05:30",
     "feel": "Patchy, then clear",
     "band": "steady",
-    "line": "A stuck stretch from 4:26pm to 5:51pm. Then the clearest part of the day from 5:51pm."
+    "line": "The stuck stretch runs on until 5:51pm. Then the clearest part of the day from 5:51pm."
    }
   ],
   "parts_summary": null,

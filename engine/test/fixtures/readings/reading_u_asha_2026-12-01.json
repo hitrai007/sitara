@@ -8,6 +8,7 @@
  "tone": "split",
  "start_flag": "maintain",
  "headline_area": "love",
+ "topic_area": "love",
  "hard": true,
  "notification": "A good day. 4:53pm is a good hour for family and the people closest to you.",
  "lines_used": [
@@ -104,6 +105,7 @@
    "summary": "Tomorrow's good hour opens at 2:02pm."
   },
   "theme": "Today leans towards the people around you. Conversations go further than tasks.",
+  "theme_past": "We read it as a day that leaned towards the people around you.",
   "headlines": {
    "before": "A good day, at its best from 4:53pm.",
    "during": "Right now is the clearest it gets today, until 5:50pm.",
@@ -131,7 +133,7 @@
     "end": "2026-12-01T12:00:00+05:30",
     "feel": "Easy",
     "band": "good",
-    "line": "An easy start. The awkward task feels lighter early on."
+    "line": "If there's a task you've been putting off, the morning suits it."
    },
    {
     "id": "afternoon",
@@ -301,6 +303,7 @@
    "summary": "Tomorrow's good hour opens at 2:02pm."
   },
   "theme": "Today leans towards the people around them. Conversations go further than tasks.",
+  "theme_past": "We read it as a day that leaned towards the people around them.",
   "headlines": {
    "before": "A good day, at its best from 4:53pm.",
    "during": "Right now is the clearest it gets today, until 5:50pm.",
@@ -328,7 +331,7 @@
     "end": "2026-12-01T12:00:00+05:30",
     "feel": "Easy",
     "band": "good",
-    "line": "An easy start. The awkward task feels lighter early on."
+    "line": "If there's a task they've been putting off, the morning suits it."
    },
    {
     "id": "afternoon",
