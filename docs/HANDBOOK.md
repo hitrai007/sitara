@@ -1922,8 +1922,10 @@ the 6.1 or 6.3 inch iPhone size and rejected 1320x2868 there (that larger set is
   No word repeats one already in the name or subtitle, because Apple searches them together.
 - **Category** Lifestyle, no secondary. **Age rating** answers give 9+, then "Override to Higher Age
   Rating", 18+, to match the terms and Play. **Sign-in required for review:** unticked (no login).
-- **App Privacy label:** Name, Coarse Location (typed city), Other User Content (birth details),
-  User ID, and Device ID once the daily note ships (push token); all linked, App Functionality only, no tracking. Keep in step with `PrivacyInfo.xcprivacy`.
+- **App Privacy label (v0.9.5, 6 Dec 2026):** Name, Coarse Location (typed city), Other User Content
+  (birth details), User ID, Device ID (the daily note's push token), Product Interaction (usage events,
+  App Functionality and Analytics), Other Diagnostic Data and Other Data Types; all linked to the
+  user, no tracking. `PrivacyInfo.xcprivacy` declares the first six; keep the two in step.
 - **Countries:** every country except China mainland (extra licensing, and the AI writer is not
   offered there), **EU included from day 1** (Hitesh, 5 Dec 2026, reversing an earlier "EU off at
   launch"). Including the EU needs **DSA trader status** (the EU Digital Services Act: address, phone
@@ -2238,7 +2240,7 @@ slow motion theme, honest notification copy, Supabase anonymous accounts. Every 
 | 1 Dec 2026 | v0.1.1 | After Grok's review: one story per day, type-only hour block, chapters, only moved areas, plain Why, wider window for unknown birth time, coming-soon follow-up question |
 | 1 Dec 2026 | v0.2.0 | Forecast-first voice ("It's the sky, not you, and it passes"), voice guide, what-the-hour-suits, when-it-gets-better look-ahead |
 | 1 Dec 2026 | | App named "Sitara" on the home screen; INTERNET permission for fonts; release APK side-loaded on Hitesh's phone; this handbook |
-| 6 Dec 2026 | | Good wish build (branch `claude/project-thread-c7xj4i`, merged with the daily note explainer and One small thing): Jupiter's hour good wish card about once a week, share menu, writing sheet, "Remind me"; one people space after the reading with "Shown on your Today screen" switches; Ask Sitara after Why; hours and "What moved today" switch at 5pm; One small thing card; two invite messages with pre-filled date and place and a link preview card; joining friends' birth time kept private; first-party analytics (`events` function, SQL 0009, report views) |
+| 6 Dec 2026 | v0.9.5 | Good wish build (version code 15; also the Yesterday "leans inward" fix and the daily note explainer) (branch `claude/project-thread-c7xj4i`, merged with the daily note explainer and One small thing): Jupiter's hour good wish card about once a week, share menu, writing sheet, "Remind me"; one people space after the reading with "Shown on your Today screen" switches; Ask Sitara after Why; hours and "What moved today" switch at 5pm; One small thing card; two invite messages with pre-filled date and place and a link preview card; joining friends' birth time kept private; first-party analytics (`events` function, SQL 0009, report views) |
 | 5 Dec 2026 | | Everything merged to main (app v0.9.1, engine and server, iOS project, App Store listing, this handbook). Writer privacy fix: no name or account id sent to the model. Website smart links live. EU included from day 1; App Store Connect filled; Apple trader declaration submitted; GDPR policy parked until the storage build; brand and store asset pack with a tracker (`/mnt/project-files/assets/`) |
 | 5 Dec 2026 | v0.9.2 | Google sign-in hidden until phase 2 (payments); Ask Sitara badge "Coming soon" and the sheet says "Not open yet. You're on the list, and we'll tell you here when it opens."; Yesterday's empty line reworded |
 | 5 Dec 2026 | | Smart invites, app side (branch `invites-smart-links`): Ask shares `sitara.today/i/<code>`, invite links open the installed app on iPhone and Android, iPhone first open claims its invite, "Got an invite link?" removed, names with accents fixed |

@@ -2,8 +2,20 @@
 
 Versions match `app/pubspec.yaml` and annotated git tags. Details for developers: `docs/HANDBOOK.md`.
 
-## Unreleased
+## v0.9.5 (6 Dec 2026)
 
+- **A good wish** (docs/good-wish.md): about once a week, a card in your people space suggests
+  sending someone a good wish in Jupiter's hour, with "Remind me", "Not today" and a writing sheet
+  with starters that fit the time. Send opens the phone's share options.
+- **People space:** one space after the reading. "Shown on your Today screen" switches (at most two)
+  in the people sheet. The share menu offers Send a good wish, Find our hour and Share today's card.
+- **One small thing** (D101) replaces the remedy card: one easy, free action tied to a planet in
+  today's sky, swapped for an after-dark one at sunset when it needs daylight.
+- **Today's order:** Ask Sitara comes after "Why this reading?". The hours block and "What moved
+  today" switch to their evening form at 5pm.
+- **Invites:** two invite messages (ask for a birth time, with date and place filled in; find our
+  hour) and a link preview card. Joining no longer sends your birth time.
+- **First-party analytics:** usage events with no names, birth details or free text (docs/analytics.md).
 - Yesterday's "We read it as..." line no longer goes blank on days whose theme "leans inward".
 - Daily note explained: the time sheet is now "Your daily note", says in one line what the note is,
   and shows a sample note (today's real line when there is one) with the chosen time. The home ask
