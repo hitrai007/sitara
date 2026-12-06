@@ -118,11 +118,11 @@ them). A weekly report is a matter of running `growth`, `retention` and `fake_do
   you have added (not who), and whether you sent an invite or a good wish. They are tied to your
   anonymous account, never include names, birth details or anything you type, are used only to improve
   Sitara, and are deleted with your data."
-- **Google Play Data safety**: add "App activity > App interactions", collected, not shared, purpose
-  "Analytics", not optional (it is part of the app), linked to the account id.
+- **Google Play Data safety**: add "App activity > App interactions", collected, not shared, purposes
+  "App functionality" and "Analytics" (the same events record which good-wish lines you have seen, so they are not repeated), not optional (it is part of the app), linked to the account id.
 - **App Store App Privacy**: add "Usage Data > Product Interaction", linked to the user (account id),
-  purpose "Analytics", not used for tracking. Update `PrivacyInfo.xcprivacy` with
-  `NSPrivacyCollectedDataTypeProductInteraction` (linked, not tracking, purpose Analytics).
+  purposes "Analytics" and "App Functionality", not used for tracking. Update `PrivacyInfo.xcprivacy` with
+  `NSPrivacyCollectedDataTypeProductInteraction` (linked, not tracking, purposes Analytics and App Functionality).
 
 ## 8. Changing what is counted
 

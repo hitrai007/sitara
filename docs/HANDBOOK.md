@@ -1895,12 +1895,12 @@ which forwards to Play; new installs still work through the referrer.
   about £490 a year, was the pick) is **not** being appointed yet: the trigger is about 100 users or
   the first sale, whichever comes first.
 - Consent in the app (8.1) and Delete my data (8.5) were approved by Hitesh and ship in v0.9.0.
-- **Lines to add with the good wish build (6 Dec 2026, drafts for Hitesh to approve; the website
-  thread puts them live with the build):** usage events (`docs/analytics.md` section 7), invite
+- **Lines for the good wish build (approved by Hitesh 6 Dec 2026; on sitara-web branch
+  `claude/privacy-goodwish-1796526470` with the GDPR draft, merged to main when v0.9.5 ships):** usage events (`docs/analytics.md` section 7), invite
   pre-fill and the joining friend's birth time staying private (`docs/good-wish.md` section 7). Store
   labels to add at the same time: Google Play Data safety "App activity > App interactions" (collected,
-  not shared, Analytics); App Store App Privacy "Usage Data > Product Interaction" (linked to the user,
-  Analytics, not tracking) and `NSPrivacyCollectedDataTypeProductInteraction` in `PrivacyInfo.xcprivacy`.
+  not shared, App functionality + Analytics); App Store App Privacy "Usage Data > Product Interaction" (linked to the user,
+  Analytics + App Functionality, not tracking; App Functionality because the same events stop good-wish lines repeating) and `NSPrivacyCollectedDataTypeProductInteraction` in `PrivacyInfo.xcprivacy`.
 - Rule (D83): no real person's data is stored until the consent line and this policy are live in the
   same build. Birth data is personal data under India's DPDP Act 2023 and the UK GDPR.
 
