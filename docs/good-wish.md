@@ -42,6 +42,9 @@ when people are added; or the good wish card with one line of shared hours under
 
 **The invites.** "Ask Riya" (Riya added without a birth time) and "Find our hour" (a friend not on your
 list) each have their own message, described in section 6.
+Their link preview card shows your good hour today, or tomorrow's once today's has passed (the sheet
+fetches tomorrow if needed, v0.9.7); with no hour it reads "FIND OUR HOUR / The hour that suits us both"
+(handbook 8.4).
 
 ## 2. Why it was built this way (the decisions)
 
