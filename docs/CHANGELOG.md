@@ -2,6 +2,17 @@
 
 Versions match `app/pubspec.yaml` and annotated git tags. Details for developers: `docs/HANDBOOK.md`.
 
+## v0.9.7 (6 Dec 2026)
+
+- **Smoother first screens:** the fonts ship inside the app (no download, no font swap on first
+  open), the date and time wheels no longer redraw the whole screen, and the name step closes the
+  keyboard before moving on.
+- **Reveal** shrinks to fit small phones and large text instead of running off the screen.
+- **Invites:** the birth-time ask greets by first name only. The Find our hour card uses tomorrow's
+  hour when today's is over, and never shows a lone "You ?".
+- **Where installs come from:** one install event with short channel labels, never an invite's code
+  or sender. Daily note delivery is counted per day and platform, with no account id (SQL 0011).
+
 ## v0.9.6 (6 Dec 2026)
 
 - **When things go wrong:** calm lines for offline, slow and save-failed; the app retries by itself
