@@ -1063,6 +1063,17 @@ nothing, because share_plus 10 threw and the error was swallowed. Now a failure 
 share options did not open. Please try again." and logs `Sitara share (where): ...`. Upgrading
 share_plus (13.x) is the longer-term fix.
 
+**A close (×) on tall sheets (6 Dec 2026).** An iPhone has no back gesture for bottom sheets, and a sheet
+that fills the screen leaves almost no dim strip to tap: on Richa's iPhone there was no way out of "Send a
+good wish". `SheetClose` (`lib/widgets/common.dart`) puts a muted × at the top right of the tall sheets:
+Send a good wish, the invite composer, This day is for, Settings and the Coming soon (fake door) sheets.
+Short sheets keep the drag handle and the dim strip.
+
+**Invite card in link previews (6 Dec 2026).** The app uploads the card fine (Storage held
+`h7dk8pzrsw6s.png`), but sitara.today looked for it with a HEAD request, which came back as not found, so
+the preview fell back to the general image. The site now reads one byte with a GET instead (sitara-web).
+WhatsApp keeps a preview per link, so test with a fresh invite.
+
 **Someone else's day on home (v0.9.4, Hitesh: "that context needs to change the available cards"):**
 no remedy, no Ask Sitara, no "See your day with someone you love" or Coming soon card. At the bottom,
 "Back to your day" ("Your own reading, from your own chart.") and "See someone else's day" ("Someone

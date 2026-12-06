@@ -499,7 +499,7 @@ Future<void> showFakeDoorSheet(BuildContext context, {required String id, requir
     shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(28))),
     builder: (ctx) => Padding(
       padding: EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(ctx).bottom),
-      child: _FakeDoorSheet(id: id, title: title),
+      child: SheetClose(child: _FakeDoorSheet(id: id, title: title)),
     ),
   );
 }

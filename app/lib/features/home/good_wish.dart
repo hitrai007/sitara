@@ -410,7 +410,7 @@ Future<bool> showWishComposer(BuildContext context,
     shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(28))),
     builder: (ctx) => Padding(
       padding: EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(ctx).bottom),
-      child: _WishComposer(to: to, from: from, block: block, date: date),
+      child: SheetClose(child: _WishComposer(to: to, from: from, block: block, date: date)),
     ),
   );
   return r == true;

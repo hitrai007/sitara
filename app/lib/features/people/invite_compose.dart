@@ -69,7 +69,7 @@ Future<void> showInviteComposer(BuildContext context, {Person? person}) {
     backgroundColor: SitaraColors.paper,
     showDragHandle: true,
     shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(28))),
-    builder: (_) => _InviteComposer(person: person),
+    builder: (_) => SheetClose(child: _InviteComposer(person: person)),
   );
 }
 

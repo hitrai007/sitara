@@ -8,6 +8,7 @@ import '../../services/local_store.dart';
 import 'delete_data.dart';
 import 'note_time_sheet.dart';
 import '../../services/push.dart';
+import '../../widgets/common.dart';
 import 'package:app_settings/app_settings.dart';
 
 /// A small settings sheet from the top bar: daily note, licences, delete my data.
@@ -18,7 +19,7 @@ Future<void> showSettingsSheet(BuildContext context) {
     showDragHandle: true,
     shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(28))),
     isScrollControlled: true, // tall enough for every row; scrolls on small phones
-    builder: (_) => const _SettingsSheet(),
+    builder: (_) => const SheetClose(child: _SettingsSheet()),
   );
 }
 
