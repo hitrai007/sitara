@@ -3,6 +3,7 @@ import 'dart:math';
 
 import 'package:app_links/app_links.dart';
 import 'package:flutter_timezone/flutter_timezone.dart';
+import 'package:google_fonts/google_fonts.dart';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
@@ -23,9 +24,17 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  // Fonts ship inside the app (assets/google_fonts/, v0.9.7). Before, the first launch downloaded
+  // them from Google: text drew in a stand-in font and jumped when the real one arrived, which read
+  // as stutter on the first onboarding screens (Hitesh, Galaxy S24 Ultra, 6 Dec 2026). It also
+  // means no call to Google's font servers at all.
+  GoogleFonts.config.allowRuntimeFetching = false;
   await Glossary.load();
   await LocalStore.load();
   LicenseRegistry.addLicense(() async* {
+    for (final f in ['Inter', 'Fraunces']) {
+      yield LicenseEntryWithLineBreaks([f], await rootBundle.loadString('assets/google_fonts/OFL-${f.toLowerCase()}.txt'));
+    }
     yield const LicenseEntryWithLineBreaks(['GeoNames'],
         'City names, coordinates and time zones from GeoNames (https://www.geonames.org), '
         'licensed under Creative Commons Attribution 4.0 (https://creativecommons.org/licenses/by/4.0/).');

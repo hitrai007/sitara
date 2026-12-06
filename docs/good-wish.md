@@ -59,7 +59,7 @@ list) each have their own message, described in section 6.
 | Curated bank, not live AI | The line names a friend, and the AI writer never receives names. Every line people see has been read by Hitesh first. Costs nothing per day. |
 | One "Send" button opening the phone's share options | WhatsApp is about 30% in the US (texting leads), 65 to 85% in the UK, about 70% in India. The share sheet already puts each person's usual app first. |
 | Words printed on the wish card | Meta's apps may keep only the picture when a picture and text are shared together (share_plus issue 2897). |
-| Invites go as text only, with the card as the link preview | The link must survive every app; WhatsApp and iMessage fetch the preview image from sitara.today/i/CODE. |
+| Invites go as text only, with the card as the link preview | The link must survive every app; WhatsApp and iMessage fetch the preview image from sitara.today/i/CODE/card.png (since v0.9.7: a website route that streams the stored card, or the general image if there is none; handbook 8.4). |
 | "Hitesh won't see your birth time" (not "birth details") | The birth date and place do reach the inviter (to show the friend's day), so "birth details" would be false. The time now never leaves the friend's account (section 7). |
 
 ## 3. How the work is split between server and phone

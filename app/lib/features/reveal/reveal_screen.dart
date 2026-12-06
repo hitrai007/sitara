@@ -74,8 +74,16 @@ class _RevealScreenState extends State<RevealScreen> with SingleTickerProviderSt
     final pair = t?.pair['${signElement[sun]}_${signElement[moon]}'];
 
     final lines = <(double, String, TextStyle)>[
-      (0.06, 'Your Sun sign is $sun${sunT != null ? ', ${sunT.nickname}' : ''}.', SitaraType.display(22, color: SitaraColors.paper)),
-      (0.24, 'But your Moon sign is $moon${moonT != null ? ', ${moonT.nickname}' : ''}.', SitaraType.display(22, color: SitaraColors.paper)),
+      (
+        0.06,
+        'Your Sun sign is $sun${sunT != null ? ', ${sunT.nickname}' : ''}.',
+        SitaraType.display(22, color: SitaraColors.paper)
+      ),
+      (
+        0.24,
+        'But your Moon sign is $moon${moonT != null ? ', ${moonT.nickname}' : ''}.',
+        SitaraType.display(22, color: SitaraColors.paper)
+      ),
       if (moonT != null) (0.34, moonT.line, SitaraType.body(16, color: SitaraColors.paper.withValues(alpha: 0.75))),
       if (pair != null) (0.50, pair, SitaraType.body(16, color: SitaraColors.paper.withValues(alpha: 0.75))),
     ];
@@ -86,85 +94,97 @@ class _RevealScreenState extends State<RevealScreen> with SingleTickerProviderSt
         systemNavigationBarColor: SitaraColors.night,
       ),
       child: Scaffold(
-      backgroundColor: SitaraColors.night,
-      body: Stack(
-        children: [
-          const Positioned.fill(child: Starfield(color: Colors.white, density: 0.8, seed: 11)),
-          SafeArea(
-            child: Padding(
-              padding: const EdgeInsets.fromLTRB(28, 24, 28, 28),
-              child: AnimatedBuilder(
-                animation: _c,
-                builder: (context, _) {
-                  final v = _c.value;
-                  return Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      const Spacer(),
-                      Center(
-                        child: SizedBox.square(
-                          dimension: 200,
-                          child: CustomPaint(painter: _OrbitPainter(v)),
-                        ),
-                      ),
-                      const SizedBox(height: 48),
-                      // At least 230 tall, and taller when long Sun and Moon names wrap (overflow fix,
-                      // v0.9.3: the words ran 30 points past a fixed 230 box on a Pixel-size phone).
-                      ConstrainedBox(
-                        constraints: const BoxConstraints(minHeight: 230),
-                        child: Stack(
-                          children: [
-                            // Trait lines, fading in one by one, fading out at the end.
-                            Opacity(
-                              opacity: _fade(v, 0.0, 0.04, 0.70, 0.76),
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  for (final (at, text, style) in lines)
-                                    Padding(
-                                      padding: const EdgeInsets.only(bottom: 14),
-                                      child: Opacity(
-                                        opacity: _fade(v, at, at + 0.06, 2, 2),
-                                        child: Transform.translate(
-                                          offset: Offset(0, 8 * (1 - _fade(v, at, at + 0.06, 2, 2))),
-                                          child: Text(text, style: style),
+        backgroundColor: SitaraColors.night,
+        body: Stack(
+          children: [
+            const Positioned.fill(child: Starfield(color: Colors.white, density: 0.8, seed: 11)),
+            SafeArea(
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(28, 24, 28, 28),
+                child: AnimatedBuilder(
+                  animation: _c,
+                  builder: (context, _) {
+                    final v = _c.value;
+                    // Centred, and scaled down as a whole only when it cannot fit (very small screens or
+                    // very large text); on every current phone it shows at full size (v0.9.7, checked by
+                    // test/reveal_layout_test.dart on iPhone SE, 17, 17 Pro Max and Galaxy S24 Ultra).
+                    return LayoutBuilder(
+                        builder: (context, box) => Center(
+                              child: FittedBox(
+                                fit: BoxFit.scaleDown,
+                                child: SizedBox(
+                                  width: box.maxWidth,
+                                  child: Column(
+                                    mainAxisSize: MainAxisSize.min,
+                                    crossAxisAlignment: CrossAxisAlignment.start,
+                                    children: [
+                                      Center(
+                                        child: SizedBox.square(
+                                          dimension: 200,
+                                          child: CustomPaint(painter: _OrbitPainter(v)),
                                         ),
                                       ),
-                                    ),
-                                ],
-                              ),
-                            ),
-                            // Done state.
-                            Align(
-                              alignment: Alignment.topCenter,
-                              child: Opacity(
-                                opacity: _fade(v, 0.78, 0.86, 2, 2),
-                                child: Column(
-                                  children: [
-                                    Text('Your day is ready${p.name.isNotEmpty ? ', ${p.name}' : ''}.',
-                                        textAlign: TextAlign.center,
-                                        style: SitaraType.display(26, color: SitaraColors.paper)),
-                                    const SizedBox(height: 10),
-                                    Text('Written for you, from the sky you were born under.',
-                                        textAlign: TextAlign.center,
-                                        style: SitaraType.body(14, color: SitaraColors.paper.withValues(alpha: 0.6))),
-                                  ],
+                                      const SizedBox(height: 48),
+                                      // At least 230 tall, and taller when long Sun and Moon names wrap (overflow fix,
+                                      // v0.9.3: the words ran 30 points past a fixed 230 box on a Pixel-size phone).
+                                      ConstrainedBox(
+                                        constraints: const BoxConstraints(minHeight: 230),
+                                        child: Stack(
+                                          children: [
+                                            // Trait lines, fading in one by one, fading out at the end.
+                                            Opacity(
+                                              opacity: _fade(v, 0.0, 0.04, 0.70, 0.76),
+                                              child: Column(
+                                                crossAxisAlignment: CrossAxisAlignment.start,
+                                                children: [
+                                                  for (final (at, text, style) in lines)
+                                                    Padding(
+                                                      padding: const EdgeInsets.only(bottom: 14),
+                                                      child: Opacity(
+                                                        opacity: _fade(v, at, at + 0.06, 2, 2),
+                                                        child: Transform.translate(
+                                                          offset: Offset(0, 8 * (1 - _fade(v, at, at + 0.06, 2, 2))),
+                                                          child: Text(text, style: style),
+                                                        ),
+                                                      ),
+                                                    ),
+                                                ],
+                                              ),
+                                            ),
+                                            // Done state.
+                                            Align(
+                                              alignment: Alignment.topCenter,
+                                              child: Opacity(
+                                                opacity: _fade(v, 0.78, 0.86, 2, 2),
+                                                child: Column(
+                                                  children: [
+                                                    Text('Your day is ready${p.name.isNotEmpty ? ', ${p.name}' : ''}.',
+                                                        textAlign: TextAlign.center,
+                                                        style: SitaraType.display(26, color: SitaraColors.paper)),
+                                                    const SizedBox(height: 10),
+                                                    Text('Written for you, from the sky you were born under.',
+                                                        textAlign: TextAlign.center,
+                                                        style: SitaraType.body(14,
+                                                            color: SitaraColors.paper.withValues(alpha: 0.6))),
+                                                  ],
+                                                ),
+                                              ),
+                                            ),
+                                          ],
+                                        ),
+                                      ),
+                                    ],
+                                  ),
                                 ),
                               ),
-                            ),
-                          ],
-                        ),
-                      ),
-                      const Spacer(),
-                    ],
-                  );
-                },
+                            ));
+                  },
+                ),
               ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
-    ),
     );
   }
 
@@ -229,7 +249,8 @@ class _OrbitPainter extends CustomPainter {
         ..color = SitaraColors.gold.withValues(alpha: 0.25 * starT)
         ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 24);
       canvas.drawCircle(c, 46 * Curves.easeOutBack.transform(starT), glow);
-      canvas.drawCircle(c, 30 * Curves.easeOutBack.transform(starT), Paint()..color = SitaraColors.gold.withValues(alpha: starT));
+      canvas.drawCircle(
+          c, 30 * Curves.easeOutBack.transform(starT), Paint()..color = SitaraColors.gold.withValues(alpha: starT));
     }
 
     // The check, drawn as a stroke.

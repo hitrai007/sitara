@@ -1,7 +1,7 @@
 name: sitara
 description: "Sitara: How is your day? A calm daily reading, Vedic engine underneath."
 publish_to: "none"
-version: 0.9.6+16
+version: 0.9.7+17
 
 environment:
   sdk: ">=3.5.0 <4.0.0"
@@ -45,6 +45,8 @@ flutter:
   assets:
     - assets/content/
     - assets/brand/
+    # Fraunces and Inter, the exact files google_fonts used to download (v0.9.7), with their OFL licences.
+    - assets/google_fonts/
     # Symlink to ../../mocks (chart contract v1) and its readings folder.
     - assets/mocks/
     - assets/mocks/readings/

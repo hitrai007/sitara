@@ -52,6 +52,7 @@ Each was approved by Hitesh before it was built; the handbook (section 4.5) says
 | `data-consent-and-delete.html` | The v0.9.0 consent line and Delete my data |
 | `daily-note.html` | The daily note: ask card, time sheet, Settings states, the notification (D88) |
 | `daily-note-explainer.html` | The daily note explained: "Your daily note" sheet with a sample note, home card sample, Settings lines (approved 5 Dec 2026, built for the build after v0.9.4). The note icon is the S with bindu |
+| `good-wish-and-invite.html` | The good wish card, writing sheet and sent card, the one people space, the share menu, both invite messages and their link preview cards, the joining friend's screens (approved 6 Dec 2026, built in v0.9.5) |
 | `paid-flows.html` | Phase 2 paid one-offs, "Planning something big?" and "How you two really are together" |
 
 Re-render a PNG after editing a mockup: open it in Chromium at 1280 px wide and take a full-page

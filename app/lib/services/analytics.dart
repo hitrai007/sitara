@@ -10,7 +10,7 @@ import 'local_store.dart';
 
 /// The app version reported in the `client` event. Keep in step with `version:` in pubspec.yaml
 /// (the release checklist in docs/HANDBOOK.md section 14.6 says so).
-const kAppVersion = '0.9.6';
+const kAppVersion = '0.9.7';
 
 /// First-party usage counts (6 Dec 2026, docs/analytics.md). Events go to our own Supabase project
 /// through the `events` function, never to an analytics company. Only counts and choices: never a

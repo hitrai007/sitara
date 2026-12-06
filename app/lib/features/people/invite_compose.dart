@@ -50,7 +50,9 @@ import 'friend_screen.dart' show inviterDetails;
 
 String inviteMessage({required String story, String? friendName, required String link, ({String when, TimeWindow hour, String city})? mine}) {
   if (story == 'birth_time') {
-    return 'Hi ${friendName ?? 'there'}, I\'ve been using an app called Sitara that shows the best hours in each day. '
+    // First name only (Hitesh, 6 Dec 2026): people type full names ("Hitesh Rai Rajwania").
+    final hi = friendName == null ? '' : InviteService.firstName(friendName);
+    return 'Hi ${hi.isEmpty ? 'there' : hi}, I\'ve been using an app called Sitara that shows the best hours in each day. '
         'I added your birth date to find the hours that suit us both. For the exact hour it needs your birth time. '
         'Could you add it here? I won\'t see it. $link';
   }
