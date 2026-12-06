@@ -699,8 +699,9 @@ Install CocoaPods only if a future plugin lacks a Swift package (Flutter will th
   Firebase included, ship their own manifests for the APIs they use, so nothing extra is listed for
   them; Xcode merges them into the app's privacy report at archive time. When data use changes,
   update this file, the App Privacy answers in App Store Connect and Play's Data safety form together.
-- **Play Install Referrer** is Android only. `InviteService.readInstallReferrer` returns `null` on
-  anything but Android before touching the plugin, so Android behaves exactly as before.
+- **Play Install Referrer** is Android only. `InviteService.rawInstallReferrer` returns `null` on
+  anything but Android before touching the plugin. iPhones learn an invite or an install source from
+  sitara.today's claim instead (13.3; `docs/analytics.md` section 6a).
 - **Associated Domains (added 5 Dec 2026, smart invites):** `Runner/Runner.entitlements` holds
   `applinks:sitara.today`, wired in all three build configurations; the website serves the matching
   `apple-app-site-association` file, the iOS twin of `assetlinks.json` (13.3). Before every
@@ -1322,6 +1323,16 @@ Full guides: `docs/good-wish.md` (the feature, its rules and every piece of code
   them to the `events` function, which keeps only whitelisted kinds and fields (never names, birth
   details or typed text). Report views live in the `analytics` schema (0009). Every event and why is in
   `docs/analytics.md`.
+- **Where installs come from (v0.9.7, Hitesh: "which ad or channel brought each install").** On the first
+  launch the app reads the Play install referrer (Android) or asks sitara.today which link this iPhone
+  tapped in the last hour (iPhone), and sends one `install` event: how it arrived (invite, our link, ad
+  campaign, store, unknown) and the channel labels from the link (for example `instagram`,
+  `paid_social`, `dec-launch`). Never an invite's code or sender. `services/install_source.dart`;
+  ads link to `https://sitara.today/get?utm_source=...&utm_medium=...&utm_campaign=...&utm_content=...`.
+  The `notify` job now also counts notes sent and failed per day (`note_stats`), and the reports split
+  by country using the city people picked. Views: `analytics.install_sources` (installs per channel and
+  country, and how many finished onboarding, switched the note on and came back), `note_open_rate`,
+  `countries` (SQL 0011; website SQL `0004_install_taps.sql`). Full guide: `docs/analytics.md` 6a.
 
 ## 9. Data contracts
 
@@ -1623,6 +1634,7 @@ each once in the Supabase SQL Editor, in this order:
 | `supabase/0003_invite_taps.sql` | **sitara-web**, PR #1 | iPhone invite tap matching | Yes (5 Dec 2026) |
 | `supabase/0009_analytics.sql` | sitara, `claude/project-thread-c7xj4i` | Analytics (new `engine_events` kinds + `props`, report views in schema `analytics`), `profiles.wish_seen` for the good wish, `invites.taps` + `invites.story` + `count_invite_tap` (and a `record_invite_tap` that counts), Storage bucket `invite-cards` for invite link previews. Run after 0008 and the website's 0003, before deploying `events` | Yes (6 Dec 2026) |
 | `supabase/0010_errors.sql` | sitara, `claude/error-states-*` (v0.9.6) | Error plan: `ops_events` (failures, no account id, 90 days), `app_config` (min app versions, usage limits; the app may read it), `ops_usage()`, view `analytics.errors`, daily clean-up job `sitara-ops-clean`. Run before deploying the v0.9.6 functions | Yes (6 Dec 2026) |
+| `supabase/0011_install_source.sql` | sitara, `claude/final-fixes-*` (v0.9.7) | Where installs come from: event kind `install`; `note_stats` (daily note totals per day and platform, no account id) with `count_notes()`; `analytics.tz_country` (time zone to country, from the app's GeoNames list); views `analytics.install_sources`, `note_open_rate`, `countries`. Run before deploying the v0.9.7 functions. Its website partner is sitara-web `supabase/0004_install_taps.sql` (iPhone /get taps) | Not yet |
 
 Note the website's `0003_invite_taps.sql` shares a number with the app's `0003_delete_account.sql`
 but lives in another repo; both go into the same database.
@@ -1642,6 +1654,7 @@ so the one `delete_my_account()` call keeps deleting everything, and turn row-le
 | `pending_readings` | batch request | the template each batch request was built from, until `collect` checks the answer | Server only |
 | `alerts_sent` | problem and day | so each alert emails at most once a day | Server only |
 | `ops_events` | failure (v0.9.6) | what failed, where, app version and platform, seconds waited; from the app (`app_error`) or a server function. **No account id, ever** (error plan decision 1); deleted after 90 days | Server only |
+| `note_stats` | daily totals (v0.9.7) | per UTC day and platform: daily notes sent, failed, phone gone, reading not ready. No account id | Server only |
 | `app_config` | setting (v0.9.6) | `min_version_android`, `min_version_ios`, `limit_db_bytes`, `limit_storage_bytes`; change values in the SQL Editor | Anyone may read; only the SQL Editor writes |
 
 The prompt sent to the AI writer contains only the day's facts and draft lines: no name, no birth
@@ -2222,7 +2235,7 @@ Ask Sitara questions (`askQuestions`, `addAskQuestion`), `clearAll()` (Delete my
 
 **`widgets/constellation.dart`**: `Constellation`, the 12 sign patterns.
 
-**`services/invites.dart`** (v0.7.0, smart links 5 Dec 2026): `InviteService`: `readInstallReferrer`,
+**`services/invites.dart`** (v0.7.0, smart links 5 Dec 2026): `InviteService`: `rawInstallReferrer` (v0.9.7, the whole referrer),
 `newCode`, `firstName`, `shareLink`, `raw` (builds `invite=CODE&from=NAME`), `fromLink` (an opened
 `sitara.today/i/` link), `fromClaim` and `claim` (the iPhone first-open match), `linkArrived` (a
 counter home listens to), `parse`, and best-effort `create`, `get`, `accept`, `joined`, `forget` against `supabase/0001_friend_links.sql`.
@@ -2242,8 +2255,8 @@ counter home listens to), `parse`, and best-effort `create`, `get`, `accept`, `j
 `PeopleSpace`, `nextJupiterHour`, `inHour`. Guide: `docs/good-wish.md`.
 **`features/people/invite_compose.dart`** (6 Dec 2026): `showInviteComposer`, `inviteMessage` (the two
 stories), `myHourForInvite` (stale-hour rule), `InviteCardImage` (link preview card).
-**`services/analytics.dart`** (6 Dec 2026): `Analytics.log`, `once`, `flush`, `started`, `error` and `codeFor` (v0.9.6 error reports, unlinked), `kAppVersion`
-(keep equal to the pubspec version). Guide: `docs/analytics.md`.
+**`services/analytics.dart`** (6 Dec 2026): `Analytics.log`, `once`, `flush`, `started`, `error` and `codeFor` (v0.9.6 error reports, unlinked), `kAppVersion` (keep equal to the pubspec version), `install` (v0.9.7, the one `install` event). Guide: `docs/analytics.md`.
+**`services/install_source.dart`** (v0.9.7): `InstallSource.fromReferrer` (Play referrer to the `install` event's fields), `fromClaim` (iPhone claim answer), `slug`, `vias`. Tests: `test/install_source_test.dart`.
 **`services/reminder.dart`** (6 Dec 2026): `Reminder.at`, the good wish's one local reminder.
 
 **`services/engine.dart`** (app-engine): `Engine` (`init`, `on`, `servesSelf`, `me`, `save`, `refresh`,
@@ -2334,7 +2347,8 @@ As of 6 Dec 2026 (v0.9.7). Update this section whenever an item closes.
 
 | Task | Why it matters | Where the steps are |
 | --- | --- | --- |
-| v0.9.7: say "push" (app branch `claude/final-fixes-*`), "merge web" (sitara-web PR 6, the invite preview route); then the Mac builds Android (version code 17) and TestFlight | The final fixes reach phones | 19, 8.4 |
+| v0.9.7: run `supabase/0011_install_source.sql` and the website's `supabase/0004_install_taps.sql`; approve the install-source privacy line; say "push" (app branch `claude/final-fixes-*`), "merge web" (sitara-web PR 6: invite preview route and the /get install source) and "deploy" (all six functions: `events.ts` is shared engine code); then the Mac builds Android (version code 17) and TestFlight | The final fixes and install-source counting reach phones | 19, 8.4, `docs/analytics.md` 6a |
+| Once the App Store listing is live: copy the campaign provider token (`pt`) from App Store Connect > Analytics > Acquisition > Campaigns into `IOS_PROVIDER_TOKEN` in sitara-web `functions/_lib/stores.js` | App Store Connect then counts installs per campaign link | `docs/analytics.md` 6a |
 | When the TestFlight external beta review passes: External Testers group > Public Link on, copy it; it goes into `IOS_BETA_URL` in sitara-web `functions/_lib/stores.js`. Later the App Store numeric id goes into `IOS_APP_STORE_ID` | Until then an iPhone invite shows "coming to iPhone" and records no tap | 13.3 |
 | Keep 12+ Play testers opted in until about 19 Dec, then apply for production | Production release is locked until then | 14.1 |
 | Watch Apple's trader status until Active (Play's trader declaration is done) | The EU is in from day 1 | 14.3 |
@@ -2408,7 +2422,7 @@ slow motion theme, honest notification copy, Supabase anonymous accounts. Every 
 | 1 Dec 2026 | v0.1.1 | After Grok's review: one story per day, type-only hour block, chapters, only moved areas, plain Why, wider window for unknown birth time, coming-soon follow-up question |
 | 1 Dec 2026 | v0.2.0 | Forecast-first voice ("It's the sky, not you, and it passes"), voice guide, what-the-hour-suits, when-it-gets-better look-ahead |
 | 1 Dec 2026 | | App named "Sitara" on the home screen; INTERNET permission for fonts; release APK side-loaded on Hitesh's phone; this handbook |
-| 6 Dec 2026 | v0.9.7 | Final fixes from the v0.9.6 tests (version code 17, branch `claude/final-fixes-*`): fonts bundled in the app (no Google call, no first-open font swap), date and time wheels no longer rebuild per tick, name step closes the keyboard before moving on (together: the stutter on the first screens); birth-time ask greets by first name; reveal shrinks to fit instead of overflowing, with a 25-case screen-size test; invite link preview image always served from `sitara.today/i/CODE/card.png` (sitara-web PR 6). The Settings sound toggle was already removed in v0.9.4 |
+| 6 Dec 2026 | v0.9.7 | Final fixes from the v0.9.6 tests (version code 17, branch `claude/final-fixes-*`): fonts bundled in the app (no Google call, no first-open font swap), date and time wheels no longer rebuild per tick, name step closes the keyboard before moving on (together: the stutter on the first screens); birth-time ask greets by first name; reveal shrinks to fit instead of overflowing, with a 25-case screen-size test; invite link preview image always served from `sitara.today/i/CODE/card.png` (sitara-web PR 6). Install source (Hitesh: "which ad or channel brought each install"): one `install` event per install from the Play referrer or an iPhone /get tap, daily note sent and failed counts, country split, SQL 0011 and website 0004. The Settings sound toggle was already removed in v0.9.4 |
 | 6 Dec 2026 | v0.9.6 | Fixes from the v0.9.5 tests (branch `claude/error-states-*`): blank birthplace for an added person no longer hangs (falls back to their current city, then yours), 20 s limit with Try again on someone's day, iPhone share sheet (iOS 26 origin), close × on tall sheets, invite link preview image. Theme carry-over and no repeated headline across Yesterday, Today, Tomorrow; "if" part lines; stuck stretch in both parts; "Suits tomorrow's Moon"; one Coming soon pill on fake doors; About Sitara row; daily note ask previews tomorrow's note; share card in first person with the date and an invite link. Error plan (11.7): offline and slow lines, 10 s template fallback, unlinked error reports, Update screen, new alerts, SQL 0010 |
 | 6 Dec 2026 | v0.9.6 | Error plan (offline, slow, save-failed lines, retry, Update card, ops_events), theme carry-over, share card in first person, About Sitara row, blank birthplace, iPhone share sheet and sheet close fixes (version code 16; TestFlight 0.9.6 (16)) |
 | 6 Dec 2026 | v0.9.5 | Good wish build (version code 15; also the Yesterday "leans inward" fix and the daily note explainer) (branch `claude/project-thread-c7xj4i`, merged with the daily note explainer and One small thing): Jupiter's hour good wish card about once a week, share menu, writing sheet, "Remind me"; one people space after the reading with "Shown on your Today screen" switches; Ask Sitara after Why; hours and "What moved today" switch at 5pm; One small thing card; two invite messages with pre-filled date and place and a link preview card; joining friends' birth time kept private; first-party analytics (`events` function, SQL 0009, report views) |

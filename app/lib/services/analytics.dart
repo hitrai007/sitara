@@ -118,7 +118,24 @@ class Analytics {
 
   /// Once per app start: which build is in use.
   static void started() {
-    log('client', {'platform': Platform.isIOS ? 'ios' : 'android', 'version': kAppVersion});
+    final platform = Platform.isIOS ? 'ios' : 'android';
+    log('client', {'platform': platform, 'version': kAppVersion});
+    install();
     unawaited(flush());
+  }
+
+  /// Once per install: where it came from (services/install_source.dart). Worked out in main.dart on
+  /// the first launch; queued at the first onboarding step (so people who stop early still count)
+  /// and on home start for installs from before v0.9.7 builds had it (they have no source: skipped).
+  static void install() {
+    final s = LocalStore.instance.installSource;
+    if (s == null || LocalStore.instance.installSent || !Engine.on) return;
+    try {
+      final props = (jsonDecode(s) as Map).cast<String, Object?>();
+      log('install', {...props, 'platform': Platform.isIOS ? 'ios' : 'android'});
+      LocalStore.instance.installSent = true;
+    } catch (_) {
+      LocalStore.instance.installSent = true; // unreadable: never retry
+    }
   }
 }

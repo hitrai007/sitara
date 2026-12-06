@@ -67,6 +67,7 @@ Sent by the app (whitelist in `engine/src/server/events.ts`; anything else is dr
 | Event | Fields | When the app sends it | Why |
 | --- | --- | --- | --- |
 | `client` | platform, version | once per app start | know which builds are in use |
+| `install` | platform, via (invite/link/campaign/store/unknown), source, medium, campaign, content, gclid (yes/no) | once per install, at the first onboarding step (v0.9.7) | which ad, post, link or invite brought each install, and whether those people stay (section 6a) |
 | `onboard_step` | step, time (exact/range/unknown) | each onboarding screen reached | find where new people give up |
 | `read_depth` | section, day | first time a section scrolls into view, per day | is the reading read, or only the headline? |
 | `why_open` | day | "Why this reading?" opened | do people want the reason? |
@@ -109,11 +110,61 @@ Open Supabase, SQL Editor, and run for example `select * from analytics.growth;`
 | `analytics.fake_doors` | per coming-soon door and answer: taps, people, how many want to hear when it is ready |
 | `analytics.writer` | per week: share of readings where the AI writer's version passed (else the template) |
 | `analytics.errors` | per day: failures by source (app or server), place, code, version and platform (0010, v0.9.6) |
+| `analytics.install_sources` | per week, platform, channel (via, source, medium, campaign) and country: installs, finished onboarding, daily note on, came back on a later day, came back 7+ days later (0011, v0.9.7) |
+| `analytics.note_open_rate` | per day: daily notes sent (Android, iPhone), failed, phone gone, not ready, opened from the note, open % (0011) |
+| `analytics.countries` | per country: people with a profile, opened in the last 7 days, daily note on (0011) |
 
 Days are UTC dates. The views are closed to the app (only the service role and the SQL Editor can read
 them). A weekly report is a matter of running `growth`, `retention` and `fake_doors`.
 
+## 6a. Where installs come from (v0.9.7, Hitesh 6 Dec 2026: "which ad or channel brought each install")
+
+The stores count installs, but not which of our ads, posts or invites brought people who **stay**.
+That is the number ad money should follow: a cheap install that never comes back is not cheap.
+
+**How the label reaches us.**
+
+- **Android:** a Play link can carry a `referrer`, and Play hands it to the app after install (Play
+  Install Referrer). sitara.today/get fills it from its own link: `utm_source` (or `s`), `utm_medium`
+  (default `web`), `utm_campaign`, `utm_content` (or `c`). An invite fills it with `invite=CODE&from=NAME`.
+  Google Ads app campaigns add `gclid`; Meta app ads add their own `utm_source=apps.facebook.com`.
+  A plain Play Store search says `utm_source=google-play&utm_medium=organic`.
+- **iPhone:** the App Store hands the app nothing. So sitara.today/get notes an iPhone's tap for one hour
+  (website SQL `0004_install_taps.sql`, the same method and salted network hash as invite taps) and the
+  app's first open asks for it (`/api/claim` returns `src`). Installs that did not start from our link
+  (an App Store search, an ad straight to the App Store) count as `unknown` here; App Store Connect still
+  counts installs per campaign once `IOS_PROVIDER_TOKEN` is set in the website's `functions/_lib/stores.js`
+  (Apple's `pt` token, App Store Connect > Analytics > Acquisition > Campaigns).
+- The app turns this into one `install` event (`app/lib/services/install_source.dart`), queued at the first
+  onboarding step so people who stop early still count. `via`: `invite` (a friend's link), `link` (our own
+  /get link: website, social post, share card), `campaign` (an ad or other tagged link), `store` (found in
+  the store), `unknown`. **Never** an invite's code or sender; labels must be short and lowercase
+  (`[a-z0-9._-]`, at most 40), so encrypted ad blobs are dropped, and the server whitelist checks the same.
+  Installs from before v0.9.7 have no event.
+
+**Links for ads and posts** (keep labels lowercase, no spaces):
+`https://sitara.today/get?utm_source=instagram&utm_medium=paid_social&utm_campaign=dec-launch&utm_content=reel-1`.
+For an organic post, `https://sitara.today/get?s=instagram&c=post-7dec` is enough.
+
+**Reading it:** `select * from analytics.install_sources;`. Compare channels by `came_back` and
+`back_after_7d` as a share of `installs`, per country.
+
+**Daily note open rate:** the `notify` job adds its totals to `note_stats` each run (sent, failed, phone
+gone, reading not ready, per platform; no account id). `analytics.note_open_rate` divides note taps by
+notes sent. **Countries:** from the city each person picked (its time zone, mapped to a country with the
+app's own GeoNames list in `analytics.tz_country`), not from the phone or the network, so no new data
+is collected for it.
+
 ## 7. Privacy and store labels
+
+- **Install source (v0.9.7)**, a change to the existing "Install source" row of the privacy policy, for
+  Hitesh to approve: "Which ad, web page or friend's invite led to the install, as a short label such as
+  "instagram". On Android it comes from Google Play's install referrer. On iPhone, from a tap on a
+  sitara.today link in the hour before the install, matched without storing your network address. It
+  is kept with your app usage records, tied to your anonymous account, used to see which channels bring
+  people who keep using Sitara, never for advertising, and deleted with your data." Store labels: no new
+  type (it is part of App interactions / Product Interaction, already declared; not tracking, because it
+  is never combined with other companies' data).
 
 - **Error reports (v0.9.6)**, separate from usage: not linked to the account. Privacy line for Hitesh to
   approve: "If something goes wrong, the app sends a short error report (what failed and the app version,

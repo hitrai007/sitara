@@ -5,11 +5,16 @@
 
 import { WISH_IDS } from "../wish.ts";
 
-type Rule = { type: "enum"; values: readonly string[] } | { type: "int"; min: number; max: number } | { type: "bool" } | { type: "ids" };
+type Rule = { type: "enum"; values: readonly string[] } | { type: "int"; min: number; max: number } | { type: "bool" } | { type: "ids" } | { type: "slug" };
 
 const e = (...values: string[]) => ({ type: "enum", values }) as const;
 const int = (min: number, max: number) => ({ type: "int", min, max }) as const;
 const bool = { type: "bool" } as const;
+// A channel label from an install link (utm_source and friends): lowercase letters, digits, dot,
+// dash and underscore, at most 40. Short enough and plain enough that it cannot carry a name or a
+// sentence; the app drops anything else before sending (app/lib/services/install_source.dart).
+const slug = { type: "slug" } as const;
+const SLUG = /^[a-z0-9._-]{1,40}$/;
 const DAY = e("yesterday", "today", "tomorrow");
 
 /** Where on the phone a fault happened (app_error.where). */
@@ -30,6 +35,13 @@ export const UNLINKED_KINDS = new Set(["app_error"]);
 export const EVENT_RULES: Record<string, Record<string, Rule>> = {
   // Once per app start: which build is in use.
   client: { platform: e("android", "ios"), version: e(...versionList()) },
+  // Once per install (v0.9.7): where it came from. `via` is the kind of channel; the labels are the
+  // ones our links and ads put in the install link (sitara.today/get, utm_* on Play). Never an
+  // invite's code or sender. `gclid` only says a Google Ads click id was present, never its value.
+  install: {
+    platform: e("android", "ios"), via: e("invite", "link", "campaign", "store", "unknown"),
+    source: slug, medium: slug, campaign: slug, content: slug, gclid: bool,
+  },
   // Onboarding: the furthest step reached, and whether the birth time was known.
   onboard_step: { step: e("intro", "name", "dob", "time", "place", "city", "consent", "reveal", "home"), time: e("exact", "range", "unknown") },
   // How far down a day's reading the person scrolled, once per section per day.
@@ -100,6 +112,7 @@ export function cleanEvents(input: unknown, max = 50): CleanEvent[] {
       if (rule.type === "enum" && typeof v === "string" && rule.values.includes(v)) clean[k] = v;
       else if (rule.type === "int" && Number.isInteger(v) && v >= rule.min && v <= rule.max) clean[k] = v;
       else if (rule.type === "bool" && typeof v === "boolean") clean[k] = v;
+      else if (rule.type === "slug" && typeof v === "string" && SLUG.test(v)) clean[k] = v;
       else if (rule.type === "ids" && Array.isArray(v)) {
         const ids = v.filter((x) => typeof x === "string" && WISH_IDS.has(x)).slice(0, 12);
         if (ids.length) clean[k] = ids;

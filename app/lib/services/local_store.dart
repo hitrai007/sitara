@@ -60,6 +60,13 @@ class LocalStore {
   String? get pendingInvite => _p?.getString('pending_invite');
   set pendingInvite(String? v) => v == null ? _p?.remove('pending_invite') : _p?.setString('pending_invite', v);
 
+  /// Where this install came from (services/install_source.dart, v0.9.7), as JSON, worked out on the
+  /// first launch. [installSent] turns true once the `install` event has been queued.
+  String? get installSource => _p?.getString('install_source');
+  set installSource(String? v) => v == null ? _p?.remove('install_source') : _p?.setString('install_source', v);
+  bool get installSent => _p?.getBool('install_sent') ?? false;
+  set installSent(bool v) => _p?.setBool('install_sent', v);
+
   /// "How did yesterday go?" answers by date (easy, mixed, hard). Kept on the phone only; later a
   /// way to check the engine against how days actually felt.
   String? checkIn(String date) => _p?.getString('checkin_$date');
