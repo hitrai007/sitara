@@ -36,6 +36,10 @@ Deno.serve(async (req) => {
 
   let sent = 0, gone = 0, noReading = 0;
   const failed: string[] = [];
+  // Counts per platform for the daily note open rate (v0.9.7, SQL 0011 note_stats). Totals only,
+  // never who: one row per UTC day and platform.
+  const tally: Record<string, { sent: number; failed: number; gone: number; no_reading: number }> = {};
+  const t = (p: string) => (tally[p] ??= { sent: 0, failed: 0, gone: 0, no_reading: 0 });
   for (const d of devices) {
     const tz = zones.get(d.user_id);
     if (!tz) continue; // no profile yet: nothing to say
@@ -43,13 +47,20 @@ Deno.serve(async (req) => {
     if (!date) continue;
     const { data: row } = await db.from("readings").select("reading").eq("user_id", d.user_id).eq("date", date).maybeSingle();
     const text = row ? noteText(row.reading, now) : null;
-    if (!text) { noReading++; continue; }
+    if (!text) { noReading++; t(d.platform).no_reading++; continue; }
     // Mark first, so an error or a slow run can never send the same note twice.
     await db.from("push_devices").update({ last_sent_date: date }).eq("token", d.token);
     const r = await sendNote(sa, d.token, text, date);
-    if (r.result === "sent") sent++;
-    else if (r.result === "gone") { gone++; await db.from("push_devices").delete().eq("token", d.token); }
-    else failed.push(String(r.detail ?? "unknown").slice(0, 120)); // no account id in alerts or ops_events
+    if (r.result === "sent") { sent++; t(d.platform).sent++; }
+    else if (r.result === "gone") { gone++; t(d.platform).gone++; await db.from("push_devices").delete().eq("token", d.token); }
+    else { failed.push(String(r.detail ?? "unknown").slice(0, 120)); t(d.platform).failed++; } // no account id in alerts or ops_events
+  }
+
+  for (const [platform, c] of Object.entries(tally)) {
+    const { error } = await db.rpc("count_notes", {
+      p_platform: platform, p_sent: c.sent, p_failed: c.failed, p_gone: c.gone, p_no_reading: c.no_reading,
+    });
+    if (error) console.error("note_stats", error.message); // counting never stops a send
   }
 
   if (failed.length) await opsEvent(db, "notify", "note_failed", { detail: `${failed.length} of ${sent + failed.length}: ${failed[0]}` });

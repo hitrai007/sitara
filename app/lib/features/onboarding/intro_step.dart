@@ -181,11 +181,21 @@ class _NameStepState extends State<NameStep> {
 
   bool get _valid => _c.text.trim().isNotEmpty;
 
-  void _submit() {
-    if (!_valid) return;
+  bool _leaving = false;
+
+  /// Closes the keyboard and waits for it to be gone (at most 400 ms) before moving on, so the next
+  /// screen does not fade in while the page is still resizing under a closing keyboard (stutter seen
+  /// on a Galaxy S24 Ultra, 6 Dec 2026).
+  Future<void> _submit() async {
+    if (!_valid || _leaving) return;
+    _leaving = true;
     ProfileScope.read(context).update((p) => p.name = _c.text.trim());
     FocusScope.of(context).unfocus();
-    widget.onNext();
+    final until = DateTime.now().add(const Duration(milliseconds: 400));
+    while (mounted && MediaQuery.viewInsetsOf(context).bottom > 0 && DateTime.now().isBefore(until)) {
+      await Future<void>.delayed(const Duration(milliseconds: 16));
+    }
+    if (mounted) widget.onNext();
   }
 
   @override

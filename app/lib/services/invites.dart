@@ -21,15 +21,14 @@ class InviteService {
 
   static bool get available => _db != null;
 
-  /// On first launch, keep any invite the Play Store install carried (`referrer=invite=...`).
+  /// The whole Play install referrer, read once on first launch: an invite (`invite=CODE&from=NAME`)
+  /// or an ad or link's channel tags (`utm_source=...`, services/install_source.dart).
   /// Android only: Play Install Referrer does not exist on iOS, so iPhones skip it.
-  static Future<String?> readInstallReferrer() async {
+  static Future<String?> rawInstallReferrer() async {
     if (defaultTargetPlatform != TargetPlatform.android) return null;
     try {
-      final d = await PlayInstallReferrer.installReferrer;
-      final r = d.installReferrer;
-      if (r == null || !r.contains('invite=')) return null;
-      return r;
+      final d = await PlayInstallReferrer.installReferrer.timeout(const Duration(seconds: 3));
+      return d.installReferrer;
     } catch (_) {
       return null; // not installed from Play (side-loaded APK, emulator)
     }
@@ -81,10 +80,12 @@ class InviteService {
     return raw(code, from is String ? from : '');
   }
 
-  /// iPhone only, first open: asks sitara.today whether an invite link was tapped on this network
-  /// in the last hour by a phone with this screen size and time zone (the App Store drops the link,
-  /// so this is how the code survives install). One try, 3 seconds, silent on any error.
-  static Future<String?> claim({required int sw, required int sh, required String tz}) async {
+  /// iPhone only, first open: asks sitara.today whether an invite link (or, since v0.9.7, a
+  /// sitara.today/get link) was tapped on this network in the last hour by a phone with this screen
+  /// size and time zone (the App Store drops the link, so this is how it survives install). Returns
+  /// the answer as it came (`{code, from}`, `{src}` or `{}`); [fromClaim] reads the invite and
+  /// `InstallSource.fromClaim` the channel. One try, 3 seconds, null on any error.
+  static Future<Object?> claim({required int sw, required int sh, required String tz}) async {
     final client = HttpClient()..connectionTimeout = const Duration(seconds: 3);
     try {
       final req = await client.postUrl(Uri.parse('https://sitara.today/api/claim')).timeout(const Duration(seconds: 3));
@@ -93,7 +94,7 @@ class InviteService {
       final res = await req.close().timeout(const Duration(seconds: 3));
       if (res.statusCode != 200) return null;
       final body = await res.transform(utf8.decoder).join().timeout(const Duration(seconds: 3));
-      return fromClaim(jsonDecode(body));
+      return jsonDecode(body);
     } catch (_) {
       return null;
     } finally {

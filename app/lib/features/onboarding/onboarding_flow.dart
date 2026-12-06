@@ -59,6 +59,7 @@ class _OnboardingFlowState extends State<OnboardingFlow> {
     };
     if (step != null) {
       final p = ProfileScope.read(context);
+      Analytics.install(); // first, so the funnel can be split by where people came from
       Analytics.log('onboard_step', {
         'step': step,
         if (step == 'place' || step == 'city')

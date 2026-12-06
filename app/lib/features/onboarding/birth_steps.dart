@@ -55,7 +55,9 @@ class _DobStepState extends State<DobStep> {
           maximumDate: DateTime(now.year, now.month, now.day),
           onDateTimeChanged: (d) {
             HapticFeedback.selectionClick();
-            setState(() => _dob = d);
+            // No setState: nothing on screen depends on it, and rebuilding the whole step on every
+            // tick of the wheel dropped frames (v0.9.7).
+            _dob = d;
           },
         )),
       ),
@@ -107,7 +109,7 @@ class _TimeStepState extends State<TimeStep> {
           initialDateTime: DateTime(2000, 1, 1, _time.hour, _time.minute),
           onDateTimeChanged: (d) {
             HapticFeedback.selectionClick();
-            setState(() => _time = TimeOfDay(hour: d.hour, minute: d.minute));
+            _time = TimeOfDay(hour: d.hour, minute: d.minute); // no rebuild per tick (v0.9.7)
           },
         )),
       ),

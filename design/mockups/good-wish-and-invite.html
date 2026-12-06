@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Good wish and invite</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,400..600,0..100&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* VOICE calm review sheet, same family as the daily note and consent mocks Hitesh approved.
+   IDEA the app's own paper and ink; phones cropped to the part that changes, the reasoning beside them.
+   PICTURE the good wish as a short film strip of phones: Today, the Jupiter sheet, writing it, what Riya gets.
+   COLOUR review ground #EFEBE4; Sitara paper #F6F2EC, ink #1F1D2B, dusk violet #7B6FAE, gold #C6A664 for the hour.
+   TYPE Fraunces for display, Inter for text.
+   LAYOUT decision up top, then numbered sections of phones in wrapping rows with notes; phones stack on a phone. */
+:root{color-scheme:light dark;
+  --bg:light-dark(#EFEBE4,#17161F);--fg:light-dark(#26232F,#ECE8F2);--fg-soft:light-dark(#5A5566,#A9A3B8);
+  --rule:light-dark(#D9D2C7,#34313F);--card:light-dark(#F8F5F0,#201E2A);--tag:light-dark(#E4DDF2,#2E2946);--tag-fg:light-dark(#4B3F86,#C9C0F0);
+  --paper:#F6F2EC;--paperDeep:#EDE7DE;--ink:#1F1D2B;--inkSoft:#4A4658;--muted:#8A8597;--dusk:#7B6FAE;--gold:#C6A664;
+  --display:"Fraunces",Georgia,serif;--body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 var(--body);overflow-x:clip;padding-block:40px 80px;padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto;display:flex;flex-direction:column;gap:64px}
+h1{font:500 clamp(32px,4.4vw,46px)/1.08 var(--display);font-variation-settings:"SOFT" 100;margin:0;text-wrap:balance;letter-spacing:-.01em}
+h2{font:500 27px/1.2 var(--display);font-variation-settings:"SOFT" 100;margin:0;text-wrap:balance}
+h3{font:600 16px/1.4 var(--body);margin:0}
+p{margin:0}
+.lede{color:var(--fg-soft);max-width:72ch;font-size:17px}
+.hdr{display:flex;flex-direction:column;gap:14px;max-width:860px}
+.sh{display:flex;flex-direction:column;gap:8px;max-width:860px}
+.n{font-size:13px;color:var(--dusk);font-weight:600}
+.sh p{color:var(--fg-soft)}
+section{display:flex;flex-direction:column;gap:24px}
+.nav{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px}
+.nav a{color:var(--tag-fg);text-decoration:none;font-weight:500}
+.nav a:hover{text-decoration:underline}
+.ask{background:var(--card);border:1px solid var(--rule);border-radius:16px;padding:20px 22px;display:flex;flex-direction:column;gap:10px;max-width:860px}
+.ask ol{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
+.ask li b{font-weight:600}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(270px,100%),1fr));gap:30px 26px;align-items:start;justify-items:center}
+.col{display:flex;flex-direction:column;gap:12px;width:min(320px,100%)}
+.cap b{display:block;font-weight:600;font-size:14.5px}.cap span{color:var(--fg-soft);font-size:13.5px;display:block;line-height:1.5}
+.rec{font-size:11.5px;background:var(--tag);color:var(--tag-fg);padding:2px 9px;border-radius:99px;font-weight:600;margin-left:6px;white-space:nowrap}
+.sample{font-size:13px;color:var(--fg-soft)}
+/* phone */
+.phone{position:relative;width:100%;background:var(--paper);color:var(--ink);border-radius:32px;box-shadow:0 0 0 7px #1d1b24,0 0 0 8px #3a3744,0 24px 50px -24px rgba(20,16,40,.45);overflow:hidden;font-size:14px;line-height:1.5}
+.sb{display:flex;justify-content:space-between;padding:12px 22px 0;font-size:12.5px;font-weight:600}
+.scr{padding:16px 20px 22px;display:flex;flex-direction:column}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.word{font:600 18px var(--display)}
+.sw{display:flex;gap:10px;font-size:11.5px;color:var(--muted)}.sw b{color:var(--ink);font-weight:600}
+.small{font-size:12px;color:var(--muted)}
+.hl{font:500 23px/1.2 var(--display);font-variation-settings:"SOFT" 60;margin:4px 0 6px}
+.hl i{font-style:normal;color:var(--dusk)}
+.under{color:var(--inkSoft);font-size:13.5px;margin-bottom:16px}
+.lab{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:500}
+.hours{border-top:1px solid #E2DBD0;border-bottom:1px solid #E2DBD0;padding:10px 0;margin-bottom:18px;display:flex;flex-direction:column;gap:6px}
+.hours div{display:flex;justify-content:space-between;font-size:13px}.hours span:last-child{font-weight:600;white-space:nowrap}
+.hours .g span:last-child{color:var(--dusk)}
+.faded{opacity:.42}
+/* the wish card in the app */
+.wish{position:relative;background:linear-gradient(165deg,#F3EEE6,#ECE6F4);border-radius:22px;padding:18px 18px 14px;overflow:hidden}
+.wish::after{content:"";position:absolute;right:-30px;top:-30px;width:120px;height:120px;border-radius:50%;background:radial-gradient(circle,rgba(198,166,100,.28),rgba(198,166,100,0) 70%)}
+.wish .lab{display:flex;align-items:center;gap:7px;margin-bottom:8px}
+.dot{width:6px;height:6px;border-radius:50%;background:var(--gold);display:inline-block}
+.wish p.t{font:400 17.5px/1.42 var(--display);font-variation-settings:"SOFT" 100;color:var(--ink);margin-bottom:14px;position:relative;z-index:1}
+.pl{border-bottom:1.5px dotted var(--dusk);color:inherit}
+.tm{color:var(--dusk);white-space:nowrap}
+.bts{display:flex;flex-direction:column;align-items:stretch;gap:2px;position:relative;z-index:1}
+.pill{text-align:center;background:var(--ink);color:var(--paper);border-radius:99px;padding:12px 8px;font-weight:500;font-size:14.5px;white-space:nowrap}
+.ghost{padding:9px 12px 2px;font-size:13.5px;color:var(--inkSoft);white-space:nowrap;text-align:center}
+.sent{display:flex;gap:10px;align-items:center;font-size:14px;color:var(--inkSoft)}
+/* sheets */
+.sheetwrap{background:#77736e;padding-top:48px}
+.sheet{background:var(--paper);border-radius:26px 26px 0 0;padding:12px 20px 22px}
+.grab{width:40px;height:4px;border-radius:4px;background:#3a3744;margin:0 auto 16px}
+.sheet h4{font:500 23px/1.2 var(--display);font-variation-settings:"SOFT" 100;margin:0 0 8px}
+.sheet .b{color:var(--inkSoft);font-size:13.5px;margin-bottom:12px}
+.wheel7{display:flex;gap:4px;margin:6px 0 14px}
+.wheel7 span{flex:1;text-align:center;font-size:9px;overflow:hidden;padding:7px 0;border-radius:8px;background:var(--paperDeep);color:var(--inkSoft)}
+.wheel7 span.on{background:var(--ink);color:var(--paper)}
+.chips{display:flex;flex-direction:column;gap:7px;margin:4px 0 12px}
+.chip{border:1px solid #DDD5C9;border-radius:14px;padding:9px 12px;font-size:13.5px;color:var(--inkSoft);background:#FBF9F5}
+.chip.on{border-color:var(--dusk);background:#F0ECF8;color:var(--ink)}
+.field{border:1.5px solid var(--dusk);border-radius:14px;padding:11px 12px;font-size:14.5px;color:var(--ink);background:#fff;margin-bottom:10px;min-height:66px}
+.caret{display:inline-block;width:1.5px;height:16px;background:var(--dusk);vertical-align:-3px;margin-left:1px}
+.btn{background:var(--ink);color:var(--paper);text-align:center;border-radius:99px;padding:13px 0;font-weight:500;font-size:15px}
+.alt{text-align:center;font-size:13px;color:var(--muted);padding-top:9px}
+/* whatsapp */
+.wa{background:#EFE7DD;font-family:Roboto,system-ui,sans-serif}
+.wabar{background:#F0F2F5;color:#111;display:flex;gap:10px;align-items:center;padding:10px 14px;font-size:14px;font-weight:500;border-bottom:1px solid #dcd6cf}
+.av{width:30px;height:30px;border-radius:50%;background:#C9C0F0;display:grid;place-items:center;font-weight:600;color:#3d3566;font-size:13px}
+.wabody{padding:14px 12px 18px;display:flex;flex-direction:column;gap:6px;min-height:380px;justify-content:flex-end}
+.bub{max-width:88%;background:#fff;border-radius:10px;padding:5px;font-size:13.5px;color:#111;box-shadow:0 1px .5px rgba(0,0,0,.13)}
+.bub.me{align-self:flex-end;background:#D9FDD3}
+.bub p{padding:5px 6px 2px}
+.bub .ts{text-align:right;font-size:10.5px;color:#667;padding:0 6px 2px}
+.bub a{color:#027eb5;word-break:break-all}
+/* friend's card image */
+.gift{background:var(--paper);border-radius:7px;padding:20px 18px 14px;aspect-ratio:4/5;display:flex;flex-direction:column;color:var(--ink);position:relative;overflow:hidden}
+.gift::before{content:"";position:absolute;left:50%;top:-60px;width:220px;height:220px;transform:translateX(-50%);border-radius:50%;background:radial-gradient(circle,rgba(198,166,100,.25),rgba(198,166,100,0) 70%)}
+.gift .k{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);text-align:center;position:relative}
+.gift .w{font:400 19px/1.38 var(--display);font-variation-settings:"SOFT" 100;margin:auto 0;text-align:center;position:relative}
+.gift .f{font-size:12px;color:var(--inkSoft);text-align:center;margin-bottom:10px}
+.gift .foot{display:flex;justify-content:space-between;font-size:9.5px;color:var(--muted);border-top:1px solid #E2DBD0;padding-top:7px}
+/* invite card E */
+.inv{background:var(--paper);border-radius:7px;padding:16px 14px 10px;color:var(--ink);aspect-ratio:4/5;display:flex;flex-direction:column}
+.inv .k{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);text-align:center}
+.pair{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:6px;margin:auto 0}
+.side{text-align:center}
+.side small{display:block;font-size:11px;color:var(--muted)}
+.side b{display:block;font:500 25px/1.2 var(--display);white-space:nowrap}
+.side .q{color:var(--dusk);font-size:32px}
+.mid{text-align:center;padding:10px 8px;border-radius:14px;background:#ECE6F4}
+.mid small{display:block;font-size:10px;color:var(--inkSoft)}
+.mid b{font:500 22px var(--display);color:var(--dusk)}
+.inv .foot{display:flex;justify-content:space-between;font-size:9.5px;color:var(--muted);border-top:1px solid #E2DBD0;padding-top:7px}
+/* join screen */
+.join .badge{align-self:flex-start;font-size:11px;color:var(--dusk);font-weight:600;letter-spacing:.06em;margin-bottom:6px}
+.join .hl{font-size:25px}
+.priv{display:flex;gap:9px;align-items:flex-start;background:var(--paperDeep);border-radius:14px;padding:11px 12px;font-size:13px;color:var(--inkSoft);margin:6px 0 16px}
+.priv svg{flex:none;width:18px;height:18px;stroke:var(--inkSoft);fill:none;stroke-width:1.6;margin-top:1px}
+/* text blocks */
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr));gap:22px 34px}
+.panel{background:var(--card);border:1px solid var(--rule);border-radius:16px;padding:18px 20px;display:flex;flex-direction:column;gap:10px}
+.panel ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:5px}
+.lines{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:5px;font-family:var(--display);font-size:16px;font-variation-settings:"SOFT" 100}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14.5px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-weight:600;font-size:13px;color:var(--fg-soft)}
+td.num,th.num{text-align:right;white-space:nowrap}
+tfoot td{font-weight:600}
+.copyhd{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+button{font:500 14px var(--body);background:var(--fg);color:var(--bg);border:0;border-radius:99px;padding:11px 20px;min-height:44px;cursor:pointer}
+button:focus-visible{outline:3px solid var(--dusk);outline-offset:2px}
+pre{background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:18px;font-size:13.5px;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere;margin:0;max-height:560px;overflow:auto}
+.note{font-size:14px;color:var(--fg-soft);border-left:2px solid var(--dusk);padding-left:12px;max-width:80ch}
+@media(prefers-reduced-motion:no-preference){.wish::after{animation:glow 5s ease-in-out infinite alternate}@keyframes glow{from{opacity:.5;transform:scale(.9)}to{opacity:1;transform:scale(1.1)}}}
+@media(max-width:600px){body{padding-block:28px 60px}.wrap{gap:48px}table{font-size:13.5px}th,td{padding:8px 6px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--rule)}.stack td{display:block;border:0;padding:3px 0}.stack td::before{content:attr(data-l);display:block;font-size:12px;color:var(--fg-soft);font-weight:600}}
+/* v2 additions */
+.when{display:flex;justify-content:space-between;align-items:baseline;gap:10px;border-top:1px solid rgba(31,29,43,.1);padding-top:10px;margin:-2px 0 14px;position:relative;z-index:1;font-size:13px;color:var(--inkSoft)}
+.when b{color:var(--dusk);font-weight:600;white-space:nowrap}
+.order{display:flex;flex-direction:column;gap:5px}
+.blk{border-radius:10px;padding:8px 11px;font-size:12.5px;background:#EFEAE2;color:var(--inkSoft)}
+.blk.me{background:#E9E3F3;color:var(--ink)}
+.blk.hi{background:linear-gradient(165deg,#F3EEE6,#ECE6F4);outline:1.5px solid var(--gold);color:var(--ink)}
+.blk.soon{background:transparent;border:1px dashed #D3CBBF;color:var(--muted)}
+.grp{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:8px 0 1px;font-weight:500}
+.tile{display:flex;justify-content:space-between;align-items:center;gap:10px;border:1px solid #E2DBD0;border-radius:16px;padding:13px 14px;background:#FBF9F5}
+.tile b{display:block;font-weight:500;font-size:14.5px;color:var(--ink)}.tile small{display:block;color:var(--muted);font-size:12px;line-height:1.4}
+.tile i{font-style:normal;color:var(--dusk);font-size:18px}
+.who{display:flex;gap:6px;flex-wrap:wrap;margin:2px 0 12px}
+.who span{border:1px solid #DDD5C9;border-radius:99px;padding:6px 12px;font-size:13px;color:var(--inkSoft)}
+.who span.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.im{background:#fff;font-family:-apple-system,system-ui,sans-serif}
+.imbar{text-align:center;padding:10px 0 8px;border-bottom:1px solid #e5e5ea;font-size:12px;color:#111}
+.imbar .av{margin:0 auto 3px}
+.imbody{padding:14px 12px 18px;display:flex;flex-direction:column;gap:6px;min-height:380px;justify-content:flex-end}
+.imimg{max-width:80%;border-radius:16px;overflow:hidden}
+.imtxt{max-width:80%;background:#E9E9EB;color:#111;border-radius:18px;padding:8px 12px;font-size:13.5px}
+.imtxt.me{align-self:flex-end;background:#0B84FE;color:#fff}
+.prev{border-radius:10px;overflow:hidden;background:#F5F6F6}
+.prev .inv{border-radius:0;aspect-ratio:1.91/1;padding:10px 12px 7px}
+.prev .inv .side b{font-size:20px}.prev .inv .side .q{font-size:24px}.prev .inv .mid b{font-size:18px}
+.prev .meta{padding:6px 9px 7px;font-size:11.5px;color:#556}
+.prev .meta b{display:block;color:#111;font-weight:500;font-size:12.5px}
+.vs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:14px}
+.vs .panel p.q{font-family:var(--display);font-size:17px;font-variation-settings:"SOFT" 100;line-height:1.45}
+.x{color:#A2574F;font-weight:600}.ok{color:#4F7A5E;font-weight:600}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<div class="wrap">
+<header class="hdr">
+  <p class="n">Proposal, version 2, 6 Dec 2026, rewritten after Hitesh's review. Design only: nothing is built until Hitesh says go.</p>
+  <h1>A good wish in Jupiter's hour, and asking a friend for their birth time</h1>
+  <p class="lede">Your own day comes first. The good wish lives below your reading and can be sent any time, to anyone. About once a week a soft card suggests it, when Jupiter's hour is ahead and someone you added has a slower day, or with no one named if you haven't added anyone. The invite now follows the real story: you added a friend without their birth time, and you ask them to add it.</p>
+  <nav class="nav" aria-label="Sections">
+    <a href="#changed">What changed</a><a href="#order">1. Today's order</a><a href="#wish">2. The good wish</a><a href="#when">3. When it shows</a><a href="#apps">4. iMessage, SMS, WhatsApp</a><a href="#copy">5. Copy anyone can read</a><a href="#invite">6. Asking for a birth time</a><a href="#engine">7. Engine and app</a><a href="#privacy">8. Privacy</a><a href="#effort">9. Effort</a><a href="#parked">10. Parked</a>
+  </nav>
+</header>
+
+<div class="ask">
+  <h3>What I need from you, Hitesh</h3>
+  <ol>
+    <li><b>Already agreed (6 Dec):</b> tomorrow's good hour stays at the top at night, Ask Sitara moves to just after your reading, and the good wish comes after your own reading. <b>Also decided (6 Dec, Hitesh left the call to Claude):</b> the hours block and "What moved today" switch to tomorrow and evening at 5 pm, like the headline, instead of the minute today's good hour ends. Part of the next build (section 1).</li>
+    <li><b>Send a good wish any time</b> (section 2): from the share button next to your name, and a button on each person's day. No new row on Today. The weekly card is only a suggestion.</li>
+    <li><b>One people space after your reading</b> (section 1, from your second review): the shared hours line moves there, at most two people show on Today (your pick, with a switch in the people list), and on a good wish day the wish takes the space.</li>
+    <li><b>One "Send" button that opens the phone's own share options</b> (section 4), so iMessage users get iMessage and WhatsApp users get WhatsApp. The words are printed on the card, so no app can lose them.</li>
+    <li><b>The copy rules</b> in section 5, with your line rewritten so every sentence makes sense on its own.</li>
+    <li><b>The two invite messages</b> in section 6: one for "I added you, I need your birth time", one for a friend you haven't added.</li>
+  </ol>
+</div>
+
+<section id="changed">
+  <div class="sh">
+    <p class="n">What changed from version 1</p>
+    <h2>Your seven points, and what I did with each</h2>
+  </div>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>You said</th><th>Change</th></tr></thead>
+    <tbody>
+      <tr><td>"I want to read about me first." The card sat just below the good hour.</td><td>The card moves below your reading. On your unease about the order, I checked each placement for its reason (section 1). Most stay. Ask Sitara moves to after the reading. Tomorrow's hour stays at the top at night, but there's a timing bug: it takes over at noon on days with a morning good hour.</td></tr>
+      <tr><td>What does "Other apps" do? US and UK may use iMessage, not WhatsApp.</td><td>Half right: the US leans iMessage and SMS, the UK and India lean WhatsApp. So there is one "Send" button that opens the phone's own share options, which already puts each person's usual app first (section 4).</td></tr>
+      <tr><td>"Hope the rest of it goes gently". What is "it"?</td><td>Fair. New rule: no "it", "one" or "yours" that points to another sentence. Every starter rewritten (section 5).</td></tr>
+      <tr><td>"Riya might be glad of a kind word. It's open now, until 5:03." Not dumb proof.</td><td>The time leaves the sentence. It sits on its own row: "Jupiter's hour, 4:08 to 5:03 pm". The words only tell the story and name the person (section 2).</td></tr>
+      <tr><td>What if I have no one saved?</td><td>Version 1 had this only on Thursdays, once a fortnight. Now it follows the same weekly rule as everyone else: the card just asks who you'd like to send one to (section 3).</td></tr>
+      <tr><td>Let people send a wish any time they want.</td><td>Agreed. Always there, to anyone, at any hour. The card carries "Made in Jupiter's hour" only when that is true (section 2).</td></tr>
+      <tr><td>The invite breaks the story: I added Riya without a birth time and now I'm asking for it.</td><td>You're right, it did. Message A was written for a stranger. Now there are two messages, one for each story, and the first one simply asks for the birth time. I also fixed a false line: "Hitesh never sees your birth details" isn't true when you typed her birth date yourself. It now says "Hitesh won't see your birth time" (section 6).</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="order">
+  <div class="sh">
+    <p class="n">1. Today's order</p>
+    <h2>Your day, then one calm "people" space that changes with the day</h2>
+    <p>Your second review found two real problems. The shared hours line grows with every person you add, and it sits inside your own reading. Adding a wish card and a "Send a good wish" row would also make the scroll longer. The fix: everything about other people goes into one space after your reading, and that space shows one thing at a time. Sending a wish whenever you like moves to the share button you already have at the top. Today ends up no longer than it is now.</p>
+  </div>
+  <div class="row">
+    <div class="col">
+      <div class="phone"><div class="scr">
+        <div class="order">
+          <span class="grp">Your day</span>
+          <span class="blk me">Headline and the line under it</span>
+          <span class="blk me">Hours: today's until 5 pm, then tomorrow's</span>
+          <span class="blk me">The day in parts</span>
+          <span class="blk me">What moved today</span>
+          <span class="blk me">A small thing for today</span>
+          <span class="blk me">Why this reading?</span>
+          <span class="blk soon">Ask Sitara</span>
+          <span class="grp">People (one space)</span>
+          <span class="blk hi">Shows one of: your people and shared hours, the good wish card, or "See your day with someone you love"</span>
+          <span class="grp">Coming soon</span>
+          <span class="blk soon">Planning something big?</span>
+        </div>
+      </div></div>
+      <p class="cap"><b>Proposed order</b><span>Shown as blocks, not the real screen. Compared with the current app: the shared hours line leaves the top, Ask Sitara moves after the reading, and the people tile becomes a space that changes. There's no extra row.</span></p>
+    </div>
+    <div class="col" style="width:min(620px,100%)">
+      <div class="scroll" style="width:100%"><table class="stack">
+        <thead><tr><th>Block</th><th>Change</th><th>Why</th></tr></thead>
+        <tbody>
+          <tr><td>Shared hours line</td><td class="x">Leaves the top, goes into the people space</td><td>Your point: with 3 or 4 people it's a long line about others, inside your reading. I argued earlier that it was "a time in your day". With several people, that argument doesn't hold.</td></tr>
+          <tr><td>Tomorrow's good hour</td><td class="ok">Stays at the top, switches at 5 pm (decided)</td><td>The most useful fact for the evening.</td></tr>
+          <tr><td>Ask Sitara</td><td class="ok">After "Why this reading?" (agreed)</td><td>Your reading reads in one go.</td></tr>
+          <tr><td>Good wish card</td><td class="x">Takes over the people space on its day</td><td>One space, one thing. Once a week it shows the wish, with a single line of shared hours under it.</td></tr>
+          <tr><td>"Send a good wish" row</td><td class="x">Dropped from Today</td><td>Lives in the share button at the top and on each person's day instead (section 2). Nothing added to the scroll.</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+  </div>
+  <div class="row">
+    <div class="col">
+      <div class="phone"><div class="scr">
+        <div class="tile"><span><b>See your day with someone you love</b><small>Add a partner, family or a friend and see the hours you share.</small></span><i>›</i></div>
+      </div></div>
+      <p class="cap"><b>Nobody added yet</b><span>Exactly today's tile, nothing new.</span></p>
+    </div>
+    <div class="col">
+      <div class="phone"><div class="scr">
+        <div class="tile" style="flex-direction:column;align-items:stretch;gap:9px">
+          <span class="lab">Your people today</span>
+          <div class="hours" style="margin:0;border:0;padding:0"><div class="g"><span>You and Riya</span><span>6:10 to 7:05 pm</span></div><div><span>You and Mum</span><span>An easier evening</span></div></div>
+          <span class="small" style="color:var(--dusk);font-weight:500">See everyone's day ›</span>
+        </div>
+      </div></div>
+      <p class="cap"><b>People added</b><span>At most two people, the ones you've chosen to show on Today. With more, "See everyone's day" opens the list. Nothing shared left today? It says "No shared hours left today" and still opens the list.</span></p>
+    </div>
+    <div class="col">
+      <div class="phone"><div class="scr">
+        <div class="wish">
+          <div class="lab"><span class="dot"></span>A good wish</div>
+          <p class="t">In Vedic tradition, <span class="pl">Jupiter</span>'s hour is the hour of blessings and generosity. Riya could use a good wish today.</p>
+          <div class="when"><span>Jupiter's hour</span><b>4:08 to 5:03 pm</b></div>
+          <div class="bts"><span class="pill">Remind me at 4:08</span><span class="ghost">Not today</span></div>
+        </div>
+        <p class="small" style="margin-top:10px">Shared hours today: Riya 6:10 pm. <span style="color:var(--dusk)">See everyone ›</span></p>
+      </div></div>
+      <p class="cap"><b>Good wish day</b><span>The wish takes the space, and shared hours shrink to one line under it. After "Not today", or once Jupiter's hour has passed, the space goes back to "Your people today".</span></p>
+    </div>
+  </div>
+  <div class="row">
+    <div class="col">
+      <div class="phone"><div class="sheetwrap"><div class="sheet">
+        <div class="grab"></div>
+        <h4>This day is for</h4>
+        <div style="padding:10px 0;border-bottom:1px solid #E5DED3">Me</div>
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid #E5DED3"><span>Riya</span><span class="small">Remove</span></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid #E5DED3"><span>Mum</span><span class="small">Remove</span></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid #E5DED3"><span>Kabir</span><span class="small">Remove</span></div>
+        <p class="lab" style="margin:16px 0 4px">Shown on your Today screen</p>
+        <p class="small" style="margin-bottom:6px">Pick up to two people. Their shared hours appear under your reading.</p>
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0"><span>Riya</span><span style="width:40px;height:24px;border-radius:99px;background:var(--dusk);position:relative"><i style="position:absolute;right:3px;top:3px;width:18px;height:18px;border-radius:50%;background:#fff"></i></span></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0"><span>Mum</span><span style="width:40px;height:24px;border-radius:99px;background:var(--dusk);position:relative"><i style="position:absolute;right:3px;top:3px;width:18px;height:18px;border-radius:50%;background:#fff"></i></span></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0"><span>Kabir</span><span style="width:40px;height:24px;border-radius:99px;background:#D3CBBF;position:relative"><i style="position:absolute;left:3px;top:3px;width:18px;height:18px;border-radius:50%;background:#fff"></i></span></div>
+      </div></div></div>
+      <p class="cap"><b>Choosing who shows, and removing</b><span>Remove already exists in this sheet. New: a separate "Shown on your Today screen" part with a switch per person, up to two on. The first two you add start on Today. The "Pick up to two" line only appears once you have three or more people; with one or two, you just see the switches, so you can still hide someone. Someone who isn't shown on Today is never named on the good wish card either.</span></p>
+    </div>
+    <div class="col">
+      <div class="panel" style="width:100%">
+        <h3>Why one space, and not Settings</h3>
+        <ul>
+          <li>You're right that Settings would bury it. People add someone because they care about them, so seeing that person's hour should be one glance away, not a menu.</li>
+          <li>One space keeps the same length and rhythm every day: you read your day, then one soft thing about your people. Calm because it's predictable.</li>
+          <li>The trade-off: on a good wish day the shared hours shrink to one line. I think that's right, because the wish is about the same people.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="wish">
+  <div class="sh">
+    <p class="n">2. The good wish</p>
+    <h2>A suggestion once a week, a choice any day</h2>
+    <p>The words tell the story and name the person. The time sits on its own row. Tapping "Jupiter" opens the explainer, like every other planet name in the app.</p>
+  </div>
+  <p class="sample">Sample data in every mockup: Hitesh in Pune, Wednesday 9 Dec 2026. Riya is someone he added. Jupiter's hour that afternoon is 4:08 to 5:03 pm (worked out from Pune's sunrise and sunset).</p>
+  <div class="row">
+    <div class="col">
+      <div class="phone"><div class="scr">
+        <div class="lab" style="margin-bottom:10px">After your reading</div>
+        <div class="wish">
+          <div class="lab"><span class="dot"></span>A good wish</div>
+          <p class="t">In Vedic tradition, <span class="pl">Jupiter</span>'s hour is the hour of blessings and generosity. Riya could use a good wish today.</p>
+          <div class="when"><span>Jupiter's hour</span><b>4:08 to 5:03 pm</b></div>
+          <div class="bts"><span class="pill">Remind me at 4:08</span><span class="ghost">Not today</span></div>
+        </div>
+      </div></div>
+      <p class="cap"><b>The weekly card, before the hour</b><span>"Remind me" sets one phone reminder for 4:08 pm. "Not today" hides the card. The time is always shown in your city's zone.</span></p>
+    </div>
+    <div class="col">
+      <div class="phone"><div class="scr">
+        <div class="wish">
+          <div class="lab"><span class="dot"></span>A good wish</div>
+          <p class="t">In the old tradition, Jupiter's hour is the hour of blessings. Riya could use a kind word today.</p>
+          <div class="when"><span>Jupiter's hour is on now</span><b>until 5:03 pm</b></div>
+          <div class="bts"><span class="pill">Send Riya a good wish</span><span class="ghost">Not today</span></div>
+        </div>
+      </div></div>
+      <p class="cap"><b>During the hour</b><span>Another line from the bank. When the hour ends, the card goes away.</span></p>
+    </div>
+    <div class="col">
+      <div class="phone"><div class="scr">
+        <div class="wish">
+          <div class="lab"><span class="dot"></span>A good wish</div>
+          <p class="t">People have long kept Jupiter's hour for kind words and generous acts. Is there someone you would like to send a good wish to today?</p>
+          <div class="when"><span>Jupiter's hour</span><b>4:08 to 5:03 pm</b></div>
+          <div class="bts"><span class="pill">Remind me at 4:08</span><span class="ghost">Not today</span></div>
+        </div>
+      </div></div>
+      <p class="cap"><b>Nobody added, or nobody with a slower day</b><span>Same card, same weekly rule, no name.</span></p>
+    </div>
+  </div>
+  <div class="row">
+    <div class="col">
+      <div class="phone"><div class="scr">
+        <div class="top"><span class="word">Sitara</span><span class="sw"><span>Yesterday</span><b>Today</b><span>Tomorrow</span></span></div>
+        <div style="display:flex;justify-content:space-between;align-items:center"><span class="small">Hitesh ›</span><span class="small" style="color:var(--ink);font-size:16px">⇪</span></div>
+      </div><div class="sheetwrap" style="padding-top:20px"><div class="sheet">
+        <div class="grab"></div>
+        <h4>Share</h4>
+        <div class="tile" style="margin-bottom:8px"><span><b>Send a good wish</b><small>A few kind words on a card, to anyone you like.</small></span><i>›</i></div>
+        <div class="tile" style="margin-bottom:8px"><span><b>Find our hour</b><small>Ask someone for their birth time, and see the hour you share.</small></span><i>›</i></div>
+        <div class="tile"><span><b>Share today's card</b><small>Your day on a card for your status or story.</small></span><i>›</i></div>
+      </div></div></div>
+      <p class="cap"><b>Any time: the share button you already have</b><span>The share icon next to your name opens these. It already needed a redesign before release (5 Dec), so this gives it a job instead of adding a row to Today. Each person's own day also has a "Send Riya a good wish" button.</span></p>
+    </div>
+    <div class="col">
+      <div class="phone"><div class="sheetwrap"><div class="sheet">
+        <div class="grab"></div>
+        <h4>Send a good wish</h4>
+        <p class="b">Who is it for?</p>
+        <div class="who"><span class="on">Riya</span><span>Mum</span><span>Someone else</span></div>
+        <p class="b">Pick a start, or write your own.</p>
+        <div class="chips">
+          <span class="chip">Thinking of you today. I hope the rest of your day is calm.</span>
+          <span class="chip on">No reason. Just wishing you well today.</span>
+          <span class="chip">Sending you good luck for whatever you are doing this evening.</span>
+        </div>
+        <div class="field">No reason. Just wishing you well today. Coffee soon?<span class="caret"></span></div>
+        <p class="small" style="margin-bottom:10px">Jupiter's hour today is 4:08 to 5:03 pm. Send now, or <u>remind me then</u>.</p>
+        <div class="btn">Send</div>
+        <p class="alt">Opens your phone's share options: Messages, WhatsApp and others</p>
+      </div></div></div>
+      <p class="cap"><b>Writing it</b><span>Starters come from a bank of 60, chosen to fit the time of day. None of them hints that Riya's day is slow. Sitara never sends anything by itself.</span></p>
+    </div>
+    <div class="col">
+      <div class="phone im"><div class="imbar"><span class="av">H</span>Hitesh</div><div class="imbody">
+        <div class="imimg">
+          <div class="gift">
+            <span class="k">A good wish</span>
+            <p class="w">No reason. Just wishing you well today. Coffee soon?</p>
+            <p class="f">from Hitesh</p>
+            <div class="foot"><span>Made in Jupiter's hour, 9 Dec</span><span>sitara.today</span></div>
+          </div>
+        </div>
+        <div class="imtxt">No reason. Just wishing you well today. Coffee soon?</div>
+      </div></div>
+      <p class="cap"><b>What Riya gets (here in iMessage)</b><span>The card with Hitesh's words printed on it, plus the same words as a message. If an app drops the message part, the card still says it all. Sent outside Jupiter's hour, the footer just shows the date.</span></p>
+    </div>
+  </div>
+  <div class="row">
+    <div class="col">
+      <div class="phone"><div class="sheetwrap"><div class="sheet">
+        <div class="grab"></div>
+        <h4>Jupiter's hour</h4>
+        <p class="b">In Vedic tradition, every hour of the day belongs to one of seven planets, in a fixed order that starts at sunrise. These hours are called horas.</p>
+        <div class="wheel7"><span>Sun</span><span>Venus</span><span>Merc</span><span>Moon</span><span>Sat</span><span class="on">Jupiter</span><span>Mars</span></div>
+        <p class="b">Jupiter's hour has long been called the hour of blessings and generosity. People kept it for giving, teaching and wishing others well.</p>
+        <p class="b">Sitara works out your Jupiter hours from sunrise and sunset in Pune. Today, your Jupiter hour during waking hours is 4:08 to 5:03 pm.</p>
+        <p class="small">This is a tradition, not a promise. The hour suits kindness. It does not change anyone's day.</p>
+      </div></div></div>
+      <p class="cap"><b>Tap "Jupiter"</b><span>Unchanged from version 1, apart from the wording rules.</span></p>
+    </div>
+    <div class="col">
+      <div class="phone"><div class="scr">
+        <div class="wish"><div class="sent"><span class="dot"></span><span>Sent. Your good wish is on its way to Riya.</span></div></div>
+      </div></div>
+      <p class="cap"><b>After sending</b><span>One line, then it folds away for the day. No count, no streak, no "send another". (We can't know for sure it was sent, only that the share options opened, so this shows when you come back to Sitara.)</span></p>
+    </div>
+  </div>
+</section>
+
+<section id="when">
+  <div class="sh">
+    <p class="n">3. When the weekly card shows</p>
+    <h2>Rare, and the same rule for everyone</h2>
+    <p>Jupiter has three or four hours every day, so the hour alone doesn't make the card rare. These limits do.</p>
+  </div>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>Rule</th><th>What it means</th><th>Why</th></tr></thead>
+    <tbody>
+      <tr><td>The hour</td><td>The next Jupiter hour in your city that starts between 9:00 am and 9:00 pm, hasn't ended, and doesn't overlap Rahu kaal, Yamaganda or Gulika (the three windows the app already marks "go gently").</td><td>Waking hours only. Works without a birth time, because Jupiter's hour depends only on the city and the date.</td></tr>
+      <tr><td>Who it names</td><td>Someone you added whose day today is in one of the two slower bands (about one day in seven per person, from D80, the decision that set slower days to roughly 1 in 7). If several qualify, the one who hasn't been named longest. Skip anyone whose Moon sign isn't settled yet. The card never says why the person is named.</td><td>Their day comes from the <code>person</code> function you already use to show their day (D100: sent without a name, never stored).</td></tr>
+      <tr><td>No one to name</td><td>The open card: "Is there someone you would like to send a good wish to today?" Same weekly limit. Thursdays (Jupiter's own day) get first pick.</td><td>Covers people with nobody added, and weeks when nobody added has a slower day.</td></tr>
+      <tr><td>How often</td><td>At most once in 7 days. The same person at most once in 30 days.</td><td>Feels like a small surprise, not a feature.</td></tr>
+      <tr><td>Backing off</td><td>Two "Not today" or ignored cards in a row: wait 14 days. Two more: 28 days.</td><td>No nagging, no guilt (G1: no dark patterns).</td></tr>
+      <tr><td>Not yet</td><td>Never in your first 3 days with Sitara.</td><td>Value first; no nudges on a first visit.</td></tr>
+      <tr><td>Never</td><td>On someone else's day, on Yesterday or Tomorrow, after the hour, or in the daily note.</td><td>It belongs to your own Today.</td></tr>
+      <tr><td>Sending any time</td><td>Not limited at all. The row and the person buttons always work.</td><td>Your point: we shouldn't stop someone who wants to send one.</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="apps">
+  <div class="sh">
+    <p class="n">4. iMessage, SMS, WhatsApp</p>
+    <h2>One "Send" button that opens the phone's own share options</h2>
+    <p>You're half right about the US and UK. Industry surveys put WhatsApp at about 30% of people in the US, behind texting (SMS, RCS and Apple Messages). In the UK it's the opposite: WhatsApp is the most used app (65 to 85%, depending on the survey), and in India it's about 70%. So a WhatsApp-only button is wrong for the US.</p>
+  </div>
+  <div class="two">
+    <div class="panel">
+      <h3>What "Send" does</h3>
+      <ul>
+        <li>It opens the phone's share options with the card image and the words. iPhone and Android both put the apps and people you message most at the front. That way iMessage users get iMessage, and WhatsApp users get WhatsApp, with no setting.</li>
+        <li><b>iMessage:</b> the card and the words both arrive.</li>
+        <li><b>SMS on Android:</b> it goes as a picture message (MMS) with the text. Some old phones or plans show only the text, but the words are still there.</li>
+        <li><b>WhatsApp, Instagram, Messenger:</b> when you share a picture together with text, Meta's apps sometimes keep only the picture. The Flutter plugin we use says so in its own notes. That's why the words are printed on the card itself: nothing gets lost.</li>
+      </ul>
+    </div>
+    <div class="panel">
+      <h3>The invite is different: the link must survive</h3>
+      <ul>
+        <li>If WhatsApp drops the text, the link goes with it. So the invite goes as text only (the words plus the link), which works the same in every app.</li>
+        <li>The card becomes the <b>link preview</b>. When the link is pasted, WhatsApp, iMessage and RCS fetch an image from sitara.today/i/CODE and show it above the message. The app uploads that invite's card when it creates the invite, and the website serves it only to the preview fetchers. People who tap still go straight to the store, as decided.</li>
+        <li>Plain SMS shows no preview, just the link. That's fine.</li>
+      </ul>
+      <p class="sample">Sources: <a href="https://www.infobip.com/blog/most-popular-messaging-apps-by-country">Infobip, messaging apps by country</a> (undated, and its two UK figures disagree); <a href="https://github.com/fluttercommunity/plus_plugins/issues/2897">share_plus issue 2897</a> on Meta apps.</p>
+    </div>
+  </div>
+</section>
+
+<section id="copy">
+  <div class="sh">
+    <p class="n">5. Copy anyone can read</p>
+    <h2>Every sentence makes sense on its own, on one read</h2>
+    <p>You're right that "it" and "It's open now" made people guess. These rules go into the line tests, so a line that breaks one can't ship, and into the Grok prompt.</p>
+  </div>
+  <div class="two">
+    <div class="panel">
+      <h3>The rules</h3>
+      <ul>
+        <li>No "it", "one", "this", "that" or "yours" that points back to another sentence. If a reader has to look back to know what a word means, rewrite it.</li>
+        <li>Name things every time: "Jupiter's hour", "your day", "a good wish".</li>
+        <li>Times are never inside a sentence on the card. They go on their own row, as a range with am or pm.</li>
+        <li>No figurative images anywhere, story lines included: wishes don't travel, drift or get held, and an hour isn't soft or warm. Story lines state the tradition plainly. The softness comes from the design: the serif, the glow and the space around it (Hitesh, 6 Dec).</li><li>No idioms like "a little uphill" or "someone close".</li>
+        <li>Starters fit the time they're shown: no "this evening" at 10 am.</li>
+        <li>Test: would a 12-year-old, or someone whose first language isn't English, understand it on one read?</li>
+      </ul>
+    </div>
+    <div class="panel">
+      <h3>Before and after</h3>
+      <p><span class="x">Before</span> Thinking of you today. Hope the rest of it goes gently.<br><span class="ok">After</span> Thinking of you today. I hope the rest of your day is calm.</p>
+      <p><span class="x">Before</span> Riya might be glad of a kind word. It's open now, until 5:03.<br><span class="ok">After</span> Riya could use a kind word today. <span class="sample">(own row: Jupiter's hour is on now, until 5:03 pm)</span></p>
+      <p><span class="x">Before</span> Yours begins at 4:10, and Riya could use one today.<br><span class="ok">After</span> Riya could use a good wish today. <span class="sample">(own row: Jupiter's hour, 4:08 to 5:03 pm)</span></p>
+      <p><span class="x">Before</span> Riya's day looks a little uphill.<br><span class="ok">After</span> Riya might like a kind word today.</p>
+    </div>
+  </div>
+  <div class="two">
+    <div class="panel">
+      <h3>The bank after Grok's round (6 Dec)</h3>
+      <p>Grok wrote 142 lines. I checked each against these rules: then cut every figurative story line after your note. That leaves 26 story lines (7 of them new), 20 person lines, 12 open lines and 55 starters. Full list with the reason for every change: <code>share/good-wish-bank-reviewed.csv</code> in the project files. Two of Grok's points changed the design:</p>
+      <ul>
+        <li><b>Your line wasn't a real tradition.</b> No old belief says wishes "travel softly". After your note that the image itself reads wrong, the line is now plain and true: "In Vedic tradition, Jupiter's hour is the hour of blessings and generosity." Every figurative story line is cut; I wrote 7 plain ones to replace them.</li>
+        <li><b>The card never says why someone is named.</b> Lines like "Riya's day looks slower" read as Sitara reporting on a friend who never agreed to it. All six such lines are cut. Slower days still decide who gets named, but the card only says "Riya might like a kind word today."</li>
+      </ul>
+      <p>Windows adjusted to fit: no story line repeats within 16 cards (about 4 months at weekly; there are 20 story lines outside Thursdays, so a window of 20 cannot hold), no person line within 12. Starters that mention the afternoon show only 12 to 5 pm, evening from 5 pm, night from 8 pm.</p>
+    </div>
+    <div class="panel">
+      <h3>Who writes it</h3>
+      <p>Same view as version 1: the writer writes the bank, not the live line. The line names a friend, and the AI writer never gets names. It's also the line people will remember, so you should have read every version first. Sonnet drafts, Grok critiques, you pick, and the tests enforce these rules. We refresh the bank every few months the same way. Grok, asked to argue for live AI, came to the same view.</p>
+    </div>
+  </div>
+</section>
+
+<section id="invite">
+  <div class="sh">
+    <p class="n">6. Asking for a birth time</p>
+    <h2>Two stories, two messages</h2>
+    <p>Your story is the common one. You saw your own day, added Riya without her birth time, saw her rougher reading, and now want the exact hour you share. Message A ("Free around 4:10? That's my good hour") was written for a friend who isn't on Sitara at all. Sent in your story, it skips the point, which is asking for the birth time. So there are two messages, and the app picks the right one by where you tap.</p>
+  </div>
+  <div class="vs">
+    <div class="panel">
+      <h3>Story 1: you added them, the birth time is missing <span class="rec">most common</span></h3>
+      <p class="small">From "Ask Riya" on Riya's day, where the app already says her reading is rougher without a birth time.</p>
+      <p class="q">Hi Riya, I've been using an app called Sitara that shows the best hours in each day. I added your birth date to find the hours that suit us both. For the exact hour it needs your birth time. Could you add it here? I won't see it. sitara.today/i/K7Q2</p>
+      <p class="small">Honest about what you did, asks for one thing, and says why. It says "added your birth date" in your own voice. That's different from the old system line "A friend added you on Sitara", which sounded like a social network.</p>
+    </div>
+    <div class="panel">
+      <h3>Story 2: a friend you haven't added</h3>
+      <p class="small">From "See your day with someone you love", choosing "Ask them to add their own details".</p>
+      <p class="q">I've been using Sitara, an app that shows the best hour in each day. My good hour today is 4:40 to 5:35 pm. Want to find an hour that suits us both? Add your birth details here. I won't see them. sitara.today/i/K7Q2</p>
+      <p class="small">This is where Grok's idea fits: show your hour, leave theirs as the question. If today's hour has passed, it uses tomorrow's. If neither day has one, the time sentence is left out.</p>
+    </div>
+  </div>
+  <div class="row">
+    <div class="col">
+      <div class="phone wa"><div class="wabar"><span class="av">R</span>Riya</div><div class="wabody">
+        <div class="bub me">
+          <div class="prev">
+            <div class="inv">
+              <span class="k">Our hour today</span>
+              <div class="pair">
+                <div class="side"><small>Hitesh</small><b>4:40</b><small>pm, Pune</small></div>
+                <div class="mid"><small>Our exact hour</small><b>?</b></div>
+                <div class="side"><small>Riya</small><b class="q">?</b><small>needs birth time</small></div>
+              </div>
+            </div>
+            <div class="meta"><b>Hitesh asked for your birth time</b>sitara.today</div>
+          </div>
+          <p>Hi Riya, I've been using an app called Sitara that shows the best hours in each day. I added your birth date to find the hours that suit us both. For the exact hour it needs your birth time. Could you add it here? I won't see it. <a>sitara.today/i/K7Q2</a></p>
+          <div class="ts">11:48 am ✓✓</div>
+        </div>
+      </div></div>
+      <p class="cap"><b>Story 1 in WhatsApp</b><span>Text only, so the link always works. The card is the link preview. The same message in iMessage shows the same preview.</span></p>
+    </div>
+    <div class="col">
+      <div class="phone"><div class="scr join">
+        <span class="badge">FROM HITESH</span>
+        <p class="hl">Hitesh asked for your birth time</p>
+        <p class="under">Add it, and Sitara finds the exact hour that suits you both today. You also get your own good hours, every day.</p>
+        <div class="priv"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>Hitesh won't see your birth time. He only sees the hour you share.</span></div>
+        <div class="btn">Add my birth time</div>
+        <p class="alt">I don't know it</p>
+      </div></div>
+      <p class="cap"><b>Riya after installing</b><span>Her birth date and place come pre-filled from the invite, so she only adds the time. She can still change them. For story 2, the screen says "Hitesh wants to find your shared hour" and "Hitesh won't see your birth details", which is true there.</span></p>
+    </div>
+    <div class="col">
+      <div class="panel" style="width:100%">
+        <h3>What Hitesh gets back</h3>
+        <ul>
+          <li>Once Riya has joined, Hitesh sees the exact hour they share, as the invite already does (D62, the friend loop: on join, the exact shared good hour).</li>
+          <li>His view of Riya's own day stays the version without her birth time, because her birth time is hers. The app says so: "Riya's own hours use her birth time, so only Riya sees those."</li>
+          <li>Pre-filling her birth date and place: they're details Hitesh typed, sent with the invite he chose to send. I'd say this on the join screen ("from Hitesh's entry") so it's not a surprise. Needs a line in the privacy policy.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="engine">
+  <div class="sh">
+    <p class="n">7. How the engine and app split the work</p>
+    <h2>The server picks the hour and the lines; the phone picks the person</h2>
+    <p>People you add live only on the phone (D62), so the server never knows who Riya is.</p>
+  </div>
+  <div class="two">
+    <div class="panel">
+      <h3>Engine and website (server)</h3>
+      <ul>
+        <li><code>wishHour(daily)</code>: a new pure function that finds the qualifying Jupiter hour in the horas the engine already works out. No wording in it, so other apps can reuse it.</li>
+        <li>The line banks go in <code>content.ts</code>, next to the good-hour lines, each with an id.</li>
+        <li>Today's reading gets a <code>wish</code> block when it's written on open: the hour, one story line, three person lines with a <code>{name}</code> slot, one open line and starters for each time of day. It's written once and never changed.</li>
+        <li>The app reports which line ids it actually showed (<code>wish_shown</code>, ids only), so the no-repeat windows only count lines you saw.</li>
+        <li><b>Website:</b> sitara.today/i/CODE serves that invite's card as its link preview image.</li>
+        <li>The <code>person</code> function doesn't change.</li>
+      </ul>
+    </div>
+    <div class="panel">
+      <h3>App (phone)</h3>
+      <ul>
+        <li>Ask Sitara after the reading, and the hours block switching to tomorrow at 5 pm (section 1).</li>
+        <li>The weekly gate: reads each added person's band for today, applies section 3, picks who to name, fills in <code>{name}</code>. The history stays on the phone.</li>
+        <li>The card (before, during, sent), the Jupiter sheet, the share sheet with "Send a good wish" and "Find our hour", the writing sheet, the card image, and Send through the share options.</li>
+        <li>"Remind me": one phone reminder at the hour. Needs a small notifications plugin. It reuses the permission the daily note asks for.</li>
+        <li>Invite: the two messages, the stale-hour rule, uploading the preview card, the join screens and pre-filled details.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="privacy">
+  <div class="sh">
+    <p class="n">8. Privacy</p>
+    <h2>One new thing to disclose: the pre-filled details in story 1</h2>
+  </div>
+  <div class="two">
+    <div class="panel"><ul>
+      <li>Reading an added person's day is already covered (D100, and the policy line "used to work out their day, never stored").</li>
+      <li>Who got a wish, and when, stays on the phone. Delete my data clears it.</li>
+      <li>The wish text goes from the keyboard to the messaging app. It never reaches our servers.</li>
+      <li>The friend learns nothing about their chart or their day from a wish.</li>
+    </ul></div>
+    <div class="panel"><ul>
+      <li><b>New:</b> in story 1, the birth date and place you typed for Riya travel with the invite so she doesn't retype them. They're stored with the invite like your own details already are, and deleted when the invite is used or expires. That needs a sentence in the privacy policy. If you'd rather not, Riya types everything herself: one more screen for her, nothing to disclose.</li>
+      <li>The preview card shows only your first name and your hour, which is what you chose to send.</li>
+      <li>New usage events (<code>wish_shown</code>, <code>wish_sent</code>, <code>wish_skipped</code>) carry line ids only, covered by the usage-log line the policy already needs.</li>
+    </ul></div>
+  </div>
+</section>
+
+<section id="effort">
+  <div class="sh">
+    <p class="n">9. Effort</p>
+    <h2>About a day of Claude's building, plus your review rounds. ₹0 a month to run</h2>
+    <p>Earlier versions said 7.5 to 9 days. That was in human-developer days, which is the wrong measure for how this project is built. The code itself is a few hours of work for Claude. What sets the real pace is the steps only you can do: reviewing on the phone, running one SQL file, saying "deploy" and "merge web". There are no AI calls when it runs, and drafting the bank cost nothing extra.</p>
+  </div>
+  <div class="scroll"><table>
+    <thead><tr><th>Piece</th><th>Claude's part</th><th>Needs from you</th></tr></thead>
+    <tbody>
+      <tr><td>Line bank into the engine, with rule tests</td><td>Under an hour</td><td>Nothing more; you've approved the lines</td></tr>
+      <tr><td>Engine: wishHour, line picker, wish block, events, tests</td><td>2 to 3 hours</td><td>Run one small SQL file; say "deploy"</td></tr>
+      <tr><td>Today: people space, switches, Ask Sitara move, 5 pm switch</td><td>2 to 3 hours</td><td>Review on the phone</td></tr>
+      <tr><td>Good wish in the app: card, share sheet, writing sheet, card image, gate, reminder</td><td>3 to 4 hours</td><td>Review on the phone</td></tr>
+      <tr><td>Invite: two messages, join screens, pre-fill, link preview card on the website</td><td>2 to 3 hours</td><td>Say "merge web"; approve the privacy sentence</td></tr>
+      <tr><td>Docs: handbook, ENGINE.md, server API, voice guide, decisions log rows</td><td>About an hour</td><td>Move the rows to Decided</td></tr>
+    </tbody>
+    <tfoot><tr><td>Total</td><td>About 1 to 1.5 days elapsed</td><td>Plus however many phone review rounds it takes</td></tr></tfoot>
+  </table></div>
+  <p class="note">Kept separate, as before: "Your wish time" (the inward feature you saw elsewhere) stays parked. When we pick it up I'd call it an intention, so the outward good wish keeps the word "wish" to itself.</p>
+</section>
+
+<section id="parked">
+  <div class="sh">
+    <p class="n">10. Parked for another discussion</p>
+    <h2>Wishes as a game ("7 wishes in 7 days")</h2>
+    <p>Parked, as you asked. My first thoughts, so we start from somewhere next time:</p>
+  </div>
+  <div class="two">
+    <div class="panel"><h3>Why I'm wary</h3><ul>
+      <li>A wish sent to complete a challenge stops being a gift. If Riya ever learns she was wish number 5 of 7, it feels hollow, and she's the person we hope will install Sitara.</li>
+      <li>It goes against rules you've already set: no streaks and no counters in the friend loop (D62), and no pressure (G1).</li>
+      <li>Seven sends in seven days is exactly the kind of thing messaging apps and their users read as spam.</li>
+    </ul></div>
+    <div class="panel"><h3>What could carry the same energy</h3><ul>
+      <li><b>Birthdays</b> (Hitesh likes this; parked for its own discussion, 6 Dec): we know the birth date of everyone you add. "Riya's birthday is tomorrow, and Jupiter's hour is at 10:40." A real reason, once a year per person.</li>
+      <li><b>Moments everyone shares:</b> Diwali, New Year, a full moon. A gentle "send a good wish today", never counted.</li>
+      <li><b>"Help me say it"</b> (Grok's idea): an AI button that polishes the user's own draft. Parked: the draft would often contain a name, and the AI writer never gets names.</li>
+      <li><b>A private keepsake:</b> a quiet list of the wishes you've sent, just for you, with no target and no number to beat.</li>
+    </ul></div>
+  </div>
+  <p class="note">The Grok prompt has been removed from this page because you've sent it (6 Dec). Paste Grok's answer into the thread and I'll run every line through the copy rules and bring you a shortlist.</p>
+</section>
+
+</div>
+
+</body>
+</html>

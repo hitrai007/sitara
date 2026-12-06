@@ -351,9 +351,15 @@ decorative. Premium means space and restraint, not cards and ornaments.
 - **Inter** for body and UI: `SitaraType.body(size)`, labels `SitaraType.label(size)` (letter-spaced
   caps).
 - Headline on home: Fraunces 34. Body 15 to 17. Labels 11 to 12.
-- Fonts are fetched at runtime today (needs the INTERNET permission). Before release, bundle them as
-  assets and set `GoogleFonts.config.allowRuntimeFetching = false`. If Hindi comes, pick a hero face
-  with Devanagari (P14).
+- **Fonts are bundled in the app since v0.9.7** (`app/assets/google_fonts/`: Fraunces and Inter, each
+  in Light, Regular, Medium and SemiBold, the exact files `google_fonts` would download, with their
+  SIL Open Font Licence texts). `main.dart` sets `GoogleFonts.config.allowRuntimeFetching = false`,
+  so the app never calls Google for fonts and the right font is there from the first frame, offline
+  too. **Why:** before this, the first open drew each screen in a fallback font, then re-laid it out
+  when Fraunces and Inter arrived from the network. Hitesh saw that as a stutter on the name and date
+  screens (Galaxy S24 Ultra, v0.9.6). The licences show under Settings, About Sitara, Licences. To add
+  a weight, drop the file named `Family-Variant.ttf` into that folder (the package finds it by name).
+  If Hindi comes, pick a hero face with Devanagari (P14).
 
 ### 4.2 Motion
 
@@ -448,6 +454,9 @@ sample data written by hand, not engine output.
 | `home-declutter.html` | Yesterday · Today · Tomorrow pill, Ask Sitara placement, yesterday check-in, "Add someone close" (D67 to D73) | https://claude.ai/artifact/5t2hvpe8oYsh2MaaXSbdpn |
 | `data-consent-and-delete.html` | Consent line on the intro and the Delete my data sheet (D83) | https://claude.ai/artifact/GFGK26k3ghZdifxYs93jhF |
 | `daily-note.html` | The notification ask, time sheet, Settings states and the note itself (D88) | https://claude.ai/artifact/X1LmauiwV7cXxruEDZEJya |
+| `daily-note-explainer.html` | "Your daily note" sheet with a sample note, the home card sample, the Settings lines (approved 5 Dec 2026, built in v0.9.5) | https://claude.ai/artifact/MCYqC9WsLSPjRBvjjFYAii |
+| `good-wish-and-invite.html` | The good wish (weekly card in Jupiter's hour, writing sheet, sent card), the one people space after your reading, the share menu, both invite messages with their link preview cards, the joining friend's screens (approved 6 Dec 2026, built in v0.9.5, 8.4 and 8.6) | https://claude.ai/artifact/6EQYJjaEtfErMTNUYSin4p |
+| Error plan (a document, not a mockup) | What the user sees and what we log when something fails: offline, slow, AI credits out, server down, old app; Hitesh's five decisions (11.7) | https://claude.ai/artifact/VTrcW3fVdovEnij5DRpB7a |
 | Note tones (audio page, not copied) | Three synthesised tones; Hitesh picked "bowl" (D89). Files in `design/sounds/` on the daily note branch | https://claude.ai/artifact/3Q4bJQCMvYwCM2uzsqBS4M |
 | `paid-flows.html` | Both Phase 2 purchases step by step (D64 to D77) | https://claude.ai/artifact/FuJYbhy92Z1qZc3HBK4ttE |
 
@@ -466,6 +475,14 @@ sample data written by hand, not engine output.
 **Daily note** (D88):
 
 ![Daily note mockup](../design/mockups/png/daily-note.png)
+
+**Daily note explained** (sheet, home card, Settings lines):
+
+![Daily note explainer mockup](../design/mockups/png/daily-note-explainer.png)
+
+**Good wish, people space and invites** (v0.9.5):
+
+![Good wish and invite mockup](../design/mockups/png/good-wish-and-invite.png)
 
 **Paid flows** (Phase 2, D64 to D77):
 
@@ -682,8 +699,9 @@ Install CocoaPods only if a future plugin lacks a Swift package (Flutter will th
   Firebase included, ship their own manifests for the APIs they use, so nothing extra is listed for
   them; Xcode merges them into the app's privacy report at archive time. When data use changes,
   update this file, the App Privacy answers in App Store Connect and Play's Data safety form together.
-- **Play Install Referrer** is Android only. `InviteService.readInstallReferrer` returns `null` on
-  anything but Android before touching the plugin, so Android behaves exactly as before.
+- **Play Install Referrer** is Android only. `InviteService.rawInstallReferrer` returns `null` on
+  anything but Android before touching the plugin. iPhones learn an invite or an install source from
+  sitara.today's claim instead (13.3; `docs/analytics.md` section 6a).
 - **Associated Domains (added 5 Dec 2026, smart invites):** `Runner/Runner.entitlements` holds
   `applinks:sitara.today`, wired in all three build configurations; the website serves the matching
   `apple-app-site-association` file, the iOS twin of `assetlinks.json` (13.3). Before every
@@ -825,8 +843,8 @@ including `moon_sign_options` when the birth time is unknown.
 | Step | Widget | What it does |
 | --- | --- | --- |
 | Intro | `IntroStep` | Small "sitara" wordmark image at the top, "How is your day?" as the headline (Fraunces 44), "What the day ahead is like, and when it turns." under it, Begin button, and one quiet consent line (D12, D83): "By continuing, you agree that your birth details are kept in your private account so Sitara can write your day. Delete them any time in Settings." ("Settings" tinted dusk, not a link). Faint starfield. |
-| Name | `NameStep` | Single text field, Fraunces 30, autofocus. Continue enabled when non-empty. |
-| Date of birth | `DobStep` | Cupertino wheel (day, month, year), 1920 to today, default 15 Jan 1995. Saves `dob`. |
+| Name | `NameStep` | Single text field, Fraunces 30, autofocus. Continue enabled when non-empty. Since v0.9.7 Continue first closes the keyboard and waits for it to finish closing (at most 0.4 s) before moving on, so the screen does not resize while it slides to the next step (part of the stutter fix). |
+| Date of birth | `DobStep` | Cupertino wheel (day, month, year), 1920 to today, default 15 Jan 1995. Saves `dob`. Since v0.9.7 turning the wheel only stores the date; it no longer rebuilds the screen on every tick (the same for the birth time wheel). |
 | Sun sign reveal | `SunRevealStep` | Western (tropical) Sun sign from `tropicalSunSign`, computed on the phone from the date alone; gold star mark, nickname and trait line from `traits.json`. Western on purpose (D90, section 3). |
 | Birth time | `TimeStep` | Cupertino time wheel (12-hour). "I don't know my birth time" goes to the next row. Saves `timeMode = exact`, `birthTime`. |
 | I don't know | `TimeUnknownStep` | Choose a rough range (morning, afternoon, evening, night) or "I have no idea". Saves `timeMode = range` or `unknown`. |
@@ -849,6 +867,11 @@ that speed up (easeInCubic), collapse into one gold star with a glow, then a che
 lines fade in one by one: Sun sign with nickname, Moon sign with nickname, the Moon trait line, and
 the element-pair line. The lines sit in a box at least 230 points tall that grows when long sign
 names wrap (v0.9.3; a fixed 230 let the last line run 30 points past it on a normal Android phone).
+Since v0.9.7 the whole column sits in a `FittedBox(fit: BoxFit.scaleDown)`: if it is ever taller than
+the screen (a small phone with large text), it shrinks slightly instead of running off the edge.
+`app/test/reveal_layout_test.dart` checks the reveal and the Sun sign reveal on an iPhone SE, iPhone 17,
+iPhone 17 Pro Max and Galaxy S24 Ultra at text sizes 1.0, 1.3 and 1.6 (25 checks, all pass, no
+overflow); a deliberately tiny screen in that test proved it does catch overflow.
 At 70% a medium haptic fires; then "Your day is ready, {name}." The reading
 and daily context are pre-loaded so home opens instantly. Sets `onboarded = true` and replaces
 itself with `HomeScreen(firstReading: true)`. The Sun and Moon chips stay side by side here and in
@@ -1101,8 +1124,14 @@ Short sheets keep the drag handle and the dim strip.
 
 **Invite card in link previews (6 Dec 2026).** The app uploads the card fine (Storage held
 `h7dk8pzrsw6s.png`), but sitara.today looked for it with a HEAD request, which came back as not found, so
-the preview fell back to the general image. The site now reads one byte with a GET instead (sitara-web).
-WhatsApp keeps a preview per link, so test with a fresh invite.
+the preview fell back to the general image. v0.9.6 tried reading one byte with a GET instead; the live
+site still showed the general image. **Since v0.9.7 (sitara-web PR 6)** the page never checks: its
+`og:image` is always `https://sitara.today/i/CODE/card.png`, a small website route
+(`functions/i/[code]/card.png.js`) that fetches the card from Storage when WhatsApp asks for the image
+and hands back the general `og.png` if there is none. **Why:** the check ran at the moment the page was
+made, a second or so after the upload, and any slow answer made it pick the general picture forever
+(WhatsApp keeps a preview per link). Asking only when the image itself is fetched removes the race, and
+the image comes from our own domain, which link previewers trust. Test with a fresh invite.
 
 **Someone else's day on home (v0.9.4, Hitesh: "that context needs to change the available cards"):**
 no remedy, no Ask Sitara, no "See your day with someone you love" or Coming soon card. At the bottom,
@@ -1130,7 +1159,9 @@ draft). The app picks the message by where you tap:
    `birth_time`. "Hi Riya, I've been using an app called Sitara that shows the best hours in each day. I
    added your birth date to find the hours that suit us both. For the exact hour it needs your birth
    time. Could you add it here? I won't see it. <link>". Riya's birth date and place (typed by you) go
-   with the invite as `prefill`, so Riya only adds the time.
+   with the invite as `prefill`, so Riya only adds the time. The greeting uses the **first name only**
+   (`InviteService.firstName`, v0.9.7): people type full names when adding someone, and "Hi Hitesh Rai
+   Rajwania" read like a form letter (Hitesh, 6 Dec 2026). With no name it says "Hi there".
 2. **"Find our hour"** (share menu): story `new`, for a friend not on your list. "I've been using
    Sitara, an app that shows the best hour in each day. My good hour today is 4:40 to 5:35pm. Want to
    find an hour that suits us both? Add your birth details here. I won't see your birth time. <link>".
@@ -1140,7 +1171,15 @@ draft). The app picks the message by where you tap:
 Why two: Hitesh's review found the old draft ("Apparently we both have an easier evening") broke the
 real story, which is "I added you without your birth time, and now I'm asking for it". The sheet
 shows the message and a link preview card (`InviteCardImage`, 1.91:1: "OUR HOUR TODAY", your first name
-and good hour, "You ?" with "needs your birth time" in story 1; nothing about the friend). Send uploads
+and good hour, "You ?" with "needs your birth time" in story 1; nothing about the friend).
+**Since v0.9.7** the card always tries to have an hour: when today's good hour is over and Tomorrow has
+not been written yet (it is written only when its tab is tapped, D96), opening the sheet asks for
+tomorrow exactly like tapping Tomorrow; the good hour arrives with the facts in about a second, the card
+switches to "OUR HOUR TOMORROW" and the message says "My good hour tomorrow is...". Send waits at most
+5 seconds for it. With no hour at all (offline, preview builds) the card reads "FIND OUR HOUR" / "The
+hour that suits us both" (plus "Needs your birth time" in story 1). **Why:** on a fresh iPhone install at
+7pm (6 Dec 2026) the card showed only "You ?", and the same picture became the WhatsApp preview.
+`test/invite_card_test.dart` checks the three states. Send uploads
 that card to Storage (`invite-cards/<code>.png`, best effort, 6 s) and opens the phone's own share
 options with **text only**, because WhatsApp and Instagram may drop the text (and the link) when an
 image is attached. The website serves the card as the preview image (13.3, website README). The link
@@ -1292,6 +1331,16 @@ Full guides: `docs/good-wish.md` (the feature, its rules and every piece of code
   them to the `events` function, which keeps only whitelisted kinds and fields (never names, birth
   details or typed text). Report views live in the `analytics` schema (0009). Every event and why is in
   `docs/analytics.md`.
+- **Where installs come from (v0.9.7, Hitesh: "which ad or channel brought each install").** On the first
+  launch the app reads the Play install referrer (Android) or asks sitara.today which link this iPhone
+  tapped in the last hour (iPhone), and sends one `install` event: how it arrived (invite, our link, ad
+  campaign, store, unknown) and the channel labels from the link (for example `instagram`,
+  `paid_social`, `dec-launch`). Never an invite's code or sender. `services/install_source.dart`;
+  ads link to `https://sitara.today/get?utm_source=...&utm_medium=...&utm_campaign=...&utm_content=...`.
+  The `notify` job now also counts notes sent and failed per day (`note_stats`), and the reports split
+  by country using the city people picked. Views: `analytics.install_sources` (installs per channel and
+  country, and how many finished onboarding, switched the note on and came back), `note_open_rate`,
+  `countries` (SQL 0011; website SQL `0004_install_taps.sql`). Full guide: `docs/analytics.md` 6a.
 
 ## 9. Data contracts
 
@@ -1555,8 +1604,7 @@ pg_cron scheduler) is the only backend. Project `kjnpvzagetqrtottsiql`, region M
 https://kjnpvzagetqrtottsiql.supabase.co. Free tier while building; move to Pro ($25 a month) before
 real users, for backups and no pausing.
 
-**Network calls the app makes:** Supabase (auth, tables, functions), Google Fonts (until fonts are
-bundled), WhatsApp and the Play or App Store (invites), "Read more" pages on sitara.today, and
+**Network calls the app makes:** Supabase (auth, tables, functions), WhatsApp and the Play or App Store (invites), "Read more" pages on sitara.today, and
 Firebase once the daily note ships. Nothing else.
 
 ### 11.1 Status of every piece
@@ -1593,7 +1641,8 @@ each once in the Supabase SQL Editor, in this order:
 | `supabase/0008_on_open.sql` | sitara, `claude/engine-on-open` | Write on open: `profiles.last_open_at` and `notes_on`, `engine_events`, `pending_readings`. Independent of 0007; run before deploying the 5 Dec functions | Not yet |
 | `supabase/0003_invite_taps.sql` | **sitara-web**, PR #1 | iPhone invite tap matching | Yes (5 Dec 2026) |
 | `supabase/0009_analytics.sql` | sitara, `claude/project-thread-c7xj4i` | Analytics (new `engine_events` kinds + `props`, report views in schema `analytics`), `profiles.wish_seen` for the good wish, `invites.taps` + `invites.story` + `count_invite_tap` (and a `record_invite_tap` that counts), Storage bucket `invite-cards` for invite link previews. Run after 0008 and the website's 0003, before deploying `events` | Yes (6 Dec 2026) |
-| `supabase/0010_errors.sql` | sitara, `claude/error-states-*` (v0.9.6) | Error plan: `ops_events` (failures, no account id, 90 days), `app_config` (min app versions, usage limits; the app may read it), `ops_usage()`, view `analytics.errors`, daily clean-up job `sitara-ops-clean`. Run before deploying the v0.9.6 functions | Not yet |
+| `supabase/0010_errors.sql` | sitara, `claude/error-states-*` (v0.9.6) | Error plan: `ops_events` (failures, no account id, 90 days), `app_config` (min app versions, usage limits; the app may read it), `ops_usage()`, view `analytics.errors`, daily clean-up job `sitara-ops-clean`. Run before deploying the v0.9.6 functions | Yes (6 Dec 2026) |
+| `supabase/0011_install_source.sql` | sitara, `claude/final-fixes-*` (v0.9.7) | Where installs come from: event kind `install`; `note_stats` (daily note totals per day and platform, no account id) with `count_notes()`; `analytics.tz_country` (time zone to country, from the app's GeoNames list); views `analytics.install_sources`, `note_open_rate`, `countries`. Run before deploying the v0.9.7 functions. Its website partner is sitara-web `supabase/0004_install_taps.sql` (iPhone /get taps) | Yes (6 Dec 2026, with RLS on `analytics.tz_country`; website 0004 too) |
 
 Note the website's `0003_invite_taps.sql` shares a number with the app's `0003_delete_account.sql`
 but lives in another repo; both go into the same database.
@@ -1613,6 +1662,7 @@ so the one `delete_my_account()` call keeps deleting everything, and turn row-le
 | `pending_readings` | batch request | the template each batch request was built from, until `collect` checks the answer | Server only |
 | `alerts_sent` | problem and day | so each alert emails at most once a day | Server only |
 | `ops_events` | failure (v0.9.6) | what failed, where, app version and platform, seconds waited; from the app (`app_error`) or a server function. **No account id, ever** (error plan decision 1); deleted after 90 days | Server only |
+| `note_stats` | daily totals (v0.9.7) | per UTC day and platform: daily notes sent, failed, phone gone, reading not ready. No account id | Server only |
 | `app_config` | setting (v0.9.6) | `min_version_android`, `min_version_ios`, `limit_db_bytes`, `limit_storage_bytes`; change values in the SQL Editor | Anyone may read; only the SQL Editor writes |
 
 The prompt sent to the AI writer contains only the day's facts and draft lines: no name, no birth
@@ -1694,10 +1744,18 @@ builds would break: `update app_config set value = '0.9.6' where key = 'min_vers
 `min_version_ios`). Crash reporting (Crashlytics) is decision 2: later; Play Console and App Store
 Connect crash reports cover crashes for now.
 
-**Hitesh's steps for v0.9.6:** run `0010_errors.sql`, say "deploy" (refresh, person, events, notify,
-collect), approve the privacy line ("If something goes wrong, the app sends a short error report
+**Hitesh's steps for v0.9.6 (all done 6 Dec 2026):** run `0010_errors.sql` (done; cron job 5 is
+`sitara-ops-clean`), say "deploy" (done: refresh v9, person v4, events v2, notify v2, collect v8,
+nightly v8, all from commit f70cb9f), approve the privacy line ("If something goes wrong, the app sends a short error report
 (what failed and the app version, never your details), kept for 90 days."), and in Play Console Data
-safety add App info and performance > Diagnostics (collected, not shared, not linked).
+safety add App info and performance > Diagnostics (collected, not shared, not linked) (done and
+submitted). The privacy line sits on sitara-web branch `claude/privacy-goodwish-*` and goes live when
+the build reaches the stores.
+
+**Lesson (6 Dec 2026): redeploy every function after a shared change.** Each Supabase function is
+bundled with its own copy of `engine/src` and `supabase/functions/_shared` at deploy time. A change to
+either reaches a function only when that function is deployed again, so deploy all of them, the
+night batch (`nightly`) included, or it keeps writing with old code.
 
 ## 12. The daily note (push notifications)
 
@@ -2106,8 +2164,7 @@ declaration submitted; 12 Play testers opted in. Still to go:
 3. Put the GDPR privacy policy live with the storage build (14.2); Google Play trader declaration;
    wait for Apple's trader status to turn Active.
 4. Build signed v0.9.x for Play closed testing and TestFlight; keep 12+ testers in until about 19 Dec.
-5. Bundle the fonts (currently fetched from Google at runtime), retake store screenshots from real
-   engine readings.
+5. Retake store screenshots from real engine readings (fonts are bundled since v0.9.7).
 6. Supabase to Pro ($25 a month) before real users, for backups and no pausing.
 7. Version 1.0.0 (build number higher than any before) to Play production and the App Store, released
    manually on the same day as the website's launch.
@@ -2186,7 +2243,7 @@ Ask Sitara questions (`askQuestions`, `addAskQuestion`), `clearAll()` (Delete my
 
 **`widgets/constellation.dart`**: `Constellation`, the 12 sign patterns.
 
-**`services/invites.dart`** (v0.7.0, smart links 5 Dec 2026): `InviteService`: `readInstallReferrer`,
+**`services/invites.dart`** (v0.7.0, smart links 5 Dec 2026): `InviteService`: `rawInstallReferrer` (v0.9.7, the whole referrer),
 `newCode`, `firstName`, `shareLink`, `raw` (builds `invite=CODE&from=NAME`), `fromLink` (an opened
 `sitara.today/i/` link), `fromClaim` and `claim` (the iPhone first-open match), `linkArrived` (a
 counter home listens to), `parse`, and best-effort `create`, `get`, `accept`, `joined`, `forget` against `supabase/0001_friend_links.sql`.
@@ -2206,8 +2263,8 @@ counter home listens to), `parse`, and best-effort `create`, `get`, `accept`, `j
 `PeopleSpace`, `nextJupiterHour`, `inHour`. Guide: `docs/good-wish.md`.
 **`features/people/invite_compose.dart`** (6 Dec 2026): `showInviteComposer`, `inviteMessage` (the two
 stories), `myHourForInvite` (stale-hour rule), `InviteCardImage` (link preview card).
-**`services/analytics.dart`** (6 Dec 2026): `Analytics.log`, `once`, `flush`, `started`, `error` and `codeFor` (v0.9.6 error reports, unlinked), `kAppVersion`
-(keep equal to the pubspec version). Guide: `docs/analytics.md`.
+**`services/analytics.dart`** (6 Dec 2026): `Analytics.log`, `once`, `flush`, `started`, `error` and `codeFor` (v0.9.6 error reports, unlinked), `kAppVersion` (keep equal to the pubspec version), `install` (v0.9.7, the one `install` event). Guide: `docs/analytics.md`.
+**`services/install_source.dart`** (v0.9.7): `InstallSource.fromReferrer` (Play referrer to the `install` event's fields), `fromClaim` (iPhone claim answer), `slug`, `vias`. Tests: `test/install_source_test.dart`.
 **`services/reminder.dart`** (6 Dec 2026): `Reminder.at`, the good wish's one local reminder.
 
 **`services/engine.dart`** (app-engine): `Engine` (`init`, `on`, `servesSelf`, `me`, `save`, `refresh`,
@@ -2262,12 +2319,12 @@ chart; notification ask on scroll; edit details), `HourState`, `cityMinutesNow`,
 warm or neutral only, never a flaw, D42), `assets/content/glossary.json`; `assets/content/cities.tsv` (GeoNames cities15000, CC BY 4.0, credit in Settings, Licences; rebuild with `python3 -I tools/make_cities.py <folder>`); `assets/mocks` (symlink).
 
 **Android:** `android/app/src/main/AndroidManifest.xml` sets label "Sitara", the INTERNET permission
-(fonts only) and a `<queries>` entry for https links (url_launcher). **Application id
+(Supabase, invites, the daily note; fonts are bundled since v0.9.7) and a `<queries>` entry for https links (url_launcher). **Application id
 `today.sitara.app`** (2 Dec 2026): the reverse of sitara.today, permanent once on Play, and the id
 the site's `assetlinks.json` uses. The Kotlin namespace stays `app.sitara.sitara`.
 
 **Tests:** `test/core_test.dart` covers time formatting, Sun sign boundaries, parsing of every mock,
-the unknown-time persona, and the one-story rule. `test/cities_test.dart` covers city search (prefix order, old names, preferred country). The daily note branch adds `test/note_time_test.dart`. Engine tests run with Node (`docs/ENGINE.md`).
+the unknown-time persona, and the one-story rule. `test/cities_test.dart` covers city search (prefix order, old names, preferred country). The daily note branch adds `test/note_time_test.dart`. `test/reveal_layout_test.dart` (v0.9.7) renders the reveal and the Sun sign reveal on four real screen sizes at three text sizes and fails on any overflow; it warms up the bundled fonts first and reads `traits.json` straight from disk, because the asset loader can hang inside a widget test. Engine tests run with Node (`docs/ENGINE.md`).
 
 ## 17. Conventions and hard rules
 
@@ -2292,24 +2349,24 @@ the unknown-time persona, and the one-story rule. `test/cities_test.dart` covers
 
 ## 18. Known gaps, open questions and who owes what
 
-As of 5 Dec 2026. Update this section whenever an item closes.
+As of 6 Dec 2026 (v0.9.7). Update this section whenever an item closes.
 
 ### 18.1 Hitesh's open tasks (only he can do these)
 
 | Task | Why it matters | Where the steps are |
 | --- | --- | --- |
-| Create the Firebase project and download the two config files | The daily note cannot switch on without it | 12.6 |
-| Create the APNs key (Apple push key) and upload it to Firebase | iPhone notes | 12.6, step 4 |
+| v0.9.7: SQL 0011 and website 0004 run, privacy line approved, pushed, sitara-web PR 6 merged, all six functions deployed from e3927ed (refresh 10, person 5, events 3, nightly 9, collect 9, notify 3), all done 6 Dec 2026. Left: the Mac builds Android (version code 17) and TestFlight; upload the AAB to the Play closed test; merge the privacy branch when the build is live | The final fixes reach phones | 19, 8.4, `docs/analytics.md` 6a |
+| Once the App Store listing is live: copy the campaign provider token (`pt`) from App Store Connect > Analytics > Acquisition > Campaigns into `IOS_PROVIDER_TOKEN` in sitara-web `functions/_lib/stores.js` | App Store Connect then counts installs per campaign link | `docs/analytics.md` 6a |
+| When the TestFlight external beta review passes: External Testers group > Public Link on, copy it; it goes into `IOS_BETA_URL` in sitara-web `functions/_lib/stores.js`. Later the App Store numeric id goes into `IOS_APP_STORE_ID` | Until then an iPhone invite shows "coming to iPhone" and records no tap | 13.3 |
 | Keep 12+ Play testers opted in until about 19 Dec, then apply for production | Production release is locked until then | 14.1 |
-| Google Play EU trader declaration; watch Apple's trader status until Active | The EU is in from day 1 | 14.3 |
-| Confirm the website's invite SQL and three Cloudflare variables are in place | iPhone invite matching | 13.3 |
-| Put the Play App Signing SHA-256 fingerprint in the website's `assetlinks.json` | Invite links open the installed Android app | 13.3, 15 |
+| Watch Apple's trader status until Active (Play's trader declaration is done) | The EU is in from day 1 | 14.3 |
+| Upload each Play build (AAB) to the closed test | Android testers get the build | 14.1 |
 | Appoint the EU and UK representative at about 100 users or the first sale | GDPR Article 27 | 14.2 |
-| Grok prompt for the Ask Sitara copy | The Ask Sitara door's wording | Ask the app thread |
+| At launch: raise the Anthropic monthly spend limit to about $120 and add an email alert at about 80% | Hitting the cap switches readings to the template writer (not broken, but plainer) | 11.7 |
 | Delete the 30-day test API key (`SITARA_ANTHROPIC_KEY`) when testing ends | Least access | Anthropic Console, API keys |
-| Back up `~/.sitara/` (Play upload key, its password, later the Firebase service account) offline | Losing the upload key slows every release | 6, 14.1 |
+| Back up `~/.sitara/` (Play upload key, its password, the Firebase service account) offline | Losing the upload key slows every release | 6, 14.1 |
 | Supabase to Pro before real users | Backups, no pausing | 11 |
-| Good wish build (6 Dec 2026): run `supabase/0009_analytics.sql`; say "deploy" (refresh, nightly, collect, person, events); "merge web"; approve the privacy lines and add the store labels | The good wish, invites and analytics need them | 11.2, 14.2, `docs/good-wish.md` |
+| Merge the privacy branch `claude/privacy-goodwish-*` (and later `privacy-gdpr`) when the build is live in the stores | The policy must match what the live app does | 14.2, 15 |
 | Phase 2 only: business address for Play, chartered accountant, GSTIN, LUT | Needed only when selling | 14.5 |
 
 ### 18.2 Engineering work still to do
@@ -2322,8 +2379,6 @@ As of 5 Dec 2026. Update this section whenever an item closes.
 - **iPhone invites in the app:** Ask links to `sitara.today/i/<code>`, first launch calls `/api/claim`
   (13.3); check once end to end on a real iPhone through TestFlight.
 - **"A friend joined" push:** the inviter now learns only on their next open (snackbar).
-- **Bundle the fonts** (Fraunces and Inter are fetched from Google at runtime); then the app needs no
-  font network call and works offline on first open.
 - **Analytics:** built 6 Dec 2026 (`docs/analytics.md`): events, report views in schema `analytics`.
   Still to do: a weekly report (run `analytics.growth`, `retention`, `fake_doors`), and check the counts
   after the first real week.
@@ -2375,6 +2430,7 @@ slow motion theme, honest notification copy, Supabase anonymous accounts. Every 
 | 1 Dec 2026 | v0.1.1 | After Grok's review: one story per day, type-only hour block, chapters, only moved areas, plain Why, wider window for unknown birth time, coming-soon follow-up question |
 | 1 Dec 2026 | v0.2.0 | Forecast-first voice ("It's the sky, not you, and it passes"), voice guide, what-the-hour-suits, when-it-gets-better look-ahead |
 | 1 Dec 2026 | | App named "Sitara" on the home screen; INTERNET permission for fonts; release APK side-loaded on Hitesh's phone; this handbook |
+| 6 Dec 2026 | v0.9.7 | Final fixes from the v0.9.6 tests (version code 17, branch `claude/final-fixes-*`): fonts bundled in the app (no Google call, no first-open font swap), date and time wheels no longer rebuild per tick, name step closes the keyboard before moving on (together: the stutter on the first screens); birth-time ask greets by first name; reveal shrinks to fit instead of overflowing, with a 25-case screen-size test; invite link preview image always served from `sitara.today/i/CODE/card.png` (sitara-web PR 6). "Find our hour" card never shows a lone "You ?" (fetches tomorrow's hour late in the day, whole no-hour card). Install source (Hitesh: "which ad or channel brought each install"): one `install` event per install from the Play referrer or an iPhone /get tap, daily note sent and failed counts, country split, SQL 0011 and website 0004. The Settings sound toggle was already removed in v0.9.4 |
 | 6 Dec 2026 | v0.9.6 | Fixes from the v0.9.5 tests (branch `claude/error-states-*`): blank birthplace for an added person no longer hangs (falls back to their current city, then yours), 20 s limit with Try again on someone's day, iPhone share sheet (iOS 26 origin), close × on tall sheets, invite link preview image. Theme carry-over and no repeated headline across Yesterday, Today, Tomorrow; "if" part lines; stuck stretch in both parts; "Suits tomorrow's Moon"; one Coming soon pill on fake doors; About Sitara row; daily note ask previews tomorrow's note; share card in first person with the date and an invite link. Error plan (11.7): offline and slow lines, 10 s template fallback, unlinked error reports, Update screen, new alerts, SQL 0010 |
 | 6 Dec 2026 | v0.9.6 | Error plan (offline, slow, save-failed lines, retry, Update card, ops_events), theme carry-over, share card in first person, About Sitara row, blank birthplace, iPhone share sheet and sheet close fixes (version code 16; TestFlight 0.9.6 (16)) |
 | 6 Dec 2026 | v0.9.5 | Good wish build (version code 15; also the Yesterday "leans inward" fix and the daily note explainer) (branch `claude/project-thread-c7xj4i`, merged with the daily note explainer and One small thing): Jupiter's hour good wish card about once a week, share menu, writing sheet, "Remind me"; one people space after the reading with "Shown on your Today screen" switches; Ask Sitara after Why; hours and "What moved today" switch at 5pm; One small thing card; two invite messages with pre-filled date and place and a link preview card; joining friends' birth time kept private; first-party analytics (`events` function, SQL 0009, report views) |

@@ -36,21 +36,25 @@ import 'friend_screen.dart' show inviterDetails;
   if (!Engine.servesSelf(p)) return null;
   final e = Engine.instance!;
   final now = DateTime.now();
+  final city = (p.currentPlace?.name ?? '').split(', ').first;
   for (final (label, date) in [('today', e.cityToday()), ('tomorrow', e.cityTomorrow())]) {
     final j = e.readings[date];
-    if (j == null) continue;
-    final best = Reading.fromJson(j).best;
-    if (best == null) continue;
-    if (DateTime.parse(best.window.end).isAfter(now)) {
-      return (when: label, hour: best.window, city: (p.currentPlace?.name ?? '').split(', ').first);
-    }
+    // The written reading, or (v0.9.7) the facts that arrive about a second before it, so the sheet
+    // can show tomorrow's hour while tomorrow is still being written.
+    final window = j != null
+        ? Reading.fromJson(j).best?.window
+        : TimeWindow.maybe((e.facts[date]?['good_hour'] as Map?)?.cast<String, dynamic>());
+    if (window == null) continue;
+    if (DateTime.parse(window.end).isAfter(now)) return (when: label, hour: window, city: city);
   }
   return null;
 }
 
 String inviteMessage({required String story, String? friendName, required String link, ({String when, TimeWindow hour, String city})? mine}) {
   if (story == 'birth_time') {
-    return 'Hi ${friendName ?? 'there'}, I\'ve been using an app called Sitara that shows the best hours in each day. '
+    // First name only (Hitesh, 6 Dec 2026): people type full names ("Hitesh Rai Rajwania").
+    final hi = friendName == null ? '' : InviteService.firstName(friendName);
+    return 'Hi ${hi.isEmpty ? 'there' : hi}, I\'ve been using an app called Sitara that shows the best hours in each day. '
         'I added your birth date to find the hours that suit us both. For the exact hour it needs your birth time. '
         'Could you add it here? I won\'t see it. $link';
   }
@@ -85,6 +89,27 @@ class _InviteComposerState extends State<_InviteComposer> {
   final _card = GlobalKey();
   bool _busy = false;
 
+  /// v0.9.7 (Richa's fresh iPhone, 6 Dec 2026): late in the day today's hour is over, and Tomorrow is
+  /// written only when its tab is tapped (D96), so the card had no hour and showed a lone "You ?".
+  /// Opening the sheet now asks for tomorrow, exactly like tapping Tomorrow; its good hour arrives
+  /// with the facts in about a second and the card updates. Offline, the card shows its no-hour form.
+  @override
+  void initState() {
+    super.initState();
+    final p = ProfileScope.read(context);
+    if (myHourForInvite(p) == null && Engine.servesSelf(p)) unawaited(Engine.instance!.ensureTomorrow());
+  }
+
+  /// Send waits at most 5 seconds for that hour, so the uploaded preview card and the message carry it.
+  Future<void> _waitForHour(ProfileController p) async {
+    if (!Engine.servesSelf(p)) return;
+    for (var i = 0; i < 20 && myHourForInvite(p) == null; i++) {
+      await Future<void>.delayed(const Duration(milliseconds: 250));
+    }
+    if (mounted) setState(() {});
+    await WidgetsBinding.instance.endOfFrame; // let the card repaint before it is captured
+  }
+
   String get _story => widget.person != null && !widget.person!.joined && !widget.person!.timeKnown() ? 'birth_time' : 'new';
 
   Future<void> _send() async {
@@ -92,6 +117,7 @@ class _InviteComposerState extends State<_InviteComposer> {
     final f = widget.person;
     setState(() => _busy = true);
     try {
+      await _waitForHour(p);
       // One code per person you added (kept, so a join finds them); a fresh one for a new friend.
       final code = f?.inviteCode ?? InviteService.newCode();
       if (f != null && f.inviteCode == null) p.update((_) => f.inviteCode = code);
@@ -137,6 +163,15 @@ class _InviteComposerState extends State<_InviteComposer> {
   @override
   Widget build(BuildContext context) {
     final p = ProfileScope.of(context);
+    if (Engine.on) {
+      // Rebuild when tomorrow's facts or reading arrive (initState asked for them).
+      return ValueListenableBuilder<int>(
+          valueListenable: Engine.instance!.generation, builder: (context, _, __) => _sheet(context, p));
+    }
+    return _sheet(context, p);
+  }
+
+  Widget _sheet(BuildContext context, ProfileController p) {
     final f = widget.person;
     final mine = myHourForInvite(p);
     final w = MediaQuery.sizeOf(context).width - 56;
@@ -212,10 +247,21 @@ class InviteCardImage extends StatelessWidget {
         ),
       ),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        Text(mine == null || mine!.when == 'today' ? 'OUR HOUR TODAY' : 'OUR HOUR TOMORROW',
-            style: SitaraType.label(w * 0.03, color: SitaraColors.dusk)),
-        if (mine != null) row(name.isEmpty ? 'Me' : name, LocalClock.fromIso(mine!.hour.start).format(), accent: true),
-        row('You', '?', note: askTime ? 'needs your birth time' : null),
+        if (mine == null) ...[
+          // No hour to show (offline, or a preview build): a whole card, never a lone "You ?" (v0.9.7).
+          Text('FIND OUR HOUR', style: SitaraType.label(w * 0.03, color: SitaraColors.dusk)),
+          SizedBox(height: w * 0.03),
+          Text('The hour that suits us both', style: SitaraType.display(w * 0.06, color: SitaraColors.ink)),
+          if (askTime) ...[
+            SizedBox(height: w * 0.015),
+            Text('Needs your birth time', style: SitaraType.body(w * 0.034, color: SitaraColors.muted)),
+          ],
+        ] else ...[
+          Text(mine!.when == 'today' ? 'OUR HOUR TODAY' : 'OUR HOUR TOMORROW',
+              style: SitaraType.label(w * 0.03, color: SitaraColors.dusk)),
+          row(name.isEmpty ? 'Me' : name, LocalClock.fromIso(mine!.hour.start).format(), accent: true),
+          row('You', '?', note: askTime ? 'needs your birth time' : null),
+        ],
         const Spacer(),
         Row(children: [
           Image.asset('assets/brand/wordmark.png', height: w * 0.05),
