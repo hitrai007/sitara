@@ -66,6 +66,7 @@ grant execute on function public.count_notes(text, int, int, int, int) to servic
 
 create schema if not exists analytics;
 create table if not exists analytics.tz_country (tz text primary key, country text not null);
+alter table analytics.tz_country enable row level security; -- no policies: the report views read it with the service role
 insert into analytics.tz_country (tz, country) values
   ('Africa/Abidjan', 'Ivory Coast'),
   ('Africa/Accra', 'Ghana'),
