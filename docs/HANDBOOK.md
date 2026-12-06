@@ -710,7 +710,8 @@ Store profile on first use. From `app/`:
 
 ```
 flutter build ipa --release --no-codesign --dart-define-from-file=config/supabase.json
-codesign -f -s - --entitlements ios/Runner/Runner.entitlements \
+sed 's|<string>development</string>|<string>production</string>|' ios/Runner/Runner.entitlements > /tmp/prod.entitlements
+codesign -f -s - --entitlements /tmp/prod.entitlements \
   build/ios/archive/Runner.xcarchive/Products/Applications/Runner.app
 xcodebuild -exportArchive -archivePath build/ios/archive/Runner.xcarchive \
   -exportOptionsPlist ios/export/ExportOptions.plist -exportPath build/ios/ipa -allowProvisioningUpdates
@@ -732,6 +733,15 @@ accounts and the friend loop stay off. Once a real iPhone is registered, plain
 `flutter build ipa --release --dart-define-from-file=config/supabase.json` also works.
 
 Upload with Apple's free **Transporter** app (Mac App Store): sign in, drag in `Sitara.ipa`, Deliver.
+Or upload straight from the archive with Xcode's signed-in account (how 0.9.5 (15) went up, 6 Dec 2026):
+run the same `xcodebuild -exportArchive` with a copy of `ExportOptions.plist` whose `destination` is
+`upload` instead of `export`.
+
+**Push entitlement (v0.9.5).** `Runner.entitlements` says `aps-environment` `development` for Xcode
+debug runs. The re-sign step above uses a copy set to `production`, because the export keeps whatever
+the archived app asks for, and a TestFlight or App Store build with `development` gets no daily note.
+Check the IPA: `aps-environment` `production`, `applinks:sitara.today`, `get-task-allow` false, and
+`sitara-bowl.caf` inside `Runner.app`.
 Or with Xcode: Window, Organizer, select the archive, Distribute App, App Store Connect, Upload.
 Processing takes 5 to 30 minutes. Then, in App Store Connect under TestFlight, fill in Test
 Information (a short beta description, feedback email `hello@sitara.today`), add internal testers
