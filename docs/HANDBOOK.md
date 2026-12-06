@@ -1935,7 +1935,9 @@ the 6.1 or 6.3 inch iPhone size and rejected 1320x2868 there (that larger set is
 - **App Privacy label (v0.9.5, 6 Dec 2026):** Name, Coarse Location (typed city), Other User Content
   (birth details), User ID, Device ID (the daily note's push token), Product Interaction (usage events,
   App Functionality and Analytics), Other Diagnostic Data and Other Data Types; all linked to the
-  user, no tracking. `PrivacyInfo.xcprivacy` declares the first six; keep the two in step.
+  user, no tracking. `PrivacyInfo.xcprivacy` declares the first six (our own code). Other Diagnostic
+  Data and Other Data Types come from Firebase's own SDK privacy manifests (Installations,
+  GoogleDataTransport, Messaging), which Xcode merges into the app's privacy report.
 - **Countries:** every country except China mainland (extra licensing, and the AI writer is not
   offered there), **EU included from day 1** (Hitesh, 5 Dec 2026, reversing an earlier "EU off at
   launch"). Including the EU needs **DSA trader status** (the EU Digital Services Act: address, phone
