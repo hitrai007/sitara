@@ -8,6 +8,7 @@
  "tone": "split",
  "start_flag": "maintain",
  "headline_area": "money",
+ "topic_area": "love",
  "hard": false,
  "notification": "A strong start. 3:01pm is a good hour for meeting people who could help you grow.",
  "lines_used": [
@@ -110,7 +111,8 @@
    "headline": "Your good hour was at 3:01pm. The rest of the day runs steady.",
    "summary": "Tomorrow brings a new hour."
   },
-  "theme": "Today leans towards the people around you. Conversations go further than tasks.",
+  "theme": "Today is still a people day. This time, small gestures say more than big plans.",
+  "theme_past": "We read it as another people day.",
   "headlines": {
    "before": "A strong start, with its best hour at 3:01pm.",
    "during": "The clearest part of your day is now, until 3:58pm.",
@@ -118,10 +120,10 @@
    "after_day": "A strong afternoon, with momentum on your side."
   },
   "unders": {
-   "before": "Today leans towards the people around you. Conversations go further than tasks.",
-   "during": "Today leans towards the people around you. Conversations go further than tasks.",
-   "after": "The day still leans towards the people around you.",
-   "after_day": "Today leans towards the people around you. Conversations go further than tasks."
+   "before": "Today is still a people day. This time, small gestures say more than big plans.",
+   "during": "Today is still a people day. This time, small gestures say more than big plans.",
+   "after": "The day is still a people day.",
+   "after_day": "Today is still a people day. This time, small gestures say more than big plans."
   },
   "tomorrow": null,
   "parts": [
@@ -307,7 +309,8 @@
    "headline": "{name}'s good hour was at 3:01pm. The rest of the day runs steady.",
    "summary": "Tomorrow brings a new hour."
   },
-  "theme": "Today leans towards the people around them. Conversations go further than tasks.",
+  "theme": "Today is still a people day. This time, small gestures say more than big plans.",
+  "theme_past": "We read it as another people day.",
   "headlines": {
    "before": "A strong start, with its best hour at 3:01pm.",
    "during": "The clearest part of {name}'s day is now, until 3:58pm.",
@@ -315,10 +318,10 @@
    "after_day": "A strong afternoon, with momentum on their side."
   },
   "unders": {
-   "before": "Today leans towards the people around them. Conversations go further than tasks.",
-   "during": "Today leans towards the people around them. Conversations go further than tasks.",
-   "after": "The day still leans towards the people around them.",
-   "after_day": "Today leans towards the people around them. Conversations go further than tasks."
+   "before": "Today is still a people day. This time, small gestures say more than big plans.",
+   "during": "Today is still a people day. This time, small gestures say more than big plans.",
+   "after": "The day is still a people day.",
+   "after_day": "Today is still a people day. This time, small gestures say more than big plans."
   },
   "tomorrow": null,
   "parts": [

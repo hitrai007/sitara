@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../services/analytics.dart';
 import 'theme.dart';
 
 /// Where the phone's share sheet opens from (6 Dec 2026 fix). iPad always needed it, and newer
@@ -17,6 +18,7 @@ Rect shareOrigin(BuildContext context) {
 /// When the share sheet can't open: a calm line instead of nothing, and the reason in the device log.
 void shareFailed(BuildContext context, Object error, String where) {
   debugPrint('Sitara share ($where): failed ($error)');
+  Analytics.error(switch (where) { 'today card' => 'share_card', 'invite' => 'share_invite', _ => 'share_wish' }, 'share_failed');
   if (!context.mounted) return;
   ScaffoldMessenger.maybeOf(context)?.showSnackBar(SnackBar(
     behavior: SnackBarBehavior.floating,

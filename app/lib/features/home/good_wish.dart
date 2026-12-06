@@ -690,10 +690,8 @@ Future<void> showShareMenu(BuildContext context, {required String headline, Wish
               () => showWishComposer(context, from: 'menu', block: block, date: date)),
           row(ctx, 'Find our hour', 'Ask someone for their birth time, and see the hour you share.',
               () => showInviteComposer(context)),
-          row(ctx, "Share today's card", 'Your day on a card for your status or story.', () {
-            Analytics.log('share_card');
-            showShareCard(context, headline);
-          }),
+          row(ctx, "Share today's card", 'My clearest hour today, on a card for your status or story.',
+              () => showShareCard(context, headline)),
         ]),
       ),
     ),

@@ -8,6 +8,7 @@
  "tone": "steady",
  "start_flag": "maintain",
  "headline_area": "love",
+ "topic_area": "love",
  "hard": false,
  "notification": "A steady day. 7:52am is a good hour for saying what you mean, kindly.",
  "lines_used": [
@@ -25,7 +26,7 @@
   "chapters": [
    {
     "label": "Until 7:52am",
-    "text": "Steady work. The bigger thing fits your hour better."
+    "text": "Steady work. Anything big fits your hour better."
    },
    {
     "label": "7:52 to 8:31am",
@@ -78,7 +79,8 @@
    "headline": "Your good hour was at 7:52am. The rest of the day runs steady.",
    "summary": "Tomorrow's good hour opens at 3:10pm."
   },
-  "theme": "Today leans towards the people around you. Conversations go further than tasks.",
+  "theme": "Today is still a people day, but quieter than yesterday. This time, a message to someone you haven't spoken to in a while fits it.",
+  "theme_past": "We read it as another people day.",
   "headlines": {
    "before": "A steady day, with its best hour at 7:52am.",
    "during": "This is the easiest stretch of your day, until 8:31am.",
@@ -86,10 +88,10 @@
    "after_day": "An even afternoon ahead."
   },
   "unders": {
-   "before": "Today leans towards the people around you. Conversations go further than tasks.",
-   "during": "Today leans towards the people around you. Conversations go further than tasks.",
-   "after": "The day still leans towards the people around you.",
-   "after_day": "Today leans towards the people around you. Conversations go further than tasks."
+   "before": "Today is still a people day, but quieter than yesterday. This time, a message to someone you haven't spoken to in a while fits it.",
+   "during": "Today is still a people day, but quieter than yesterday. This time, a message to someone you haven't spoken to in a while fits it.",
+   "after": "The day is still a people day.",
+   "after_day": "Today is still a people day, but quieter than yesterday. This time, a message to someone you haven't spoken to in a while fits it."
   },
   "tomorrow": {
    "label": "Tomorrow's hour",
@@ -106,7 +108,7 @@
     "end": "2026-12-06T12:00:00+00:00",
     "feel": "Easy",
     "band": "good",
-    "line": "The clearest part of the day from 7:52am. An easy start. The awkward task feels lighter early on."
+    "line": "The clearest part of the day from 7:52am. If there's a task you've been putting off, the morning suits it."
    },
    {
     "id": "afternoon",
@@ -190,7 +192,7 @@
   "chapters": [
    {
     "label": "Until 7:52am",
-    "text": "Steady work. The bigger thing fits {name}'s hour better."
+    "text": "Steady work. Anything big fits {name}'s hour better."
    },
    {
     "label": "7:52 to 8:31am",
@@ -243,7 +245,8 @@
    "headline": "{name}'s good hour was at 7:52am. The rest of the day runs steady.",
    "summary": "Tomorrow's good hour opens at 3:10pm."
   },
-  "theme": "Today leans towards the people around them. Conversations go further than tasks.",
+  "theme": "Today is still a people day, but quieter than yesterday. This time, a message to someone they haven't spoken to in a while fits it.",
+  "theme_past": "We read it as another people day.",
   "headlines": {
    "before": "A steady day, with its best hour at 7:52am.",
    "during": "This is the easiest stretch of {name}'s day, until 8:31am.",
@@ -251,10 +254,10 @@
    "after_day": "An even afternoon ahead."
   },
   "unders": {
-   "before": "Today leans towards the people around them. Conversations go further than tasks.",
-   "during": "Today leans towards the people around them. Conversations go further than tasks.",
-   "after": "The day still leans towards the people around them.",
-   "after_day": "Today leans towards the people around them. Conversations go further than tasks."
+   "before": "Today is still a people day, but quieter than yesterday. This time, a message to someone they haven't spoken to in a while fits it.",
+   "during": "Today is still a people day, but quieter than yesterday. This time, a message to someone they haven't spoken to in a while fits it.",
+   "after": "The day is still a people day.",
+   "after_day": "Today is still a people day, but quieter than yesterday. This time, a message to someone they haven't spoken to in a while fits it."
   },
   "tomorrow": {
    "label": "Tomorrow's hour",
@@ -271,7 +274,7 @@
     "end": "2026-12-06T12:00:00+00:00",
     "feel": "Easy",
     "band": "good",
-    "line": "The clearest part of the day from 7:52am. An easy start. The awkward task feels lighter early on."
+    "line": "The clearest part of the day from 7:52am. If there's a task they've been putting off, the morning suits it."
    },
    {
     "id": "afternoon",

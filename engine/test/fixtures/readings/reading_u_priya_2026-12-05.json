@@ -8,6 +8,7 @@
  "tone": "steady",
  "start_flag": "maintain",
  "headline_area": "mind",
+ "topic_area": "money",
  "hard": false,
  "notification": "An ordinary day. Around 6 to 8pm is your good window.",
  "lines_used": [
@@ -93,7 +94,8 @@
    "headline": "Your good window was around 6 to 8pm. The rest of the day runs steady.",
    "summary": "Tomorrow brings a new hour."
   },
-  "theme": "Today leans towards money and the practical side of life. Small sums matter.",
+  "theme": "Today is still a day for money and practical things, but quieter than yesterday. This time, it suits planning ahead rather than acting.",
+  "theme_past": "We read it as another day for money and practical things.",
   "headlines": {
    "before": "An ordinary day, easier in the evening.",
    "during": "Your good window is now, until 8pm.",
@@ -101,10 +103,10 @@
    "after_day": "An even afternoon ahead."
   },
   "unders": {
-   "before": "Today leans towards money and the practical side of life. Small sums matter.",
-   "during": "Today leans towards money and the practical side of life. Small sums matter.",
-   "after": "The day still leans towards money and the practical side of life.",
-   "after_day": "Today leans towards money and the practical side of life. Small sums matter."
+   "before": "Today is still a day for money and practical things, but quieter than yesterday. This time, it suits planning ahead rather than acting.",
+   "during": "Today is still a day for money and practical things, but quieter than yesterday. This time, it suits planning ahead rather than acting.",
+   "after": "The day is still a day for money and practical things.",
+   "after_day": "Today is still a day for money and practical things, but quieter than yesterday. This time, it suits planning ahead rather than acting."
   },
   "tomorrow": null,
   "parts": [
@@ -275,7 +277,8 @@
    "headline": "{name}'s good window was around 6 to 8pm. The rest of the day runs steady.",
    "summary": "Tomorrow brings a new hour."
   },
-  "theme": "Today leans towards money and the practical side of life. Small sums matter.",
+  "theme": "Today is still a day for money and practical things, but quieter than yesterday. This time, it suits planning ahead rather than acting.",
+  "theme_past": "We read it as another day for money and practical things.",
   "headlines": {
    "before": "An ordinary day, easier in the evening.",
    "during": "{name}'s good window is now, until 8pm.",
@@ -283,10 +286,10 @@
    "after_day": "An even afternoon ahead."
   },
   "unders": {
-   "before": "Today leans towards money and the practical side of life. Small sums matter.",
-   "during": "Today leans towards money and the practical side of life. Small sums matter.",
-   "after": "The day still leans towards money and the practical side of life.",
-   "after_day": "Today leans towards money and the practical side of life. Small sums matter."
+   "before": "Today is still a day for money and practical things, but quieter than yesterday. This time, it suits planning ahead rather than acting.",
+   "during": "Today is still a day for money and practical things, but quieter than yesterday. This time, it suits planning ahead rather than acting.",
+   "after": "The day is still a day for money and practical things.",
+   "after_day": "Today is still a day for money and practical things, but quieter than yesterday. This time, it suits planning ahead rather than acting."
   },
   "tomorrow": null,
   "parts": [

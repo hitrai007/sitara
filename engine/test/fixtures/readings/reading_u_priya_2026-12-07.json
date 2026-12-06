@@ -8,12 +8,13 @@
  "tone": "steady",
  "start_flag": "maintain",
  "headline_area": "health",
+ "topic_area": "health",
  "hard": false,
  "notification": "An ordinary day. Around 9 to 11am is your good window.",
  "lines_used": [
-  "An even start. Small tasks go quickly.",
+  "Small tasks go quickly this morning.",
   "An unremarkable afternoon, easy to get through.",
-  "An even evening that asks little of you.",
+  "An evening that asks little of you.",
   "A calm end to the day.",
   "A lively day, good for a workout or a long walk.",
   "small:mars-3"
@@ -69,6 +70,7 @@
    "summary": "Tomorrow brings a new hour."
   },
   "theme": "Today leans towards your body and energy. How you pace yourself shapes the day.",
+  "theme_past": "We read it as a day that leaned towards your body and energy.",
   "headlines": {
    "before": "An ordinary day, easier in the morning.",
    "during": "Your good window is now, until 11am.",
@@ -111,7 +113,7 @@
     "end": "2026-12-07T22:00:00-08:00",
     "feel": "Still even",
     "band": "steady",
-    "line": "An even evening that asks little of you."
+    "line": "An evening that asks little of you."
    }
   ],
   "parts_summary": null,
@@ -207,6 +209,7 @@
    "summary": "Tomorrow brings a new hour."
   },
   "theme": "Today leans towards their body and energy. How they pace themselves shapes the day.",
+  "theme_past": "We read it as a day that leaned towards their body and energy.",
   "headlines": {
    "before": "An ordinary day, easier in the morning.",
    "during": "{name}'s good window is now, until 11am.",
@@ -249,7 +252,7 @@
     "end": "2026-12-07T22:00:00-08:00",
     "feel": "Still even",
     "band": "steady",
-    "line": "An even evening that asks little of {name}."
+    "line": "An evening that asks little of {name}."
    }
   ],
   "parts_summary": null,

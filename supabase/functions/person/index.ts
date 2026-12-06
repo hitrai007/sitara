@@ -11,7 +11,7 @@
 // version without a birth time.
 // Deploy with JWT verification on (the default).
 
-import { admin, callerId, json, type ProfileRow } from "../_shared/common.ts";
+import { admin, callerId, json, type ProfileRow, opsEvent } from "../_shared/common.ts";
 import { addDays, chartSummary, localNow, makeNatal, pairDay, personDays } from "../_shared/engine/server/day.ts";
 
 // deno-lint-ignore no-explicit-any
@@ -81,6 +81,8 @@ Deno.serve(async (req) => {
       shared,
     });
   } catch (e) {
+    // No detail kept: an error here could quote the birth details sent (0010_errors.sql).
+    await opsEvent(db, "person", "person_failed");
     return json({ error: String(e) }, 500);
   }
 });

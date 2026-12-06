@@ -5,6 +5,7 @@ import '../../core/theme.dart';
 import '../../core/time_format.dart';
 import '../../data/models.dart';
 import '../../data/repository.dart';
+import '../../services/analytics.dart';
 import '../../services/engine.dart';
 import '../../services/person_days.dart';
 import '../../state/profile.dart';
@@ -100,10 +101,14 @@ class _FriendScreenState extends State<FriendScreen> {
   /// Never an endless wait (6 Dec 2026): at most 20 seconds, and any error or empty answer shows a
   /// calm message with Try again and Back instead of the loading dots.
   static Future<SharedDay?> _guarded(ProfileController p, Person f) async {
+    final started = DateTime.now();
     try {
-      return await sharedDayFor(p, f).timeout(const Duration(seconds: 20));
+      final s = await sharedDayFor(p, f).timeout(const Duration(seconds: 20));
+      if (s == null) Analytics.error('person', 'server_error', waitS: DateTime.now().difference(started).inSeconds);
+      return s;
     } catch (e) {
       debugPrint('Sitara you-two: failed ($e)');
+      Analytics.error('person', Analytics.codeFor(e), waitS: DateTime.now().difference(started).inSeconds);
       return null;
     }
   }

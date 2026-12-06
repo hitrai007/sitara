@@ -302,8 +302,11 @@ class MovedAreasV5 extends StatelessWidget {
 /// "One small thing" with "Suits today's <Planet>" (the planet tappable). Replaces the old remedy
 /// card; readings written before 5 Dec still carry remedies and keep using [OneRemedyV5].
 class SmallThingV5 extends StatelessWidget {
-  const SmallThingV5({super.key, required this.thing});
+  const SmallThingV5({super.key, required this.thing, this.day = 0});
   final SmallThing thing;
+  /// Which tab it is on (-1 yesterday, 0 today, 1 tomorrow): the planet line follows it (6 Dec 2026,
+  /// the Tomorrow tab used to say "Suits today's Moon").
+  final int day;
 
   @override
   Widget build(BuildContext context) {
@@ -322,7 +325,7 @@ class SmallThingV5 extends StatelessWidget {
               PlanetText(thing.text, style: SitaraType.body(16, color: SitaraColors.ink)),
               if (thing.planet.isNotEmpty) ...[
                 const SizedBox(height: 10),
-                PlanetText('Suits today\'s ${thing.planet}', style: SitaraType.body(13, color: SitaraColors.dusk)),
+                PlanetText('Suits ${day > 0 ? 'tomorrow' : day < 0 ? 'yesterday' : 'today'}\'s ${thing.planet}', style: SitaraType.body(13, color: SitaraColors.dusk)),
               ],
               if (thing.why.isNotEmpty) ...[
                 const SizedBox(height: 4),

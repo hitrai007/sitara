@@ -14,6 +14,7 @@ import type { DayBrief } from "../rules.ts";
 import { applyDraft, draftFrom, factsFrom, type WriterDraft } from "./brief.ts";
 import { SYSTEM_PROMPT, userMessage, WRITER_PROMPT_VERSION } from "./prompt.ts";
 import { validate } from "./validate.ts";
+import { headlineShape } from "../reading.ts";
 
 export const DEFAULT_MODEL = "claude-sonnet-5-5";
 
@@ -115,6 +116,10 @@ export async function writeReading(
       meta.cache_read_tokens += usage.cacheRead;
       meta.cache_write_tokens += usage.cacheWrite;
       const problems = out ? validate(out, draft, name) : [reason!];
+      // Never the same headline as yesterday's, times aside (6 Dec 2026).
+      if (out && brief.prev_headline && headlineShape(out.headline) === headlineShape(brief.prev_headline)) {
+        problems.push("headline reads the same as yesterday_headline; say today's shape in other words");
+      }
       meta.problems.push(problems);
       if (problems.length === 0) return { reading: { ...applyDraft(templateReading, out!), writer: meta }, meta };
       lastProblems = problems;

@@ -17,6 +17,7 @@ so the UI has realistic data. Mocks live in `mocks/readings/`.
   "tone": "strong | good | steady | careful | rough | split",
   "start_flag": "begin | maintain",
   "headline_area": "work | money | love | health | mind",
+  "topic_area": "the area the theme line is about (people, work, money, feel, mind...), used to spot a theme repeated from yesterday (v0.9.6)",
   "notification": "the headline's action with the full window, e.g. Make the call you have been putting off between 1:03 and 1:55pm.",
   "home": {
     "headline": "<= 70 chars, the action at the hour, e.g. Make the call you have been putting off at 1:03pm.",
@@ -33,6 +34,8 @@ so the UI has realistic data. Mocks live in `mocks/readings/`.
     "why": [{"reason_id": "moon | turn | hour", "title": "...", "text": "plain, no houses, stars or rising sign"}],
     "small_thing": {"id": "moon-1", "planet": "Moon", "kind": "action | wear | kindness | mantra", "text": "one short instruction", "why": "one line", "day": true, "until": "ISO sunset, only when day"},
     "small_thing_after_dark": "same shape without day/until, or null; shown instead after until",
+    "theme": "the line under the headline. When the area repeats from yesterday (v0.9.6): Today is still a people day, but quieter than yesterday. <a new angle>",
+    "theme_past": "the same day seen from the next day's Yesterday tab: We read it as another people day.",
     "during": "You're in your good hour now, until 1:55pm.",
     "later": {"headline": "Your good hour was at 1:03pm. The rest of the day ...", "summary": "Tomorrow starts lighter, and its good hour opens at 5:22pm."}
   }
@@ -56,6 +59,10 @@ Rules (agreed with Hitesh after the Grok review, 1 Dec 2026):
   `home.parts_summary` is null unless morning, afternoon and evening still share one label; then it
   holds one line such as "Even all day" and the app shows it once and hides the per-part labels, so
   the part lines carry the differences.
+- **No repeats across days (v0.9.6):** the headline never has the same shape as yesterday's (times
+  ignored), and a repeated theme says it is a repeat and what changed. The app swaps only the day
+  words for the tab it is shown on ("Today is still" reads "Tomorrow is still"); the stored text never
+  changes.
 - **One small thing** (`home.small_thing`, 5 Dec 2026, replaced `remedies`, `remedy_callback`,
   `remedy_heading` and `remedy_intro`): one item, shown under "One small thing" with "Suits today's
   <Planet>". When `day` is true, show `small_thing_after_dark` instead once the city's clock passes

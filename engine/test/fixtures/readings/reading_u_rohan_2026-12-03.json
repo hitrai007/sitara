@@ -8,13 +8,14 @@
  "tone": "steady",
  "start_flag": "maintain",
  "headline_area": "work",
+ "topic_area": "work",
  "hard": false,
  "notification": "A steady day. 3:11pm is a good hour for emails, calls and paperwork.",
  "lines_used": [
   "It's a good hour for {use}.",
   "A regular morning, good for getting small things out of the way.",
   "An ordinary afternoon, easy to work through.",
-  "An even evening that asks little of you.",
+  "An evening that asks little of you.",
   "This is the easiest stretch of your day, until {t}.",
   "A settled evening.",
   "small:moon-1"
@@ -74,6 +75,7 @@
    "summary": "Tomorrow's good hour opens at 6:31pm."
   },
   "theme": "Today leans towards work and getting things done. Steady effort counts more than talk.",
+  "theme_past": "We read it as a day that leaned towards work and getting things done.",
   "headlines": {
    "before": "A steady day, with its best hour at 3:11pm.",
    "during": "This is the easiest stretch of your day, until 3:52pm.",
@@ -121,7 +123,7 @@
     "end": "2026-12-03T22:00:00+00:00",
     "feel": "Even",
     "band": "steady",
-    "line": "An even evening that asks little of you."
+    "line": "An evening that asks little of you."
    }
   ],
   "parts_summary": null,
@@ -205,6 +207,7 @@
    "summary": "Tomorrow's good hour opens at 6:31pm."
   },
   "theme": "Today leans towards work and getting things done. Steady effort counts more than talk.",
+  "theme_past": "We read it as a day that leaned towards work and getting things done.",
   "headlines": {
    "before": "A steady day, with its best hour at 3:11pm.",
    "during": "This is the easiest stretch of {name}'s day, until 3:52pm.",
@@ -252,7 +255,7 @@
     "end": "2026-12-03T22:00:00+00:00",
     "feel": "Even",
     "band": "steady",
-    "line": "An even evening that asks little of {name}."
+    "line": "An evening that asks little of {name}."
    }
   ],
   "parts_summary": null,

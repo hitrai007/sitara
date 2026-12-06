@@ -74,7 +74,7 @@ A call with no body (v0.9.x builds) means today plus open.
 
 **Plain response** (`stream` false), once the reading exists:
 `200 {ok: true, date, status: "existing" | "written" | "template", facts, reading}`. Writing takes
-roughly 5 to 15 seconds; an existing reading comes back at once. `status` is for debugging only.
+roughly 3 to 10 seconds; an existing reading comes back at once. `status` is for debugging only.
 
 **Streamed response** (`stream: true`): `Content-Type: application/x-ndjson`, one JSON object per
 line. If the day has to be written: first `{"type": "facts", "date", "facts"}` straight away, then
@@ -92,6 +92,12 @@ No headline and no written lines: those arrive with the reading. Facts are not s
 
 Errors: `401` not signed in; `404 {error: "no profile"}`; `403 {error: "no consent"}`; `500 {error}`.
 If the AI writer fails twice, the template version is saved as the final reading (rare).
+**10-second limit (v0.9.6):** if the AI version is not ready 10 seconds after the facts line, the
+server sends and saves the template version as the final reading for that day. Failures are recorded
+in `ops_events` without the account id (`supabase/0010_errors.sql`).
+
+**`app_config` (v0.9.6):** the app reads `min_version_android` / `min_version_ios` from this table
+(select is open to the app) and shows the Update card when its own version is lower.
 
 On a person's very first call, yesterday is also written in the background after the answer, so
 the Yesterday tab and check-in work from the first open; the usual pull picks it up.

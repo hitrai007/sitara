@@ -8,8 +8,9 @@
  "tone": "steady",
  "start_flag": "maintain",
  "headline_area": "love",
+ "topic_area": "love",
  "hard": false,
- "notification": "A steady day. 8:22am is a good hour for doing something active with someone.",
+ "notification": "An even day. 8:22am is a good hour for doing something active with someone.",
  "lines_used": [
   "It's a good hour for {use}.",
   "A regular morning, good for getting small things out of the way.",
@@ -20,7 +21,7 @@
   "small:moon-9"
  ],
  "home": {
-  "headline": "A steady day, with its best hour at 8:22am.",
+  "headline": "An even day. Its clearest hour is 8:22am.",
   "summary": "It's a good hour for doing something active with someone.",
   "chapters": [
    {
@@ -79,8 +80,9 @@
    "summary": "Tomorrow's good hour opens at 5:51pm."
   },
   "theme": "Today leans towards the people around you. Conversations go further than tasks.",
+  "theme_past": "We read it as a day that leaned towards the people around you.",
   "headlines": {
-   "before": "A steady day, with its best hour at 8:22am.",
+   "before": "An even day. Its clearest hour is 8:22am.",
    "during": "You're in the best part of today, until 9:19am.",
    "after": "An even evening.",
    "after_day": "An even afternoon ahead."
@@ -156,7 +158,7 @@
   "small_thing_after_dark": null
  },
  "home_third": {
-  "headline": "A steady day, with its best hour at 8:22am.",
+  "headline": "An even day. Its clearest hour is 8:22am.",
   "summary": "It's a good hour for doing something active with someone.",
   "chapters": [
    {
@@ -215,8 +217,9 @@
    "summary": "Tomorrow's good hour opens at 5:51pm."
   },
   "theme": "Today leans towards the people around them. Conversations go further than tasks.",
+  "theme_past": "We read it as a day that leaned towards the people around them.",
   "headlines": {
-   "before": "A steady day, with its best hour at 8:22am.",
+   "before": "An even day. Its clearest hour is 8:22am.",
    "during": "{name} is in the best part of today, until 9:19am.",
    "after": "An even evening.",
    "after_day": "An even afternoon ahead."

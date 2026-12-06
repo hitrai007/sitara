@@ -8,6 +8,7 @@
  "tone": "careful",
  "start_flag": "maintain",
  "headline_area": "mind",
+ "topic_area": "money",
  "hard": true,
  "notification": "A slower day. It should feel easier from 7:46am.",
  "lines_used": [
@@ -97,7 +98,8 @@
    "headline": "Your good hour was at 7:46am. The rest of the day runs steady.",
    "summary": "Tomorrow starts lighter, and its good hour opens at 3:11pm."
   },
-  "theme": "Today leans towards money and the practical side of life. Small sums matter.",
+  "theme": "Today is still a day for money and practical things, but quieter than yesterday. This time, small everyday sums are the focus.",
+  "theme_past": "We read it as another day for money and practical things.",
   "headlines": {
    "before": "A slower day, and that's the day, not you. Your good hour is 7:46am.",
    "during": "The clearest part of your day is now, until 8:27am.",
@@ -105,10 +107,10 @@
    "after_day": "A slower afternoon, better kept light."
   },
   "unders": {
-   "before": "Today leans towards money and the practical side of life. Small sums matter.",
-   "during": "Today leans towards money and the practical side of life. Small sums matter.",
-   "after": "The day still leans towards money and the practical side of life.",
-   "after_day": "Today leans towards money and the practical side of life. Small sums matter."
+   "before": "Today is still a day for money and practical things, but quieter than yesterday. This time, small everyday sums are the focus.",
+   "during": "Today is still a day for money and practical things, but quieter than yesterday. This time, small everyday sums are the focus.",
+   "after": "The day is still a day for money and practical things.",
+   "after_day": "Today is still a day for money and practical things, but quieter than yesterday. This time, small everyday sums are the focus."
   },
   "tomorrow": {
    "label": "Tomorrow's hour",
@@ -123,9 +125,9 @@
     "range": "until 12pm",
     "start": "2026-12-02T07:46:52+00:00",
     "end": "2026-12-02T12:00:00+00:00",
-    "feel": "Clearer",
+    "feel": "Clear, then patchy",
     "band": "careful",
-    "line": "The clearest part of the day from 7:46am. Slower after that, so a light pace suits it."
+    "line": "A stuck stretch from 11:49am to 12:50pm. Otherwise, slower after that, so a light pace suits it."
    },
    {
     "id": "afternoon",
@@ -135,7 +137,7 @@
     "end": "2026-12-02T17:00:00+00:00",
     "feel": "Patchy",
     "band": "careful",
-    "line": "A stuck stretch from 11:49am to 12:50pm. Otherwise, things may take longer than you want."
+    "line": "The stuck stretch runs on until 12:50pm. Otherwise, things may take longer than you want."
    },
    {
     "id": "evening",
@@ -289,7 +291,8 @@
    "headline": "{name}'s good hour was at 7:46am. The rest of the day runs steady.",
    "summary": "Tomorrow starts lighter, and its good hour opens at 3:11pm."
   },
-  "theme": "Today leans towards money and the practical side of life. Small sums matter.",
+  "theme": "Today is still a day for money and practical things, but quieter than yesterday. This time, small everyday sums are the focus.",
+  "theme_past": "We read it as another day for money and practical things.",
   "headlines": {
    "before": "A slower day, and that's the day, not {name}. {name}'s good hour is 7:46am.",
    "during": "The clearest part of {name}'s day is now, until 8:27am.",
@@ -297,10 +300,10 @@
    "after_day": "A slower afternoon, better kept light."
   },
   "unders": {
-   "before": "Today leans towards money and the practical side of life. Small sums matter.",
-   "during": "Today leans towards money and the practical side of life. Small sums matter.",
-   "after": "The day still leans towards money and the practical side of life.",
-   "after_day": "Today leans towards money and the practical side of life. Small sums matter."
+   "before": "Today is still a day for money and practical things, but quieter than yesterday. This time, small everyday sums are the focus.",
+   "during": "Today is still a day for money and practical things, but quieter than yesterday. This time, small everyday sums are the focus.",
+   "after": "The day is still a day for money and practical things.",
+   "after_day": "Today is still a day for money and practical things, but quieter than yesterday. This time, small everyday sums are the focus."
   },
   "tomorrow": {
    "label": "Tomorrow's hour",
@@ -315,9 +318,9 @@
     "range": "until 12pm",
     "start": "2026-12-02T07:46:52+00:00",
     "end": "2026-12-02T12:00:00+00:00",
-    "feel": "Clearer",
+    "feel": "Clear, then patchy",
     "band": "careful",
-    "line": "The clearest part of the day from 7:46am. Slower after that, so a light pace suits it."
+    "line": "A stuck stretch from 11:49am to 12:50pm. Otherwise, slower after that, so a light pace suits it."
    },
    {
     "id": "afternoon",
@@ -327,7 +330,7 @@
     "end": "2026-12-02T17:00:00+00:00",
     "feel": "Patchy",
     "band": "careful",
-    "line": "A stuck stretch from 11:49am to 12:50pm. Otherwise, things may take longer than they want."
+    "line": "The stuck stretch runs on until 12:50pm. Otherwise, things may take longer than they want."
    },
    {
     "id": "evening",

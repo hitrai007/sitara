@@ -8,12 +8,13 @@
  "tone": "good",
  "start_flag": "maintain",
  "headline_area": "mind",
+ "topic_area": "work",
  "hard": false,
  "notification": "A good day. 5:23pm is a good hour for work that needs a good eye.",
  "lines_used": [
   "That hour suits {use}.",
   "A lively day, good for a workout or a long walk.",
-  "Work moves well today. A good day for the follow-up.",
+  "Work moves well today. A good day for following up.",
   "An ordinary start, good for small jobs.",
   "You're in the best part of today, until {t}.",
   "The evening keeps its pace.",
@@ -49,7 +50,7 @@
     "area": "work",
     "band": "good",
     "lean": true,
-    "text": "Work moves well today. A good day for the follow-up."
+    "text": "Work moves well today. A good day for following up."
    },
    {
     "area": "money",
@@ -104,7 +105,8 @@
    "headline": "Your good hour was at 5:23pm. The rest of the day keeps its pace.",
    "summary": "Tomorrow brings a new hour."
   },
-  "theme": "Today leans towards work and getting things done. Steady effort counts more than talk.",
+  "theme": "Today is still a work day, and easier than yesterday. This time, tidying up loose ends pays off.",
+  "theme_past": "We read it as another work day.",
   "headlines": {
    "before": "A good day, with your best hour at 5:23pm.",
    "during": "You're in the best part of today, until 6:31pm.",
@@ -112,10 +114,10 @@
    "after_day": "An even afternoon ahead."
   },
   "unders": {
-   "before": "Today leans towards work and getting things done. Steady effort counts more than talk.",
-   "during": "Today leans towards work and getting things done. Steady effort counts more than talk.",
-   "after": "The day still leans towards work and getting things done, and tonight is the best of it.",
-   "after_day": "Today leans towards work and getting things done. Steady effort counts more than talk."
+   "before": "Today is still a work day, and easier than yesterday. This time, tidying up loose ends pays off.",
+   "during": "Today is still a work day, and easier than yesterday. This time, tidying up loose ends pays off.",
+   "after": "The day is still a work day, and tonight is the best of it.",
+   "after_day": "Today is still a work day, and easier than yesterday. This time, tidying up loose ends pays off."
   },
   "tomorrow": null,
   "parts": [
@@ -241,7 +243,7 @@
     "area": "work",
     "band": "good",
     "lean": true,
-    "text": "Work moves well today. A good day for the follow-up."
+    "text": "Work moves well today. A good day for following up."
    },
    {
     "area": "money",
@@ -296,7 +298,8 @@
    "headline": "{name}'s good hour was at 5:23pm. The rest of the day keeps its pace.",
    "summary": "Tomorrow brings a new hour."
   },
-  "theme": "Today leans towards work and getting things done. Steady effort counts more than talk.",
+  "theme": "Today is still a work day, and easier than yesterday. This time, tidying up loose ends pays off.",
+  "theme_past": "We read it as another work day.",
   "headlines": {
    "before": "A good day, with {name}'s best hour at 5:23pm.",
    "during": "{name} is in the best part of today, until 6:31pm.",
@@ -304,10 +307,10 @@
    "after_day": "An even afternoon ahead."
   },
   "unders": {
-   "before": "Today leans towards work and getting things done. Steady effort counts more than talk.",
-   "during": "Today leans towards work and getting things done. Steady effort counts more than talk.",
-   "after": "The day still leans towards work and getting things done, and tonight is the best of it.",
-   "after_day": "Today leans towards work and getting things done. Steady effort counts more than talk."
+   "before": "Today is still a work day, and easier than yesterday. This time, tidying up loose ends pays off.",
+   "during": "Today is still a work day, and easier than yesterday. This time, tidying up loose ends pays off.",
+   "after": "The day is still a work day, and tonight is the best of it.",
+   "after_day": "Today is still a work day, and easier than yesterday. This time, tidying up loose ends pays off."
   },
   "tomorrow": null,
   "parts": [

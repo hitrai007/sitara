@@ -130,6 +130,7 @@ class _InviteComposerState extends State<_InviteComposer> {
           ).timeout(const Duration(seconds: 6));
     } catch (e) {
       debugPrint('Sitara invite card: not uploaded ($e)');
+      Analytics.error('card_upload', 'upload_failed');
     }
   }
 

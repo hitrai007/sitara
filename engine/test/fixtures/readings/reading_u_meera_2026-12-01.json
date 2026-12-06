@@ -8,6 +8,7 @@
  "tone": "steady",
  "start_flag": "maintain",
  "headline_area": "love",
+ "topic_area": "love",
  "hard": false,
  "notification": "A steady day. 8:41am is a good hour for time with someone you love.",
  "lines_used": [
@@ -24,7 +25,7 @@
   "chapters": [
    {
     "label": "Until 8:41am",
-    "text": "Steady work. The bigger thing fits your hour better."
+    "text": "Steady work. Anything big fits your hour better."
    },
    {
     "label": "8:41 to 9:33am",
@@ -78,6 +79,7 @@
    "summary": "Tomorrow's good hour opens at 2:46pm."
   },
   "theme": "Today leans towards the people around you. Conversations go further than tasks.",
+  "theme_past": "We read it as a day that leaned towards the people around you.",
   "headlines": {
    "before": "A steady day, with its best hour at 8:41am.",
    "during": "This is the easiest stretch of your day, until 9:33am.",
@@ -105,7 +107,7 @@
     "end": "2026-12-01T12:00:00+05:30",
     "feel": "Easy",
     "band": "good",
-    "line": "The clearest part of the day from 8:41am. An easy start. The awkward task feels lighter early on."
+    "line": "The clearest part of the day from 8:41am. If there's a task you've been putting off, the morning suits it."
    },
    {
     "id": "afternoon",
@@ -160,7 +162,7 @@
   "chapters": [
    {
     "label": "Until 8:41am",
-    "text": "Steady work. The bigger thing fits {name}'s hour better."
+    "text": "Steady work. Anything big fits {name}'s hour better."
    },
    {
     "label": "8:41 to 9:33am",
@@ -214,6 +216,7 @@
    "summary": "Tomorrow's good hour opens at 2:46pm."
   },
   "theme": "Today leans towards the people around them. Conversations go further than tasks.",
+  "theme_past": "We read it as a day that leaned towards the people around them.",
   "headlines": {
    "before": "A steady day, with its best hour at 8:41am.",
    "during": "This is the easiest stretch of {name}'s day, until 9:33am.",
@@ -241,7 +244,7 @@
     "end": "2026-12-01T12:00:00+05:30",
     "feel": "Easy",
     "band": "good",
-    "line": "The clearest part of the day from 8:41am. An easy start. The awkward task feels lighter early on."
+    "line": "The clearest part of the day from 8:41am. If there's a task they've been putting off, the morning suits it."
    },
    {
     "id": "afternoon",

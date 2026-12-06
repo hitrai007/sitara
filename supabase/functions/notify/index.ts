@@ -3,7 +3,8 @@
 // stored reading (pick.ts, noteText), so nothing is written here and no AI is called.
 // Deploy with --no-verify-jwt: it checks the cron secret instead.
 
-import { admin, fromCron, json } from "../_shared/common.ts";
+import { admin, fromCron, json, opsEvent } from "../_shared/common.ts";
+import { noteProblem } from "../_shared/engine/server/alerts.ts";
 import { sendAlerts } from "../_shared/alert.ts";
 import { type DeviceRow, dueDate, noteText } from "./pick.ts";
 import { sendNote, serviceAccount } from "./fcm.ts";
@@ -48,12 +49,12 @@ Deno.serve(async (req) => {
     const r = await sendNote(sa, d.token, text, date);
     if (r.result === "sent") sent++;
     else if (r.result === "gone") { gone++; await db.from("push_devices").delete().eq("token", d.token); }
-    else failed.push(`${d.user_id.slice(0, 8)}: ${r.detail}`);
+    else failed.push(String(r.detail ?? "unknown").slice(0, 120)); // no account id in alerts or ops_events
   }
 
-  if (failed.length && failed.length >= Math.max(3, sent)) {
-    await sendAlerts(db, [{ key: "push_failed", text: `${failed.length} daily notes failed to send this run (${sent} sent). First error: ${failed[0]}. Check the FCM_SERVICE_ACCOUNT secret and the Firebase project.` }]);
-  }
+  if (failed.length) await opsEvent(db, "notify", "note_failed", { detail: `${failed.length} of ${sent + failed.length}: ${failed[0]}` });
+  const p = noteProblem(sent, failed.length, failed[0]);
+  if (p) await sendAlerts(db, [p]);
   if (noReading) console.log(`notify: ${noReading} due with no reading for their date`);
   return json({ ok: true, sent, gone, failed: failed.length, no_reading: noReading });
 });

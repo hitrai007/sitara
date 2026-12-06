@@ -8,6 +8,7 @@
  "tone": "split",
  "start_flag": "maintain",
  "headline_area": "love",
+ "topic_area": "love",
  "hard": false,
  "notification": "A strong start. 8:42am is your good hour, if something can wait.",
  "lines_used": [
@@ -45,7 +46,7 @@
     "area": "love",
     "band": "careful",
     "lean": false,
-    "text": "Listen first. Keep plans at home light."
+    "text": "Listen first, and keep plans light."
    },
    {
     "area": "feel",
@@ -100,7 +101,8 @@
    "headline": "Your good hour was at 8:42am. The rest of the day stays slower, so a light pace suits it.",
    "summary": "Tomorrow's good hour opens at 1:03pm."
   },
-  "theme": "Today leans towards the people around you. Conversations go further than tasks.",
+  "theme": "Today is still a people day. This time, a message to someone you haven't spoken to in a while fits it.",
+  "theme_past": "We read it as another people day.",
   "headlines": {
    "before": "A strong start, with its best hour at 8:42am.",
    "during": "Right now is the clearest it gets today, until 9:34am.",
@@ -108,10 +110,10 @@
    "after_day": "A low-energy afternoon. The essentials are enough."
   },
   "unders": {
-   "before": "Today leans towards the people around you. Conversations go further than tasks.",
-   "during": "Today leans towards the people around you. Conversations go further than tasks.",
-   "after": "The day still leans towards the people around you.",
-   "after_day": "Today leans towards the people around you. Conversations go further than tasks."
+   "before": "Today is still a people day. This time, a message to someone you haven't spoken to in a while fits it.",
+   "during": "Today is still a people day. This time, a message to someone you haven't spoken to in a while fits it.",
+   "after": "The day is still a people day.",
+   "after_day": "Today is still a people day. This time, a message to someone you haven't spoken to in a while fits it."
   },
   "tomorrow": {
    "label": "Tomorrow's hour",
@@ -249,7 +251,7 @@
     "area": "love",
     "band": "careful",
     "lean": false,
-    "text": "Listen first. Keep plans at home light."
+    "text": "Listen first, and keep plans light."
    },
    {
     "area": "feel",
@@ -304,7 +306,8 @@
    "headline": "{name}'s good hour was at 8:42am. The rest of the day stays slower, so a light pace suits it.",
    "summary": "Tomorrow's good hour opens at 1:03pm."
   },
-  "theme": "Today leans towards the people around them. Conversations go further than tasks.",
+  "theme": "Today is still a people day. This time, a message to someone they haven't spoken to in a while fits it.",
+  "theme_past": "We read it as another people day.",
   "headlines": {
    "before": "A strong start, with its best hour at 8:42am.",
    "during": "Right now is the clearest it gets today, until 9:34am.",
@@ -312,10 +315,10 @@
    "after_day": "A low-energy afternoon. The essentials are enough."
   },
   "unders": {
-   "before": "Today leans towards the people around them. Conversations go further than tasks.",
-   "during": "Today leans towards the people around them. Conversations go further than tasks.",
-   "after": "The day still leans towards the people around them.",
-   "after_day": "Today leans towards the people around them. Conversations go further than tasks."
+   "before": "Today is still a people day. This time, a message to someone they haven't spoken to in a while fits it.",
+   "during": "Today is still a people day. This time, a message to someone they haven't spoken to in a while fits it.",
+   "after": "The day is still a people day.",
+   "after_day": "Today is still a people day. This time, a message to someone they haven't spoken to in a while fits it."
   },
   "tomorrow": {
    "label": "Tomorrow's hour",

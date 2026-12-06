@@ -8,6 +8,7 @@
  "tone": "strong",
  "start_flag": "begin",
  "headline_area": "money",
+ "topic_area": "money",
  "hard": false,
  "notification": "A bright day. Around 11am to 1pm is your good window.",
  "lines_used": [
@@ -24,7 +25,7 @@
   "chapters": [
    {
     "label": "Until 11am",
-    "text": "Steady work. The bigger thing fits your hour better."
+    "text": "Steady work. Anything big fits your hour better."
    },
    {
     "label": "11am to 1pm",
@@ -87,7 +88,8 @@
    "headline": "Your good window was around 11am to 1pm. The rest of the day keeps its pace.",
    "summary": "Tomorrow brings a new hour."
   },
-  "theme": "Today leans towards money and the practical side of life. Small sums matter.",
+  "theme": "Today is still a day for money and practical things. This time, small everyday sums are the focus.",
+  "theme_past": "We read it as another day for money and practical things.",
   "headlines": {
    "before": "A bright day, at its best in the morning.",
    "during": "Your good window is now, until 1pm.",
@@ -95,10 +97,10 @@
    "after_day": "A strong afternoon, with momentum on your side."
   },
   "unders": {
-   "before": "Today leans towards money and the practical side of life. Small sums matter.",
-   "during": "Today leans towards money and the practical side of life. Small sums matter.",
-   "after": "The day still leans towards money and the practical side of life, and tonight is the best of it.",
-   "after_day": "Today leans towards money and the practical side of life. Small sums matter."
+   "before": "Today is still a day for money and practical things. This time, small everyday sums are the focus.",
+   "during": "Today is still a day for money and practical things. This time, small everyday sums are the focus.",
+   "after": "The day is still a day for money and practical things, and tonight is the best of it.",
+   "after_day": "Today is still a day for money and practical things. This time, small everyday sums are the focus."
   },
   "tomorrow": null,
   "parts": [
@@ -202,7 +204,7 @@
   "chapters": [
    {
     "label": "Until 11am",
-    "text": "Steady work. The bigger thing fits {name}'s hour better."
+    "text": "Steady work. Anything big fits {name}'s hour better."
    },
    {
     "label": "11am to 1pm",
@@ -265,7 +267,8 @@
    "headline": "{name}'s good window was around 11am to 1pm. The rest of the day keeps its pace.",
    "summary": "Tomorrow brings a new hour."
   },
-  "theme": "Today leans towards money and the practical side of life. Small sums matter.",
+  "theme": "Today is still a day for money and practical things. This time, small everyday sums are the focus.",
+  "theme_past": "We read it as another day for money and practical things.",
   "headlines": {
    "before": "A bright day, at its best in the morning.",
    "during": "{name}'s good window is now, until 1pm.",
@@ -273,10 +276,10 @@
    "after_day": "A strong afternoon, with momentum on their side."
   },
   "unders": {
-   "before": "Today leans towards money and the practical side of life. Small sums matter.",
-   "during": "Today leans towards money and the practical side of life. Small sums matter.",
-   "after": "The day still leans towards money and the practical side of life, and tonight is the best of it.",
-   "after_day": "Today leans towards money and the practical side of life. Small sums matter."
+   "before": "Today is still a day for money and practical things. This time, small everyday sums are the focus.",
+   "during": "Today is still a day for money and practical things. This time, small everyday sums are the focus.",
+   "after": "The day is still a day for money and practical things, and tonight is the best of it.",
+   "after_day": "Today is still a day for money and practical things. This time, small everyday sums are the focus."
   },
   "tomorrow": null,
   "parts": [

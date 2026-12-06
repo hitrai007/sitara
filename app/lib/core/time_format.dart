@@ -101,3 +101,11 @@ String ourReadOfYesterday(String theme) {
 /// "Today leans towards X." and the mind theme's "Today leans inward, towards X." (the second was
 /// missed until v0.9.5, which left Yesterday's line blank about one day in five).
 final _lean = RegExp(r'^Today leans (inward, )?towards ([^.]+)\.');
+
+/// Day-pointing words follow the tab (6 Dec 2026). A reading is written about its own date, so on
+/// the Tomorrow tab its "Today ..." reads "Tomorrow ..." and "than yesterday" (the day before it,
+/// which is today) reads "than today". Nothing else in the text changes.
+String dayWords(String text, int day) {
+  if (day <= 0) return text;
+  return text.replaceFirst(RegExp(r'^Today '), 'Tomorrow ').replaceAll(' than yesterday', ' than today');
+}

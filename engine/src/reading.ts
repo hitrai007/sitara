@@ -32,6 +32,62 @@ const THEME: Record<string, string> = {
   health: "Today leans towards your body and energy. How you pace yourself shapes the day.",
   mind: "Today leans inward, towards your thoughts and plans. Quiet time pays off.",
 };
+/** When the theme carries over from the day before (6 Dec 2026, Hitesh: three days running read
+ *  "Today leans towards the people around you"). The Moon spends about two and a quarter days in a
+ *  sign, so the same area of life often leads two or three days in a row: true, but it must not read
+ *  like a copy. The line says it carries on, how the day compares with the one before, and a
+ *  different angle on the same area. Starts with "Today" so the app's day words still follow the tab. */
+const THEME_STILL: Record<string, string> = {
+  love: "a people day", work: "a work day", money: "a day for money and practical things",
+  health: "a day about your body and energy", mind: "a day for your thoughts and plans",
+};
+export const THEME_ANGLES: Record<string, string[]> = {
+  love: [
+    "This time, listening counts more than talking.", "This time, one-to-one suits it better than a crowd.",
+    "This time, a message to someone you haven't spoken to in a while fits it.", "This time, small gestures say more than big plans.",
+  ],
+  work: [
+    "This time, finishing counts more than starting.", "This time, the details are where the progress is.",
+    "This time, it suits work you can do on your own.", "This time, tidying up loose ends pays off.",
+  ],
+  money: [
+    "This time, it suits checking rather than spending.", "This time, small everyday sums are the focus.",
+    "This time, it suits planning ahead rather than acting.", "This time, sorting paperwork fits it well.",
+  ],
+  health: [
+    "This time, rest counts as much as effort.", "This time, a steady routine suits it.",
+    "This time, an earlier night helps.", "This time, a gentle pace suits it better than a push.",
+  ],
+  mind: [
+    "This time, writing things down helps.", "This time, it suits sorting plans rather than making new ones.",
+    "This time, a quiet hour on your own pays off.", "This time, it suits thinking something through slowly.",
+  ],
+};
+/** How a day compares with the one before, by tone. */
+const TONE_RANK: Record<string, number> = { rough: 0, careful: 1, steady: 2, split: 2, good: 3, strong: 4 };
+/** The area the theme of a stored reading leaned to: its topic_area, or (readings before 6 Dec 2026)
+ *  read back from its theme line. */
+// deno-lint-ignore no-explicit-any
+export function themeAreaOf(reading: any): string | null {
+  if (!reading) return null;
+  if (typeof reading.topic_area === "string") return reading.topic_area;
+  const t = reading.home?.theme;
+  return Object.entries(THEME).find(([, line]) => line === t)?.[0] ?? null;
+}
+/** Headlines with the times taken out, to tell whether two days read the same. */
+export const headlineShape = (h: string | undefined | null) =>
+  String(h ?? "").toLowerCase().replace(/\d{1,2}(:\d{2})?\s?(am|pm)/g, "T").replace(/[^a-z t]/g, "").replace(/\s+/g, " ").trim();
+/** Other ways to say the common headlines, used when the template's headline would read the same as
+ *  the day before (6 Dec 2026). {t} is the hour, {p} the part of day. */
+const HEADLINE_ALT: [RegExp, string[]][] = [
+  [/^A steady day, with its best hour at (.+)\.$/, ["An even day. Its clearest hour is {1}.", "A level day, at its clearest at {1}."]],
+  [/^A good day, with your best hour at (.+)\.$/, ["An easy day, at its clearest at {1}.", "A good day. {1} is the clearest hour."]],
+  [/^A strong (\w+), with its best hour at (.+)\.$/, ["A bright {1}. Its best hour is {2}.", "A strong {1}, clearest at {2}."]],
+  [/^A good day, at its best from (.+)\.$/, ["An easy day, clearest from {1}.", "A good day. It is at its best from {1}."]],
+  [/^A slow start that should feel easier from (.+)\.$/, ["A slow start. It should ease from {1}.", "A gentle start, easier from {1}."]],
+  [/^A quiet day that moves at its own pace\.$/, ["A quiet day, at its own pace.", "An unhurried day with no hour that stands out."]],
+];
+
 const FEEL: Record<Band, string> = {
   strong: "Clear and bright", good: "Easy", steady: "Even", careful: "Slow to get going", rough: "Low and slow",
 };
@@ -41,19 +97,19 @@ const FEEL: Record<Band, string> = {
 export const POOLS: Record<string, string[]> = {
   /** A: ordinary morning. */
   morning_steady: [
-    "An ordinary start, good for small jobs.", "An even start. Small tasks go quickly.",
+    "An ordinary start, good for small jobs.", "Small tasks go quickly this morning.",
     "A plain start, fine for the everyday list.", "A regular morning, good for getting small things out of the way.",
     "An unhurried start, which suits routine work.",
   ],
   /** B: quiet evening. */
   evening_steady: [
-    "A quiet evening, with nothing pressing.", "An even evening that asks little of you.",
+    "A quiet evening, with nothing pressing.", "An evening that asks little of you.",
     "A calm evening, fine at your own pace.", "A gentle evening, with no rush in it.",
     "A plain evening, good for winding down.",
   ],
   /** C: ordinary afternoon. */
   afternoon_steady: [
-    "Even and workable.", "A steady afternoon, nothing out of the ordinary.", "An ordinary afternoon, easy to work through.",
+    "Fine for routine work and small jobs.", "A steady afternoon, nothing out of the ordinary.", "An ordinary afternoon, easy to work through.",
     "A smooth afternoon, fine for routine work.", "An unremarkable afternoon, easy to get through.",
   ],
   /** D: energy low. */
@@ -72,7 +128,7 @@ export const POOLS: Record<string, string[]> = {
   /** F: work moving. */
   work_up: [
     "Effort goes further today, good for following up on something already moving.",
-    "Work moves well today. A good day for the follow-up.",
+    "Work moves well today. A good day for following up.",
     "A productive day, good for moving something already started forward.",
     "Things you've started move more easily today.", "A good day for work that's already in motion.",
   ],
@@ -116,7 +172,7 @@ export const POOLS: Record<string, string[]> = {
 
 const PART_LINE: Record<string, Record<Band, string>> = {
   morning: {
-    strong: "A good start, and a good time for the harder thing.", good: "An easy start. The awkward task feels lighter early on.",
+    strong: "If something hard is waiting, the morning is a good time for it.", good: "If there's a task you've been putting off, the morning suits it.",
     steady: "@morning_steady",
     careful: "Better for what's already on your list. It picks up later.",
     rough: "A slow start. The essentials are enough.",
@@ -234,6 +290,18 @@ export function renderReading(b: DayBrief, firstName: string, prev: any | null, 
   else if (tone === "good") headline = `A good day, with your best hour at ${t}.`;
   else headline = `A steady day, with its best hour at ${t}.`;
 
+  // Never the same headline as the day before, times aside (6 Dec 2026).
+  const prevHeadline: string | undefined = prev?.home?.headlines?.before ?? prev?.home?.headline;
+  if (prevHeadline && headlineShape(headline) === headlineShape(prevHeadline)) {
+    for (const [re, alts] of HEADLINE_ALT) {
+      const m = headline.match(re);
+      if (!m) continue;
+      const fillAlt = (a: string) => a.replace(/\{(\d)\}/g, (_x, n) => m[Number(n)]);
+      headline = fillAlt(alts.find((a) => headlineShape(fillAlt(a)) !== headlineShape(prevHeadline)) ?? alts[0]);
+      break;
+    }
+  }
+
   // The line under it: what to make of it. A use for the hour only when the engine gives one.
   let under: string;
   if (!best) under = pick("no_hour");
@@ -291,7 +359,7 @@ export function renderReading(b: DayBrief, firstName: string, prev: any | null, 
 
   // Chapters: before your hour, your hour, after it.
   const chapterText = (bnd: Band, when: "before" | "after") => when === "before"
-    ? { strong: "Steady work. The bigger thing fits your hour better.", good: "Steady work. The bigger thing fits your hour better.",
+    ? { strong: "Steady work. Anything big fits your hour better.", good: "Steady work. Anything big fits your hour better.",
       steady: "Ordinary pace, good for small things.", careful: "A slower stretch, better for finishing than starting.",
       rough: "A slower stretch, better for finishing than starting." }[bnd]
     : { strong: "Good for carrying on with what you started.", good: "Good for carrying on with what you started.", steady: "A light pace suits it.",
@@ -311,7 +379,7 @@ export function renderReading(b: DayBrief, firstName: string, prev: any | null, 
     "money:true": "Money should be the easier subject today.",
     "money:false": "@money_down",
     "love:true": "People close to you are easy to reach. A good day for making plans together.",
-    "love:false": "Listen first. Keep plans at home light.",
+    "love:false": "Listen first, and keep plans light.",
     "feel:true": "@feel_high",
     "feel:false": "Energy is lower. Plan fewer things today.",
   };
@@ -320,7 +388,19 @@ export function renderReading(b: DayBrief, firstName: string, prev: any | null, 
   const areas = moved.map((a) => ({ area: a, band: band(s2[a]), lean: s2[a] > 0, text: fill(sentences[key(a, s2[a] > 0)]) }));
 
   // v0.5 layer: theme, the day in parts, time-aware headlines, areas now and tonight, tagged why.
-  const theme = THEME[b.topic_area];
+  let theme = THEME[b.topic_area];
+  const prevArea = themeAreaOf(prev);
+  let themePast = theme.replace(/^Today leans (inward, )?towards ([^.]+)\..*$/, "We read it as a day that leaned $1towards $2.");
+  if (prevArea === b.topic_area && THEME_STILL[b.topic_area]) {
+    const diff = (TONE_RANK[tone] ?? 2) - (TONE_RANK[prev?.tone] ?? 2);
+    const how = diff < 0 ? ", but quieter than yesterday" : diff > 0 ? ", and easier than yesterday" : "";
+    const angles = THEME_ANGLES[b.topic_area];
+    const prevTheme: string = prev?.home?.theme ?? "";
+    const start = pickIndex(angles.length, b.user_id, b.date, "theme_angle");
+    const angle = angles.map((_, k) => angles[(start + k) % angles.length]).find((a) => !prevTheme.includes(a)) ?? angles[start];
+    theme = `Today is still ${THEME_STILL[b.topic_area]}${how}. ${angle}`;
+    themePast = `We read it as another ${THEME_STILL[b.topic_area].replace(/^a /, "")}.`;
+  }
   const rk = b.rahu;
   const parts: Record<string, string>[] = b.parts.map((pb) => {
     let feel = PART_FEEL_OVERRIDE[pb.id]?.[pb.band] ?? FEEL[pb.band];
@@ -335,7 +415,9 @@ export function renderReading(b: DayBrief, firstName: string, prev: any | null, 
     else if (pb.has_best) feel = pb.band === "careful" || pb.band === "rough" ? "Clearer" : feel;
     else if (pb.has_rk && pb.band === "steady") feel = "A slow patch";
     if (pb.has_rk) {
-      line = `A stuck stretch from ${clock(rk!.start)} to ${clock(rk!.end)}. ` +
+      // A stretch that began in the part before says it carries on, so no sentence repeats.
+      const carried = Date.parse(rk!.start) < Date.parse(pb.start);
+      line = (carried ? `The stuck stretch runs on until ${clock(rk!.end)}. ` : `A stuck stretch from ${clock(rk!.start)} to ${clock(rk!.end)}. `) +
         (pb.has_best && bS >= rS ? `Then the clearest part of the day from ${clock(clearFrom!)}.` : "Otherwise, " + lowerFirst(line));
     } else if (pb.has_best) line = `The clearest part of the day from ${clock(clearFrom!)}. ` + line;
     const [name, range] = PART_META[pb.id];
@@ -381,7 +463,8 @@ export function renderReading(b: DayBrief, firstName: string, prev: any | null, 
     steady: "An even afternoon ahead.", careful: "A slower afternoon, better kept light.",
     rough: "A low-energy afternoon. The essentials are enough.",
   }[b.afternoon_band];
-  const underAfter = theme.split(".")[0].replace("Today leans", "The day still leans") +
+  const underAfter = (theme.startsWith("Today is still") ? theme.split(".")[0].replace("Today is still", "The day is still").replace(/, (but|and) [a-z]+ than yesterday$/, "")
+    : theme.split(".")[0].replace("Today leans", "The day still leans")) +
     (b.evening_band === "strong" || b.evening_band === "good" ? ", and tonight is the best of it." : ".");
 
   let tomorrow = null;
@@ -443,13 +526,13 @@ export function renderReading(b: DayBrief, firstName: string, prev: any | null, 
     generator: "sitara-engine rules v1 + template writer",
     user_id: b.user_id, first_name: firstName, date: b.date,
     confidence: known ? "high" : "low", tone, start_flag: b.start_flag,
-    headline_area: b.headline_area, hard, notification, lines_used: used,
+    headline_area: b.headline_area, topic_area: b.topic_area, hard, notification, lines_used: used,
     home: {
       headline, summary: under, chapters, areas,
       window_lines: { best: bestLine, avoid: avoidLine },
       segments: b.segs.map((s) => ({ start: s.start, end: s.end, band: band(s.v) })),
       why,
-      during, later, theme,
+      during, later, theme, theme_past: themePast,
       headlines: { before: headlineBefore, during: headlineDuring, after: headlineAfter, after_day: headlineAfterDay },
       unders: { before: theme, during: theme, after: underAfter, after_day: theme },
       tomorrow, parts, parts_summary: partsSummary, areas_now: areasNow, areas_evening: areasEvening, why_tagged: whyTagged,
@@ -540,6 +623,7 @@ export function buildReadings(
     const pd: PrevDay | null = prev ? { headline_area: prev.headline_area, hard: prev.hard, tone: prev.tone, recent_suits: recent.slice(-7) } : null;
     // deno-lint-ignore no-explicit-any
     const brief = scoreDay(natal, daily, pd);
+    brief.prev_headline = prev?.home?.headlines?.before ?? prev?.home?.headline ?? null;
     if (brief.suits) recent.push(brief.suits);
     const r: any = renderReading(brief, firstName, prev, { lighter_next: lighterNext, next_hour: nh, recent: recentLines.slice(-7).flat() });
     // One small thing, with its 14-day memory carried across the days built here.

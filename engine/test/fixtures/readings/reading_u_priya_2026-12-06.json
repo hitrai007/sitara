@@ -8,11 +8,12 @@
  "tone": "steady",
  "start_flag": "maintain",
  "headline_area": "money",
+ "topic_area": "money",
  "hard": false,
  "notification": "An ordinary day. Around 11am to 1pm is your good window.",
  "lines_used": [
   "A day to keep money things simple.",
-  "Even and workable.",
+  "Fine for routine work and small jobs.",
   "A quiet evening, with nothing pressing.",
   "An ordinary evening.",
   "Energy is lower than usual. Small breaks help.",
@@ -93,7 +94,8 @@
    "headline": "Your good window was around 11am to 1pm. The rest of the day runs steady.",
    "summary": "Tomorrow brings a new hour."
   },
-  "theme": "Today leans towards money and the practical side of life. Small sums matter.",
+  "theme": "Today is still a day for money and practical things. This time, it suits checking rather than spending.",
+  "theme_past": "We read it as another day for money and practical things.",
   "headlines": {
    "before": "An ordinary day, easier in the morning.",
    "during": "Your good window is now, until 1pm.",
@@ -101,10 +103,10 @@
    "after_day": "An even afternoon ahead."
   },
   "unders": {
-   "before": "Today leans towards money and the practical side of life. Small sums matter.",
-   "during": "Today leans towards money and the practical side of life. Small sums matter.",
-   "after": "The day still leans towards money and the practical side of life.",
-   "after_day": "Today leans towards money and the practical side of life. Small sums matter."
+   "before": "Today is still a day for money and practical things. This time, it suits checking rather than spending.",
+   "during": "Today is still a day for money and practical things. This time, it suits checking rather than spending.",
+   "after": "The day is still a day for money and practical things.",
+   "after_day": "Today is still a day for money and practical things. This time, it suits checking rather than spending."
   },
   "tomorrow": null,
   "parts": [
@@ -116,7 +118,7 @@
     "end": "2026-12-06T12:00:00-08:00",
     "feel": "Easy",
     "band": "good",
-    "line": "The clearest part of the day from 11am. An easy start. The awkward task feels lighter early on."
+    "line": "The clearest part of the day from 11am. If there's a task you've been putting off, the morning suits it."
    },
    {
     "id": "afternoon",
@@ -126,7 +128,7 @@
     "end": "2026-12-06T17:00:00-08:00",
     "feel": "A slow patch",
     "band": "steady",
-    "line": "A stuck stretch from 3:35pm to 4:48pm. Otherwise, even and workable."
+    "line": "A stuck stretch from 3:35pm to 4:48pm. Otherwise, fine for routine work and small jobs."
    },
    {
     "id": "evening",
@@ -275,7 +277,8 @@
    "headline": "{name}'s good window was around 11am to 1pm. The rest of the day runs steady.",
    "summary": "Tomorrow brings a new hour."
   },
-  "theme": "Today leans towards money and the practical side of life. Small sums matter.",
+  "theme": "Today is still a day for money and practical things. This time, it suits checking rather than spending.",
+  "theme_past": "We read it as another day for money and practical things.",
   "headlines": {
    "before": "An ordinary day, easier in the morning.",
    "during": "{name}'s good window is now, until 1pm.",
@@ -283,10 +286,10 @@
    "after_day": "An even afternoon ahead."
   },
   "unders": {
-   "before": "Today leans towards money and the practical side of life. Small sums matter.",
-   "during": "Today leans towards money and the practical side of life. Small sums matter.",
-   "after": "The day still leans towards money and the practical side of life.",
-   "after_day": "Today leans towards money and the practical side of life. Small sums matter."
+   "before": "Today is still a day for money and practical things. This time, it suits checking rather than spending.",
+   "during": "Today is still a day for money and practical things. This time, it suits checking rather than spending.",
+   "after": "The day is still a day for money and practical things.",
+   "after_day": "Today is still a day for money and practical things. This time, it suits checking rather than spending."
   },
   "tomorrow": null,
   "parts": [
@@ -298,7 +301,7 @@
     "end": "2026-12-06T12:00:00-08:00",
     "feel": "Easy",
     "band": "good",
-    "line": "The clearest part of the day from 11am. An easy start. The awkward task feels lighter early on."
+    "line": "The clearest part of the day from 11am. If there's a task they've been putting off, the morning suits it."
    },
    {
     "id": "afternoon",
@@ -308,7 +311,7 @@
     "end": "2026-12-06T17:00:00-08:00",
     "feel": "A slow patch",
     "band": "steady",
-    "line": "A stuck stretch from 3:35pm to 4:48pm. Otherwise, even and workable."
+    "line": "A stuck stretch from 3:35pm to 4:48pm. Otherwise, fine for routine work and small jobs."
    },
    {
     "id": "evening",

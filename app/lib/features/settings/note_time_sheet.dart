@@ -44,6 +44,30 @@ String sampleNoteText() {
   }
 }
 
+/// The home nudge card's sample (v0.9.6, Hitesh's v0.9.5 review): a preview of TOMORROW's note, so
+/// the card shows something new instead of repeating the reading just read. Reads tomorrow's good
+/// hour from tomorrow's reading when the phone has it, else from today's reading (`home.tomorrow`).
+/// Falls back to today's note line, then the fixed example.
+String tomorrowNoteText() {
+  final e = Engine.instance;
+  if (e == null || e.readings.isEmpty) return sampleNoteFallback;
+  try {
+    Map? hour;
+    final next = e.readings[e.cityTomorrow()];
+    final nextHome = next?['home'];
+    if (nextHome is Map && nextHome['window_lines'] is Map) hour = nextHome['window_lines']['best'] as Map?;
+    final home = e.readings[e.cityToday()]?['home'];
+    if (hour == null && home is Map && home['tomorrow'] is Map) hour = home['tomorrow'] as Map;
+    final start = hour?['start'];
+    if (start is String && start.isNotEmpty) {
+      final text = hour?['text'];
+      final use = text is String && text.isNotEmpty ? ' $text' : '';
+      return "Tomorrow's good hour is ${LocalClock.fromIso(start).format()}.$use";
+    }
+  } catch (_) {}
+  return sampleNoteText();
+}
+
 /// The city's first name ("Dehradun" from "Dehradun, Uttarakhand, India").
 String? shortCity(String? name) => name?.split(',').first.trim();
 

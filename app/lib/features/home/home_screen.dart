@@ -26,6 +26,7 @@ import '../../services/analytics.dart';
 import '../../services/invites.dart';
 import '../people/invite_consent.dart';
 import '../../services/local_store.dart';
+import '../../services/version_gate.dart';
 import '../../services/engine.dart';
 import '../../services/person_days.dart';
 import '../../services/push.dart';
@@ -80,6 +81,35 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
     if (!_loading && mounted) setState(() => _loadedKey = null);
   }
 
+  /// No connection (error plan, 6 Dec 2026): try again by itself every 20 seconds until a call
+  /// works, so the reading appears as soon as the phone is back online, with no tap needed.
+  Timer? _retry;
+  void _onTrouble() {
+    if (!mounted) return;
+    final offline = Engine.instance?.trouble.value == 'offline';
+    if (offline && _retry == null) {
+      _retry = Timer.periodic(const Duration(seconds: 20), (_) {
+        if (mounted && !_loading) setState(() => _loadedKey = null);
+      });
+    } else if (!offline) {
+      _retry?.cancel();
+      _retry = null;
+    }
+    setState(() {});
+  }
+
+  void _onSaveFailed() {
+    final e = Engine.instance;
+    if (e == null || !e.saveFailed.value || !mounted) return;
+    e.saveFailed.value = false;
+    ScaffoldMessenger.maybeOf(context)?.showSnackBar(SnackBar(
+      behavior: SnackBarBehavior.floating,
+      backgroundColor: SitaraColors.ink,
+      content: Text('We could not save that just now. Your details are safe on this phone, and we will try again.',
+          style: SitaraType.body(14, color: SitaraColors.paper)),
+    ));
+  }
+
   void _setDay(int d) {
     if (d < -1 || d > 1 || d == _day) return;
     if (_dateAt(ProfileScope.read(context), d) == null) return;
@@ -101,6 +131,8 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
       Analytics.started();
     }
     Engine.instance?.generation.addListener(_onEngine);
+    Engine.instance?.trouble.addListener(_onTrouble);
+    Engine.instance?.saveFailed.addListener(_onSaveFailed);
     WidgetsBinding.instance.addObserver(this);
     WidgetsBinding.instance.addPostFrameCallback((_) async {
       final p = ProfileScope.read(context);
@@ -111,6 +143,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
         // day on the phone yet, loading it below is the open signal instead.
         unawaited(Engine.instance!.opened(source: _openSource()));
       }
+      unawaited(VersionGate.check());
       if (mounted) await _friendLoop();
       if (mounted) _maybeNoteReady();
       if (mounted) {
@@ -270,6 +303,9 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
     Engine.instance?.generation.removeListener(_onEngine);
+    Engine.instance?.trouble.removeListener(_onTrouble);
+    Engine.instance?.saveFailed.removeListener(_onSaveFailed);
+    _retry?.cancel();
     InviteService.linkArrived.removeListener(_onInviteLink);
     _scroll.dispose();
     super.dispose();
@@ -402,7 +438,11 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                 child: Padding(
                   padding: const EdgeInsets.all(32),
                   child: Column(mainAxisSize: MainAxisSize.min, children: [
-                    Text('We could not open ${_day > 0 ? 'tomorrow' : _day < 0 ? 'yesterday' : 'today'}\'s reading. Please try again in a moment.',
+                    Text(
+                        Engine.servesSelf(p) && person == null && Engine.instance!.trouble.value == 'offline'
+                            // No connection and nothing on the phone yet; it loads by itself once back.
+                            ? 'No connection right now. Your reading will be here as soon as you are back online.'
+                            : 'We could not open ${_day > 0 ? 'tomorrow' : _day < 0 ? 'yesterday' : 'today'}\'s reading. Please try again in a moment.',
                         textAlign: TextAlign.center, style: SitaraType.body(16)),
                     if (Engine.servesSelf(p)) ...[
                       const SizedBox(height: 16),
@@ -470,6 +510,11 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                   ready: _readyCard,
                   real: Push.on,
                   onAnswer: _answerNote,
+                ),
+                // An app older than the server serves (error plan, 6 Dec 2026). The reading stays readable.
+                ValueListenableBuilder<bool>(
+                  valueListenable: VersionGate.blocked,
+                  builder: (context, blocked, _) => blocked ? const _UpdateCard() : const SizedBox.shrink(),
                 ),
               ],
             );
@@ -577,9 +622,8 @@ class _ReadingView extends StatelessWidget {
         ? (person == null ? 'How did yesterday feel to you?' : 'How yesterday read for $name.')
         : v5?.headlines[textKey] ?? v5?.headlines[key] ?? reading.headline;
     final under = day < 0
-        ? ourReadOfYesterday(v5?.theme ?? '')
-        : (v5?.unders[textKey] ?? v5?.unders[key] ?? reading.summary)
-            .replaceFirst(RegExp(r'^Today '), day > 0 ? 'Tomorrow ' : 'Today ');
+        ? (v5?.themePast ?? ourReadOfYesterday(v5?.theme ?? ''))
+        : dayWords(v5?.unders[textKey] ?? v5?.unders[key] ?? reading.summary, day);
     // "What moved today" and the hours block turn to the evening and tomorrow at 5pm in the city,
     // like the headline, not the minute the good hour ends (decided 6 Dec 2026): a morning good hour
     // used to hide a Leave empty window still ahead.
@@ -663,6 +707,11 @@ class _ReadingView extends StatelessWidget {
                         '${cityLabel(p, daily).toUpperCase()} TIME',
                     ].join('  ·  '),
                     style: SitaraType.label(11, color: SitaraColors.dusk)),
+                // Offline with the day already on the phone (error plan, 6 Dec 2026): show it, and say so.
+                if (person == null && Engine.servesSelf(p) && Engine.instance!.trouble.value == 'offline') ...[
+                  const SizedBox(height: 4),
+                  Text('Offline. Showing what you saw earlier.', style: SitaraType.body(13, color: SitaraColors.muted)),
+                ],
                 const SizedBox(height: 10),
                 FadeRise(
                   delay: const Duration(milliseconds: 250),
@@ -724,7 +773,7 @@ class _ReadingView extends StatelessWidget {
                 Divider(key: remedyKey, height: 1, color: SitaraColors.paperDeep),
                 if (day >= 0 && person == null && (small != null || remedy != null)) ...[
                   SizedBox(key: sections['small'], height: 22),
-                  if (small != null) SmallThingV5(thing: small) else OneRemedyV5(remedy: remedy!),
+                  if (small != null) SmallThingV5(thing: small, day: day) else OneRemedyV5(remedy: remedy!),
                   const SizedBox(height: 12),
                 ],
                 if (day >= 0) ExpandSection(
@@ -1254,7 +1303,7 @@ class _NotifyAsk extends StatelessWidget {
                 if (real && !ready) ...[
                   const SizedBox(height: 12),
                   NotePreview(
-                      text: sampleNoteText(), time: noteTimeLabel(LocalStore.instance.dailyNoteMinutes), dark: true),
+                      text: tomorrowNoteText(), time: noteTimeLabel(LocalStore.instance.dailyNoteMinutes), dark: true),
                 ],
                 const SizedBox(height: 14),
                 Row(
@@ -1410,6 +1459,9 @@ class _WritingDay extends StatelessWidget {
                 const SizedBox(height: 8),
                 Text(f == null ? 'This takes a few seconds.' : 'The rest is on its way.',
                     textAlign: TextAlign.center, style: SitaraType.body(15, color: SitaraColors.inkSoft)),
+                // After 10 seconds (error plan, 6 Dec 2026). The server sends the template version
+                // at 10 seconds after the facts, so this rarely shows for long.
+                _SlowLine(key: ValueKey(date)),
                 AnimatedSize(
                   duration: SitaraMotion.calm,
                   curve: Curves.easeOutCubic,
@@ -1496,4 +1548,77 @@ const kReadSections = ['hours', 'parts', 'areas', 'small', 'why', 'ask', 'people
 WishBlock? _ownWish(ProfileController p) {
   final j = Engine.instance?.readings[Engine.instance!.cityToday()];
   return j == null ? null : Reading.fromJson(j).wish;
+}
+
+/// "Taking a little longer than usual." under the writing view, only after 10 seconds.
+class _SlowLine extends StatefulWidget {
+  const _SlowLine({super.key});
+
+  @override
+  State<_SlowLine> createState() => _SlowLineState();
+}
+
+class _SlowLineState extends State<_SlowLine> {
+  Timer? _t;
+  bool _slow = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _t = Timer(const Duration(seconds: 10), () {
+      if (mounted) setState(() => _slow = true);
+    });
+  }
+
+  @override
+  void dispose() {
+    _t?.cancel();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => AnimatedOpacity(
+        opacity: _slow ? 1 : 0,
+        duration: SitaraMotion.calm,
+        child: Padding(
+          padding: const EdgeInsets.only(top: 10),
+          child: Text('Taking a little longer than usual.',
+              textAlign: TextAlign.center, style: SitaraType.body(13, color: SitaraColors.muted)),
+        ),
+      );
+}
+
+/// "A new version of Sitara is ready." Pinned at the bottom of Home while this build is older than
+/// the server's minimum (VersionGate). No close button: the old build may stop getting new days.
+class _UpdateCard extends StatelessWidget {
+  const _UpdateCard();
+
+  @override
+  Widget build(BuildContext context) => Positioned(
+        left: 16,
+        right: 16,
+        bottom: 24,
+        child: SafeArea(
+          top: false,
+          child: Material(
+            color: SitaraColors.ink,
+            borderRadius: BorderRadius.circular(24),
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(22, 22, 22, 18),
+              child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
+                Text('A new version of Sitara is ready', style: SitaraType.display(22, color: SitaraColors.paper)),
+                const SizedBox(height: 6),
+                Text('Update to keep your readings coming.',
+                    style: SitaraType.body(14, color: SitaraColors.paper.withValues(alpha: 0.7))),
+                const SizedBox(height: 14),
+                SitaraButton(
+                  label: 'Update',
+                  dark: true,
+                  onPressed: () => launchUrl(Uri.parse(VersionGate.updateUrl), mode: LaunchMode.externalApplication),
+                ),
+              ]),
+            ),
+          ),
+        ),
+      );
 }

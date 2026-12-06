@@ -12,6 +12,19 @@ const int = (min: number, max: number) => ({ type: "int", min, max }) as const;
 const bool = { type: "bool" } as const;
 const DAY = e("yesterday", "today", "tomorrow");
 
+/** Where on the phone a fault happened (app_error.where). */
+export const APP_ERROR_WHERE = [
+  "today", "yesterday", "tomorrow", "onboarding", "save", "person", "invite", "join",
+  "share_wish", "share_invite", "share_card", "card_upload", "note", "events", "version",
+] as const;
+/** What failed (app_error.code). */
+export const APP_ERROR_CODES = [
+  "timeout", "offline", "server_error", "bad_answer", "share_failed", "upload_failed", "save_failed", "version_blocked",
+] as const;
+
+/** Event kinds that must never be stored with the account id. */
+export const UNLINKED_KINDS = new Set(["app_error"]);
+
 /** Every event the app may send, with its allowed fields. Opens, note taps, tab taps and waits are
  *  logged by the refresh function itself (0008). */
 export const EVENT_RULES: Record<string, Record<string, Rule>> = {
@@ -44,6 +57,12 @@ export const EVENT_RULES: Record<string, Record<string, Rule>> = {
   ask_sent: {},
   // The daily note ask.
   note_prompt: { result: e("yes", "later", "granted", "denied") },
+  // A fault on the phone (error plan, 6 Dec 2026). NOT linked to the person: the events function
+  // stores these in ops_events without the account id (0010_errors.sql). Codes and places only.
+  app_error: {
+    where: e(...APP_ERROR_WHERE), code: e(...APP_ERROR_CODES),
+    platform: e("android", "ios"), version: e(...versionList()), os_major: int(1, 99), wait_s: int(0, 600),
+  },
 };
 
 function versionList(): string[] {
