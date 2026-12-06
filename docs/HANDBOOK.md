@@ -1042,6 +1042,20 @@ this, an added person's day came from one of the five preview people: Hitesh add
 and saw "San Jose time" and a made-up "6 to 8pm" (5 Dec 2026). Only for people who agreed to the
 consent line (`Engine.servesSelf`).
 
+**Blank birthplace (fixed 6 Dec 2026, v0.9.6).** The place of birth is optional when you add someone,
+but until this fix `PersonDays.of` returned nothing when it was blank, without ever calling the server,
+and "You and Riya" showed its loading dots forever (Hitesh added Richa with no birthplace and no time,
+6 Dec, 9:47am). Now `PersonDays.birthPlaceFor` uses, in order: their birthplace, where they live now,
+your city. Without a birthplace the time is treated as unknown too. Trade-off: with no birth time the
+place only sets the time zone the birth date is read in, so someone born in another country than they
+live in now can come out a few hours off, which on days near a change can tip their Moon into the next
+sign or star. It is an approximation; a line saying which place was used is proposed (not built yet).
+
+**Never an endless wait (6 Dec 2026).** `FriendScreen` gives `sharedDayFor` at most 20 seconds and
+catches every error. An empty answer or an error shows "We could not open your day with Riya right now.
+Please try again in a moment." with Try again and Back. The reason is printed to the device log
+(`Sitara you-two: ...`); the app-wide error plan is being written (see 18).
+
 **Someone else's day on home (v0.9.4, Hitesh: "that context needs to change the available cards"):**
 no remedy, no Ask Sitara, no "See your day with someone you love" or Coming soon card. At the bottom,
 "Back to your day" ("Your own reading, from your own chart.") and "See someone else's day" ("Someone
