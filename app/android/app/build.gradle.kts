@@ -18,7 +18,9 @@ if (keystorePropertiesFile.exists()) {
 
 android {
     namespace = "app.sitara.sitara"
-    compileSdk = flutter.compileSdkVersion
+    // flutter_local_notifications 23 and androidx.core 1.19 need API 37 to compile against (v0.9.5).
+    // targetSdk stays at Flutter's default, so runtime behaviour does not change.
+    compileSdk = 37
     ndkVersion = flutter.ndkVersion
 
     compileOptions {
