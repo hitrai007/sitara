@@ -7,6 +7,8 @@ import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:share_plus/share_plus.dart';
 
+import '../../core/share_sheet.dart';
+
 import '../../core/theme.dart';
 import '../../core/time_format.dart';
 import '../../data/models.dart';
@@ -484,6 +486,7 @@ class _WishComposerState extends State<_WishComposer> {
       final res = await Share.shareXFiles(
         [XFile.fromData(bytes, mimeType: 'image/png', name: 'a-good-wish.png')],
         text: words,
+        sharePositionOrigin: mounted ? shareOrigin(context) : null,
       );
       if (res.status == ShareResultStatus.dismissed) return;
       Analytics.log('wish_sent', {
@@ -493,6 +496,8 @@ class _WishComposerState extends State<_WishComposer> {
         'edited': _starter == null || words != _starterText,
       });
       if (mounted) Navigator.of(context).pop(true);
+    } catch (e) {
+      if (mounted) shareFailed(context, e, 'good wish');
     } finally {
       if (mounted) setState(() => _busy = false);
     }

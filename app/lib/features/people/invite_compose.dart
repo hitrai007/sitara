@@ -5,6 +5,8 @@ import 'dart:ui' as ui;
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:share_plus/share_plus.dart';
+
+import '../../core/share_sheet.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../core/theme.dart';
@@ -107,11 +109,13 @@ class _InviteComposerState extends State<_InviteComposer> {
       final mine = myHourForInvite(p);
       final link = '${InviteService.shareLink(code, p.name)}${InviteService.shareLink(code, p.name).contains('?') ? '&' : '?'}s=${_story == 'birth_time' ? 'b' : 'n'}';
       final text = inviteMessage(story: _story, friendName: f?.name, link: link, mine: mine);
-      final res = await Share.share(text);
+      final res = await Share.share(text, sharePositionOrigin: mounted ? shareOrigin(context) : null);
       if (res.status != ShareResultStatus.dismissed) {
         Analytics.log('invite_sent', {'story': _story, 'with_hour': _story == 'new' && mine != null});
         if (mounted) Navigator.of(context).pop();
       }
+    } catch (e) {
+      if (mounted) shareFailed(context, e, 'invite');
     } finally {
       if (mounted) setState(() => _busy = false);
     }

@@ -4,6 +4,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:share_plus/share_plus.dart';
 
+import '../../core/share_sheet.dart';
+
 import '../../core/theme.dart';
 import '../../widgets/common.dart';
 import 'home_widgets.dart';
@@ -37,7 +39,10 @@ class _ShareDialogState extends State<_ShareDialog> {
       final box = _key.currentContext!.findRenderObject() as RenderRepaintBoundary;
       final img = await box.toImage(pixelRatio: 1080 / box.size.width);
       final bytes = (await img.toByteData(format: ui.ImageByteFormat.png))!.buffer.asUint8List();
-      await Share.shareXFiles([XFile.fromData(bytes, mimeType: 'image/png', name: 'sitara-today.png')]);
+      await Share.shareXFiles([XFile.fromData(bytes, mimeType: 'image/png', name: 'sitara-today.png')],
+          sharePositionOrigin: mounted ? shareOrigin(context) : null);
+    } catch (e) {
+      if (mounted) shareFailed(context, e, 'today card');
     } finally {
       if (mounted) setState(() => _busy = false);
     }

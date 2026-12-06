@@ -1056,6 +1056,13 @@ catches every error. An empty answer or an error shows "We could not open your d
 Please try again in a moment." with Try again and Back. The reason is printed to the device log
 (`Sitara you-two: ...`); the app-wide error plan is being written (see 18).
 
+**Share sheet on iPhone (fixed 6 Dec 2026).** Every share (good wish, invite, today's card) passes
+`sharePositionOrigin` (`lib/core/share_sheet.dart`). iOS 26 and later refuse to open the share sheet
+without it, not only on iPad: on Richa's iPhone, Send on a good wish flickered "Getting it ready" and did
+nothing, because share_plus 10 threw and the error was swallowed. Now a failure shows "Your phone's
+share options did not open. Please try again." and logs `Sitara share (where): ...`. Upgrading
+share_plus (13.x) is the longer-term fix.
+
 **Someone else's day on home (v0.9.4, Hitesh: "that context needs to change the available cards"):**
 no remedy, no Ask Sitara, no "See your day with someone you love" or Coming soon card. At the bottom,
 "Back to your day" ("Your own reading, from your own chart.") and "See someone else's day" ("Someone
