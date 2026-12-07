@@ -74,3 +74,23 @@ rise) and jumping back to the top after a long gap. Hitesh found neither noticea
 The home screen's daily note card still shows when the note is already on (turned on from Settings).
 A one-line fix was approved for the next build. The daily note thread owns it, together with a docs
 change about the one-note-a-day rule (`docs/daily-note.md`).
+
+## 3. One note a day, written down (docs only)
+
+Hitesh kept the rule that each phone gets at most one daily note per day (7 Dec 2026). `docs/daily-note.md`
+gets a short section that says so and explains how to test it again (set `push_devices.last_sent_date`
+to null). No app change. The daily note thread owns it.
+
+## 4. Must have before 1.0.0: the iPhone privacy file
+
+The App Store privacy answers say the app collects diagnostics (our own `app_error` reports), but
+`app/ios/Runner/PrivacyInfo.xcprivacy` does not list them yet. Add
+`NSPrivacyCollectedDataTypeOtherDiagnosticData` (not linked to the person, not used for tracking,
+purpose App Functionality) so the file matches what App Store Connect declares. Apple can reject
+a build whose privacy file and declared answers disagree. See `docs/RELEASE-1.0.md`.
+
+## Already shipped, not in this list
+
+The daily note explainer with a sample note (approved 5 Dec 2026, mockup
+https://claude.ai/artifact/MCYqC9WsLSPjRBvjjFYAii) is already in the app: commit `0662c99`, part of
+v0.9.4 and every build since, including v0.9.7.
