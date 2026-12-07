@@ -19,7 +19,7 @@ screenshot, promotional text, review notes). The first three screenshots show in
 | Name | `Sitara: How is your day?` (reserved) | 30 (24) |
 | Subtitle | `subtitle.txt` | 30 (29) |
 | Promotional text | `promotional-text.txt` (can change any time without review) | 170 (141) |
-| Description | `description.txt` (same as Play) | 4,000 (968) |
+| Description | `description.txt` (same as Play; 1.0.0 refresh approved by Hitesh 7 Dec 2026: people, good wish, daily note) | 4,000 (1,332) |
 | Keywords | `keywords.txt` | 100 (97) |
 | Support URL | `https://sitara.today` (must show a way to contact us: hello@sitara.today) | |
 | Marketing URL | `https://sitara.today` | |
@@ -29,7 +29,7 @@ screenshot, promotional text, review notes). The first three screenshots show in
 | Secondary category | none (Entertainment undercuts the premium positioning) | |
 | Version | `1.0` (matches the 1.0.0 build; App Store Connect drops the last `.0`) | |
 | App Review: sign-in required | **Untick it.** Sitara has no login; every install is an invisible anonymous account | |
-| App Review: notes | `review-notes.txt` | 4,000 (863) |
+| App Review: notes | `review-notes.txt` (1.0.0: how to see the shared hour on one phone, the daily note and the good wish) | 4,000 (1,508) |
 | App Review: contact | Hitesh's name, phone and an email he reads (Apple calls if review is stuck); not shown publicly | |
 | Version release | **Manually release this version**, so the store launch can line up with Play and the website | |
 | Header asset (Header tab) | `header-3840x1646.png` (optional; source `header-3840x1646.html`) | 1 |
