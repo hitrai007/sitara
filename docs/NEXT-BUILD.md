@@ -95,7 +95,7 @@ showing when the person tapped the tile or sent a question, so we learn which re
 question is our own text, never the person's words. Check `docs/analytics.md` and the privacy line
 before building.
 
-**Recommended with it (7 Dec 2026), awaiting Hitesh:** the free app gets no "ask, then tell" door at launch. Nothing is added
+**Decided with it (Hitesh, 7 Dec 2026):** the free app gets no "ask, then tell" door at launch. Nothing is added
 to the reading screen. Explaining why a day feels heavy belongs to the paid Ask Sitara, under the
 honesty rules in the design doc (https://claude.ai/artifact/BPgxj3GAYGxosuahuBQ9KP): one real reason
 the reading already worked out, with its end time, or plainly "your sky is light". The "Who with?" path
