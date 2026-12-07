@@ -102,8 +102,8 @@ purchases. The Yesterday check-in and Ask Sitara questions stay on the phone.
 
 **Keep these in step with `app/ios/Runner/PrivacyInfo.xcprivacy`.** On 6 Dec 2026 (v0.9.7) the
 manifest declares Name, Coarse Location, Other User Content, User ID, Device ID and Product
-Interaction. Other Diagnostic Data for our own error reports is to be added in 1.0.0
-(`docs/RELEASE-1.0.md` B5); Firebase's own manifests cover its part.
+Interaction. Since 1.0.0 it also declares Other Diagnostic Data (not linked) for
+our own error reports; Firebase's own manifests cover its part.
 
 ## Pricing, availability and EU trader status
 

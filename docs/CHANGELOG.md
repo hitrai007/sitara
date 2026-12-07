@@ -2,6 +2,17 @@
 
 Versions match `app/pubspec.yaml` and annotated git tags. Details for developers: `docs/HANDBOOK.md`.
 
+## v1.0.0 (build 18, prepared 7 Dec 2026): first public release
+
+The same app as v0.9.7, plus two release changes, decided by Hitesh on 7 Dec 2026 so the build can
+go to App Review early while the soak goes on (`docs/RELEASE-1.0.md`). Polish waits for 1.0.1.
+
+- **Version 1.0.0**, build 18 (`app/pubspec.yaml`, `kAppVersion`). App Store Connect shows it as 1.0.
+- **iPhone privacy manifest** declares Other Diagnostic Data (not linked to the account) for Sitara's
+  own error reports, matching the App Privacy answers.
+- Server side since v0.9.7 (no app change): evening and afternoon headlines agree with the rows shown
+  (PR 10).
+
 ## v0.9.7 (6 Dec 2026)
 
 - **Smoother first screens:** the fonts ship inside the app (no download, no font swap on first

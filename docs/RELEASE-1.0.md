@@ -1,6 +1,6 @@
 # Sitara 1.0.0: public release checklist (Android and iPhone)
 
-Written 6 Dec 2026 (IST). Live copy, kept in step with this file:
+Written 6 Dec 2026 (IST), revised 7 Dec for the early App Review plan. Live copy, kept in step with this file:
 https://claude.ai/artifact/MVUWsBkKLPsdqpTb4QDK3m . If the two ever differ, this file in the repo is
 the record; fix the other one.
 
@@ -26,13 +26,18 @@ account **apply** for a public ("production") release only after 12 testers have
 closed test for 14 days in a row; Sitara reached 12 on 5 Dec, so the earliest application is
 **19 Dec 2026**. Version 1.0.0 is the first public build on both stores.
 
+**Revised 7 Dec 2026 (Hitesh):** 1.0.0 is v0.9.7 plus the iPhone privacy manifest fix and the
+version number, nothing else. It goes to App Review about **9 Dec** with manual release, after the
+privacy policy is live and the App Store screenshots and description are refreshed. The soak keeps
+going; polish from it ships as 1.0.1. Play's timing is unchanged.
+
 ### Three corrections to the plan as first written
 
 1. **19 Dec is when we can apply on Play, not when we ship.** Google says its review of a production
    application "usually takes seven days or less". Then the 1.0.0 release itself is reviewed (hours to
    a few days). A realistic public Android date is **about 23 to 28 Dec**. This still lands before the
    marketing plan's main paid push (from about 2 Jan, `docs/HANDBOOK.md` and the marketing plan).
-2. **Apple review is the real critical path, so submit to Apple early (about 11 Dec), not on 19 Dec.**
+2. **Apple review is the real critical path, so submit to Apple early (now about 9 Dec), not on 19 Dec.**
    Guideline 4.3(b) (Apple's rule against "saturated categories", and astrology is named) is
    rejecting astrology apps in 2026: Apple's developer forums show several such rejections between
    July and November 2026, one waiting about 15 days for review after resubmitting. App Store Connect
@@ -57,8 +62,8 @@ closed test for 14 days in a row; Sitara reached 12 on 5 Dec, so the earliest ap
 | 7 to 9 Dec | Soak testers invited, feedback group open |
 | 8 Dec | Headline mismatch bug diagnosed |
 | 9 to 18 Dec | Soak. Bug fixes only (0.9.8, 0.9.9 if needed) |
-| about 10 Dec | Screenshots retaken from real readings; listing and review notes updated |
-| about 11 Dec | 1.0.0 built (both platforms) and submitted to App Review, held for manual release |
+| 8 Dec | 1.0.0 built on the Mac; privacy policy live; screenshots and description ready |
+| about 9 Dec | 1.0.0 submitted to App Review, held for manual release (Hitesh, 7 Dec) |
 | Sat 19 Dec | Play: Apply for production (14-day clock complete) |
 | about 26 Dec | Play production access granted (Google: usually 7 days or less) |
 | about 27 Dec | 1.0.0 to Play production, managed publishing on so it waits for our click |
@@ -93,13 +98,13 @@ taste. Those go to the parked list for after 1.0.0.
 
 | # | Item | Owner | Status | Depends on | Date |
 | --- | --- | --- | --- | --- | --- |
-| B1 | **Headline mismatch.** At 10:19pm on 6 Dec the headline said "An even evening" while the Evening part was labelled "A slow patch". Every section must agree with the headline (content philosophy). Hitesh gave the go on 6 Dec for a server-only fix (headline agrees with the day parts); deploy needs his "deploy". No app rebuild | Claude | In progress | Hitesh's "deploy" | 8 Dec |
+| B1 | **Headline mismatch.** At 10:19pm on 6 Dec the headline said "An even evening" while the Evening part was labelled "A slow patch". Every section must agree with the headline (content philosophy). Server-only fix merged to main 6 Dec (PR 10: evening and afternoon headlines follow the rows shown). No app rebuild | Claude | Merged; confirm the functions are deployed | Hitesh's "deploy" if not yet | 8 Dec |
 | B2 | **Bowl tone audible.** No one has heard the daily note's tone yet (phones were on silent or connected to Android Auto). 7 Dec 7am: both phones with ringer on, not in Do Not Disturb. If Android stays silent, check Settings > Apps > Sitara > Notifications > Daily note > Sound; the channel locks its tone (handbook 12.5) | Hitesh and Richa listen; Claude fixes if silent | To do | none | 7 Dec |
 | B3 | Bug-fix builds as needed (0.9.8, 0.9.9). Each one: version number up, Play closed test, TestFlight | Claude builds; Hitesh uploads | As needed | S5 | 9 to 18 Dec |
-| B4 | **Version 1.0.0.** `app/pubspec.yaml` to `1.0.0+N` (N higher than every build ever uploaded, at least 18), `kAppVersion` in `app/lib/services/analytics.dart` to `1.0.0` (the server already accepts 1.0.0 to 1.9.99), CHANGELOG, handbook, tag `v1.0.0`. This is a new build, not a relabel: the version is compiled in, and App Store Connect's version "1.0" must match it | Claude | To do | B1, B2, Hitesh's go | about 11 Dec |
-| B5 | **iPhone privacy manifest.** Add Other Diagnostic Data (not linked, App Functionality) to `app/ios/Runner/PrivacyInfo.xcprivacy` for our own error reports (v0.9.6). App Store Connect already declares it; today only Firebase's manifests cover it | Claude | To do | B4 | about 11 Dec |
-| B6 | **iPhone archive signing.** Sign the archive with the production copy of the entitlements (`aps-environment` production, `applinks:sitara.today`); the repo file says development. Run Xcode's privacy report and check the IPA keeps both entitlements (handbook 6, "Signing and TestFlight") | Claude through the Mac | To do | B4 | about 11 Dec |
-| B7 | **Full pass on real phones of 1.0.0** (Claude writes the script): onboarding with known and unknown birth time, reveal, Yesterday, Today, Tomorrow, add a person, invite on both phones, good wish, daily note and time change, offline, Delete my data, reinstall | Hitesh and Richa | To do | B4 | 12 to 17 Dec |
+| B4 | **Version 1.0.0, build 18.** `app/pubspec.yaml` 1.0.0+18, `kAppVersion` 1.0.0 (the server already accepts 1.0.0 to 1.9.99), CHANGELOG, handbook. Hitesh, 7 Dec: 1.0.0 is v0.9.7 plus only B4 and B5; polish waits for 1.0.1. A new build, not a relabel: the version is compiled in, and App Store Connect's "1.0" must match | Claude | Done in code (branch `claude/project-thread-idin8l`); Mac build next | none | 7 Dec |
+| B5 | **iPhone privacy manifest.** Other Diagnostic Data (not linked; Analytics and App Functionality) added to `app/ios/Runner/PrivacyInfo.xcprivacy` for our own error reports, matching App Store Connect | Claude | Done in code | none | 7 Dec |
+| B6 | **Build and sign 1.0.0 on the Mac.** iPhone: archive signed with the production entitlements copy (`aps-environment` production, `applinks:sitara.today`; the repo file says development), Xcode privacy report checked, IPA checked for both entitlements (handbook 6, "Signing and TestFlight"). Android: signed AAB, version code 18. Tag `v1.0.0` after the build | Claude through the Mac (Hitesh says the words) | To do | B4, B5, merge to main | 8 Dec |
+| B7 | **Quick pass of 1.0.0 before submitting** on Richa's iPhone through TestFlight (internal testers need no Apple review): onboarding with known and unknown birth time, Today, Tomorrow, add a person, invite, good wish, daily note, Delete my data. The full soak keeps running on 0.9.7 and 1.0.0 until launch | Hitesh and Richa | To do | B6 | 8 to 9 Dec |
 | B8 | Minimum version gate stays at 0.9.0. Raise it only if an old build would break (handbook 11.7) | Claude | Decided | none | none |
 
 ---
@@ -108,7 +113,7 @@ taste. Those go to the parked list for after 1.0.0.
 
 | # | Item | Owner | Status | Depends on | Date |
 | --- | --- | --- | --- | --- | --- |
-| P1 | **Put the privacy policy live.** Merge sitara-web branch `claude/privacy-goodwish-1796526470` to main. It holds the approved GDPR wording (lawful basis, rights, transfers, no EU representative named) plus every approved line since: push token, what Firebase receives, usage events, invite pre-fill, error reports, install source. The branch is behind main, so Claude brings it up to date first and checks the Cloudflare preview | Claude prepares; Hitesh says "merge" | To do | 0.9.7 live on both test tracks (E1, I1) | 7 Dec |
+| P1 | **Put the privacy policy live before submitting.** Merge sitara-web branch `claude/privacy-goodwish-1796526470` to main. It holds the approved GDPR wording (lawful basis, rights, transfers, no EU representative named) plus every approved line since: push token, what Firebase receives, usage events, invite pre-fill, error reports, install source. Apple's reviewer reads the policy, so it must match the build. The good-wish thread owns the branch; it brings it up to date with main and checks the preview | Good-wish thread prepares; Hitesh says "merge" | Approved by Hitesh 7 Dec | none | 8 Dec |
 | P2 | **Supabase Pro** ($25 a month): daily backups and no free-tier limits. Hitesh decided on 6 Dec to switch the day before the public release. Claude's view, for the record: soak testers' birth details have no backup on the free plan, so switching at the soak start (about ₹2,000 more) is safer (guide G4) | Hitesh | Decided: day before launch | none | Day before launch |
 | P3 | No EU or UK GDPR representative at launch (Hitesh, 5 Dec, on cost). Appoint at about 100 EU or UK users or the first sale (Euverify, about £490 a year, was the pick). Accepted risk | Hitesh | Decided | none | Later |
 | P4 | EU trader (DSA) status. Apple verified the trader contact details on 7 Dec 2026, and they are now live on the EU App Store. Play's trader declaration was already done | Hitesh | Done | none | 7 Dec |
@@ -123,10 +128,10 @@ taste. Those go to the parked list for after 1.0.0.
 | --- | --- | --- | --- | --- | --- |
 | I1 | First external TestFlight review (0.9.6 build 16 waiting since 6 Dec). 0.9.7 (build 17) added to External Testers on 6 Dec; later builds pass quickly | Hitesh | Waiting on Apple | none | 7 to 8 Dec |
 | I2 | TestFlight public link on, then Claude sets `IOS_BETA_URL` in sitara-web `functions/_lib/stores.js`, so iPhone invite links and "Get Sitara" reach the beta instead of "coming to iPhone" | Hitesh copies the link; Claude commits | To do | I1 | 8 Dec |
-| I3 | **Screenshots from real readings.** The current ones show mock readings from v0.8.0. Retake all 8 with `tools/store-screens/` at 1206x2622, the size App Store Connect accepted on 5 Dec (it refused 1320x2868 for that slot; that set is kept in case a 6.9-inch slot is asked for). Same order: good hour, shared hour first | Claude | To do | B1 (so no screenshot shows the bug) | about 10 Dec |
-| I4 | **Listing text** mentions only v0.8.0 features. Propose short additions for the daily note and the good wish (both shipped). Promotional text can change any time without review | Claude proposes; Hitesh approves | To do | none | about 10 Dec |
-| I5 | **Review notes** (`store/appstore/review-notes.txt`): add exact steps to see the good hour, the daily note and the shared hour, and a link to a 60-second screen recording showing two phones finding their shared hour (a reviewer has one device and cannot do it alone) | Claude drafts and records on the simulator | To do | B4 | about 11 Dec |
-| I6 | **Submit 1.0 for review** (guide G8): upload build 1.0.0, select it under version 1.0, Add for Review, Submit. Release stays manual | Hitesh | To do | B4 to B6, I3 to I5, P1, P5 | about 11 Dec |
+| I3 | **Screenshots from real readings.** The current ones show v0.8.0 screens and mock readings. Retake all 8 with `tools/store-screens/` at 1206x2622, the size App Store Connect accepted on 5 Dec (it refused 1320x2868 for that slot). Readings come from the engine's own preview output (`mocks/readings/`, regenerated by the real engine, PR 10). Good hour and shared hour first | Claude | In progress | B1 | 8 Dec |
+| I4 | **Description refresh** for current features (daily note, good wish, people space). Promotional text can change any time without review; the description changes only with a new version, so it goes in with 1.0 | Claude proposes; Hitesh approves | To do | none | 8 Dec |
+| I5 | **Review notes** (`store/appstore/review-notes.txt`): exact steps to see the good hour, the daily note and the shared hour; a reviewer has one device, so the notes say plainly how the shared hour works with two | Claude drafts; Hitesh approves | To do | none | 8 Dec |
+| I6 | **Submit 1.0 for review** (guide G8): upload build 1.0.0 (18), select it under version 1.0, Add for Review, Submit. **Release stays manual**, so the soak continues and launch day stays ours | Hitesh | To do | B6, B7, I3 to I5, P1, P5 | about 9 Dec |
 | I7 | **If rejected under 4.3(b):** reply in App Store Connect asking which part looks the same as other apps, point to the good hour to the minute and the shared hour with exact steps and the video, and only then use the one appeal to the App Review Board. Do not strip features broadly. On a second try, consider dropping the most generic keywords (horoscope, zodiac) | Claude drafts; Hitesh sends | If needed | I6 | as it happens |
 | I8 | Settled already: export compliance (`ITSAppUsesNonExemptEncryption` false, standard HTTPS only), age 18+, Lifestyle, every country except China mainland, EU included, Mac and Vision Pro off, push and invite links work on TestFlight builds | none | Done | none | 5 Dec |
 | I9 | At release: put the numeric App Store id in `IOS_APP_STORE_ID` and the campaign provider token in `IOS_PROVIDER_TOKEN` (sitara-web `functions/_lib/stores.js`). Not earlier, or links would open an unreleased page | Hitesh gives the numbers; Claude commits | To do | Release | Launch day |
@@ -170,15 +175,15 @@ taste. Those go to the parked list for after 1.0.0.
 
 ---
 
-## 9. Decisions for Hitesh
+## 9. Decisions
 
-1. **Submit to Apple about 11 Dec (recommended) or wait until 19 Dec.** Early is safer for 4.3(b);
-   the cost is a possible 1.0.1 if the soak finds an app-side bug.
-2. **Same-day launch on both stores, or iPhone first if Apple approves first.** The marketing plan
-   already suggests a quiet soft launch per store, with the paid push from about 2 Jan. iPhone first
-   gets real users sooner and the iPhone invite links working; the cost is a split announcement.
-
----
+1. **Decided 7 Dec (Hitesh): submit to Apple early, about 9 Dec, with manual release.** 1.0.0 is
+   v0.9.7 plus the iPhone privacy manifest fix and the version number, nothing else. Polish found
+   during the soak ships as 1.0.1. Why: guideline 4.3(b) rejections of astrology apps were common in
+   2026, and an early submission leaves time for one rejection and a reply before Play opens.
+2. **Open: same-day launch on both stores, or iPhone first if Apple approves first.** The marketing
+   plan already suggests a quiet soft launch per store with the paid push from about 2 Jan. iPhone
+   first gets real users and working iPhone invite links sooner; the cost is a split announcement.
 
 ## 10. Console guides, step by step
 
