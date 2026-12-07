@@ -17,6 +17,6 @@ const _pairLines = <String, String>{
 };
 
 String pairLine(String moonA, String moonB) {
-  final a = signElement[moonA] ?? 'fire', b = signElement[moonB] ?? 'fire';
+  final a = signElement[moonA], b = signElement[moonB]; // an unknown sign gets the general line, never a guess
   return _pairLines['${a}_$b'] ?? _pairLines['${b}_$a'] ?? 'You two bring out different sides of each other.';
 }

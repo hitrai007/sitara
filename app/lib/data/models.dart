@@ -151,6 +151,8 @@ class WindowLine {
   final String text;
   const WindowLine(this.window, this.text);
 
+  WindowLine mapText(String Function(String) f) => WindowLine(window, f(text));
+
   static WindowLine? maybe(Object? j) {
     final w = TimeWindow.maybe(j);
     if (w == null) return null;
@@ -373,8 +375,8 @@ class Reading {
       summary: swap(summary),
       chapters: [for (final c in chapters) Chapter(c.label, swap(c.text))],
       areas: areas,
-      best: best,
-      avoid: avoid,
+      best: best?.mapText(swap),
+      avoid: avoid?.mapText(swap),
       segments: segments,
       dayShape: dayShape,
       why: [for (final w in why) WhyItem(w.reasonId, swap(w.title), swap(w.text))],
@@ -488,7 +490,7 @@ class ReadingV5 {
         f(theme),
         headlines.map((k, v) => MapEntry(k, f(v))),
         unders.map((k, v) => MapEntry(k, f(v))),
-        tomorrow,
+        tomorrow?.mapText(f),
         [for (final p in parts) DayPart(p.id, p.name, p.range, p.start, p.end, f(p.feel), f(p.line), p.band)],
         [for (final a in areasNow) MovedArea(a.area, a.name, a.word, f(a.text), a.lean)],
         [for (final a in areasEvening) MovedArea(a.area, a.name, a.word, f(a.text), a.lean)],

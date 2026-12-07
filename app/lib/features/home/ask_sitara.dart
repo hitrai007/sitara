@@ -44,7 +44,7 @@ class _AskSitaraTileState extends State<AskSitaraTile> {
     super.dispose();
   }
 
-  bool get _still => MediaQuery.of(context).disableAnimations;
+  bool get _still => lessMotion(context);
 
   /// Types out, holds, erases, then the next question. Stops while the field has focus or text.
   /// With "remove animations" on, whole questions swap every few seconds instead.

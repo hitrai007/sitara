@@ -228,9 +228,13 @@ service provider). The App Store privacy label needs the same.
 ## 8. How to test
 
 - Unit: `flutter test` (includes `test/note_time_test.dart`) and the `pick.test.ts` command above.
-- On a phone: build with the flags in section 6, pick a time two minutes past the next quarter hour
-  (the job runs on the quarter hour, and sends up to 30 minutes late), and wait. Check
+- On a phone: build with the flags in section 6, pick the next quarter hour (the wheel only has quarter
+  hours; the job sends up to 30 minutes late), and wait. Volume up, Do Not Disturb off, Android Auto disconnected. Check
   `push_devices.last_sent_date` and the Edge Function logs for `notify`.
+- **One note a day is a rule** (Hitesh, 7 Dec 2026): each phone gets at most one daily note per day, and
+  changing the time does not send a second one. To test again the same day, run this in the SQL Editor
+  first (it clears every phone, so only while testing; add `where user_id = '...'` for one person):
+  `update public.push_devices set last_sent_date = null;`
 - Force a send without waiting: in the SQL Editor, set your row's `note_minutes` to the current
   quarter hour in your city and `last_sent_date` to null, then call the function with the cron
   secret (`curl -X POST <project_url>/functions/v1/notify -H "x-cron-secret: ..."`).

@@ -61,13 +61,6 @@ bool sameOffsetAsPhone(String iso) {
   return offset == DateTime.now().timeZoneOffset;
 }
 
-/// A greeting from the city-local sunrise clock of the reading, not the phone clock.
-String greetingFor(int cityHour) {
-  if (cityHour < 12) return 'Good morning';
-  if (cityHour < 17) return 'Good afternoon';
-  return 'Good evening';
-}
-
 /// The weekday of a contract date ("Friday").
 String weekdayOf(String yyyyMmDd) {
   final d = DateTime.utc(int.parse(yyyyMmDd.substring(0, 4)), int.parse(yyyyMmDd.substring(5, 7)),

@@ -1,6 +1,8 @@
 import 'dart:math';
 
 import 'package:flutter/material.dart';
+
+import '../core/theme.dart';
 import 'package:flutter/scheduler.dart';
 
 /// The intro's opening (next build, approved by Hitesh 3 Dec 2026, after Richa said the old drift
@@ -66,7 +68,7 @@ class _IntroStarsState extends State<IntroStars> with SingleTickerProviderStateM
 
   @override
   Widget build(BuildContext context) {
-    final still = MediaQuery.of(context).disableAnimations;
+    final still = lessMotion(context);
     return IgnorePointer(
       child: RepaintBoundary(
         child: AnimatedBuilder(

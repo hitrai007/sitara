@@ -22,6 +22,7 @@ import 'services/invites.dart';
 import 'services/local_store.dart';
 import 'services/push.dart';
 import 'state/profile.dart';
+import 'widgets/launch_mark.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 Future<void> main() async {
@@ -137,6 +138,8 @@ class SitaraApp extends StatelessWidget {
         title: 'Sitara',
         debugShowCheckedModeBanner: false,
         theme: buildSitaraTheme(),
+        // The launch screen's mark, fading out as the first screen fades in (1.0.0).
+        builder: (_, child) => LaunchMark(child: child!),
         // A saved profile opens straight to the day (v0.7.0).
         home: controller.restore() ? const HomeScreen() : const OnboardingFlow(),
       ),

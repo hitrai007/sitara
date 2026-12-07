@@ -5,6 +5,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import '../../core/greeting.dart';
 import '../../core/theme.dart';
 import '../../core/time_format.dart';
 import '../../core/zodiac.dart';
@@ -12,6 +13,7 @@ import '../../data/models.dart';
 import '../../data/repository.dart';
 import '../../state/profile.dart';
 import '../../widgets/common.dart';
+import '../../widgets/launch_mark.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../people/day_for_sheet.dart';
@@ -76,6 +78,25 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
 
   bool _loading = false;
 
+  String? _viewKey; // what the screen was last asked to show
+  String? _settledKey; // the last one that finished loading, with a reading or an error
+  // The reading arrives as one piece (fresh start, new day) instead of line by line (the first
+  // reading after onboarding, changing tab or person). 1.0.0.
+  bool _whole = false;
+
+  /// Once a minute while the app is open: the words that follow the clock (greeting, headline, NOW)
+  /// keep up, and at midnight in the city the screen moves to the new day by itself (1.0.0).
+  Timer? _minute;
+  void _everyMinute() {
+    final s = WidgetsBinding.instance.lifecycleState;
+    if (!mounted || (s != null && s != AppLifecycleState.resumed)) return;
+    final p = ProfileScope.read(context);
+    if (Engine.servesSelf(p) && _shownBase != null && _shownBase != _baseDate(p)) {
+      unawaited(Engine.instance!.opened(source: 'open'));
+    }
+    setState(() {}); // build() goes to Today when the date has changed
+  }
+
   /// New data from the server (a pull after opening, or a rewritten day): load again.
   void _onEngine() {
     if (!_loading && mounted) setState(() => _loadedKey = null);
@@ -134,6 +155,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
     Engine.instance?.trouble.addListener(_onTrouble);
     Engine.instance?.saveFailed.addListener(_onSaveFailed);
     WidgetsBinding.instance.addObserver(this);
+    _minute = Timer.periodic(const Duration(minutes: 1), (_) => _everyMinute());
     WidgetsBinding.instance.addPostFrameCallback((_) async {
       final p = ProfileScope.read(context);
       if (Engine.on && !Engine.servesSelf(p) && p.onboarded && LocalStore.instance.consentAt == null) {
@@ -294,7 +316,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
     final p = ProfileScope.read(context);
     if (!Engine.servesSelf(p)) return;
     unawaited(Engine.instance!.opened(source: _openSource()));
-    if (_shownBase != null && _shownBase != _baseDate(p)) setState(() => _day = 0);
+    setState(() {}); // the clock has moved on; build() goes to Today when the date has changed
   }
 
   String? _shownBase; // the city date the day tabs were built on
@@ -306,6 +328,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
     Engine.instance?.trouble.removeListener(_onTrouble);
     Engine.instance?.saveFailed.removeListener(_onSaveFailed);
     _retry?.cancel();
+    _minute?.cancel();
     InviteService.linkArrived.removeListener(_onInviteLink);
     _scroll.dispose();
     super.dispose();
@@ -321,7 +344,8 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
   void _maybeAskForNotifications() {
     final p = ProfileScope.read(context);
     final store = LocalStore.instance;
-    if (_day != 0 || _showNotifyAsk || p.activePerson != null || p.notificationsAccepted == true || p.notifyAskedThisSession ||
+    // noteOn: the note may have been turned on from Settings, not from this card (1.0.0).
+    if (store.noteOn || _day != 0 || _showNotifyAsk || p.activePerson != null || p.notificationsAccepted == true || p.notifyAskedThisSession ||
         store.visits < 2 || store.notifyAsks >= 2 || _state == HourState.after) {
       return;
     }
@@ -402,12 +426,27 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
   Widget build(BuildContext context) {
     final p = ProfileScope.of(context);
     final person = p.activePerson;
-    _shownBase = _baseDate(p);
+    final base = _baseDate(p);
+    final newDay = _shownBase != null && _shownBase != base;
+    if (newDay && Engine.servesSelf(p)) {
+      _day = 0;
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted && _scroll.hasClients) _scroll.jumpTo(0); // a new reading starts at the top
+      });
+    }
+    _shownBase = base;
     final key = '${person?.personaId ?? p.personaId}|$_shownBase|$_day|${person?.name ?? p.name}|${person == null ? '' : jsonEncode(person.toJson())}';
+    if (_viewKey != key) {
+      _whole = _viewKey == null ? !widget.firstReading : newDay;
+      _viewKey = key;
+    }
     if (_loadedKey != key) {
       _loadedKey = key;
-      _data = _load(p);
+      final load = _load(p);
+      _data = load;
+      load.then<void>((_) => _settledKey = key, onError: (_) => _settledKey = key);
     }
+    final less = lessMotion(context);
 
     return AnnotatedRegion<SystemUiOverlayStyle>(
       value: SystemUiOverlayStyle.dark.copyWith(
@@ -422,6 +461,18 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
             // under the new tab's name (FutureBuilder keeps the old data while it waits).
             final writing = snap.connectionState != ConnectionState.done && _day >= 0 && Engine.servesSelf(p) &&
                 person == null && !Engine.instance!.readings.containsKey(_dateAt(p, _day));
+            // Someone else's day still on its way: never leave the old reading up meanwhile (1.0.0).
+            // A quiet reload of what is already on screen stays quiet.
+            if (snap.connectionState != ConnectionState.done && person != null && Engine.servesSelf(p) &&
+                _settledKey != key && !PersonDays.has(person, fallbackCity: p.currentPlace)) {
+              return WritingTheirDay(key: ValueKey(key), onBack: () => p.update((p) => p.activePersonId = null));
+            }
+            // Something to show: the launch mark can go. While a day is being written it stays for at
+            // most 2 seconds, then "Writing your day" takes over.
+            final covered = LaunchMark.covering;
+            if (!writing && (snap.hasData || snap.hasError)) {
+              WidgetsBinding.instance.addPostFrameCallback((_) => LaunchMark.ready());
+            }
             if (writing) {
               return _WritingDay(
                 date: _dateAt(p, _day)!,
@@ -484,11 +535,13 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                   },
                   child: TweenAnimationBuilder<double>(
                     key: ValueKey(daily.date),
-                    tween: Tween(begin: 0, end: 1),
-                    duration: const Duration(milliseconds: 520),
+                    // Under the launch mark the reading is already in place: the mark's fade is the one fade.
+                    tween: Tween(begin: covered ? 1 : 0, end: 1),
+                    duration: less ? SitaraMotion.reduced : (_whole ? SitaraMotion.arrive : SitaraMotion.calm),
                     curve: Curves.easeOutCubic,
                     builder: (_, t, child) => Opacity(opacity: t, child: child),
                     child: _ReadingView(
+                  whole: _whole,
                   day: _day,
                   onDay: _setDay,
                   hasDay: (d) => _dateAt(p, d) != null,
@@ -559,6 +612,7 @@ HourState hourStateFor(Reading r, int nowMinutes) {
 
 class _ReadingView extends StatelessWidget {
   const _ReadingView({
+    required this.whole,
     required this.day,
     required this.onDay,
     required this.hasDay,
@@ -574,6 +628,7 @@ class _ReadingView extends StatelessWidget {
     required this.onState,
   });
 
+  final bool whole; // arrives as one piece, no line by line entrance
   final int day; // -1 yesterday, 0 today, 1 tomorrow
   final ValueChanged<int> onDay;
   final bool Function(int) hasDay;
@@ -617,6 +672,10 @@ class _ReadingView extends StatelessWidget {
     final textKey = state == HourState.after && nowMin < 17 * 60 ? 'after_day' : key;
     final v5 = reading.v5;
     final name = person?.name ?? p.name;
+    // By the city's clock on every tab. No sunrise (far north) still has a clock.
+    final clock = daily.sunrise != null ? todayMin : (Engine.servesSelf(p) ? Engine.instance!.cityMinutes() : null);
+    final today = DateTime.parse(daily.date).subtract(Duration(days: day));
+    final greeting = clock == null ? (name.isEmpty ? 'Your day' : name) : greetingFor(name, minutes: clock, date: today);
     final headline = day < 0
         // Someone else's yesterday is a read, not a question to you (Hitesh, 5 Dec 2026).
         ? (person == null ? 'How did yesterday feel to you?' : 'How yesterday read for $name.')
@@ -669,23 +728,32 @@ class _ReadingView extends StatelessWidget {
                   ]),
                 ),
                 const SizedBox(height: 26),
-                // The name, no time of day. Tap to see someone else's day.
+                // A quiet greeting with the name (1.0.0). Tap to see someone else's day.
                 FadeRise(
+                  still: whole,
                   child: Row(children: [
-                    GestureDetector(
-                      onTap: () => showDayForSheet(context),
-                      behavior: HitTestBehavior.opaque,
-                      child: Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          Text(person == null ? (name.isEmpty ? 'Your day' : name) : '$name\'s day',
-                              style: SitaraType.body(15, color: SitaraColors.muted)),
-                          const SizedBox(width: 4),
-                          const Icon(Icons.expand_more_rounded, size: 18, color: SitaraColors.muted),
-                        ],
+                    Expanded(
+                      child: Align(
+                        alignment: Alignment.centerLeft,
+                        child: GestureDetector(
+                          onTap: () => showDayForSheet(context),
+                          behavior: HitTestBehavior.opaque,
+                          child: Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Flexible(
+                                child: Text(person == null ? greeting : '$name\'s day',
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
+                                    style: SitaraType.body(15, color: SitaraColors.muted)),
+                              ),
+                              const SizedBox(width: 4),
+                              const Icon(Icons.expand_more_rounded, size: 18, color: SitaraColors.muted),
+                            ],
+                          ),
+                        ),
                       ),
                     ),
-                    const Spacer(),
                     // The share menu (6 Dec 2026): send a good wish, find your hour with someone, or
                     // share today's card. Your own day only.
                     if (person == null && day == 0)
@@ -714,12 +782,14 @@ class _ReadingView extends StatelessWidget {
                 ],
                 const SizedBox(height: 10),
                 FadeRise(
+                  still: whole,
                   delay: const Duration(milliseconds: 250),
                   child: Text.rich(TextSpan(children: timeSpans(headline, SitaraType.display(31)))),
                 ),
                 if (under.isNotEmpty) ...[
                   const SizedBox(height: 16),
                   FadeRise(
+                    still: whole,
                     delay: const Duration(milliseconds: 600),
                     child: Text.rich(
                         TextSpan(children: timeSpans(under, SitaraType.body(16, color: SitaraColors.inkSoft)))),
@@ -745,6 +815,7 @@ class _ReadingView extends StatelessWidget {
                   const SizedBox.shrink()
                 else if (daily.hasWindows)
                   FadeRise(
+                    still: whole,
                     key: sections['hours'],
                     delay: const Duration(milliseconds: 900),
                     child: HoursBlockV5(
@@ -1002,7 +1073,7 @@ class _DaySwitchState extends State<DaySwitch> with SingleTickerProviderStateMix
     if (!_shimmeredThisOpen && LocalStore.instance.visits <= 3) {
       _shimmeredThisOpen = true;
       Future.delayed(const Duration(milliseconds: 1400), () {
-        if (mounted && widget.day == 0 && !MediaQuery.of(context).disableAnimations) _shine.forward();
+        if (mounted && widget.day == 0 && !lessMotion(context)) _shine.forward();
       });
     }
   }
@@ -1015,7 +1086,7 @@ class _DaySwitchState extends State<DaySwitch> with SingleTickerProviderStateMix
 
   @override
   Widget build(BuildContext context) {
-    final still = MediaQuery.of(context).disableAnimations;
+    final still = lessMotion(context);
     Widget seg(String label, int d) {
       final on = d == widget.day;
       final there = widget.hasDay(d);
@@ -1512,6 +1583,32 @@ class _WritingDay extends StatelessWidget {
   }
 }
 
+
+/// Someone else's day on its way from the server (1.0.0), in place of whatever was on screen before.
+class WritingTheirDay extends StatelessWidget {
+  const WritingTheirDay({super.key, required this.onBack});
+  final VoidCallback onBack;
+
+  @override
+  Widget build(BuildContext context) => SafeArea(
+        child: Center(
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 40),
+            child: Column(mainAxisSize: MainAxisSize.min, children: [
+              const ConvergingDots(),
+              const SizedBox(height: 28),
+              Text('Writing their day', style: SitaraType.display(24)),
+              const SizedBox(height: 8),
+              Text('This takes a few seconds.',
+                  textAlign: TextAlign.center, style: SitaraType.body(15, color: SitaraColors.inkSoft)),
+              const _SlowLine(),
+              const SizedBox(height: 24),
+              QuietButton(label: 'Back to your day', onPressed: onBack),
+            ]),
+          ),
+        ),
+      );
+}
 
 /// Someone added without a birth time: their reading is rougher, and their birth time sharpens it.
 class _BirthTimeNudge extends StatelessWidget {

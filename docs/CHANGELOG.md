@@ -2,6 +2,18 @@
 
 Versions match `app/pubspec.yaml` and annotated git tags. Details for developers: `docs/HANDBOOK.md`.
 
+## v1.0.0 (build 18, 7 Dec 2026, waiting for Hitesh's test)
+
+- **How Today arrives** (handbook 8.3): a quiet greeting with your first name ("Good evening, Hitesh"),
+  by your city's clock; the dot glides from where you last saw it in half a second; both phones open on
+  the Sitara mark on paper, which fades into the reading.
+- **Midnight:** with the app open, the screen moves to the new day by itself. Someone else's day shows
+  "Writing their day" while it loads, never their old reading.
+- **Reduce Motion** works on iPhone too, and turns every entrance into a short fade.
+- **Fixes:** the daily note card stays away when the note is already on. "You and Riya" shows your real
+  Moon sign (some people saw "Leo"). Someone else's good hour line says their name, not "{name}".
+- **iPhone privacy manifest** lists our own error reports (not linked to the person).
+
 ## v0.9.7 (6 Dec 2026)
 
 - **Smoother first screens:** the fonts ship inside the app (no download, no font swap on first

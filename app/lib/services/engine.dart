@@ -127,6 +127,13 @@ class Engine {
     return _ymd(t);
   }
 
+  /// Minutes past midnight in the person's city, now.
+  int cityMinutes() {
+    final off = _cityOffset;
+    final t = off == null ? DateTime.now() : DateTime.now().toUtc().add(off);
+    return t.hour * 60 + t.minute;
+  }
+
   static String _ymd(DateTime t) =>
       '${t.year.toString().padLeft(4, '0')}-${t.month.toString().padLeft(2, '0')}-${t.day.toString().padLeft(2, '0')}';
 

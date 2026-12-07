@@ -2,6 +2,8 @@ import 'dart:math';
 
 import 'package:flutter/material.dart';
 
+import '../core/theme.dart';
+
 /// The sign's constellation, drawn by dots that drift in, settle into the pattern, link up, hold a
 /// beat, then soften (v0.6.0, Hitesh 2 Dec 2026). Placed in the open space directly above the sign
 /// word so the text stays clean. Patterns are simplified stick figures of the real constellations,
@@ -94,7 +96,7 @@ class _ConstellationState extends State<Constellation> with SingleTickerProvider
   Widget build(BuildContext context) {
     final shape = constellations[widget.sign];
     if (shape == null) return SizedBox(height: widget.height);
-    if (MediaQuery.of(context).disableAnimations) _c.value = 1;
+    if (lessMotion(context)) _c.value = 1;
     return SizedBox(
       width: widget.width,
       height: widget.height,

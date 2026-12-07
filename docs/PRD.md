@@ -66,7 +66,7 @@ One input per screen, with small reveals between them.
 
 One screen, one gesture.
 
-- **Name** at the top (no time of day). Tapping it opens **"This day is for"**: your own day, people
+- **Greeting with your first name** at the top ("Good evening, Hitesh", by the city's clock; D53 changed 7 Dec 2026). Tapping it opens **"This day is for"**: your own day, people
   you added, or "Someone else" (short form, DPDP consent line). Their reading keeps "the sky, not
   them", and once per person shows "you can have it on your own phone".
 - **Headline:** a forecast of the day with the exact best hour (voice guide). The line under it says
