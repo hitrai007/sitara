@@ -54,9 +54,14 @@ The approved items:
    `LaunchScreen.storyboard`. Apple requires launch screens to be static. When the reading is ready the
    mark fades out as the reading fades in (about 400ms), with no added delay. If a brand new day takes
    more than about 2 seconds to write, hand over to the existing "writing your day" screen rather than
-   leaving the mark alone. *Note for Android:* Android 12 and later already shows the app icon, but on
-   white; matching it means setting the splash background to paper and the icon to the mark. Not
-   approved yet; raise it with Hitesh when this item is built.
+   leaving the mark alone.
+6. **The same launch screen on Android (approved 7 Dec 2026).** So both phones open the same way:
+   paper background (#F6F2EC) with the Sitara mark centred. On Android 12 and later this means setting
+   `windowSplashScreenBackground` to paper and `windowSplashScreenAnimatedIcon` to a still mark in
+   `values*/styles.xml` (a `values-v31` folder); Android shrinks the icon into a circle, so the
+   mark must sit inside its safe area and Flutter's first frame must draw it at the same size and spot,
+   or it will jump. On older Android, `launch_background.xml` gets the paper colour and the centred mark.
+   Dark mode keeps paper too, because the app itself is light only.
 
 **Dropped (7 Dec 2026):** a short "settle" of the headline when you come back (fade from 70% with a 4pt
 rise) and jumping back to the top after a long gap. Hitesh found neither noticeable in the mockup.
