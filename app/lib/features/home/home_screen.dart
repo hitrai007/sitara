@@ -863,7 +863,7 @@ class _ReadingView extends StatelessWidget {
                 // Ask Sitara after the whole reading, so your day reads in one go (agreed 6 Dec 2026).
                 if (person == null && day >= 0) ...[
                   SizedBox(key: sections['ask'], height: 32),
-                  AskSitaraTile(questions: askExamples(v5, p.people.map((f) => f.name).toList(), nowMin)),
+                  AskSitaraTile(questions: askExamples(p.people.map((f) => f.name).toList())),
                 ],
                 if (person != null && day == 0) ...[
                   const SizedBox(height: 24),

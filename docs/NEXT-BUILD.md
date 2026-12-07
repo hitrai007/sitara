@@ -3,9 +3,42 @@
 Changes approved for the build after 1.0.0 go here, with the why. When an item ships, move it to
 `docs/CHANGELOG.md` and update `docs/HANDBOOK.md` in the same commit.
 
-**App: nothing waiting.** Everything that was queued here went into 1.0.0 (build 18) on 7 Dec 2026:
+**App: one item, built and waiting** (Ask Sitara's questions, build 19, below). Everything else that was queued here went into 1.0.0 (build 18) on 7 Dec 2026:
 how Today arrives, the midnight fixes, Reduce Motion, both launch screens, the daily note card, the
 one-note-a-day docs and the iPhone privacy file. How and why: handbook 8.3 and `docs/daily-note.md` 8.
+
+## Build 19: Ask Sitara's rotating questions show the real reasons people come (approved 7 Dec 2026)
+
+**Why.** Ask Sitara is still "Coming soon" and will become the paid flow. Its typing placeholder
+(`askExamples` in `app/lib/features/home/ask_sitara.dart`) today builds questions from the reading,
+such as "Why is my evening a slow patch?" and "Where should my desk face?". Hitesh wants it to show the
+questions people will really bring, so the tile works as a demand test. Tapping it still says
+"Coming soon": no free answer and no sneak peek.
+
+The new set, in plain words and within the content rules (Sitara says what a time suits, never what will
+happen, and never blames anyone):
+- "Why does today feel heavy?"
+- "Why did that talk go wrong?" (softer than "Why did I have that fight?", and blames no one)
+- "Is this a good week to decide?" (Sitara does not answer yes or no to "Should I...")
+- "Is tonight good to talk to Riya?" (the first person added, as today; without anyone added: "Is tonight good for a hard conversation?")
+
+**Built 7 Dec 2026** on the local branch `ask-questions-1.0.0-19` (version 1.0.0, build 19). It goes to
+the stores together with the engine upgrade, once Hitesh approves the old and new comparison.
+
+Which question pulls most: tapping the field also logs which question was showing, as a number
+(`fake_door`, door `ask_sitara`, `opt0` to `opt4`; `docs/analytics.md` 5). Never the person's words. It uses
+an event the server already accepts, so it needs no SQL, no deploy and no new privacy line.
+
+**Decided with it (Hitesh, 7 Dec 2026):** the free app gets no "ask, then tell" door at launch. Nothing is added
+to the reading screen. Explaining why a day feels heavy belongs to the paid Ask Sitara, under the
+honesty rules in the design doc (https://claude.ai/artifact/BPgxj3GAYGxosuahuBQ9KP): one real reason
+the reading already worked out, with its end time, or plainly "your sky is light". The "Who with?" path
+(with Add someone, and no invite sent while things are tense) is part of that later design.
+
+**Considered and dropped (Hitesh, 7 Dec 2026):** a preview where tapping the tile opened the Ask Sitara
+chat screen with one example conversation and "Tell me when it's ready" (mockup
+https://claude.ai/artifact/FFpcYBijnU6Gbs6h2BvDuF). Too much for now. The tile stays a plain
+"Coming soon".
 
 ## Website: iPhone invite links lead nowhere useful yet
 

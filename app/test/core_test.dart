@@ -103,9 +103,16 @@ void main() {
     // Preview data has no band: the words decide.
     expect(v([part('Patchy')]).parts.single.hard, isTrue);
     expect(v([part('Clear')]).parts.single.band, isNull);
-    // The Ask Sitara example drops the "Still".
-    expect(askExamples(v([part('Still slow and quiet', 'careful')]), const [], 600).first,
-        'Why does my morning feel slow?');
+  });
+
+  test('Ask Sitara shows the four approved questions, with the first person added', () {
+    expect(askExamples(const []).map((q) => q.text), [
+      'Why does today feel heavy?',
+      'Why did that talk go wrong?',
+      'Is this a good week to decide?',
+      'Is tonight good for a hard conversation?',
+    ]);
+    expect(askExamples(const ['Riya', 'Asha']).last, (id: 'opt3', text: 'Is tonight good to talk to Riya?'));
   });
 
   group('Time of opening', () {
