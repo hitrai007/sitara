@@ -2202,6 +2202,8 @@ declaration submitted; 12 Play testers opted in. Still to go:
 - **Queued:** a website section for the friend loop, proposed 3 Dec 2026
   (https://claude.ai/artifact/GEnBYoR2dp5Pqya8TDUvxo); a lawyer's pass on the privacy policy before
   public launch.
+- **Next app build:** approved changes waiting for the next build (feature freeze since 6 Dec 2026)
+  are listed with their reasons in `docs/NEXT-BUILD.md`.
 
 ## 16. Code reference: every file and public symbol
 
