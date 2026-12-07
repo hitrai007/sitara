@@ -10,6 +10,8 @@ import { type RulesVersion, scoreDay, TUNING, tuningFor, type PrevDay } from "..
 if (process.env.CAREFUL_BELOW) TUNING.careful_below = Number(process.env.CAREFUL_BELOW);
 if (process.env.ROUGH_AT) TUNING.rough_at_or_below = Number(process.env.ROUGH_AT);
 if (process.env.SPLIT_JUMP) TUNING.split_jump = Number(process.env.SPLIT_JUMP);
+if (process.env.STRONG_FROM) TUNING.strong_from = Number(process.env.STRONG_FROM);
+if (process.env.BEGIN_FROM) TUNING.begin_from = Number(process.env.BEGIN_FROM);
 // RULES=v1 runs the old rules (7 Dec 2026 upgrade), to compare against the default v2.
 const RULES = (process.env.RULES ?? "v2") as RulesVersion;
 

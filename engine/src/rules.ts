@@ -49,10 +49,10 @@ export const ENEMIES: Record<string, string[]> = {
 const RIKTA = ["Chaturthi", "Navami", "Chaturdashi"];
 
 /** Band cut-offs and the split-day jump. Tuned with scripts/backtest.ts; see docs/ENGINE.md section 11. */
-/** Rules v2 (7 Dec 2026): the personal factors add small fractional terms, which pushed the many
- *  days sitting exactly on -2 (an integer Moon score) into "careful" (19% slower days). Lowering both
- *  cut-offs by about half a point brings slower days back to 14.5% (v1: 14.0%), D80's "about 1 in 7". */
-export const TUNING = { rough_at_or_below: -4, careful_below: -2.5, split_jump: 4, strong_from: 2.75, begin_from: 0.75 };
+/** Rules v2 (7 Dec 2026): the personal factors add small fractional terms, so days no longer sit
+ *  exactly on the integer -2 that v1's cut-off was set against. Re-tuned with scripts/backtest.ts
+ *  (300 people x 365 days): slower days 14.5% (v1: 14.0%), D80's "about 1 in 7". */
+export const TUNING = { rough_at_or_below: -3.6, careful_below: -2.1, split_jump: 4, strong_from: 3, begin_from: 1 };
 /** Rules v1 cut-offs, unchanged, so v1 still reproduces the approved mocks and the shadow score. */
 export const TUNING_V1 = { rough_at_or_below: -3.5, careful_below: -2, split_jump: 4, strong_from: 3, begin_from: 1 };
 export const tuningFor = (rules: RulesVersion = RULES_VERSION) => (rules === "v1" ? TUNING_V1 : TUNING);
@@ -219,11 +219,18 @@ export function scoreDay(natal: any, daily: any, prev: PrevDay | null = null, op
   // never on their own turn a steady segment into a slower one: "it's the sky, not you, and it passes"
   // must hold for people in a long Saturn stretch too.
   if (pf) {
-    segs = segs.map((s) => {
-      const base = s.v + pf.fast;
-      const slow = pf.slow < 0 && base >= TU.careful_below ? Math.max(pf.slow, TU.careful_below - base) : pf.slow;
-      return { ...s, v: base + slow };
-    });
+    // One shift for the whole day, so the gaps between segments (split days) never change. A negative
+    // Jupiter/Saturn term is limited so that no segment that was steady or better, and not the day as
+    // a whole, drops below the "careful" line because of it.
+    const base = segs.map((s) => ({ ...s, v: s.v + pf.fast }));
+    const hrs = base.reduce((a, s) => a + s.hours, 0);
+    const vBase = base.reduce((a, s) => a + s.v * s.hours, 0) / hrs;
+    let slow = pf.slow;
+    if (slow < 0 && vBase >= TU.careful_below) {
+      const room = Math.max(TU.careful_below - vBase, ...base.filter((s) => s.v >= TU.careful_below).map((s) => TU.careful_below - s.v));
+      slow = Math.max(slow, Math.min(0, room + 1e-9));
+    }
+    segs = base.map((s) => ({ ...s, v: s.v + slow }));
   }
   const totalH = segs.reduce((a, s) => a + s.hours, 0);
   const vDay = segs.reduce((a, s) => a + s.v * s.hours, 0) / totalH;

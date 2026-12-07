@@ -45,6 +45,11 @@ export const TRANSIT_AREAS: Record<string, ("work" | "money" | "love" | "health"
   Sun: ["work", "health"], Mercury: ["work", "money"], Venus: ["love", "money"], Mars: ["health", "work"],
 };
 
+/** How often each planet's transit is good once vedha is applied, measured over 4,800 random
+ *  chart-days (200 charts x 24 dates, 2026 to 2035; scripts noted in docs/ENGINE.md). Slightly below
+ *  good houses / 12 because vedha cancels some good placements. Used to centre the terms at zero. */
+export const P_GOOD: Record<string, number> = { Sun: 0.27, Mercury: 0.32, Venus: 0.53, Mars: 0.17, Jupiter: 0.26, Saturn: 0.16 };
+
 /** Weights. Starting guesses, tuned with scripts/backtest.ts; see docs/ENGINE.md section 11. */
 export const PERSONAL_TUNING = {
   /** Each fast planet (Sun, Mercury, Venus, Mars) adds this times its centred result (between -2 and
@@ -117,10 +122,10 @@ export function personalFactors(natal: any, daily: any): Personal {
       if (!houses[p]) continue;
       const g = gocharaOf(p, houses);
       gochara[p] = g;
-      // Centred on how often the planet is good by chance (its good houses out of 12), so the
+      // Centred on how often the planet is good in practice (P_GOOD), so the
       // transits make people differ without making the average day slower: Saturn is good in only
       // 3 of 12 houses, and an uncentred +1/-1 would pull most people down most of the time.
-      const pGood = Object.keys(GOCHARA_GOOD[p]).length / 12;
+      const pGood = P_GOOD[p];
       const s = 2 * ((g.good ? 1 : 0) - pGood);
       if (p === "Jupiter" || p === "Saturn") slow += s * PERSONAL_TUNING.slow_each;
       else {
