@@ -29,7 +29,7 @@ screenshot, promotional text, review notes). The first three screenshots show in
 | Secondary category | none (Entertainment undercuts the premium positioning) | |
 | Version | `1.0` (matches the 1.0.0 build; App Store Connect drops the last `.0`) | |
 | App Review: sign-in required | **Untick it.** Sitara has no login; every install is an invisible anonymous account | |
-| App Review: notes | `review-notes.txt` (1.0.0: how to see the shared hour on one phone, the daily note and the good wish) | 4,000 (about 1,600). 7 Dec: the "different hours" claim replaced after the engine stress test showed people in one city often share a good hour (Hitesh OK) |
+| App Review: notes | `review-notes.txt` (1.0.0: how to see the shared hour on one phone, the daily note and the good wish) | 4,000 (1,710). 7 Dec: the "different hours" claim replaced after the engine stress test showed people in one city often share a good hour (Hitesh OK) |
 | App Review: contact | Hitesh's name, phone and an email he reads (Apple calls if review is stuck); not shown publicly | |
 | Version release | **Manually release this version**, so the store launch can line up with Play and the website | |
 | Header asset (Header tab) | `header-3840x1646.png` (optional; source `header-3840x1646.html`) | 1 |
