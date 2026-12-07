@@ -92,5 +92,5 @@ a build whose privacy file and declared answers disagree. See `docs/RELEASE-1.0.
 ## Already shipped, not in this list
 
 The daily note explainer with a sample note (approved 5 Dec 2026, mockup
-https://claude.ai/artifact/MCYqC9WsLSPjRBvjjFYAii) is already in the app: commit `0662c99`, part of
-v0.9.4 and every build since, including v0.9.7.
+https://claude.ai/artifact/MCYqC9WsLSPjRBvjjFYAii) is already in the app: commit `0662c99`, first in
+v0.9.5 and in every build since, including v0.9.7.
