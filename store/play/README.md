@@ -46,38 +46,44 @@ The descriptions use the app's own voice (`docs/voice-guide.md`, HANDBOOK sectio
 
 ## The screenshots
 
-Real screens of the v0.8.0 app, not mockups. Each sits in a paper card under a one-line caption in
-Fraunces, on a slightly darker paper background.
+Real screens of the v0.9.7 app, retaken 7 Dec 2026 for 1.0.0 from the **production engine's** own
+readings (rules plus the template writer, `engine/scripts/make_readings.ts`), not the old Python mock.
+Each sits in a paper card under a one-line caption in Fraunces, on a slightly darker paper background.
+Captions are unchanged from the approved 4 Dec set.
 
 | File | Caption | What the screen is |
 | --- | --- | --- |
-| `01-today.png` | How your day will feel, and when it turns. | Today, a strong day (James, London, 9am) |
-| `02-hard-days.png` | Hard days, said kindly. It's the sky, not you. | Today, a hard day (Meera, Delhi, 10am) |
-| `03-day-in-parts.png` | The whole day, part by part. | The day in parts, with a Night part |
-| `04-small-thing.png` | One small, free thing for today. | What moved today, and the remedy |
+| `01-today.png` | How your day will feel, and when it turns. | Today, a strong evening (James, London, 9am, 5 Dec) |
+| `02-hard-days.png` | Hard days, said kindly. It's the sky, not you. | Today, a heavy start (Meera, Delhi, 10am, 4 Dec) |
+| `03-day-in-parts.png` | The whole day, part by part. | Meera's day in parts, with a Night part |
+| `04-small-thing.png` | One small, free thing for today. | What moved today and One small thing |
 | `05-why-this.png` | The reasons, in plain words. | Why this reading, open: Moon and Sun sign chips, tagged reasons |
 | `06-you-and-a-friend.png` | Find the hour you share with someone close. | You and Riya, with the shared good hour |
 | `07-yesterday.png` | Tell Sitara how yesterday really felt. | Yesterday check-in (Easy, Mixed, Hard) |
 | `08-share-card.png` | Share your day as a simple card. | The share card |
 
-**Honest by construction.** The readings come from the app's mock data (`mocks/`, 1 to 7 Dec 2026),
-because v0.8.0 runs on mocks. Crops were chosen to keep out screens that are not live yet: Ask
-Sitara (early access, no answers) is cropped out of 03, and the paid "How you two really are
-together" card is painted out of 06. Mock lines that break the newer engine rules (for example "Say
-yes to the invitation", "kinder hour", "ask, settle or plan") were kept out of every crop.
+**Honest by construction.** Not-live features are painted out: Ask Sitara (Coming soon) and the paid
+"How you two really are together" door. The readings are what the engine writes when the AI writer is
+not used, so the wording is plainer than a written day, never fancier.
 
-**Retake them** when the screens change, or once the app reads real engine readings:
+**Retake them** when the screens change:
 
-1. Install Flutter (3.50.1 stable was used). Copy the repo somewhere else, then in the copy's `app/`:
-   `flutter create --platforms web .` and
-   `flutter build web --release --no-web-resources-cdn`. The web platform is only for capturing,
-   so it is not committed. `--no-web-resources-cdn` bundles CanvasKit, because the cloud sandbox
-   blocks www.gstatic.com.
+1. Install Flutter (3.50.1). Copy the repo somewhere else (the steps below change files that must
+   not be committed). In the copy:
+   - `cd engine && npm install && node --experimental-strip-types scripts/make_readings.ts ../mocks/readings`
+     (puts the production engine's readings where the app's preview mode reads them).
+   - In `app/lib/services/analytics.dart` and `version_gate.dart`, replace `Platform.isIOS` with
+     `false` and `Platform.operatingSystemVersion` with `"0"`: `dart:io` Platform throws on the web,
+     which shows a grey screen.
+   - In `app/`: `flutter create --platforms web .` then
+     `flutter build web --release --no-web-resources-cdn --dart-define=SITARA_SYNC=false`
+     (preview data; `--no-web-resources-cdn` bundles CanvasKit because the cloud sandbox blocks www.gstatic.com).
 2. Serve it: `cd build/web && python3 -m http.server 8765`.
-3. From `tools/store-screens/` in this repo (needs Node, Playwright with Chromium, and Python with Pillow):
-   `MOCKS=../../mocks node capture.js spec.json`, then `python3 crop.py play`, then
-   `node frame.js play ../../store/play/screenshots`. (The App Store set uses the preset `ios`;
-   see `store/appstore/README.md`.)
+3. From `tools/store-screens/` in this repo (Node, Playwright with Chromium, Python with Pillow):
+   `MOCKS=../../mocks node capture.js spec.json`, then `python3 crop.py`, then
+   `node frame.js play ../../store/play/screenshots` and `node frame.js ios ../../store/appstore/screenshots`,
+   and scale the iOS set to 1206x2622 for `store/appstore/screenshots-6.3/` (the size App Store Connect accepts).
+   `DSF=1` before `node capture.js` captures at 1x, handy for finding tap points.
 
 `capture.js` writes a saved profile into the web app's storage (a mock persona, a city, a friend
 "Riya" who joined), sets the browser clock and time zone to the city's, and taps through to each
