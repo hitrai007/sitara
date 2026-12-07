@@ -624,9 +624,9 @@ export function thirdPerson<T>(obj: T): T {
 const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 const monthYear = (d: string) => `${MONTHS[Number(d.slice(5, 7)) - 1]} ${d.slice(0, 4)}`;
 
-/** "the Sun", "the Moon", "Venus": planet names as they read in a sentence. */
 /** Marker kept in lines_used (reading_memory) on days the chapter line shows. */
 export const CHAPTER_LINE = "why:chapter";
+/** "the Sun", "the Moon", "Venus": planet names as they read in a sentence. */
 const thePlanet = (p: string) => (p === "Sun" || p === "Moon" ? `the ${p}` : p);
 
 /** The "Your chapter" line under Why this (rules v2), or null. Shown only when the chapter planet
@@ -707,6 +707,13 @@ export function buildReadings(
     // For someone else's day (home_third) there is no small thing: it is for the person themselves.
     const { small_thing: _s, small_thing_after_dark: _a, ...rest } = r.home;
     r.home_third = thirdPerson(rest);
+    // Someone else's day has no small thing, so their chapter line may only point at the good hour.
+    if (ch) {
+      const hourOnly = chapterLine(brief, null);
+      const tagged = r.home_third.why_tagged.filter((w: { tag: string }) => w.tag !== "Their chapter");
+      if (hourOnly) tagged.push(thirdPerson({ tag: "Your chapter", text: hourOnly }));
+      r.home_third.why_tagged = tagged;
+    }
     // The DayBrief rides along, hidden from JSON, for the AI writer and the server's memory.
     Object.defineProperty(r, "brief", { value: brief, enumerable: false });
     out.push(r);

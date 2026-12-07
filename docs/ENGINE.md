@@ -510,7 +510,7 @@ it in the decisions log first.
 
 ## 11. Steps 3 to 5: rules, writer and server (status and design)
 
-### Step 3, rules (built: rules v1)
+### Step 3, rules (built: rules v1; rules v2 is the default from 7 Dec 2026, below)
 
 The rules turn the chart and the day facts into a **DayBrief**: every fact and decision a reading is
 written from, with no English in it. They are code, not AI, so the same day always gives the same
@@ -747,6 +747,132 @@ of days (the old Sun line was on 23.9 percent); Night part on 16.7 percent of da
 memory of what was said on earlier days with the same Moon nakshatra, so a repeat refers to the
 pattern instead of saying the same thing; remedy rotation that avoids the last few days; and tuning
 from the backtest findings above.
+
+### Rules v2: more personal readings (built 7 Dec 2026, default)
+
+**Why.** A measurement on 7 Dec 2026 (200 random people with exact birth times, 4 cities, 30 days)
+found that rules v1 gave most people in a city the same few good hours: about 5 different good
+hours per city per day, and two random people in the same city got the identical hour about 30
+percent of the time. The cause was that the good hour depended mostly on things everyone in a city
+shares (the hour's planet, the Moon's position that day). v1 also had an honesty bug: the Why this
+line said the hour's planet was "a friendly planet for your Moon sign", but the code actually tested
+the rising sign (lagna). In the 24-person comparison it was false for 8 of 16 exact-time people.
+Hitesh asked for all the engine changes in one release, after a side-by-side comparison of 24
+people's readings, old against new (doc https://claude.ai/artifact/WaGtr4zTCi3zKzTjS1VvGF; design
+note https://claude.ai/artifact/MfmaFQc9kPgvemZ74WBq4c).
+
+`RULES_VERSION` in `rules.ts` is `"v2"`. `scoreDay(natal, daily, prev, { rules: "v1" })` and
+`buildReadings(..., { rules: "v1" })` still produce the old readings exactly; the mock fixture test
+(`test/reading.test.ts`) runs in v1 so the 35 approved mock readings stay locked.
+
+**What v2 adds** (code: `engine/src/personal.ts` for the new factors, `rules.ts` for how they are used):
+
+1. **Good hour tested against the Moon sign as well as the rising sign.** Each hour belongs to a
+   planet (the hora lord). v1 gave +1 if that planet was a classical friend of the lagna lord (the
+   ruler of the rising sign) and -1 if an enemy. v2 tests it against both the lagna lord and the
+   birth Moon sign lord, +/-0.5 each (or +/-1 against the Moon sign lord alone when the birth time
+   is unknown, because then there is no lagna). The Why this line now names the sign that is really
+   friendly ("a friendly planet for your Moon sign", "for your rising sign", or both), or says "it
+   is the clearest stretch of your day" when neither is.
+2. **Natal dignity.** If the hour's planet was exalted or in its own sign at birth, +0.5; if
+   debilitated, -0.5 (tables `EXALT`, `OWN`, `DEBIL` in `personal.ts`).
+3. **Dasha bonus.** Vimshottari dasha is the classical system of life "chapters", each ruled by a
+   planet (a long maha dasha, split into shorter antar dashas). If the hour's planet rules the current
+   maha or antar dasha, +0.5. Exact birth times only, because the dasha needs the Moon's position to
+   within minutes of arc.
+4. **A fair tie-break.** Hours scoring within 0.25 of the best (`HOUR_TIE`) are treated as equally
+   good and one is picked by a hash of the user id and date (`pickIndex`). The same person always
+   gets the same pick for a day, but two people with identical scores no longer always land on the
+   earliest hour.
+5. **Fast-planet transits from the Moon (gochara).** Gochara is the classical reading of where
+   today's planets sit, counted in houses from the birth Moon sign. For the Sun, Mercury, Venus and
+   Mars, each planet in one of its good houses adds to the day, unless another planet sits in the
+   matching "vedha" (obstruction) house, which cancels it. Tables `GOCHARA_GOOD` are transcribed
+   from Phaladeepika chapter 26, verses 3 to 8 (https://www.siva.sh/phaladeepika/26/), with the
+   classical exemptions (the Sun and Saturn do not obstruct each other, nor do the Moon and
+   Mercury). Each planet's term is **centred**: `2 x (good ? 1 : 0) - 2 x P_GOOD`, where `P_GOOD` is
+   how often that planet is in a good, unobstructed house (measured over 4,800 chart-days: Sun 0.27,
+   Mercury 0.32, Venus 0.53, Mars 0.17). Without centring, planets that are rarely in good houses
+   would pull almost everyone down almost every day. Each counts 0.25, all four together at most
+   +/-0.75 (`PERSONAL_TUNING`). The same planets also nudge their areas of life by 0.5 (Sun: work and
+   health; Mercury: work and money; Venus: love and money; Mars: health and work). Off when the birth
+   Moon sign is uncertain (unknown time and the Moon changed sign that day).
+6. **Jupiter and Saturn, capped and never named.** The slow planets get the same gochara test but
+   count at most +/-0.5 together, and a safety rule: **on their own they can never make a steady day
+   read as slower.** If the slow term is negative and the day would otherwise be steady or better, it
+   is shrunk so the day, and every part of the day that was steady or better, stays above the
+   "careful" cut-off. No copy ever names Jupiter or Saturn transits, and there is no "Sade Sati" (the
+   feared 7.5-year Saturn period) anywhere in the product, by design: it is the sky, not you, and it
+   passes. `test/personal.test.ts` checks the safety rule with a deliberately huge Saturn weight.
+7. **"Your chapter" line under Why this.** Exact birth times only. Shown only when the dasha planet
+   really caused something on screen: it rules today's good hour, or it chose the small thing. Text
+   example: "Your chart is in a Saturn chapter until March 2027. Saturn also rules your good hour
+   today, one reason that hour stands out." At most once every 3 days (tracked with the marker
+   `why:chapter` in `lines_used`). On someone else's day (`home_third`) it only ever refers to the
+   good hour, because their day has no small thing. In the 24-person sample it appears on about 24
+   percent of exact-time days.
+8. **Small thing from the chapter planet.** The "one small thing" normally picks its planet from the
+   weekday lord, the Moon's nakshatra lord and the good hour's lord. In v2 the current antar dasha
+   planet goes first, but only on days it is already one of those three (active today). That keeps it
+   honest and stops one planet taking over: it now leads on about 32 percent of exact-time days (an
+   earlier draft that also used the maha dasha led on 59 percent).
+9. **Shadow score.** Every v2 reading also stores what v1 would have said about the day, as
+   `reading.shadow = { rules: "v1", tone, hard, v_day }`. It is never shown. Purpose: instead of an
+   A/B test (which would give half the users worse readings), we keep both answers for everyone and
+   later compare them with how people say their day went. That comparison needs a Yesterday check-in
+   analytics event, which needs an app change and a privacy line, so it is not in 1.0.0 unless Hitesh
+   decides otherwise.
+
+**Tuning after v2 (D80 kept).** The new fractional terms moved days that sat exactly on the old
+integer cut-offs, so slower days rose to 19 percent at first. After centring the terms and re-tuning,
+`TUNING` (v2) is careful below -2.1 and rough at -3.6 or less (v1 keeps -2 and -3.5 in `TUNING_V1`).
+Backtest, 300 people x 365 days: 14.5 percent slower days (v1: 14.0 percent), still about 1 in 7.
+
+**Measured effect** (`scripts/compare_engines.ts`, `scripts/same_hour.ts`, 7 Dec 2026):
+
+| Measure | v1 | v2 |
+| --- | --- | --- |
+| Same-city pairs with the identical good hour | 26.2% | 20.9% |
+| Different good hours per city per day | 5.2 | 6.4 |
+| Good hour morning / afternoon / evening | 36 / 43 / 22% | 28 / 43 / 29% |
+| Same main theme as yesterday | 33.3% | 27.7% |
+| Why this line false about the Moon sign (16 exact-time people) | 8 | 0 |
+| Readings with a substantive change (24 people, 9 Dec 2026) | | 16 (12 of 16 exact, 4 of 8 unknown) |
+
+The identical-hour rate cannot go much lower by scoring alone: a city has only about 6 candidate
+hours in a waking day, so two people pick the same one often. The fix for the App Review note's
+old claim that two people always see different hours is its wording, not more scoring.
+
+**Validation sources.** Gochara and vedha: Phaladeepika 26.3 to 26.8 (siva.sh transcription,
+checked table by table in `test/personal.test.ts`). Dignity: standard exaltation, debilitation and
+own signs (BPHS ch. 3). Friendships: naisargika maitri (BPHS ch. 3), already used by v1.
+
+**Writer check added with v2.** The comparison found Sonnet writing "A even-paced day". The
+validator (`writer/validate.ts`) now rejects "a" before a word starting with a vowel (with a short
+list of words where "a" is right, such as "a one-off" or "a useful"), so the writer retries.
+
+### Reusable layers, built but not wired (7 Dec 2026)
+
+Two classical calculations are computed and tested so later features can use them. Nothing calls
+them from a reading yet.
+
+- **Guna milan (Ashtakoota), `engine/src/guna.ts`.** The traditional eight-part match of two
+  people's birth Moons: Varna 1, Vashya 2, Tara 3, Yoni 4, Graha Maitri 5, Gana 6, Bhakoot 7, Nadi
+  8, total 36. The texts score a "boy" and a "girl" and some parts are not symmetric;
+  Sitara never asks gender or relationship, so product code should use `gunaMilanBothWays`, the
+  average of both orders. With an unknown birth time the Moon's nakshatra may be unknown, so Tara,
+  Yoni, Gana and Nadi are left out (`partial: true`, lower `max`) instead of guessed. Vashya point
+  tables differ between sources; ours is the common one, noted in the file. Intended for the paid
+  "How you two really are together" reading (phase 2). Product rules if it is ever shown: no
+  "doshas", no pass or fail verdict, no score out of 36 on screen without Hitesh's decision, no
+  relationship labels. Tests (`test/reusable.test.ts`): Yoni table symmetric with the seven classical
+  enemy pairs at 0, 9 nakshatras per Gana and per Nadi, same nakshatra scores the classical 28 of 36.
+- **Ashtakavarga, `engine/src/ashtakavarga.ts`.** For each planet, which signs are supported
+  (bindus) by the eight reference points of the birth chart. Tables from BPHS ch. 66. The totals are
+  fixed for every chart (Sun 48, Moon 49, Mars 39, Mercury 54, Jupiter 56, Venus 52, Saturn 39,
+  Sarvashtakavarga 337), and the tests check them, so a typo in any table fails. Needs the lagna:
+  exact birth times only (`ashtakavargaOf` returns null otherwise). Possible later use: a finer
+  transit score than the gochara rules above.
 
 ### Step 4, AI writer (built; model: Claude Sonnet 5.5, D82)
 
@@ -1069,6 +1195,11 @@ import("./src/natal.ts").then(async ({ buildNatal }) => {
   rules or copy, `test/reading.test.ts` will fail on purpose. Run `node scripts/make_readings.ts`,
   review the changed readings (git diff on `test/fixtures/readings/`), and commit them with the code.
   Copy changes need Hitesh's OK first (CLAUDE.md).
+- Rules v2 tools (7 Dec 2026): `RULES=v1 node scripts/backtest.ts` (or `v2`, the default) prints how
+  often days read as slower; override cut-offs with `CAREFUL_BELOW`, `ROUGH_AT`, `SPLIT_JUMP`,
+  `STRONG_FROM`, `BEGIN_FROM`. `node scripts/same_hour.ts` measures how often same-city people share
+  the good hour. `node scripts/compare_engines.ts` reads 24 people with v1 and v2 for 3 to 9 Dec 2026
+  and writes `/tmp/compare.json` (the source of the comparison doc).
 - Update this document in the same commit as any change to behaviour, data shapes or conventions.
 - No em dashes in code strings or docs (house rule).
 
@@ -1097,6 +1228,10 @@ import("./src/natal.ts").then(async ({ buildNatal }) => {
   produce; real use will tune them.
 - The app is not wired to the engine yet; it reads mocks.
 - Births at sea or with no IANA zone are not supported.
+- Same-city people still share the identical good hour about 21 percent of the time (rules v2); a
+  city has only about 6 candidate hours, so store and review copy must not promise unique hours.
+- The rules v2 shadow score is stored but not yet compared with anything: it needs a Yesterday
+  check-in analytics event (app change plus privacy line).
 
 ---
 
@@ -1127,6 +1262,8 @@ Hitesh wants the engine usable by other apps later (4 Dec 2026). It is built for
   `buildNatal(birth)`, `buildDaily(natal, date, city)`, `currentDasha(dasha, date)`,
   `localToUtc(...)`, and the lower level `siderealLon`, `siderealLagna`, `isRetro`, `describe`.
   Inputs and outputs are plain JSON (chart contract v1), so any language can consume them over HTTP.
+- **Classical layers ready to reuse:** `gunaMilan` / `gunaMilanBothWays` (`guna.ts`) and
+  `ashtakavargaOf` (`ashtakavarga.ts`) need only chart data and carry no Sitara copy.
 - **Sitara-specific judgement stays in its own layer.** The rules (step 3) and writer (step 4) carry
   Sitara's voice and product choices. They live in separate files (`rules.ts`, `content.ts`, `reading.ts`, and later `writer/`) that
   depend on the calculation files, never the other way round, so another app can take steps 1 and 2

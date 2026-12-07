@@ -180,3 +180,17 @@ test("Why this names the sign the hour's planet really suits (v2)", () => {
     if (/rising sign/.test(w.text)) assert.ok(b.friendly_to.includes("rising"), w.text);
   }
 });
+
+test("someone else's chapter line never mentions a small thing (their day has none)", () => {
+  let seen = 0;
+  for (let i = 0; i < 40; i++) {
+    const natal = randomPerson(500 + i);
+    const ds = ["2026-12-08", "2026-12-09", "2026-12-10"].map((d) => buildDaily(natal, d, MUMBAI));
+    for (const r of buildReadings(natal, ds, "A")) {
+      for (const w of r.home_third.why_tagged) {
+        if (/chapter/i.test(w.tag)) { seen++; assert.ok(!/small thing/.test(w.text), w.text); }
+      }
+    }
+  }
+  assert.ok(seen > 0);
+});
