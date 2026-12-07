@@ -111,7 +111,7 @@
    "before": "A heavy start, and that's the day, not you. It should feel lighter from 1:03pm.",
    "during": "The day is at its easiest now, until 1:55pm.",
    "after": "A quiet evening, steady until 11:02pm.",
-   "after_day": "An even afternoon ahead."
+   "after_day": "An even afternoon ahead, with a slow patch until 12:11pm."
   },
   "unders": {
    "before": "Today is still a people day. This time, small gestures say more than big plans.",
@@ -326,7 +326,7 @@
    "before": "A heavy start, and that's the day, not {name}. It should feel lighter from 1:03pm.",
    "during": "The day is at its easiest now, until 1:55pm.",
    "after": "A quiet evening, steady until 11:02pm.",
-   "after_day": "An even afternoon ahead."
+   "after_day": "An even afternoon ahead, with a slow patch until 12:11pm."
   },
   "unders": {
    "before": "Today is still a people day. This time, small gestures say more than big plans.",

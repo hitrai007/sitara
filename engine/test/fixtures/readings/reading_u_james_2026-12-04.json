@@ -15,7 +15,7 @@
   "and that's the day, not you",
   "Money matters can keep for now.",
   "The clearest part of your day is now, until {t}.",
-  "An ordinary evening.",
+  "An evening with an easy feel.",
   "A lower-energy day, better for steady than fast.",
   "Not a day for new starts at work. Wrapping up suits it.",
   "Anything you don't need can wait a day.",
@@ -104,13 +104,13 @@
   "headlines": {
    "before": "A heavy morning, and that's the day, not you. It should feel lighter from 6:31pm.",
    "during": "The clearest part of your day is now, until 7:51pm.",
-   "after": "An ordinary evening.",
+   "after": "An evening with an easy feel.",
    "after_day": "A slower afternoon, better kept light."
   },
   "unders": {
    "before": "Today is still a work day, but quieter than yesterday. This time, it suits work you can do on your own.",
    "during": "Today is still a work day, but quieter than yesterday. This time, it suits work you can do on your own.",
-   "after": "The day is still a work day.",
+   "after": "The day is still a work day, and tonight is the best of it.",
    "after_day": "Today is still a work day, but quieter than yesterday. This time, it suits work you can do on your own."
   },
   "tomorrow": {
@@ -301,13 +301,13 @@
   "headlines": {
    "before": "A heavy morning, and that's the day, not {name}. It should feel lighter from 6:31pm.",
    "during": "The clearest part of {name}'s day is now, until 7:51pm.",
-   "after": "An ordinary evening.",
+   "after": "An evening with an easy feel.",
    "after_day": "A slower afternoon, better kept light."
   },
   "unders": {
    "before": "Today is still a work day, but quieter than yesterday. This time, it suits work they can do on their own.",
    "during": "Today is still a work day, but quieter than yesterday. This time, it suits work they can do on their own.",
-   "after": "The day is still a work day.",
+   "after": "The day is still a work day, and tonight is the best of it.",
    "after_day": "Today is still a work day, but quieter than yesterday. This time, it suits work they can do on their own."
   },
   "tomorrow": {

@@ -96,7 +96,7 @@
    "before": "A heavy start, and it passes. It should feel lighter from 3:10pm.",
    "during": "The clearest part of your day is now, until 3:50pm.",
    "after": "An even evening.",
-   "after_day": "An even afternoon ahead."
+   "after_day": "An easy afternoon ahead."
   },
   "unders": {
    "before": "Today is still a people day. This time, listening counts more than talking.",
@@ -260,7 +260,7 @@
    "before": "A heavy start, and it passes. It should feel lighter from 3:10pm.",
    "during": "The clearest part of {name}'s day is now, until 3:50pm.",
    "after": "An even evening.",
-   "after_day": "An even afternoon ahead."
+   "after_day": "An easy afternoon ahead."
   },
   "unders": {
    "before": "Today is still a people day. This time, listening counts more than talking.",

@@ -111,7 +111,7 @@
    "before": "A good day, with your best hour at 5:23pm.",
    "during": "You're in the best part of today, until 6:31pm.",
    "after": "The evening keeps its pace.",
-   "after_day": "An even afternoon ahead."
+   "after_day": "An easy afternoon ahead."
   },
   "unders": {
    "before": "Today is still a work day, and easier than yesterday. This time, tidying up loose ends pays off.",
@@ -304,7 +304,7 @@
    "before": "A good day, with {name}'s best hour at 5:23pm.",
    "during": "{name} is in the best part of today, until 6:31pm.",
    "after": "The evening keeps its pace.",
-   "after_day": "An even afternoon ahead."
+   "after_day": "An easy afternoon ahead."
   },
   "unders": {
    "before": "Today is still a work day, and easier than yesterday. This time, tidying up loose ends pays off.",

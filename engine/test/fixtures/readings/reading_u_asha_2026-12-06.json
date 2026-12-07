@@ -17,7 +17,6 @@
   "A smooth afternoon, fine for routine work.",
   "An evening that asks little of you.",
   "Right now is the clearest it gets today, until {t}.",
-  "An ordinary evening.",
   "small:moon-3"
  ],
  "home": {
@@ -84,8 +83,8 @@
   "headlines": {
    "before": "A steady day, with its best hour at 5:51pm.",
    "during": "Right now is the clearest it gets today, until 6:54pm.",
-   "after": "An ordinary evening.",
-   "after_day": "An even afternoon ahead."
+   "after": "An even evening, with a slow patch until 5:51pm.",
+   "after_day": "An even afternoon ahead, with a slow patch from 4:26pm to 5:51pm."
   },
   "unders": {
    "before": "Today is still a people day. This time, listening counts more than talking.",
@@ -221,8 +220,8 @@
   "headlines": {
    "before": "A steady day, with its best hour at 5:51pm.",
    "during": "Right now is the clearest it gets today, until 6:54pm.",
-   "after": "An ordinary evening.",
-   "after_day": "An even afternoon ahead."
+   "after": "An even evening, with a slow patch until 5:51pm.",
+   "after_day": "An even afternoon ahead, with a slow patch from 4:26pm to 5:51pm."
   },
   "unders": {
    "before": "Today is still a people day. This time, listening counts more than talking.",

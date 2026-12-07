@@ -605,6 +605,12 @@ guesses and are expected to change with real use.
     on none in the same 300-person, 120-day sample (`scripts/parts_stats.ts`). If all three still
     match, `home.parts_summary` says it once ("Even all day"). The stuck-stretch card reads "Better
     to hold fresh starts and big decisions until after." (was "No fresh starts. No big decisions.").
+    The headlines shown after the good hour (`headlines.after` for the evening, `after_day` for the
+    afternoon) take their mood from that part's shown band, not from `evening_band`/`afternoon_band`
+    (one sample at the part's middle), and name the stuck stretch when the part holds it: "An even
+    evening, with a slow patch until 5:56pm." (6 Dec 2026: "An even evening." sat above "A slow
+    patch"). The reading fixtures in `test/fixtures/readings` were regenerated from the engine for
+    this change, so they no longer match `tools/make_readings.py` on these two fields.
 12. **One small thing.** Planets tried in order: the Moon on a weaker day (average below +1), otherwise the first natural ruler of the headline
     area; then the ruler of today's Moon nakshatra; then the weekday's planet. `smallthing.ts`
     (`pickSmallThing`) takes the first item, in a rotation hashed from person, date and planet, that
