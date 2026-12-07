@@ -2119,8 +2119,8 @@ the 6.1 or 6.3 inch iPhone size and rejected 1320x2868 there (that larger set is
 - **Countries:** every country except China mainland (extra licensing, and the AI writer is not
   offered there), **EU included from day 1** (Hitesh, 5 Dec 2026, reversing an earlier "EU off at
   launch"). Including the EU needs **DSA trader status** (the EU Digital Services Act: address, phone
-  and email shown on EU product pages): Apple's declaration was submitted 5 Dec 2026 and is in review
-  (can take weeks; the app is not sold in the EU until it is Active); Google Play's is next. And it
+  and email shown on EU product pages): Apple's declaration was submitted 5 Dec 2026 and verified on
+  7 Dec 2026 (the contact details are now live on the EU App Store); Google Play's is done too. And it
   needs the GDPR policy (14.2) live before 1.0.0. Mac and Vision Pro availability is off.
 - **Release:** "Manually release this version", so the store launch can line up with Play and the
   website. The App Store Connect version must be **1.0** to match a **1.0.0** build.
@@ -2362,7 +2362,6 @@ As of 6 Dec 2026 (v0.9.7). Update this section whenever an item closes.
 | When the TestFlight external beta review passes: External Testers group > Public Link on, copy it; it goes into `IOS_BETA_URL` in sitara-web `functions/_lib/stores.js`. Later the App Store numeric id goes into `IOS_APP_STORE_ID` | Until then an iPhone invite shows "coming to iPhone" and records no tap | 13.3 |
 | Keep 12+ Play testers opted in until 19 Dec, then apply for production (Google reviews in about 7 days) | Production release is locked until then | 14.1, `docs/RELEASE-1.0.md` E2, E3 |
 | Soak (6 to 18 Dec): invite 5 to 10 testers beyond Hitesh and Richa, make the "Sitara testers" WhatsApp group, ask the 16 Play testers to open the app | Real use finds bugs before strangers do; Google's production form asks about tester engagement | `docs/RELEASE-1.0.md` section 2 |
-| Watch Apple's trader status until Active (Play's trader declaration is done) | The EU is in from day 1 | 14.3 |
 | Upload each Play build (AAB) to the closed test | Android testers get the build | 14.1 |
 | Appoint the EU and UK representative at about 100 users or the first sale | GDPR Article 27 | 14.2 |
 | At launch: raise the Anthropic monthly spend limit to about $120 and add an email alert at about 80% | Hitting the cap switches readings to the template writer (not broken, but plainer) | 11.7 |
