@@ -101,6 +101,11 @@ honesty rules in the design doc (https://claude.ai/artifact/BPgxj3GAYGxosuahuBQ9
 the reading already worked out, with its end time, or plainly "your sky is light". The "Who with?" path
 (with Add someone, and no invite sent while things are tense) is part of that later design.
 
+**Considered and dropped (Hitesh, 7 Dec 2026):** a preview where tapping the tile opened the Ask Sitara
+chat screen with one example conversation and "Tell me when it's ready" (mockup
+https://claude.ai/artifact/FFpcYBijnU6Gbs6h2BvDuF). Too much for now. The tile stays a plain
+"Coming soon".
+
 ## 3. One note a day, written down (docs only)
 
 Hitesh kept the rule that each phone gets at most one daily note per day (7 Dec 2026). `docs/daily-note.md`
