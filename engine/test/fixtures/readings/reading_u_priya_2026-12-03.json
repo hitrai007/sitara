@@ -98,7 +98,7 @@
    "before": "A bright day, at its best in the afternoon.",
    "during": "Your good window is now, until 6pm.",
    "after": "The evening keeps its pace.",
-   "after_day": "A strong afternoon, with momentum on your side."
+   "after_day": "A strong afternoon ahead, with a slow patch from 1:10pm to 2:22pm."
   },
   "unders": {
    "before": "Today is still a day for money and practical things. This time, it suits planning ahead rather than acting.",
@@ -281,7 +281,7 @@
    "before": "A bright day, at its best in the afternoon.",
    "during": "{name}'s good window is now, until 6pm.",
    "after": "The evening keeps its pace.",
-   "after_day": "A strong afternoon, with momentum on their side."
+   "after_day": "A strong afternoon ahead, with a slow patch from 1:10pm to 2:22pm."
   },
   "unders": {
    "before": "Today is still a day for money and practical things. This time, it suits planning ahead rather than acting.",

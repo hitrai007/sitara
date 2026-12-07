@@ -84,7 +84,7 @@
    "before": "A steady day, with its best hour at 8:41am.",
    "during": "This is the easiest stretch of your day, until 9:33am.",
    "after": "An even evening.",
-   "after_day": "An even afternoon ahead."
+   "after_day": "An even afternoon ahead, with a slow patch from 2:46pm to 4:04pm."
   },
   "unders": {
    "before": "Today leans towards the people around you. Conversations go further than tasks.",
@@ -221,7 +221,7 @@
    "before": "A steady day, with its best hour at 8:41am.",
    "during": "This is the easiest stretch of {name}'s day, until 9:33am.",
    "after": "An even evening.",
-   "after_day": "An even afternoon ahead."
+   "after_day": "An even afternoon ahead, with a slow patch from 2:46pm to 4:04pm."
   },
   "unders": {
    "before": "Today leans towards the people around them. Conversations go further than tasks.",

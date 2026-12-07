@@ -94,7 +94,7 @@
    "before": "A good day, at its best from 2:46pm.",
    "during": "You're in the best part of today, until 3:38pm.",
    "after": "A calm end to the day.",
-   "after_day": "A strong afternoon, with momentum on your side."
+   "after_day": "An easy afternoon ahead, with a slow patch from 12:10pm to 1:28pm."
   },
   "unders": {
    "before": "Today is still a people day. This time, listening counts more than talking.",
@@ -257,7 +257,7 @@
    "before": "A good day, at its best from 2:46pm.",
    "during": "{name} is in the best part of today, until 3:38pm.",
    "after": "A calm end to the day.",
-   "after_day": "A strong afternoon, with momentum on their side."
+   "after_day": "An easy afternoon ahead, with a slow patch from 12:10pm to 1:28pm."
   },
   "unders": {
    "before": "Today is still a people day. This time, listening counts more than talking.",

@@ -16,7 +16,7 @@
   "A steady afternoon, nothing out of the ordinary.",
   "A quiet evening, with nothing pressing.",
   "This is the easiest stretch of your day, until {t}.",
-  "A calm end to the day.",
+  "An ordinary evening.",
   "More energy than usual, which suits something active.",
   "small:moon-2"
  ],
@@ -84,8 +84,8 @@
   "headlines": {
    "before": "A steady day, with its best hour at 7:52am.",
    "during": "This is the easiest stretch of your day, until 8:31am.",
-   "after": "A calm end to the day.",
-   "after_day": "An even afternoon ahead."
+   "after": "An ordinary evening.",
+   "after_day": "An even afternoon ahead, with a slow patch from 2:50pm to 3:50pm."
   },
   "unders": {
    "before": "Today is still a people day, but quieter than yesterday. This time, a message to someone you haven't spoken to in a while fits it.",
@@ -250,8 +250,8 @@
   "headlines": {
    "before": "A steady day, with its best hour at 7:52am.",
    "during": "This is the easiest stretch of {name}'s day, until 8:31am.",
-   "after": "A calm end to the day.",
-   "after_day": "An even afternoon ahead."
+   "after": "An ordinary evening.",
+   "after_day": "An even afternoon ahead, with a slow patch from 2:50pm to 3:50pm."
   },
   "unders": {
    "before": "Today is still a people day, but quieter than yesterday. This time, a message to someone they haven't spoken to in a while fits it.",

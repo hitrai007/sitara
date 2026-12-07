@@ -16,7 +16,7 @@
   "A regular morning, good for getting small things out of the way.",
   "Fine for routine work and small jobs.",
   "The clearest part of your day is now, until {t}.",
-  "A plain, steady evening.",
+  "An easy end to the day.",
   "Energy is up today. A good day to get moving.",
   "small:moon-6"
  ],
@@ -84,13 +84,13 @@
   "headlines": {
    "before": "A steady day, with its best hour at 5:22pm.",
    "during": "The clearest part of your day is now, until 6:31pm.",
-   "after": "A plain, steady evening.",
+   "after": "An easy end to the day.",
    "after_day": "An even afternoon ahead."
   },
   "unders": {
    "before": "Today leans towards work and getting things done. Steady effort counts more than talk.",
    "during": "Today leans towards work and getting things done. Steady effort counts more than talk.",
-   "after": "The day still leans towards work and getting things done.",
+   "after": "The day still leans towards work and getting things done, and tonight is the best of it.",
    "after_day": "Today leans towards work and getting things done. Steady effort counts more than talk."
   },
   "tomorrow": {
@@ -237,13 +237,13 @@
   "headlines": {
    "before": "A steady day, with its best hour at 5:22pm.",
    "during": "The clearest part of {name}'s day is now, until 6:31pm.",
-   "after": "A plain, steady evening.",
+   "after": "An easy end to the day.",
    "after_day": "An even afternoon ahead."
   },
   "unders": {
    "before": "Today leans towards work and getting things done. Steady effort counts more than talk.",
    "during": "Today leans towards work and getting things done. Steady effort counts more than talk.",
-   "after": "The day still leans towards work and getting things done.",
+   "after": "The day still leans towards work and getting things done, and tonight is the best of it.",
    "after_day": "Today leans towards work and getting things done. Steady effort counts more than talk."
   },
   "tomorrow": {

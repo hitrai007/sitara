@@ -16,7 +16,6 @@
   "A steady afternoon, nothing out of the ordinary.",
   "A quiet evening, with nothing pressing.",
   "This is the easiest stretch of your day, until {t}.",
-  "An ordinary evening.",
   "small:moon-4"
  ],
  "home": {
@@ -83,8 +82,8 @@
   "headlines": {
    "before": "An even day. Its clearest hour is 10:28am.",
    "during": "This is the easiest stretch of your day, until 11:20am.",
-   "after": "An ordinary evening.",
-   "after_day": "An even afternoon ahead."
+   "after": "An even evening, with a slow patch until 5:22pm.",
+   "after_day": "An even afternoon ahead, with a slow patch from 4:05pm to 5:22pm."
   },
   "unders": {
    "before": "Today is still a work day. This time, the details are where the progress is.",
@@ -220,8 +219,8 @@
   "headlines": {
    "before": "An even day. Its clearest hour is 10:28am.",
    "during": "This is the easiest stretch of {name}'s day, until 11:20am.",
-   "after": "An ordinary evening.",
-   "after_day": "An even afternoon ahead."
+   "after": "An even evening, with a slow patch until 5:22pm.",
+   "after_day": "An even afternoon ahead, with a slow patch from 4:05pm to 5:22pm."
   },
   "unders": {
    "before": "Today is still a work day. This time, the details are where the progress is.",

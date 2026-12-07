@@ -968,9 +968,20 @@ by the city's clock (`cityMinutesNow`, `hourStateFor`). Top to bottom:
    above "Even", and an otherwise even part with it reads "A slow patch"; when all three still match,
    one "Even all day" line replaces the three repeated labels and the part lines carry the
    difference. The stuck-stretch card says "Better to hold fresh starts and big decisions until
-   after." (D87). In the app (v0.9.1), when the engine sends `parts_summary` (the three parts share
+   after." (D87).
+   In the app (v0.9.1), when the engine sends `parts_summary` (the three parts share
    one label, such as "Even all day"), it shows once under the section label and the per-part labels
    are hidden. The "Leave empty" text now comes from the server; the preview mocks use the same line. See 10.4.
+   **Evening and afternoon headlines follow the rows (fixed 6 Dec 2026, Hitesh on the emulator at
+   10:19pm):** the headline shown after the good hour ("An even evening.") was picked from the sky's
+   reading at one moment (7:30pm for the evening, 2:30pm for the afternoon), while the Evening row
+   follows the whole part with the stuck-stretch cap, so "An even evening." sat above "A slow patch",
+   and a "warm, easy evening" above it was possible. Now both headlines take their mood from the part
+   as shown, and a part holding the stuck stretch says so in the headline: "An even evening, with a
+   slow patch until 5:56pm." (or "from 4:26pm to 5:51pm" when it starts inside the part), worded to
+   read right before and after it. "Tonight is the best of it" under the headline follows the same rule.
+   The AI writer must keep those times (its validator rejects a version that drops one).
+   `engine/test/reading.test.ts` checks agreement on 3 charts x 2 cities x 45 days.
    **v0.9.6 fixes (Hitesh's v0.9.5 review):** part lines never presume something the person may not
    have: "The awkward task feels lighter early on." became "If there's a task you've been putting
    off, the morning suits it." (and "If something hard is waiting, the morning is a good time for
@@ -2431,6 +2442,7 @@ slow motion theme, honest notification copy, Supabase anonymous accounts. Every 
 | 1 Dec 2026 | v0.2.0 | Forecast-first voice ("It's the sky, not you, and it passes"), voice guide, what-the-hour-suits, when-it-gets-better look-ahead |
 | 1 Dec 2026 | | App named "Sitara" on the home screen; INTERNET permission for fonts; release APK side-loaded on Hitesh's phone; this handbook |
 | 6 Dec 2026 | v0.9.7 | Final fixes from the v0.9.6 tests (version code 17, branch `claude/final-fixes-*`): fonts bundled in the app (no Google call, no first-open font swap), date and time wheels no longer rebuild per tick, name step closes the keyboard before moving on (together: the stutter on the first screens); birth-time ask greets by first name; reveal shrinks to fit instead of overflowing, with a 25-case screen-size test; invite link preview image always served from `sitara.today/i/CODE/card.png` (sitara-web PR 6). "Find our hour" card never shows a lone "You ?" (fetches tomorrow's hour late in the day, whole no-hour card). Install source (Hitesh: "which ad or channel brought each install"): one `install` event per install from the Play referrer or an iPhone /get tap, daily note sent and failed counts, country split, SQL 0011 and website 0004. The Settings sound toggle was already removed in v0.9.4 |
+| 6 Dec 2026 | (server) | Evening and afternoon headlines after the good hour follow the shown rows and name a stuck stretch ("An even evening, with a slow patch until 5:56pm."); engine only, branch `claude/headline-agree-*` |
 | 6 Dec 2026 | v0.9.6 | Fixes from the v0.9.5 tests (branch `claude/error-states-*`): blank birthplace for an added person no longer hangs (falls back to their current city, then yours), 20 s limit with Try again on someone's day, iPhone share sheet (iOS 26 origin), close × on tall sheets, invite link preview image. Theme carry-over and no repeated headline across Yesterday, Today, Tomorrow; "if" part lines; stuck stretch in both parts; "Suits tomorrow's Moon"; one Coming soon pill on fake doors; About Sitara row; daily note ask previews tomorrow's note; share card in first person with the date and an invite link. Error plan (11.7): offline and slow lines, 10 s template fallback, unlinked error reports, Update screen, new alerts, SQL 0010 |
 | 6 Dec 2026 | v0.9.6 | Error plan (offline, slow, save-failed lines, retry, Update card, ops_events), theme carry-over, share card in first person, About Sitara row, blank birthplace, iPhone share sheet and sheet close fixes (version code 16; TestFlight 0.9.6 (16)) |
 | 6 Dec 2026 | v0.9.5 | Good wish build (version code 15; also the Yesterday "leans inward" fix and the daily note explainer) (branch `claude/project-thread-c7xj4i`, merged with the daily note explainer and One small thing): Jupiter's hour good wish card about once a week, share menu, writing sheet, "Remind me"; one people space after the reading with "Shown on your Today screen" switches; Ask Sitara after Why; hours and "What moved today" switch at 5pm; One small thing card; two invite messages with pre-filled date and place and a link preview card; joining friends' birth time kept private; first-party analytics (`events` function, SQL 0009, report views) |

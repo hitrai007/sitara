@@ -68,3 +68,45 @@ test("no contradictions inside a reading (Grok round 2 review)", () => {
     assert.ok(!/clearing the air/.test(JSON.stringify(r)), `${f}: clearing the air`);
   }
 });
+
+test("evening and afternoon headlines agree with the rows shown (v0.9.7)", async () => {
+  // Hitesh, 6 Dec 2026: "An even evening." above an Evening row reading "A slow patch". The headlines
+  // must take their mood from the shown part, and name the stuck stretch when that part holds it.
+  const { buildNatal } = await import("../src/natal.ts");
+  const { buildDaily } = await import("../src/daily.ts");
+  const people = [
+    { date: "1990-06-11", time: "14:20", place: { name: "Mumbai", lat: 19.076, lon: 72.8777, tz: "Asia/Kolkata" } },
+    { date: "1985-02-03", time: "06:05", place: { name: "Delhi", lat: 28.6139, lon: 77.209, tz: "Asia/Kolkata" } },
+    { date: "1994-10-27", time: "21:40", place: { name: "London", lat: 51.5074, lon: -0.1278, tz: "Europe/London" } },
+  ];
+  const cities = [
+    { name: "Pune", lat: 18.5204, lon: 73.8567, tz: "Asia/Kolkata" },
+    { name: "New York", lat: 40.7128, lon: -74.006, tz: "America/New_York" },
+  ];
+  const easy = /bright|easy|warm|relaxed|comfortable|lively|energy left|keeps its pace|good evening|strong|momentum/i;
+  let checked = 0, patches = 0;
+  for (const [i, p] of people.entries()) {
+    const natal = buildNatal({ user_id: `a${i}`, time_precision: "exact", ...p });
+    for (const city of cities) {
+      const dailies = Array.from({ length: 45 }, (_, k) =>
+        buildDaily(natal, new Date(Date.parse("2026-12-01T12:00:00Z") + k * 86400e3).toISOString().slice(0, 10), city));
+      for (const r of buildReadings(natal, dailies, "Sam")) {
+        const h = r.home.headlines;
+        for (const [id, text] of [["evening", h.after], ["afternoon", h.after_day]] as const) {
+          const part = r.home.parts.find((x: { id: string }) => x.id === id)!;
+          const slowRow = /slow patch|patchy/i.test(part.feel);
+          const where = `${r.date} ${city.name} ${id}: "${text}" vs row "${part.feel}"`;
+          if (/slow patch/i.test(part.feel)) assert.match(text, /slow patch|slow|low/i, where);
+          if (easy.test(text) && !/slow patch/.test(text)) assert.ok(["good", "strong"].includes(part.band), where);
+          if (/slow patch/.test(text)) { assert.ok(slowRow, where); patches++; }
+          checked++;
+        }
+        if (/best of it/.test(r.home.unders.after)) {
+          const eve = r.home.parts.find((x: { id: string }) => x.id === "evening")!;
+          assert.ok(["good", "strong"].includes(eve.band) && !/slow patch/i.test(eve.feel), `${r.date} under`);
+        }
+      }
+    }
+  }
+  assert.ok(checked >= 500 && patches > 0, `checked ${checked}, patches ${patches}`);
+});

@@ -18,7 +18,7 @@
   "An ordinary start, good for small jobs.",
   "A plain evening, good for winding down.",
   "The clearest part of your day is now, until {t}.",
-  "A calm end to the day.",
+  "An ordinary evening.",
   "You have energy to spare, good for a walk or a fresh routine.",
   "Effort goes further today, good for following up on something already moving.",
   "small:jupiter-9"
@@ -116,8 +116,8 @@
   "headlines": {
    "before": "A strong start, with its best hour at 3:01pm.",
    "during": "The clearest part of your day is now, until 3:58pm.",
-   "after": "A calm end to the day.",
-   "after_day": "A strong afternoon, with momentum on your side."
+   "after": "An ordinary evening.",
+   "after_day": "An easy afternoon ahead."
   },
   "unders": {
    "before": "Today is still a people day. This time, small gestures say more than big plans.",
@@ -314,8 +314,8 @@
   "headlines": {
    "before": "A strong start, with its best hour at 3:01pm.",
    "during": "The clearest part of {name}'s day is now, until 3:58pm.",
-   "after": "A calm end to the day.",
-   "after_day": "A strong afternoon, with momentum on their side."
+   "after": "An ordinary evening.",
+   "after_day": "An easy afternoon ahead."
   },
   "unders": {
    "before": "Today is still a people day. This time, small gestures say more than big plans.",

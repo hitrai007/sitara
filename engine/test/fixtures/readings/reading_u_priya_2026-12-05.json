@@ -15,7 +15,7 @@
   "Anything you don't need can wait a day.",
   "An unhurried start, which suits routine work.",
   "A smooth afternoon, fine for routine work.",
-  "A plain, steady evening.",
+  "A comfortable evening.",
   "A lower-energy day, better for steady than fast.",
   "A day for wrapping things up rather than opening new ones.",
   "Money can stay in the background today.",
@@ -99,13 +99,13 @@
   "headlines": {
    "before": "An ordinary day, easier in the evening.",
    "during": "Your good window is now, until 8pm.",
-   "after": "A plain, steady evening.",
+   "after": "A comfortable evening.",
    "after_day": "An even afternoon ahead."
   },
   "unders": {
    "before": "Today is still a day for money and practical things, but quieter than yesterday. This time, it suits planning ahead rather than acting.",
    "during": "Today is still a day for money and practical things, but quieter than yesterday. This time, it suits planning ahead rather than acting.",
-   "after": "The day is still a day for money and practical things.",
+   "after": "The day is still a day for money and practical things, and tonight is the best of it.",
    "after_day": "Today is still a day for money and practical things, but quieter than yesterday. This time, it suits planning ahead rather than acting."
   },
   "tomorrow": null,
@@ -282,13 +282,13 @@
   "headlines": {
    "before": "An ordinary day, easier in the evening.",
    "during": "{name}'s good window is now, until 8pm.",
-   "after": "A plain, steady evening.",
+   "after": "A comfortable evening.",
    "after_day": "An even afternoon ahead."
   },
   "unders": {
    "before": "Today is still a day for money and practical things, but quieter than yesterday. This time, it suits planning ahead rather than acting.",
    "during": "Today is still a day for money and practical things, but quieter than yesterday. This time, it suits planning ahead rather than acting.",
-   "after": "The day is still a day for money and practical things.",
+   "after": "The day is still a day for money and practical things, and tonight is the best of it.",
    "after_day": "Today is still a day for money and practical things, but quieter than yesterday. This time, it suits planning ahead rather than acting."
   },
   "tomorrow": null,
