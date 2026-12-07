@@ -6,7 +6,7 @@
   to run the app: the account id; the name the user gives; their own birth details (Other User
   Content), stored in their own row since D83 and sent with friend invites; the city they say they are
   in now (Coarse Location, used to time the day's reading); and the daily note's push token (Device
-  ID). Details a user adds about a friend are saved only on the phone; the person function gets them
+  ID). Not linked: our own error reports (Other Diagnostic Data, no account id, 90 days). Details a user adds about a friend are saved only on the phone; the person function gets them
   without a name to work out their day and stores nothing. Firebase's iOS SDK ships its own
   privacy manifest for the APIs it uses, so no extra required-reason entries are listed here.
   Keep this in step with the App Privacy answers in App Store Connect. See docs/HANDBOOK.md, iOS build.
@@ -85,6 +85,20 @@
 			<string>NSPrivacyCollectedDataTypeProductInteraction</string>
 			<key>NSPrivacyCollectedDataTypeLinked</key>
 			<true/>
+			<key>NSPrivacyCollectedDataTypeTracking</key>
+			<false/>
+			<key>NSPrivacyCollectedDataTypePurposes</key>
+			<array>
+				<string>NSPrivacyCollectedDataTypePurposeAnalytics</string>
+				<string>NSPrivacyCollectedDataTypePurposeAppFunctionality</string>
+			</array>
+		</dict>
+		<dict>
+			<!-- Our own error reports (v0.9.6 error plan, handbook 11.7): what failed and the app version, never personal details; NOT linked to the account (no account id is stored); kept 90 days. Added in 1.0.0 to match App Store Connect. -->
+			<key>NSPrivacyCollectedDataType</key>
+			<string>NSPrivacyCollectedDataTypeOtherDiagnosticData</string>
+			<key>NSPrivacyCollectedDataTypeLinked</key>
+			<false/>
 			<key>NSPrivacyCollectedDataTypeTracking</key>
 			<false/>
 			<key>NSPrivacyCollectedDataTypePurposes</key>
