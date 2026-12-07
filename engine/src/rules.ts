@@ -9,7 +9,8 @@
 import { createHash } from "node:crypto";
 import { SIGNS, SIGN_LORDS } from "./constants.ts";
 import { isoLocal } from "./daily.ts";
-import { HOUR_LINES, type Line, lineText, lineWhen } from "./content.ts";
+import { HOUR_LINES, type Line, lineText, lineWhen, SMALL_THINGS } from "./content.ts";
+import { type Dignity, type Personal, personalFactors } from "./personal.ts";
 
 /** Tara (count from birth nakshatra to today's, mod 9) to a score. 7 (low energy) is the worst. */
 export const TARA_SCORE: Record<number, number> = { 1: -1, 2: 2, 3: -2, 4: 1, 5: -2, 6: 2, 7: -3, 8: 1, 9: 2 };
@@ -48,14 +49,30 @@ export const ENEMIES: Record<string, string[]> = {
 const RIKTA = ["Chaturthi", "Navami", "Chaturdashi"];
 
 /** Band cut-offs and the split-day jump. Tuned with scripts/backtest.ts; see docs/ENGINE.md section 11. */
-export const TUNING = { rough_at_or_below: -3.5, careful_below: -2, split_jump: 4 };
+/** Rules v2 (7 Dec 2026): the personal factors add small fractional terms, which pushed the many
+ *  days sitting exactly on -2 (an integer Moon score) into "careful" (19% slower days). Lowering both
+ *  cut-offs by about half a point brings slower days back to 14.5% (v1: 14.0%), D80's "about 1 in 7". */
+export const TUNING = { rough_at_or_below: -4, careful_below: -2.5, split_jump: 4, strong_from: 2.75, begin_from: 0.75 };
+/** Rules v1 cut-offs, unchanged, so v1 still reproduces the approved mocks and the shadow score. */
+export const TUNING_V1 = { rough_at_or_below: -3.5, careful_below: -2, split_jump: 4, strong_from: 3, begin_from: 1 };
+export const tuningFor = (rules: RulesVersion = RULES_VERSION) => (rules === "v1" ? TUNING_V1 : TUNING);
+
+/** Which rules a day is scored with. "v2" (7 Dec 2026) adds the personal factors in personal.ts: the
+ *  hour tested against the Moon sign lord too, natal dignity, dasha, a fair tie-break, and transits
+ *  from the birth Moon. "v1" is kept unchanged: it reproduces the approved mocks (test/reading.test.ts)
+ *  and is scored in the shadow next to v2 so Yesterday check-ins can compare the two. */
+export type RulesVersion = "v1" | "v2";
+export const RULES_VERSION: RulesVersion = "v2";
+/** Two horas whose scores are this close count as a tie (v2), broken by person and date. */
+export const HOUR_TIE = 0.25;
 
 export type Band = "rough" | "careful" | "steady" | "good" | "strong";
-export function band(x: number): Band {
-  if (x <= TUNING.rough_at_or_below) return "rough";
-  if (x < TUNING.careful_below) return "careful";
+export function band(x: number, rules: RulesVersion = RULES_VERSION): Band {
+  const t = tuningFor(rules);
+  if (x <= t.rough_at_or_below) return "rough";
+  if (x < t.careful_below) return "careful";
   if (x <= 1) return "steady";
-  if (x < 3) return "good";
+  if (x < t.strong_from) return "good";
   return "strong";
 }
 
@@ -82,7 +99,19 @@ export interface PrevDay {
 
 export interface DayBrief {
   user_id: string; date: string; city: string;
+  /** Rules the day was scored with. */
+  rules: RulesVersion;
   known: boolean; natal_moon: string; lagna: string | null; ref_lord: string;
+  /** v2: what the hour is scored against (pair.ts reuses it so the shared hour agrees). */
+  hour_ctx?: HourCtx;
+  /** v2: personal factors (transits from the birth Moon, dignities, dasha). */
+  personal?: Personal;
+  /** v2: which of the person's reference signs the good hour's planet is friendly to. */
+  friendly_to?: ("moon" | "rising")[];
+  /** v2: the current dasha (life chapter), exact birth times only; null otherwise. */
+  chapter?: Personal["dasha"];
+  /** v2: the dasha planet that was moved to the front of small_planets today, if any. */
+  small_from_chapter?: string | null;
   /** "+05:30": the city's offset, used to build local clock times. */
   off: string;
   day_start: string; day_end: string;
@@ -110,24 +139,49 @@ export interface DayBrief {
   moon_house_first: number;
 }
 
+/** v2 hour context: the reference lords (lagna lord when the birth time is exact, and the birth Moon
+ *  sign lord), the natal dignity of each planet, and the current dasha lords (exact times only). */
+export interface HourCtx { refs: string[]; dignity: Record<string, Dignity>; dasha: string[] }
+
+const isFriend = (ref: string, lord: string) => lord === ref || (FRIENDS[ref] ?? []).includes(lord);
+
 /** Score of one hora for a person: the Moon segment's valence at that time, plus friendship of the
  *  hora lord with their reference lord, the headline area's karaka and a good choghadiya. Used for
- *  the good hour (scoreDay) and for the hour two people share (pair.ts). */
+ *  the good hour (scoreDay) and for the hour two people share (pair.ts). With `ctx` (rules v2) the
+ *  friendship is tested against every reference lord (+/-0.5 each when there are two, +/-1 when
+ *  one), and the hora lord's natal dignity (+/-0.5) and dasha (+0.5) count too. */
 export function horaScore(
   segV: number, lord: string, refLord: string, headlineArea: Area,
-  choghadiya: { start: string; end: string; quality: string }[], a: number, b: number,
+  choghadiya: { start: string; end: string; quality: string }[], a: number, b: number, ctx?: HourCtx,
 ): number {
   let sc = segV;
-  sc += FRIENDS[refLord]?.includes(lord) || lord === refLord ? 1 : 0;
-  sc -= ENEMIES[refLord]?.includes(lord) ? 1 : 0;
+  if (ctx) {
+    const w = ctx.refs.length > 1 ? 0.5 : 1;
+    for (const r of ctx.refs) {
+      if (isFriend(r, lord)) sc += w;
+      else if ((ENEMIES[r] ?? []).includes(lord)) sc -= w;
+    }
+    const d = ctx.dignity[lord];
+    if (d === "exalted" || d === "own") sc += 0.5;
+    if (d === "debilitated") sc -= 0.5;
+    if (ctx.dasha.includes(lord)) sc += 0.5;
+  } else {
+    sc += FRIENDS[refLord]?.includes(lord) || lord === refLord ? 1 : 0;
+    sc -= ENEMIES[refLord]?.includes(lord) ? 1 : 0;
+  }
   sc += KARAKA[headlineArea].includes(lord) ? 0.5 : 0;
   if (choghadiya.some((c) => c.quality === "good" && overlaps(a, b, T(c.start), T(c.end)))) sc += 0.5;
   return sc;
 }
 
 // deno-lint-ignore no-explicit-any
-export function scoreDay(natal: any, daily: any, prev: PrevDay | null = null): DayBrief {
+export function scoreDay(natal: any, daily: any, prev: PrevDay | null = null, opts: { rules?: RulesVersion } = {}): DayBrief {
+  const rules: RulesVersion = opts.rules ?? RULES_VERSION;
+  const v2 = rules === "v2";
+  const TU = tuningFor(rules);
+  const bandR = (x: number) => band(x, rules);
   const uid: string = daily.user_id, date: string = daily.date;
+  const pf: Personal | undefined = v2 ? personalFactors(natal, daily) : undefined;
   const known = natal.birth.time_precision === "exact";
   const natalMoon: string = natal.moon.sign;
   const lagna: string | null = natal.lagna ? natal.lagna.sign : null;
@@ -161,6 +215,16 @@ export function scoreDay(natal: any, daily: any, prev: PrevDay | null = null): D
   }
   // Unknown birth time: no tara and no split-day claims, one segment.
   if (!known) segs = [{ start: dayStart, end: dayEnd, v: CHANDRA_SCORE[house], tara: null, house, hours: 17 }];
+  // v2: the transits from the birth Moon shift every segment alike. Jupiter and Saturn (slow) may
+  // never on their own turn a steady segment into a slower one: "it's the sky, not you, and it passes"
+  // must hold for people in a long Saturn stretch too.
+  if (pf) {
+    segs = segs.map((s) => {
+      const base = s.v + pf.fast;
+      const slow = pf.slow < 0 && base >= TU.careful_below ? Math.max(pf.slow, TU.careful_below - base) : pf.slow;
+      return { ...s, v: base + slow };
+    });
+  }
   const totalH = segs.reduce((a, s) => a + s.hours, 0);
   const vDay = segs.reduce((a, s) => a + s.v * s.hours, 0) / totalH;
 
@@ -170,9 +234,9 @@ export function scoreDay(natal: any, daily: any, prev: PrevDay | null = null): D
     const d = Math.abs(segs[i].v - segs[i - 1].v);
     if (d > jumpD) { jumpD = d; jumpI = i; }
   }
-  let split = jumpI > 0 && Math.abs(segs[jumpI].v - segs[jumpI - 1].v) >= TUNING.split_jump;
+  let split = jumpI > 0 && Math.abs(segs[jumpI].v - segs[jumpI - 1].v) >= TU.split_jump;
   const [before, after] = split ? [segs[jumpI - 1], segs[jumpI]] : [segs[0], segs[segs.length - 1]];
-  let tone: Band | "split" = split ? "split" : band(vDay);
+  let tone: Band | "split" = split ? "split" : bandR(vDay);
 
   // 3. Areas: each follows the day score by its coupling, plus a nudge from the tara's meaning.
   const topicHouse = lagna ? ((SIGNS.indexOf(p.moon_sign as never) - SIGNS.indexOf(lagna as never) + 12) % 12) + 1 : house;
@@ -182,7 +246,7 @@ export function scoreDay(natal: any, daily: any, prev: PrevDay | null = null): D
   if (taraI === 6) flavour.work += 1;
   if (taraI === 7) flavour.health -= 1;
   const scores = {} as Record<Area, number>;
-  for (const a of AREAS) scores[a] = clip(clip(COUPLING[a] * vDay, -3, 3) + flavour[a], -5, 5);
+  for (const a of AREAS) scores[a] = clip(clip(COUPLING[a] * vDay, -3, 3) + flavour[a] + (pf ? pf.area[a] : 0), -5, 5);
   // 4. Headline area: the topic plus whatever moved most, lightly avoiding yesterday's.
   const salience = {} as Record<Area, number>;
   for (const a of AREAS) salience[a] = 1.5 * (a === topicArea ? 1 : 0) + Math.abs(scores[a]);
@@ -192,7 +256,7 @@ export function scoreDay(natal: any, daily: any, prev: PrevDay | null = null): D
 
   // 5. Good for beginnings? Needs a decent day and no empty tithi, new Moon or harsh yoga.
   const tithiName = p.tithi.split(" ").pop();
-  const startFlag = vDay >= 1 && !RIKTA.includes(tithiName) && !p.tithi.includes("Amavasya") &&
+  const startFlag = vDay >= TU.begin_from && !RIKTA.includes(tithiName) && !p.tithi.includes("Amavasya") &&
       !["Vyatipata", "Vaidhriti"].includes(p.yoga) ? "begin" : "maintain";
 
   // 6. Best hour: a hora between 07:30 and 20:00 that avoids the three kaals, in the stronger part of
@@ -204,24 +268,46 @@ export function scoreDay(natal: any, daily: any, prev: PrevDay | null = null): D
   const send = T(at("07:30:00")), latest = T(at("20:00:00"));
   const bestSegV = Math.max(...segs.map((s) => s.v));
   const segAt = (t: number, dflt: number) => segs.find((s) => T(s.start) <= t && t < T(s.end))?.v ?? dflt;
-  let best: { start: string; end: string; lord: string } | null = null, bestScore = -99;
+  const moonLord = signLord(natalMoon);
+  const hourCtx: HourCtx | undefined = pf
+    ? {
+      refs: [...new Set([...(lagna && known ? [signLord(lagna)] : []), moonLord])],
+      dignity: pf.dignity,
+      dasha: pf.dasha ? [...new Set([pf.dasha.maha, pf.dasha.antar].filter((x): x is string => !!x))] : [],
+    }
+    : undefined;
+  let best: { start: string; end: string; lord: string } | null = null;
   for (const strict of [true, false]) {
     if (best) break;
+    const cands: { h: { start: string; end: string; lord: string }; sc: number }[] = [];
     for (const h of w.hora ?? []) {
       const a = T(h.start), b = T(h.end);
       if (a < send || b > latest) continue;
       if (blocked.some((x) => overlaps(a, b, T(x.start), T(x.end)))) continue;
       const segV = segAt(a, vDay);
       if (strict && split && segV < bestSegV) continue;
-      const lord: string = h.lord;
-      const sc = horaScore(segV, lord, refLord, headlineArea, w.choghadiya ?? [], a, b);
-      if (sc > bestScore) { best = { start: h.start, end: h.end, lord }; bestScore = sc; }
+      const sc = horaScore(segV, h.lord, refLord, headlineArea, w.choghadiya ?? [], a, b, hourCtx);
+      cands.push({ h: { start: h.start, end: h.end, lord: h.lord }, sc });
+    }
+    if (cands.length) {
+      const top = Math.max(...cands.map((c) => c.sc));
+      if (v2) {
+        // A fair tie-break (v2): scores within HOUR_TIE of the best cannot be told apart by the
+        // rules, so the person and date choose instead of always the earliest hour.
+        const near = cands.filter((c) => c.sc >= top - HOUR_TIE);
+        best = near[pickIndex(near.length, uid, date, "hour")].h;
+      } else best = cands.find((c) => c.sc === top)!.h;
     }
     // The hour had to fall outside the stronger part, so do not tell a split-day story.
-    if (best && !strict && split) { split = false; tone = band(vDay); }
+    if (best && !strict && split) { split = false; tone = bandR(vDay); }
   }
   const rk: Win | null = w.rahu_kaal?.start ? w.rahu_kaal : null;
-  const friendly = !!best && (best.lord === refLord || (FRIENDS[refLord] ?? []).includes(best.lord));
+  const friendlyTo: ("moon" | "rising")[] = [];
+  if (best && hourCtx) {
+    if (isFriend(moonLord, best.lord)) friendlyTo.push("moon");
+    if (lagna && known && isFriend(signLord(lagna), best.lord)) friendlyTo.push("rising");
+  }
+  const friendly = hourCtx ? friendlyTo.length > 0 : !!best && isFriend(refLord, best.lord);
   // What the hour suits: the theme line unless it was shown in the last 7 days or does not fit the
   // time of the hour; else a general or life-situation line picked by person and date, skipping any
   // shown in the last 7 days. "day" lines need the hour to start before sunset, "evening" lines at
@@ -288,7 +374,7 @@ export function scoreDay(natal: any, daily: any, prev: PrevDay | null = null): D
     // The label describes what is inside the part (Hitesh, 4 Dec 2026): the part holding the good
     // hour is at least "Easy", and a part holding only the stuck stretch is never above "Even".
     // Slower parts that hold the good hour keep their band and read "Clearer" (reading.ts).
-    let bd = band(v);
+    let bd = bandR(v);
     if (has_best && !has_rk && bd === "steady") bd = "good";
     if (has_rk && !has_best && (bd === "good" || bd === "strong")) bd = "steady";
     return { id, start: s, end: e, band: bd, has_best, has_rk };
@@ -309,19 +395,38 @@ export function scoreDay(natal: any, daily: any, prev: PrevDay | null = null): D
   if (!smallPlanets.includes(p.moon_nakshatra_lord)) smallPlanets.push(p.moon_nakshatra_lord);
   // Then the weekday's planet, a third sky reason, so the 14-day no-repeat rarely runs dry.
   if (p.vara && !smallPlanets.includes(p.vara)) smallPlanets.push(p.vara);
+  // v2: the antar dasha planet (life chapter) goes first on days it is also active in today's sky (it rules
+  // the weekday, the Moon's nakshatra or the good hour), so "Suits today's <Planet>" stays true and
+  // the small thing does not get stuck on one planet for months.
+  let smallFromChapter: string | null = null;
+  if (pf?.dasha) {
+    const active = new Set([p.vara, p.moon_nakshatra_lord, best?.lord].filter(Boolean));
+    // Antar (the shorter chapter) only: with the maha too, the chapter planet led on 59% of days in a
+    // 1,800-day check and the small thing leaned on one planet; antar alone keeps it to about a third.
+    for (const L of [pf.dasha.antar]) {
+      if (L && active.has(L) && SMALL_THINGS[L]) {
+        const i = smallPlanets.indexOf(L);
+        if (i >= 0) smallPlanets.splice(i, 1);
+        smallPlanets.unshift(L);
+        smallFromChapter = L;
+        break;
+      }
+    }
+  }
 
   const chapterAfterT = Math.min(hourEnd ? T(hourEnd) : Infinity, T(dayEnd) - (T(dayEnd) - T(dayStart)) / 1000);
   return {
-    user_id: uid, date, city: daily.city.name, known, natal_moon: natalMoon, lagna, ref_lord: refLord, off,
+    rules, user_id: uid, date, city: daily.city.name, known, natal_moon: natalMoon, lagna, ref_lord: refLord, off,
+    ...(pf ? { hour_ctx: hourCtx, personal: pf, friendly_to: friendlyTo, chapter: pf.dasha, small_from_chapter: smallFromChapter } : {}),
     day_start: dayStart, day_end: dayEnd, segs, v_day: vDay, tone, split, before, after, hard,
     topic_house: topicHouse, topic_area: topicArea, scores, shown, headline_area: headlineArea, start_flag: startFlag,
     best, hour_start: hourStart, hour_end: hourEnd, friendly, suits, part_of_day: partOfDay,
     rahu: rk, avoid, night_event: nightEvent, next_sunrise: nextSr, parts,
-    evening_band: band(vAt(T(five) + (T(ten) - T(five)) / 2)),
-    afternoon_band: band(vAt(T(noon) + (T(five) - T(noon)) / 2)),
-    chapter_before_band: band(segAt(T(dayStart), vDay)),
-    chapter_after_band: band(segAt(chapterAfterT, vDay)),
-    rest_band: band(hourEnd ? segAt(T(hourEnd), vDay) : vDay),
+    evening_band: bandR(vAt(T(five) + (T(ten) - T(five)) / 2)),
+    afternoon_band: bandR(vAt(T(noon) + (T(five) - T(noon)) / 2)),
+    chapter_before_band: bandR(segAt(T(dayStart), vDay)),
+    chapter_after_band: bandR(segAt(chapterAfterT, vDay)),
+    rest_band: bandR(hourEnd ? segAt(T(hourEnd), vDay) : vDay),
     small_planets: smallPlanets.slice(0, 3), moon_house_first: segs[0].house,
   };
 }

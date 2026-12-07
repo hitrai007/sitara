@@ -15,7 +15,8 @@ test("readings match the approved mocks for 5 people x 7 days", () => {
   for (const uid of Object.keys(NAMES)) {
     const natal = read("mocks", `natal_${uid}.json`);
     const files = readdirSync(dir("mocks")).filter((f) => f.startsWith(`daily_${uid}_`)).sort();
-    const ours = buildReadings(natal, files.map((f) => read("mocks", f)), NAMES[uid]);
+    // The approved mocks freeze rules v1 (the v2 changes are checked in test/personal.test.ts).
+    const ours = buildReadings(natal, files.map((f) => read("mocks", f)), NAMES[uid], null, [], [], {}, { rules: "v1" });
     ours.forEach((r) => {
       const want = read("readings", `reading_${uid}_${r.date}.json`);
       delete want.generator; delete r.generator;
@@ -44,6 +45,11 @@ test("rotating lines never repeat within 7 days when the pool allows, and never 
     assert.equal(new Set(r.lines_used).size, r.lines_used.length, `${r.date} same line twice`);
     const before = rs.slice(Math.max(0, i - 7), i).flatMap((x) => x.lines_used);
     for (const l of r.lines_used) {
+      // The chapter line (rules v2) is a marker, not a pool line: at most once in 3 days.
+      if (l === "why:chapter") {
+        assert.ok(!rs.slice(Math.max(0, i - 2), i).some((x) => x.lines_used.includes(l)), `${r.date} chapter line twice in 3 days`);
+        continue;
+      }
       const pool = poolOf.get(l)!;
       const usedOfPool = new Set(before.filter((x) => poolOf.get(x) === pool));
       // A repeat is allowed only when every line in that pool was shown in the last 7 days.
