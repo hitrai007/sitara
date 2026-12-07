@@ -75,6 +75,32 @@ The home screen's daily note card still shows when the note is already on (turne
 A one-line fix was approved for the next build. The daily note thread owns it, together with a docs
 change about the one-note-a-day rule (`docs/daily-note.md`).
 
+## 2b. Ask Sitara's rotating questions show the real reasons people come (approved 7 Dec 2026)
+
+**Why.** Ask Sitara is still "Coming soon" and will become the paid flow. Its typing placeholder
+(`askExamples` in `app/lib/features/home/ask_sitara.dart`) today builds questions from the reading,
+such as "Why is my evening a slow patch?" and "Where should my desk face?". Hitesh wants it to show the
+questions people will really bring, so the tile works as a demand test. Tapping it still says
+"Coming soon": no free answer and no sneak peek.
+
+The new set, in plain words and within the content rules (Sitara says what a time suits, never what will
+happen, and never blames anyone):
+- "Why does today feel heavy?"
+- "Why did that talk go wrong?" (softer than "Why did I have that fight?", and blames no one)
+- "Is this a good week to decide?" (Sitara does not answer yes or no to "Should I...")
+- "Is tonight good to talk to Riya?" (the first person added, as today; without anyone added: "Is tonight good for a hard conversation?")
+
+Small addition: the app only logs `ask_sent` when someone types a question. Add the question that was
+showing when the person tapped the tile or sent a question, so we learn which reason pulls most. The
+question is our own text, never the person's words. Check `docs/analytics.md` and the privacy line
+before building.
+
+**Decided with it (7 Dec 2026):** the free app gets no "ask, then tell" door at launch. Nothing is added
+to the reading screen. Explaining why a day feels heavy belongs to the paid Ask Sitara, under the
+honesty rules in the design doc (https://claude.ai/artifact/BPgxj3GAYGxosuahuBQ9KP): one real reason
+the reading already worked out, with its end time, or plainly "your sky is light". The "Who with?" path
+(with Add someone, and no invite sent while things are tense) is part of that later design.
+
 ## 3. One note a day, written down (docs only)
 
 Hitesh kept the rule that each phone gets at most one daily note per day (7 Dec 2026). `docs/daily-note.md`
