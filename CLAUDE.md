@@ -33,6 +33,7 @@ disagree, the log wins; fix the PRD.
 | `docs/daily-note.md` | The daily note: push notifications, time picker, `notify` job, Firebase setup |
 | `docs/NEXT-BUILD.md` | Changes approved for the next build during the feature freeze, with the why |
 | `docs/PRD.md` | Product requirements distilled from the decisions log |
+| `docs/RELEASE-1.0.md` | The 1.0.0 public release checklist (both stores): owner, status, date, console steps |
 | `docs/chart-contract-v1.md` | The only shape the app reads for astro data (NatalChart, DailyContext) |
 | `docs/reading-contract-v0.md` | Draft shape for the written reading (headline, why, remedies) |
 | `mocks/` | Chart contract v1 mocks: 5 users, 1 to 7 Dec 2026, real Swiss Ephemeris values |

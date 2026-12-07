@@ -5,7 +5,7 @@ asking anyone. It explains what was built, how, and **why**. Keep it current: **
 changes behaviour, copy rules, data shapes or setup updates this file in the same commit** (project
 rule, Hitesh, 4 Dec 2026).
 
-Last updated: 5 Dec 2026 (IST), when everything was merged to main. App version 0.9.1 (tag `v0.9.1`, version code 11). Covers
+Last updated: 6 Dec 2026 (IST), with the 1.0.0 release checklist (14.6, `docs/RELEASE-1.0.md`). App version 0.9.7 (tag `v0.9.7`, version code 17). Covers
 everything built or decided up to decision D101 in the decisions log (write on open: branch `claude/engine-on-open`).
 
 Companion documents (read them when you work in that area; this handbook summarises each):
@@ -18,6 +18,7 @@ Companion documents (read them when you work in that area; this handbook summari
 | `docs/voice-guide.md` | How every sentence in the product is written |
 | `docs/chart-contract-v1.md`, `docs/reading-contract-v0.md` | The only data shapes the app reads |
 | `store/play/README.md`, `store/appstore/README.md` | Every store listing field and why it says what it says |
+| `docs/RELEASE-1.0.md` | The 1.0.0 public release checklist: every step to launch on both stores, owner, status, date |
 | `design/README.md` | Index of every logo file, brand asset, mockup and screenshot |
 
 ---
@@ -2129,8 +2130,8 @@ the 6.1 or 6.3 inch iPhone size and rejected 1320x2868 there (that larger set is
 - **Countries:** every country except China mainland (extra licensing, and the AI writer is not
   offered there), **EU included from day 1** (Hitesh, 5 Dec 2026, reversing an earlier "EU off at
   launch"). Including the EU needs **DSA trader status** (the EU Digital Services Act: address, phone
-  and email shown on EU product pages): Apple's declaration was submitted 5 Dec 2026 and is in review
-  (can take weeks; the app is not sold in the EU until it is Active); Google Play's is next. And it
+  and email shown on EU product pages): Apple's declaration was submitted 5 Dec 2026 and verified on
+  7 Dec 2026 (the contact details are now live on the EU App Store); Google Play's is done too. And it
   needs the GDPR policy (14.2) live before 1.0.0. Mac and Vision Pro availability is off.
 - **Release:** "Manually release this version", so the store launch can line up with Play and the
   website. The App Store Connect version must be **1.0** to match a **1.0.0** build.
@@ -2158,28 +2159,29 @@ Phase 2 only (not needed for the free launch, Hitesh 4 Dec 2026): a business add
 
 ### 14.6 Release checklist, from now to 1.0.0
 
+**The full checklist is `docs/RELEASE-1.0.md`** (live copy https://claude.ai/artifact/MVUWsBkKLPsdqpTb4QDK3m ),
+with an owner, status, dependency and date for every item and step-by-step console guides. Agreed by
+Hitesh on 6 Dec 2026: features are frozen; v0.9.7 soaks for about 12 days with 5 to 10 testers beyond
+Hitesh and Richa; only bugs are fixed; 1.0.0 is the first public build on both stores.
+
+The dates that drive it, and why:
+
+- **Play:** 12 testers opted in on 5 Dec, so "Apply for production" unlocks on **19 Dec**. Google
+  reviews the application in "usually seven days or less", then reviews the release, so public Android
+  is realistically **about 23 to 28 Dec**, not 19 Dec.
+- **App Store:** guideline 4.3(b) (crowded categories, astrology named) rejected several astrology
+  apps in 2026, so 1.0.0 goes to App Review early, **about 11 Dec**, and waits for a manual release.
+  Reading and copy bugs are mostly fixed on the server, so an early build is low risk; an app-side fix
+  ships as 1.0.1.
+- **Privacy policy:** goes live with 0.9.7 on the test tracks (about 7 Dec), not with 1.0.0, because
+  soak testers are real people and D83's rule is that no real person's data is stored before a matching
+  policy is live. Supabase Pro: Hitesh chose to switch the day before the public release.
+
 Version numbers: `version: X.Y.Z+N` in `app/pubspec.yaml`; N (the build number, Play's "version
-code") must go up on every upload to either store. 0.8.0 was build 9, 0.9.0 build 10, 0.9.1 build 11. When the version
-changes, also change `kAppVersion` in `app/lib/services/analytics.dart` (the version the usage counts
-report; the server accepts 0.9.0 to 0.19.99 and 1.0.0 to 1.9.99, `engine/src/server/events.ts`).
-
-Done on 5 Dec 2026: everything merged to main (5); server functions v3 deployed with the four fixes
-and the first-name privacy fix; website smart links merged; App Store Connect filled; Apple trader
-declaration submitted; 12 Play testers opted in. Still to go:
-
-1. Firebase setup (12.6), APNs key, then merge the daily note branch, run `0007_push.sql`, deploy
-   `notify` from main. Add the push token line to the privacy policy and Device ID to Play, Apple and
-   the privacy manifest.
-2. Confirm the website's `0003_invite_taps.sql` and Cloudflare variables are in place; build the app
-   side of iPhone invites (13.3).
-3. Put the GDPR privacy policy live with the storage build (14.2); Google Play trader declaration;
-   wait for Apple's trader status to turn Active.
-4. Build signed v0.9.x for Play closed testing and TestFlight; keep 12+ testers in until about 19 Dec.
-5. Retake store screenshots from real engine readings (fonts are bundled since v0.9.7).
-6. Supabase to Pro ($25 a month) before real users, for backups and no pausing.
-7. Version 1.0.0 (build number higher than any before) to Play production and the App Store, released
-   manually on the same day as the website's launch.
-8. Appoint the EU and UK representative at about 100 users or the first sale (14.2).
+code") must go up on every upload to either store. 0.8.0 was build 9, 0.9.0 build 10, 0.9.7 build 17,
+so 1.0.0 is build 18 or higher. When the version changes, also change `kAppVersion` in
+`app/lib/services/analytics.dart` (the server accepts 0.9.0 to 0.19.99 and 1.0.0 to 1.9.99,
+`engine/src/server/events.ts`). App Store Connect shows version "1.0" for a 1.0.0 build.
 
 ## 15. The website, sitara.today
 
@@ -2371,14 +2373,14 @@ As of 6 Dec 2026 (v0.9.7). Update this section whenever an item closes.
 | v0.9.7: SQL 0011 and website 0004 run, privacy line approved, pushed, sitara-web PR 6 merged, all six functions deployed from e3927ed (refresh 10, person 5, events 3, nightly 9, collect 9, notify 3), all done 6 Dec 2026. Left: the Mac builds Android (version code 17) and TestFlight; upload the AAB to the Play closed test; merge the privacy branch when the build is live | The final fixes reach phones | 19, 8.4, `docs/analytics.md` 6a |
 | Once the App Store listing is live: copy the campaign provider token (`pt`) from App Store Connect > Analytics > Acquisition > Campaigns into `IOS_PROVIDER_TOKEN` in sitara-web `functions/_lib/stores.js` | App Store Connect then counts installs per campaign link | `docs/analytics.md` 6a |
 | When the TestFlight external beta review passes: External Testers group > Public Link on, copy it; it goes into `IOS_BETA_URL` in sitara-web `functions/_lib/stores.js`. Later the App Store numeric id goes into `IOS_APP_STORE_ID` | Until then an iPhone invite shows "coming to iPhone" and records no tap | 13.3 |
-| Keep 12+ Play testers opted in until about 19 Dec, then apply for production | Production release is locked until then | 14.1 |
-| Watch Apple's trader status until Active (Play's trader declaration is done) | The EU is in from day 1 | 14.3 |
+| Keep 12+ Play testers opted in until 19 Dec, then apply for production (Google reviews in about 7 days) | Production release is locked until then | 14.1, `docs/RELEASE-1.0.md` E2, E3 |
+| Soak (6 to 18 Dec): invite 5 to 10 testers beyond Hitesh and Richa, make the "Sitara testers" WhatsApp group, ask the 16 Play testers to open the app | Real use finds bugs before strangers do; Google's production form asks about tester engagement | `docs/RELEASE-1.0.md` section 2 |
 | Upload each Play build (AAB) to the closed test | Android testers get the build | 14.1 |
 | Appoint the EU and UK representative at about 100 users or the first sale | GDPR Article 27 | 14.2 |
 | At launch: raise the Anthropic monthly spend limit to about $120 and add an email alert at about 80% | Hitting the cap switches readings to the template writer (not broken, but plainer) | 11.7 |
 | Delete the 30-day test API key (`SITARA_ANTHROPIC_KEY`) when testing ends | Least access | Anthropic Console, API keys |
 | Back up `~/.sitara/` (Play upload key, its password, the Firebase service account) offline | Losing the upload key slows every release | 6, 14.1 |
-| Supabase to Pro before real users | Backups, no pausing | 11 |
+| Supabase to Pro the day before the public release (Hitesh, 6 Dec) | Backups, no free-tier limits | 11, `docs/RELEASE-1.0.md` P2, G4 |
 | Merge the privacy branch `claude/privacy-goodwish-*` (and later `privacy-gdpr`) when the build is live in the stores | The policy must match what the live app does | 14.2, 15 |
 | Phase 2 only: business address for Play, chartered accountant, GSTIN, LUT | Needed only when selling | 14.5 |
 
@@ -2401,7 +2403,13 @@ As of 6 Dec 2026 (v0.9.7). Update this section whenever an item closes.
 - **Historical time zones** (Bombay Time, Calcutta Time, wartime clocks, P24) for old birth times.
 - **Privacy forms** for Device ID (Play Data safety, App Store answers) when the daily note ships;
   the iPhone manifest already lists it and Coarse Location (13.2, 14.1).
-- **Store screenshots** show mock readings; retake from real engine readings before 1.0.0.
+- **Store screenshots** show mock readings; retake from real engine readings before 1.0.0
+  (`docs/RELEASE-1.0.md` I3, E4).
+- **Headline and day part disagree** (seen 6 Dec 2026, 10:19pm): headline "An even evening" over an
+  Evening part labelled "A slow patch". Breaks the rule that every section agrees with the headline.
+  Diagnose in the engine before 1.0.0 (`docs/RELEASE-1.0.md` B1).
+- **iPhone privacy manifest:** add Other Diagnostic Data (not linked) for our own error reports in
+  1.0.0, to match App Store Connect (`docs/RELEASE-1.0.md` B5).
 - **Cleanup:** unused tables in `tools/make_readings.py` (`ACTIONS`, `AREA_GUIDE`, `AREA_STRONG`,
   `AREA_WEAK`, `AREA_LINE`, `SPLIT_FEEL`, `TARA_PLAIN`, `TOPIC`), and unused `Reading.dayShape`,
   `signGlyph`, `bandColor`. Safe to remove in one commit.

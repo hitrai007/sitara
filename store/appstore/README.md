@@ -82,24 +82,28 @@ Apple's questionnaire (updated 2025): ratings 4+, 9+, 13+, 16+, 18+.
 
 ## App Privacy answers (the "nutrition label")
 
-Written for the build that stores birth details on the server (D83: v0.9.0 on Play, 1.0.0 on iOS),
-so they match the Play Data safety form. Data used to track you: **No** for everything. Every type
-below is **linked to the user**, used only for **App Functionality**, not for tracking.
+As filled in App Store Connect by Hitesh for v0.9.5 (6 Dec 2026), and true for 1.0.0. Data used to
+track you: **No** for everything. Re-check against the code before submitting 1.0.0
+(`docs/RELEASE-1.0.md` P5).
 
-| Apple data type | What it is in Sitara |
-| --- | --- |
-| Contact Info > Name | The name you give, and a friend's name if you invite them |
-| Location > Coarse Location | The current city you pick, which sets the day's hours (typed, never GPS) |
-| User Content > Other User Content | Birth date, time and place (yours, and a friend's once they accept) |
-| Identifiers > User ID | The anonymous Supabase account id |
+| Apple data type | Linked to the user? | Purpose | What it is in Sitara |
+| --- | --- | --- | --- |
+| Contact Info > Name | Yes | App Functionality | The first name you give, and a friend's name if you invite them |
+| Location > Coarse Location | Yes | App Functionality | The current city you pick, which sets the day's hours (typed, never GPS) |
+| User Content > Other User Content | Yes | App Functionality | Birth date, time and place |
+| Identifiers > User ID | Yes | App Functionality | The anonymous Supabase account id |
+| Identifiers > Device ID | Yes | App Functionality | The daily note's push token |
+| Usage Data > Product Interaction | Yes | Analytics, App Functionality | First-party usage events (`docs/analytics.md`); App Functionality because the same events stop good-wish lines repeating |
+| Diagnostics > Other Diagnostic Data | No | Analytics, App Functionality | Our own error reports (no account id, 90 days) and Firebase's SDK diagnostics |
+| Other Data > Other Data Types | No | Analytics | Declared by Firebase's SDK privacy manifests |
 
 Not collected: precise location, contacts, health, financial info, browsing or search history,
-diagnostics, usage data, purchases. The Yesterday check-in and Ask Sitara questions stay on the phone.
+purchases. The Yesterday check-in and Ask Sitara questions stay on the phone.
 
-**Keep these in step with `app/ios/Runner/PrivacyInfo.xcprivacy`.** On 4 Dec 2026 the manifest
-(v0.8.0) lists User ID, Name and Other User Content, but not Coarse Location. Add
-`NSPrivacyCollectedDataTypeCoarseLocation` when the storage build ships. When daily notifications
-ship, add Identifiers > Device ID only if the push token is stored against the account.
+**Keep these in step with `app/ios/Runner/PrivacyInfo.xcprivacy`.** On 6 Dec 2026 (v0.9.7) the
+manifest declares Name, Coarse Location, Other User Content, User ID, Device ID and Product
+Interaction. Other Diagnostic Data for our own error reports is to be added in 1.0.0
+(`docs/RELEASE-1.0.md` B5); Firebase's own manifests cover its part.
 
 ## Pricing, availability and EU trader status
 
@@ -108,7 +112,7 @@ Decided by Hitesh on 5 Dec 2026: Sitara is free and launches in **every country 
 - **Why China mainland is excluded:** distribution there needs extra licensing, and the AI writer behind the readings (Anthropic) isn't offered there.
 - **What including the EU requires:**
   1. **EU Digital Services Act (DSA) trader status.** A "trader" is anyone distributing apps as a business. Sitara qualifies, because ads and paid reads are planned.
-     - **Apple:** declared under Business > Agreements > Compliance > Digital Services Act. Apple checks the email and phone with codes, then needs a document proving your name and address. The address, phone and email show on EU product pages only. Developers report this review can take weeks, and the app isn't sold in the EU until the status is Active.
+     - **Apple:** declared under Business > Agreements > Compliance > Digital Services Act. Apple checks the email and phone with codes, then needs a document proving your name and address. The address, phone and email show on EU product pages only. Developers report this review can take weeks, and the app isn't sold in the EU until the status is Active. **Verified by Apple on 7 Dec 2026; the details are live on the EU App Store.**
      - **Google Play:** declared under Manage account > Account details > About you, then confirmed per app under App content. From 1 Mar 2027 Google shows a trader's phone and address to users worldwide, whatever countries the app is in.
   2. **GDPR.** The privacy policy must cover GDPR (lawful basis, user rights, transfers out of the EU) before the 1.0.0 public release. An EU representative (GDPR Article 27) is likely needed, because Sitara handles EU users' data regularly.
 - **Mac and Vision Pro:** the "make available" boxes are unticked. The app hasn't been tested on either device.
