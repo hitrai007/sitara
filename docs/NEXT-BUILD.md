@@ -1,0 +1,71 @@
+# Next build queue
+
+This file lists the changes approved for the build after v0.9.7. Nothing here is built yet.
+Since 6 Dec 2026 the app is in a feature freeze: about 12 days of testing with 5 to 10 real testers
+before 1.0.0, planned for around 19 Dec. Approved fixes wait here so they ship together in one build,
+not as a run of small builds. Hitesh gives the final go before anyone starts coding them.
+
+When an item ships, move it to `docs/CHANGELOG.md` and update `docs/HANDBOOK.md` in the same commit.
+
+## 1. How the Today screen arrives when you come back (approved 7 Dec 2026)
+
+**Why.** Richa, testing on iPhone, said that coming back to Sitara after a short while feels like
+looking at old content. The screen is exactly as she left it, so nothing says the reading is for now.
+An animated mockup compared the options side by side:
+https://claude.ai/artifact/EpdG4uFjudAihTwJHBmHyT (it shows the proposal next to today's build, has a
+Reduce Motion switch, and explains the reasons). Hitesh reviewed it. Only the greeting and the dot
+made a difference he could notice, so those stay, and two more ideas were dropped (see below).
+
+What each phone shows today, checked in the code at v0.9.7 (main `c61ca86`):
+
+| Phone | What you see while the app starts | Where it is set |
+| --- | --- | --- |
+| iPhone | Plain paper (#F6F2EC). No logo, no text | `app/ios/Runner/Base.lproj/LaunchScreen.storyboard` (a coloured view only); `Info.plist` names it as `UILaunchStoryboardName`; there is no LaunchImage asset |
+| Android 12 and later | The system splash: the app icon centred on the theme's default background (white, or black in dark mode), not on paper. No custom splash is set | `app/android/app/src/main/res/values*/styles.xml` has no `windowSplashScreen*` attributes, so Android uses its defaults |
+| Android 11 and earlier | Plain white (or the theme colour on newer versions), no logo | `res/drawable*/launch_background.xml`, the Flutter template, unchanged |
+
+Then, on every phone, the Flutter app draws its first screen and the reading fades in.
+
+The approved items:
+
+1. **Greeting in the name row.** The small grey row above the date now says "Hitesh" (tap it to see
+   someone else's day). It becomes a greeting with the same tap: "Good evening, Hitesh". A small set of
+   lines for each part of the day: "Good morning" / "Morning", "Good afternoon" / "Hello", "Good
+   evening" / "Evening", and after 10pm "Still up, Hitesh?" or just "Hitesh". One line is picked per
+   part of the day per day, so it does not change on every open. Rules: never "Good night" (people open
+   Sitara at any hour, and it can read as "go away"), never "Welcome back" (it points at the gap), never
+   repeat the good hour. Only on your own day; someone else's day keeps "Priya's day". With no first
+   name, just "Good evening". The part of the day comes from the city's clock, never the phone's zone.
+   *Why in the row, not on a new line:* a separate line would show the name twice, one line apart.
+2. **The dot glides from where you last saw it, in about 500ms.** Today it glides for 2 seconds
+   (`DayArc` in `app/lib/widgets/starfield.dart`). Shorter reads as "time moved" without making you wait.
+   With Reduce Motion it jumps, as it does today.
+3. **Two midnight gaps.**
+   - If the app stays open on screen past midnight, yesterday's reading stays until you leave and come
+     back. It should switch to the new day by itself.
+   - When you open someone else's day, their old reading can show for up to about 30 seconds while the
+     new one loads. It should clear and show "Writing their day" instead.
+4. **Reduce Motion for the reading's fade.** Today the dot respects the phone's Reduce Motion setting
+   (iPhone Reduce Motion, Android Remove animations), but the fade and rise of the reading (`FadeRise`
+   in `app/lib/widgets/common.dart`, and the 520ms fade in `home_screen.dart`) does not. With Reduce
+   Motion on, use a short crossfade (about 150ms) with no rise.
+5. **The Sitara mark on the iPhone launch screen.** The mark (the S with its dot,
+   `design/brand/` or `/mnt/project-files/brand/01-logo/svg/mark.svg`) centred on paper, still, in
+   `LaunchScreen.storyboard`. Apple requires launch screens to be static. When the reading is ready the
+   mark fades out as the reading fades in (about 400ms), with no added delay. If a brand new day takes
+   more than about 2 seconds to write, hand over to the existing "writing your day" screen rather than
+   leaving the mark alone. *Note for Android:* Android 12 and later already shows the app icon, but on
+   white; matching it means setting the splash background to paper and the icon to the mark. Not
+   approved yet; raise it with Hitesh when this item is built.
+
+**Dropped (7 Dec 2026):** a short "settle" of the headline when you come back (fade from 70% with a 4pt
+rise) and jumping back to the top after a long gap. Hitesh found neither noticeable in the mockup.
+
+**Kept out on purpose:** cascades (pieces arriving one after another), spinners, haptics and sound
+(no sound in the app, D32).
+
+## 2. Daily note card on the home screen (approved 7 Dec 2026)
+
+The home screen's daily note card still shows when the note is already on (turned on from Settings).
+A one-line fix was approved for the next build. The daily note thread owns it, together with a docs
+change about the one-note-a-day rule (`docs/daily-note.md`).
