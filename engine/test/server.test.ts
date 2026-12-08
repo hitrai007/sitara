@@ -162,3 +162,22 @@ test("the shared hour suits both, is never in a blocked window, and needs their 
   }
   assert.ok(found >= 15, `a shared hour on most days (${found} of 30)`);
 });
+
+test("Today's \"Tomorrow's good hour\" is the hour the next day's own reading has (8 Dec 2026)", () => {
+  const place = { name: "Mumbai", lat: 19.076, lon: 72.8777, tz: "Asia/Kolkata" };
+  for (let u = 0; u < 6; u++) {
+    const natal = makeNatal({ user_id: `hour${u}`, date: `${1970 + u * 6}-0${1 + u}-1${u}`, time: `1${u}:20`, time_precision: "exact", place } as Parameters<typeof makeNatal>[0]);
+    let prev: ReturnType<typeof makeReading>["reading"] | null = null;
+    const memory: DayMemory[] = [];
+    for (let k = 0; k < 25; k++) {
+      const date = addDays("2026-12-08", k);
+      const { reading, memory: m } = makeReading(natal, place, date, "Asha", memory, prev);
+      if (prev) {
+        const said = prev.home.tomorrow, is = reading.home.window_lines.best;
+        assert.deepEqual([said?.start, said?.end, said?.text.replace("hour tomorrow", "hour today")], [is?.start, is?.end, is?.text], `${u} ${date}`);
+      }
+      prev = reading;
+      memory.push(m);
+    }
+  }
+});

@@ -684,12 +684,19 @@ export function buildReadings(
     let lighterNext: string | null = null;
     const nxt = light.findIndex((l, j) => j > i && l);
     if (nxt >= 0) lighterNext = nxt === i + 1 ? "tomorrow" : WEEKDAYS[new Date(dailies[nxt].date + "T12:00:00Z").getUTCDay()];
-    const nh = i + 1 < dailies.length ? hours[i + 1] : null;
     const pd: PrevDay | null = prev ? { headline_area: prev.headline_area, hard: prev.hard, tone: prev.tone, recent_suits: recent.slice(-7) } : null;
     // deno-lint-ignore no-explicit-any
     const brief = scoreDay(natal, daily, pd, opts);
     brief.prev_headline = prev?.home?.headlines?.before ?? prev?.home?.headline ?? null;
-    if (brief.suits) recent.push(brief.suits);
+    recent.push(brief.suits ?? ""); // one entry a day, blank if none, so the last 7 are 7 days
+    // Tomorrow's hour as tomorrow's own reading will have it: scored with today as its yesterday, because
+    // today's headline area and "good for" line change its pick (fixed 8 Dec 2026: the evening's
+    // "Tomorrow's good hour" could differ from the Tomorrow tab). The frozen v1 mocks keep the old way.
+    let nh = i + 1 < dailies.length ? hours[i + 1] : null;
+    if (nh && brief.rules === "v2") {
+      const asPrev: PrevDay = { headline_area: brief.headline_area, hard: brief.hard, tone: brief.tone, recent_suits: recent.slice(-7) };
+      nh = renderReading(scoreDay(natal, dailies[i + 1], asPrev, opts), firstName, null).home.window_lines.best;
+    }
     const r: any = renderReading(brief, firstName, prev, { lighter_next: lighterNext, next_hour: nh, recent: recentLines.slice(-7).flat() });
     // One small thing, with its 14-day memory carried across the days built here.
     const st = pickSmallThing(brief.user_id, brief.date, brief.small_planets, daily.sun?.sunset ?? null, { ...small, history: smallHistory });

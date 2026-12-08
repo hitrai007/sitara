@@ -524,6 +524,12 @@ what v1 would have said about the same day. The `generator` text also names the 
 rules v2 + AI writer") from the deploy after 1071fca; readings written by 1071fca itself still say
 "rules v1" there by mistake (the label was fixed in the next commit), so use `shadow` for those.
 
+**Tomorrow's good hour (fixed 8 Dec 2026, not deployed yet).** In the evening Today names tomorrow's good
+hour. It was worked out as if tomorrow had no yesterday, but the real reading counts today's headline
+area and recent "good for" lines. Over 1,160 test days the hour differed from the Tomorrow tab on 77
+(about 1 in 15), and only the "Good for" line differed on 371 more. `buildReadings` now scores tomorrow with today as its yesterday, and both match on
+all 1,160. Nothing else in a reading changes. A reading already saved keeps its old line.
+
 The rules turn the chart and the day facts into a **DayBrief**: every fact and decision a reading is
 written from, with no English in it. They are code, not AI, so the same day always gives the same
 brief and we can test it. Code: `engine/src/rules.ts`, function `scoreDay(natal, daily, yesterday)`.

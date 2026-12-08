@@ -77,7 +77,7 @@ export function makeReading(
   const dailies = Array.from({ length: 7 }, (_, k) => buildDaily(natal, addDays(date, k), city));
   const [reading] = buildReadings(
     natal, dailies, firstName, prevReading,
-    recent.map((m) => m.good_for).filter((x): x is string => !!x),
+    recent.map((m) => m.good_for ?? ""),
     recent.map((m) => m.lines_used.filter((l) => !l.startsWith(SMALL_PREFIX))), small,
   );
   // The good wish (6 Dec 2026): Jupiter's hours today and the card's lines, written once with the
