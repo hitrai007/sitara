@@ -65,7 +65,11 @@ class QuietButton extends StatelessWidget {
 
 /// Fades and rises its child in after [delay]. Used to stagger text on every screen.
 class FadeRise extends StatefulWidget {
-  const FadeRise({super.key, required this.child, this.delay = Duration.zero, this.duration = SitaraMotion.slow});
+  const FadeRise(
+      {super.key, required this.child, this.delay = Duration.zero, this.duration = SitaraMotion.slow, this.still = false});
+
+  /// Already in place when first built (the screen around it does the one fade).
+  final bool still;
   final Widget child;
   final Duration delay;
   final Duration duration;
@@ -78,9 +82,25 @@ class _FadeRiseState extends State<FadeRise> with SingleTickerProviderStateMixin
   late final AnimationController _c = AnimationController(vsync: this, duration: widget.duration);
   late final Animation<double> _a = CurvedAnimation(parent: _c, curve: SitaraMotion.ease);
 
+  bool _started = false;
+  bool _rise = true;
+
   @override
-  void initState() {
-    super.initState();
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (_started) return;
+    _started = true;
+    if (widget.still) {
+      _c.value = 1;
+      return;
+    }
+    // Reduce Motion: one short fade, no rise and no waiting in turn (1.0.0).
+    if (lessMotion(context)) {
+      _rise = false;
+      _c.duration = SitaraMotion.reduced;
+      _c.forward();
+      return;
+    }
     Future.delayed(widget.delay, () {
       if (mounted) _c.forward();
     });
@@ -97,7 +117,7 @@ class _FadeRiseState extends State<FadeRise> with SingleTickerProviderStateMixin
     return FadeTransition(
       opacity: _a,
       child: SlideTransition(
-        position: Tween(begin: const Offset(0, 0.15), end: Offset.zero).animate(_a),
+        position: Tween(begin: Offset(0, _rise ? 0.15 : 0), end: Offset.zero).animate(_a),
         child: widget.child,
       ),
     );

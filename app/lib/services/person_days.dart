@@ -113,14 +113,22 @@ class PersonDays {
   /// near a change: an approximation, so the screen should say which place it used.
   static Place? birthPlaceFor(Person f, Place? fallbackCity) => f.birthPlace ?? f.currentPlace ?? fallbackCity;
 
+  /// Keyed by the details and the phone's date, so an edit or a new day asks again.
+  static String _keyFor(Json body) {
+    final now = DateTime.now();
+    return '${jsonEncode(body)}|${now.year}-${now.month}-${now.day}';
+  }
+
+  /// True when [of] can answer at once, with no wait for the server.
+  static bool has(Person f, {Place? fallbackCity}) =>
+      birthPlaceFor(f, fallbackCity) != null && _cache.containsKey(_keyFor(body(f, fallbackCity)));
+
   /// Fetches (or returns the cached) days for this person. Null when offline, not configured, or
   /// there is no place at all to work from.
   static Future<PersonDays?> of(Person f, {Place? fallbackCity}) {
     if (!Engine.on || birthPlaceFor(f, fallbackCity) == null) return Future.value(null);
     final b = body(f, fallbackCity);
-    // Keyed by the details and the phone's date, so an edit or a new day asks again.
-    final now = DateTime.now();
-    final key = '${jsonEncode(b)}|${now.year}-${now.month}-${now.day}';
+    final key = _keyFor(b);
     final hit = _cache[key];
     if (hit != null) return Future.value(hit);
     return _inflight[key] ??= _fetch(b).then((v) {

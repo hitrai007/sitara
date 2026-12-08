@@ -85,7 +85,7 @@ Sent by the app (whitelist in `engine/src/server/events.ts`; anything else is dr
 | `wish_skip` | none | "Not today" tapped | tells us if the card annoys |
 | `wish_compose` | from (card/menu/person) | writing sheet opened | |
 | `wish_sent` | from, in_hour, starter, edited | a wish handed to the share sheet | does the moment work? |
-| `fake_door` | door, answer (option id), notify | a coming-soon question answered | demand for each future feature |
+| `fake_door` | door, answer (option id), notify | a coming-soon question answered; since build 19 also a tap on the Ask Sitara field, where `answer` is the example question showing: `opt0` heavy day, `opt1` talk went wrong, `opt2` good week to decide, `opt3` talk to someone added, `opt4` hard conversation (once a day each) | demand for each future feature, and which question brings people to Ask Sitara (`analytics.fake_doors`) |
 | `ask_sent` | none | an Ask Sitara question sent | demand (the typed question is never sent) |
 | `note_prompt` | result | daily note ask answered | opt-in funnel |
 | `app_error` | where, code, platform, version, os_major, wait_s | a fault on the phone (v0.9.6, error plan). **Stored in `ops_events` without the account id**, not in `engine_events`; kept 90 days | what breaks, how often, on which build (`analytics.errors`) |

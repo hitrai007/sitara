@@ -2,16 +2,32 @@
 
 Versions match `app/pubspec.yaml` and annotated git tags. Details for developers: `docs/HANDBOOK.md`.
 
-## v1.0.0 (build 18, prepared 7 Dec 2026): first public release
+## v1.0.0 (build 20, 8 Dec 2026, TestFlight, tag `v1.0.0`)
 
-The same app as v0.9.7, plus two release changes, decided by Hitesh on 7 Dec 2026 so the build can
-go to App Review early while the soak goes on (`docs/RELEASE-1.0.md`). Polish waits for 1.0.1.
+- **A reinstall starts fresh on Android** (handbook 8.5). Android was backing up Sitara's data to the
+  person's Google account and putting it back on install. That is now off. Updates keep everything.
+- **If the account was deleted,** the app opens the start screen instead of staying on "We could not open
+  today's reading". If only the sign-in was lost, the day opens as usual.
+- **While a day is being written,** the screen says "Putting tomorrow in words" (or your day, or their
+  day), with calmer lines under it. The first facts fade in once there is room for them. Before, the last
+  row could show with the "g" of "Evening" cut off.
 
-- **Version 1.0.0**, build 18 (`app/pubspec.yaml`, `kAppVersion`). App Store Connect shows it as 1.0.
-- **iPhone privacy manifest** declares Other Diagnostic Data (not linked to the account) for Sitara's
-  own error reports, matching the App Privacy answers.
-- Server side since v0.9.7 (no app change): evening and afternoon headlines agree with the rows shown
-  (PR 10).
+## v1.0.0 (build 19, 8 Dec 2026, TestFlight; with engine rules v2 live)
+
+- **Ask Sitara** shows four new example questions, the real reasons people come ("Why does today feel
+  heavy?"). A tap counts which one was showing, never what is typed. Answers are still "Coming soon".
+
+## v1.0.0 (build 18, 7 Dec 2026, TestFlight)
+
+- **How Today arrives** (handbook 8.3): a quiet greeting with your first name ("Good evening, Hitesh"),
+  by your city's clock; the dot glides from where you last saw it in half a second; both phones open on
+  the Sitara mark on paper, which fades into the reading.
+- **Midnight:** with the app open, the screen moves to the new day by itself. Someone else's day shows
+  "Writing their day" while it loads, never their old reading.
+- **Reduce Motion** works on iPhone too, and turns every entrance into a short fade.
+- **Fixes:** the daily note card stays away when the note is already on. "You and Riya" shows your real
+  Moon sign (some people saw "Leo"). Someone else's good hour line says their name, not "{name}".
+- **iPhone privacy manifest** lists our own error reports (not linked to the person).
 
 ## v0.9.7 (6 Dec 2026)
 

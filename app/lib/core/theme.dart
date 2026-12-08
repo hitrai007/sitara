@@ -78,4 +78,15 @@ class SitaraMotion {
   static const calm = Duration(milliseconds: 520);
   static const slow = Duration(milliseconds: 900);
   static const ease = Curves.easeOutCubic;
+
+  // Coming back to Today (1.0.0, docs/HANDBOOK.md 8.3 "How Today arrives").
+  static const arrive = Duration(milliseconds: 400); // launch mark out, whole reading in
+  static const glide = Duration(milliseconds: 500); // the day's dot, from where you last saw it
+  static const glideWait = Duration(milliseconds: 300); // lets the phone's own opening animation finish
+  static const reduced = Duration(milliseconds: 150); // the only fade with Reduce Motion
 }
+
+/// The phone asks for less motion: Android's Remove animations, or iPhone's Reduce Motion. Flutter
+/// reports the two separately, so checking only `disableAnimations` misses every iPhone.
+bool lessMotion(BuildContext context) =>
+    MediaQuery.disableAnimationsOf(context) || MediaQuery.of(context).reduceMotion;

@@ -5,7 +5,7 @@ asking anyone. It explains what was built, how, and **why**. Keep it current: **
 changes behaviour, copy rules, data shapes or setup updates this file in the same commit** (project
 rule, Hitesh, 4 Dec 2026).
 
-Last updated: 7 Dec 2026 (IST): version 1.0.0 (build 18) prepared for App Review; release checklist in 14.6 and `docs/RELEASE-1.0.md`. Last tagged build 0.9.7 (version code 17). Covers
+Last updated: 8 Dec 2026 (IST), with a reinstall starts fresh (8.5). App version 1.0.0 (build 20, tested by Hitesh, on TestFlight and tagged `v1.0.0` on 8 Dec 2026). Covers
 everything built or decided up to decision D101 in the decisions log (write on open: branch `claude/engine-on-open`).
 
 Companion documents (read them when you work in that area; this handbook summarises each):
@@ -217,7 +217,7 @@ Sitara.
 **1 Dec:** D47 invisible anonymous account, consent as one quiet line. D48 tappable planet
 explainers plus pages on sitara.today. D49 "This day is for" sheet with other people. D50 "Get
 Sitara" link once per added person. D51 Google sign-in only in Settings and after a second person.
-D52 intro subheading. D53 no time-of-day greeting. D54 reading changes before, during and after the
+D52 intro subheading. D53 no time-of-day greeting (changed 7 Dec 2026: the name row greets by the city's clock, 8.3). D54 reading changes before, during and after the
 good hour.
 
 **2 Dec:** D55 Bindu logo on a paper tile. D56 intro leads with "How is your day?". D57 Edit per
@@ -375,12 +375,14 @@ breathes on a 4.5 s cycle. With "remove animations" on, only the still Bindu sho
 simplified real star patterns in `widgets/constellation.dart`), centred in the open space directly
 above the sign word: they drift in, settle, link up, hold a beat, then soften. The text stays clean. Loading uses `ConvergingDots`. Home
 has the `DayArc` with the Bindu dot at now and no drifting dots at all (removed 4 Dec 2026: on
-Hitesh's phone they drifted over the headline, which breaks D60); the reading itself never moves. Guardrails: honours Android's remove-animations setting
-(`MediaQuery.disableAnimations`), tickers stop when the app is not drawing, no new text animation.
+Hitesh's phone they drifted over the headline, which breaks D60); the reading itself never moves. Guardrails: honours Android's Remove animations and
+iPhone's Reduce Motion (`lessMotion(context)` in `core/theme.dart`; Flutter reports the two separately,
+and before 1.0.0 the app only checked the Android one, so iPhones were ignored), tickers stop when the app is not drawing, no new text animation.
 
-**Transitions** (`SitaraMotion`): `quick` 280ms, `calm` 520ms, `slow` 900ms, curve `easeOutCubic`.
+**Transitions** (`SitaraMotion`): `quick` 280ms, `calm` 520ms, `slow` 900ms, curve `easeOutCubic`; for
+coming back to Today (8.3) `arrive` 400ms, `glide` 500ms and `reduced` 150ms.
 Every route change uses `calmRoute()` (crossfade with 2% rise). Text enters with `FadeRise`
-(staggered fade and small rise). Haptics: light impact on primary buttons, selection clicks on
+(staggered fade and small rise; with Reduce Motion one 150ms fade, no rise, no stagger). Haptics: light impact on primary buttons, selection clicks on
 pickers and chips, medium impact on reveals.
 
 ### 4.3 Logo in the app, layout, sound
@@ -677,9 +679,9 @@ Install CocoaPods only if a future plugin lacks a Swift package (Flutter will th
   `rsvg-convert -w 1024 -h 1024 -b '#f6f2ec' design/logo/icon-full.svg -o AppIcon-1024.png`. The
   `-b` flag fills the background, so the PNG has no alpha channel (Apple rejects icons with alpha).
   iOS rounds the corners itself; do not round them in the file.
-- **Launch screen:** `Runner/Base.lproj/LaunchScreen.storyboard` is a plain paper background
-  (`#F6F2EC`, `SitaraColors.paper`), no logo and no text, so the first frame of the intro follows
-  without a flash.
+- **Launch screen:** `Runner/Base.lproj/LaunchScreen.storyboard` shows the Sitara mark, still, centred on
+  paper (`#F6F2EC`, `SitaraColors.paper`), from `Assets.xcassets/LaunchMark.imageset` (132pt, made with
+  `rsvg-convert` from `design/brand/01-logo/svg/mark.svg`). Android matches it. See "How Today arrives" in 8.3.
 - **Light only:** `UIUserInterfaceStyle = Light`, because the app has only a light theme
   (`core/theme.dart`). Without it, iOS dark mode would tint system sheets dark over a light app.
 - **Export compliance:** `ITSAppUsesNonExemptEncryption = false`. The app uses only standard HTTPS,
@@ -928,7 +930,10 @@ by the city's clock (`cityMinutesNow`, `hourStateFor`). Top to bottom:
    moving with time (checked once a minute). Tap it for `showDayArcSheet`: the time now (city time),
    today's good hour (ahead, now or earlier) and tomorrow's. No caption under it (the old "your day"
    hint went in the declutter).
-4. **Name** with a chevron, opening "This day is for" (8.4).
+   While you are away the dot stays where you last saw it; when you come back it waits 300ms (the
+   phone's own opening animation) and glides to now in 500ms (1.0.0; before, 2 seconds).
+4. **Greeting** with your first name and a chevron, opening "This day is for" (8.4). See "How Today
+   arrives" below. Someone else's day says "Riya's day".
 5. **Headline** (Fraunces 31), one per state from the engine: before ("A good day that gets better
    from 2:46pm."), during ("The clearest part of your day is now, until 3:38pm."), after ("A quiet
    evening."), or, after the hour but before 5pm, the afternoon ("A slower afternoon. Keep it light.").
@@ -1001,10 +1006,12 @@ by the city's clock (`cityMinutesNow`, `hourStateFor`). Top to bottom:
    "Why this reading?", so your own reading reads in one go (Hitesh disliked it in the middle of the
    reading; agreed 6 Dec). Before, it sat right after the day parts. "Ask Sitara" in Fraunces with a "COMING SOON" pill (was "Early access" until
    5 Dec 2026; Hitesh chose "Coming soon" because answers are not open to anyone yet), the line "Talk through your day, the
-   people in it, or your home.", and a field whose placeholder types example questions built from the
-   reading (`askExamples`): one from the slowest part of the day ("Why does my morning feel low?"), one
-   about the first person on your list ("Is tonight good to talk to Riya?"), "Should I speak up
-   tomorrow?" and "Where should my desk face?". It types, holds 1.8 s, erases, and stops while the field
+   people in it, or your home.", and a field whose placeholder types example questions (`askExamples`):
+   "Why does today feel heavy?", "Why did that talk go wrong?", "Is this a good week to decide?" and "Is
+   tonight good to talk to Riya?" (the first person on your list, else "Is tonight good for a hard
+   conversation?"). Since build 19 (Hitesh, 7 Dec 2026) these are the real reasons people come; before,
+   they were built from the reading. A tap on the field counts which one was showing (`docs/analytics.md`
+   5), never what is typed. It types, holds 1.8 s, erases, and stops while the field
    has focus or text; with remove-animations on, whole questions swap every 3.5 s. Sending (arrow or the
    keyboard's send key) keeps the question on the phone (`ask_questions`, D12) and opens an honest
    sheet: the question, then "Not open yet." and "You're on the list, and we'll tell you here when it
@@ -1060,17 +1067,47 @@ most like to know about you two?" (Where we click, Where we clash, Our best days
 time). Before v0.9.4 the pair card fell through to the Planning question.
 
 While loading, `ConvergingDots` replaces a spinner. With the engine, if the day is not on the phone yet,
-home shows "Writing your day" (or "Writing tomorrow") with "This takes a few seconds." The server
+home shows "Putting your day in words" (or "Putting tomorrow in words") with "Just a moment." The server
 sends the engine's facts first, in about a second, and the screen then fills in the good hour (time
-and its line) and how each part of the day feels, under "The rest is on its way.", until the written
+and its line) and how each part of the day feels, under "Your good hour is already here." (kept at
+"Just a moment." when there is no good hour or today's is over), until the written
 reading arrives and fades in (`_WritingDay`, v0.9.3). On a normal open it tells the server and pulls
 quietly in the background, and reloads if anything changed. No dots drift on
-reading screens (removed 4 Dec 2026, D60).
+reading screens (removed 4 Dec 2026, D60). The words changed in build 20 (Hitesh, 8 Dec 2026): "Writing
+tomorrow" and "The rest is on its way" described our machinery and made people count the wait. The code
+and other parts of this handbook still call this screen the writing view, or "Writing your day".
+
+**How Today arrives (1.0.0, approved by Hitesh 7 Dec 2026).** Why: Richa said that coming back to
+Sitara felt like looking at old content, because nothing on the screen said "this is for now".
+
+- **Launch mark.** Both phones open on the Sitara mark, still, centred on paper. iPhone:
+  `LaunchScreen.storyboard`. Android 12 and later: `windowSplashScreen*` in `values-v31` and
+  `values-v33/styles.xml` with `drawable/splash_mark.xml`. Older Android: `drawable/launch_background.xml`
+  with `launch_mark.xml`. Flutter's first frames draw the same mark in the same spot (`LaunchMark`,
+  `widgets/launch_mark.dart`, in a 132 point box), then it fades out in 400ms over the reading. It adds no wait. If a
+  new day is still being written after 2 seconds, "Writing your day" takes over. To change the size,
+  change all of these together or the mark jumps. Dark mode opens on paper too (there is no
+  `values-night`), and `MainActivity` removes Android's own splash exit animation.
+- **Greeting** (`core/greeting.dart`). By the city's clock: 4am to noon "Good morning, Hitesh" or
+  "Morning, Hitesh"; noon to 5pm "Good afternoon" or "Hello"; 5 to 10pm "Good evening" or "Evening";
+  10pm to 4am "Still up, Hitesh?" or just "Hitesh". One line per part of the day per day, so it does not
+  change on every open, and the night keeps its line across midnight. First name only; with no name,
+  just "Good evening". Never "Good night" (it can read as "go away") or "Welcome back" (it points at the gap).
+- **One piece.** On a fresh start or a new day the whole reading arrives together. The line by line
+  entrance (`FadeRise`) stays for the first reading after onboarding and for changing tab or person.
+- **Midnight.** While the app is open, home checks the city's clock once a minute. At midnight it moves
+  to the new day's Today, from the top, by itself (also under an open sheet). The same check keeps the greeting, headline and
+  NOW in step with the clock.
+- **Someone else's day** that is not on the phone yet shows "Putting their day in words" with "Back to your day"
+  (`WritingTheirDay`). Before, the last reading stayed on screen for up to 30 seconds.
+- **Left out on purpose:** a "settle" of the headline and jumping to the top after a gap (Hitesh did not
+  notice either in the mockup, https://claude.ai/artifact/EpdG4uFjudAihTwJHBmHyT), spinners, haptics, sound.
 
 **Notification ask** (`_NotifyAsk`, D30, revised 2 Dec 2026): never on the first visit, which is
 about a good first impression. On a later visit it appears once the reader scrolls past "Now" to the
 remedy divider, only on a day with something still ahead (not after the good hour), at most once per
-session and twice in total, never on someone else's day. Honest copy until notifications
+session and twice in total, never on someone else's day, and never when the note is already on (`store.noteOn`,
+1.0.0; before, turning it on from Settings did not stop the card). Honest copy until notifications
 exist: "Daily notes are almost ready. Say yes and yours will start with your good hour, around 7am,
 as soon as they switch on." On yes: "Thank you. We'll start your daily note as soon as it's ready."
 In builds with the daily note (12) the card becomes "Want your good hour each day?" / "One short note
@@ -1078,7 +1115,7 @@ a day with your good hour. You choose when it comes." / "Yes, please" or "Not no
 said yes to the old card get "Your daily note is ready" once.
 
 **Someone else's day** uses the engine's `home_third` copy ("it isn't Richa", "the people around
-them"), swapped in by `Reading.personalised`; "How you feel" becomes "How Richa feels".
+them"), swapped in by `Reading.personalised` (since 1.0.0 in the good hour lines too; before, they could show a raw "{name}"); "How you feel" becomes "How Richa feels".
 
 ### 8.4 People and the friend loop (`features/people/`, v0.7.0)
 
@@ -1313,6 +1350,34 @@ was deleted. Try again in a bit." and nothing is cleared, so a failed delete nev
 Any future table holding a user's data (the engine's birth-details row included) must reference
 `auth.users (id) on delete cascade` so this one call keeps deleting everything.
 
+**A reinstall starts fresh (build 20, 8 Dec 2026).** Hitesh removed the app, installed it again and his day
+was already there, even after clearing the app's data. The app has no device id. Android backs up every
+app's data to the person's Google account unless the app says no, and puts it back on install; we had
+never said no. Two things were wrong with that: birth details, the sign-in and the details of people you
+added (which we say stay on the phone, D83) were going to Google's backup, and after Delete my data a
+reinstall could bring the details back with an account that no longer existed, stuck on "We could not
+open today's reading".
+
+- **Backup is off on Android:** `allowBackup="false"` in `AndroidManifest.xml`, and
+  `res/xml/no_backup.xml` for Android 12 and later (Google backup and moving to a new phone). Updating
+  the app keeps everything; only removing it starts fresh.
+- **The trade-off:** a new phone or a reinstall means entering your details again, and people you added
+  do not come back, until Google sign-in is built (D51).
+- **iPhone:** removing the app removes its data, so a reinstall already starts fresh. Restoring a whole
+  iPhone from a backup can still bring the app's data back, added people included. Not changed in
+  build 20, and read from the code, not tried on a device.
+- **The account is gone** (an old backup came back, or we removed the account): the app clears the phone
+  and opens the start screen. `services/account_gone.dart` reads the sign-in server's answers and acts only
+  on "refresh_token_not_found" or "user_not_found". No connection, a busy server or any other error never
+  clears anything.
+- **Only the sign-in is lost** (the details are still on the phone, the new sign-in has no row): the app
+  saves the details again under the new sign-in and opens the day (`Engine.ensureToday`). The old
+  account's row stays on the server, because nobody can sign in to it any more. Friend links belong to
+  the old account and do not move.
+- **Also fixed here:** calls that needed a sign-in at the same moment each made an account (three were
+  seen); they now share one. A day that arrived without the birth chart now fetches the chart instead of
+  showing the error screen.
+
 **Consent and storage timing.** The intro line now says birth details are kept in your private
 account. That is true only once the engine's birth-details table and sync are live, so this build is
 not for real users before then; the privacy policy goes live with that storage build. Until then birth
@@ -1398,7 +1463,7 @@ written reading; they never change when the reading arrives (`docs/server-api.md
 
 ### 10.1 How a reading is made, in one page
 
-The full guide, with the astrology explained from zero, is `docs/ENGINE.md` (branch `engine-v1`).
+The full guide, with the astrology explained from zero, is `docs/ENGINE.md`.
 This is the summary a newcomer needs.
 
 ```
@@ -1430,10 +1495,24 @@ Birth details (date, time, place)          Where the person is today (city)
   so it can be tested and backtested. Key tunings: a day reads as "slower" about 1 day in 7 (D80;
   the first draft made it 1 in 4, which is heavy for a soothing app); what the good hour suits comes
   from 99 hand-reviewed lines with time-of-day tags and no repeat within 7 days (D81).
+- **Rules v2 (7 Dec 2026, the default) makes readings more personal.** v1 gave most people in a
+  city the same few good hours and its Why this line wrongly claimed the hour's planet suited the
+  Moon sign (it really tested the rising sign). v2 tests the hour's planet against both the Moon
+  sign and the rising sign, adds the planet's strength at birth and the person's current dasha
+  "chapter", breaks ties fairly per person, and adds the fast planets' transits counted from the
+  birth Moon (Phaladeepika 26). Jupiter and Saturn count only a little, can never on their own make
+  a day read as slower, and are never named as transits (no "Sade Sati"). A new "Your chapter" line
+  appears under Why this, exact birth times only, only when the chapter planet rules the good hour
+  or chose the small thing, at most every 3 days. Each reading also stores what v1 would have said
+  (`shadow`, never shown) so the two can be compared with real feedback later. Same-city identical
+  hours fell from 26 to 21 percent; slower days stay about 1 in 7 (14.5 percent). Old vs new for 24
+  people: https://claude.ai/artifact/WaGtr4zTCi3zKzTjS1VvGF . Full detail: `docs/ENGINE.md`,
+  "Rules v2". Guna milan (couple matching) and Ashtakavarga are built and tested in `engine/src`
+  but not used by any reading yet.
 - **Step 4 is the only AI.** It may only rephrase; it never chooses a fact, time or remedy. Claude
   Sonnet 5.5 was chosen over the cheaper Haiku 5.5 after two blind tests judged by Hitesh (24 and 27
-  of 35 days; it also broke fewer rules) (D82). The prompt never sees birth details, only the first
-  name and the day's facts. Every reading records a `writer` field (model, attempts, fallback,
+  of 35 days; it also broke fewer rules) (D82). The prompt never sees a name, birth details or an
+  account id (since 5 Dec 2026), only the day's facts. Every reading records a `writer` field (model, attempts, fallback,
   problems, tokens) for monitoring.
 - **The engine is reusable.** `engine/` imports nothing from the app; the calculation files import
   nothing Sitara specific, so another app can take steps 1 and 2 alone (Hitesh's requirement, 4 Dec).
@@ -1731,7 +1810,7 @@ forever, Send doing nothing on an iPhone) left no trace at all; this is why it e
 | Fault | What happens | Where in code |
 | --- | --- | --- |
 | AI writer fails (no credit, key, outage, failed checks) | Template wording, nothing else different; `api_error` email | `writer/writer.ts`, `_shared/common.ts` `writeLive` |
-| AI writer slow | Facts show at once. After 10 s the writing view adds "Taking a little longer than usual." At 10 s after the facts the server stops waiting, saves and sends the template, and that day stays in template wording (a reading never changes once seen). Measured 6 Dec: the writer takes 1.9 to 2.6 s, so this trips only in an outage | `WRITE_LIMIT_MS` in `_shared/common.ts`; `_SlowLine` in `home_screen.dart` |
+| AI writer slow | Facts show at once. After 10 s the writing view adds "Still finding the right words." At 10 s after the facts the server stops waiting, saves and sends the template, and that day stays in template wording (a reading never changes once seen). Measured 6 Dec: the writer takes 1.9 to 2.6 s, so this trips only in an outage | `WRITE_LIMIT_MS` in `_shared/common.ts`; `_SlowLine` in `home_screen.dart` |
 | No connection, today already on the phone | The reading shows, with "Offline. Showing what you saw earlier." under the date | `Engine.trouble`, home date header |
 | No connection, nothing on the phone | "No connection right now. Your reading will be here as soon as you are back online." It tries again by itself every 20 s and on Try again | `_onTrouble` in `home_screen.dart` |
 | Server error | "We could not open today's reading. Please try again in a moment." with Try again | home error view |
@@ -2205,6 +2284,8 @@ so 1.0.0 is build 18 or higher. When the version changes, also change `kAppVersi
 - **Queued:** a website section for the friend loop, proposed 3 Dec 2026
   (https://claude.ai/artifact/GEnBYoR2dp5Pqya8TDUvxo); a lawyer's pass on the privacy policy before
   public launch.
+- **Next app build:** approved changes waiting for the next build (feature freeze since 6 Dec 2026)
+  are listed with their reasons in `docs/NEXT-BUILD.md`.
 
 ## 16. Code reference: every file and public symbol
 
@@ -2220,7 +2301,7 @@ styles), `buildSitaraTheme()` (Material 3 theme), `calmRoute(page)` (fade and ri
 **`core/time_format.dart`**: `LocalClock.fromIso(iso)` reads hour and minute from the string;
 `format()` gives "4:05pm" or "4pm". `formatSpan(start, end)` gives "4:05 to 5pm". `formatContractDate`
 gives "Tuesday, 1 December". `formatBirthDate`. `sameOffsetAsPhone(iso)` decides whether to label
-times with the city. `greetingFor(hour)`. `weekdayOf(date)`, `shiftContractDate(date, days)`,
+times with the city. `weekdayOf(date)`, `shiftContractDate(date, days)`,
 `ourReadOfYesterday(theme)` ("We read it as a day that leaned towards X."), `pastTheme(theme)` ("Today leans towards X." to "It leaned towards X.", else null).
 
 **`core/zodiac.dart`**: `tropicalSunSign(dob)`, `signElement` (fire, earth, air, water),
@@ -2243,8 +2324,12 @@ times with the city. `greetingFor(hour)`. `weekdayOf(date)`, `shiftContractDate(
 `protectPromptShown`, `debugMinutes`, `fakeDoorTaps`, `fakeDoorNotify`, `fakeDoorAnswers`; `update()`; `reset()` (back to a fresh install, used by Delete my data);
 `timeKnown`. `Person` holds name, date, time mode, time, place and its mock `personaId`. `ProfileScope.of/read`.
 
+**`core/greeting.dart`** (1.0.0): `greetingFor(name, minutes, date)`, the name row's greeting (8.3).
+
+**`widgets/launch_mark.dart`** (1.0.0): `LaunchMark`, the launch screen's mark over the first frames (8.3).
+
 **`widgets/common.dart`**: `SitaraButton` (pill, dark or light, haptic), `QuietButton` (text),
-`FadeRise` (staggered entrance), `StepLayout` (onboarding question layout with back and dots),
+`FadeRise` (staggered entrance; `still` skips it), `StepLayout` (onboarding question layout with back and dots),
 `SignChip` (labelled sign).
 
 **`content/planets.dart`**: `Glossary.load()` (called in `main`) reads `assets/content/glossary.json`
@@ -2298,6 +2383,8 @@ stories), `myHourForInvite` (stale-hour rule), `InviteCardImage` (link preview c
 **`services/push.dart`** (daily note): `Push` (`init` from build-time Firebase values, `on`, `state` as `NoteState` off, on, paused or blocked, `refresh`, `enable`, `setMinutes`, `setPaused`, `forget`, `changes`). Registers the phone's push token with the server through `save_push_device`; the server sends the note. Full guide `docs/daily-note.md`.
 **`features/settings/delete_data.dart`**: `showDeleteDataSheet`.
 
+**`services/account_gone.dart`** (build 20): `AccountGone` (the http client given to Supabase; spots a deleted account), `AccountGone.cleared` (Home listens and opens the start screen), `clearPhone` (shared with Delete my data). See 8.5. Tests: `test/account_gone_test.dart`.
+
 **`data/cities.dart`** (v0.7.1): `City`, `loadCities()` (reads `assets/content/cities.tsv` once), `searchCities(all, query, limit, prefer)` (name prefix first, the preferred country first, old names such as Bombay map to new).
 
 **`features/home/reading_v5.dart`** (v0.5.0 redesign): the pieces of the reading layout in 8.3: `HoursBlockV5` (the good hour block), `DayPartsV5` and `_PastPart` (the day in parts, past parts folded), `MovedAreasV5`, `OneRemedyV5`, `WhyTaggedV5`; helper `minutesOnDay(iso, date)`.
@@ -2323,7 +2410,7 @@ chart; notification ask on scroll; edit details), `HourState`, `cityMinutesNow`,
 `_ReadingView` (the layout in 8.3, with `day` -1, 0 or 1), `_GetSitara`, `_TopBar`, `DaySwitch` (the Yesterday, Today, Tomorrow pill), `_YesterdayCheck`, `checkInReply`,
 `_DebugBar`, `_NotifyAsk`.
 
-**`features/home/ask_sitara.dart`**: `AskSitaraTile(questions)`, the Ask Sitara door, its typing placeholder and its sheet; `askExamples(v5, friends, nowMinutes)`.
+**`features/home/ask_sitara.dart`**: `AskSitaraTile(questions)`, the Ask Sitara door, its typing placeholder and its sheet; `askExamples(friends)`.
 
 **`features/home/home_widgets.dart`**: `bandColor`, `SectionLabel`, `timeSpans` (violet times),
 `HourBlock`, `ChapterList`, `AreaList`, `ExpandSection`, `WhyContent`, `RemedyContent`,
@@ -2338,7 +2425,7 @@ warm or neutral only, never a flaw, D42), `assets/content/glossary.json`; `asset
 the site's `assetlinks.json` uses. The Kotlin namespace stays `app.sitara.sitara`.
 
 **Tests:** `test/core_test.dart` covers time formatting, Sun sign boundaries, parsing of every mock,
-the unknown-time persona, and the one-story rule. `test/cities_test.dart` covers city search (prefix order, old names, preferred country). The daily note branch adds `test/note_time_test.dart`. `test/reveal_layout_test.dart` (v0.9.7) renders the reveal and the Sun sign reveal on four real screen sizes at three text sizes and fails on any overflow; it warms up the bundled fonts first and reads `traits.json` straight from disk, because the asset loader can hang inside a widget test. Engine tests run with Node (`docs/ENGINE.md`).
+the unknown-time persona, and the one-story rule. `test/cities_test.dart` covers city search (prefix order, old names, preferred country). The daily note branch adds `test/note_time_test.dart`. `test/reveal_layout_test.dart` (v0.9.7) renders the reveal and the Sun sign reveal on four real screen sizes at three text sizes and fails on any overflow; it warms up the bundled fonts first and reads `traits.json` straight from disk, because the asset loader can hang inside a widget test. `test/arrival_test.dart` (1.0.0) covers the greeting, the dot, Reduce Motion, the launch mark, the daily note card, your Moon sign and the name in someone else's good hour lines; call `rootBundle.clear()` before pumping home twice, or the cached asset load never finishes. Engine tests run with Node (`docs/ENGINE.md`).
 
 ## 17. Conventions and hard rules
 
@@ -2363,7 +2450,7 @@ the unknown-time persona, and the one-story rule. `test/cities_test.dart` covers
 
 ## 18. Known gaps, open questions and who owes what
 
-As of 6 Dec 2026 (v0.9.7). Update this section whenever an item closes.
+As of 7 Dec 2026 (1.0.0 built, not yet tested by Hitesh). Update this section whenever an item closes.
 
 ### 18.1 Hitesh's open tasks (only he can do these)
 
@@ -2451,6 +2538,9 @@ slow motion theme, honest notification copy, Supabase anonymous accounts. Every 
 | 1 Dec 2026 | v0.1.1 | After Grok's review: one story per day, type-only hour block, chapters, only moved areas, plain Why, wider window for unknown birth time, coming-soon follow-up question |
 | 1 Dec 2026 | v0.2.0 | Forecast-first voice ("It's the sky, not you, and it passes"), voice guide, what-the-hour-suits, when-it-gets-better look-ahead |
 | 1 Dec 2026 | | App named "Sitara" on the home screen; INTERNET permission for fonts; release APK side-loaded on Hitesh's phone; this handbook |
+| 8 Dec 2026 | 1.0.0 (build 20) | A reinstall starts fresh on Android: backup is off (8.5). A deleted account opens the start screen instead of an error; a lost sign-in saves the details again. "Putting tomorrow in words" replaces "Writing tomorrow". Tested by Hitesh; TestFlight and tag `v1.0.0` 8 Dec |
+| 7 Dec 2026 | 1.0.0 (build 19) | Ask Sitara's new example questions, and which one was showing when the field is tapped. On TestFlight 8 Dec, right after engine rules v2 went live |
+| 7 Dec 2026 | 1.0.0 (build 18) | How Today arrives (8.3): greeting in the name row, the dot glides in 500ms, the Sitara mark on both launch screens, the app moves to the new day at midnight, "Writing their day", Reduce Motion on both phones. Fixes: no daily note card when the note is on; "You and Riya" no longer shows "Leo" when your Moon sign is not in your profile; "{name}" in someone else's good hour lines. iPhone privacy manifest lists error reports. Test APK first; stores after Hitesh's test |
 | 6 Dec 2026 | v0.9.7 | Final fixes from the v0.9.6 tests (version code 17, branch `claude/final-fixes-*`): fonts bundled in the app (no Google call, no first-open font swap), date and time wheels no longer rebuild per tick, name step closes the keyboard before moving on (together: the stutter on the first screens); birth-time ask greets by first name; reveal shrinks to fit instead of overflowing, with a 25-case screen-size test; invite link preview image always served from `sitara.today/i/CODE/card.png` (sitara-web PR 6). "Find our hour" card never shows a lone "You ?" (fetches tomorrow's hour late in the day, whole no-hour card). Install source (Hitesh: "which ad or channel brought each install"): one `install` event per install from the Play referrer or an iPhone /get tap, daily note sent and failed counts, country split, SQL 0011 and website 0004. The Settings sound toggle was already removed in v0.9.4 |
 | 6 Dec 2026 | (server) | Evening and afternoon headlines after the good hour follow the shown rows and name a stuck stretch ("An even evening, with a slow patch until 5:56pm."); engine only, branch `claude/headline-agree-*` |
 | 6 Dec 2026 | v0.9.6 | Fixes from the v0.9.5 tests (branch `claude/error-states-*`): blank birthplace for an added person no longer hangs (falls back to their current city, then yours), 20 s limit with Try again on someone's day, iPhone share sheet (iOS 26 origin), close × on tall sheets, invite link preview image. Theme carry-over and no repeated headline across Yesterday, Today, Tomorrow; "if" part lines; stuck stretch in both parts; "Suits tomorrow's Moon"; one Coming soon pill on fake doors; About Sitara row; daily note ask previews tomorrow's note; share card in first person with the date and an invite link. Error plan (11.7): offline and slow lines, 10 s template fallback, unlinked error reports, Update screen, new alerts, SQL 0010 |

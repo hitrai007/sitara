@@ -3,6 +3,8 @@ import 'dart:math';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+
+import '../core/theme.dart';
 import 'package:flutter/scheduler.dart';
 
 /// Motion theme (approved 2 Dec 2026): slow motion where there is no reading, stillness where
@@ -70,7 +72,7 @@ class _StarfieldState extends State<Starfield> with SingleTickerProviderStateMix
 
   @override
   Widget build(BuildContext context) {
-    final still = MediaQuery.of(context).disableAnimations;
+    final still = lessMotion(context);
     final listenables = <Listenable>[_time, if (widget.gather != null) widget.gather!];
     return IgnorePointer(
       child: RepaintBoundary(
@@ -162,7 +164,7 @@ class _ConvergingDotsState extends State<ConvergingDots> with SingleTickerProvid
 
   @override
   Widget build(BuildContext context) {
-    final still = MediaQuery.of(context).disableAnimations;
+    final still = lessMotion(context);
     return SizedBox.square(
       dimension: 64,
       child: AnimatedBuilder(
@@ -206,20 +208,49 @@ class DayArc extends StatefulWidget {
   State<DayArc> createState() => _DayArcState();
 }
 
-class _DayArcState extends State<DayArc> {
+class _DayArcState extends State<DayArc> with WidgetsBindingObserver {
   Timer? _timer;
+  Timer? _back;
+  bool _away = false;
+  late double _f = widget.fraction();
 
   @override
   void initState() {
     super.initState();
-    _timer = Timer.periodic(const Duration(minutes: 1), (_) {
-      if (mounted) setState(() {});
-    });
+    WidgetsBinding.instance.addObserver(this);
+    _timer = Timer.periodic(const Duration(minutes: 1), (_) => _toNow());
+  }
+
+  @override
+  void didUpdateWidget(DayArc old) {
+    super.didUpdateWidget(old);
+    if (!_away) _f = widget.fraction();
+  }
+
+  void _toNow() {
+    if (mounted && !_away) setState(() => _f = widget.fraction());
+  }
+
+  /// While you are away the dot stays where you last saw it. Back in the app, it waits for the
+  /// phone's own opening animation, then glides to now (1.0.0).
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    _back?.cancel();
+    if (state != AppLifecycleState.resumed) {
+      _away = true;
+    } else if (_away) {
+      _back = Timer(SitaraMotion.glideWait, () {
+        _away = false;
+        _toNow();
+      });
+    }
   }
 
   @override
   void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
     _timer?.cancel();
+    _back?.cancel();
     super.dispose();
   }
 
@@ -229,9 +260,9 @@ class _DayArcState extends State<DayArc> {
       height: 26,
       width: double.infinity,
       child: TweenAnimationBuilder<double>(
-        tween: Tween(end: widget.fraction().clamp(0.0, 1.0)),
-        duration: MediaQuery.of(context).disableAnimations ? Duration.zero : const Duration(seconds: 2),
-        curve: Curves.easeInOutCubic,
+        tween: Tween(end: _f.clamp(0.0, 1.0)),
+        duration: lessMotion(context) ? Duration.zero : SitaraMotion.glide,
+        curve: SitaraMotion.ease,
         builder: (_, f, __) => CustomPaint(painter: _ArcPainter(f, widget.color, widget.track ?? const Color(0xFFE2DBD0))),
       ),
     );

@@ -13,7 +13,8 @@ mkdirSync(out, { recursive: true });
 let n = 0;
 for (const uid of Object.keys(NAMES)) {
   const files = readdirSync(src).filter((f) => f.startsWith(`daily_${uid}_`)).sort();
-  for (const r of buildReadings(read(`natal_${uid}.json`), files.map(read), NAMES[uid])) {
+  // The fixtures freeze rules v1 (the approved mocks); v2 output is compared in scripts/compare_engines.ts.
+  for (const r of buildReadings(read(`natal_${uid}.json`), files.map(read), NAMES[uid], null, [], [], {}, { rules: "v1" })) {
     writeFileSync(`${out}/reading_${uid}_${r.date}.json`, JSON.stringify(r, null, 1) + "\n");
     n++;
   }

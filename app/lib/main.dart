@@ -22,6 +22,8 @@ import 'services/invites.dart';
 import 'services/local_store.dart';
 import 'services/push.dart';
 import 'state/profile.dart';
+import 'services/account_gone.dart';
+import 'widgets/launch_mark.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 Future<void> main() async {
@@ -113,7 +115,7 @@ Future<AuthService> _authService() async {
   const key = String.fromEnvironment('SUPABASE_PUBLISHABLE_KEY');
   if (url.isEmpty || key.isEmpty) return LocalAuthService();
   try {
-    await Supabase.initialize(url: url, anonKey: key);
+    await Supabase.initialize(url: url, anonKey: key, httpClient: AccountGone());
     final auth = SupabaseAuthService(Supabase.instance.client);
     Engine.init(Supabase.instance.client, auth); // unless --dart-define=SITARA_SYNC=false
     // Daily note: only with the engine on and Firebase configured (config/firebase.json).
@@ -137,6 +139,8 @@ class SitaraApp extends StatelessWidget {
         title: 'Sitara',
         debugShowCheckedModeBanner: false,
         theme: buildSitaraTheme(),
+        // The launch screen's mark, fading out as the first screen fades in (1.0.0).
+        builder: (_, child) => LaunchMark(child: child!),
         // A saved profile opens straight to the day (v0.7.0).
         home: controller.restore() ? const HomeScreen() : const OnboardingFlow(),
       ),

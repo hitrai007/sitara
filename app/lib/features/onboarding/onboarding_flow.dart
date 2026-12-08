@@ -9,6 +9,7 @@ import '../../services/local_store.dart';
 import '../../services/analytics.dart';
 import '../../state/profile.dart';
 import '../../widgets/common.dart';
+import '../../widgets/launch_mark.dart';
 import '../../widgets/starfield.dart';
 import '../reveal/reveal_screen.dart';
 import 'birth_steps.dart';
@@ -36,6 +37,12 @@ class _OnboardingFlowState extends State<OnboardingFlow> {
   TraitBank? _traits;
 
   OnboardingStep get _step => _history.last;
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) => LaunchMark.ready());
+  }
 
   @override
   void didChangeDependencies() {

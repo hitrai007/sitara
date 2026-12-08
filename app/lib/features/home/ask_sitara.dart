@@ -5,17 +5,16 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../../core/theme.dart';
-import '../../data/models.dart';
 import '../../services/local_store.dart';
 import '../../widgets/common.dart';
 
 /// "Ask Sitara", a coming-soon door (badge "Coming soon" since 5 Dec 2026; was "Early access") (approved by Hitesh 3 Dec 2026, redesigned 4 Dec 2026).
 /// It sits right after "The day in parts", where a question is most likely. The placeholder types
-/// example questions built from the reading, so people see what they can ask. Questions stay on
+/// example questions, so people see what they can ask. Questions stay on
 /// the phone (D12) and the first reply says honestly that answers are not open yet. No price.
 class AskSitaraTile extends StatefulWidget {
   const AskSitaraTile({super.key, required this.questions});
-  final List<String> questions;
+  final List<AskExample> questions;
 
   @override
   State<AskSitaraTile> createState() => _AskSitaraTileState();
@@ -32,7 +31,7 @@ class _AskSitaraTileState extends State<AskSitaraTile> {
   @override
   void initState() {
     super.initState();
-    _focus.addListener(() => setState(() {}));
+    _focus.addListener(_onFocus);
     _timer = Timer(const Duration(milliseconds: 1200), _tick);
   }
 
@@ -44,7 +43,16 @@ class _AskSitaraTileState extends State<AskSitaraTile> {
     super.dispose();
   }
 
-  bool get _still => MediaQuery.of(context).disableAnimations;
+  /// Tapping the field counts which of our questions was showing, once a day each. Never typed text.
+  void _onFocus() {
+    if (_focus.hasFocus && widget.questions.isNotEmpty) {
+      final id = widget.questions[_q % widget.questions.length].id;
+      Analytics.once('ask_tap|$id', 'fake_door', {'door': 'ask_sitara', 'answer': id});
+    }
+    setState(() {});
+  }
+
+  bool get _still => lessMotion(context);
 
   /// Types out, holds, erases, then the next question. Stops while the field has focus or text.
   /// With "remove animations" on, whole questions swap every few seconds instead.
@@ -54,12 +62,12 @@ class _AskSitaraTileState extends State<AskSitaraTile> {
       _timer = Timer(const Duration(seconds: 1), _tick);
       return;
     }
-    final q = widget.questions[_q % widget.questions.length];
+    final q = widget.questions[_q % widget.questions.length].text;
     Duration next;
     if (_still) {
       setState(() {
         _q++;
-        _chars = widget.questions[_q % widget.questions.length].length;
+        _chars = widget.questions[_q % widget.questions.length].text.length;
       });
       next = const Duration(milliseconds: 3500);
     } else if (_dir == 1) {
@@ -123,7 +131,7 @@ class _AskSitaraTileState extends State<AskSitaraTile> {
   @override
   Widget build(BuildContext context) {
     final typing = !_focus.hasFocus && _c.text.isEmpty && widget.questions.isNotEmpty;
-    final example = widget.questions.isEmpty ? '' : widget.questions[_q % widget.questions.length];
+    final example = widget.questions.isEmpty ? '' : widget.questions[_q % widget.questions.length].text;
     final shown = example.substring(0, _chars.clamp(0, example.length));
     final canSend = _c.text.trim().isNotEmpty;
     return Container(
@@ -244,24 +252,16 @@ class _CaretState extends State<_Caret> with SingleTickerProviderStateMixin {
   }
 }
 
-/// Example questions for the typing placeholder, built from the reading: one from the slowest part
-/// of the day, one about a person on "This day is for", one about tomorrow, one about the home.
-List<String> askExamples(ReadingV5? v5, List<String> friends, int nowMinutes) {
-  final out = <String>[];
-  final parts = v5?.parts ?? const <DayPart>[];
-  final slow = RegExp(r'low|slow|patchy|heavy|stuck|quiet|careful', caseSensitive: false);
-  // The band says which part is slow (v0.9.3); the words are the fallback for preview data.
-  final pick = parts.where((x) => x.band != null ? x.hard : slow.hasMatch(x.feel)).firstOrNull ?? parts.firstOrNull;
-  if (pick != null) {
-    // "Still clear and bright" asks about "clear", not "still clear".
-    final feel = pick.feel.replaceFirst(RegExp(r'^Still ', caseSensitive: false), '')
-        .split(RegExp(r',| and | then ')).first.trim().toLowerCase();
-    out.add(feel.startsWith('a ')
-        ? 'Why is my ${pick.name.toLowerCase()} $feel?' // "A slow patch"
-        : 'Why does my ${pick.name.toLowerCase()} feel $feel?');
-  }
-  out.add(friends.isNotEmpty ? 'Is tonight good to talk to ${friends.first}?' : 'Is tonight good for a hard conversation?');
-  out.add('Should I speak up tomorrow?');
-  out.add('Where should my desk face?');
-  return out;
-}
+/// The typing placeholder's questions: the real reasons people come (Hitesh, 7 Dec 2026), so the tile
+/// shows which one pulls. Sitara says what a time suits, never what will happen, and blames no one.
+/// `id` is what gets counted (docs/analytics.md): never reuse one for a different question.
+typedef AskExample = ({String id, String text});
+
+List<AskExample> askExamples(List<String> friends) => [
+      (id: 'opt0', text: 'Why does today feel heavy?'),
+      (id: 'opt1', text: 'Why did that talk go wrong?'),
+      (id: 'opt2', text: 'Is this a good week to decide?'),
+      friends.isNotEmpty
+          ? (id: 'opt3', text: 'Is tonight good to talk to ${friends.first}?')
+          : (id: 'opt4', text: 'Is tonight good for a hard conversation?'),
+    ];

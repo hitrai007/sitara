@@ -66,8 +66,16 @@ class SupabaseAuthService implements AuthService {
   @override
   String? get linkedEmail => isLinked ? _client.auth.currentUser?.email : null;
 
+  Future<void>? _signingIn;
+
+  /// One sign-in at a time: calls that came in together each made an account (build 20).
   @override
-  Future<void> ensureAnonymousSession() async {
+  Future<void> ensureAnonymousSession() =>
+      _signingIn ??= _signIn().whenComplete(() {
+        _signingIn = null;
+      });
+
+  Future<void> _signIn() async {
     if (_client.auth.currentSession != null) return;
     try {
       await _client.auth.signInAnonymously();

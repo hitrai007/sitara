@@ -29,7 +29,14 @@ class FriendScreen extends StatefulWidget {
 
 /// What the two of you share today: from the engine's `person` function, or the preview data.
 class SharedDay {
-  SharedDay({required this.part, required this.hour, this.hourEnd, required this.friendMoon, required this.friendMoonSure});
+  SharedDay(
+      {required this.part,
+      required this.hour,
+      this.hourEnd,
+      required this.friendMoon,
+      required this.friendMoonSure,
+      this.myNatal});
+  final NatalChart? myNatal; // your own chart, for your Moon sign when the profile holds none
   final String? part; // "evening"
   final String? hour; // ISO start of the shared good hour (only when the friend's time is known)
   final String? hourEnd; // ISO end of that hour
@@ -38,6 +45,15 @@ class SharedDay {
 
   /// Headline when there is no exact hour. Late in the day nothing shared may be left.
   String get partLine => part == null ? 'Most of today is done. Check back tomorrow.' : 'An easier $part for you both.';
+}
+
+/// Your Moon sign for "You and Riya": the one you picked or were shown, else the one in your chart,
+/// else the first of two possible signs (not sure), else none. Before 1.0.0 a profile without one
+/// (after editing your details, or with an unknown birth time) showed "Leo" for everybody.
+({String sign, bool sure}) myMoonSign(String? picked, NatalChart? natal) {
+  final known = picked ?? natal?.moonSign;
+  if (known != null && known.isNotEmpty) return (sign: known, sure: true);
+  return (sign: natal?.moonSignOptions?.firstOrNull ?? '', sure: false);
 }
 
 Future<SharedDay?> sharedDayFor(ProfileController p, Person f) async {
@@ -55,7 +71,9 @@ Future<SharedDay?> sharedDayFor(ProfileController p, Person f) async {
     final easy = parts.where((x) => x['easy'] == true && ahead(x['end'] as String)).firstOrNull;
     final hour = (today?['hour'] as Map?)?.cast<String, dynamic>();
     final natal = days.natal;
+    final own = Engine.instance!.natal;
     return SharedDay(
+      myNatal: own == null ? null : NatalChart.fromJson(own),
       part: easy?['id'] as String?,
       hour: hour != null && ahead(hour['end'] as String) ? hour['start'] as String : null,
       hourEnd: hour?['end'] as String?,
@@ -83,11 +101,13 @@ Future<SharedDay?> sharedDayFor(ProfileController p, Person f) async {
       }
     }
     final exact = f.joined || f.timeKnown();
+    final own = await p.repo.natalChart(myId);
     return SharedDay(
+      myNatal: own,
       part: part,
       hour: exact && mine.best != null && ahead(mine.best!.window.end) ? mine.best!.window.start : null,
       hourEnd: mine.best?.window.end,
-      friendMoon: natal.moonSign ?? natal.moonSignOptions?.first ?? 'Leo',
+      friendMoon: natal.moonSign ?? natal.moonSignOptions?.first ?? '',
       friendMoonSure: !(natal.moonIsAmbiguous || !f.timeKnown()),
     );
   } catch (_) {
@@ -119,7 +139,6 @@ class _FriendScreenState extends State<FriendScreen> {
     final f = p.people.where((x) => x.id == widget.personId).firstOrNull;
     if (f == null) return const Scaffold(body: SizedBox.shrink());
     _shared ??= _guarded(p, f);
-    final myMoon = p.moonSign ?? 'Leo';
     return Scaffold(
       body: Stack(children: [
         const Positioned(top: 0, left: 0, right: 0, height: 300,
@@ -149,6 +168,7 @@ class _FriendScreenState extends State<FriendScreen> {
                 );
               }
               final exact = s.hour != null;
+              final my = myMoonSign(p.moonSign, s.myNatal);
               return ListView(
                 padding: const EdgeInsets.fromLTRB(28, 8, 28, 32),
                 children: [
@@ -165,10 +185,10 @@ class _FriendScreenState extends State<FriendScreen> {
                   const SizedBox(height: 10),
                   Text('You and ${f.name}', style: SitaraType.display(36)),
                   const SizedBox(height: 18),
-                  Text(pairLine(myMoon, s.friendMoon), style: SitaraType.body(17, color: SitaraColors.inkSoft)),
+                  Text(pairLine(my.sign, s.friendMoon), style: SitaraType.body(17, color: SitaraColors.inkSoft)),
                   const SizedBox(height: 22),
                   Wrap(spacing: 10, runSpacing: 10, children: [
-                    SignChip(kind: 'Your Moon sign', sign: myMoon),
+                    if (my.sign.isNotEmpty) SignChip(kind: 'Your Moon sign', sign: my.sure ? my.sign : 'likely ${my.sign}'),
                     if (s.friendMoon.isNotEmpty) SignChip(kind: "${f.name}'s Moon sign", sign: s.friendMoonSure ? s.friendMoon : 'likely ${s.friendMoon}'),
                   ]),
                   const SizedBox(height: 34),

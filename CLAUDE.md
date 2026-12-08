@@ -31,6 +31,7 @@ disagree, the log wins; fix the PRD.
 | `docs/HANDBOOK.md` | **Developer handbook: start here.** How everything is built and why |
 | `docs/voice-guide.md` | Content philosophy and voice rules for all copy |
 | `docs/daily-note.md` | The daily note: push notifications, time picker, `notify` job, Firebase setup |
+| `docs/NEXT-BUILD.md` | Changes approved for the next build during the feature freeze, with the why |
 | `docs/PRD.md` | Product requirements distilled from the decisions log |
 | `docs/RELEASE-1.0.md` | The 1.0.0 public release checklist (both stores): owner, status, date, console steps |
 | `docs/chart-contract-v1.md` | The only shape the app reads for astro data (NatalChart, DailyContext) |
@@ -84,7 +85,7 @@ disagree, the log wins; fix the PRD.
 
 ## Running the app
 
-Current version 1.0.0 (build 18, prepared 7 Dec 2026 for App Review; tag `v1.0.0` once built; last tag `v0.9.7`), Android application id `today.sitara.app` (permanent once on
+Current version 1.0.0 (build 20, tested by Hitesh, on TestFlight and tagged `v1.0.0` on 8 Dec 2026), Android application id `today.sitara.app` (permanent once on
 Play; matches sitara.today's assetlinks.json). Flutter (Homebrew) and Android Studio are installed on
 Hitesh's Mac (1 Dec 2026), with an emulator `Medium_Phone_API_37.0`. From `app/`: `flutter test`, `flutter run --dart-define-from-file=config/supabase.json` (config is gitignored;
 copy `config/supabase.example.json`). See `app/README.md`.
