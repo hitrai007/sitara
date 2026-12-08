@@ -8,6 +8,8 @@ Versions match `app/pubspec.yaml` and annotated git tags. Details for developers
   person's Google account and putting it back on install. That is now off. Updates keep everything.
 - **If the account was deleted,** the app opens the start screen instead of staying on "We could not open
   today's reading". If only the sign-in was lost, the day opens as usual.
+- **While a day is being written,** the first facts fade in once there is room for them. Before, the last
+  row could show with the "g" of "Evening" cut off.
 
 ## v1.0.0 (build 19, 8 Dec 2026, TestFlight; with engine rules v2 live)
 

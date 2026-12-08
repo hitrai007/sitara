@@ -1551,14 +1551,20 @@ class _WritingDay extends StatelessWidget {
                 // After 10 seconds (error plan, 6 Dec 2026). The server sends the template version
                 // at 10 seconds after the facts, so this rarely shows for long.
                 _SlowLine(key: ValueKey(date)),
+                // Makes room first, then the facts fade in. Nothing is clipped on the way: the last row
+                // used to open with the "g" of "Evening" cut off (build 20).
                 AnimatedSize(
-                  duration: SitaraMotion.calm,
+                  duration: lessMotion(context) ? const Duration(milliseconds: 1) : SitaraMotion.calm,
                   curve: Curves.easeOutCubic,
+                  alignment: Alignment.topCenter,
+                  clipBehavior: Clip.none,
                   child: f == null
                       ? const SizedBox(width: double.infinity)
                       : Padding(
                           padding: const EdgeInsets.only(top: 36),
-                          child: Column(children: [
+                          child: FadeRise(
+                              delay: SitaraMotion.quick,
+                              child: Column(children: [
                             if (hour != null) ...[
                               Text('GOOD HOUR', style: SitaraType.label(11)),
                               const SizedBox(height: 6),
@@ -1585,7 +1591,7 @@ class _WritingDay extends StatelessWidget {
                                     Text('${part['feel']}', style: SitaraType.body(15, color: SitaraColors.inkSoft)),
                                   ]),
                                 ),
-                          ]),
+                          ])),
                         ),
                 ),
                 if (onToday != null) ...[
