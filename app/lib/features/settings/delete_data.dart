@@ -2,10 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../../core/theme.dart';
-import '../../services/engine.dart';
-import '../../services/person_days.dart';
-import '../../services/push.dart';
-import '../../services/local_store.dart';
+import '../../services/account_gone.dart';
 import '../../state/profile.dart';
 import '../../widgets/common.dart';
 import '../onboarding/onboarding_flow.dart';
@@ -52,10 +49,7 @@ class _DeleteSheetState extends State<_DeleteSheet> {
       });
       return;
     }
-    await LocalStore.instance.clearAll();
-    Engine.instance?.clear();
-    PersonDays.clear();
-    await Push.instance?.forget(); // the server row went with the account (0007, on delete cascade)
+    await AccountGone.clearPhone();
     p.reset();
     if (!mounted) return;
     final nav = Navigator.of(context, rootNavigator: true);

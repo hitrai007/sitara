@@ -24,6 +24,8 @@ import 'reading_v5.dart';
 import 'ask_sitara.dart';
 import 'good_wish.dart';
 import '../people/invite_compose.dart';
+import '../onboarding/onboarding_flow.dart';
+import '../../services/account_gone.dart';
 import '../../services/analytics.dart';
 import '../../services/invites.dart';
 import '../people/invite_consent.dart';
@@ -154,6 +156,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
     Engine.instance?.generation.addListener(_onEngine);
     Engine.instance?.trouble.addListener(_onTrouble);
     Engine.instance?.saveFailed.addListener(_onSaveFailed);
+    AccountGone.cleared.addListener(_onAccountGone);
     WidgetsBinding.instance.addObserver(this);
     _minute = Timer.periodic(const Duration(minutes: 1), (_) => _everyMinute());
     WidgetsBinding.instance.addPostFrameCallback((_) async {
@@ -179,6 +182,17 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
       }
     });
     InviteService.linkArrived.addListener(_onInviteLink);
+  }
+
+  /// The account was deleted (services/account_gone.dart): back to the start screen.
+  Future<void> _onAccountGone() async {
+    if (!mounted) return;
+    final p = ProfileScope.read(context);
+    final nav = Navigator.of(context, rootNavigator: true);
+    p.reset();
+    await LocalStore.instance.clearAll(); // in case an open screen saved the old profile meanwhile
+    unawaited(p.auth.ensureAnonymousSession());
+    nav.pushAndRemoveUntil(MaterialPageRoute<void>(builder: (_) => const OnboardingFlow()), (_) => false);
   }
 
   bool _askingInvite = false;
@@ -327,6 +341,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
     Engine.instance?.generation.removeListener(_onEngine);
     Engine.instance?.trouble.removeListener(_onTrouble);
     Engine.instance?.saveFailed.removeListener(_onSaveFailed);
+    AccountGone.cleared.removeListener(_onAccountGone);
     _retry?.cancel();
     _minute?.cancel();
     InviteService.linkArrived.removeListener(_onInviteLink);
@@ -363,7 +378,10 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
     final person = p.activePerson;
     final persona = person?.personaId ?? p.personaId ?? MockRepository.personasWithTime.first;
     final date = _dateAt(p, _day) ?? _baseDate(p);
-    if (Engine.servesSelf(p) && person == null && !Engine.instance!.readings.containsKey(date)) {
+    // A day without the birth chart cannot open either (build 20).
+    if (Engine.servesSelf(p) &&
+        person == null &&
+        (!Engine.instance!.readings.containsKey(date) || Engine.instance!.natal == null)) {
       _loading = true;
       final waited = Stopwatch()..start();
       try {

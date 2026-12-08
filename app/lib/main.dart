@@ -22,6 +22,7 @@ import 'services/invites.dart';
 import 'services/local_store.dart';
 import 'services/push.dart';
 import 'state/profile.dart';
+import 'services/account_gone.dart';
 import 'widgets/launch_mark.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
@@ -114,7 +115,7 @@ Future<AuthService> _authService() async {
   const key = String.fromEnvironment('SUPABASE_PUBLISHABLE_KEY');
   if (url.isEmpty || key.isEmpty) return LocalAuthService();
   try {
-    await Supabase.initialize(url: url, anonKey: key);
+    await Supabase.initialize(url: url, anonKey: key, httpClient: AccountGone());
     final auth = SupabaseAuthService(Supabase.instance.client);
     Engine.init(Supabase.instance.client, auth); // unless --dart-define=SITARA_SYNC=false
     // Daily note: only with the engine on and Firebase configured (config/firebase.json).

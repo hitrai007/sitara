@@ -242,6 +242,7 @@ class Engine {
         if (res.statusCode != 200) {
           debugPrint('Sitara engine: refresh $day answered ${res.statusCode} (${await res.stream.bytesToString()})');
           _failed(day, null, waitS: waited());
+          if (res.statusCode == 404 || res.statusCode == 401) await _noProfile();
           return false;
         }
         if (wait != null) LocalStore.instance.lastWaitMs = null;
@@ -269,6 +270,20 @@ class Engine {
       client.close();
       generation.value++;
     }
+  }
+
+  /// The server has no details for this sign-in although we saved them (build 20). Renewing the
+  /// sign-in asks the server whether the account still exists: if not, AccountGone clears the phone.
+  /// Otherwise forget what we saved, so [ensureToday] saves the details again.
+  Future<void> _noProfile() async {
+    if (_savedRow == null) return;
+    try {
+      await _c.auth.refreshSession();
+    } on AuthRetryableFetchException {
+      return; // no answer: ask again next time
+    } catch (_) {}
+    _savedRow = null;
+    _persist();
   }
 
   /// One line of the refresh answer.
@@ -338,11 +353,16 @@ class Engine {
   Future<bool> ensureToday([ProfileController? p]) async {
     if (_inflight['today'] != null) await _inflight['today'];
     if (p != null) await save(p); // cheap when nothing changed
-    if (!hasToday) await pull();
+    if (!hasToday || natal == null) await pull(); // the chart comes only with a pull
     if (hasToday) return true;
     _lastOpen = DateTime.now(); // this call is the open signal
+    final had = _savedRow;
     await refresh(source: 'open');
-    if (!hasToday) await pull();
+    // The server had lost our details (see _noProfile): save them again, once.
+    if (p != null && had != null && _savedRow == null && LocalStore.instance.loadProfile() != null && await save(p)) {
+      await refresh(source: 'open');
+    }
+    if (!hasToday || natal == null) await pull();
     return hasToday;
   }
 

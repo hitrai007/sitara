@@ -2,6 +2,13 @@
 
 Versions match `app/pubspec.yaml` and annotated git tags. Details for developers: `docs/HANDBOOK.md`.
 
+## v1.0.0 (build 20, 8 Dec 2026, waiting for Hitesh's phone test)
+
+- **A reinstall starts fresh on Android** (handbook 8.5). Android was backing up Sitara's data to the
+  person's Google account and putting it back on install. That is now off. Updates keep everything.
+- **If the account was deleted,** the app opens the start screen instead of staying on "We could not open
+  today's reading". If only the sign-in was lost, the day opens as usual.
+
 ## v1.0.0 (build 19, 8 Dec 2026, TestFlight; with engine rules v2 live)
 
 - **Ask Sitara** shows four new example questions, the real reasons people come ("Why does today feel
