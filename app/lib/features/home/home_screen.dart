@@ -1535,6 +1535,8 @@ class _WritingDay extends StatelessWidget {
       builder: (context, _, __) {
         final f = Engine.instance!.facts[date];
         final hour = (f?['good_hour'] as Map?)?.cast<String, dynamic>();
+        // Some days have no good hour, and late in the day today's is over: then the line stays "Just a moment."
+        final hourAhead = hour != null && DateTime.parse(hour['end'] as String).isAfter(DateTime.now());
         final parts = ((f?['parts'] as List?) ?? const []).cast<Map>();
         final summary = f?['parts_summary'] as String?;
         return SafeArea(
@@ -1544,9 +1546,9 @@ class _WritingDay extends StatelessWidget {
               child: Column(mainAxisSize: MainAxisSize.min, children: [
                 const ConvergingDots(),
                 const SizedBox(height: 28),
-                Text(tomorrow ? 'Writing tomorrow' : 'Writing your day', style: SitaraType.display(24)),
+                _WritingTitle(tomorrow ? 'Putting tomorrow in words' : 'Putting your day in words'),
                 const SizedBox(height: 8),
-                Text(f == null ? 'This takes a few seconds.' : 'The rest is on its way.',
+                Text(hourAhead ? 'Your good hour is already here.' : 'Just a moment.',
                     textAlign: TextAlign.center, style: SitaraType.body(15, color: SitaraColors.inkSoft)),
                 // After 10 seconds (error plan, 6 Dec 2026). The server sends the template version
                 // at 10 seconds after the facts, so this rarely shows for long.
@@ -1608,6 +1610,16 @@ class _WritingDay extends StatelessWidget {
 }
 
 
+/// The writing view's title, on one line: narrow phones shrink it a little instead of wrapping.
+class _WritingTitle extends StatelessWidget {
+  const _WritingTitle(this.text);
+  final String text;
+
+  @override
+  Widget build(BuildContext context) =>
+      FittedBox(fit: BoxFit.scaleDown, child: Text(text, maxLines: 1, style: SitaraType.display(24)));
+}
+
 /// Someone else's day on its way from the server (1.0.0), in place of whatever was on screen before.
 class WritingTheirDay extends StatelessWidget {
   const WritingTheirDay({super.key, required this.onBack});
@@ -1621,9 +1633,9 @@ class WritingTheirDay extends StatelessWidget {
             child: Column(mainAxisSize: MainAxisSize.min, children: [
               const ConvergingDots(),
               const SizedBox(height: 28),
-              Text('Writing their day', style: SitaraType.display(24)),
+              const _WritingTitle('Putting their day in words'),
               const SizedBox(height: 8),
-              Text('This takes a few seconds.',
+              Text('Just a moment.',
                   textAlign: TextAlign.center, style: SitaraType.body(15, color: SitaraColors.inkSoft)),
               const _SlowLine(),
               const SizedBox(height: 24),
@@ -1671,7 +1683,7 @@ WishBlock? _ownWish(ProfileController p) {
   return j == null ? null : Reading.fromJson(j).wish;
 }
 
-/// "Taking a little longer than usual." under the writing view, only after 10 seconds.
+/// "Still finding the right words." under the writing view, only after 10 seconds.
 class _SlowLine extends StatefulWidget {
   const _SlowLine({super.key});
 
@@ -1703,7 +1715,7 @@ class _SlowLineState extends State<_SlowLine> {
         duration: SitaraMotion.calm,
         child: Padding(
           padding: const EdgeInsets.only(top: 10),
-          child: Text('Taking a little longer than usual.',
+          child: Text('Still finding the right words.',
               textAlign: TextAlign.center, style: SitaraType.body(13, color: SitaraColors.muted)),
         ),
       );

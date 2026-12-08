@@ -1067,12 +1067,15 @@ most like to know about you two?" (Where we click, Where we clash, Our best days
 time). Before v0.9.4 the pair card fell through to the Planning question.
 
 While loading, `ConvergingDots` replaces a spinner. With the engine, if the day is not on the phone yet,
-home shows "Writing your day" (or "Writing tomorrow") with "This takes a few seconds." The server
+home shows "Putting your day in words" (or "Putting tomorrow in words") with "Just a moment." The server
 sends the engine's facts first, in about a second, and the screen then fills in the good hour (time
-and its line) and how each part of the day feels, under "The rest is on its way.", until the written
+and its line) and how each part of the day feels, under "Your good hour is already here." (kept at
+"Just a moment." when there is no good hour or today's is over), until the written
 reading arrives and fades in (`_WritingDay`, v0.9.3). On a normal open it tells the server and pulls
 quietly in the background, and reloads if anything changed. No dots drift on
-reading screens (removed 4 Dec 2026, D60).
+reading screens (removed 4 Dec 2026, D60). The words changed in build 20 (Hitesh, 8 Dec 2026): "Writing
+tomorrow" and "The rest is on its way" described our machinery and made people count the wait. The code
+and other parts of this handbook still call this screen the writing view, or "Writing your day".
 
 **How Today arrives (1.0.0, approved by Hitesh 7 Dec 2026).** Why: Richa said that coming back to
 Sitara felt like looking at old content, because nothing on the screen said "this is for now".
@@ -1095,7 +1098,7 @@ Sitara felt like looking at old content, because nothing on the screen said "thi
 - **Midnight.** While the app is open, home checks the city's clock once a minute. At midnight it moves
   to the new day's Today, from the top, by itself (also under an open sheet). The same check keeps the greeting, headline and
   NOW in step with the clock.
-- **Someone else's day** that is not on the phone yet shows "Writing their day" with "Back to your day"
+- **Someone else's day** that is not on the phone yet shows "Putting their day in words" with "Back to your day"
   (`WritingTheirDay`). Before, the last reading stayed on screen for up to 30 seconds.
 - **Left out on purpose:** a "settle" of the headline and jumping to the top after a gap (Hitesh did not
   notice either in the mockup, https://claude.ai/artifact/EpdG4uFjudAihTwJHBmHyT), spinners, haptics, sound.
@@ -1807,7 +1810,7 @@ forever, Send doing nothing on an iPhone) left no trace at all; this is why it e
 | Fault | What happens | Where in code |
 | --- | --- | --- |
 | AI writer fails (no credit, key, outage, failed checks) | Template wording, nothing else different; `api_error` email | `writer/writer.ts`, `_shared/common.ts` `writeLive` |
-| AI writer slow | Facts show at once. After 10 s the writing view adds "Taking a little longer than usual." At 10 s after the facts the server stops waiting, saves and sends the template, and that day stays in template wording (a reading never changes once seen). Measured 6 Dec: the writer takes 1.9 to 2.6 s, so this trips only in an outage | `WRITE_LIMIT_MS` in `_shared/common.ts`; `_SlowLine` in `home_screen.dart` |
+| AI writer slow | Facts show at once. After 10 s the writing view adds "Still finding the right words." At 10 s after the facts the server stops waiting, saves and sends the template, and that day stays in template wording (a reading never changes once seen). Measured 6 Dec: the writer takes 1.9 to 2.6 s, so this trips only in an outage | `WRITE_LIMIT_MS` in `_shared/common.ts`; `_SlowLine` in `home_screen.dart` |
 | No connection, today already on the phone | The reading shows, with "Offline. Showing what you saw earlier." under the date | `Engine.trouble`, home date header |
 | No connection, nothing on the phone | "No connection right now. Your reading will be here as soon as you are back online." It tries again by itself every 20 s and on Try again | `_onTrouble` in `home_screen.dart` |
 | Server error | "We could not open today's reading. Please try again in a moment." with Try again | home error view |
