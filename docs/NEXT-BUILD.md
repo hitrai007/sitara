@@ -3,7 +3,7 @@
 Changes approved for the build after 1.0.0 go here, with the why. When an item ships, move it to
 `docs/CHANGELOG.md` and update `docs/HANDBOOK.md` in the same commit.
 
-**App: one item, built and waiting** (Ask Sitara's questions, build 19, below). Everything else that was queued here went into 1.0.0 (build 18) on 7 Dec 2026:
+**App: nothing waiting.** Ask Sitara's questions went out in build 19 on 8 Dec 2026 (below, for the why). Everything else that was queued here went into 1.0.0 (build 18) on 7 Dec 2026:
 how Today arrives, the midnight fixes, Reduce Motion, both launch screens, the daily note card, the
 one-note-a-day docs and the iPhone privacy file. How and why: handbook 8.3 and `docs/daily-note.md` 8.
 
@@ -22,8 +22,8 @@ happen, and never blames anyone):
 - "Is this a good week to decide?" (Sitara does not answer yes or no to "Should I...")
 - "Is tonight good to talk to Riya?" (the first person added, as today; without anyone added: "Is tonight good for a hard conversation?")
 
-**Built 7 Dec 2026** on the local branch `ask-questions-1.0.0-19` (version 1.0.0, build 19). It goes to
-the stores together with the engine upgrade, once Hitesh approves the old and new comparison.
+**Built 7 Dec 2026** as 1.0.0 (build 19). Uploaded to TestFlight on 8 Dec 2026, right after the engine
+upgrade (rules v2) went live; Hitesh uploads the Play file.
 
 Which question pulls most: tapping the field also logs which question was showing, as a number
 (`fake_door`, door `ask_sitara`, `opt0` to `opt4`; `docs/analytics.md` 5). Never the person's words. It uses

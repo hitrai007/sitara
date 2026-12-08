@@ -5,7 +5,7 @@ asking anyone. It explains what was built, how, and **why**. Keep it current: **
 changes behaviour, copy rules, data shapes or setup updates this file in the same commit** (project
 rule, Hitesh, 4 Dec 2026).
 
-Last updated: 7 Dec 2026 (IST), with how Today arrives (8.3). App version 1.0.0 (build 18 on TestFlight, build 19 ready with Ask Sitara's new questions; tag `v1.0.0` once Hitesh has tested it). Covers
+Last updated: 7 Dec 2026 (IST), with how Today arrives (8.3). App version 1.0.0 (build 19 on TestFlight since 8 Dec 2026; tag `v1.0.0` once Hitesh has tested it). Covers
 everything built or decided up to decision D101 in the decisions log (write on open: branch `claude/engine-on-open`).
 
 Companion documents (read them when you work in that area; this handbook summarises each):
@@ -2503,7 +2503,7 @@ slow motion theme, honest notification copy, Supabase anonymous accounts. Every 
 | 1 Dec 2026 | v0.1.1 | After Grok's review: one story per day, type-only hour block, chapters, only moved areas, plain Why, wider window for unknown birth time, coming-soon follow-up question |
 | 1 Dec 2026 | v0.2.0 | Forecast-first voice ("It's the sky, not you, and it passes"), voice guide, what-the-hour-suits, when-it-gets-better look-ahead |
 | 1 Dec 2026 | | App named "Sitara" on the home screen; INTERNET permission for fonts; release APK side-loaded on Hitesh's phone; this handbook |
-| 7 Dec 2026 | 1.0.0 (build 19) | Ask Sitara's new example questions, and which one was showing when the field is tapped. Ships with the engine upgrade after Hitesh approves it |
+| 7 Dec 2026 | 1.0.0 (build 19) | Ask Sitara's new example questions, and which one was showing when the field is tapped. On TestFlight 8 Dec, right after engine rules v2 went live |
 | 7 Dec 2026 | 1.0.0 (build 18) | How Today arrives (8.3): greeting in the name row, the dot glides in 500ms, the Sitara mark on both launch screens, the app moves to the new day at midnight, "Writing their day", Reduce Motion on both phones. Fixes: no daily note card when the note is on; "You and Riya" no longer shows "Leo" when your Moon sign is not in your profile; "{name}" in someone else's good hour lines. iPhone privacy manifest lists error reports. Test APK first; stores after Hitesh's test |
 | 6 Dec 2026 | v0.9.7 | Final fixes from the v0.9.6 tests (version code 17, branch `claude/final-fixes-*`): fonts bundled in the app (no Google call, no first-open font swap), date and time wheels no longer rebuild per tick, name step closes the keyboard before moving on (together: the stutter on the first screens); birth-time ask greets by first name; reveal shrinks to fit instead of overflowing, with a 25-case screen-size test; invite link preview image always served from `sitara.today/i/CODE/card.png` (sitara-web PR 6). "Find our hour" card never shows a lone "You ?" (fetches tomorrow's hour late in the day, whole no-hour card). Install source (Hitesh: "which ad or channel brought each install"): one `install` event per install from the Play referrer or an iPhone /get tap, daily note sent and failed counts, country split, SQL 0011 and website 0004. The Settings sound toggle was already removed in v0.9.4 |
 | 6 Dec 2026 | (server) | Evening and afternoon headlines after the good hour follow the shown rows and name a stuck stretch ("An even evening, with a slow patch until 5:56pm."); engine only, branch `claude/headline-agree-*` |

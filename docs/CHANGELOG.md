@@ -2,12 +2,12 @@
 
 Versions match `app/pubspec.yaml` and annotated git tags. Details for developers: `docs/HANDBOOK.md`.
 
-## v1.0.0 (build 19, ready, ships with the engine upgrade)
+## v1.0.0 (build 19, 8 Dec 2026, TestFlight; with engine rules v2 live)
 
 - **Ask Sitara** shows four new example questions, the real reasons people come ("Why does today feel
   heavy?"). A tap counts which one was showing, never what is typed. Answers are still "Coming soon".
 
-## v1.0.0 (build 18, 7 Dec 2026, waiting for Hitesh's test)
+## v1.0.0 (build 18, 7 Dec 2026, TestFlight)
 
 - **How Today arrives** (handbook 8.3): a quiet greeting with your first name ("Good evening, Hitesh"),
   by your city's clock; the dot glides from where you last saw it in half a second; both phones open on
