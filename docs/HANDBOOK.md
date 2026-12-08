@@ -2489,11 +2489,11 @@ As of 7 Dec 2026 (1.0.0 built, not yet tested by Hitesh). Update this section wh
 - **Historical time zones** (Bombay Time, Calcutta Time, wartime clocks, P24) for old birth times.
 - **Privacy forms** for Device ID (Play Data safety, App Store answers) when the daily note ships;
   the iPhone manifest already lists it and Coarse Location (13.2, 14.1).
-- **Store screenshots** show mock readings; retake from real engine readings before 1.0.0
-  (`docs/RELEASE-1.0.md` I3, E4).
+- **Store screenshots** retaken 8 Dec 2026 from 1.0.0 (build 20) screens with the production engine's
+  readings, both stores (steps in `store/play/README.md`).
 - **Headline and day part disagree** (seen 6 Dec 2026, 10:19pm): headline "An even evening" over an
-  Evening part labelled "A slow patch". Breaks the rule that every section agrees with the headline.
-  Diagnose in the engine before 1.0.0 (`docs/RELEASE-1.0.md` B1).
+  Evening part labelled "A slow patch". Fixed in the engine 6 Dec 2026 (PR 10): evening and afternoon
+  headlines follow the rows shown.
 - **iPhone privacy manifest:** Other Diagnostic Data (not linked) for our own error reports added in
   1.0.0 (7 Dec 2026), matching App Store Connect.
 - **Cleanup:** unused tables in `tools/make_readings.py` (`ACTIONS`, `AREA_GUIDE`, `AREA_STRONG`,
