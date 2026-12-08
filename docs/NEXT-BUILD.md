@@ -3,14 +3,14 @@
 Changes approved for the build after 1.0.0 go here, with the why. When an item ships, move it to
 `docs/CHANGELOG.md` and update `docs/HANDBOOK.md` in the same commit.
 
-**App: one change waiting for 1.0.1** (next section). Build 20 (8 Dec 2026) is a fix, not a queued change: a reinstall starts fresh, handbook 8.5. Ask Sitara's questions went out in build 19 on 8 Dec 2026 (below, for the why). Everything else that was queued here went into 1.0.0 (build 18) on 7 Dec 2026:
+**App: nothing waiting.** 1.0.1 (next section) went out on 8 Dec 2026. Build 20 (8 Dec 2026) is a fix, not a queued change: a reinstall starts fresh, handbook 8.5. Ask Sitara's questions went out in build 19 on 8 Dec 2026 (below, for the why). Everything else that was queued here went into 1.0.0 (build 18) on 7 Dec 2026:
 how Today arrives, the midnight fixes, Reduce Motion, both launch screens, the daily note card, the
 one-note-a-day docs and the iPhone privacy file. How and why: handbook 8.3 and `docs/daily-note.md` 8.
 
 ## 1.0.1: late in the day, Today keeps its own good hour (approved by Hitesh 8 Dec 2026)
 
-**Built on 8 Dec 2026, not released.** Mockup approved by Hitesh: https://claude.ai/artifact/3kagH6uSF8QFTZw8UtQUM8
-(file `design/mockups/late-day-today.html`). The code is now 1.0.1 (build 21). For a fix to 1.0.0, start from tag `v1.0.0`.
+**Shipped in 1.0.1 (build 21), on TestFlight 8 Dec 2026.** Mockup approved by Hitesh: https://claude.ai/artifact/3kagH6uSF8QFTZw8UtQUM8
+(file `design/mockups/late-day-today.html`).
 
 - **In 1.0.0:** once today's good hour is over and it is 5pm or later in the city, Today shows a full "Tomorrow's good hour" block
   (`WindowLine? tomorrow`, state `after`, in `app/lib/features/home/reading_v5.dart`).

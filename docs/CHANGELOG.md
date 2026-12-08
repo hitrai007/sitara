@@ -2,7 +2,7 @@
 
 Versions match `app/pubspec.yaml` and annotated git tags. Details for developers: `docs/HANDBOOK.md`.
 
-## v1.0.1 (build 21, test APK 8 Dec 2026, not released yet)
+## v1.0.1 (build 21, 8 Dec 2026, TestFlight, tag `v1.0.1`)
 
 - **In the evening, Today keeps its own good hour:** "Your good hour was 2:55 to 3:48pm." with a "See
   tomorrow" link, instead of tomorrow's hour in full (handbook 8.3, Hours).

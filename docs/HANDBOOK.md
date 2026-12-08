@@ -5,7 +5,7 @@ asking anyone. It explains what was built, how, and **why**. Keep it current: **
 changes behaviour, copy rules, data shapes or setup updates this file in the same commit** (project
 rule, Hitesh, 4 Dec 2026).
 
-Last updated: 8 Dec 2026 (IST), with a reinstall starts fresh (8.5). App version 1.0.0 (build 20, tested by Hitesh, on TestFlight and tagged `v1.0.0` on 8 Dec 2026). Covers
+Last updated: 8 Dec 2026 (IST), with a reinstall starts fresh (8.5). App version 1.0.1 (build 21, tested by Hitesh, on TestFlight and tagged `v1.0.1` on 8 Dec 2026). Covers
 everything built or decided up to decision D101 in the decisions log (write on open: branch `claude/engine-on-open`).
 
 Companion documents (read them when you work in that area; this handbook summarises each):
@@ -2540,6 +2540,7 @@ slow motion theme, honest notification copy, Supabase anonymous accounts. Every 
 | 1 Dec 2026 | v0.1.1 | After Grok's review: one story per day, type-only hour block, chapters, only moved areas, plain Why, wider window for unknown birth time, coming-soon follow-up question |
 | 1 Dec 2026 | v0.2.0 | Forecast-first voice ("It's the sky, not you, and it passes"), voice guide, what-the-hour-suits, when-it-gets-better look-ahead |
 | 1 Dec 2026 | | App named "Sitara" on the home screen; INTERNET permission for fonts; release APK side-loaded on Hitesh's phone; this handbook |
+| 8 Dec 2026 | 1.0.1 (build 21) | In the evening Today keeps its own good hour, with "See tomorrow" (8.3, Hours). The build to submit to both stores |
 | 8 Dec 2026 | (server) | Today's "Tomorrow's good hour" always matches the Tomorrow tab (`docs/ENGINE.md` section 11) |
 | 8 Dec 2026 | 1.0.0 (build 20) | A reinstall starts fresh on Android: backup is off (8.5). A deleted account opens the start screen instead of an error; a lost sign-in saves the details again. "Putting tomorrow in words" replaces "Writing tomorrow". Tested by Hitesh; TestFlight and tag `v1.0.0` 8 Dec |
 | 7 Dec 2026 | 1.0.0 (build 19) | Ask Sitara's new example questions, and which one was showing when the field is tapped. On TestFlight 8 Dec, right after engine rules v2 went live |
