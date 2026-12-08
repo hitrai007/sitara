@@ -46,7 +46,7 @@ The descriptions use the app's own voice (`docs/voice-guide.md`, HANDBOOK sectio
 
 ## The screenshots
 
-Real screens of the v0.9.7 app, retaken 7 Dec 2026 for 1.0.0 from the **production engine's** own
+Real screens of the 1.0.0 app (build 20, with the reopen greeting), retaken 8 Dec 2026 from the **production engine's** own
 readings (rules plus the template writer, `engine/scripts/make_readings.ts`), not the old Python mock.
 Each sits in a paper card under a one-line caption in Fraunces, on a slightly darker paper background.
 Captions are unchanged from the approved 4 Dec set.

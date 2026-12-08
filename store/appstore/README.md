@@ -53,7 +53,7 @@ orientation. Rebuild it by opening the HTML in a browser at 3840x1646 and taking
 
 `screenshots-6.3/01` to `08`, 1206x2622 PNG: App Store Connect (Dec 2026) asks for "iPhone with
 Dynamic Island (medium display)", 6.1 or 6.3 inch, at 1206x2622 or 1179x2556, and rejected 1320x2868
-there. They are the 1320x2868 set in `screenshots/` scaled down (kept in case a 6.9-inch slot is needed). Retaken 7 Dec 2026 for 1.0.0 from v0.9.7 screens with the production engine's readings, same tooling as Play
+there. They are the 1320x2868 set in `screenshots/` scaled down (kept in case a 6.9-inch slot is needed). Retaken 8 Dec 2026 from 1.0.0 (build 20) screens with the production engine's readings, same tooling as Play
 (`tools/store-screens/`, preset `ios`), reordered so the distinct features come first:
 
 1. Your good hour, to the minute. 2. Find the hour you share with someone close. 3. Hard days, said
