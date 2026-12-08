@@ -3,9 +3,26 @@
 Changes approved for the build after 1.0.0 go here, with the why. When an item ships, move it to
 `docs/CHANGELOG.md` and update `docs/HANDBOOK.md` in the same commit.
 
-**App: nothing waiting.** Build 20 (8 Dec 2026) is a fix, not a queued change: a reinstall starts fresh, handbook 8.5. Ask Sitara's questions went out in build 19 on 8 Dec 2026 (below, for the why). Everything else that was queued here went into 1.0.0 (build 18) on 7 Dec 2026:
+**App: one change waiting for 1.0.1** (next section). Build 20 (8 Dec 2026) is a fix, not a queued change: a reinstall starts fresh, handbook 8.5. Ask Sitara's questions went out in build 19 on 8 Dec 2026 (below, for the why). Everything else that was queued here went into 1.0.0 (build 18) on 7 Dec 2026:
 how Today arrives, the midnight fixes, Reduce Motion, both launch screens, the daily note card, the
 one-note-a-day docs and the iPhone privacy file. How and why: handbook 8.3 and `docs/daily-note.md` 8.
+
+## 1.0.1: late in the day, Today keeps its own good hour (approved by Hitesh 8 Dec 2026)
+
+**Not built. A mockup goes to Hitesh first.**
+
+- **Now:** once today's good hour is over and it is 5pm or later in the city, Today shows a full "Tomorrow's good hour" block
+  (`WindowLine? tomorrow`, state `after`, in `app/lib/features/home/reading_v5.dart`).
+- **Change:** Today shows its own hour as done ("Your good hour was 2:55pm") and a small "See tomorrow"
+  link that opens the Tomorrow tab.
+- **Why:** the block repeats the Tomorrow tab, so late in the day Today has nothing of its own. Each tab
+  should show only its own day.
+- **To settle in the mockup:** when it starts (5pm as now, or later), and days with no good hour.
+
+**Related server bug, not fixed yet (found 8 Dec 2026):** that block can name a different hour from the
+Tomorrow tab (seen: 6:40pm and 2:55pm for the same day). `buildReadings` in `engine/src/reading.ts` works
+out tomorrow's hour without today's headline area, which the real day counts. 1.0.0 shows that block,
+so it is worth fixing on the server without waiting for 1.0.1. A deploy needs Hitesh's word.
 
 ## Build 19: Ask Sitara's rotating questions show the real reasons people come (approved 7 Dec 2026)
 
