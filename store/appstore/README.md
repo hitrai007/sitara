@@ -19,7 +19,7 @@ screenshot, promotional text, review notes). The first three screenshots show in
 | Name | `Sitara: How is your day?` (reserved) | 30 (24) |
 | Subtitle | `subtitle.txt` | 30 (29) |
 | Promotional text | `promotional-text.txt` (can change any time without review) | 170 (141) |
-| Description | `description.txt` (same as Play) | 4,000 (968) |
+| Description | `description.txt` (same as Play; 1.0.0 refresh approved by Hitesh 7 Dec 2026: people, good wish, daily note) | 4,000 (1,332) |
 | Keywords | `keywords.txt` | 100 (97) |
 | Support URL | `https://sitara.today` (must show a way to contact us: hello@sitara.today) | |
 | Marketing URL | `https://sitara.today` | |
@@ -29,7 +29,7 @@ screenshot, promotional text, review notes). The first three screenshots show in
 | Secondary category | none (Entertainment undercuts the premium positioning) | |
 | Version | `1.0` (matches the 1.0.0 build; App Store Connect drops the last `.0`) | |
 | App Review: sign-in required | **Untick it.** Sitara has no login; every install is an invisible anonymous account | |
-| App Review: notes | `review-notes.txt` | 4,000 (863) |
+| App Review: notes | `review-notes.txt` (1.0.0: how to see the shared hour on one phone, the daily note and the good wish) | 4,000 (1,710). 7 Dec: the "different hours" claim replaced after the engine stress test showed people in one city often share a good hour (Hitesh OK) |
 | App Review: contact | Hitesh's name, phone and an email he reads (Apple calls if review is stuck); not shown publicly | |
 | Version release | **Manually release this version**, so the store launch can line up with Play and the website | |
 | Header asset (Header tab) | `header-3840x1646.png` (optional; source `header-3840x1646.html`) | 1 |
@@ -53,15 +53,14 @@ orientation. Rebuild it by opening the HTML in a browser at 3840x1646 and taking
 
 `screenshots-6.3/01` to `08`, 1206x2622 PNG: App Store Connect (Dec 2026) asks for "iPhone with
 Dynamic Island (medium display)", 6.1 or 6.3 inch, at 1206x2622 or 1179x2556, and rejected 1320x2868
-there. They are the 1320x2868 set in `screenshots/` scaled down (kept in case a 6.9-inch slot is needed). Same real v0.8.0 screens and capture tooling as Play
+there. They are the 1320x2868 set in `screenshots/` scaled down (kept in case a 6.9-inch slot is needed). Retaken 8 Dec 2026 from 1.0.0 (build 20) screens with the production engine's readings, same tooling as Play
 (`tools/store-screens/`, preset `ios`), reordered so the distinct features come first:
 
 1. Your good hour, to the minute. 2. Find the hour you share with someone close. 3. Hard days, said
 kindly. 4. The whole day, part by part. 5. One small, free thing for today. 6. The reasons, in plain
 words. 7. Tell Sitara how yesterday felt. 8. Share your day as a simple card.
 
-Not live features are kept out, as on Play (see `store/play/README.md`). They show mock readings;
-retake them once the app reads real engine readings.
+Not live features are kept out, as on Play (see `store/play/README.md`).
 
 ## Age rating answers
 
@@ -102,8 +101,8 @@ purchases. The Yesterday check-in and Ask Sitara questions stay on the phone.
 
 **Keep these in step with `app/ios/Runner/PrivacyInfo.xcprivacy`.** On 6 Dec 2026 (v0.9.7) the
 manifest declares Name, Coarse Location, Other User Content, User ID, Device ID and Product
-Interaction. Other Diagnostic Data for our own error reports is to be added in 1.0.0
-(`docs/RELEASE-1.0.md` B5); Firebase's own manifests cover its part.
+Interaction. Since 1.0.0 it also declares Other Diagnostic Data (not linked) for
+our own error reports; Firebase's own manifests cover its part.
 
 ## Pricing, availability and EU trader status
 

@@ -2059,7 +2059,7 @@ folder and a few platform guards differ.
 
 - **v0.9.0 on iPhone:** after the merge, rebuild and upload (build number must be higher than 9).
   The first public iPhone version will be 1.0.0 (14.6).
-- **Privacy manifest:** Coarse Location and Device ID added 5 Dec 2026 (6, "Building for iOS").
+- **Privacy manifest:** Coarse Location and Device ID added 5 Dec 2026, Product Interaction 6 Dec, Other Diagnostic Data (not linked, our error reports) in 1.0.0 (6, "Building for iOS").
   Add Device ID to the App Store Connect privacy answers when the daily note ships.
 - **Capabilities in Xcode:** Push Notifications plus Background Modes, Remote notifications (the
   `aps-environment` entitlement) for the daily note; Sign in with Apple only if Google sign-in ships, because Apple requires
@@ -2249,7 +2249,8 @@ The dates that drive it, and why:
   reviews the application in "usually seven days or less", then reviews the release, so public Android
   is realistically **about 23 to 28 Dec**, not 19 Dec.
 - **App Store:** guideline 4.3(b) (crowded categories, astrology named) rejected several astrology
-  apps in 2026, so 1.0.0 goes to App Review early, **about 11 Dec**, and waits for a manual release.
+  apps in 2026, so 1.0.0 goes to App Review early, **about 9 Dec** (Hitesh, 7 Dec 2026), and waits for a manual
+  release. 1.0.0 is v0.9.7 plus the iPhone privacy manifest fix and the version number; polish is 1.0.1.
   Reading and copy bugs are mostly fixed on the server, so an early build is low risk; an app-side fix
   ships as 1.0.1.
 - **Privacy policy:** goes live with 0.9.7 on the test tracks (about 7 Dec), not with 1.0.0, because
@@ -2488,13 +2489,13 @@ As of 7 Dec 2026 (1.0.0 built, not yet tested by Hitesh). Update this section wh
 - **Historical time zones** (Bombay Time, Calcutta Time, wartime clocks, P24) for old birth times.
 - **Privacy forms** for Device ID (Play Data safety, App Store answers) when the daily note ships;
   the iPhone manifest already lists it and Coarse Location (13.2, 14.1).
-- **Store screenshots** show mock readings; retake from real engine readings before 1.0.0
-  (`docs/RELEASE-1.0.md` I3, E4).
+- **Store screenshots** retaken 8 Dec 2026 from 1.0.0 (build 20) screens with the production engine's
+  readings, both stores (steps in `store/play/README.md`).
 - **Headline and day part disagree** (seen 6 Dec 2026, 10:19pm): headline "An even evening" over an
-  Evening part labelled "A slow patch". Breaks the rule that every section agrees with the headline.
-  Diagnose in the engine before 1.0.0 (`docs/RELEASE-1.0.md` B1).
-- **iPhone privacy manifest:** add Other Diagnostic Data (not linked) for our own error reports in
-  1.0.0, to match App Store Connect (`docs/RELEASE-1.0.md` B5).
+  Evening part labelled "A slow patch". Fixed in the engine 6 Dec 2026 (PR 10): evening and afternoon
+  headlines follow the rows shown.
+- **iPhone privacy manifest:** Other Diagnostic Data (not linked) for our own error reports added in
+  1.0.0 (7 Dec 2026), matching App Store Connect.
 - **Cleanup:** unused tables in `tools/make_readings.py` (`ACTIONS`, `AREA_GUIDE`, `AREA_STRONG`,
   `AREA_WEAK`, `AREA_LINE`, `SPLIT_FEEL`, `TARA_PLAIN`, `TOPIC`), and unused `Reading.dayShape`,
   `signGlyph`, `bandColor`. Safe to remove in one commit.
@@ -2531,6 +2532,7 @@ slow motion theme, honest notification copy, Supabase anonymous accounts. Every 
 
 | Date | Tag | What changed |
 | --- | --- | --- |
+| 7 Dec 2026 | v1.0.0 (prepared) | First public build, build 18 (Hitesh, 7 Dec: v0.9.7 plus only these). Version 1.0.0 and `kAppVersion`; iPhone privacy manifest declares Other Diagnostic Data, not linked, for our own error reports. Goes to App Review about 9 Dec with manual release while the soak continues; polish waits for 1.0.1 (`docs/RELEASE-1.0.md`) |
 | 30 Nov 2026 | | Repo set up: CLAUDE.md, PRD, contracts, mocks, accuracy kit, Flutter scaffold written before Flutter was installed |
 | 1 Dec 2026 | v0.1.0 | First run on emulator; Android folder generated; copy and layout iterations from Hitesh's reviews |
 | 1 Dec 2026 | v0.1.1 | After Grok's review: one story per day, type-only hour block, chapters, only moved areas, plain Why, wider window for unknown birth time, coming-soon follow-up question |

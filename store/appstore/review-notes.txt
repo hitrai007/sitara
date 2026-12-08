@@ -1,7 +1,13 @@
-Sitara gives one person a calm daily reading: how today is likely to feel, and their good hour to the minute, in their city's own time. It also shows the hour two people share once a friend joins through a WhatsApp invite.
+Sitara gives one person a calm daily reading: how today is likely to feel, and their good hour to the minute, in their city's own time. It also finds the hours two people share.
 
 No sign-in is needed. Open the app, tap Begin, enter any name, a birth date, a birth time (or "I don't know my birth time") and a city, and the day's reading appears. Yesterday and Tomorrow are at the top of the screen.
 
-Readings come from our own calculation engine (sidereal positions, local sunrise and planetary hours for the chosen city), not from a shared template feed. Each day's wording is written for that person from their own chart and the day's sky, so two people see different days and different hours.
+To see the shared hour on one device: below your reading, tap "See your day with someone you love", enter a name, a birth date and a city, and their day appears with the hours you share. Their details stay on the phone; our server works out their day without storing anything. Two people who both use Sitara can also connect through a WhatsApp invite.
+
+Daily note: on the Today screen, the "Your daily note" card asks first; after "Yes, please" iOS asks for permission, and one short note arrives each day at the time picked (default 7am).
+
+Good wish: the share icon next to your name opens "Send a good wish". It opens the phone's own share sheet; Sitara never sends anything by itself.
+
+Readings come from our own calculation engine (sidereal positions, local sunrise and planetary hours for the chosen city), not from a shared template feed. Each reading is worked out from that person's own birth chart and the day's sky: the headline, the day parts, the reasons and the small suggestion follow their chart. The good hour is the planetary hour in their city that best fits their chart, so two people in the same city sometimes share one, which is exactly what the shared hour shows.
 
 Settings > Delete my data removes the account and everything stored with it. Privacy policy: https://sitara.today/privacy

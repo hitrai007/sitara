@@ -6,17 +6,17 @@ const spec=JSON.parse(require('fs').readFileSync(process.argv[2])); require('fs'
 (async()=>{
  const b=await chromium.launch({proxy:{server:process.env.HTTPS_PROXY, bypass:'localhost,127.0.0.1'}});
  for(const s of spec){
- const ctx=await b.newContext({viewport:{width:412,height:s.h||661},deviceScaleFactor:960/412, timezoneId:(s.city||{tz:'Europe/London'}).tz});
+ const ctx=await b.newContext({viewport:{width:412,height:s.h||661},deviceScaleFactor:(+process.env.DSF||960/412), timezoneId:(s.city||{tz:'Europe/London'}).tz});
  const p=await ctx.newPage();
  await p.clock.install({time:new Date(s.iso)});
  if(!s.noProfile){
  const nat=require(process.env.MOCKS+'/natal_'+s.persona+'.json');
  const prof={name:s.name, dob:nat.birth.date+'T00:00:00.000', timeMode:nat.birth.time_precision==='exact'?'exact':'unknown',
    time: nat.birth.time? (+nat.birth.time.slice(0,2))*60+(+nat.birth.time.slice(3)):null,
-   birthPlace:nat.birth.place, currentPlace:s.city, moonSign:null, personaId:s.persona,
+   birthPlace:nat.birth.place, currentPlace:s.city, moonSign:(s.moonSign||null), personaId:s.persona,
    notificationsAccepted:true, soundOn:false, people:s.people||[], getSitaraShown:s.people?s.people.map(x=>x.id):[]};
  await p.addInitScript(([pr])=>{localStorage.setItem('flutter.profile',JSON.stringify(JSON.stringify(pr)));
-   localStorage.setItem('flutter.visits','5');localStorage.setItem('flutter.arc_hint_seen','true');localStorage.setItem('flutter.notify_asks','2');},[prof]);
+   localStorage.setItem('flutter.visits','5');localStorage.setItem('flutter.arc_hint_seen','true');localStorage.setItem('flutter.notify_asks','2');localStorage.setItem('flutter.consent_at',JSON.stringify('2026-12-01T00:00:00Z'));},[prof]);
  }
  await p.goto('http://localhost:8765/');
  await p.clock.runFor(6000); await p.waitForTimeout(5000);
