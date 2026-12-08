@@ -851,6 +851,16 @@ own signs (BPHS ch. 3). Friendships: naisargika maitri (BPHS ch. 3), already use
 validator (`writer/validate.ts`) now rejects "a" before a word starting with a vowel (with a short
 list of words where "a" is right, such as "a one-off" or "a useful"), so the writer retries.
 
+**Two old copy bugs fixed with v2 (Hitesh's go, 8 Dec 2026; v1 output unchanged):**
+- A slower day whose good hour comes after the morning used to open "A heavy morning" even when the
+  Morning row read "Even". Now the headline names the part before the good hour that really reads
+  low (careful or rough), for example "A heavy afternoon, and it isn't you. It should feel lighter
+  from 6:01pm."; if no earlier part reads low it says "A slower day".
+- Unknown birth time: the two-hour window was the good hour rounded down to the hour, which could
+  start before sunrise (7 to 9am in London with an 8am sunrise). If rounding down lands before
+  sunrise, the window now starts at the next round hour.
+Both are checked by a test in `test/personal.test.ts` across 60 people x 10 days.
+
 ### Reusable layers, built but not wired (7 Dec 2026)
 
 Two classical calculations are computed and tested so later features can use them. Nothing calls

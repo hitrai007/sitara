@@ -194,3 +194,28 @@ test("someone else's chapter line never mentions a small thing (their day has no
   }
   assert.ok(seen > 0);
 });
+
+test("v2: 'A heavy <part>' headline only above a row that reads low; unknown-time window never before sunrise", () => {
+  let heavy = 0, windows = 0;
+  for (let i = 0; i < 60; i++) {
+    const natal = randomPerson(700 + i, i % 2 === 0);
+    const city = i % 3 === 0 ? LONDON : MUMBAI;
+    const ds = Array.from({ length: 10 }, (_, k) => buildDaily(natal, addDays("2026-12-01", k), city));
+    const rs = buildReadings(natal, ds, "A");
+    rs.forEach((r) => {
+      const b = r.brief;
+      const m = r.home.headline.match(/^A heavy (morning|afternoon|evening)/);
+      if (m) {
+        heavy++;
+        const p = b.parts.find((x: { id: string }) => x.id === m[1]);
+        assert.ok(p && (p.band === "careful" || p.band === "rough"), `${r.home.headline} over ${p?.band}`);
+      }
+      if (!b.known && b.hour_start && ds[0].sun.sunrise) {
+        windows++;
+        const sr = ds.find((d) => d.date === b.date).sun.sunrise;
+        assert.ok(Date.parse(b.hour_start) >= Date.parse(sr) - 60e3, `${b.hour_start} before sunrise ${sr}`);
+      }
+    });
+  }
+  assert.ok(heavy > 0 && windows > 0, `heavy ${heavy}, windows ${windows}`);
+});

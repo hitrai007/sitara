@@ -284,7 +284,15 @@ export function renderReading(b: DayBrief, firstName: string, prev: any | null, 
       : bb === "steady" ? `A slow start that should feel easier from ${t}.` : `A good day, at its best from ${t}.`;
   } else if (split) headline = `A strong start, with its best hour at ${t}.`;
   else if (hard) {
-    const lead = part !== "morning" ? "A heavy morning" : "A slower day";
+    // Name the heavy part only if its row really reads low: "A heavy morning" above an "Even"
+    // Morning row contradicted itself (24-person comparison, 7 Dec 2026). Parts before the good
+    // hour's part are checked, lowest first; if none reads low, the day as a whole is named.
+    const ORDER = ["morning", "afternoon", "evening"];
+    const low = (b.parts ?? [])
+      .filter((x) => ORDER.indexOf(x.id) < ORDER.indexOf(part) && (x.band === "careful" || x.band === "rough"))
+      .sort((x, y) => (x.band === "rough" ? 0 : 1) - (y.band === "rough" ? 0 : 1));
+    const lead = b.rules !== "v2" ? (part !== "morning" ? "A heavy morning" : "A slower day")
+      : part !== "morning" && low.length ? `A heavy ${low[0].id}` : "A slower day";
     headline = `${lead}, ${notYou}. ` + (part !== "morning" ? `It should feel lighter from ${t}.` : `Your good hour is ${t}.`);
   } else if (tone === "strong") headline = `A strong ${part}, with its best hour at ${t}.`;
   else if (tone === "good") headline = `A good day, with your best hour at ${t}.`;

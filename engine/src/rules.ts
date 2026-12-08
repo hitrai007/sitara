@@ -347,8 +347,13 @@ export function scoreDay(natal: any, daily: any, prev: PrevDay | null = null, op
     if (!known) {
       const sfx = best.start.slice(19);
       const hh = Number(best.start.slice(11, 13));
-      hourStart = `${best.start.slice(0, 13)}:00:00${sfx}`;
-      hourEnd = `${best.start.slice(0, 11)}${String(Math.min(hh + 2, 23)).padStart(2, "0")}:00:00${sfx}`;
+      // Rounded down to the hour, unless that would start before sunrise (a 7 to 9am window on an
+      // 8am London sunrise, 7 Dec 2026 comparison): then the window starts at the next round hour.
+      const sr: string | null = daily.sun.sunrise ?? null;
+      const floorStart = `${best.start.slice(0, 13)}:00:00${sfx}`;
+      const h0 = v2 && sr && T(floorStart) < T(sr) ? Math.min(hh + 1, 21) : hh;
+      hourStart = `${best.start.slice(0, 11)}${String(h0).padStart(2, "0")}:00:00${sfx}`;
+      hourEnd = `${best.start.slice(0, 11)}${String(Math.min(h0 + 2, 23)).padStart(2, "0")}:00:00${sfx}`;
     }
   }
   const startHour = hourStart ? Number(hourStart.slice(11, 13)) : 99;
