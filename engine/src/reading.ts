@@ -558,7 +558,7 @@ export function renderReading(b: DayBrief, firstName: string, prev: any | null, 
 
   return {
     contract: "reading/v0",
-    generator: "sitara-engine rules v1 + template writer",
+    generator: `sitara-engine rules ${b.rules} + template writer`,
     user_id: b.user_id, first_name: firstName, date: b.date,
     confidence: known ? "high" : "low", tone, start_flag: b.start_flag,
     headline_area: b.headline_area, topic_area: b.topic_area, hard, notification, lines_used: used,

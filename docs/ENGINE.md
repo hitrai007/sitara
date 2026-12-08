@@ -519,9 +519,10 @@ person sees v2 from the next day that is written for them. To go back, deploy al
 commit aa99604, the last one before rules v2, with the commands in the handbook (the `nightly`,
 `collect` and `notify` functions need `--no-verify-jwt`, or their scheduled calls could be refused).
 
-**How to tell which rules made a reading.** Do not use the `generator` text: it still says
-"rules v1" on every reading, an old label that was not updated. A reading made by v2 has a `shadow`
-field, which holds what v1 would have said about the same day.
+**How to tell which rules made a reading.** A reading made by v2 has a `shadow` field, which holds
+what v1 would have said about the same day. The `generator` text also names the rules ("sitara-engine
+rules v2 + AI writer") from the deploy after 1071fca; readings written by 1071fca itself still say
+"rules v1" there by mistake (the label was fixed in the next commit), so use `shadow` for those.
 
 The rules turn the chart and the day facts into a **DayBrief**: every fact and decision a reading is
 written from, with no English in it. They are code, not AI, so the same day always gives the same
