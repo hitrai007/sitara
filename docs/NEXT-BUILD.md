@@ -19,7 +19,7 @@ one-note-a-day docs and the iPhone privacy file. How and why: handbook 8.3 and `
   should show only its own day.
 - **To settle in the mockup:** when it starts (5pm as now, or later), and days with no good hour.
 
-**Related server bug (found and fixed in the code 8 Dec 2026, not deployed yet):** that block could name a
+**Related server bug (found, fixed and live 8 Dec 2026):** that block could name a
 different hour from the Tomorrow tab. See `docs/ENGINE.md` section 11, "Tomorrow's good hour".
 
 ## Build 19: Ask Sitara's rotating questions show the real reasons people come (approved 7 Dec 2026)
