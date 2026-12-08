@@ -2,7 +2,7 @@
 // one hour that suits both of them best. Used for "You and Riya" and the shared hours line on home.
 // No English here; the app words it. Reusable: it only needs each person's DayBrief and DailyContext.
 
-import { band, type Band, type DayBrief, horaScore, TUNING } from "./rules.ts";
+import { band, type Band, type DayBrief, horaScore, tuningFor } from "./rules.ts";
 
 const T = (s: string) => Date.parse(s);
 const overlaps = (a0: number, a1: number, b0: number, b1: number) => a0 < b1 && b0 < a1;
@@ -42,7 +42,7 @@ function scoreFor(side: Side, a: number, b: number, fallbackLord: string): { sc:
   const h = (side.daily.windows?.hora ?? []).find((x: any) => T(x.start) <= mid && mid < T(x.end));
   const seg = segAt(side.brief, a);
   const sc = horaScore(seg, h?.lord ?? fallbackLord, side.brief.ref_lord, side.brief.headline_area,
-    side.daily.windows?.choghadiya ?? [], a, b);
+    side.daily.windows?.choghadiya ?? [], a, b, side.brief.hour_ctx);
   return { sc, seg };
 }
 
@@ -67,8 +67,8 @@ export function sharedDay(me: Side, them: Side, opts: { withHour?: boolean; afte
       if (blocked(me.daily, a, b) || blocked(them.daily, a, b)) continue;
       const m = scoreFor(me, a, b, h.lord), t = scoreFor(them, a, b, h.lord);
       // Both must be in an easy stretch (not careful or rough) and the hour must suit both.
-      if (m.seg < TUNING.careful_below || t.seg < TUNING.careful_below) continue;
-      if (RANK[band(m.seg)] < RANK.steady || RANK[band(t.seg)] < RANK.steady) continue;
+      if (m.seg < tuningFor(me.brief.rules).careful_below || t.seg < tuningFor(them.brief.rules).careful_below) continue;
+      if (RANK[band(m.seg, me.brief.rules)] < RANK.steady || RANK[band(t.seg, them.brief.rules)] < RANK.steady) continue;
       const lo = Math.min(m.sc, t.sc);
       if (lo < 0) continue;
       const sc = lo + 0.01 * (m.sc + t.sc);

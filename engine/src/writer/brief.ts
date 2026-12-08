@@ -37,7 +37,7 @@ export function draftFrom(reading: any): WriterDraft {
 // deno-lint-ignore no-explicit-any
 export function applyDraft(reading: any, d: WriterDraft) {
   const r = structuredClone(reading);
-  r.generator = "sitara-engine rules v1 + AI writer";
+  r.generator = String(r.generator ?? "sitara-engine rules v1").replace("template writer", "AI writer");
   r.home.headline = d.headline;
   r.home.headlines.before = d.headline;
   r.home.summary = d.under;

@@ -1432,7 +1432,7 @@ written reading; they never change when the reading arrives (`docs/server-api.md
 
 ### 10.1 How a reading is made, in one page
 
-The full guide, with the astrology explained from zero, is `docs/ENGINE.md` (branch `engine-v1`).
+The full guide, with the astrology explained from zero, is `docs/ENGINE.md`.
 This is the summary a newcomer needs.
 
 ```
@@ -1464,10 +1464,24 @@ Birth details (date, time, place)          Where the person is today (city)
   so it can be tested and backtested. Key tunings: a day reads as "slower" about 1 day in 7 (D80;
   the first draft made it 1 in 4, which is heavy for a soothing app); what the good hour suits comes
   from 99 hand-reviewed lines with time-of-day tags and no repeat within 7 days (D81).
+- **Rules v2 (7 Dec 2026, the default) makes readings more personal.** v1 gave most people in a
+  city the same few good hours and its Why this line wrongly claimed the hour's planet suited the
+  Moon sign (it really tested the rising sign). v2 tests the hour's planet against both the Moon
+  sign and the rising sign, adds the planet's strength at birth and the person's current dasha
+  "chapter", breaks ties fairly per person, and adds the fast planets' transits counted from the
+  birth Moon (Phaladeepika 26). Jupiter and Saturn count only a little, can never on their own make
+  a day read as slower, and are never named as transits (no "Sade Sati"). A new "Your chapter" line
+  appears under Why this, exact birth times only, only when the chapter planet rules the good hour
+  or chose the small thing, at most every 3 days. Each reading also stores what v1 would have said
+  (`shadow`, never shown) so the two can be compared with real feedback later. Same-city identical
+  hours fell from 26 to 21 percent; slower days stay about 1 in 7 (14.5 percent). Old vs new for 24
+  people: https://claude.ai/artifact/WaGtr4zTCi3zKzTjS1VvGF . Full detail: `docs/ENGINE.md`,
+  "Rules v2". Guna milan (couple matching) and Ashtakavarga are built and tested in `engine/src`
+  but not used by any reading yet.
 - **Step 4 is the only AI.** It may only rephrase; it never chooses a fact, time or remedy. Claude
   Sonnet 5.5 was chosen over the cheaper Haiku 5.5 after two blind tests judged by Hitesh (24 and 27
-  of 35 days; it also broke fewer rules) (D82). The prompt never sees birth details, only the first
-  name and the day's facts. Every reading records a `writer` field (model, attempts, fallback,
+  of 35 days; it also broke fewer rules) (D82). The prompt never sees a name, birth details or an
+  account id (since 5 Dec 2026), only the day's facts. Every reading records a `writer` field (model, attempts, fallback,
   problems, tokens) for monitoring.
 - **The engine is reusable.** `engine/` imports nothing from the app; the calculation files import
   nothing Sitara specific, so another app can take steps 1 and 2 alone (Hitesh's requirement, 4 Dec).

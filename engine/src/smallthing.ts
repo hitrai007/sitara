@@ -60,9 +60,18 @@ export function pickSmallThing(
   let after_dark: SmallPick | null = null;
   if (pick!.day) {
     small_thing.until = sunset!;
-    const alt = order(planet).find((t) => !t.day && allowed(t) && !used.has(t.id) && t.id !== pick!.id) ??
-      order(planet).find((t) => !t.day && allowed(t));
-    after_dark = alt ? { ...alt, planet } : null;
+    // Same planet first; if all its after-dark items were used in the last 14 days, the next planet
+    // in the order that has a fresh one (7 Dec 2026: the dasha planet goes first more often, which
+    // ran some planets' few after-dark items dry), and only then a repeat.
+    const fresh = (p: string) => order(p).find((t) => !t.day && allowed(t) && !used.has(t.id) && t.id !== pick!.id);
+    let altPlanet = planet, alt = fresh(planet);
+    for (const p of tried) {
+      if (alt) break;
+      alt = fresh(p);
+      altPlanet = p;
+    }
+    if (!alt) { altPlanet = planet; alt = order(planet).find((t) => !t.day && allowed(t)); }
+    after_dark = alt ? { ...alt, planet: altPlanet } : null;
   }
   return { small_thing, after_dark, ids: [pick!.id, ...(after_dark ? [after_dark.id] : [])] };
 }

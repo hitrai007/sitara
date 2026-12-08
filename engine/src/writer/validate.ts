@@ -58,6 +58,10 @@ const ORDERS = new Set(["use", "spend", "give", "tackle", "make", "save", "keep"
 const has = (text: string, word: string) =>
   new RegExp(word.endsWith("*") ? `\\b${word.slice(0, -1)}` : `\\b${word}s?\\b`, "i").test(text);
 
+/** "a" followed by a word starting with a vowel, and words where "a" is right ("a one-off", "a unique"). */
+const A_BEFORE_VOWEL = /\b[Aa] ([aeiouAEIOU][\w'-]*)/g;
+const A_OK = new Set(["one", "once", "one-off", "unique", "unit", "union", "universal", "usual", "useful", "user", "use", "usually", "euro", "european"]);
+
 /** A time is allowed if the engine gave it; a window is also allowed if both its ends are times the
  *  engine gave (for example the hour's start and its "until" time joined into one range). */
 function isAllowed(c: string, allowed: Set<string>): boolean {
@@ -82,6 +86,10 @@ function checkField(name: string, out: string, draft: string, allowedClocks: Set
   for (const w of BANNED) if (has(out, w) && !has(draft, w)) errors.push(`${name}: banned word "${w}"`);
   for (const w of JARGON) if (has(out, w) && !has(draft, w)) errors.push(`${name}: astrology word "${w}"`);
   for (const [label, re] of PHRASES) if (re.test(out) && !re.test(draft)) errors.push(`${name}: banned phrase "${label}"`);
+  // "A even-paced day" (Sonnet, 7 Dec 2026 comparison): "a" before a vowel sound reads as a typo.
+  for (const m of out.matchAll(A_BEFORE_VOWEL)) {
+    if (!A_OK.has(m[1].toLowerCase()) && !draft.includes(m[0])) errors.push(`${name}: "a ${m[1]}" should be "an ${m[1]}"`);
+  }
   if (STREAK_FIELDS.has(name)) {
     for (const w of STREAK) if (has(out, w) && !has(draft, w)) errors.push(`${name}: streak word "${w}"`);
     const first = out.trim().split(/[\s,.]+/)[0].toLowerCase().replace(/\u2019/g, "'");
