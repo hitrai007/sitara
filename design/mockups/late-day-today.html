@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Late-day Today</title>
+<meta name="claude:search" content="A phone mockup of Sitara's Today screen in the evening, after the good hour is over. Compares the new version, which keeps today's own hour with a See tomorrow link, with the version live now. Cream paper, serif headlines, lavender accents.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,500;1,400&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* VOICE calm, quiet. IDEA the app's own screen. PICTURE two phones at 8:10pm. COLOUR Sitara paper, ink, dusk.
+   TYPE Fraunces and Inter, as in the app. LAYOUT new first, then now, then the cases. */
+:root{color-scheme:light;--paper:#F6F2EC;--deep:#EDE7DE;--ink:#1F1D2B;--soft:#4A4658;--muted:#8A8597;--cap:#6d687b;--dusk:#7B6FAE}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#E4DDD2;color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif}
+main{max-width:900px;margin:auto;padding:36px 16px 56px}
+h1{font:400 34px/1.12 Fraunces,Georgia,serif;margin:0 0 10px;letter-spacing:-.3px;text-wrap:balance}
+h2{font:400 24px/1.2 Fraunces,Georgia,serif;margin:52px 0 16px}
+.lead{margin:0 0 30px;max-width:60ch;color:var(--soft)}
+.pair,.cases{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px;justify-items:center}
+figure{margin:0;width:100%;max-width:384px}
+figcaption{font-weight:600;margin:0 4px 10px}figcaption span{font-weight:400;color:var(--soft)}
+.ph{background:var(--paper);border-radius:34px;padding:16px 25px 26px;box-shadow:0 18px 40px -18px #5b4f3a66;overflow:hidden}
+.st{display:flex;justify-content:space-between;font-size:13px;font-weight:500;margin-bottom:14px}
+.tabs{display:flex;background:var(--deep);border-radius:20px;padding:3px;font-size:13.5px;color:var(--soft)}
+.tabs b,.tabs i{flex:1;text-align:center;padding:6px 0;font-style:normal;font-weight:400}
+.tabs b{background:var(--paper);border-radius:18px;color:var(--ink);font-weight:600}
+.arc{display:block;width:100%;height:34px;margin:14px 0 6px;overflow:visible}
+.who{color:var(--muted);font-size:14px}.date{color:var(--dusk);font-size:11px;letter-spacing:1.2px;font-weight:500;margin:14px 0 6px}
+.hl{font:400 30px/1.18 Fraunces,Georgia,serif;letter-spacing:-.3px;margin:0 0 12px}
+.sm{margin:0;color:var(--soft);font-size:15px}
+.hr{margin:30px 0}
+.row{display:grid;grid-template-columns:104px minmax(0,1fr);font-size:13.5px;color:var(--muted)}
+.row strong{font-weight:500;color:var(--soft);display:block}.row>div:first-child{padding:6px 8px 0 0}
+.t{font:400 24px/1.2 Fraunces,Georgia,serif;color:var(--dusk)}.row p{margin:3px 0 0;font-size:14.5px;color:var(--soft)}
+.was{margin:0;font-size:15px;color:var(--soft)}
+.go{display:inline-block;padding:10px 0 0;color:var(--dusk);font-weight:500;font-size:15px}
+.lb{font-size:11px;letter-spacing:1.2px;color:var(--muted);font-weight:500;margin-bottom:4px}
+.pt{display:flex;gap:8px;padding:9px 0;border-bottom:1px solid var(--deep);font-size:14px;color:var(--muted)}.pt b{font-weight:500}.pt span:last-child{margin-left:auto;font-size:12.5px}
+.now{background:var(--deep);border-radius:12px;padding:12px;margin-top:4px;font-size:14.5px;color:var(--soft)}
+.now b{color:var(--ink);font-weight:600}.now em{display:block;font:italic 400 18px/1.4 Fraunces,Georgia,serif;color:var(--ink)}
+.now u{text-decoration:none;background:var(--ink);color:var(--paper);font-size:10px;font-weight:600;border-radius:4px;padding:3px 6px;margin-right:6px;vertical-align:1px}
+.card{background:var(--paper);border-radius:20px;padding:20px 24px 22px}
+.note{max-width:62ch;color:var(--soft);margin:0}
+@media(max-width:680px){.pair,.cases{grid-template-columns:minmax(0,1fr)}}
+</style></head><body><main>
+<h1>Late in the day, Today keeps its own hour</h1>
+<p class="lead">8:10pm, and the good hour is over. Today says when it was, and tomorrow is one tap away. Sample day.</p>
+<div class="pair" id="pair"></div>
+<h2>Two other days</h2>
+<div class="cases">
+<figure><figcaption>Birth time not known</figcaption><div class="card"><p class="was">Your good window was 12 to 3pm.</p><span class="go">See tomorrow</span></div></figure>
+<figure><figcaption>A day with no good hour</figcaption><div class="card"><span class="go" style="padding:0">See tomorrow</span></div></figure>
+</div>
+<h2>When it starts</h2>
+<p class="note">From 5pm in your city, once the good hour is over. That is when the headline turns to the evening, and when tomorrow's hour takes over now. Before 5pm nothing changes: the hour stays in full as "Good hour, earlier".</p>
+</main><script>{
+const screen=(cap,hour)=>`<figure><figcaption>${cap}</figcaption><div class="ph"><div class="st"><span>8:10</span></div>
+<div class="tabs"><i>Yesterday</i><b>Today</b><i>Tomorrow</i></div>
+<svg class="arc" viewBox="0 0 334 34" preserveAspectRatio="none" aria-hidden="true"><path d="M0 26Q167 -8 334 26" fill="none" stroke="#DDD5CA"/><circle cx="292" cy="18.5" r="4.5" fill="#7B6FAE"/></svg>
+<div class="who">Evening, Asha</div><div class="date">TUESDAY, 8 DECEMBER</div>
+<p class="hl">An evening with an easy feel.</p><p class="sm">The day still leans towards money and the practical side of life, and tonight is the best of it.</p>
+<div class="hr">${hour}</div>
+<div class="lb">THE DAY IN PARTS</div><div class="pt"><b>Morning</b><span>Even</span><span>done</span></div><div class="pt"><b>Afternoon</b><span>Patchy, then clear</span><span>done</span></div>
+<div class="now"><u>NOW</u><b>Evening</b> 5 to 10pm<em>Easy</em>Good for unhurried time with people.</div></div></figure>`;
+document.getElementById('pair').innerHTML=
+screen('New <span>for 1.0.1</span>','<p class="was">Your good hour was 2:55 to 3:48pm.</p><span class="go">See tomorrow</span>')+
+screen('Now <span>in 1.0.0</span>','<div class="row"><div><strong>Tomorrow\'s good hour</strong>Wednesday</div><div><div class="t">6:40 to 7:48pm</div><p>Good for small pleasures that cost little.</p></div></div>');
+}</script></body></html>

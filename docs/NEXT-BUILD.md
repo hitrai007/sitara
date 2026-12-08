@@ -9,7 +9,8 @@ one-note-a-day docs and the iPhone privacy file. How and why: handbook 8.3 and `
 
 ## 1.0.1: late in the day, Today keeps its own good hour (approved by Hitesh 8 Dec 2026)
 
-**Not built. A mockup goes to Hitesh first.**
+**Not built.** Mockup with Hitesh for review since 8 Dec 2026: https://claude.ai/artifact/3kagH6uSF8QFTZw8UtQUM8
+(file `design/mockups/late-day-today.html`).
 
 - **Now:** once today's good hour is over and it is 5pm or later in the city, Today shows a full "Tomorrow's good hour" block
   (`WindowLine? tomorrow`, state `after`, in `app/lib/features/home/reading_v5.dart`).
