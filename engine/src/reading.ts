@@ -5,7 +5,7 @@
 // Port of the templates in tools/make_readings.py; test/reading.test.ts checks the output is
 // identical to the approved mocks in mocks/readings/.
 
-import { band, type Band, type DayBrief, pickIndex, type PrevDay, scoreDay, type ShownArea } from "./rules.ts";
+import { band, type Band, type DayBrief, pickIndex, type PrevDay, type RulesVersion, scoreDay, type ShownArea } from "./rules.ts";
 import { CHANDRA_PLAIN, TOPIC_FLAVOUR } from "./content.ts";
 import { pickSmallThing, SMALL_PREFIX, type SmallContext } from "./smallthing.ts";
 
@@ -278,13 +278,21 @@ export function renderReading(b: DayBrief, firstName: string, prev: any | null, 
   else if (hard && prevHard) {
     headline = `A slower day, ${notYou}. Your good hour is ${t}.`;
   } else if (split && after.v > before.v) {
-    const bb = band(before.v);
+    const bb = band(before.v, b.rules);
     headline = bb === "rough" || bb === "careful"
       ? `A heavy start, ${notYou || "and it isn't you"}. It should feel lighter from ${t}.`
       : bb === "steady" ? `A slow start that should feel easier from ${t}.` : `A good day, at its best from ${t}.`;
   } else if (split) headline = `A strong start, with its best hour at ${t}.`;
   else if (hard) {
-    const lead = part !== "morning" ? "A heavy morning" : "A slower day";
+    // Name the heavy part only if its row really reads low: "A heavy morning" above an "Even"
+    // Morning row contradicted itself (24-person comparison, 7 Dec 2026). Parts before the good
+    // hour's part are checked, lowest first; if none reads low, the day as a whole is named.
+    const ORDER = ["morning", "afternoon", "evening"];
+    const low = (b.parts ?? [])
+      .filter((x) => ORDER.indexOf(x.id) < ORDER.indexOf(part) && (x.band === "careful" || x.band === "rough"))
+      .sort((x, y) => (x.band === "rough" ? 0 : 1) - (y.band === "rough" ? 0 : 1));
+    const lead = b.rules !== "v2" ? (part !== "morning" ? "A heavy morning" : "A slower day")
+      : part !== "morning" && low.length ? `A heavy ${low[0].id}` : "A slower day";
     headline = `${lead}, ${notYou}. ` + (part !== "morning" ? `It should feel lighter from ${t}.` : `Your good hour is ${t}.`);
   } else if (tone === "strong") headline = `A strong ${part}, with its best hour at ${t}.`;
   else if (tone === "good") headline = `A good day, with your best hour at ${t}.`;
@@ -385,7 +393,7 @@ export function renderReading(b: DayBrief, firstName: string, prev: any | null, 
   };
   const shownKeys = Object.keys(s2) as ShownArea[];
   const moved = shownKeys.filter((a) => Math.abs(s2[a]) > 1).sort((x, y) => Math.abs(s2[y]) - Math.abs(s2[x])).slice(0, 3);
-  const areas = moved.map((a) => ({ area: a, band: band(s2[a]), lean: s2[a] > 0, text: fill(sentences[key(a, s2[a] > 0)]) }));
+  const areas = moved.map((a) => ({ area: a, band: band(s2[a], b.rules), lean: s2[a] > 0, text: fill(sentences[key(a, s2[a] > 0)]) }));
 
   // v0.5 layer: theme, the day in parts, time-aware headlines, areas now and tonight, tagged why.
   let theme = THEME[b.topic_area];
@@ -509,7 +517,18 @@ export function renderReading(b: DayBrief, firstName: string, prev: any | null, 
     whyTagged.push({ tag: "Morning", text: "Until later in the day the Moon is at a weak angle to your birth Moon, which slows the start." });
   }
   if (best && known) {
-    whyTagged.push({ tag: "Good hour", text: `From ${clock(hs!)} the hour is ruled by ${best.lord}, a friendly planet for your Moon sign. It lasts until ${clock(he!)}.` });
+    // v1 always said "a friendly planet for your Moon sign", even when the hour was scored against the
+    // rising sign or the planet was not friendly. v2 says which sign it suits, or nothing it cannot back.
+    const ft = b.friendly_to;
+    const whom = !ft ? "a friendly planet for your Moon sign" : ft.includes("moon") && ft.includes("rising")
+      ? "a friendly planet for both your Moon sign and your rising sign"
+      : ft.includes("moon") ? "a friendly planet for your Moon sign" : ft.includes("rising") ? "a friendly planet for your rising sign" : null;
+    whyTagged.push({
+      tag: "Good hour",
+      text: whom
+        ? `From ${clock(hs!)} the hour is ruled by ${ft ? thePlanet(best.lord) : best.lord}, ${whom}. It lasts until ${clock(he!)}.`
+        : `From ${clock(hs!)} the hour is ruled by ${thePlanet(best.lord)}, and it is the clearest stretch of your day. It lasts until ${clock(he!)}.`,
+    });
   } else if (best) whyTagged.push({ tag: "Good hour", text: "Without a birth time we can only narrow it to a two-hour window." });
   if (rk) {
     whyTagged.push({ tag: "Leave empty", text: `${clock(rk.start)} to ${clock(rk.end)} is Rahu kaal in ${b.city} today, a daily stretch kept free of new starts.` });
@@ -539,14 +558,14 @@ export function renderReading(b: DayBrief, firstName: string, prev: any | null, 
 
   return {
     contract: "reading/v0",
-    generator: "sitara-engine rules v1 + template writer",
+    generator: `sitara-engine rules ${b.rules} + template writer`,
     user_id: b.user_id, first_name: firstName, date: b.date,
     confidence: known ? "high" : "low", tone, start_flag: b.start_flag,
     headline_area: b.headline_area, topic_area: b.topic_area, hard, notification, lines_used: used,
     home: {
       headline, summary: under, chapters, areas,
       window_lines: { best: bestLine, avoid: avoidLine },
-      segments: b.segs.map((s) => ({ start: s.start, end: s.end, band: band(s.v) })),
+      segments: b.segs.map((s) => ({ start: s.start, end: s.end, band: band(s.v, b.rules) })),
       why,
       during, later, theme, theme_past: themePast,
       headlines: { before: headlineBefore, during: headlineDuring, after: headlineAfter, after_day: headlineAfterDay },
@@ -610,6 +629,36 @@ export function thirdPerson<T>(obj: T): T {
   return obj;
 }
 
+const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+const monthYear = (d: string) => `${MONTHS[Number(d.slice(5, 7)) - 1]} ${d.slice(0, 4)}`;
+
+/** Marker kept in lines_used (reading_memory) on days the chapter line shows. */
+export const CHAPTER_LINE = "why:chapter";
+/** "the Sun", "the Moon", "Venus": planet names as they read in a sentence. */
+const thePlanet = (p: string) => (p === "Sun" || p === "Moon" ? `the ${p}` : p);
+
+/** The "Your chapter" line under Why this (rules v2), or null. Shown only when the chapter planet
+ *  really caused something on screen: it rules the good hour, or it was moved to the front for the
+ *  small thing AND the small thing came from it. The antar (shorter) chapter is named when it is the
+ *  planet that matters today, else the maha (longer) one. */
+export function chapterLine(b: DayBrief, smallPlanet: string | null): string | null {
+  const c = b.chapter;
+  if (!c || !b.known) return null;
+  const hourLord = b.best?.lord ?? null;
+  const smallBy = b.small_from_chapter && b.small_from_chapter === smallPlanet ? smallPlanet : null;
+  const pick = [c.antar, c.maha].find((L) => L && (L === hourLord || L === smallBy));
+  if (!pick) return null;
+  const isAntar = pick === c.antar;
+  const until = isAntar ? (c.antar_ends ? monthYear(c.antar_ends) : null) : c.maha_ends.slice(0, 4);
+  const name = thePlanet(pick);
+  const head = `Your chart is in ${isAntar ? "a" : "a longer"} ${pick} chapter${until ? ` until ${until}` : ""}.`;
+  const both = pick === hourLord && pick === smallBy;
+  const tail = both ? ` ${cap(name)} also rules your good hour today and picks your small thing.`
+    : pick === hourLord ? ` ${cap(name)} also rules your good hour today, one reason that hour stands out.`
+    : ` That is why today's small thing comes from ${name}.`;
+  return head + tail;
+}
+
 const WEEKDAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
 
 /** Readings for consecutive days of one person, with look-ahead (when a hard day eases, tomorrow's
@@ -620,9 +669,9 @@ const WEEKDAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Frida
 // deno-lint-ignore no-explicit-any
 export function buildReadings(
   natal: any, dailies: any[], firstName: string, prevReading: any | null = null, recentSuits: string[] = [],
-  recentLinesBefore: string[][] = [], small: SmallContext = {},
+  recentLinesBefore: string[][] = [], small: SmallContext = {}, opts: { rules?: RulesVersion } = {},
 ) {
-  const first = dailies.map((d) => renderReading(scoreDay(natal, d, null), firstName, null));
+  const first = dailies.map((d) => renderReading(scoreDay(natal, d, null, opts), firstName, null));
   const light = first.map((r) => !r.hard);
   const hours = first.map((r) => r.home.window_lines.best);
   // deno-lint-ignore no-explicit-any
@@ -638,7 +687,7 @@ export function buildReadings(
     const nh = i + 1 < dailies.length ? hours[i + 1] : null;
     const pd: PrevDay | null = prev ? { headline_area: prev.headline_area, hard: prev.hard, tone: prev.tone, recent_suits: recent.slice(-7) } : null;
     // deno-lint-ignore no-explicit-any
-    const brief = scoreDay(natal, daily, pd);
+    const brief = scoreDay(natal, daily, pd, opts);
     brief.prev_headline = prev?.home?.headlines?.before ?? prev?.home?.headline ?? null;
     if (brief.suits) recent.push(brief.suits);
     const r: any = renderReading(brief, firstName, prev, { lighter_next: lighterNext, next_hour: nh, recent: recentLines.slice(-7).flat() });
@@ -647,11 +696,32 @@ export function buildReadings(
     r.home.small_thing = st.small_thing;
     r.home.small_thing_after_dark = st.after_dark;
     r.lines_used = [...r.lines_used, ...st.ids.map((id) => SMALL_PREFIX + id)];
+    // v2: the life chapter (dasha), exact birth times only, and only when it explains something on
+    // screen: the good hour's planet or the small thing's planet.
+    // At most once in 3 days: the chapter lasts months, and the same line every day would read stuck.
+    const ch = recentLines.slice(-2).flat().includes(CHAPTER_LINE) ? null : chapterLine(brief, st.small_thing.planet);
+    if (ch) {
+      r.home.why_tagged.push({ tag: "Your chapter", text: ch });
+      r.lines_used.push(CHAPTER_LINE);
+    }
+    // Shadow score (v2): what the old rules (v1) would have said about the day, never shown. Compared
+    // later with the Yesterday check-in (Easy, Mixed, Hard) to see which rules match people's days.
+    if (brief.rules === "v2") {
+      const old = scoreDay(natal, daily, pd, { rules: "v1" });
+      r.shadow = { rules: "v1", tone: old.tone, hard: old.hard, v_day: Math.round(old.v_day * 100) / 100 };
+    }
     smallHistory.push({ date: brief.date, ids: st.ids });
     recentLines.push(r.lines_used);
     // For someone else's day (home_third) there is no small thing: it is for the person themselves.
     const { small_thing: _s, small_thing_after_dark: _a, ...rest } = r.home;
     r.home_third = thirdPerson(rest);
+    // Someone else's day has no small thing, so their chapter line may only point at the good hour.
+    if (ch) {
+      const hourOnly = chapterLine(brief, null);
+      const tagged = r.home_third.why_tagged.filter((w: { tag: string }) => w.tag !== "Their chapter");
+      if (hourOnly) tagged.push(thirdPerson({ tag: "Your chapter", text: hourOnly }));
+      r.home_third.why_tagged = tagged;
+    }
     // The DayBrief rides along, hidden from JSON, for the AI writer and the server's memory.
     Object.defineProperty(r, "brief", { value: brief, enumerable: false });
     out.push(r);

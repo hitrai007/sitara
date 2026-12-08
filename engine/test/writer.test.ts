@@ -109,3 +109,12 @@ test("windows: joined from given times pass; a window may move between headline 
   out.under = "From 6am until 9am is your good window.";
   assert.ok(validate(out, d).some((e) => e.includes("6am-9am")));
 });
+
+test("validator catches 'a' before a vowel ('A even-paced day'), not 'a one-off' or 'a useful'", () => {
+  const bad = structuredClone(draft);
+  bad.headline = "A even-paced day. " + draft.headline;
+  assert.ok(validate(bad, draft).join(" | ").includes('"a even-paced" should be "an even-paced"'));
+  const ok = structuredClone(draft);
+  ok.under = "A useful hour for a one-off chat.";
+  assert.ok(!validate(ok, draft).some((x) => x.includes("should be")));
+});
