@@ -22,48 +22,38 @@ int minutesOnDay(String iso, String date) {
 }
 
 /// The top block: before the hour, the good hour and a window to leave empty if still ahead;
-/// during it, the hour with how much is left; after it, tomorrow's hour.
+/// during it, the hour with how much is left; after it, the hour as earlier, and from 5pm when it was, with See tomorrow.
 class HoursBlockV5 extends StatelessWidget {
   const HoursBlockV5({
     super.key,
     required this.state,
     required this.best,
     required this.avoid,
-    required this.tomorrow,
     required this.nowMinutes,
     required this.date,
-    this.tomorrowDay,
+    this.whose = 'Your',
+    this.timeKnown = true,
     this.onTomorrow,
   });
   /// before | during | after_day | after. after_day: the good hour has passed but it is not yet 5pm
-  /// in the city, so today's hours stay (a Leave empty window may still be ahead); tomorrow's good
-  /// hour takes over at 5pm, like the headline (decided 6 Dec 2026).
+  /// in the city, so today's hours stay (a Leave empty window may still be ahead); the evening line
+  /// takes over at 5pm, like the headline (decided 6 Dec 2026).
   final String state;
-  final String? tomorrowDay; // "Friday", under "Tomorrow's good hour" in the evening
-  final VoidCallback? onTomorrow; // tapping tomorrow's hour opens the Tomorrow tab
+  final String whose; // "Your", or "Riya's" on someone else's day
+  final bool timeKnown; // without a birth time it is a "good window"
+  final VoidCallback? onTomorrow; // "See tomorrow" in the evening opens the Tomorrow tab
   final WindowLine? best;
   final WindowLine? avoid;
-  final WindowLine? tomorrow;
   final int nowMinutes;
   final String date;
 
   @override
   Widget build(BuildContext context) {
     final rows = <Widget>[];
+    // Evening (1.0.1, Hitesh 8 Dec 2026): Today keeps its own hour, in one quiet line, and tomorrow is a
+    // tap away. Before, tomorrow's hour sat here in full and repeated the Tomorrow tab.
     if (state == 'after') {
-      // Named in full so it never reads as today's hour (home declutter, 4 Dec 2026).
-      if (tomorrow != null) {
-        rows.add(GestureDetector(
-          behavior: HitTestBehavior.opaque,
-          onTap: onTomorrow == null
-              ? null
-              : () {
-                  HapticFeedback.selectionClick();
-                  onTomorrow!();
-                },
-          child: _row("Tomorrow's good hour", tomorrow!, true, sub: tomorrowDay),
-        ));
-      }
+      rows.add(_evening());
     } else {
       if (best != null) {
         rows.add(state == 'after_day'
@@ -74,13 +64,39 @@ class HoursBlockV5 extends StatelessWidget {
         rows.add(_row('Leave empty', avoid!, false));
       }
     }
+    // A day with no good hour never reaches 'after': from 5pm, once nothing is ahead, only the link.
+    if (rows.isEmpty && best == null && nowMinutes >= 17 * 60) rows.add(_evening());
     if (rows.isEmpty) return const SizedBox.shrink();
     return Column(children: [
       for (var i = 0; i < rows.length; i++) ...[if (i > 0) const SizedBox(height: 20), rows[i]],
     ]);
   }
 
-  Widget _row(String label, WindowLine w, bool accent, {bool live = false, String? sub}) {
+  Widget _evening() => SizedBox(
+        width: double.infinity,
+        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          if (best != null)
+            Text('$whose good ${timeKnown ? 'hour' : 'window'} was ${formatSpan(best!.window.start, best!.window.end)}.',
+                style: SitaraType.body(15)),
+          if (onTomorrow != null)
+            Semantics(
+              button: true,
+              child: GestureDetector(
+                behavior: HitTestBehavior.opaque,
+                onTap: () {
+                  HapticFeedback.selectionClick();
+                  onTomorrow!();
+                },
+                child: Padding(
+                  padding: const EdgeInsets.fromLTRB(0, 10, 24, 11),
+                  child: Text('See tomorrow', style: SitaraType.body(15, color: SitaraColors.dusk, weight: FontWeight.w500)),
+                ),
+              ),
+            ),
+        ]),
+      );
+
+  Widget _row(String label, WindowLine w, bool accent, {bool live = false}) {
     Widget? liveRow;
     if (live) {
       final s = minutesOnDay(w.window.start, date), e = minutesOnDay(w.window.end, date);
@@ -114,12 +130,7 @@ class HoursBlockV5 extends StatelessWidget {
           width: 112,
           child: Padding(
             padding: const EdgeInsets.only(top: 7, right: 8),
-            child: sub == null
-                ? Text(label, style: SitaraType.body(13.5, color: SitaraColors.muted))
-                : Text.rich(TextSpan(children: [
-                    TextSpan(text: '$label\n', style: SitaraType.body(13.5, color: SitaraColors.inkSoft, weight: FontWeight.w500)),
-                    TextSpan(text: sub, style: SitaraType.body(13.5, color: SitaraColors.muted)),
-                  ])),
+            child: Text(label, style: SitaraType.body(13.5, color: SitaraColors.muted)),
           ),
         ),
         Expanded(

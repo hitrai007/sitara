@@ -2,6 +2,11 @@
 
 Versions match `app/pubspec.yaml` and annotated git tags. Details for developers: `docs/HANDBOOK.md`.
 
+## v1.0.1 (not released yet)
+
+- **In the evening, Today keeps its own good hour:** "Your good hour was 2:55 to 3:48pm." with a "See
+  tomorrow" link, instead of tomorrow's hour in full (handbook 8.3, Hours).
+
 ## v1.0.0 (build 20, 8 Dec 2026, TestFlight, tag `v1.0.0`)
 
 - **A reinstall starts fresh on Android** (handbook 8.5). Android was backing up Sitara's data to the

@@ -954,8 +954,12 @@ by the city's clock (`cityMinutesNow`, `hourStateFor`). Top to bottom:
 7. **Hours** (`HoursBlockV5`): before, "Good hour" plus "Leave empty" if still ahead; during, the hour
    with a thin progress bar and "N min left"; after the hour but before 5pm in the city (state
    `after_day`, 6 Dec 2026), "Good hour, earlier" (not accented) plus "Leave empty" if still ahead;
-   from 5pm, "Tomorrow's good hour" with the weekday under it ("Friday"), so it never reads as today's
-   hour. Tapping it opens the Tomorrow tab. **Why 5pm:** until 6 Dec the block switched to tomorrow the
+   from 5pm, one quiet line, "Your good hour was 2:55 to 3:48pm." ("Riya's good hour" on someone else's
+   day, "good window" without a birth time), and a "See tomorrow" link that opens the Tomorrow tab. A day
+   with no good hour shows only the link from 5pm, once no "Leave empty" window is ahead. **Why (1.0.1, Hitesh 8 Dec
+   2026):** tomorrow's hour used to sit here in full and repeated the Tomorrow tab, so late in the day
+   Today had nothing of its own. Each tab now shows its own day; the sheet behind the day arc still
+   lists tomorrow's hour. Mockup: `design/mockups/late-day-today.html`. **Why 5pm:** until 6 Dec the block switched to tomorrow the
    minute today's good hour ended, so a morning good hour (say 9 to 10am) put tomorrow's hour on top
    at 10am and hid a Leave empty window still ahead that afternoon. 5pm matches the headline's own
    afternoon state (`after_day`). Hitesh left the call to Claude. "What moved today" turns to its

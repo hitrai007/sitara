@@ -9,16 +9,16 @@ one-note-a-day docs and the iPhone privacy file. How and why: handbook 8.3 and `
 
 ## 1.0.1: late in the day, Today keeps its own good hour (approved by Hitesh 8 Dec 2026)
 
-**Not built.** Mockup with Hitesh for review since 8 Dec 2026: https://claude.ai/artifact/3kagH6uSF8QFTZw8UtQUM8
-(file `design/mockups/late-day-today.html`).
+**Built on 8 Dec 2026, not released.** Mockup approved by Hitesh: https://claude.ai/artifact/3kagH6uSF8QFTZw8UtQUM8
+(file `design/mockups/late-day-today.html`). The version number moves to 1.0.1 (`pubspec.yaml`, `kAppVersion`) when it ships.
 
-- **Now:** once today's good hour is over and it is 5pm or later in the city, Today shows a full "Tomorrow's good hour" block
+- **In 1.0.0:** once today's good hour is over and it is 5pm or later in the city, Today shows a full "Tomorrow's good hour" block
   (`WindowLine? tomorrow`, state `after`, in `app/lib/features/home/reading_v5.dart`).
 - **Change:** Today shows its own hour as done ("Your good hour was 2:55pm") and a small "See tomorrow"
   link that opens the Tomorrow tab.
 - **Why:** the block repeats the Tomorrow tab, so late in the day Today has nothing of its own. Each tab
   should show only its own day.
-- **To settle in the mockup:** when it starts (5pm as now, or later), and days with no good hour.
+- **Settled in the mockup:** it starts at 5pm as before; a day with no good hour shows only the link.
 
 **Related server bug (found, fixed and live 8 Dec 2026):** that block could name a
 different hour from the Tomorrow tab. See `docs/ENGINE.md` section 11, "Tomorrow's good hour".

@@ -840,10 +840,10 @@ class _ReadingView extends StatelessWidget {
                       state: day == 0 && state == HourState.after && nowMin < 17 * 60 ? 'after_day' : key,
                       best: reading.best,
                       avoid: reading.avoid,
-                      tomorrow: v5?.tomorrow,
                       nowMinutes: nowMin,
                       date: daily.date,
-                      tomorrowDay: weekdayOf(shiftContractDate(daily.date, 1)),
+                      whose: person == null ? 'Your' : "${person.name}'s",
+                      timeKnown: timeKnown,
                       onTomorrow: hasDay(1) ? () => onDay(1) : null,
                     ),
                   )
