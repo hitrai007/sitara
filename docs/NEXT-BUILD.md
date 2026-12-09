@@ -34,6 +34,11 @@ https://claude.ai/artifact/8AV4qHSiokSfyYb6qqqSdv.
   name screen has arrived, and Continue and Back wait for it to be fully down. v0.9.7 meant to do the
   second part but read the keyboard height from a place that always says 0, so it never waited.
   Handbook 4.2. Nothing on screen looks different.
+- **Also in 1.0.2 (build 24): Yesterday on your first day** (Hitesh: "Lets fix it please", 9 Dec 2026).
+  On a new install, Yesterday said "Your first day with Sitara is today" for the whole first visit. The
+  server writes yesterday a few seconds after today (D84), but the phone never looked again until the
+  app came back to the front. Now the tab asks the server, and on day one waits up to 30 seconds with
+  "Putting yesterday in words". Handbook 8.3 and 10.4.
 
 ## 1.0.1: late in the day, Today keeps its own good hour (approved by Hitesh 8 Dec 2026)
 

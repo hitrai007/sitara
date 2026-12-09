@@ -82,6 +82,9 @@ class Engine {
 
   bool get busy => _inflight.isNotEmpty;
 
+  /// Whether the last [pull] reached the server (false when it failed, for example offline).
+  bool lastPullOk = true;
+
   void _loadCache() {
     final s = LocalStore.instance.engineCache;
     if (s == null) return;
@@ -330,6 +333,7 @@ class Engine {
           .gte('date', _ymd(now.subtract(const Duration(days: 2))))
           .lte('date', _ymd(now.add(const Duration(days: 2))))
           .order('date');
+      lastPullOk = true;
       final next = {for (final r in (rows as List).cast<Json>()) r['date'] as String: (r['reading'] as Map).cast<String, dynamic>()};
       final nextNatal = (prof?['natal'] as Map?)?.cast<String, dynamic>();
       final changed = jsonEncode(next) != jsonEncode(readings) || jsonEncode(nextNatal) != jsonEncode(natal);
@@ -342,6 +346,7 @@ class Engine {
       }
       return changed;
     } catch (e) {
+      lastPullOk = false;
       debugPrint('Sitara engine: pull failed ($e)');
       trouble.value = Analytics.codeFor(e) == 'server_error' ? 'server' : 'offline';
       return false;
@@ -374,6 +379,41 @@ class Engine {
     await refresh(day: 'tomorrow', source: 'tab');
     if (!readings.containsKey(date)) await pull();
     return readings.containsKey(date);
+  }
+
+  /// How long Yesterday waits for a brand-new account's yesterday to be written (1.0.2, build 24).
+  static const yesterdayWait = Duration(seconds: 30);
+
+  /// For how long after the consent tap an account counts as brand new, so Yesterday waits for it.
+  static const newAccountFor = Duration(minutes: 10);
+
+  /// Yesterday, when its tab is tapped and [date]'s reading is not on the phone (1.0.2, build 24).
+  /// Returns whether it is on the phone now.
+  ///
+  /// Why: on a new person's first call the server writes today, answers, and only then writes
+  /// yesterday in the background (`refresh`, the D84 backfill, a few seconds of AI writing). Before
+  /// build 24 the phone fetched readings only when today was missing or the app came back to the
+  /// front, so on every new install Yesterday said "Your first day with Sitara is today" for the whole
+  /// first visit, although the reading was on the server seconds later (Hitesh, 9 Dec 2026).
+  ///
+  /// Now it always asks the server once. If the account is brand new (consent tapped less than
+  /// [newAccountFor] ago) it keeps asking every 2 seconds for up to [yesterdayWait], while the screen
+  /// shows "Putting yesterday in words". It stops at once when the server cannot be reached.
+  Future<bool> ensureYesterday(String date) async {
+    if (readings.containsKey(date)) {
+      if (natal == null) await pull(); // the chart comes only with a pull
+      return true;
+    }
+    final consent = DateTime.tryParse(LocalStore.instance.consentAt ?? '');
+    final brandNew = consent != null && DateTime.now().toUtc().difference(consent) < newAccountFor;
+    return waitForReading(
+      has: () => readings.containsKey(date),
+      fetch: () async {
+        await pull();
+        return lastPullOk;
+      },
+      keepTrying: brandNew,
+    );
   }
 
   /// Onboarding: save, start the reading, and wait just for the chart (written first, in about a
@@ -445,5 +485,25 @@ class Engine {
       rahuKaal: null,
       hasWindows: best != null,
     );
+  }
+}
+
+/// Asks the server ([fetch], which returns whether the server answered) until [has] is true. With
+/// [keepTrying] it asks again every [every] for up to [upTo]; without, once. It gives up at once when
+/// the server cannot be reached. Returns [has] at the end. Used by [Engine.ensureYesterday].
+Future<bool> waitForReading({
+  required bool Function() has,
+  required Future<bool> Function() fetch,
+  required bool keepTrying,
+  Duration every = const Duration(seconds: 2),
+  Duration upTo = Engine.yesterdayWait,
+}) async {
+  if (has()) return true;
+  final until = DateTime.now().add(upTo);
+  while (true) {
+    final reached = await fetch();
+    if (has()) return true;
+    if (!reached || !keepTrying || !DateTime.now().isBefore(until)) return false;
+    await Future<void>.delayed(every);
   }
 }

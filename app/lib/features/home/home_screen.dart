@@ -430,6 +430,8 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
       try {
         if (_day > 0) {
           await Engine.instance!.ensureTomorrow();
+        } else if (_day < 0) {
+          await Engine.instance!.ensureYesterday(date); // asks the server, and waits on day one (build 24)
         } else {
           await Engine.instance!.ensureToday(p);
         }
@@ -521,7 +523,8 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
           builder: (context, snap) {
             // A day still being written: the writing view, never the previous day kept on screen
             // under the new tab's name (FutureBuilder keeps the old data while it waits).
-            final writing = snap.connectionState != ConnectionState.done && _day >= 0 && Engine.servesSelf(p) &&
+            // Yesterday too since build 24: on day one it can still be on its way from the server.
+            final writing = snap.connectionState != ConnectionState.done && Engine.servesSelf(p) &&
                 person == null && !Engine.instance!.readings.containsKey(_dateAt(p, _day));
             // Someone else's day still on its way: never leave the old reading up meanwhile (1.0.0).
             // A quiet reload of what is already on screen stays quiet.
@@ -543,6 +546,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
               return _WritingDay(
                 date: _dateAt(p, _day)!,
                 tomorrow: _day > 0,
+                yesterday: _day < 0,
                 onToday: _day == 0 ? null : () => setState(() => _day = 0),
                 header: ownToday ? _writingHeader(p) : null,
               );
@@ -1569,7 +1573,9 @@ Future<void> showDayArcSheet(BuildContext context,
 }
 
 /// No reading for yesterday on the phone: the account started today (the engine writes yesterday
-/// on day one, so this is mostly the offline case). Approved by Hitesh, 4 Dec 2026.
+/// on day one, so this is mostly the offline case). Approved by Hitesh, 4 Dec 2026. Since build 24
+/// the tab asks the server first and, on day one, waits for it ([Engine.ensureYesterday]), so this
+/// shows only when the server cannot be reached or yesterday was never written.
 class _NoYesterday implements Exception {
   const _NoYesterday();
 }
@@ -1617,9 +1623,12 @@ class _NoYesterdayView extends StatelessWidget {
 /// "Writing your day": the engine's facts while the written reading is on its way (v0.9.3).
 /// Before the facts arrive (or from a server without them) it is the calm loader on its own.
 class _WritingDay extends StatelessWidget {
-  const _WritingDay({required this.date, required this.tomorrow, this.onToday, this.header});
+  const _WritingDay({required this.date, required this.tomorrow, this.yesterday = false, this.onToday, this.header});
   final String date;
   final bool tomorrow;
+
+  /// A brand-new account's yesterday, still being written by the server (build 24).
+  final bool yesterday;
   final VoidCallback? onToday;
 
   /// Your own Today (greeting first, 1.0.2): the greeting sits at the top from the first frame, and
@@ -1643,7 +1652,9 @@ class _WritingDay extends StatelessWidget {
               child: Column(mainAxisSize: MainAxisSize.min, children: [
                 const ConvergingDots(),
                 const SizedBox(height: 28),
-                _WritingTitle(tomorrow ? 'Putting tomorrow in words' : 'Putting your day in words'),
+                _WritingTitle(tomorrow
+                    ? 'Putting tomorrow in words'
+                    : (yesterday ? 'Putting yesterday in words' : 'Putting your day in words')),
                 const SizedBox(height: 8),
                 Text(hourAhead ? 'Your good hour is already here.' : 'Just a moment.',
                     textAlign: TextAlign.center, style: SitaraType.body(15, color: SitaraColors.inkSoft)),

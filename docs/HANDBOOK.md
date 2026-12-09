@@ -939,7 +939,22 @@ by the city's clock (`cityMinutesNow`, `hourStateFor`). Top to bottom:
      chart (about $0.009 more per new user). If that reading is not on the phone (mostly when offline),
      Yesterday shows "Your first day with Sitara is today." / "Yesterday's reading isn't on your
      phone yet." with "See today →" (`_NoYesterdayView` in `home_screen.dart`; approved by Hitesh 4 Dec
-     2026, second line changed from "will be here tomorrow" on 5 Dec because the screen now mostly shows offline). With the engine, all three days are always tappable. Tomorrow
+     2026, second line changed from "will be here tomorrow" on 5 Dec because the screen now mostly shows offline).
+     **Yesterday asks the server (build 24, 9 Dec 2026).** The server writes yesterday only *after* it has
+     answered with today, in the background (a few seconds of AI writing). Until build 23 the phone
+     fetched readings only when today was missing or when the app came back to the front, so on every new
+     install Yesterday showed the first-day line for the whole first visit, although the reading was on
+     the server seconds later. Hitesh saw it on 9 Dec 2026, and saw yesterday appear once a permission
+     prompt had made the app check in. Now tapping Yesterday with no reading on the phone always asks the
+     server (`Engine.ensureYesterday`, one `pull`). If the account is brand new (consent tapped less than
+     10 minutes ago, `Engine.newAccountFor`), it keeps asking every 2 seconds for up to 30 seconds
+     (`Engine.yesterdayWait`, `waitForReading`) while the screen shows "Putting yesterday in words" with
+     "Back to today", the same wait screen as Tomorrow. It stops at once if the server cannot be reached.
+     The first-day line now shows only offline, or when yesterday was never written. Tests:
+     `test/yesterday_wait_test.dart`. Known gap, not changed: someone away for more than 3 days who opens
+     Yesterday can also lack a reading (the nightly job writes only for recent users), and would see the
+     first-day line although it is not their first day.
+     With the engine, all three days are always tappable. Tomorrow
      with no reading on the phone asks the server to write it there and then, at any hour, and shows
      "Writing tomorrow" with "Back to today" while it does (v0.9.3; before, Tomorrow opened only after
      6pm in the person's city, and Hitesh read the greyed tab as broken).
@@ -1735,7 +1750,7 @@ Found by Hitesh on his own phone with v0.9.0. Built on both sides: server functi
 
 | Fix | Problem it solves | What changes | Where |
 | --- | --- | --- | --- |
-| **D84 First-day Yesterday** | A new user tapped Yesterday and found nothing; the server contract said new users have no yesterday | When `refresh` first computes a chart it also writes yesterday's reading (about $0.009 per new user). The app shows a calm offline line if it is missing (8.3) | Engine `refresh`; app `_NoYesterdayView` |
+| **D84 First-day Yesterday** | A new user tapped Yesterday and found nothing; the server contract said new users have no yesterday | When `refresh` first computes a chart it also writes yesterday's reading (about $0.009 per new user). The app shows a calm offline line if it is missing (8.3). Since build 24 the Yesterday tab asks the server for it and, on day one, waits up to 30 seconds while it is written, because the backfill lands after today's answer and the phone used not to look again (8.3) | Engine `refresh`; app `Engine.ensureYesterday`, `_NoYesterdayView` |
 | **D85 Labels match contents** | Part labels followed only the slow Moon score, so the part holding the good hour was labelled Even or lower 65% of the time and the part holding the stuck stretch said Easy or Clear 28% of the time | Good hour part at least "Easy"; stuck-stretch part never above "Even", "A slow patch" when otherwise even | Engine rules (part bands) and template lines |
 | **D86 "Even all day"** | All three parts had the same label on 57% of days with a known birth time and 100% with an unknown one | One "Even all day" line instead of three repeats; the part lines carry the difference | Engine reading JSON plus app rendering |
 | **D87 Stuck-stretch copy** | "No fresh starts. No big decisions." read as a ban on the whole day though it covered about 80 minutes | "Better to hold fresh starts and big decisions until after." | Engine template and validator allow-list |
@@ -2490,7 +2505,7 @@ stories), `myHourForInvite` (stale-hour rule), `InviteCardImage` (link preview c
 
 **`services/push.dart`** (daily note): `Push` with `NoteState` (off, on, paused, blocked), `enable()`, `refresh()`, `forget()`, time and pause saves (12.4). **`features/settings/note_time_sheet.dart`** (daily note): the quarter-hour time sheet with Pause.
 
-**`features/home/home_screen.dart`, first day** (app-engine, D84): `_NoYesterdayView` shows "Your first day with Sitara is today." / "Yesterday's reading isn't on your phone yet." / "See today" when there is no yesterday on the phone.
+**`features/home/home_screen.dart`, first day** (app-engine, D84): `_NoYesterdayView` shows "Your first day with Sitara is today." / "Yesterday's reading isn't on your phone yet." / "See today" when there is no yesterday on the phone. Since build 24 the tab first asks the server (`Engine.ensureYesterday` in `services/engine.dart`) and shows "Putting yesterday in words" while a brand-new account's yesterday is still being written; tests in `test/yesterday_wait_test.dart`.
 
 **`widgets/starfield.dart`**: `Starfield` (sparse twinkling points, `CustomPainter`).
 
@@ -2636,6 +2651,7 @@ slow motion theme, honest notification copy, Supabase anonymous accounts. Every 
 | 1 Dec 2026 | v0.1.1 | After Grok's review: one story per day, type-only hour block, chapters, only moved areas, plain Why, wider window for unknown birth time, coming-soon follow-up question |
 | 1 Dec 2026 | v0.2.0 | Forecast-first voice ("It's the sky, not you, and it passes"), voice guide, what-the-hour-suits, when-it-gets-better look-ahead |
 | 1 Dec 2026 | | App named "Sitara" on the home screen; INTERNET permission for fonts; release APK side-loaded on Hitesh's phone; this handbook |
+| 9 Dec 2026 | 1.0.2 (build 24) | Yesterday on day one asks the server and waits while it is written, instead of "Your first day with Sitara is today" for the whole first visit (8.3, 10.4) |
 | 9 Dec 2026 | 1.0.2 | Onboarding stutter fixed: the keyboard never moves while a screen fades (4.2). v0.9.7's keyboard wait read MediaQuery inside a Scaffold, which always says 0, so it never waited |
 | 8 Dec 2026 | 1.0.1 (build 21) | In the evening Today keeps its own good hour, with "See tomorrow" (8.3, Hours). The build to submit to both stores |
 | 8 Dec 2026 | (server) | Today's "Tomorrow's good hour" always matches the Tomorrow tab (`docs/ENGINE.md` section 11) |

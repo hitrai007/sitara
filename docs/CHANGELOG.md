@@ -2,7 +2,7 @@
 
 Versions match `app/pubspec.yaml` and annotated git tags. Details for developers: `docs/HANDBOOK.md`.
 
-## v1.0.2 (build 23, not yet released; build 22 on TestFlight 9 Dec 2026 had the greeting changing within a visit)
+## v1.0.2 (build 24, not yet released; build 22 on TestFlight 9 Dec 2026 had the greeting changing within a visit; build 23, an APK only, had the Yesterday gap below)
 
 - **A greeting that notices the moment** (handbook 8.3): "Happy birthday", "Nice to meet you" on your
   first day, "Good to see you" after a few days away, "Good timing" inside your good hour, "Up late?"
@@ -14,6 +14,10 @@ Versions match `app/pubspec.yaml` and annotated git tags. Details for developers
 - **No more stutter on the name and birth date screens** (handbook 4.2): the keyboard now opens once the
   name screen has arrived and closes fully before the next screen fades in, so it never slides during a
   screen change.
+- **Yesterday works on your first day** (handbook 8.3): it used to say "Your first day with Sitara is
+  today" for your whole first visit, although yesterday's reading was ready on the server seconds later.
+  Now the tab fetches it, and while a brand-new account's yesterday is still being written it shows
+  "Putting yesterday in words" for a few seconds. The first-day line is left for when you are offline.
 
 ## v1.0.1 (build 21, 8 Dec 2026, TestFlight, tag `v1.0.1`)
 
