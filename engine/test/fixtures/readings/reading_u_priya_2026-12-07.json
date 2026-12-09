@@ -16,7 +16,7 @@
   "An unremarkable afternoon, easy to get through.",
   "An evening that asks little of you.",
   "A calm end to the day.",
-  "A lively day, good for a workout or a long walk.",
+  "A lively day, good for a walk or some light exercise.",
   "small:mars-3"
  ],
  "home": {
@@ -93,7 +93,7 @@
     "end": "2026-12-07T12:00:00-08:00",
     "feel": "Patchy, then clear",
     "band": "steady",
-    "line": "A stuck stretch from 8:22am to 9:34am. Then the clearest part of the day from 9:34am."
+    "line": "A slow patch from 8:22am to 9:34am, better for routine things than for starting something new. Then the clearest part of the day from 9:34am."
    },
    {
     "id": "afternoon",
@@ -122,7 +122,7 @@
     "area": "feel",
     "name": "How you feel",
     "word": "bright",
-    "text": "A lively day, good for a workout or a long walk.",
+    "text": "A lively day, good for a walk or some light exercise.",
     "lean": true
    }
   ],
@@ -131,7 +131,7 @@
     "area": "feel",
     "name": "How you feel",
     "word": "bright",
-    "text": "Still plenty in the tank this evening.",
+    "text": "You still have energy left this evening.",
     "lean": true
    }
   ],
@@ -145,8 +145,8 @@
     "text": "Without a birth time we can only narrow it to a two-hour window."
    },
    {
-    "tag": "Leave empty",
-    "text": "8:22am to 9:34am is Rahu kaal in San Jose today, a daily stretch kept free of new starts."
+    "tag": "Slow patch",
+    "text": "8:22am to 9:34am is Rahu kaal in San Jose today. In Vedic tradition this stretch comes every day, and it is kept for routine things, not new starts."
    }
   ],
   "small_thing": {
@@ -232,7 +232,7 @@
     "end": "2026-12-07T12:00:00-08:00",
     "feel": "Patchy, then clear",
     "band": "steady",
-    "line": "A stuck stretch from 8:22am to 9:34am. Then the clearest part of the day from 9:34am."
+    "line": "A slow patch from 8:22am to 9:34am, better for routine things than for starting something new. Then the clearest part of the day from 9:34am."
    },
    {
     "id": "afternoon",
@@ -261,7 +261,7 @@
     "area": "feel",
     "name": "How they feel",
     "word": "bright",
-    "text": "A lively day, good for a workout or a long walk.",
+    "text": "A lively day, good for a walk or some light exercise.",
     "lean": true
    }
   ],
@@ -270,7 +270,7 @@
     "area": "feel",
     "name": "How they feel",
     "word": "bright",
-    "text": "Still plenty in the tank this evening.",
+    "text": "They still have energy left this evening.",
     "lean": true
    }
   ],
@@ -284,8 +284,8 @@
     "text": "Without a birth time we can only narrow it to a two-hour window."
    },
    {
-    "tag": "Leave empty",
-    "text": "8:22am to 9:34am is Rahu kaal in San Jose today, a daily stretch kept free of new starts."
+    "tag": "Slow patch",
+    "text": "8:22am to 9:34am is Rahu kaal in San Jose today. In Vedic tradition this stretch comes every day, and it is kept for routine things, not new starts."
    }
   ]
  }

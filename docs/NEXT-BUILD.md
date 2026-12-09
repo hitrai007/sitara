@@ -3,7 +3,7 @@
 Changes approved for the build after 1.0.0 go here, with the why. When an item ships, move it to
 `docs/CHANGELOG.md` and update `docs/HANDBOOK.md` in the same commit.
 
-**App: nothing waiting.** 1.0.1 (next section) went out on 8 Dec 2026. Build 20 (8 Dec 2026) is a fix, not a queued change: a reinstall starts fresh, handbook 8.5. Ask Sitara's questions went out in build 19 on 8 Dec 2026 (below, for the why). Everything else that was queued here went into 1.0.0 (build 18) on 7 Dec 2026:
+**App: one small item waiting** (the "Leave empty" label, section "App: waiting for the next app build" below). 1.0.1 (next section) went out on 8 Dec 2026. Build 20 (8 Dec 2026) is a fix, not a queued change: a reinstall starts fresh, handbook 8.5. Ask Sitara's questions went out in build 19 on 8 Dec 2026 (below, for the why). Everything else that was queued here went into 1.0.0 (build 18) on 7 Dec 2026:
 how Today arrives, the midnight fixes, Reduce Motion, both launch screens, the daily note card, the
 one-note-a-day docs and the iPhone privacy file. How and why: handbook 8.3 and `docs/daily-note.md` 8.
 
@@ -80,6 +80,21 @@ Trigger: "Name how you feel right now in one word." (say it? write it?). Only `e
 changed, plus tests and docs; ids are unchanged. List with reasons:
 `docs/review/small-things-2026-12-09.md`. Goes live with the next engine deploy from main (the
 functions that write readings: refresh, person, nightly, collect). No app build.
+
+**Reading copy, round 2 (approved by Hitesh 9 Dec 2026).** "Slow patch" becomes the one name for
+Rahu kaal, every "Otherwise," goes, and money, area, day-part, theme and good-hour lines get one clear
+meaning; the AI writer gets rule 15 (`writer-v5`). Server part: `engine/src/reading.ts`, `content.ts`,
+`writer/prompt.ts`; goes live with the next engine deploy (refresh, person, nightly, collect).
+List with reasons: `docs/review/reading-copy-2026-12-09.md`.
+
+## App: waiting for the next app build
+
+- **"Leave empty" row label becomes "Slow patch"** (Hitesh approved 9 Dec 2026). In
+  `app/lib/features/home/reading_v5.dart` (`_row('Leave empty', ...)`) and
+  `app/lib/features/home/home_widgets.dart`. Why: "Leave empty" reads as an instruction nobody can follow
+  (empty of what?), and the server now calls the same window "slow patch" everywhere. In the same
+  build, regenerate the preview readings (`mocks/readings/`, copied to `app/assets/mocks/readings/`)
+  so they use the new wording too.
 
 ## Already shipped, not in this list
 

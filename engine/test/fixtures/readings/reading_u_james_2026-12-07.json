@@ -68,7 +68,7 @@
    "avoid": {
     "start": "2026-12-07T08:52:55+00:00",
     "end": "2026-12-07T09:52:33+00:00",
-    "text": "Better to hold fresh starts and big decisions until after."
+    "text": "Better for routine things. New starts and big decisions fit better after 9:52am."
    }
   },
   "segments": [
@@ -129,7 +129,7 @@
     "end": "2026-12-07T12:00:00+00:00",
     "feel": "A slow patch",
     "band": "steady",
-    "line": "A stuck stretch from 8:52am to 9:52am. Otherwise, small tasks go quickly this morning."
+    "line": "A slow patch from 8:52am to 9:52am, better for routine things than for starting something new. The rest of the morning is ordinary, with nothing pressing."
    },
    {
     "id": "afternoon",
@@ -149,7 +149,7 @@
     "end": "2026-12-07T22:00:00+00:00",
     "feel": "Still clear and bright",
     "band": "strong",
-    "line": "Good for plans and people, if any are on."
+    "line": "Good for plans with people, if you have any."
    }
   ],
   "parts_summary": null,
@@ -181,7 +181,7 @@
     "area": "feel",
     "name": "How you feel",
     "word": "bright",
-    "text": "Still plenty in the tank this evening.",
+    "text": "You still have energy left this evening.",
     "lean": true
    },
    {
@@ -202,8 +202,8 @@
     "text": "From 3:10pm the hour is ruled by Sun, a friendly planet for your Moon sign. It lasts until 3:50pm."
    },
    {
-    "tag": "Leave empty",
-    "text": "8:52am to 9:52am is Rahu kaal in London today, a daily stretch kept free of new starts."
+    "tag": "Slow patch",
+    "text": "8:52am to 9:52am is Rahu kaal in London today. In Vedic tradition this stretch comes every day, and it is kept for routine things, not new starts."
    }
   ],
   "small_thing": {
@@ -261,7 +261,7 @@
    "avoid": {
     "start": "2026-12-07T08:52:55+00:00",
     "end": "2026-12-07T09:52:33+00:00",
-    "text": "Better to hold fresh starts and big decisions until after."
+    "text": "Better for routine things. New starts and big decisions fit better after 9:52am."
    }
   },
   "segments": [
@@ -322,7 +322,7 @@
     "end": "2026-12-07T12:00:00+00:00",
     "feel": "A slow patch",
     "band": "steady",
-    "line": "A stuck stretch from 8:52am to 9:52am. Otherwise, small tasks go quickly this morning."
+    "line": "A slow patch from 8:52am to 9:52am, better for routine things than for starting something new. The rest of the morning is ordinary, with nothing pressing."
    },
    {
     "id": "afternoon",
@@ -342,7 +342,7 @@
     "end": "2026-12-07T22:00:00+00:00",
     "feel": "Still clear and bright",
     "band": "strong",
-    "line": "Good for plans and people, if any are on."
+    "line": "Good for plans with people, if they have any."
    }
   ],
   "parts_summary": null,
@@ -374,7 +374,7 @@
     "area": "feel",
     "name": "How they feel",
     "word": "bright",
-    "text": "Still plenty in the tank this evening.",
+    "text": "They still have energy left this evening.",
     "lean": true
    },
    {
@@ -395,8 +395,8 @@
     "text": "From 3:10pm the hour is ruled by Sun, a friendly planet for their Moon sign. It lasts until 3:50pm."
    },
    {
-    "tag": "Leave empty",
-    "text": "8:52am to 9:52am is Rahu kaal in London today, a daily stretch kept free of new starts."
+    "tag": "Slow patch",
+    "text": "8:52am to 9:52am is Rahu kaal in London today. In Vedic tradition this stretch comes every day, and it is kept for routine things, not new starts."
    }
   ]
  }

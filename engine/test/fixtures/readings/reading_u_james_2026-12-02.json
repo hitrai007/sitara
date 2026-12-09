@@ -19,9 +19,9 @@
   "A plain evening, good for winding down.",
   "You're in the best part of today, until {t}.",
   "A settled evening.",
-  "Energy is lower than usual, and the first hours may not tell the whole story.",
+  "Energy is lower than usual, so a shorter to-do list is fine.",
   "Work moves slower, so finishing suits it more than starting.",
-  "A day to keep money things simple.",
+  "A day for everyday spending, not big purchases.",
   "small:moon-5"
  ],
  "home": {
@@ -70,7 +70,7 @@
    "avoid": {
     "start": "2026-12-02T11:49:43+00:00",
     "end": "2026-12-02T12:50:26+00:00",
-    "text": "Better to hold fresh starts and big decisions until after."
+    "text": "Better for routine things. New starts and big decisions fit better after 12:50pm."
    }
   },
   "segments": [
@@ -102,7 +102,7 @@
    "headline": "Your good hour was at 7:46am. The rest of the day runs steady.",
    "summary": "Tomorrow's good hour opens at 3:11pm."
   },
-  "theme": "Today is still a day for money and practical things. This time, it suits checking rather than spending.",
+  "theme": "Today is still a day for money and practical things. This time, the day suits checking rather than spending.",
   "theme_past": "We read it as another day for money and practical things.",
   "headlines": {
    "before": "An even day. Its clearest hour is 7:46am.",
@@ -111,10 +111,10 @@
    "after_day": "An even afternoon ahead, with a slow patch until 12:50pm."
   },
   "unders": {
-   "before": "Today is still a day for money and practical things. This time, it suits checking rather than spending.",
-   "during": "Today is still a day for money and practical things. This time, it suits checking rather than spending.",
+   "before": "Today is still a day for money and practical things. This time, the day suits checking rather than spending.",
+   "during": "Today is still a day for money and practical things. This time, the day suits checking rather than spending.",
    "after": "The day is still a day for money and practical things.",
-   "after_day": "Today is still a day for money and practical things. This time, it suits checking rather than spending."
+   "after_day": "Today is still a day for money and practical things. This time, the day suits checking rather than spending."
   },
   "tomorrow": {
    "label": "Tomorrow's hour",
@@ -131,7 +131,7 @@
     "end": "2026-12-02T12:00:00+00:00",
     "feel": "Clear, then patchy",
     "band": "steady",
-    "line": "A stuck stretch from 11:49am to 12:50pm. Otherwise, a plain start, fine for the everyday list."
+    "line": "The clearest part of the day from 7:46am. Then a slow patch from 11:49am to 12:50pm, better for routine things than for starting something new."
    },
    {
     "id": "afternoon",
@@ -141,7 +141,7 @@
     "end": "2026-12-02T17:00:00+00:00",
     "feel": "A slow patch",
     "band": "steady",
-    "line": "The stuck stretch runs on until 12:50pm. Otherwise, an unremarkable afternoon, easy to get through."
+    "line": "The slow patch runs on until 12:50pm. The rest of the afternoon is ordinary, with nothing pressing."
    },
    {
     "id": "evening",
@@ -160,7 +160,7 @@
     "area": "feel",
     "name": "How you feel",
     "word": "low",
-    "text": "Energy is lower than usual, and the first hours may not tell the whole story.",
+    "text": "Energy is lower than usual, so a shorter to-do list is fine.",
     "lean": false
    },
    {
@@ -174,7 +174,7 @@
     "area": "money",
     "name": "Money",
     "word": "hold back",
-    "text": "A day to keep money things simple.",
+    "text": "A day for everyday spending, not big purchases.",
     "lean": false
    }
   ],
@@ -190,7 +190,7 @@
     "area": "money",
     "name": "Money",
     "word": "hold back",
-    "text": "Leave spending decisions for tomorrow.",
+    "text": "Spending decisions can wait until tomorrow.",
     "lean": false
    }
   ],
@@ -204,8 +204,8 @@
     "text": "From 7:46am the hour is ruled by Mercury, a friendly planet for your Moon sign. It lasts until 8:27am."
    },
    {
-    "tag": "Leave empty",
-    "text": "11:49am to 12:50pm is Rahu kaal in London today, a daily stretch kept free of new starts."
+    "tag": "Slow patch",
+    "text": "11:49am to 12:50pm is Rahu kaal in London today. In Vedic tradition this stretch comes every day, and it is kept for routine things, not new starts."
    }
   ],
   "small_thing": {
@@ -263,7 +263,7 @@
    "avoid": {
     "start": "2026-12-02T11:49:43+00:00",
     "end": "2026-12-02T12:50:26+00:00",
-    "text": "Better to hold fresh starts and big decisions until after."
+    "text": "Better for routine things. New starts and big decisions fit better after 12:50pm."
    }
   },
   "segments": [
@@ -295,7 +295,7 @@
    "headline": "{name}'s good hour was at 7:46am. The rest of the day runs steady.",
    "summary": "Tomorrow's good hour opens at 3:11pm."
   },
-  "theme": "Today is still a day for money and practical things. This time, it suits checking rather than spending.",
+  "theme": "Today is still a day for money and practical things. This time, the day suits checking rather than spending.",
   "theme_past": "We read it as another day for money and practical things.",
   "headlines": {
    "before": "An even day. Its clearest hour is 7:46am.",
@@ -304,10 +304,10 @@
    "after_day": "An even afternoon ahead, with a slow patch until 12:50pm."
   },
   "unders": {
-   "before": "Today is still a day for money and practical things. This time, it suits checking rather than spending.",
-   "during": "Today is still a day for money and practical things. This time, it suits checking rather than spending.",
+   "before": "Today is still a day for money and practical things. This time, the day suits checking rather than spending.",
+   "during": "Today is still a day for money and practical things. This time, the day suits checking rather than spending.",
    "after": "The day is still a day for money and practical things.",
-   "after_day": "Today is still a day for money and practical things. This time, it suits checking rather than spending."
+   "after_day": "Today is still a day for money and practical things. This time, the day suits checking rather than spending."
   },
   "tomorrow": {
    "label": "Tomorrow's hour",
@@ -324,7 +324,7 @@
     "end": "2026-12-02T12:00:00+00:00",
     "feel": "Clear, then patchy",
     "band": "steady",
-    "line": "A stuck stretch from 11:49am to 12:50pm. Otherwise, a plain start, fine for the everyday list."
+    "line": "The clearest part of the day from 7:46am. Then a slow patch from 11:49am to 12:50pm, better for routine things than for starting something new."
    },
    {
     "id": "afternoon",
@@ -334,7 +334,7 @@
     "end": "2026-12-02T17:00:00+00:00",
     "feel": "A slow patch",
     "band": "steady",
-    "line": "The stuck stretch runs on until 12:50pm. Otherwise, an unremarkable afternoon, easy to get through."
+    "line": "The slow patch runs on until 12:50pm. The rest of the afternoon is ordinary, with nothing pressing."
    },
    {
     "id": "evening",
@@ -353,7 +353,7 @@
     "area": "feel",
     "name": "How they feel",
     "word": "low",
-    "text": "Energy is lower than usual, and the first hours may not tell the whole story.",
+    "text": "Energy is lower than usual, so a shorter to-do list is fine.",
     "lean": false
    },
    {
@@ -367,7 +367,7 @@
     "area": "money",
     "name": "Money",
     "word": "hold back",
-    "text": "A day to keep money things simple.",
+    "text": "A day for everyday spending, not big purchases.",
     "lean": false
    }
   ],
@@ -383,7 +383,7 @@
     "area": "money",
     "name": "Money",
     "word": "hold back",
-    "text": "Leave spending decisions for tomorrow.",
+    "text": "Spending decisions can wait until tomorrow.",
     "lean": false
    }
   ],
@@ -397,8 +397,8 @@
     "text": "From 7:46am the hour is ruled by Mercury, a friendly planet for their Moon sign. It lasts until 8:27am."
    },
    {
-    "tag": "Leave empty",
-    "text": "11:49am to 12:50pm is Rahu kaal in London today, a daily stretch kept free of new starts."
+    "tag": "Slow patch",
+    "text": "11:49am to 12:50pm is Rahu kaal in London today. In Vedic tradition this stretch comes every day, and it is kept for routine things, not new starts."
    }
   ]
  }

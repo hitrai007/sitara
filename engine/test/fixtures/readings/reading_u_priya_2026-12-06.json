@@ -12,13 +12,13 @@
  "hard": false,
  "notification": "An ordinary day. Around 11am to 1pm is your good window.",
  "lines_used": [
-  "A day to keep money things simple.",
+  "A day for everyday spending, not big purchases.",
   "Fine for routine work and small jobs.",
   "A quiet evening, with nothing pressing.",
   "An ordinary evening.",
   "Energy is lower than usual. Small breaks help.",
-  "A slower work day, better for loose ends.",
-  "Money matters can keep for now.",
+  "A slower work day, better for small unfinished tasks.",
+  "Money choices that are not urgent can wait until tomorrow.",
   "small:moon-5"
  ],
  "home": {
@@ -55,7 +55,7 @@
     "area": "money",
     "band": "steady",
     "lean": false,
-    "text": "A day to keep money things simple."
+    "text": "A day for everyday spending, not big purchases."
    }
   ],
   "window_lines": {
@@ -67,7 +67,7 @@
    "avoid": {
     "start": "2026-12-06T15:35:51-08:00",
     "end": "2026-12-06T16:48:16-08:00",
-    "text": "Better to hold fresh starts and big decisions until after."
+    "text": "Better for routine things. New starts and big decisions fit better after 4:48pm."
    }
   },
   "segments": [
@@ -94,7 +94,7 @@
    "headline": "Your good window was around 11am to 1pm. The rest of the day runs steady.",
    "summary": "Tomorrow brings a new hour."
   },
-  "theme": "Today is still a day for money and practical things. This time, it suits checking rather than spending.",
+  "theme": "Today is still a day for money and practical things. This time, the day suits checking rather than spending.",
   "theme_past": "We read it as another day for money and practical things.",
   "headlines": {
    "before": "An ordinary day, easier in the morning.",
@@ -103,10 +103,10 @@
    "after_day": "An even afternoon ahead, with a slow patch from 3:35pm to 4:48pm."
   },
   "unders": {
-   "before": "Today is still a day for money and practical things. This time, it suits checking rather than spending.",
-   "during": "Today is still a day for money and practical things. This time, it suits checking rather than spending.",
+   "before": "Today is still a day for money and practical things. This time, the day suits checking rather than spending.",
+   "during": "Today is still a day for money and practical things. This time, the day suits checking rather than spending.",
    "after": "The day is still a day for money and practical things.",
-   "after_day": "Today is still a day for money and practical things. This time, it suits checking rather than spending."
+   "after_day": "Today is still a day for money and practical things. This time, the day suits checking rather than spending."
   },
   "tomorrow": null,
   "parts": [
@@ -128,7 +128,7 @@
     "end": "2026-12-06T17:00:00-08:00",
     "feel": "A slow patch",
     "band": "steady",
-    "line": "A stuck stretch from 3:35pm to 4:48pm. Otherwise, fine for routine work and small jobs."
+    "line": "A slow patch from 3:35pm to 4:48pm, better for routine things than for starting something new. The rest of the afternoon is ordinary, with nothing pressing."
    },
    {
     "id": "evening",
@@ -154,14 +154,14 @@
     "area": "work",
     "name": "Work",
     "word": "slow start",
-    "text": "A slower work day, better for loose ends.",
+    "text": "A slower work day, better for small unfinished tasks.",
     "lean": false
    },
    {
     "area": "money",
     "name": "Money",
     "word": "hold back",
-    "text": "Money matters can keep for now.",
+    "text": "Money choices that are not urgent can wait until tomorrow.",
     "lean": false
    }
   ],
@@ -177,7 +177,7 @@
     "area": "money",
     "name": "Money",
     "word": "hold back",
-    "text": "Leave spending decisions for tomorrow.",
+    "text": "Spending decisions can wait until tomorrow.",
     "lean": false
    }
   ],
@@ -191,8 +191,8 @@
     "text": "Without a birth time we can only narrow it to a two-hour window."
    },
    {
-    "tag": "Leave empty",
-    "text": "3:35pm to 4:48pm is Rahu kaal in San Jose today, a daily stretch kept free of new starts."
+    "tag": "Slow patch",
+    "text": "3:35pm to 4:48pm is Rahu kaal in San Jose today. In Vedic tradition this stretch comes every day, and it is kept for routine things, not new starts."
    }
   ],
   "small_thing": {
@@ -238,7 +238,7 @@
     "area": "money",
     "band": "steady",
     "lean": false,
-    "text": "A day to keep money things simple."
+    "text": "A day for everyday spending, not big purchases."
    }
   ],
   "window_lines": {
@@ -250,7 +250,7 @@
    "avoid": {
     "start": "2026-12-06T15:35:51-08:00",
     "end": "2026-12-06T16:48:16-08:00",
-    "text": "Better to hold fresh starts and big decisions until after."
+    "text": "Better for routine things. New starts and big decisions fit better after 4:48pm."
    }
   },
   "segments": [
@@ -277,7 +277,7 @@
    "headline": "{name}'s good window was around 11am to 1pm. The rest of the day runs steady.",
    "summary": "Tomorrow brings a new hour."
   },
-  "theme": "Today is still a day for money and practical things. This time, it suits checking rather than spending.",
+  "theme": "Today is still a day for money and practical things. This time, the day suits checking rather than spending.",
   "theme_past": "We read it as another day for money and practical things.",
   "headlines": {
    "before": "An ordinary day, easier in the morning.",
@@ -286,10 +286,10 @@
    "after_day": "An even afternoon ahead, with a slow patch from 3:35pm to 4:48pm."
   },
   "unders": {
-   "before": "Today is still a day for money and practical things. This time, it suits checking rather than spending.",
-   "during": "Today is still a day for money and practical things. This time, it suits checking rather than spending.",
+   "before": "Today is still a day for money and practical things. This time, the day suits checking rather than spending.",
+   "during": "Today is still a day for money and practical things. This time, the day suits checking rather than spending.",
    "after": "The day is still a day for money and practical things.",
-   "after_day": "Today is still a day for money and practical things. This time, it suits checking rather than spending."
+   "after_day": "Today is still a day for money and practical things. This time, the day suits checking rather than spending."
   },
   "tomorrow": null,
   "parts": [
@@ -311,7 +311,7 @@
     "end": "2026-12-06T17:00:00-08:00",
     "feel": "A slow patch",
     "band": "steady",
-    "line": "A stuck stretch from 3:35pm to 4:48pm. Otherwise, fine for routine work and small jobs."
+    "line": "A slow patch from 3:35pm to 4:48pm, better for routine things than for starting something new. The rest of the afternoon is ordinary, with nothing pressing."
    },
    {
     "id": "evening",
@@ -337,14 +337,14 @@
     "area": "work",
     "name": "Work",
     "word": "slow start",
-    "text": "A slower work day, better for loose ends.",
+    "text": "A slower work day, better for small unfinished tasks.",
     "lean": false
    },
    {
     "area": "money",
     "name": "Money",
     "word": "hold back",
-    "text": "Money matters can keep for now.",
+    "text": "Money choices that are not urgent can wait until tomorrow.",
     "lean": false
    }
   ],
@@ -360,7 +360,7 @@
     "area": "money",
     "name": "Money",
     "word": "hold back",
-    "text": "Leave spending decisions for tomorrow.",
+    "text": "Spending decisions can wait until tomorrow.",
     "lean": false
    }
   ],
@@ -374,8 +374,8 @@
     "text": "Without a birth time we can only narrow it to a two-hour window."
    },
    {
-    "tag": "Leave empty",
-    "text": "3:35pm to 4:48pm is Rahu kaal in San Jose today, a daily stretch kept free of new starts."
+    "tag": "Slow patch",
+    "text": "3:35pm to 4:48pm is Rahu kaal in San Jose today. In Vedic tradition this stretch comes every day, and it is kept for routine things, not new starts."
    }
   ]
  }

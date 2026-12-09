@@ -13,13 +13,13 @@
  "notification": "A heavy start. It should feel easier from 1:03pm.",
  "lines_used": [
   "and that's the day, not you",
-  "A day to keep money things simple.",
+  "A day for everyday spending, not big purchases.",
   "An unremarkable afternoon, easy to get through.",
   "An evening that asks little of you.",
   "The day is at its easiest now, until {t}.",
   "Energy is lower than usual. Small breaks help.",
   "Better for finishing than starting. Replies can wait until later.",
-  "Money matters can keep for now.",
+  "Money choices that are not urgent can wait until tomorrow.",
   "small:moon-3"
  ],
  "home": {
@@ -56,7 +56,7 @@
     "area": "money",
     "band": "careful",
     "lean": false,
-    "text": "A day to keep money things simple."
+    "text": "A day for everyday spending, not big purchases."
    }
   ],
   "window_lines": {
@@ -68,7 +68,7 @@
    "avoid": {
     "start": "2026-12-04T10:53:16+05:30",
     "end": "2026-12-04T12:11:10+05:30",
-    "text": "Better to hold fresh starts and big decisions until after."
+    "text": "Better for routine things. New starts and big decisions fit better after 12:11pm."
    }
   },
   "segments": [
@@ -134,7 +134,7 @@
     "end": "2026-12-04T12:00:00+05:30",
     "feel": "Low and slow",
     "band": "rough",
-    "line": "A stuck stretch from 10:53am to 12:11pm. Otherwise, a slow start. The essentials are enough."
+    "line": "A slow patch from 10:53am to 12:11pm, better for routine things than for starting something new. Before 10:53am, the morning is low in energy, so a light plan is enough."
    },
    {
     "id": "afternoon",
@@ -144,7 +144,7 @@
     "end": "2026-12-04T17:00:00+05:30",
     "feel": "Patchy, then clear",
     "band": "steady",
-    "line": "The stuck stretch runs on until 12:11pm. Then the clearest part of the day from 1:03pm."
+    "line": "The slow patch runs on until 12:11pm. Then the clearest part of the day from 1:03pm."
    },
    {
     "id": "evening",
@@ -186,7 +186,7 @@
     "area": "money",
     "name": "Money",
     "word": "hold back",
-    "text": "Money matters can keep for now.",
+    "text": "Money choices that are not urgent can wait until tomorrow.",
     "lean": false
    }
   ],
@@ -202,7 +202,7 @@
     "area": "money",
     "name": "Money",
     "word": "hold back",
-    "text": "Leave spending decisions for tomorrow.",
+    "text": "Spending decisions can wait until tomorrow.",
     "lean": false
    }
   ],
@@ -220,8 +220,8 @@
     "text": "From 1:03pm the hour is ruled by Venus, a friendly planet for your Moon sign. It lasts until 1:55pm."
    },
    {
-    "tag": "Leave empty",
-    "text": "10:53am to 12:11pm is Rahu kaal in Delhi today, a daily stretch kept free of new starts."
+    "tag": "Slow patch",
+    "text": "10:53am to 12:11pm is Rahu kaal in Delhi today. In Vedic tradition this stretch comes every day, and it is kept for routine things, not new starts."
    },
    {
     "tag": "Night",
@@ -271,7 +271,7 @@
     "area": "money",
     "band": "careful",
     "lean": false,
-    "text": "A day to keep money things simple."
+    "text": "A day for everyday spending, not big purchases."
    }
   ],
   "window_lines": {
@@ -283,7 +283,7 @@
    "avoid": {
     "start": "2026-12-04T10:53:16+05:30",
     "end": "2026-12-04T12:11:10+05:30",
-    "text": "Better to hold fresh starts and big decisions until after."
+    "text": "Better for routine things. New starts and big decisions fit better after 12:11pm."
    }
   },
   "segments": [
@@ -349,7 +349,7 @@
     "end": "2026-12-04T12:00:00+05:30",
     "feel": "Low and slow",
     "band": "rough",
-    "line": "A stuck stretch from 10:53am to 12:11pm. Otherwise, a slow start. The essentials are enough."
+    "line": "A slow patch from 10:53am to 12:11pm, better for routine things than for starting something new. Before 10:53am, the morning is low in energy, so a light plan is enough."
    },
    {
     "id": "afternoon",
@@ -359,7 +359,7 @@
     "end": "2026-12-04T17:00:00+05:30",
     "feel": "Patchy, then clear",
     "band": "steady",
-    "line": "The stuck stretch runs on until 12:11pm. Then the clearest part of the day from 1:03pm."
+    "line": "The slow patch runs on until 12:11pm. Then the clearest part of the day from 1:03pm."
    },
    {
     "id": "evening",
@@ -401,7 +401,7 @@
     "area": "money",
     "name": "Money",
     "word": "hold back",
-    "text": "Money matters can keep for now.",
+    "text": "Money choices that are not urgent can wait until tomorrow.",
     "lean": false
    }
   ],
@@ -417,7 +417,7 @@
     "area": "money",
     "name": "Money",
     "word": "hold back",
-    "text": "Leave spending decisions for tomorrow.",
+    "text": "Spending decisions can wait until tomorrow.",
     "lean": false
    }
   ],
@@ -435,8 +435,8 @@
     "text": "From 1:03pm the hour is ruled by Venus, a friendly planet for their Moon sign. It lasts until 1:55pm."
    },
    {
-    "tag": "Leave empty",
-    "text": "10:53am to 12:11pm is Rahu kaal in Delhi today, a daily stretch kept free of new starts."
+    "tag": "Slow patch",
+    "text": "10:53am to 12:11pm is Rahu kaal in Delhi today. In Vedic tradition this stretch comes every day, and it is kept for routine things, not new starts."
    },
    {
     "tag": "Night",

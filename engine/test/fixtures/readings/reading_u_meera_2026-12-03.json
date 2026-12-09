@@ -12,9 +12,9 @@
  "hard": false,
  "notification": "A strong start. 8:42am is your good hour, if something can wait.",
  "lines_used": [
-  "Anything you don't need can wait a day.",
+  "Buying things you don't need can wait a day.",
   "Right now is the clearest it gets today, until {t}.",
-  "Money can stay in the background today.",
+  "Big money decisions can wait for another day.",
   "A lower-energy day, better for steady than fast.",
   "small:moon-2"
  ],
@@ -40,7 +40,7 @@
     "area": "money",
     "band": "careful",
     "lean": false,
-    "text": "Anything you don't need can wait a day."
+    "text": "Buying things you don't need can wait a day."
    },
    {
     "area": "love",
@@ -64,7 +64,7 @@
    "avoid": {
     "start": "2026-12-03T13:28:45+05:30",
     "end": "2026-12-03T14:46:45+05:30",
-    "text": "Better to hold fresh starts and big decisions until after."
+    "text": "Better for routine things. New starts and big decisions fit better after 2:46pm."
    }
   },
   "segments": [
@@ -98,7 +98,7 @@
   ],
   "during": "You're in your good hour now, until 9:34am.",
   "later": {
-   "headline": "Your good hour was at 8:42am. The rest of the day stays slower, so a light pace suits it.",
+   "headline": "Your good hour was at 8:42am. The rest of the day stays slower, so a light pace is best.",
    "summary": "Tomorrow's good hour opens at 1:03pm."
   },
   "theme": "Today is still a people day. This time, a message to someone you haven't spoken to in a while fits it.",
@@ -130,7 +130,7 @@
     "end": "2026-12-03T12:00:00+05:30",
     "feel": "Clearer",
     "band": "rough",
-    "line": "The clearest part of the day from 8:42am. Slower after that, so a light pace suits it."
+    "line": "The clearest part of the day from 8:42am. After that the day slows down, so a light pace is best."
    },
    {
     "id": "afternoon",
@@ -140,7 +140,7 @@
     "end": "2026-12-03T17:00:00+05:30",
     "feel": "Low and slow",
     "band": "rough",
-    "line": "A stuck stretch from 1:28pm to 2:46pm. Otherwise, energy dips. A light afternoon suits it."
+    "line": "A slow patch from 1:28pm to 2:46pm, better for routine things than for starting something new. The rest of the afternoon is low in energy, so a light plan is enough."
    },
    {
     "id": "evening",
@@ -159,14 +159,14 @@
     "area": "money",
     "name": "Money",
     "word": "hold back",
-    "text": "Money can stay in the background today.",
+    "text": "Big money decisions can wait for another day.",
     "lean": false
    },
    {
     "area": "love",
     "name": "People",
     "word": "tender",
-    "text": "Small comments can land harder than meant, so listening first helps.",
+    "text": "A small comment can feel bigger than it was meant to, so listening first helps.",
     "lean": false
    },
    {
@@ -182,7 +182,7 @@
     "area": "money",
     "name": "Money",
     "word": "hold back",
-    "text": "Leave spending decisions for tomorrow.",
+    "text": "Spending decisions can wait until tomorrow.",
     "lean": false
    },
    {
@@ -210,8 +210,8 @@
     "text": "From 8:42am the hour is ruled by Sun, a friendly planet for your Moon sign. It lasts until 9:34am."
    },
    {
-    "tag": "Leave empty",
-    "text": "1:28pm to 2:46pm is Rahu kaal in Delhi today, a daily stretch kept free of new starts."
+    "tag": "Slow patch",
+    "text": "1:28pm to 2:46pm is Rahu kaal in Delhi today. In Vedic tradition this stretch comes every day, and it is kept for routine things, not new starts."
    }
   ],
   "small_thing": {
@@ -245,7 +245,7 @@
     "area": "money",
     "band": "careful",
     "lean": false,
-    "text": "Anything they don't need can wait a day."
+    "text": "Buying things they don't need can wait a day."
    },
    {
     "area": "love",
@@ -269,7 +269,7 @@
    "avoid": {
     "start": "2026-12-03T13:28:45+05:30",
     "end": "2026-12-03T14:46:45+05:30",
-    "text": "Better to hold fresh starts and big decisions until after."
+    "text": "Better for routine things. New starts and big decisions fit better after 2:46pm."
    }
   },
   "segments": [
@@ -303,7 +303,7 @@
   ],
   "during": "{name} is in their good hour now, until 9:34am.",
   "later": {
-   "headline": "{name}'s good hour was at 8:42am. The rest of the day stays slower, so a light pace suits it.",
+   "headline": "{name}'s good hour was at 8:42am. The rest of the day stays slower, so a light pace is best.",
    "summary": "Tomorrow's good hour opens at 1:03pm."
   },
   "theme": "Today is still a people day. This time, a message to someone they haven't spoken to in a while fits it.",
@@ -335,7 +335,7 @@
     "end": "2026-12-03T12:00:00+05:30",
     "feel": "Clearer",
     "band": "rough",
-    "line": "The clearest part of the day from 8:42am. Slower after that, so a light pace suits it."
+    "line": "The clearest part of the day from 8:42am. After that the day slows down, so a light pace is best."
    },
    {
     "id": "afternoon",
@@ -345,7 +345,7 @@
     "end": "2026-12-03T17:00:00+05:30",
     "feel": "Low and slow",
     "band": "rough",
-    "line": "A stuck stretch from 1:28pm to 2:46pm. Otherwise, energy dips. A light afternoon suits it."
+    "line": "A slow patch from 1:28pm to 2:46pm, better for routine things than for starting something new. The rest of the afternoon is low in energy, so a light plan is enough."
    },
    {
     "id": "evening",
@@ -364,14 +364,14 @@
     "area": "money",
     "name": "Money",
     "word": "hold back",
-    "text": "Money can stay in the background today.",
+    "text": "Big money decisions can wait for another day.",
     "lean": false
    },
    {
     "area": "love",
     "name": "People",
     "word": "tender",
-    "text": "Small comments can land harder than meant, so listening first helps.",
+    "text": "A small comment can feel bigger than it was meant to, so listening first helps.",
     "lean": false
    },
    {
@@ -387,7 +387,7 @@
     "area": "money",
     "name": "Money",
     "word": "hold back",
-    "text": "Leave spending decisions for tomorrow.",
+    "text": "Spending decisions can wait until tomorrow.",
     "lean": false
    },
    {
@@ -415,8 +415,8 @@
     "text": "From 8:42am the hour is ruled by Sun, a friendly planet for their Moon sign. It lasts until 9:34am."
    },
    {
-    "tag": "Leave empty",
-    "text": "1:28pm to 2:46pm is Rahu kaal in Delhi today, a daily stretch kept free of new starts."
+    "tag": "Slow patch",
+    "text": "1:28pm to 2:46pm is Rahu kaal in Delhi today. In Vedic tradition this stretch comes every day, and it is kept for routine things, not new starts."
    }
   ]
  }

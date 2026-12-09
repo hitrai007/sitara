@@ -47,7 +47,7 @@
    "avoid": {
     "start": "2026-12-05T09:35:57+05:30",
     "end": "2026-12-05T10:53:46+05:30",
-    "text": "Better to hold fresh starts and big decisions until after."
+    "text": "Better for routine things. New starts and big decisions fit better after 10:53am."
    }
   },
   "segments": [
@@ -108,7 +108,7 @@
     "end": "2026-12-05T12:00:00+05:30",
     "feel": "A slow patch",
     "band": "steady",
-    "line": "A stuck stretch from 9:35am to 10:53am. Otherwise, a regular morning, good for getting small things out of the way."
+    "line": "A slow patch from 9:35am to 10:53am, better for routine things than for starting something new. The rest of the morning is ordinary, with nothing pressing."
    },
    {
     "id": "afternoon",
@@ -146,7 +146,7 @@
     "area": "feel",
     "name": "How you feel",
     "word": "bright",
-    "text": "Still plenty in the tank this evening.",
+    "text": "You still have energy left this evening.",
     "lean": true
    }
   ],
@@ -160,8 +160,8 @@
     "text": "From 5:22pm the hour is ruled by Mercury, a friendly planet for your Moon sign. It lasts until 6:31pm."
    },
    {
-    "tag": "Leave empty",
-    "text": "9:35am to 10:53am is Rahu kaal in Delhi today, a daily stretch kept free of new starts."
+    "tag": "Slow patch",
+    "text": "9:35am to 10:53am is Rahu kaal in Delhi today. In Vedic tradition this stretch comes every day, and it is kept for routine things, not new starts."
    }
   ],
   "small_thing": {
@@ -200,7 +200,7 @@
    "avoid": {
     "start": "2026-12-05T09:35:57+05:30",
     "end": "2026-12-05T10:53:46+05:30",
-    "text": "Better to hold fresh starts and big decisions until after."
+    "text": "Better for routine things. New starts and big decisions fit better after 10:53am."
    }
   },
   "segments": [
@@ -261,7 +261,7 @@
     "end": "2026-12-05T12:00:00+05:30",
     "feel": "A slow patch",
     "band": "steady",
-    "line": "A stuck stretch from 9:35am to 10:53am. Otherwise, a regular morning, good for getting small things out of the way."
+    "line": "A slow patch from 9:35am to 10:53am, better for routine things than for starting something new. The rest of the morning is ordinary, with nothing pressing."
    },
    {
     "id": "afternoon",
@@ -299,7 +299,7 @@
     "area": "feel",
     "name": "How they feel",
     "word": "bright",
-    "text": "Still plenty in the tank this evening.",
+    "text": "They still have energy left this evening.",
     "lean": true
    }
   ],
@@ -313,8 +313,8 @@
     "text": "From 5:22pm the hour is ruled by Mercury, a friendly planet for their Moon sign. It lasts until 6:31pm."
    },
    {
-    "tag": "Leave empty",
-    "text": "9:35am to 10:53am is Rahu kaal in Delhi today, a daily stretch kept free of new starts."
+    "tag": "Slow patch",
+    "text": "9:35am to 10:53am is Rahu kaal in Delhi today. In Vedic tradition this stretch comes every day, and it is kept for routine things, not new starts."
    }
   ]
  }

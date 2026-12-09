@@ -54,7 +54,7 @@
    "avoid": {
     "start": "2026-12-04T10:44:22+05:30",
     "end": "2026-12-04T12:09:40+05:30",
-    "text": "Better to hold fresh starts and big decisions until after."
+    "text": "Better for routine things. New starts and big decisions fit better after 12:09pm."
    }
   },
   "segments": [
@@ -115,7 +115,7 @@
     "end": "2026-12-04T12:00:00+05:30",
     "feel": "A slow patch",
     "band": "steady",
-    "line": "A stuck stretch from 10:44am to 12:09pm. Otherwise, small tasks go quickly this morning."
+    "line": "A slow patch from 10:44am to 12:09pm, better for routine things than for starting something new. Before 10:44am, the morning is ordinary, with nothing pressing."
    },
    {
     "id": "afternoon",
@@ -125,7 +125,7 @@
     "end": "2026-12-04T17:00:00+05:30",
     "feel": "Patchy, then clear",
     "band": "steady",
-    "line": "The stuck stretch runs on until 12:09pm. Then the clearest part of the day from 12:09pm."
+    "line": "The slow patch runs on until 12:09pm. Then the clearest part of the day from 12:09pm."
    },
    {
     "id": "evening",
@@ -176,8 +176,8 @@
     "text": "From 12:09pm the hour is ruled by Sun, a friendly planet for your Moon sign. It lasts until 1:06pm."
    },
    {
-    "tag": "Leave empty",
-    "text": "10:44am to 12:09pm is Rahu kaal in Bengaluru today, a daily stretch kept free of new starts."
+    "tag": "Slow patch",
+    "text": "10:44am to 12:09pm is Rahu kaal in Bengaluru today. In Vedic tradition this stretch comes every day, and it is kept for routine things, not new starts."
    },
    {
     "tag": "Night",
@@ -227,7 +227,7 @@
    "avoid": {
     "start": "2026-12-04T10:44:22+05:30",
     "end": "2026-12-04T12:09:40+05:30",
-    "text": "Better to hold fresh starts and big decisions until after."
+    "text": "Better for routine things. New starts and big decisions fit better after 12:09pm."
    }
   },
   "segments": [
@@ -288,7 +288,7 @@
     "end": "2026-12-04T12:00:00+05:30",
     "feel": "A slow patch",
     "band": "steady",
-    "line": "A stuck stretch from 10:44am to 12:09pm. Otherwise, small tasks go quickly this morning."
+    "line": "A slow patch from 10:44am to 12:09pm, better for routine things than for starting something new. Before 10:44am, the morning is ordinary, with nothing pressing."
    },
    {
     "id": "afternoon",
@@ -298,7 +298,7 @@
     "end": "2026-12-04T17:00:00+05:30",
     "feel": "Patchy, then clear",
     "band": "steady",
-    "line": "The stuck stretch runs on until 12:09pm. Then the clearest part of the day from 12:09pm."
+    "line": "The slow patch runs on until 12:09pm. Then the clearest part of the day from 12:09pm."
    },
    {
     "id": "evening",
@@ -349,8 +349,8 @@
     "text": "From 12:09pm the hour is ruled by Sun, a friendly planet for their Moon sign. It lasts until 1:06pm."
    },
    {
-    "tag": "Leave empty",
-    "text": "10:44am to 12:09pm is Rahu kaal in Bengaluru today, a daily stretch kept free of new starts."
+    "tag": "Slow patch",
+    "text": "10:44am to 12:09pm is Rahu kaal in Bengaluru today. In Vedic tradition this stretch comes every day, and it is kept for routine things, not new starts."
    },
    {
     "tag": "Night",

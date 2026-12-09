@@ -13,7 +13,7 @@
  "notification": "A good day. 5:23pm is a good hour for work where how things look matters.",
  "lines_used": [
   "That hour suits {use}.",
-  "A lively day, good for a workout or a long walk.",
+  "A lively day, good for a walk or some light exercise.",
   "Work moves well today. A good day for following up.",
   "An ordinary start, good for small jobs.",
   "You're in the best part of today, until {t}.",
@@ -44,7 +44,7 @@
     "area": "feel",
     "band": "good",
     "lean": true,
-    "text": "A lively day, good for a workout or a long walk."
+    "text": "A lively day, good for a walk or some light exercise."
    },
    {
     "area": "work",
@@ -68,7 +68,7 @@
    "avoid": {
     "start": "2026-12-07T08:19:27+05:30",
     "end": "2026-12-07T09:37:07+05:30",
-    "text": "Better to hold fresh starts and big decisions until after."
+    "text": "Better for routine things. New starts and big decisions fit better after 9:37am."
    }
   },
   "segments": [
@@ -105,7 +105,7 @@
    "headline": "Your good hour was at 5:23pm. The rest of the day keeps its pace.",
    "summary": "Tomorrow brings a new hour."
   },
-  "theme": "Today is still a work day, and easier than yesterday. This time, tidying up loose ends pays off.",
+  "theme": "Today is still a work day, and easier than yesterday. This time, finishing small leftover tasks helps.",
   "theme_past": "We read it as another work day.",
   "headlines": {
    "before": "A good day, with your best hour at 5:23pm.",
@@ -114,10 +114,10 @@
    "after_day": "An easy afternoon ahead."
   },
   "unders": {
-   "before": "Today is still a work day, and easier than yesterday. This time, tidying up loose ends pays off.",
-   "during": "Today is still a work day, and easier than yesterday. This time, tidying up loose ends pays off.",
+   "before": "Today is still a work day, and easier than yesterday. This time, finishing small leftover tasks helps.",
+   "during": "Today is still a work day, and easier than yesterday. This time, finishing small leftover tasks helps.",
    "after": "The day is still a work day, and tonight is the best of it.",
-   "after_day": "Today is still a work day, and easier than yesterday. This time, tidying up loose ends pays off."
+   "after_day": "Today is still a work day, and easier than yesterday. This time, finishing small leftover tasks helps."
   },
   "tomorrow": null,
   "parts": [
@@ -129,7 +129,7 @@
     "end": "2026-12-07T12:00:00+05:30",
     "feel": "A slow patch",
     "band": "steady",
-    "line": "A stuck stretch from 8:19am to 9:37am. Otherwise, an ordinary start, good for small jobs."
+    "line": "A slow patch from 8:19am to 9:37am, better for routine things than for starting something new. The rest of the morning is ordinary, with nothing pressing."
    },
    {
     "id": "afternoon",
@@ -149,7 +149,7 @@
     "end": "2026-12-07T22:00:00+05:30",
     "feel": "Clear and bright",
     "band": "strong",
-    "line": "The clearest part of the day from 5:23pm. Good for plans and people, if any are on."
+    "line": "The clearest part of the day from 5:23pm. Good for plans with people, if you have any."
    }
   ],
   "parts_summary": null,
@@ -181,7 +181,7 @@
     "area": "feel",
     "name": "How you feel",
     "word": "bright",
-    "text": "Still plenty in the tank this evening.",
+    "text": "You still have energy left this evening.",
     "lean": true
    },
    {
@@ -202,8 +202,8 @@
     "text": "From 5:23pm the hour is ruled by Venus, a friendly planet for your Moon sign. It lasts until 6:31pm."
    },
    {
-    "tag": "Leave empty",
-    "text": "8:19am to 9:37am is Rahu kaal in Delhi today, a daily stretch kept free of new starts."
+    "tag": "Slow patch",
+    "text": "8:19am to 9:37am is Rahu kaal in Delhi today. In Vedic tradition this stretch comes every day, and it is kept for routine things, not new starts."
    }
   ],
   "small_thing": {
@@ -237,7 +237,7 @@
     "area": "feel",
     "band": "good",
     "lean": true,
-    "text": "A lively day, good for a workout or a long walk."
+    "text": "A lively day, good for a walk or some light exercise."
    },
    {
     "area": "work",
@@ -261,7 +261,7 @@
    "avoid": {
     "start": "2026-12-07T08:19:27+05:30",
     "end": "2026-12-07T09:37:07+05:30",
-    "text": "Better to hold fresh starts and big decisions until after."
+    "text": "Better for routine things. New starts and big decisions fit better after 9:37am."
    }
   },
   "segments": [
@@ -298,7 +298,7 @@
    "headline": "{name}'s good hour was at 5:23pm. The rest of the day keeps its pace.",
    "summary": "Tomorrow brings a new hour."
   },
-  "theme": "Today is still a work day, and easier than yesterday. This time, tidying up loose ends pays off.",
+  "theme": "Today is still a work day, and easier than yesterday. This time, finishing small leftover tasks helps.",
   "theme_past": "We read it as another work day.",
   "headlines": {
    "before": "A good day, with {name}'s best hour at 5:23pm.",
@@ -307,10 +307,10 @@
    "after_day": "An easy afternoon ahead."
   },
   "unders": {
-   "before": "Today is still a work day, and easier than yesterday. This time, tidying up loose ends pays off.",
-   "during": "Today is still a work day, and easier than yesterday. This time, tidying up loose ends pays off.",
+   "before": "Today is still a work day, and easier than yesterday. This time, finishing small leftover tasks helps.",
+   "during": "Today is still a work day, and easier than yesterday. This time, finishing small leftover tasks helps.",
    "after": "The day is still a work day, and tonight is the best of it.",
-   "after_day": "Today is still a work day, and easier than yesterday. This time, tidying up loose ends pays off."
+   "after_day": "Today is still a work day, and easier than yesterday. This time, finishing small leftover tasks helps."
   },
   "tomorrow": null,
   "parts": [
@@ -322,7 +322,7 @@
     "end": "2026-12-07T12:00:00+05:30",
     "feel": "A slow patch",
     "band": "steady",
-    "line": "A stuck stretch from 8:19am to 9:37am. Otherwise, an ordinary start, good for small jobs."
+    "line": "A slow patch from 8:19am to 9:37am, better for routine things than for starting something new. The rest of the morning is ordinary, with nothing pressing."
    },
    {
     "id": "afternoon",
@@ -342,7 +342,7 @@
     "end": "2026-12-07T22:00:00+05:30",
     "feel": "Clear and bright",
     "band": "strong",
-    "line": "The clearest part of the day from 5:23pm. Good for plans and people, if any are on."
+    "line": "The clearest part of the day from 5:23pm. Good for plans with people, if they have any."
    }
   ],
   "parts_summary": null,
@@ -374,7 +374,7 @@
     "area": "feel",
     "name": "How they feel",
     "word": "bright",
-    "text": "Still plenty in the tank this evening.",
+    "text": "They still have energy left this evening.",
     "lean": true
    },
    {
@@ -395,8 +395,8 @@
     "text": "From 5:23pm the hour is ruled by Venus, a friendly planet for their Moon sign. It lasts until 6:31pm."
    },
    {
-    "tag": "Leave empty",
-    "text": "8:19am to 9:37am is Rahu kaal in Delhi today, a daily stretch kept free of new starts."
+    "tag": "Slow patch",
+    "text": "8:19am to 9:37am is Rahu kaal in Delhi today. In Vedic tradition this stretch comes every day, and it is kept for routine things, not new starts."
    }
   ]
  }

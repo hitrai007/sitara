@@ -54,7 +54,7 @@ Rules (agreed with Hitesh after the Grok review, 1 Dec 2026):
   or rising sign on the default screen. Moon sign is allowed.
 - **The day in parts** (`home.parts`, each `{id, name, range, start, end, feel, band, line}`): the `feel`
   label describes what is inside the part (4 Dec 2026). The part holding the good hour is at least
-  "Easy" ("Clearer" on a slower part); a part holding only the stuck stretch is never above "Even"
+  "Easy" ("Clearer" on a slower part); a part holding only the slow patch (Rahu kaal; "stuck stretch" before 9 Dec 2026) is never above "Even"
   and reads "A slow patch"; both in one part read "Patchy, then clear" or "Clear, then patchy".
   `home.parts_summary` is null unless morning, afternoon and evening still share one label; then it
   holds one line such as "Even all day" and the app shows it once and hides the per-part labels, so
