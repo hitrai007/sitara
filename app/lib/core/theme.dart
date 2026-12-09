@@ -84,6 +84,7 @@ class SitaraMotion {
   static const glide = Duration(milliseconds: 500); // the day's dot, from where you last saw it
   static const glideWait = Duration(milliseconds: 300); // lets the phone's own opening animation finish
   static const reduced = Duration(milliseconds: 150); // the only fade with Reduce Motion
+  static const greetingBeat = Duration(milliseconds: 300); // greeting first (1.0.2): the reading follows
 }
 
 /// The phone asks for less motion: Android's Remove animations, or iPhone's Reduce Motion. Flutter

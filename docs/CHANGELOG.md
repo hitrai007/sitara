@@ -2,6 +2,15 @@
 
 Versions match `app/pubspec.yaml` and annotated git tags. Details for developers: `docs/HANDBOOK.md`.
 
+## v1.0.2 (build 22, not yet built)
+
+- **A greeting that notices the moment** (handbook 8.3): "Happy birthday", "Nice to meet you" on your
+  first day, "Good to see you" after a few days away, "Good timing" inside your good hour, "Up late?"
+  after 11pm, "Up early?" before 5am, "No rush today" on a slower morning; otherwise the plain hello.
+  Rare by design. Your own Today only.
+- **Greeting first:** the greeting lands as the launch mark fades, and the reading follows a beat later.
+  While a new day is being written, the greeting keeps you company at the top.
+
 ## v1.0.1 (build 21, 8 Dec 2026, TestFlight, tag `v1.0.1`)
 
 - **In the evening, Today keeps its own good hour:** "Your good hour was 2:55 to 3:48pm." with a "See

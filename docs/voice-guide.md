@@ -110,6 +110,16 @@ These apply to every line in the app, and are tested for the good wish bank (`en
 - **Only true promises.** "Hitesh won't see your birth time" is said because the birth time really never
   reaches Hitesh; do not widen it to "birth details" unless that becomes true.
 
+## The greeting (Hitesh, 9 Dec 2026)
+
+The line above the headline is Sitara noticing you, not reading the sky. Full list and order: handbook 8.3.
+
+- Plain, everyday words. "Up late, Hitesh?" works; "The quiet hours, Hitesh" does not. Warmth can be simple.
+- Never guess how someone feels or how their day is going. The sky does not know. So no "Enjoy today",
+  no "Long day?", no "Hang in there". "No rush today" on a slower day is fine: it is kind either way.
+- No facts, times, bands or advice: the headline under it carries those.
+- Nothing that shows counting: no "again", no "4 days", no "you usually".
+
 ## Never
 
 1. Give an order in the headline, or invent a task to fill the line under it.

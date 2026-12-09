@@ -935,8 +935,9 @@ by the city's clock (`cityMinutesNow`, `hourStateFor`). Top to bottom:
    hint went in the declutter).
    While you are away the dot stays where you last saw it; when you come back it waits 300ms (the
    phone's own opening animation) and glides to now in 500ms (1.0.0; before, 2 seconds).
-4. **Greeting** with your first name and a chevron, opening "This day is for" (8.4). See "How Today
-   arrives" below. Someone else's day says "Riya's day".
+4. **Greeting** with your first name and a chevron, opening "This day is for" (8.4). On your own Today
+   it notices the moment ("Happy birthday", "Up late?", "No rush today") and lands first (1.0.2). See
+   "How Today arrives" below. Someone else's day says "Riya's day".
 5. **Headline** (Fraunces 31), one per state from the engine: before ("A good day that gets better
    from 2:46pm."), during ("The clearest part of your day is now, until 3:38pm."), after ("A quiet
    evening."), or, after the hour but before 5pm, the afternoon ("A slower afternoon. Keep it light.").
@@ -1105,11 +1106,68 @@ Sitara felt like looking at old content, because nothing on the screen said "thi
   new day is still being written after 2 seconds, "Writing your day" takes over. To change the size,
   change all of these together or the mark jumps. Dark mode opens on paper too (there is no
   `values-night`), and `MainActivity` removes Android's own splash exit animation.
-- **Greeting** (`core/greeting.dart`). By the city's clock: 4am to noon "Good morning, Hitesh" or
-  "Morning, Hitesh"; noon to 5pm "Good afternoon" or "Hello"; 5 to 10pm "Good evening" or "Evening";
-  10pm to 4am "Still up, Hitesh?" or just "Hitesh". One line per part of the day per day, so it does not
-  change on every open, and the night keeps its line across midnight. First name only; with no name,
-  just "Good evening". Never "Good night" (it can read as "go away") or "Welcome back" (it points at the gap).
+- **Greeting** (`core/greeting.dart`, picked by `greetingNow` in `features/home/greeting_line.dart`).
+  **1.0.2 (chosen by Hitesh 9 Dec 2026 after reviews by Fable and Grok; canvas
+  https://claude.ai/artifact/UVenw1vKsXevRJbJ5aX7qw).** Why: Hitesh wants Sitara to have a personality,
+  built from many small moments, after Claude's app greeted him with "Up late, Hitesh?". The greeting is
+  the first of those moments. It notices the moment first, then the day's mood, and otherwise is the
+  plain hello. On your own Today the app checks, in this order, and shows the first that is true:
+  1. Your birthday (the city's date against your birth date; 29 February counts on 28 February in
+     other years): "Happy birthday, Hitesh". On 1 January: "Happy New Year, Hitesh".
+  2. The first visit after setup (until you leave the app and come back): "Nice to meet you, Hitesh".
+  3. Back after 4 or more days away: "Good to see you, Hitesh". It never names the gap.
+  4. Inside today's good hour (the same test that marks NOW): "Good timing, Hitesh" or "Well timed, Hitesh".
+  5. 11pm to 4am: "Up late, Hitesh?" or "Still up, Hitesh?".
+  6. 4am to 5am: "Up early, Hitesh?".
+  7. A slower day (the reading's tone is careful or rough), from 4am to 5pm, while today's good hour
+     has not started yet (the headline is still on its "before" line, so the slow part is still ahead
+     or running), on the first open of the day or once it has already shown today: "No rush today, Hitesh".
+  8. Otherwise the plain hello: 4am to noon "Good morning" or "Morning"; noon to 5pm "Good afternoon"
+     or "Hello"; 5pm to 11pm "Good evening" or "Evening"; 11pm to 4am "Hi, Hitesh".
+  
+  Rules, and why:
+  - **Plain words.** Hitesh rejected "The quiet hours" and "Early hours" as not relatable: warmth can
+    be simple. The only questions are "Up late?", "Still up?" and "Up early?", easy to ignore.
+  - **No guesses about feelings, and no lighter-day line.** The reading knows the sky, not how the
+    person's day really is. "Enjoy today" on a day that is going badly is the worst thing to read
+    (Hitesh), so lighter and even days get no mood line. "No rush today" is still kind on a good day.
+    Dropped after review: "Hello again" (counts your opens), "Long day?" (guesses how your day went),
+    "Go gently today" (advice that only appeared on hard days).
+  - **The headline keeps the facts.** The greeting never gives a time, a band or advice, and never says
+    what will happen. It reads the same reading and hour state that picks the headline, so the two
+    cannot disagree.
+  - **Rare keeps it warm.** The good hour, late, early and "No rush today" lines are capped: each on at
+    most 2 days in any 7, and only one of them a day (`capAllows`, log in `LocalStore.greetingLog`, on the
+    phone only). Birthday, New Year, the first visit and coming back are rare already and not capped.
+  - **It never changes in front of you.** The choice is kept for this open and this part of the day
+    (`LocalStore.greetingMemo`). If the reading was not on the phone when the greeting showed (a day still
+    being written), the mood is unknown, so that visit keeps the plain hello rather than switching to
+    "No rush today" when the reading lands. Only the good hour starting or ending, or a new part of the
+    day, picks again.
+  - **Opens.** An open is a launch, or a return to the app at least a minute after leaving it
+    (`LocalStore.recordOpen` and `recordLeave`), so a glance at the notification shade is not a visit.
+    "Back after 4 days" and "first open of the day" measure from when the app was last on screen.
+  - **Names.** First name only. With no name, the same words without it. If the line would not fit
+    on one line, `GreetingText` drops the name rather than cutting it.
+  - **Ink.** Special lines are a shade darker (`inkSoft`) than the plain hello (`muted`), same size.
+  - **Where it shows.** Your own Today only. Yesterday, Tomorrow and someone else's day keep the plain
+    hello or "Riya's day": the greeting is for you now, not for the day you are looking at.
+  - **Never** "Good night" (it can read as "go away"), "Welcome back" (points at the gap), festivals,
+    "you usually open at", sleep, health, counts, jokes. No server call, no AI, nothing stored on the
+    server, no cost.
+  - Times follow the city in your profile (where you are now), like every time in the app.
+- **Greeting first (1.0.2, approved by Hitesh 9 Dec 2026; motion mockup
+  https://claude.ai/artifact/8AV4qHSiokSfyYb6qqqSdv).** Why: the greeting should be the first thing you
+  notice, and it needs nothing from the server, so it can fill the wait while a new day is written.
+  On a fresh open or a new day with your own Today and motion on, the day switch, the arc and the greeting
+  show as the launch mark fades; the rest of the reading follows as one piece 300ms after the mark has
+  gone (`_AfterGreeting`, `SitaraMotion.greetingBeat`). If your own Today is still being written, the
+  writing view now puts the day switch, the arc and the greeting at the top, in the same places as on the
+  reading (`_writingHeader`), the launch mark goes at once, and "Putting your day in words" joins after a
+  second (so a fast server never flashes it). When the reading lands, the greeting stays put and the rest
+  fades in under it. Coming back during the same visit moves nothing. Each arrival plays once (an arrival
+  number, so the minute tick never replays it). With Reduce Motion everything appears at once. It adds
+  about 300ms on a fast open and nothing when the server is slow.
 - **One piece.** On a fresh start or a new day the whole reading arrives together. The line by line
   entrance (`FadeRise`) stays for the first reading after onboarding and for changing tab or person.
 - **Midnight.** While the app is open, home checks the city's clock once a minute. At midnight it moves
@@ -2340,7 +2398,12 @@ times with the city. `weekdayOf(date)`, `shiftContractDate(date, days)`,
 `protectPromptShown`, `debugMinutes`, `fakeDoorTaps`, `fakeDoorNotify`, `fakeDoorAnswers`; `update()`; `reset()` (back to a fresh install, used by Delete my data);
 `timeKnown`. `Person` holds name, date, time mode, time, place and its mock `personaId`. `ProfileScope.of/read`.
 
-**`core/greeting.dart`** (1.0.0): `greetingFor(name, minutes, date)`, the name row's greeting (8.3).
+**`core/greeting.dart`** (1.0.0, rules rewritten in 1.0.2): `greet(name, minutes, date, signals, allowed)`, the name row's
+greeting as a pure function; `plainHello`, `capAllows`, `isBirthday` (8.3).
+
+**`features/home/greeting_line.dart`** (1.0.2): `greetingNow`, which feeds `greet` from the phone (open
+times, caps log, birth date, today's reading) and keeps the choice for the visit; `GreetingText`, which
+drops the name when the line would not fit (8.3).
 
 **`widgets/launch_mark.dart`** (1.0.0): `LaunchMark`, the launch screen's mark over the first frames (8.3).
 
@@ -2441,7 +2504,7 @@ warm or neutral only, never a flaw, D42), `assets/content/glossary.json`; `asset
 the site's `assetlinks.json` uses. The Kotlin namespace stays `app.sitara.sitara`.
 
 **Tests:** `test/core_test.dart` covers time formatting, Sun sign boundaries, parsing of every mock,
-the unknown-time persona, and the one-story rule. `test/cities_test.dart` covers city search (prefix order, old names, preferred country). The daily note branch adds `test/note_time_test.dart`. `test/reveal_layout_test.dart` (v0.9.7) renders the reveal and the Sun sign reveal on four real screen sizes at three text sizes and fails on any overflow; it warms up the bundled fonts first and reads `traits.json` straight from disk, because the asset loader can hang inside a widget test. `test/arrival_test.dart` (1.0.0) covers the greeting, the dot, Reduce Motion, the launch mark, the daily note card, your Moon sign and the name in someone else's good hour lines; call `rootBundle.clear()` before pumping home twice, or the cached asset load never finishes. Engine tests run with Node (`docs/ENGINE.md`).
+the unknown-time persona, and the one-story rule. `test/cities_test.dart` covers city search (prefix order, old names, preferred country). The daily note branch adds `test/note_time_test.dart`. `test/reveal_layout_test.dart` (v0.9.7) renders the reveal and the Sun sign reveal on four real screen sizes at three text sizes and fails on any overflow; it warms up the bundled fonts first and reads `traits.json` straight from disk, because the asset loader can hang inside a widget test. `test/greeting_test.dart` (1.0.2) covers the greeting's order, caps, names, banned words, 29 February and the memo. `test/arrival_test.dart` (1.0.0) covers the plain hello, greeting first, the dot, Reduce Motion, the launch mark, the daily note card, your Moon sign and the name in someone else's good hour lines; call `rootBundle.clear()` before pumping home twice, or the cached asset load never finishes. Engine tests run with Node (`docs/ENGINE.md`).
 
 ## 17. Conventions and hard rules
 

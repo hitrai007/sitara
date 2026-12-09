@@ -17,8 +17,68 @@ class LocalStore {
       final p = await SharedPreferences.getInstance();
       _instance = LocalStore._(p);
       await p.setInt('visits', (p.getInt('visits') ?? 0) + 1);
+      _instance.recordOpen();
     } catch (_) {}
   }
+
+  /// When the person last had the app on screen before this open (1.0.2, for the greeting: "Hello
+  /// again", "Good to see you", the first open of the day). An open is a launch, or a return to the
+  /// app at least a minute after leaving it, so a glance at the notification shade does not count.
+  /// On this phone only; Delete my data clears it.
+  DateTime? _prevSeen;
+
+  /// Time from when the app was last on screen before this open to [now]. Null on the first open
+  /// of this install.
+  Duration? sinceLastOpen([DateTime? now]) => _prevSeen == null ? null : (now ?? DateTime.now()).difference(_prevSeen!);
+
+  /// The first launch, until the person leaves the app and comes back: the first Today after
+  /// setup ("Here is your day").
+  bool get firstSession => visits <= 1 && _prevSeen == null;
+
+  /// A launch or a return to the app.
+  void recordOpen([DateTime? now]) {
+    final t = now ?? DateTime.now();
+    final last = _p?.getInt('last_seen_ms');
+    if (last == null || t.millisecondsSinceEpoch - last >= 60 * 1000) {
+      if (last != null) _prevSeen = DateTime.fromMillisecondsSinceEpoch(last);
+      openSerial++;
+    }
+    _p?.setInt('last_seen_ms', t.millisecondsSinceEpoch);
+  }
+
+  /// Counts opens in this run of the app, so a greeting chosen on one open holds until the next.
+  int openSerial = 0;
+
+  /// The greeting chosen on this open, by key (features/home/greeting_line.dart `greetingNow`), so it never changes
+  /// in front of you, for example when the reading lands after the greeting showed.
+  final Map<String, Object> greetingMemo = {};
+
+  /// Day numbers on which each capped greeting moment showed (core/greeting.dart `capAllows`). Last
+  /// 14 days only. On this phone only; Delete my data clears it.
+  Map<String, List<int>> get greetingLog {
+    final s = _p?.getString('greeting_log');
+    if (s == null) return _greetingLog;
+    try {
+      return {
+        for (final e in (jsonDecode(s) as Map<String, dynamic>).entries) e.key: (e.value as List).cast<int>(),
+      };
+    } catch (_) {
+      return _greetingLog;
+    }
+  }
+
+  Map<String, List<int>> _greetingLog = {}; // without storage (tests)
+
+  void logGreeting(String moment, int day) {
+    final log = greetingLog;
+    final days = {...?log[moment], day}.where((d) => d > day - 14).toList()..sort();
+    log[moment] = days;
+    _greetingLog = log;
+    _p?.setString('greeting_log', jsonEncode(log));
+  }
+
+  /// The app left the screen.
+  void recordLeave([DateTime? now]) => _p?.setInt('last_seen_ms', (now ?? DateTime.now()).millisecondsSinceEpoch);
 
   int get visits => _p?.getInt('visits') ?? 1;
   int get notifyAsks => _p?.getInt('notify_asks') ?? 0;
@@ -54,7 +114,12 @@ class LocalStore {
 
   /// "Delete my data": wipes everything kept on this phone (profile, people, check-ins, questions,
   /// hints). The visit count restarts too, so the app behaves like a new install.
-  Future<void> clearAll() async => _p?.clear();
+  Future<void> clearAll() async {
+    _prevSeen = null; // the greeting starts again too ("Nice to meet you")
+    greetingMemo.clear();
+    _greetingLog = {};
+    await _p?.clear();
+  }
 
   /// An invite that arrived with this install (Play Install Referrer or test link), until used.
   String? get pendingInvite => _p?.getString('pending_invite');

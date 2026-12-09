@@ -60,19 +60,20 @@ Future<ProfileController> _home(WidgetTester tester, Map<String, Object> stored)
 }
 
 void main() {
-  test('greeting: two lines per part of the day, one per day, first name only', () {
+  test('plain hello: two lines per part of the day, one per day, first name only', () {
     final d1 = DateTime.utc(2026, 12, 7), d2 = DateTime.utc(2026, 12, 8);
-    Set<String> both(int h, [String name = 'Hitesh Rai']) =>
-        {greetingFor(name, minutes: h * 60, date: d1), greetingFor(name, minutes: h * 60, date: d2)};
+    Set<String> both(int h, [String first = 'Hitesh']) =>
+        {plainHello(first, h * 60, d1).line, plainHello(first, h * 60, d2).line};
     expect(both(4), {'Good morning, Hitesh', 'Morning, Hitesh'});
     expect(both(12), {'Good afternoon, Hitesh', 'Hello, Hitesh'});
     expect(both(17), {'Good evening, Hitesh', 'Evening, Hitesh'});
-    expect(both(22), {'Still up, Hitesh?', 'Hitesh'});
+    expect(both(22), {'Good evening, Hitesh', 'Evening, Hitesh'});
+    expect(both(23), {'Hi, Hitesh'});
     expect(both(19, ''), {'Good evening', 'Evening'});
-    expect(both(23, ' '), {'Still up?', 'Your day'});
+    expect(both(2, ''), {'Hello'});
     // The same all morning, and the night does not change its line at midnight.
-    expect(greetingFor('A', minutes: 5 * 60, date: d1), greetingFor('A', minutes: 11 * 60 + 59, date: d1));
-    expect(greetingFor('A', minutes: 23 * 60 + 59, date: d1), greetingFor('A', minutes: 0, date: d2));
+    expect(plainHello('A', 5 * 60, d1).line, plainHello('A', 11 * 60 + 59, d1).line);
+    expect(plainHello('A', 23 * 60 + 59, d1).line, plainHello('A', 0, d2).line);
   });
 
   test('your Moon sign on "You and Riya" is never made up', () {
@@ -160,7 +161,22 @@ void main() {
 
   testWidgets('home greets you by first name on your own day', (tester) async {
     await _home(tester, {'visits': 3});
-    expect(find.textContaining(RegExp(r'^(Good morning|Morning), Hitesh$')), findsOneWidget);
+    // 5am on a slower mock day, the slow part still ahead: the greeting notices it (1.0.2).
+    expect(find.text('No rush today, Hitesh'), findsOneWidget);
+    await tester.pumpWidget(const SizedBox());
+    await tester.pump(const Duration(seconds: 3));
+  });
+
+  testWidgets('greeting first: the reading follows the greeting after the launch mark (1.0.2)', (tester) async {
+    await _home(tester, {'visits': 3});
+    double later() => tester.widget<SliverAnimatedOpacity>(find.byType(SliverAnimatedOpacity).first).opacity;
+    expect(find.text('No rush today, Hitesh'), findsOneWidget);
+    expect(later(), 0); // the greeting is there; the rest waits
+    await tester.pump(SitaraMotion.arrive + SitaraMotion.greetingBeat + const Duration(milliseconds: 50));
+    expect(later(), 1);
+    // A rebuild a minute later never plays it again.
+    await tester.pump(const Duration(minutes: 1));
+    expect(later(), 1);
     await tester.pumpWidget(const SizedBox());
     await tester.pump(const Duration(seconds: 3));
   });

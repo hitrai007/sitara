@@ -7,6 +7,25 @@ Changes approved for the build after 1.0.0 go here, with the why. When an item s
 how Today arrives, the midnight fixes, Reduce Motion, both launch screens, the daily note card, the
 one-note-a-day docs and the iPhone privacy file. How and why: handbook 8.3 and `docs/daily-note.md` 8.
 
+## 1.0.2: a warm greeting that notices the moment, and lands first (approved by Hitesh 9 Dec 2026)
+
+**Built on branch `claude/project-thread-qy435i`; Hitesh holds the store release until 1.0.2 is approved.**
+Canvas (lines and order, version 3): https://claude.ai/artifact/UVenw1vKsXevRJbJ5aX7qw. Motion mockup:
+https://claude.ai/artifact/8AV4qHSiokSfyYb6qqqSdv.
+
+- **Why:** Hitesh wants Sitara to have a personality made of many small moments (Claude's "Up late,
+  Hitesh?" was the spark). The greeting is the first one. Personality as a whole is a separate
+  workstream still to be discussed.
+- **What:** on your own Today the name row picks, in order: birthday (and New Year), "Nice to meet you",
+  "Good to see you" (after 4+ days), "Good timing" (inside the good hour), "Up late?" (11pm to 4am),
+  "Up early?" (4 to 5am), "No rush today" (slower day, slow part still ahead, before 5pm), else the plain
+  hello. Capped: each of the good hour, late, early and no-rush lines on at most 2 days in any 7, one a day.
+- **Greeting first:** the greeting shows as the launch mark fades; the reading follows 300ms later. While a
+  day is written, the greeting sits at the top of the writing view.
+- **Reviewed by:** Fable and Grok; Hitesh then rejected "The quiet hours", "Early hours" (not plain) and
+  "Enjoy today" (hurts on a real bad day). Full rules and reasons: handbook 8.3.
+- **Cost:** none. On the phone only, no server, no AI.
+
 ## 1.0.1: late in the day, Today keeps its own good hour (approved by Hitesh 8 Dec 2026)
 
 **Shipped in 1.0.1 (build 21), on TestFlight 8 Dec 2026.** Mockup approved by Hitesh: https://claude.ai/artifact/3kagH6uSF8QFTZw8UtQUM8
