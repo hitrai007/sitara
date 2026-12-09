@@ -37,7 +37,7 @@
    "avoid": {
     "start": "2026-12-05T09:19:33+05:30",
     "end": "2026-12-05T10:44:49+05:30",
-    "text": "Better to hold fresh starts and big decisions until after."
+    "text": "Better for routine things. New starts and big decisions fit better after 10:44am."
    }
   },
   "segments": [
@@ -115,7 +115,7 @@
     "start": "2026-12-05T06:29:02+05:30",
     "end": "2026-12-05T12:00:00+05:30",
     "feel": "Clear, then patchy",
-    "line": "A stuck stretch from 9:19am to 10:44am. Otherwise, an ordinary start. Clear the small things."
+    "line": "A slow patch from 9:19am to 10:44am, better for routine things than for starting something new. An ordinary start. Clear the small things."
    },
    {
     "id": "afternoon",
@@ -148,8 +148,8 @@
     "text": "From 8:22am the hour is ruled by Mars, a friendly planet for your Moon sign. It lasts until 9:19am."
    },
    {
-    "tag": "Leave empty",
-    "text": "9:19am to 10:44am is Rahu kaal in Bengaluru today, a daily stretch kept free of new starts."
+    "tag": "Slow patch",
+    "text": "9:19am to 10:44am is Rahu kaal in Bengaluru today. In Vedic tradition this stretch comes every day, and it is kept for routine things, not new starts."
    }
   ]
  },
@@ -180,7 +180,7 @@
    "avoid": {
     "start": "2026-12-05T09:19:33+05:30",
     "end": "2026-12-05T10:44:49+05:30",
-    "text": "Better to hold fresh starts and big decisions until after."
+    "text": "Better for routine things. New starts and big decisions fit better after 10:44am."
    }
   },
   "segments": [
@@ -242,7 +242,7 @@
     "start": "2026-12-05T06:29:02+05:30",
     "end": "2026-12-05T12:00:00+05:30",
     "feel": "Clear, then patchy",
-    "line": "A stuck stretch from 9:19am to 10:44am. Otherwise, an ordinary start. Clear the small things."
+    "line": "A slow patch from 9:19am to 10:44am, better for routine things than for starting something new. An ordinary start. Clear the small things."
    },
    {
     "id": "afternoon",
@@ -275,8 +275,8 @@
     "text": "From 8:22am the hour is ruled by Mars, a friendly planet for their Moon sign. It lasts until 9:19am."
    },
    {
-    "tag": "Leave empty",
-    "text": "9:19am to 10:44am is Rahu kaal in Bengaluru today, a daily stretch kept free of new starts."
+    "tag": "Slow patch",
+    "text": "9:19am to 10:44am is Rahu kaal in Bengaluru today. In Vedic tradition this stretch comes every day, and it is kept for routine things, not new starts."
    }
   ]
  }

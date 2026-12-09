@@ -3,7 +3,7 @@
 Changes approved for the build after 1.0.0 go here, with the why. When an item ships, move it to
 `docs/CHANGELOG.md` and update `docs/HANDBOOK.md` in the same commit.
 
-**App: one small item waiting** (the "Leave empty" label, section "App: waiting for the next app build" below). 1.0.1 (next section) went out on 8 Dec 2026. Build 20 (8 Dec 2026) is a fix, not a queued change: a reinstall starts fresh, handbook 8.5. Ask Sitara's questions went out in build 19 on 8 Dec 2026 (below, for the why). Everything else that was queued here went into 1.0.0 (build 18) on 7 Dec 2026:
+**App: 1.0.2 (the greeting, next section, plus the "Slow patch" row label) is built and waiting for the stores.** 1.0.1 (next section) went out on 8 Dec 2026. Build 20 (8 Dec 2026) is a fix, not a queued change: a reinstall starts fresh, handbook 8.5. Ask Sitara's questions went out in build 19 on 8 Dec 2026 (below, for the why). Everything else that was queued here went into 1.0.0 (build 18) on 7 Dec 2026:
 how Today arrives, the midnight fixes, Reduce Motion, both launch screens, the daily note card, the
 one-note-a-day docs and the iPhone privacy file. How and why: handbook 8.3 and `docs/daily-note.md` 8.
 
@@ -25,6 +25,8 @@ https://claude.ai/artifact/8AV4qHSiokSfyYb6qqqSdv.
 - **Reviewed by:** Fable and Grok; Hitesh then rejected "The quiet hours", "Early hours" (not plain) and
   "Enjoy today" (hurts on a real bad day). Full rules and reasons: handbook 8.3.
 - **Cost:** none. On the phone only, no server, no AI.
+- **Also in 1.0.2:** the hours row label "Leave empty" becomes "Slow patch" (Hitesh approved 9 Dec 2026),
+  matching the server's words; preview mocks regenerated.
 
 ## 1.0.1: late in the day, Today keeps its own good hour (approved by Hitesh 8 Dec 2026)
 
@@ -108,12 +110,8 @@ List with reasons: `docs/review/reading-copy-2026-12-09.md`.
 
 ## App: waiting for the next app build
 
-- **"Leave empty" row label becomes "Slow patch"** (Hitesh approved 9 Dec 2026). In
-  `app/lib/features/home/reading_v5.dart` (`_row('Leave empty', ...)`) and
-  `app/lib/features/home/home_widgets.dart`. Why: "Leave empty" reads as an instruction nobody can follow
-  (empty of what?), and the server now calls the same window "slow patch" everywhere. In the same
-  build, regenerate the preview readings (`mocks/readings/`, copied to `app/assets/mocks/readings/`)
-  so they use the new wording too.
+Nothing waiting. The "Leave empty" to "Slow patch" row label (approved 9 Dec 2026) went into 1.0.2 with the
+greeting, with the preview mocks regenerated (`tools/make_readings.py`).
 
 ## Already shipped, not in this list
 

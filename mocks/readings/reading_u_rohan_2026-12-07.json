@@ -44,7 +44,7 @@
    "avoid": {
     "start": "2026-12-07T08:52:55+00:00",
     "end": "2026-12-07T09:52:33+00:00",
-    "text": "Better to hold fresh starts and big decisions until after."
+    "text": "Better for routine things. New starts and big decisions fit better after 9:52am."
    }
   },
   "segments": [
@@ -122,7 +122,7 @@
     "start": "2026-12-07T07:53:18+00:00",
     "end": "2026-12-07T12:00:00+00:00",
     "feel": "Slow to get going",
-    "line": "A stuck stretch from 8:52am to 9:52am. Otherwise, stick to what's already on your list. It picks up later."
+    "line": "A slow patch from 8:52am to 9:52am, better for routine things than for starting something new. Stick to what's already on your list. It picks up later."
    },
    {
     "id": "afternoon",
@@ -175,8 +175,8 @@
     "text": "From 3:10pm the hour is ruled by Sun, a friendly planet for your Moon sign. It lasts until 3:50pm."
    },
    {
-    "tag": "Leave empty",
-    "text": "8:52am to 9:52am is Rahu kaal in London today, a daily stretch kept free of new starts."
+    "tag": "Slow patch",
+    "text": "8:52am to 9:52am is Rahu kaal in London today. In Vedic tradition this stretch comes every day, and it is kept for routine things, not new starts."
    }
   ]
  },
@@ -214,7 +214,7 @@
    "avoid": {
     "start": "2026-12-07T08:52:55+00:00",
     "end": "2026-12-07T09:52:33+00:00",
-    "text": "Better to hold fresh starts and big decisions until after."
+    "text": "Better for routine things. New starts and big decisions fit better after 9:52am."
    }
   },
   "segments": [
@@ -276,7 +276,7 @@
     "start": "2026-12-07T07:53:18+00:00",
     "end": "2026-12-07T12:00:00+00:00",
     "feel": "Slow to get going",
-    "line": "A stuck stretch from 8:52am to 9:52am. Otherwise, stick to what's already on your list. It picks up later."
+    "line": "A slow patch from 8:52am to 9:52am, better for routine things than for starting something new. Stick to what's already on your list. It picks up later."
    },
    {
     "id": "afternoon",
@@ -329,8 +329,8 @@
     "text": "From 3:10pm the hour is ruled by Sun, a friendly planet for their Moon sign. It lasts until 3:50pm."
    },
    {
-    "tag": "Leave empty",
-    "text": "8:52am to 9:52am is Rahu kaal in London today, a daily stretch kept free of new starts."
+    "tag": "Slow patch",
+    "text": "8:52am to 9:52am is Rahu kaal in London today. In Vedic tradition this stretch comes every day, and it is kept for routine things, not new starts."
    }
   ]
  }

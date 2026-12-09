@@ -56,7 +56,7 @@
    "avoid": {
     "start": "2026-12-03T13:34:36+05:30",
     "end": "2026-12-03T14:59:56+05:30",
-    "text": "Better to hold fresh starts and big decisions until after."
+    "text": "Better for routine things. New starts and big decisions fit better after 2:59pm."
    }
   },
   "segments": [
@@ -148,7 +148,7 @@
     "start": "2026-12-03T12:00:00+05:30",
     "end": "2026-12-03T17:00:00+05:30",
     "feel": "Patchy, then clear",
-    "line": "A stuck stretch from 1:34pm to 2:59pm. Then the clearest part of the day from 2:59pm."
+    "line": "A slow patch from 1:34pm to 2:59pm, better for routine things than for starting something new. Then the clearest part of the day from 2:59pm."
    },
    {
     "id": "evening",
@@ -213,8 +213,8 @@
     "text": "From 2:59pm the hour is ruled by Sun, a friendly planet for your Moon sign. It lasts until 3:56pm."
    },
    {
-    "tag": "Leave empty",
-    "text": "1:34pm to 2:59pm is Rahu kaal in Bengaluru today, a daily stretch kept free of new starts."
+    "tag": "Slow patch",
+    "text": "1:34pm to 2:59pm is Rahu kaal in Bengaluru today. In Vedic tradition this stretch comes every day, and it is kept for routine things, not new starts."
    }
   ]
  },
@@ -264,7 +264,7 @@
    "avoid": {
     "start": "2026-12-03T13:34:36+05:30",
     "end": "2026-12-03T14:59:56+05:30",
-    "text": "Better to hold fresh starts and big decisions until after."
+    "text": "Better for routine things. New starts and big decisions fit better after 2:59pm."
    }
   },
   "segments": [
@@ -340,7 +340,7 @@
     "start": "2026-12-03T12:00:00+05:30",
     "end": "2026-12-03T17:00:00+05:30",
     "feel": "Patchy, then clear",
-    "line": "A stuck stretch from 1:34pm to 2:59pm. Then the clearest part of the day from 2:59pm."
+    "line": "A slow patch from 1:34pm to 2:59pm, better for routine things than for starting something new. Then the clearest part of the day from 2:59pm."
    },
    {
     "id": "evening",
@@ -405,8 +405,8 @@
     "text": "From 2:59pm the hour is ruled by Sun, a friendly planet for their Moon sign. It lasts until 3:56pm."
    },
    {
-    "tag": "Leave empty",
-    "text": "1:34pm to 2:59pm is Rahu kaal in Bengaluru today, a daily stretch kept free of new starts."
+    "tag": "Slow patch",
+    "text": "1:34pm to 2:59pm is Rahu kaal in Bengaluru today. In Vedic tradition this stretch comes every day, and it is kept for routine things, not new starts."
    }
   ]
  }

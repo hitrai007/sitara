@@ -955,12 +955,12 @@ by the city's clock (`cityMinutesNow`, `hourStateFor`). Top to bottom:
    writer gets `yesterday_headline` with rule 14 and a validator check. Readings never change once
    seen; only the day words follow the tab (`dayWords`: "Today is still" reads "Tomorrow is still"
    on the Tomorrow tab, "than yesterday" reads "than today").
-7. **Hours** (`HoursBlockV5`): before, "Good hour" plus "Leave empty" if still ahead; during, the hour
+7. **Hours** (`HoursBlockV5`): before, "Good hour" plus "Slow patch" (called "Leave empty" until 1.0.2) if still ahead; during, the hour
    with a thin progress bar and "N min left"; after the hour but before 5pm in the city (state
-   `after_day`, 6 Dec 2026), "Good hour, earlier" (not accented) plus "Leave empty" if still ahead;
+   `after_day`, 6 Dec 2026), "Good hour, earlier" (not accented) plus "Slow patch" if still ahead;
    from 5pm, one quiet line, "Your good hour was 2:55 to 3:48pm." ("Riya's good hour" on someone else's
    day, "good window" without a birth time), and a "See tomorrow" link that opens the Tomorrow tab. A day
-   with no good hour shows only the link from 5pm, once no "Leave empty" window is ahead. **Why (1.0.1, Hitesh 8 Dec
+   with no good hour shows only the link from 5pm, once no slow patch is ahead. **Why (1.0.1, Hitesh 8 Dec
    2026):** tomorrow's hour used to sit here in full and repeated the Tomorrow tab, so late in the day
    Today had nothing of its own. Each tab now shows its own day; the sheet behind the day arc still
    lists tomorrow's hour. Mockup: `design/mockups/late-day-today.html`. **Why 5pm:** until 6 Dec the block switched to tomorrow the
@@ -991,11 +991,11 @@ by the city's clock (`cityMinutesNow`, `hourStateFor`). Top to bottom:
    for routine things than for starting something new. The rest of the afternoon is slower, so plan
    fewer things for it." (or "Before 4:33pm, the afternoon is ..." when the patch ends the part), the row
    line "Better for routine things. New starts and big decisions fit better after 1:49pm.", and the
-   "Why this reading?" tag "Slow patch". The app's own row label still says "Leave empty" until the next
-   app build (`docs/NEXT-BUILD.md`). Every change and why: `docs/review/reading-copy-2026-12-09.md`.
+   "Why this reading?" tag "Slow patch". The app's own row label says "Slow patch" too from 1.0.2
+   (`reading_v5.dart`, `home_widgets.dart`), and the preview mocks (`tools/make_readings.py`) use the same words. Every change and why: `docs/review/reading-copy-2026-12-09.md`.
    In the app (v0.9.1), when the engine sends `parts_summary` (the three parts share
    one label, such as "Even all day"), it shows once under the section label and the per-part labels
-   are hidden. The "Leave empty" text now comes from the server; the preview mocks use the same line. See 10.4.
+   are hidden. The slow patch row's text comes from the server; the preview mocks use the same line. See 10.4.
    **Evening and afternoon headlines follow the rows (fixed 6 Dec 2026, Hitesh on the emulator at
    10:19pm):** the headline shown after the good hour ("An even evening.") was picked from the sky's
    reading at one moment (7:30pm for the evening, 2:30pm for the afternoon), while the Evening row
@@ -1753,7 +1753,7 @@ doc closely enough to feel real:
    moving; Saturn: steady work; Moon: family). Only when the lord is friendly. Never an invented task.
 6. **When it gets better:** a first pass marks which days are not hard; a hard day's copy ends with
    "Tomorrow starts lighter" or "{Weekday} looks lighter" when such a day exists.
-7. **Slow patch** (the app's "Leave empty" row until the next app build): rahu kaal, only if after 07:30 and not overlapping the best hour.
+7. **Slow patch** (the app's "Leave empty" row until 1.0.2): rahu kaal, only if after 07:30 and not overlapping the best hour.
 8. **Unknown birth time:** no tara, one segment, the hour widens to a two-hour window on round hours,
    the birth time note appears on the first day only.
 9. **Copy:** templates in `make()` follow the voice guide (headline angles: second hard day, heavy
