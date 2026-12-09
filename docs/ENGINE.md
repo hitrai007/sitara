@@ -171,6 +171,14 @@ recommends gemstones or anything paid (D25). Standing safety rule (Hitesh): noth
 unfamiliar places, strangers, physical strain, or food or health claims, and wording a first-time
 reader cannot misread ("on paper or your phone", "at an easy pace"). The app shows it under "One
 small thing" with "Suits today's <Planet>", the planet a tappable explainer.
+**Dumb-proof review, 9 Dec 2026.** Hitesh got "Name how you feel right now in one word." and could
+not tell whether to say it, write it or whisper it. The whole bank was then reviewed (Claude, then a
+second opinion from Claude Fable) and Hitesh approved the result: 26 small-thing texts, 6 "why" lines
+and 15 good-hour lines reworded or tagged daytime only. Ids did not change, so the 14-day no-repeat
+history stays valid, and readings already written keep their old wording. Every line, its reason and
+who found it: `docs/review/small-things-2026-12-09.md`. Tests now ban "wherever", "don't know well"
+and "today" in any-hour small things, and require daytime tags on good-hour lines about errands,
+shopping or new people.
 
 ---
 
@@ -606,7 +614,9 @@ guesses and are expected to change with real use.
    ("guests, if anyone drops by"). No line assumes the person has a partner, children, pets,
    siblings or a job, because the engine does not know. No commute lines: people cannot choose when
    to commute, so it would read as a promise about traffic. No health, legal or money advice
-   ("rest and a slower pace", not "drink water"; "putting your work out there", not "signing").
+   ("rest and a slower pace", not "drink water"; "sharing work you are proud of", not "signing").
+   No idioms a non-native reader could miss, and nothing physically hard or with strangers; 15 lines
+   were reworded or day-tagged for this on 9 Dec 2026 (`docs/review/small-things-2026-12-09.md`).
    History: approved by Hitesh 4 Dec 2026 as 84 lines, then revised the same day after a review by
    Hitesh and Grok (near-duplicates removed, coachy lines softened, time tags and more situations
    added). Doc: https://claude.ai/artifact/RQGvkAg5g3q5JQWQtV5hxu, decision D81.

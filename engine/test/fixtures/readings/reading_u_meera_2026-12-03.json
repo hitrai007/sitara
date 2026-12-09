@@ -217,7 +217,7 @@
   "small_thing": {
    "id": "moon-2",
    "kind": "action",
-   "text": "Take five slow breaths, longer out than in.",
+   "text": "Take five slow breaths. Breathe out for longer than you breathe in.",
    "why": "The Moon stands for the mind, and a slow moment suits it.",
    "planet": "Moon"
   },

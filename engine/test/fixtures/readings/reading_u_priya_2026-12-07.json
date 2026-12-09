@@ -41,7 +41,7 @@
    "best": {
     "start": "2026-12-07T09:00:00-08:00",
     "end": "2026-12-07T11:00:00-08:00",
-    "text": "Good for a workout or a brisk walk."
+    "text": "Good for some exercise or an easy walk."
    },
    "avoid": null
   },
@@ -152,7 +152,7 @@
   "small_thing": {
    "id": "mars-3",
    "kind": "action",
-   "text": "Spend five minutes on the task you've been dodging.",
+   "text": "Spend five minutes on a task you've been putting off.",
    "why": "Mars is courage and getting started.",
    "planet": "Mars"
   },
@@ -180,7 +180,7 @@
    "best": {
     "start": "2026-12-07T09:00:00-08:00",
     "end": "2026-12-07T11:00:00-08:00",
-    "text": "Good for a workout or a brisk walk."
+    "text": "Good for some exercise or an easy walk."
    },
    "avoid": null
   },

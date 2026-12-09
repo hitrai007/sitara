@@ -322,7 +322,10 @@ easy, free action a day tied to a planet in today's sky, under "One small thing"
 14 days; mantras only for people in India, never in their first 14 days, at most once in 10 days;
 daylight-only items swap for an after-dark one after sunset. Safety rule: nothing involving
 unfamiliar places, strangers, physical strain, or food or health claims; wording must be "dumb
-proof". Details: `docs/ENGINE.md` section 11, rule 12.
+proof" (one obvious action, no idioms, nothing that fails at night). On 9 Dec 2026 the whole bank and
+the good-hour lines were reviewed against these rules after Hitesh could not act on "Name how you feel
+right now in one word."; 47 lines changed, ids kept, server only. Every change and why:
+`docs/review/small-things-2026-12-09.md`. Details: `docs/ENGINE.md` section 11, rule 12.
 
 ## 4. Design system, brand and mockups
 
