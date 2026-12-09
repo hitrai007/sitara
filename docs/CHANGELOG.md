@@ -11,6 +11,9 @@ Versions match `app/pubspec.yaml` and annotated git tags. Details for developers
 - **Greeting first:** the greeting lands as the launch mark fades, and the reading follows a beat later.
   While a new day is being written, the greeting keeps you company at the top.
 - **"Slow patch"** replaces "Leave empty" in the hours, the same words the reading uses.
+- **No more stutter on the name and birth date screens** (handbook 4.2): the keyboard now opens once the
+  name screen has arrived and closes fully before the next screen fades in, so it never slides during a
+  screen change.
 
 ## v1.0.1 (build 21, 8 Dec 2026, TestFlight, tag `v1.0.1`)
 

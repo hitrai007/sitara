@@ -361,7 +361,8 @@ decorative. Premium means space and restraint, not cards and ornaments.
   so the app never calls Google for fonts and the right font is there from the first frame, offline
   too. **Why:** before this, the first open drew each screen in a fallback font, then re-laid it out
   when Fraunces and Inter arrived from the network. Hitesh saw that as a stutter on the name and date
-  screens (Galaxy S24 Ultra, v0.9.6). The licences show under Settings, About Sitara, Licences. To add
+  screens (Galaxy S24 Ultra, v0.9.6). Bundling removed the font swap, but the stutter stayed: its main
+  cause was the keyboard moving during screen fades, fixed in 1.0.2 (4.2). The licences show under Settings, About Sitara, Licences. To add
   a weight, drop the file named `Family-Variant.ttf` into that folder (the package finds it by name).
   If Hindi comes, pick a hero face with Devanagari (P14).
 
@@ -387,6 +388,19 @@ coming back to Today (8.3) `arrive` 400ms, `glide` 500ms and `reduced` 150ms.
 Every route change uses `calmRoute()` (crossfade with 2% rise). Text enters with `FadeRise`
 (staggered fade and small rise; with Reduce Motion one 150ms fade, no rise, no stagger). Haptics: light impact on primary buttons, selection clicks on
 pickers and chips, medium impact on reveals.
+
+**The keyboard never moves while a screen is fading** (1.0.2, 9 Dec 2026). On Android the page resizes
+on every frame of the keyboard sliding up or down (`adjustResize`, `resizeToAvoidBottomInset`). That is
+cheap on its own, but during a screen change the onboarding cross-fade (520ms) draws two whole screens at
+once, and the two together dropped frames on Hitesh's Galaxy S24 Ultra (120Hz, so about 8ms a frame).
+He saw it as a stutter "when the keyboard moves" on the name and birth date screens, from v0.9.6 to
+1.0.1, while city search (same keyboard, same page, but nothing else animating) was always smooth. So:
+a screen that wants the keyboard asks for it only after it has arrived (the name screen focuses its
+field 600ms in instead of `autofocus`), and a screen that is leaving closes the keyboard and waits until
+it is fully down (at most 1 s) before the next screen fades in. Read the keyboard's height with
+`View.of(context).viewInsets`, never `MediaQuery.viewInsetsOf` inside a Scaffold: a Scaffold that resizes
+for the keyboard hides the keyboard from its body's MediaQuery (always 0), which is why v0.9.7's
+"wait for the keyboard" never waited. Any new screen with a text field follows the same rule.
 
 ### 4.3 Logo in the app, layout, sound
 
@@ -851,7 +865,7 @@ including `moon_sign_options` when the birth time is unknown.
 | Step | Widget | What it does |
 | --- | --- | --- |
 | Intro | `IntroStep` | Small "sitara" wordmark image at the top, "How is your day?" as the headline (Fraunces 44), "What the day ahead is like, and when it turns." under it, Begin button, and one quiet consent line (D12, D83): "By continuing, you agree that your birth details are kept in your private account so Sitara can write your day. Delete them any time in Settings." ("Settings" tinted dusk, not a link). Faint starfield. |
-| Name | `NameStep` | Single text field, Fraunces 30, autofocus. Continue enabled when non-empty. Since v0.9.7 Continue first closes the keyboard and waits for it to finish closing (at most 0.4 s) before moving on, so the screen does not resize while it slides to the next step (part of the stutter fix). |
+| Name | `NameStep` | Single text field, Fraunces 30. The keyboard opens 600ms after the screen appears (once the cross-fade is over), not on its first frame; tapping the field sooner works as usual. Continue enabled when non-empty. Continue and Back first close the keyboard and wait until it is fully down (at most 1 s, read from `View.of(context).viewInsets`) before moving on, so the keyboard never moves while a screen fades (1.0.2, the real stutter fix; 4.2 explains why and why v0.9.7's wait did nothing). `test/onboarding_keyboard_test.dart` covers both. |
 | Date of birth | `DobStep` | Cupertino wheel (day, month, year), 1920 to today, default 15 Jan 1995. Saves `dob`. Since v0.9.7 turning the wheel only stores the date; it no longer rebuilds the screen on every tick (the same for the birth time wheel). |
 | Sun sign reveal | `SunRevealStep` | Western (tropical) Sun sign from `tropicalSunSign`, computed on the phone from the date alone; gold star mark, nickname and trait line from `traits.json`. Western on purpose (D90, section 3). |
 | Birth time | `TimeStep` | Cupertino time wheel (12-hour). "I don't know my birth time" goes to the next row. Saves `timeMode = exact`, `birthTime`. |
@@ -2510,7 +2524,7 @@ warm or neutral only, never a flaw, D42), `assets/content/glossary.json`; `asset
 the site's `assetlinks.json` uses. The Kotlin namespace stays `app.sitara.sitara`.
 
 **Tests:** `test/core_test.dart` covers time formatting, Sun sign boundaries, parsing of every mock,
-the unknown-time persona, and the one-story rule. `test/cities_test.dart` covers city search (prefix order, old names, preferred country). The daily note branch adds `test/note_time_test.dart`. `test/reveal_layout_test.dart` (v0.9.7) renders the reveal and the Sun sign reveal on four real screen sizes at three text sizes and fails on any overflow; it warms up the bundled fonts first and reads `traits.json` straight from disk, because the asset loader can hang inside a widget test. `test/greeting_test.dart` (1.0.2) covers the greeting's order, caps, names, banned words, 29 February and the memo. `test/arrival_test.dart` (1.0.0) covers the plain hello, greeting first, the dot, Reduce Motion, the launch mark, the daily note card, your Moon sign and the name in someone else's good hour lines; call `rootBundle.clear()` before pumping home twice, or the cached asset load never finishes. Engine tests run with Node (`docs/ENGINE.md`).
+the unknown-time persona, and the one-story rule. `test/cities_test.dart` covers city search (prefix order, old names, preferred country). The daily note branch adds `test/note_time_test.dart`. `test/onboarding_keyboard_test.dart` (1.0.2) checks that the name screen's keyboard waits for the screen to arrive, and that Continue and Back wait for the keyboard to close (at most 1 s). `test/reveal_layout_test.dart` (v0.9.7) renders the reveal and the Sun sign reveal on four real screen sizes at three text sizes and fails on any overflow; it warms up the bundled fonts first and reads `traits.json` straight from disk, because the asset loader can hang inside a widget test. `test/greeting_test.dart` (1.0.2) covers the greeting's order, caps, names, banned words, 29 February and the memo. `test/arrival_test.dart` (1.0.0) covers the plain hello, greeting first, the dot, Reduce Motion, the launch mark, the daily note card, your Moon sign and the name in someone else's good hour lines; call `rootBundle.clear()` before pumping home twice, or the cached asset load never finishes. Engine tests run with Node (`docs/ENGINE.md`).
 
 ## 17. Conventions and hard rules
 
@@ -2622,6 +2636,7 @@ slow motion theme, honest notification copy, Supabase anonymous accounts. Every 
 | 1 Dec 2026 | v0.1.1 | After Grok's review: one story per day, type-only hour block, chapters, only moved areas, plain Why, wider window for unknown birth time, coming-soon follow-up question |
 | 1 Dec 2026 | v0.2.0 | Forecast-first voice ("It's the sky, not you, and it passes"), voice guide, what-the-hour-suits, when-it-gets-better look-ahead |
 | 1 Dec 2026 | | App named "Sitara" on the home screen; INTERNET permission for fonts; release APK side-loaded on Hitesh's phone; this handbook |
+| 9 Dec 2026 | 1.0.2 | Onboarding stutter fixed: the keyboard never moves while a screen fades (4.2). v0.9.7's keyboard wait read MediaQuery inside a Scaffold, which always says 0, so it never waited |
 | 8 Dec 2026 | 1.0.1 (build 21) | In the evening Today keeps its own good hour, with "See tomorrow" (8.3, Hours). The build to submit to both stores |
 | 8 Dec 2026 | (server) | Today's "Tomorrow's good hour" always matches the Tomorrow tab (`docs/ENGINE.md` section 11) |
 | 9 Dec 2026 | (server) | Dumb-proof copy, round 1: 26 small things, 6 why lines, 15 good-hour lines (`docs/review/small-things-2026-12-09.md`). Live as refresh v14, person v9, nightly v13, collect v13 |

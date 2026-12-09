@@ -27,6 +27,13 @@ https://claude.ai/artifact/8AV4qHSiokSfyYb6qqqSdv.
 - **Cost:** none. On the phone only, no server, no AI.
 - **Also in 1.0.2:** the hours row label "Leave empty" becomes "Slow patch" (Hitesh approved 9 Dec 2026),
   matching the server's words; preview mocks regenerated.
+- **Also in 1.0.2: the onboarding stutter is fixed** (Hitesh approved 9 Dec 2026). He saw frames drop
+  "when the keyboard moves" on the name and birth date screens since v0.9.6; birth time and city search
+  were smooth. Cause: the keyboard slid while a screen was cross-fading (the name screen opened it on its
+  first frame; it was still closing as the birth date screen faded in). Now the keyboard opens once the
+  name screen has arrived, and Continue and Back wait for it to be fully down. v0.9.7 meant to do the
+  second part but read the keyboard height from a place that always says 0, so it never waited.
+  Handbook 4.2. Nothing on screen looks different.
 
 ## 1.0.1: late in the day, Today keeps its own good hour (approved by Hitesh 8 Dec 2026)
 

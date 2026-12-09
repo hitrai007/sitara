@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 
 import '../../core/theme.dart';
@@ -172,9 +174,33 @@ class NameStep extends StatefulWidget {
 
 class _NameStepState extends State<NameStep> {
   late final TextEditingController _c = TextEditingController(text: ProfileScope.read(context).name);
+  final _focus = FocusNode();
+  Timer? _focusLater;
+
+  /// How long the screen takes to arrive: the onboarding cross-fade (`SitaraMotion.calm`, 520 ms)
+  /// plus a little room, so the keyboard starts sliding up only once the fade is over.
+  static const _arrival = Duration(milliseconds: 600);
+
+  /// The longest we wait for the keyboard to finish closing before moving on anyway.
+  static const _keyboardGone = Duration(milliseconds: 1000);
+
+  @override
+  void initState() {
+    super.initState();
+    // The keyboard opens after the screen has arrived, not on its first frame (9 Dec 2026). The stutter
+    // Hitesh saw on this screen and the date screen came from the keyboard moving while a screen was
+    // fading: each frame of the keyboard resizes the page, and during the fade that page is two whole
+    // screens (the intro with its twinkling stars, and this one). City search, where the keyboard only
+    // moves when nothing else is animating, was always smooth. Tapping the field earlier still works.
+    _focusLater = Timer(_arrival, () {
+      if (mounted && !_leaving) _focus.requestFocus();
+    });
+  }
 
   @override
   void dispose() {
+    _focusLater?.cancel();
+    _focus.dispose();
     _c.dispose();
     super.dispose();
   }
@@ -183,26 +209,36 @@ class _NameStepState extends State<NameStep> {
 
   bool _leaving = false;
 
-  /// Closes the keyboard and waits for it to be gone (at most 400 ms) before moving on, so the next
-  /// screen does not fade in while the page is still resizing under a closing keyboard (stutter seen
-  /// on a Galaxy S24 Ultra, 6 Dec 2026).
-  Future<void> _submit() async {
-    if (!_valid || _leaving) return;
+  /// Closes the keyboard and waits until it is fully down (at most [_keyboardGone]) before [then], so
+  /// the next screen does not fade in while the page is still resizing under a closing keyboard
+  /// (stutter on a Galaxy S24 Ultra; v0.9.7 tried this but never actually waited, see below).
+  Future<void> _leave(VoidCallback then) async {
+    if (_leaving) return;
     _leaving = true;
-    ProfileScope.read(context).update((p) => p.name = _c.text.trim());
+    _focusLater?.cancel();
     FocusScope.of(context).unfocus();
-    final until = DateTime.now().add(const Duration(milliseconds: 400));
-    while (mounted && MediaQuery.viewInsetsOf(context).bottom > 0 && DateTime.now().isBefore(until)) {
+    final until = DateTime.now().add(_keyboardGone);
+    // Read the keyboard from the phone's view, not MediaQuery: inside a Scaffold that resizes for the
+    // keyboard, MediaQuery's bottom inset is always 0, so v0.9.7's wait never waited at all.
+    while (mounted && View.of(context).viewInsets.bottom > 0 && DateTime.now().isBefore(until)) {
       await Future<void>.delayed(const Duration(milliseconds: 16));
     }
-    if (mounted) widget.onNext();
+    // _leaving stays true: this screen is on its way out (still tappable while it fades), and a fresh
+    // NameStep is built if the person comes back.
+    if (mounted) then();
+  }
+
+  void _submit() {
+    if (!_valid || _leaving) return;
+    ProfileScope.read(context).update((p) => p.name = _c.text.trim());
+    _leave(widget.onNext);
   }
 
   @override
   Widget build(BuildContext context) {
     return StepLayout(
       step: 1,
-      onBack: widget.onBack,
+      onBack: () => _leave(widget.onBack),
       question: 'What should we call you?',
       hint: 'Your first name is perfect.',
       action: SitaraButton(label: 'Continue', onPressed: _valid ? _submit : null),
@@ -210,7 +246,7 @@ class _NameStepState extends State<NameStep> {
         alignment: Alignment.topLeft,
         child: TextField(
           controller: _c,
-          autofocus: true,
+          focusNode: _focus,
           textCapitalization: TextCapitalization.words,
           textInputAction: TextInputAction.next,
           onChanged: (_) => setState(() {}),
