@@ -64,7 +64,7 @@
    "best": {
     "start": "2026-12-03T14:59:56+05:30",
     "end": "2026-12-03T15:56:49+05:30",
-    "text": "Good for putting your work out there."
+    "text": "Good for sharing work you are proud of."
    },
    "avoid": {
     "start": "2026-12-03T13:34:36+05:30",
@@ -124,7 +124,7 @@
    "label": "Tomorrow's hour",
    "start": "2026-12-04T12:09:40+05:30",
    "end": "2026-12-04T13:06:32+05:30",
-   "text": "Good for putting your work out there."
+   "text": "Good for sharing work you are proud of."
   },
   "parts": [
    {
@@ -220,7 +220,7 @@
    "id": "moon-1",
    "kind": "action",
    "text": "Sip a glass of water slowly.",
-   "why": "The Moon rules water and the body's rhythms.",
+   "why": "The Moon is linked to water and calm.",
    "planet": "Moon"
   },
   "small_thing_after_dark": null
@@ -266,7 +266,7 @@
    "best": {
     "start": "2026-12-03T14:59:56+05:30",
     "end": "2026-12-03T15:56:49+05:30",
-    "text": "Good for putting their work out there."
+    "text": "Good for sharing work they are proud of."
    },
    "avoid": {
     "start": "2026-12-03T13:34:36+05:30",
@@ -326,7 +326,7 @@
    "label": "Tomorrow's hour",
    "start": "2026-12-04T12:09:40+05:30",
    "end": "2026-12-04T13:06:32+05:30",
-   "text": "Good for putting their work out there."
+   "text": "Good for sharing work they are proud of."
   },
   "parts": [
    {

@@ -15,7 +15,8 @@ const london = { name: "London", lat: 51.5072, lon: -0.1276, tz: "Europe/London"
 
 test("the bank: 10 per planet, unique ids, safe and plain wording", () => {
   const ids = new Set<string>();
-  const banned = /\b(remed\w*|daan|stranger\w*|brisk\w*|hard|run|jog|fast\w*|cure\w*|heal\w*|detox|diet|medicine|treat\w*|visit|go out to|outside your home)\b|—/i;
+  // "wherever", "don't know well": the 9 Dec 2026 dumb-proof review (docs/review/small-things-2026-12-09.md).
+  const banned = /\b(remed\w*|daan|stranger\w*|brisk\w*|hard|run|jog|fast\w*|cure\w*|heal\w*|detox|diet|medicine|treat\w*|visit|go out to|outside your home|wherever|don't know well)\b|—/i;
   for (const [planet, list] of Object.entries(SMALL_THINGS)) {
     assert.equal(list.length, 10, planet);
     assert.equal(list.filter((t) => t.kind === "mantra").length, 1, `${planet}: one mantra`);
@@ -25,6 +26,8 @@ test("the bank: 10 per planet, unique ids, safe and plain wording", () => {
       assert.ok(!banned.test(t.text) && !banned.test(t.why), `${t.id}: ${t.text} / ${t.why}`);
       if (t.kind === "kindness") assert.ok(!/\b(food|eat\w*|drink\w*|sweet\w*|snack\w*|tea|coffee|meal)\b/i.test(t.text), `${t.id}: no food or drink in a kindness (allergies)`);
       assert.ok(/[.!"]$/.test(t.text) && t.text.length <= 100, `${t.id} reads as one short sentence`);
+      // "today" fails for someone reading at 11pm or 6am (9 Dec 2026 review); say "the next time" instead.
+      if (!t.day) assert.ok(!/\btoday\b/i.test(t.text), `${t.id}: no "today" in a line shown at any hour`);
     }
   }
   assert.equal(ids.size, 90);

@@ -73,6 +73,14 @@ until X" when a slow patch came first. Built in the engine (commit `f4e1bbc`, br
 `claude/headline-agree-1796577139`, on Hitesh's Mac, not yet on GitHub). It waits for Hitesh's "push"
 and then "deploy" (all six functions). Readings already seen do not change; new ones use the fix.
 
+**Dumb-proof small things and good-hour lines (approved by Hitesh 9 Dec 2026).** 26 "one small
+thing" texts, 6 "why" lines and 15 good-hour lines reworded or tagged daytime only, so every line has
+one obvious action, no idioms, and nothing that fails late at night or involves strangers or strain.
+Trigger: "Name how you feel right now in one word." (say it? write it?). Only `engine/src/content.ts`
+changed, plus tests and docs; ids are unchanged. List with reasons:
+`docs/review/small-things-2026-12-09.md`. Goes live with the next engine deploy from main (the
+functions that write readings: refresh, person, nightly, collect). No app build.
+
 ## Already shipped, not in this list
 
 Checked in the code on 7 Dec 2026, so nobody queues them again:

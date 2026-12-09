@@ -213,7 +213,7 @@
   "small_thing": {
    "id": "moon-4",
    "kind": "action",
-   "text": "Name how you feel right now in one word.",
+   "text": "Choose one word for how you feel right now. Say it quietly to yourself.",
    "why": "The Moon stands for feelings.",
    "planet": "Moon"
   },

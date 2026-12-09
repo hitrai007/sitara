@@ -10,7 +10,7 @@
  "headline_area": "mind",
  "topic_area": "work",
  "hard": false,
- "notification": "A good day. 5:23pm is a good hour for work that needs a good eye.",
+ "notification": "A good day. 5:23pm is a good hour for work where how things look matters.",
  "lines_used": [
   "That hour suits {use}.",
   "A lively day, good for a workout or a long walk.",
@@ -24,7 +24,7 @@
  ],
  "home": {
   "headline": "A good day, with your best hour at 5:23pm.",
-  "summary": "That hour suits work that needs a good eye.",
+  "summary": "That hour suits work where how things look matters.",
   "chapters": [
    {
     "label": "Until 5:23pm",
@@ -63,7 +63,7 @@
    "best": {
     "start": "2026-12-07T17:23:05+05:30",
     "end": "2026-12-07T18:31:22+05:30",
-    "text": "Good for work that needs a good eye."
+    "text": "Good for work where how things look matters."
    },
    "avoid": {
     "start": "2026-12-07T08:19:27+05:30",
@@ -217,7 +217,7 @@
  },
  "home_third": {
   "headline": "A good day, with {name}'s best hour at 5:23pm.",
-  "summary": "That hour suits work that needs a good eye.",
+  "summary": "That hour suits work where how things look matters.",
   "chapters": [
    {
     "label": "Until 5:23pm",
@@ -256,7 +256,7 @@
    "best": {
     "start": "2026-12-07T17:23:05+05:30",
     "end": "2026-12-07T18:31:22+05:30",
-    "text": "Good for work that needs a good eye."
+    "text": "Good for work where how things look matters."
    },
    "avoid": {
     "start": "2026-12-07T08:19:27+05:30",

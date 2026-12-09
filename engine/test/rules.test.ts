@@ -37,3 +37,12 @@ test("good hour lines fit the time of day and never repeat within 7 days (London
   }
   assert.ok(checked > 60);
 });
+
+test("good hour lines: errands, shopping and new people are daytime only; no hard exercise (9 Dec 2026 review)", () => {
+  const all = Object.values(HOUR_LINES).flatMap((h) => [...Object.values(h.theme), ...h.general, ...h.situations]);
+  for (const l of all) {
+    const t = lineText(l);
+    if (/\b(errands|groceries|shopping|new people|queues|outdoors)\b/i.test(t)) assert.equal(lineWhen(l), "day", t);
+    assert.ok(!/\b(hard workout|brisk|strangers?)\b|—/i.test(t), t);
+  }
+});
