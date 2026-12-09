@@ -577,7 +577,9 @@ engine needs Node.js 22 or later; deploying the server needs the Supabase CLI (1
 **Build-time config** (all gitignored, copy the `*.example.json` next to each):
 - `app/config/supabase.json`: Supabase URL and publishable key. Without it the app has no account,
   no friend loop and no engine, and runs on preview data.
-- `app/config/firebase.json`: Firebase values for the daily note (12). Without it, no push.
+- `app/config/firebase.json`: Firebase values for the daily note (12). Without it, no push. Every
+  release build passes both files (`--dart-define-from-file` twice); a build without `firebase.json` ships with
+  no daily note (caught while building 1.0.2, 9 Dec 2026).
 - `SITARA_SYNC`: from v0.9.0 the engine is on whenever Supabase is configured;
   `--dart-define=SITARA_SYNC=false` builds a preview-data test build.
 - Never put a secret or service-role key in the app. The publishable key and Firebase values are
@@ -595,7 +597,7 @@ macOS Gatekeeper may block Flutter's own binaries (`gen_snapshot`, analyzer). Fi
 | Unit tests | `flutter test` |
 | Run on emulator or phone | `flutter run` (press `r` to hot reload, `q` to quit) |
 | Debug APK | `flutter build apk --debug` |
-| Release APKs (small, per CPU) | `flutter build apk --release --split-per-abi --dart-define-from-file=config/supabase.json` (use `app-arm64-v8a-release.apk` for phones) |
+| Release APKs (small, per CPU) | `flutter build apk --release --split-per-abi --dart-define-from-file=config/supabase.json --dart-define-from-file=config/firebase.json` (use `app-arm64-v8a-release.apk` for phones) |
 | Static analysis | `flutter analyze` (may need the xattr fix above) |
 | Regenerate preview readings | `cd engine && node scripts/make_readings.ts` (the Python `tools/make_readings.py` is superseded) |
 | Engine tests | `cd engine && npm install && npm test` |
@@ -627,7 +629,7 @@ v0.8.0, 10 is v0.9.0). The first public release will be **1.0.0** (14.6). Tag wi
   never go in chat or git). `android/key.properties` (gitignored) is a symlink to it:
   `ln -s ~/.sitara/key.properties app/android/key.properties`. Keystore path, alias `upload`. `android/app/build.gradle.kts` signs release builds with it, and falls
   back to the debug key when the file is missing (fine for side-loading, rejected by Play).
-- Build: `flutter build appbundle --release --dart-define-from-file=config/supabase.json` gives
+- Build: `flutter build appbundle --release --dart-define-from-file=config/supabase.json --dart-define-from-file=config/firebase.json` gives
   `build/app/outputs/bundle/release/app-release.aab`. Every upload needs a higher `versionCode` (the
   number after `+` in `pubspec.yaml`).
 - The Play app already exists as "Sitara: How is your day?" (package `today.sitara.app`, free,
@@ -662,7 +664,7 @@ Install CocoaPods only if a future plugin lacks a Swift package (Flutter will th
 
 *Commands* (from `app/`): `flutter build ios --simulator --debug` to check it compiles,
 `flutter run` with a simulator open to try it, and later
-`flutter build ipa --release --dart-define-from-file=config/supabase.json` for TestFlight.
+`flutter build ipa --release --dart-define-from-file=config/supabase.json --dart-define-from-file=config/firebase.json` for TestFlight.
 
 *What is configured in `app/ios/` and why:*
 - **Bundle identifier `today.sitara.app`** in every build configuration of the Runner target (tests:
@@ -733,7 +735,7 @@ App Store, which needs no devices. The export makes an "Apple Distribution" cert
 Store profile on first use. From `app/`:
 
 ```
-flutter build ipa --release --no-codesign --dart-define-from-file=config/supabase.json
+flutter build ipa --release --no-codesign --dart-define-from-file=config/supabase.json --dart-define-from-file=config/firebase.json
 sed 's|<string>development</string>|<string>production</string>|' ios/Runner/Runner.entitlements > /tmp/prod.entitlements
 codesign -f -s - --entitlements /tmp/prod.entitlements \
   build/ios/archive/Runner.xcarchive/Products/Applications/Runner.app
@@ -754,7 +756,7 @@ The result is `build/ios/ipa/Sitara.ipa`. `ios/export/ExportOptions.plist` says:
 Every upload needs a higher build number (the number after `+` in `pubspec.yaml`, shared with
 Android's `versionCode`). Leave out `--dart-define-from-file` and the build has no Supabase, so
 accounts and the friend loop stay off. Once a real iPhone is registered, plain
-`flutter build ipa --release --dart-define-from-file=config/supabase.json` also works.
+`flutter build ipa --release --dart-define-from-file=config/supabase.json --dart-define-from-file=config/firebase.json` also works.
 
 Upload with Apple's free **Transporter** app (Mac App Store): sign in, drag in `Sitara.ipa`, Deliver.
 Or upload straight from the archive with Xcode's signed-in account (how 0.9.5 (15) went up, 6 Dec 2026):
