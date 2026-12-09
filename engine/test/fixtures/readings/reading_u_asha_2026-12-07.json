@@ -13,7 +13,7 @@
  "notification": "A strong start. 3:01pm is a good hour for meeting people who could help you grow.",
  "lines_used": [
   "A good hour for {use}.",
-  "A lively day, good for a workout or a long walk.",
+  "A lively day, good for a walk or some light exercise.",
   "A productive day, good for moving something already started forward.",
   "An ordinary start, good for small jobs.",
   "A plain evening, good for winding down.",
@@ -51,7 +51,7 @@
     "area": "feel",
     "band": "good",
     "lean": true,
-    "text": "A lively day, good for a workout or a long walk."
+    "text": "A lively day, good for a walk or some light exercise."
    },
    {
     "area": "work",
@@ -69,7 +69,7 @@
    "avoid": {
     "start": "2026-12-07T07:55:20+05:30",
     "end": "2026-12-07T09:20:32+05:30",
-    "text": "Better to hold fresh starts and big decisions until after."
+    "text": "Better for routine things. New starts and big decisions fit better after 9:20am."
    }
   },
   "segments": [
@@ -135,7 +135,7 @@
     "end": "2026-12-07T12:00:00+05:30",
     "feel": "A slow patch",
     "band": "steady",
-    "line": "A stuck stretch from 7:55am to 9:20am. Otherwise, an ordinary start, good for small jobs."
+    "line": "A slow patch from 7:55am to 9:20am, better for routine things than for starting something new. The rest of the morning is ordinary, with nothing pressing."
    },
    {
     "id": "afternoon",
@@ -194,7 +194,7 @@
     "area": "feel",
     "name": "How you feel",
     "word": "bright",
-    "text": "Still plenty in the tank this evening.",
+    "text": "You still have energy left this evening.",
     "lean": true
    }
   ],
@@ -208,8 +208,8 @@
     "text": "From 3:01pm the hour is ruled by Jupiter, a friendly planet for your Moon sign. It lasts until 3:58pm."
    },
    {
-    "tag": "Leave empty",
-    "text": "7:55am to 9:20am is Rahu kaal in Bengaluru today, a daily stretch kept free of new starts."
+    "tag": "Slow patch",
+    "text": "7:55am to 9:20am is Rahu kaal in Bengaluru today. In Vedic tradition this stretch comes every day, and it is kept for routine things, not new starts."
    }
   ],
   "small_thing": {
@@ -249,7 +249,7 @@
     "area": "feel",
     "band": "good",
     "lean": true,
-    "text": "A lively day, good for a workout or a long walk."
+    "text": "A lively day, good for a walk or some light exercise."
    },
    {
     "area": "work",
@@ -267,7 +267,7 @@
    "avoid": {
     "start": "2026-12-07T07:55:20+05:30",
     "end": "2026-12-07T09:20:32+05:30",
-    "text": "Better to hold fresh starts and big decisions until after."
+    "text": "Better for routine things. New starts and big decisions fit better after 9:20am."
    }
   },
   "segments": [
@@ -333,7 +333,7 @@
     "end": "2026-12-07T12:00:00+05:30",
     "feel": "A slow patch",
     "band": "steady",
-    "line": "A stuck stretch from 7:55am to 9:20am. Otherwise, an ordinary start, good for small jobs."
+    "line": "A slow patch from 7:55am to 9:20am, better for routine things than for starting something new. The rest of the morning is ordinary, with nothing pressing."
    },
    {
     "id": "afternoon",
@@ -392,7 +392,7 @@
     "area": "feel",
     "name": "How they feel",
     "word": "bright",
-    "text": "Still plenty in the tank this evening.",
+    "text": "They still have energy left this evening.",
     "lean": true
    }
   ],
@@ -406,8 +406,8 @@
     "text": "From 3:01pm the hour is ruled by Jupiter, a friendly planet for their Moon sign. It lasts until 3:58pm."
    },
    {
-    "tag": "Leave empty",
-    "text": "7:55am to 9:20am is Rahu kaal in Bengaluru today, a daily stretch kept free of new starts."
+    "tag": "Slow patch",
+    "text": "7:55am to 9:20am is Rahu kaal in Bengaluru today. In Vedic tradition this stretch comes every day, and it is kept for routine things, not new starts."
    }
   ]
  }

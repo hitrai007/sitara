@@ -13,13 +13,13 @@
  "notification": "A slower day. It should feel easier from 2:59pm.",
  "lines_used": [
   "and it's the sky, not you",
-  "Money can stay in the background today.",
+  "Big money decisions can wait for another day.",
   "An ordinary afternoon, easy to work through.",
   "A calm evening, fine at your own pace.",
   "This is the easiest stretch of your day, until {t}.",
   "A plain, steady evening.",
-  "Energy is lower than usual, and the first hours may not tell the whole story.",
-  "Not a day for new starts at work. Wrapping up suits it.",
+  "Energy is lower than usual, so a shorter to-do list is fine.",
+  "Not a day for new starts at work. Finishing things suits it better.",
   "Nothing about money needs deciding in a rush.",
   "small:moon-1"
  ],
@@ -57,7 +57,7 @@
     "area": "money",
     "band": "steady",
     "lean": false,
-    "text": "Money can stay in the background today."
+    "text": "Big money decisions can wait for another day."
    }
   ],
   "window_lines": {
@@ -69,7 +69,7 @@
    "avoid": {
     "start": "2026-12-03T13:34:36+05:30",
     "end": "2026-12-03T14:59:56+05:30",
-    "text": "Better to hold fresh starts and big decisions until after."
+    "text": "Better for routine things. New starts and big decisions fit better after 2:59pm."
    }
   },
   "segments": [
@@ -145,7 +145,7 @@
     "end": "2026-12-03T17:00:00+05:30",
     "feel": "Patchy, then clear",
     "band": "steady",
-    "line": "A stuck stretch from 1:34pm to 2:59pm. Then the clearest part of the day from 2:59pm."
+    "line": "A slow patch from 1:34pm to 2:59pm, better for routine things than for starting something new. Then the clearest part of the day from 2:59pm."
    },
    {
     "id": "evening",
@@ -164,14 +164,14 @@
     "area": "feel",
     "name": "How you feel",
     "word": "low",
-    "text": "Energy is lower than usual, and the first hours may not tell the whole story.",
+    "text": "Energy is lower than usual, so a shorter to-do list is fine.",
     "lean": false
    },
    {
     "area": "work",
     "name": "Work",
     "word": "slow start",
-    "text": "Not a day for new starts at work. Wrapping up suits it.",
+    "text": "Not a day for new starts at work. Finishing things suits it better.",
     "lean": false
    },
    {
@@ -194,7 +194,7 @@
     "area": "money",
     "name": "Money",
     "word": "hold back",
-    "text": "Leave spending decisions for tomorrow.",
+    "text": "Spending decisions can wait until tomorrow.",
     "lean": false
    }
   ],
@@ -212,8 +212,8 @@
     "text": "From 2:59pm the hour is ruled by Sun, a friendly planet for your Moon sign. It lasts until 3:56pm."
    },
    {
-    "tag": "Leave empty",
-    "text": "1:34pm to 2:59pm is Rahu kaal in Bengaluru today, a daily stretch kept free of new starts."
+    "tag": "Slow patch",
+    "text": "1:34pm to 2:59pm is Rahu kaal in Bengaluru today. In Vedic tradition this stretch comes every day, and it is kept for routine things, not new starts."
    }
   ],
   "small_thing": {
@@ -259,7 +259,7 @@
     "area": "money",
     "band": "steady",
     "lean": false,
-    "text": "Money can stay in the background today."
+    "text": "Big money decisions can wait for another day."
    }
   ],
   "window_lines": {
@@ -271,7 +271,7 @@
    "avoid": {
     "start": "2026-12-03T13:34:36+05:30",
     "end": "2026-12-03T14:59:56+05:30",
-    "text": "Better to hold fresh starts and big decisions until after."
+    "text": "Better for routine things. New starts and big decisions fit better after 2:59pm."
    }
   },
   "segments": [
@@ -347,7 +347,7 @@
     "end": "2026-12-03T17:00:00+05:30",
     "feel": "Patchy, then clear",
     "band": "steady",
-    "line": "A stuck stretch from 1:34pm to 2:59pm. Then the clearest part of the day from 2:59pm."
+    "line": "A slow patch from 1:34pm to 2:59pm, better for routine things than for starting something new. Then the clearest part of the day from 2:59pm."
    },
    {
     "id": "evening",
@@ -366,14 +366,14 @@
     "area": "feel",
     "name": "How they feel",
     "word": "low",
-    "text": "Energy is lower than usual, and the first hours may not tell the whole story.",
+    "text": "Energy is lower than usual, so a shorter to-do list is fine.",
     "lean": false
    },
    {
     "area": "work",
     "name": "Work",
     "word": "slow start",
-    "text": "Not a day for new starts at work. Wrapping up suits it.",
+    "text": "Not a day for new starts at work. Finishing things suits it better.",
     "lean": false
    },
    {
@@ -396,7 +396,7 @@
     "area": "money",
     "name": "Money",
     "word": "hold back",
-    "text": "Leave spending decisions for tomorrow.",
+    "text": "Spending decisions can wait until tomorrow.",
     "lean": false
    }
   ],
@@ -414,8 +414,8 @@
     "text": "From 2:59pm the hour is ruled by Sun, a friendly planet for their Moon sign. It lasts until 3:56pm."
    },
    {
-    "tag": "Leave empty",
-    "text": "1:34pm to 2:59pm is Rahu kaal in Bengaluru today, a daily stretch kept free of new starts."
+    "tag": "Slow patch",
+    "text": "1:34pm to 2:59pm is Rahu kaal in Bengaluru today. In Vedic tradition this stretch comes every day, and it is kept for routine things, not new starts."
    }
   ]
  }

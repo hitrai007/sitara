@@ -622,7 +622,16 @@ guesses and are expected to change with real use.
    added). Doc: https://claude.ai/artifact/RQGvkAg5g3q5JQWQtV5hxu, decision D81.
    The server must store each person's last 7 lines and pass them in (`PrevDay.recent_suits`).
    `test/rules.test.ts` checks the time and no-repeat rules over 120 London winter days.
-9. **Leave empty.** Rahu Kaal, shown only if it starts after 07:30 and does not overlap the hour.
+9. **Slow patch** (shown in the app as the "Leave empty" row until the next app build). Rahu Kaal,
+   shown only if it starts after 07:30 and does not overlap the hour. Until 9 Dec 2026 the same window
+   had three names on one screen ("Leave empty", "stuck stretch", "slow patch"); it is now "slow patch"
+   everywhere the server writes it, and every mention says what the time suits. The row line reads
+   "Better for routine things. New starts and big decisions fit better after 1:49pm." (was "Better to
+   hold fresh starts and big decisions until after.", where "hold" could read as "do" and "after" had
+   no time). The "Why this reading?" entry is tagged "Slow patch": "12:26 to 1:49pm is Rahu kaal in
+   Pune today. In Vedic tradition this stretch comes every day, and it is kept for routine things, not
+   new starts." Why: Hitesh could not tell what "stuck stretch" or "Leave empty" meant (9 Dec 2026,
+   `docs/review/reading-copy-2026-12-09.md`).
 10. **Night.** If the Moon changes sign between 22:00 and the next sunrise (about 1 night in 7), the
     reading gets a Night part: "A turning point. The Moon moves into a new sign overnight, at 1:12am, so
     tomorrow may feel different." Until 4 Dec 2026 it also fired on nakshatra changes (43 percent of
@@ -630,14 +639,24 @@ guesses and are expected to change with real use.
 11. **The day in parts.** Morning, afternoon and evening are each banded from three samples. Then
     the band follows what is inside the part (Hitesh, 4 Dec 2026, after "Even, Even, Even" on his
     Saturday): the part holding the good hour is lifted from steady to good ("Easy"), and a part
-    holding only the stuck stretch is capped at steady and labelled "A slow patch". Before this, all
+    holding only the slow patch is capped at steady and labelled "A slow patch". Before this, all
     three parts shared one label on 57% of known-time days and on every unknown-time day; after it,
     on none in the same 300-person, 120-day sample (`scripts/parts_stats.ts`). If all three still
-    match, `home.parts_summary` says it once ("Even all day"). The stuck-stretch card reads "Better
-    to hold fresh starts and big decisions until after." (was "No fresh starts. No big decisions.").
+    match, `home.parts_summary` says it once ("Even all day"). The slow-patch row line: see rule 9.
+    **A part that holds the slow patch** (9 Dec 2026) says "A slow patch from 12:26pm to 1:49pm,
+    better for routine things than for starting something new." and then one sentence that names the
+    part, by its band (`REST_OF_PART` in `reading.ts`): "The rest of the afternoon moves easily / is
+    ordinary, with nothing pressing / is slower, so plan fewer things for it / is low in energy, so a
+    light plan is enough." When the patch runs to the end of the part it says "Before 4:33pm, the
+    afternoon is ..." instead, so the sentence points the right way. A patch that began in the part
+    before reads "The slow patch runs on until 1:49pm." If the good hour comes after the patch:
+    "... Then the clearest part of the day from X."; if it comes first: "The clearest part of the day
+    from X. Then a slow patch from Y to Z, ...". Before this the part's usual line followed
+    "Otherwise,", which pointed at nothing, and could even produce "Otherwise, slower after that, so a
+    light pace suits it."
     The headlines shown after the good hour (`headlines.after` for the evening, `after_day` for the
     afternoon) take their mood from that part's shown band, not from `evening_band`/`afternoon_band`
-    (one sample at the part's middle), and name the stuck stretch when the part holds it: "An even
+    (one sample at the part's middle), and name the slow patch when the part holds it: "An even
     evening, with a slow patch until 5:56pm." (6 Dec 2026: "An even evening." sat above "A slow
     patch"). The reading fixtures in `test/fixtures/readings` were regenerated from the engine for
     this change, so they no longer match `tools/make_readings.py` on these two fields.
@@ -692,13 +711,13 @@ carries one time only ("A strong start, with its best hour at 7:52am"; it used t
 "Your good window is around 7 to 9am" (the "if anything can wait until then" tail read badly).
 **Fixes after the second blind test (4 Dec 2026, approved by Hitesh from Grok's review).** Errors that
 showed up in both models' readings came from the engine, so they were fixed here:
-- the "clearest part of the day" never starts inside the stuck stretch (a no-birth-time window can
-  overlap it; the line then says the clearest part starts when the stuck stretch ends);
+- the "clearest part of the day" never starts inside the slow patch (a no-birth-time window can
+  overlap it; the line then says the clearest part starts when the slow patch ends);
 - a split day whose morning still bands easy gets "A good day, at its best from 4:53pm", never
   "A slow start" above "An easy start";
-- a slower part that holds the good hour says "Slower after that, so a light pace suits it", never
+- a slower part that holds the good hour says "After that the day slows down, so a light pace is best" (worded "Slower after that, so a light pace suits it" until 9 Dec 2026), never
   "A slow start" next to "the clearest part of the day";
-- a stuck stretch belongs to the part that holds most of it (11:49am to 12:50pm is afternoon);
+- a slow patch belongs to the part that holds most of it (11:49am to 12:50pm is afternoon);
 - the strong afternoon line is "A strong stretch", not "the strongest stretch of the day" (the best
   hour may be in the morning);
 - the evening headline after the hour rotates (pools after_strong, after_good, after_steady) instead
@@ -937,7 +956,7 @@ that contains the person's first name (read from the template reading on our sid
 the capitalised name mid-sentence or as an opening "Name,", so names that are also words do not
 trip it). `test/server.test.ts` asserts the request body carries none of these.
 
-**The prompt** (`prompt.ts`, version `writer-v4` since 6 Dec 2026, which adds rule 14: the headline must
+**The prompt** (`prompt.ts`, version `writer-v5` since 9 Dec 2026, which adds rule 15: every sentence makes sense on its own, never opens with "Otherwise", "That" or "This" unless what it points to is in the same sentence, uses "It" only for the day or the hour, has no idioms, and every suggestion is one clear act; and renames the engine's term to "slow patch". Before that `writer-v4`, 6 Dec 2026, which added rule 14: the headline must
 not read the same as `yesterday_headline` from the facts, and must not lean on "again" or "still";
 `writer.ts` also rejects an output whose headline has the same shape as yesterday's, times ignored.
 Before that `writer-v3`, 4 Dec 2026; the blind test's first run used
@@ -1181,7 +1200,7 @@ tomorrow with the template writer only (`personDays` in `engine/src/server/day.t
 
 How the shared day works (`sharedDay` in `pair.ts`, reusable for any two people):
 - Parts: each of morning, afternoon and evening with both people's bands; `easy` when both are steady
-  or better and neither part holds only a stuck stretch.
+  or better and neither part holds only a slow patch.
 - Hour: the caller's horas from 07:30 to 20:00 are the slots. A slot is skipped if it touches either
   person's rahu kaal, yamaganda or gulika, or either person's Moon stretch is below steady. Each slot is
   scored for each person exactly as their own good hour is (`horaScore` in `rules.ts`: Moon valence,

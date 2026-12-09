@@ -13,7 +13,7 @@
  "notification": "A strong evening. 5:11pm is a good hour for family and the people closest to you.",
  "lines_used": [
   "It's a good hour for {use}.",
-  "A lively day, good for a workout or a long walk.",
+  "A lively day, good for a walk or some light exercise.",
   "Things you've started move more easily today.",
   "An ordinary start, good for small jobs.",
   "Right now is the clearest it gets today, until {t}.",
@@ -44,7 +44,7 @@
     "area": "feel",
     "band": "strong",
     "lean": true,
-    "text": "A lively day, good for a workout or a long walk."
+    "text": "A lively day, good for a walk or some light exercise."
    },
    {
     "area": "work",
@@ -68,7 +68,7 @@
    "avoid": {
     "start": "2026-12-05T09:50:53+00:00",
     "end": "2026-12-05T10:50:55+00:00",
-    "text": "Better to hold fresh starts and big decisions until after."
+    "text": "Better for routine things. New starts and big decisions fit better after 10:50am."
    }
   },
   "segments": [
@@ -124,7 +124,7 @@
     "end": "2026-12-05T12:00:00+00:00",
     "feel": "A slow patch",
     "band": "steady",
-    "line": "A stuck stretch from 9:50am to 10:50am. Otherwise, an ordinary start, good for small jobs."
+    "line": "A slow patch from 9:50am to 10:50am, better for routine things than for starting something new. The rest of the morning is ordinary, with nothing pressing."
    },
    {
     "id": "afternoon",
@@ -144,7 +144,7 @@
     "end": "2026-12-05T22:00:00+00:00",
     "feel": "Still clear and bright",
     "band": "strong",
-    "line": "The clearest part of the day from 5:11pm. Good for plans and people, if any are on."
+    "line": "The clearest part of the day from 5:11pm. Good for plans with people, if you have any."
    }
   ],
   "parts_summary": null,
@@ -176,7 +176,7 @@
     "area": "feel",
     "name": "How you feel",
     "word": "bright",
-    "text": "Still plenty in the tank this evening.",
+    "text": "You still have energy left this evening.",
     "lean": true
    },
    {
@@ -197,8 +197,8 @@
     "text": "From 5:11pm the hour is ruled by Moon, a friendly planet for your Moon sign. It lasts until 6:31pm."
    },
    {
-    "tag": "Leave empty",
-    "text": "9:50am to 10:50am is Rahu kaal in London today, a daily stretch kept free of new starts."
+    "tag": "Slow patch",
+    "text": "9:50am to 10:50am is Rahu kaal in London today. In Vedic tradition this stretch comes every day, and it is kept for routine things, not new starts."
    }
   ],
   "small_thing": {
@@ -232,7 +232,7 @@
     "area": "feel",
     "band": "strong",
     "lean": true,
-    "text": "A lively day, good for a workout or a long walk."
+    "text": "A lively day, good for a walk or some light exercise."
    },
    {
     "area": "work",
@@ -256,7 +256,7 @@
    "avoid": {
     "start": "2026-12-05T09:50:53+00:00",
     "end": "2026-12-05T10:50:55+00:00",
-    "text": "Better to hold fresh starts and big decisions until after."
+    "text": "Better for routine things. New starts and big decisions fit better after 10:50am."
    }
   },
   "segments": [
@@ -312,7 +312,7 @@
     "end": "2026-12-05T12:00:00+00:00",
     "feel": "A slow patch",
     "band": "steady",
-    "line": "A stuck stretch from 9:50am to 10:50am. Otherwise, an ordinary start, good for small jobs."
+    "line": "A slow patch from 9:50am to 10:50am, better for routine things than for starting something new. The rest of the morning is ordinary, with nothing pressing."
    },
    {
     "id": "afternoon",
@@ -332,7 +332,7 @@
     "end": "2026-12-05T22:00:00+00:00",
     "feel": "Still clear and bright",
     "band": "strong",
-    "line": "The clearest part of the day from 5:11pm. Good for plans and people, if any are on."
+    "line": "The clearest part of the day from 5:11pm. Good for plans with people, if they have any."
    }
   ],
   "parts_summary": null,
@@ -364,7 +364,7 @@
     "area": "feel",
     "name": "How they feel",
     "word": "bright",
-    "text": "Still plenty in the tank this evening.",
+    "text": "They still have energy left this evening.",
     "lean": true
    },
    {
@@ -385,8 +385,8 @@
     "text": "From 5:11pm the hour is ruled by Moon, a friendly planet for their Moon sign. It lasts until 6:31pm."
    },
    {
-    "tag": "Leave empty",
-    "text": "9:50am to 10:50am is Rahu kaal in London today, a daily stretch kept free of new starts."
+    "tag": "Slow patch",
+    "text": "9:50am to 10:50am is Rahu kaal in London today. In Vedic tradition this stretch comes every day, and it is kept for routine things, not new starts."
    }
   ]
  }

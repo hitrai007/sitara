@@ -13,12 +13,12 @@
  "notification": "A heavy morning. It should feel easier from 6:31pm.",
  "lines_used": [
   "and it's the sky, not you",
-  "A day to keep money things simple.",
+  "A day for everyday spending, not big purchases.",
   "The day is at its easiest now, until {t}.",
   "An evening with an easy feel.",
   "Energy runs a little low today, so a gentler pace suits it.",
-  "Not a day for new starts at work. Wrapping up suits it.",
-  "Money matters can keep for now.",
+  "Not a day for new starts at work. Finishing things suits it better.",
+  "Money choices that are not urgent can wait until tomorrow.",
   "small:moon-9"
  ],
  "home": {
@@ -55,7 +55,7 @@
     "area": "money",
     "band": "steady",
     "lean": false,
-    "text": "A day to keep money things simple."
+    "text": "A day for everyday spending, not big purchases."
    }
   ],
   "window_lines": {
@@ -67,7 +67,7 @@
    "avoid": {
     "start": "2026-12-04T10:50:17+00:00",
     "end": "2026-12-04T11:50:32+00:00",
-    "text": "Better to hold fresh starts and big decisions until after."
+    "text": "Better for routine things. New starts and big decisions fit better after 11:50am."
    }
   },
   "segments": [
@@ -128,7 +128,7 @@
     "end": "2026-12-04T12:00:00+00:00",
     "feel": "Slow to get going",
     "band": "careful",
-    "line": "A stuck stretch from 10:50am to 11:50am. Otherwise, better for what's already on your list. It picks up later."
+    "line": "A slow patch from 10:50am to 11:50am, better for routine things than for starting something new. The rest of the morning is slower, so plan fewer things for it."
    },
    {
     "id": "afternoon",
@@ -164,14 +164,14 @@
     "area": "work",
     "name": "Work",
     "word": "slow start",
-    "text": "Not a day for new starts at work. Wrapping up suits it.",
+    "text": "Not a day for new starts at work. Finishing things suits it better.",
     "lean": false
    },
    {
     "area": "money",
     "name": "Money",
     "word": "hold back",
-    "text": "Money matters can keep for now.",
+    "text": "Money choices that are not urgent can wait until tomorrow.",
     "lean": false
    }
   ],
@@ -187,7 +187,7 @@
     "area": "money",
     "name": "Money",
     "word": "hold back",
-    "text": "Leave spending decisions for tomorrow.",
+    "text": "Spending decisions can wait until tomorrow.",
     "lean": false
    }
   ],
@@ -205,8 +205,8 @@
     "text": "From 6:31pm the hour is ruled by Venus, a friendly planet for your Moon sign. It lasts until 7:51pm."
    },
    {
-    "tag": "Leave empty",
-    "text": "10:50am to 11:50am is Rahu kaal in London today, a daily stretch kept free of new starts."
+    "tag": "Slow patch",
+    "text": "10:50am to 11:50am is Rahu kaal in London today. In Vedic tradition this stretch comes every day, and it is kept for routine things, not new starts."
    }
   ],
   "small_thing": {
@@ -252,7 +252,7 @@
     "area": "money",
     "band": "steady",
     "lean": false,
-    "text": "A day to keep money things simple."
+    "text": "A day for everyday spending, not big purchases."
    }
   ],
   "window_lines": {
@@ -264,7 +264,7 @@
    "avoid": {
     "start": "2026-12-04T10:50:17+00:00",
     "end": "2026-12-04T11:50:32+00:00",
-    "text": "Better to hold fresh starts and big decisions until after."
+    "text": "Better for routine things. New starts and big decisions fit better after 11:50am."
    }
   },
   "segments": [
@@ -325,7 +325,7 @@
     "end": "2026-12-04T12:00:00+00:00",
     "feel": "Slow to get going",
     "band": "careful",
-    "line": "A stuck stretch from 10:50am to 11:50am. Otherwise, better for what's already on their list. It picks up later."
+    "line": "A slow patch from 10:50am to 11:50am, better for routine things than for starting something new. The rest of the morning is slower, so plan fewer things for it."
    },
    {
     "id": "afternoon",
@@ -361,14 +361,14 @@
     "area": "work",
     "name": "Work",
     "word": "slow start",
-    "text": "Not a day for new starts at work. Wrapping up suits it.",
+    "text": "Not a day for new starts at work. Finishing things suits it better.",
     "lean": false
    },
    {
     "area": "money",
     "name": "Money",
     "word": "hold back",
-    "text": "Money matters can keep for now.",
+    "text": "Money choices that are not urgent can wait until tomorrow.",
     "lean": false
    }
   ],
@@ -384,7 +384,7 @@
     "area": "money",
     "name": "Money",
     "word": "hold back",
-    "text": "Leave spending decisions for tomorrow.",
+    "text": "Spending decisions can wait until tomorrow.",
     "lean": false
    }
   ],
@@ -402,8 +402,8 @@
     "text": "From 6:31pm the hour is ruled by Venus, a friendly planet for their Moon sign. It lasts until 7:51pm."
    },
    {
-    "tag": "Leave empty",
-    "text": "10:50am to 11:50am is Rahu kaal in London today, a daily stretch kept free of new starts."
+    "tag": "Slow patch",
+    "text": "10:50am to 11:50am is Rahu kaal in London today. In Vedic tradition this stretch comes every day, and it is kept for routine things, not new starts."
    }
   ]
  }

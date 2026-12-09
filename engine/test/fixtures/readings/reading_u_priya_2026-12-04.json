@@ -60,7 +60,7 @@
    "best": {
     "start": "2026-12-04T11:00:00-08:00",
     "end": "2026-12-04T13:00:00-08:00",
-    "text": "Good for asking for what you need."
+    "text": "Good for working out what you need this month."
    },
    "avoid": null
   },
@@ -112,7 +112,7 @@
     "end": "2026-12-04T12:00:00-08:00",
     "feel": "Patchy, then clear",
     "band": "strong",
-    "line": "A stuck stretch from 10:45am to 11:57am. Then the clearest part of the day from 11:57am."
+    "line": "A slow patch from 10:45am to 11:57am, better for routine things than for starting something new. Then the clearest part of the day from 11:57am."
    },
    {
     "id": "afternoon",
@@ -132,7 +132,7 @@
     "end": "2026-12-04T22:00:00-08:00",
     "feel": "Still clear and bright",
     "band": "strong",
-    "line": "Good for plans and people, if any are on."
+    "line": "Good for plans with people, if you have any."
    }
   ],
   "parts_summary": null,
@@ -164,7 +164,7 @@
     "area": "feel",
     "name": "How you feel",
     "word": "bright",
-    "text": "Still plenty in the tank this evening.",
+    "text": "You still have energy left this evening.",
     "lean": true
    },
    {
@@ -185,8 +185,8 @@
     "text": "Without a birth time we can only narrow it to a two-hour window."
    },
    {
-    "tag": "Leave empty",
-    "text": "10:45am to 11:57am is Rahu kaal in San Jose today, a daily stretch kept free of new starts."
+    "tag": "Slow patch",
+    "text": "10:45am to 11:57am is Rahu kaal in San Jose today. In Vedic tradition this stretch comes every day, and it is kept for routine things, not new starts."
    }
   ],
   "small_thing": {
@@ -239,7 +239,7 @@
    "best": {
     "start": "2026-12-04T11:00:00-08:00",
     "end": "2026-12-04T13:00:00-08:00",
-    "text": "Good for asking for what they need."
+    "text": "Good for working out what they need this month."
    },
    "avoid": null
   },
@@ -291,7 +291,7 @@
     "end": "2026-12-04T12:00:00-08:00",
     "feel": "Patchy, then clear",
     "band": "strong",
-    "line": "A stuck stretch from 10:45am to 11:57am. Then the clearest part of the day from 11:57am."
+    "line": "A slow patch from 10:45am to 11:57am, better for routine things than for starting something new. Then the clearest part of the day from 11:57am."
    },
    {
     "id": "afternoon",
@@ -311,7 +311,7 @@
     "end": "2026-12-04T22:00:00-08:00",
     "feel": "Still clear and bright",
     "band": "strong",
-    "line": "Good for plans and people, if any are on."
+    "line": "Good for plans with people, if they have any."
    }
   ],
   "parts_summary": null,
@@ -343,7 +343,7 @@
     "area": "feel",
     "name": "How they feel",
     "word": "bright",
-    "text": "Still plenty in the tank this evening.",
+    "text": "They still have energy left this evening.",
     "lean": true
    },
    {
@@ -364,8 +364,8 @@
     "text": "Without a birth time we can only narrow it to a two-hour window."
    },
    {
-    "tag": "Leave empty",
-    "text": "10:45am to 11:57am is Rahu kaal in San Jose today, a daily stretch kept free of new starts."
+    "tag": "Slow patch",
+    "text": "10:45am to 11:57am is Rahu kaal in San Jose today. In Vedic tradition this stretch comes every day, and it is kept for routine things, not new starts."
    }
   ]
  }

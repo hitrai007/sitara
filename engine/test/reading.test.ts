@@ -65,13 +65,15 @@ test("no contradictions inside a reading (Grok round 2 review)", () => {
   for (const f of readdirSync(rd)) {
     const r = JSON.parse(readFileSync(new URL(f, rd), "utf8"));
     for (const p of r.home.parts) {
-      const stuck = p.line.match(/stuck stretch from (\S+) to (\S+?)\./);
+      const stuck = p.line.match(/slow patch from (\S+) to (\S+?)[.,]/);
       const clear = p.line.match(/clearest part of the day from (\S+?)\./);
       if (stuck && clear) assert.ok(!(toMin(clear[1]) >= toMin(stuck[1]) && toMin(clear[1]) < toMin(stuck[2])), `${f}: clearest inside stuck`);
       if (clear) assert.ok(!/slow start/i.test(p.line), `${f}: clearest part next to slow start`);
     }
     if (/slow start|heavy start/i.test(r.home.headline)) assert.ok(!["Easy", "Clear and bright"].includes(r.home.parts[0].feel), `${f}: slow headline over easy morning`);
     assert.ok(!/clearing the air/.test(JSON.stringify(r)), `${f}: clearing the air`);
+    // Dumb-proof review, 9 Dec 2026: one name for Rahu kaal ("slow patch"), no "Otherwise" with nothing to point at.
+    assert.ok(!/stuck stretch|Otherwise,|Leave empty|in the tank|pays off|loose ends/i.test(JSON.stringify(r.home)), `${f}: retired wording`);
   }
 });
 

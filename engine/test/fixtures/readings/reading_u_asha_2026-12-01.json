@@ -67,7 +67,7 @@
    "avoid": {
     "start": "2026-12-01T14:59:19+05:30",
     "end": "2026-12-01T16:24:44+05:30",
-    "text": "Better to hold fresh starts and big decisions until after."
+    "text": "Better for routine things. New starts and big decisions fit better after 4:24pm."
    }
   },
   "segments": [
@@ -143,7 +143,7 @@
     "end": "2026-12-01T17:00:00+05:30",
     "feel": "Patchy, then clear",
     "band": "strong",
-    "line": "A stuck stretch from 2:59pm to 4:24pm. Then the clearest part of the day from 4:53pm."
+    "line": "A slow patch from 2:59pm to 4:24pm, better for routine things than for starting something new. Then the clearest part of the day from 4:53pm."
    },
    {
     "id": "evening",
@@ -153,7 +153,7 @@
     "end": "2026-12-01T22:00:00+05:30",
     "feel": "Clear and bright",
     "band": "strong",
-    "line": "Good for plans and people, if any are on."
+    "line": "Good for plans with people, if you have any."
    }
   ],
   "parts_summary": null,
@@ -185,7 +185,7 @@
     "area": "feel",
     "name": "How you feel",
     "word": "bright",
-    "text": "Still plenty in the tank this evening.",
+    "text": "You still have energy left this evening.",
     "lean": true
    },
    {
@@ -206,8 +206,8 @@
     "text": "From 4:53pm the hour is ruled by Moon, a friendly planet for your Moon sign. It lasts until 5:50pm."
    },
    {
-    "tag": "Leave empty",
-    "text": "2:59pm to 4:24pm is Rahu kaal in Bengaluru today, a daily stretch kept free of new starts."
+    "tag": "Slow patch",
+    "text": "2:59pm to 4:24pm is Rahu kaal in Bengaluru today. In Vedic tradition this stretch comes every day, and it is kept for routine things, not new starts."
    }
   ],
   "small_thing": {
@@ -265,7 +265,7 @@
    "avoid": {
     "start": "2026-12-01T14:59:19+05:30",
     "end": "2026-12-01T16:24:44+05:30",
-    "text": "Better to hold fresh starts and big decisions until after."
+    "text": "Better for routine things. New starts and big decisions fit better after 4:24pm."
    }
   },
   "segments": [
@@ -341,7 +341,7 @@
     "end": "2026-12-01T17:00:00+05:30",
     "feel": "Patchy, then clear",
     "band": "strong",
-    "line": "A stuck stretch from 2:59pm to 4:24pm. Then the clearest part of the day from 4:53pm."
+    "line": "A slow patch from 2:59pm to 4:24pm, better for routine things than for starting something new. Then the clearest part of the day from 4:53pm."
    },
    {
     "id": "evening",
@@ -351,7 +351,7 @@
     "end": "2026-12-01T22:00:00+05:30",
     "feel": "Clear and bright",
     "band": "strong",
-    "line": "Good for plans and people, if any are on."
+    "line": "Good for plans with people, if they have any."
    }
   ],
   "parts_summary": null,
@@ -383,7 +383,7 @@
     "area": "feel",
     "name": "How they feel",
     "word": "bright",
-    "text": "Still plenty in the tank this evening.",
+    "text": "They still have energy left this evening.",
     "lean": true
    },
    {
@@ -404,8 +404,8 @@
     "text": "From 4:53pm the hour is ruled by Moon, a friendly planet for their Moon sign. It lasts until 5:50pm."
    },
    {
-    "tag": "Leave empty",
-    "text": "2:59pm to 4:24pm is Rahu kaal in Bengaluru today, a daily stretch kept free of new starts."
+    "tag": "Slow patch",
+    "text": "2:59pm to 4:24pm is Rahu kaal in Bengaluru today. In Vedic tradition this stretch comes every day, and it is kept for routine things, not new starts."
    }
   ]
  }

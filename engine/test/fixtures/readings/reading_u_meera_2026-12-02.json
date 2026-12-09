@@ -46,7 +46,7 @@
    "avoid": {
     "start": "2026-12-02T12:10:23+05:30",
     "end": "2026-12-02T13:28:27+05:30",
-    "text": "Better to hold fresh starts and big decisions until after."
+    "text": "Better for routine things. New starts and big decisions fit better after 1:28pm."
    }
   },
   "segments": [
@@ -127,7 +127,7 @@
     "end": "2026-12-02T17:00:00+05:30",
     "feel": "Patchy, then clear",
     "band": "good",
-    "line": "A stuck stretch from 12:10pm to 1:28pm. Then the clearest part of the day from 2:46pm."
+    "line": "A slow patch from 12:10pm to 1:28pm, better for routine things than for starting something new. Then the clearest part of the day from 2:46pm."
    },
    {
     "id": "evening",
@@ -155,7 +155,7 @@
     "area": "feel",
     "name": "How you feel",
     "word": "bright",
-    "text": "Still plenty in the tank this evening.",
+    "text": "You still have energy left this evening.",
     "lean": true
    }
   ],
@@ -169,8 +169,8 @@
     "text": "From 2:46pm the hour is ruled by Saturn, a friendly planet for your Moon sign. It lasts until 3:38pm."
    },
    {
-    "tag": "Leave empty",
-    "text": "12:10pm to 1:28pm is Rahu kaal in Delhi today, a daily stretch kept free of new starts."
+    "tag": "Slow patch",
+    "text": "12:10pm to 1:28pm is Rahu kaal in Delhi today. In Vedic tradition this stretch comes every day, and it is kept for routine things, not new starts."
    }
   ],
   "small_thing": {
@@ -209,7 +209,7 @@
    "avoid": {
     "start": "2026-12-02T12:10:23+05:30",
     "end": "2026-12-02T13:28:27+05:30",
-    "text": "Better to hold fresh starts and big decisions until after."
+    "text": "Better for routine things. New starts and big decisions fit better after 1:28pm."
    }
   },
   "segments": [
@@ -290,7 +290,7 @@
     "end": "2026-12-02T17:00:00+05:30",
     "feel": "Patchy, then clear",
     "band": "good",
-    "line": "A stuck stretch from 12:10pm to 1:28pm. Then the clearest part of the day from 2:46pm."
+    "line": "A slow patch from 12:10pm to 1:28pm, better for routine things than for starting something new. Then the clearest part of the day from 2:46pm."
    },
    {
     "id": "evening",
@@ -318,7 +318,7 @@
     "area": "feel",
     "name": "How they feel",
     "word": "bright",
-    "text": "Still plenty in the tank this evening.",
+    "text": "They still have energy left this evening.",
     "lean": true
    }
   ],
@@ -332,8 +332,8 @@
     "text": "From 2:46pm the hour is ruled by Saturn, a friendly planet for their Moon sign. It lasts until 3:38pm."
    },
    {
-    "tag": "Leave empty",
-    "text": "12:10pm to 1:28pm is Rahu kaal in Delhi today, a daily stretch kept free of new starts."
+    "tag": "Slow patch",
+    "text": "12:10pm to 1:28pm is Rahu kaal in Delhi today. In Vedic tradition this stretch comes every day, and it is kept for routine things, not new starts."
    }
   ]
  }

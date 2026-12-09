@@ -233,12 +233,12 @@ export const lineWhen = (l: Line): When | null => (typeof l === "string" ? null 
 
 export const HOUR_LINES: Record<string, HourLines> = {
   Sun: {
-    theme: { work: "sharing work you are proud of", money: "asking for what you need", love: "saying what you mean, kindly", health: ["getting outside and into the light", "day"], mind: "a decision you keep putting off" },
+    theme: { work: "sharing work you are proud of", money: "working out what you need this month", love: "saying what you mean, kindly", health: ["getting outside and into the light", "day"], mind: "a decision you keep putting off" },
     general: ["speaking up for yourself", "taking the lead on something", "the conversation you'd rather have face to face"],
     situations: [["meeting someone senior or important", "day"], "time with someone you look up to", ["time outdoors", "day"], ["a job interview or a presentation", "day"], "showing your work to others"],
   },
   Moon: {
-    theme: { work: "work that needs care and patience", money: "sorting out things at home", love: "family and the people closest to you", health: "rest and a slower pace", mind: "noticing how you really feel" },
+    theme: { work: "work that needs care and patience", money: "sorting out things at home", love: "family and the people closest to you", health: "rest and a slower pace", mind: "writing a few lines about how you feel" },
     general: ["looking after someone", "calling someone close to you"],
     situations: ["catching up with relatives", "having people over", "reaching out to an old friend", ["a short trip", "day"], "cooking a proper meal at home", "a video call with family far away"],
   },
@@ -253,12 +253,12 @@ export const HOUR_LINES: Record<string, HourLines> = {
     situations: ["catching up with friends", ["meeting new people", "day"], ["a day out", "day"], "messages to people you've lost touch with", ["groceries and quick shopping", "day"], "studying or revising", "sorting out your phone, laptop or apps"],
   },
   Jupiter: {
-    theme: { work: "asking someone experienced for advice", money: "thinking long term", love: "a generous gesture", health: "a calm, unhurried routine", mind: "reading, learning or reflecting" },
-    general: ["helping someone learn something", "looking at the bigger picture"],
+    theme: { work: "asking someone experienced for advice", money: "making a plan for the months ahead", love: "a generous gesture", health: "doing your usual routine without rushing", mind: "reading, learning or reflecting" },
+    general: ["helping someone learn something", "planning the weeks ahead"],
     situations: ["a longer journey, or planning one", "time with elders or teachers", "a celebration or a gathering", "meeting people who could help you grow", "prayer or quiet worship", "looking into a course or a class", "planning a family occasion"],
   },
   Venus: {
-    theme: { work: "work where how things look matters", money: "small pleasures that cost little", love: "time with someone you love", health: "something that makes you feel good", mind: "music and slowing down" },
+    theme: { work: "work where how things look matters", money: "small pleasures that cost little", love: "time with someone you love", health: "something you enjoy, like a favourite film", mind: "music and slowing down" },
     general: ["making plans with someone", "making your space a little nicer", "making peace after a disagreement"],
     situations: ["meeting friends", ["a date or an evening out", "evening"], "guests, if anyone drops by", "an unplanned meetup, if one comes up", "a creative hobby you enjoy", "choosing a gift", ["getting ready to go out", "evening"]],
   },

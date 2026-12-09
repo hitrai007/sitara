@@ -975,22 +975,32 @@ by the city's clock (`cityMinutesNow`, `hourStateFor`). Top to bottom:
    line. Now is shaded with a NOW tag; past parts fold to one dimmed line marked "done" (tap to reopen).
    **Labels that match their contents (D85, D86, built 5 Dec 2026, server functions v3 and app v0.9.1):** a part's feel word used to follow only the slow Moon-based score, so on 57% of days
    (100% with an unknown birth time) all three parts said the same word, often "Even", while the lines
-   underneath talked about a stuck stretch and the clearest part of the day. Hitesh saw "Even, Even,
+   underneath talked about a slow patch ("stuck stretch" until 9 Dec 2026) and the clearest part of the day. Hitesh saw "Even, Even,
    Even" on his own Saturday and read it as broken demo content. New rules: the part holding the good
-   hour is at least "Easy"; the part holding the stuck stretch (a window to leave empty) is never
+   hour is at least "Easy"; the part holding the slow patch (Rahu kaal) is never
    above "Even", and an otherwise even part with it reads "A slow patch"; when all three still match,
    one "Even all day" line replaces the three repeated labels and the part lines carry the
-   difference. The stuck-stretch card says "Better to hold fresh starts and big decisions until
-   after." (D87).
+   difference. The slow-patch row said "Better to hold fresh starts and big decisions until
+   after." (D87) until 9 Dec 2026; see "Slow patch, one name" below.
+   **Slow patch, one name (9 Dec 2026, server only, Hitesh approved):** Rahu kaal had three names on one
+   screen: the "Leave empty" row, "stuck stretch" in the part line, and "A slow patch" in the label and
+   headline. Hitesh could not tell what "stuck stretch" or "Leave empty" meant, and "Otherwise, things may
+   take longer than you want." after it pointed at nothing. Now the server says "slow patch" everywhere
+   and each mention says what the time suits: the part line "A slow patch from 12:26pm to 1:49pm, better
+   for routine things than for starting something new. The rest of the afternoon is slower, so plan
+   fewer things for it." (or "Before 4:33pm, the afternoon is ..." when the patch ends the part), the row
+   line "Better for routine things. New starts and big decisions fit better after 1:49pm.", and the
+   "Why this reading?" tag "Slow patch". The app's own row label still says "Leave empty" until the next
+   app build (`docs/NEXT-BUILD.md`). Every change and why: `docs/review/reading-copy-2026-12-09.md`.
    In the app (v0.9.1), when the engine sends `parts_summary` (the three parts share
    one label, such as "Even all day"), it shows once under the section label and the per-part labels
    are hidden. The "Leave empty" text now comes from the server; the preview mocks use the same line. See 10.4.
    **Evening and afternoon headlines follow the rows (fixed 6 Dec 2026, Hitesh on the emulator at
    10:19pm):** the headline shown after the good hour ("An even evening.") was picked from the sky's
    reading at one moment (7:30pm for the evening, 2:30pm for the afternoon), while the Evening row
-   follows the whole part with the stuck-stretch cap, so "An even evening." sat above "A slow patch",
+   follows the whole part with the slow-patch cap, so "An even evening." sat above "A slow patch",
    and a "warm, easy evening" above it was possible. Now both headlines take their mood from the part
-   as shown, and a part holding the stuck stretch says so in the headline: "An even evening, with a
+   as shown, and a part holding the slow patch says so in the headline: "An even evening, with a
    slow patch until 5:56pm." (or "from 4:26pm to 5:51pm" when it starts inside the part), worded to
    read right before and after it. "Tonight is the best of it" under the headline follows the same rule.
    The AI writer must keep those times (its validator rejects a version that drops one).
@@ -1000,9 +1010,9 @@ by the city's clock (`cityMinutesNow`, `hourStateFor`). Top to bottom:
    off, the morning suits it." (and "If something hard is waiting, the morning is a good time for
    it."); every part line was audited for "the X" presumptions. Lines that only echoed their label
    ("Easy" / "An easy start", "Even" / "Even and workable.") now say something useful ("Small tasks
-   go quickly this morning.", "Fine for routine work and small jobs."). A stuck stretch that starts in
+   go quickly this morning.", "Fine for routine work and small jobs."). A slow patch that starts in
    one part and runs into the next (for example 4:33 to 5:56pm, Afternoon into Evening) now shows in
-   both: the first part names it, the next says "The stuck stretch runs on until 5:56pm.", and the
+   both: the first part names it, the next says "The slow patch runs on until 5:56pm.", and the
    first part's label is capped at "Even" (overlap, not the stretch's midpoint, decides).
    From v0.9.3 each part also carries its engine `band` (strong, good, steady, careful, rough). A
    label can now repeat with "Still" in front ("Still clear and bright"), so code that needs to know
@@ -1685,7 +1695,7 @@ doc closely enough to feel real:
    moving; Saturn: steady work; Moon: family). Only when the lord is friendly. Never an invented task.
 6. **When it gets better:** a first pass marks which days are not hard; a hard day's copy ends with
    "Tomorrow starts lighter" or "{Weekday} looks lighter" when such a day exists.
-7. **Leave empty:** rahu kaal, only if after 07:30 and not overlapping the best hour.
+7. **Slow patch** (the app's "Leave empty" row until the next app build): rahu kaal, only if after 07:30 and not overlapping the best hour.
 8. **Unknown birth time:** no tara, one segment, the hour widens to a two-hour window on round hours,
    the birth time note appears on the first day only.
 9. **Copy:** templates in `make()` follow the voice guide (headline angles: second hard day, heavy
@@ -2545,6 +2555,8 @@ slow motion theme, honest notification copy, Supabase anonymous accounts. Every 
 | 1 Dec 2026 | | App named "Sitara" on the home screen; INTERNET permission for fonts; release APK side-loaded on Hitesh's phone; this handbook |
 | 8 Dec 2026 | 1.0.1 (build 21) | In the evening Today keeps its own good hour, with "See tomorrow" (8.3, Hours). The build to submit to both stores |
 | 8 Dec 2026 | (server) | Today's "Tomorrow's good hour" always matches the Tomorrow tab (`docs/ENGINE.md` section 11) |
+| 9 Dec 2026 | (server) | Dumb-proof copy, round 1: 26 small things, 6 why lines, 15 good-hour lines (`docs/review/small-things-2026-12-09.md`). Live as refresh v14, person v9, nightly v13, collect v13 |
+| 9 Dec 2026 | (server) | Dumb-proof copy, round 2: "slow patch" is the one name for Rahu kaal, no more "Otherwise,", clearer money, area, part, theme and good-hour lines, writer rule 15 (`docs/review/reading-copy-2026-12-09.md`). The app's "Leave empty" label waits for the next app build |
 | 8 Dec 2026 | 1.0.0 (build 20) | A reinstall starts fresh on Android: backup is off (8.5). A deleted account opens the start screen instead of an error; a lost sign-in saves the details again. "Putting tomorrow in words" replaces "Writing tomorrow". Tested by Hitesh; TestFlight and tag `v1.0.0` 8 Dec |
 | 7 Dec 2026 | 1.0.0 (build 19) | Ask Sitara's new example questions, and which one was showing when the field is tapped. On TestFlight 8 Dec, right after engine rules v2 went live |
 | 7 Dec 2026 | 1.0.0 (build 18) | How Today arrives (8.3): greeting in the name row, the dot glides in 500ms, the Sitara mark on both launch screens, the app moves to the new day at midnight, "Writing their day", Reduce Motion on both phones. Fixes: no daily note card when the note is on; "You and Riya" no longer shows "Leo" when your Moon sign is not in your profile; "{name}" in someone else's good hour lines. iPhone privacy manifest lists error reports. Test APK first; stores after Hitesh's test |
