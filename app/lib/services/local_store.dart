@@ -21,9 +21,14 @@ class LocalStore {
     } catch (_) {}
   }
 
-  /// When the person last had the app on screen before this open (1.0.2, for the greeting: "Hello
-  /// again", "Good to see you", the first open of the day). An open is a launch, or a return to the
-  /// app at least a minute after leaving it, so a glance at the notification shade does not count.
+  /// A return to the app after at least this long away is a new visit; anything shorter (a reply
+  /// on WhatsApp, a permission dialog, the notification shade) is the same visit, so the greeting
+  /// stays (Hitesh found it changing within one visit, 9 Dec 2026, when this was one minute).
+  static const newVisitAfter = Duration(minutes: 30);
+
+  /// When the person last had the app on screen before this visit (1.0.2, for the greeting: "Good
+  /// to see you", the first open of the day). A visit starts with a launch, or a return to the app
+  /// at least [newVisitAfter] after leaving it.
   /// On this phone only; Delete my data clears it.
   DateTime? _prevSeen;
 
@@ -31,25 +36,33 @@ class LocalStore {
   /// of this install.
   Duration? sinceLastOpen([DateTime? now]) => _prevSeen == null ? null : (now ?? DateTime.now()).difference(_prevSeen!);
 
-  /// The first launch, until the person leaves the app and comes back: the first Today after
-  /// setup ("Here is your day").
+  /// The first visit after install, until the person has been away for [newVisitAfter]: the first
+  /// Today after setup ("Nice to meet you").
   bool get firstSession => visits <= 1 && _prevSeen == null;
 
-  /// A launch or a return to the app.
+  /// True after the app really left the screen (paused), until it comes back. A system overlay (the
+  /// notification shade, Control Center, a permission prompt, a call banner) only makes the app
+  /// inactive, never paused, so it is not a return.
+  bool _away = false;
+
+  /// A launch, or a return to the app after it really left the screen.
   void recordOpen([DateTime? now]) {
+    final launch = openSerial == 0;
+    if (!launch && !_away) return;
+    _away = false;
     final t = now ?? DateTime.now();
     final last = _p?.getInt('last_seen_ms');
-    if (last == null || t.millisecondsSinceEpoch - last >= 60 * 1000) {
+    if (last == null || t.millisecondsSinceEpoch - last >= newVisitAfter.inMilliseconds) {
       if (last != null) _prevSeen = DateTime.fromMillisecondsSinceEpoch(last);
       openSerial++;
     }
     _p?.setInt('last_seen_ms', t.millisecondsSinceEpoch);
   }
 
-  /// Counts opens in this run of the app, so a greeting chosen on one open holds until the next.
+  /// Counts visits in this run of the app, so a greeting chosen on one visit holds until the next.
   int openSerial = 0;
 
-  /// The greeting chosen on this open, by key (features/home/greeting_line.dart `greetingNow`), so it never changes
+  /// The greeting chosen on this visit, by key (features/home/greeting_line.dart `greetingNow`), so it never changes
   /// in front of you, for example when the reading lands after the greeting showed.
   final Map<String, Object> greetingMemo = {};
 
@@ -78,7 +91,10 @@ class LocalStore {
   }
 
   /// The app left the screen.
-  void recordLeave([DateTime? now]) => _p?.setInt('last_seen_ms', (now ?? DateTime.now()).millisecondsSinceEpoch);
+  void recordLeave([DateTime? now]) {
+    _away = true;
+    _p?.setInt('last_seen_ms', (now ?? DateTime.now()).millisecondsSinceEpoch);
+  }
 
   int get visits => _p?.getInt('visits') ?? 1;
   int get notifyAsks => _p?.getInt('notify_asks') ?? 0;

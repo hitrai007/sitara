@@ -1141,14 +1141,18 @@ Sitara felt like looking at old content, because nothing on the screen said "thi
   - **Rare keeps it warm.** The good hour, late, early and "No rush today" lines are capped: each on at
     most 2 days in any 7, and only one of them a day (`capAllows`, log in `LocalStore.greetingLog`, on the
     phone only). Birthday, New Year, the first visit and coming back are rare already and not capped.
-  - **It never changes in front of you.** The choice is kept for this open and this part of the day
-    (`LocalStore.greetingMemo`). If the reading was not on the phone when the greeting showed (a day still
-    being written), the mood is unknown, so that visit keeps the plain hello rather than switching to
-    "No rush today" when the reading lands. Only the good hour starting or ending, or a new part of the
-    day, picks again.
-  - **Opens.** An open is a launch, or a return to the app at least a minute after leaving it
-    (`LocalStore.recordOpen` and `recordLeave`), so a glance at the notification shade is not a visit.
-    "Back after 4 days" and "first open of the day" measure from when the app was last on screen.
+  - **One greeting per visit.** The choice is kept for the whole visit (`LocalStore.greetingMemo`, keyed by
+    visit and date): switching tabs, the reading landing after the writing view, the good hour starting
+    or 11pm passing never swap it. If the reading was not on the phone when the greeting showed (a day
+    still being written), the mood is unknown, so that visit keeps the plain hello. A new visit, or a new
+    day while the app is open, picks again. Why: Hitesh saw "Nice to meet you" turn into "Up late?" in
+    one sitting on build 22 (9 Dec 2026), because an overlay counted as a new open and a visit was only
+    a minute long; both fixed in build 23.
+  - **Visits.** A visit starts with a launch, or a return to the app after at least 30 minutes away
+    (`LocalStore.newVisitAfter`, `recordOpen`, `recordLeave`). Only a real leave counts (the app paused):
+    the notification shade, Control Center, a permission prompt or a call banner only make the app
+    inactive, so they are never a return. "Back after 4 days" and "first open of the day" measure from
+    when the app was last on screen before this visit.
   - **Names.** First name only. With no name, the same words without it. If the line would not fit
     on one line, `GreetingText` drops the name rather than cutting it.
   - **Ink.** Special lines are a shade darker (`inkSoft`) than the plain hello (`muted`), same size.

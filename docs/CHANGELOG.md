@@ -2,7 +2,7 @@
 
 Versions match `app/pubspec.yaml` and annotated git tags. Details for developers: `docs/HANDBOOK.md`.
 
-## v1.0.2 (build 22, not yet built)
+## v1.0.2 (build 23, not yet released; build 22 on TestFlight 9 Dec 2026 had the greeting changing within a visit)
 
 - **A greeting that notices the moment** (handbook 8.3): "Happy birthday", "Nice to meet you" on your
   first day, "Good to see you" after a few days away, "Good timing" inside your good hour, "Up late?"

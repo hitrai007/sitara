@@ -6,10 +6,10 @@ import '../../services/local_store.dart';
 
 /// Picks your own Today's greeting for this open (1.0.2, HANDBOOK 8.3), from what the phone knows.
 ///
-/// - The choice is kept for this open and this part of the day ([LocalStore.greetingMemo]), so the
-///   words never change in front of you, for example when the reading lands after the writing view
-///   showed the greeting, or on the minute tick. Only the good hour starting or ending, or a new part
-///   of the day, picks again.
+/// - One greeting per visit ([LocalStore.greetingMemo], keyed by visit and date): it never changes
+///   within a visit, whatever happens meanwhile (switching tabs, the reading landing after the writing
+///   view, the good hour starting, 11pm passing). A new visit, or a new day while the app is open,
+///   picks again (Hitesh, 9 Dec 2026).
 /// - Capped moments are checked against [LocalStore.greetingLog] and logged when they show.
 /// - [inGoodHour], [slowerDay] and [beforeGoodHour] come from the same reading and hour state that pick
 ///   the headline, so the two never disagree. Pass [readingKnown] false from the writing view.
@@ -26,7 +26,7 @@ Greeting greetingNow({
 }) {
   final store = storeOverride ?? LocalStore.instance;
   final day = greetingDay(today, minutes);
-  final key = '$day|${greetingPart(minutes)}|${store.openSerial}|$inGoodHour|$name';
+  final key = '${store.openSerial}|${today.year}-${today.month}-${today.day}|$name';
   final kept = store.greetingMemo[key];
   if (kept is Greeting) return kept;
   final log = store.greetingLog;

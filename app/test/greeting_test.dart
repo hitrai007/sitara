@@ -130,6 +130,21 @@ void main() {
       expect(first.special, isFalse);
     });
 
+    test('one greeting per visit: later changes in the day do not swap it', () {
+      final a = greetingNow(name: name, dob: null, minutes: at(22, 50), today: wed, readingKnown: true);
+      final b = greetingNow(name: name, dob: null, minutes: at(23, 30), today: wed, readingKnown: true, inGoodHour: true);
+      expect(b.line, a.line);
+      // An overlay (no pause) is not a return, even an hour later.
+      final before = LocalStore.instance.openSerial;
+      LocalStore.instance.recordOpen(DateTime.now().add(const Duration(hours: 1)));
+      expect(LocalStore.instance.openSerial, before);
+      // A short trip out of the app is the same visit.
+      final serial = LocalStore.instance.openSerial;
+      LocalStore.instance.recordLeave();
+      LocalStore.instance.recordOpen(DateTime.now().add(const Duration(minutes: 10)));
+      expect(LocalStore.instance.openSerial, serial);
+    });
+
     test('a slower morning shows "No rush today" and logs it once', () {
       final a = greetingNow(
           name: name, dob: null, minutes: at(10, 40), today: wed, readingKnown: true, slowerDay: true, beforeGoodHour: true);
@@ -137,15 +152,17 @@ void main() {
       expect(LocalStore.instance.greetingLog['no_rush'], [greetingDay(wed, at(10, 40))]);
     });
 
-    test('a launch after 20 hours is not "first session", and a minute later is not a new open', () {
+    test('a launch after 20 hours is not "first session", and half a minute later is not a new visit', () {
       expect(LocalStore.instance.firstSession, isFalse);
       expect(LocalStore.instance.sinceLastOpen()!.inHours, 20);
       final serial = LocalStore.instance.openSerial;
       LocalStore.instance.recordLeave();
       LocalStore.instance.recordOpen(DateTime.now().add(const Duration(seconds: 30)));
       expect(LocalStore.instance.openSerial, serial);
+      LocalStore.instance.recordLeave();
       LocalStore.instance.recordOpen(DateTime.now().add(day));
       expect(LocalStore.instance.openSerial, serial + 1);
+      expect(LocalStore.instance.firstSession, isFalse);
     });
   });
 }
