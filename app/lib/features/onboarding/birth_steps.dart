@@ -9,11 +9,20 @@ import '../../state/profile.dart';
 import '../../widgets/common.dart';
 
 /// Calm wheel pickers, themed in Sitara's type.
-Widget _wheelTheme(Widget child) => CupertinoTheme(
-      data: CupertinoThemeData(
-        textTheme: CupertinoTextThemeData(dateTimePickerTextStyle: SitaraType.display(22)),
+///
+/// The [RepaintBoundary] keeps the wheels' entrance smooth (1.0.2, 10 Dec 2026). The wheels rise and
+/// fade in with the rest of the step (`FadeRise` in `StepLayout`), and the rise moves its child by
+/// repainting it. Each wheel is a 3D cylinder with a magnified middle row, so without a boundary the
+/// phone redrew all three wheels from scratch on every frame of the ~1 s rise, which dropped frames on
+/// Hitesh's Galaxy S24 Ultra on both the date and the time screen. With it the wheels are drawn once and
+/// the rise only moves that picture; they redraw only when they scroll.
+Widget _wheelTheme(Widget child) => RepaintBoundary(
+      child: CupertinoTheme(
+        data: CupertinoThemeData(
+          textTheme: CupertinoTextThemeData(dateTimePickerTextStyle: SitaraType.display(22)),
+        ),
+        child: child,
       ),
-      child: child,
     );
 
 class DobStep extends StatefulWidget {

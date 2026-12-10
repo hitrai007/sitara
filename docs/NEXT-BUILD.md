@@ -34,6 +34,9 @@ https://claude.ai/artifact/8AV4qHSiokSfyYb6qqqSdv.
   name screen has arrived, and Continue and Back wait for it to be fully down. v0.9.7 meant to do the
   second part but read the keyboard height from a place that always says 0, so it never waited.
   Handbook 4.2. Nothing on screen looks different.
+- **Also in 1.0.2: the date and time wheels rise in smoothly** (Hitesh approved 10 Dec 2026, after testing
+  build 24: the name screen was fixed, but both wheels "stutter for a bit" as they come up). The wheels
+  were redrawn on every frame of their rise; now they are drawn once and moved. Handbook 4.2.
 
 ## 1.0.1: late in the day, Today keeps its own good hour (approved by Hitesh 8 Dec 2026)
 
