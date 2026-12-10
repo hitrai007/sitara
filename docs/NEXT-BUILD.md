@@ -25,6 +25,11 @@ https://claude.ai/artifact/8AV4qHSiokSfyYb6qqqSdv.
 - **Reviewed by:** Fable and Grok; Hitesh then rejected "The quiet hours", "Early hours" (not plain) and
   "Enjoy today" (hurts on a real bad day). Full rules and reasons: handbook 8.3.
 - **Cost:** none. On the phone only, no server, no AI.
+- **Also in 1.0.2 (build 25): visits count only after setup** (Hitesh approved 10 Dec 2026). On a fresh
+  install he closed and reopened the app on the date wheel to check the stutter; each launch counted as a
+  visit, so his first Today showed the plain hello instead of "Nice to meet you", and the daily note card,
+  which must never show on the first visit (D30). Now the first visit starts at "Begin" and a new visit
+  needs 30 minutes away, the greeting's rule. Handbook 8.3.
 - **Also in 1.0.2:** the hours row label "Leave empty" becomes "Slow patch" (Hitesh approved 9 Dec 2026),
   matching the server's words; preview mocks regenerated.
 - **Also in 1.0.2: the onboarding stutter is fixed** (Hitesh approved 9 Dec 2026). He saw frames drop
@@ -39,6 +44,9 @@ https://claude.ai/artifact/8AV4qHSiokSfyYb6qqqSdv.
   server writes yesterday a few seconds after today (D84), but the phone never looked again until the
   app came back to the front. Now the tab asks the server, and on day one waits up to 30 seconds with
   "Putting yesterday in words". Handbook 8.3 and 10.4.
+- **Also in 1.0.2: the date and time wheels rise in smoothly** (Hitesh approved 10 Dec 2026, after testing
+  build 24: the name screen was fixed, but both wheels "stutter for a bit" as they come up). The wheels
+  were redrawn on every frame of their rise; now they are drawn once and moved. Handbook 4.2.
 
 ## 1.0.1: late in the day, Today keeps its own good hour (approved by Hitesh 8 Dec 2026)
 

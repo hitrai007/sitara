@@ -402,6 +402,13 @@ it is fully down (at most 1 s) before the next screen fades in. Read the keyboar
 for the keyboard hides the keyboard from its body's MediaQuery (always 0), which is why v0.9.7's
 "wait for the keyboard" never waited. Any new screen with a text field follows the same rule.
 
+**Wrap anything costly to draw that rises in with `FadeRise` in a `RepaintBoundary`** (1.0.2, 10 Dec
+2026). The rise moves its child by repainting it on every frame. Text is cheap; the date and time wheels
+(three 3D cylinders with a magnified middle row) are not, and redrawing them every frame of the ~1 s rise
+dropped frames on the S24 Ultra once the keyboard stutter was gone. `_wheelTheme` in `birth_steps.dart`
+now wraps both pickers, so the rise moves a picture drawn once. `test/onboarding_wheels_test.dart` fails
+if the wheels lose that boundary or are redrawn during the rise.
+
 ### 4.3 Logo in the app, layout, sound
 
 **Logo and wordmark** (chosen 2 Dec 2026): **Bindu on paper**, a serif "s" in ink with a lavender
@@ -1182,6 +1189,12 @@ Sitara felt like looking at old content, because nothing on the screen said "thi
     the notification shade, Control Center, a permission prompt or a call banner only make the app
     inactive, so they are never a return. "Back after 4 days" and "first open of the day" measure from
     when the app was last on screen before this visit.
+    **Visits count only after setup** (build 25, Hitesh found it 10 Dec 2026): the first visit starts at
+    "Begin" on the reveal screen (`LocalStore.startFirstVisit`), and `visits` goes up only on a new visit
+    by the rule above, once the profile is saved. Before build 25 every launch counted, setup included, so
+    closing and reopening the app on the date wheel made the first Today look like a third visit: no
+    "Nice to meet you", and the daily note card (from visit 2) showed on the very first Today. The same
+    count drives the day arc hint (first 3 visits).
   - **Names.** First name only. With no name, the same words without it. If the line would not fit
     on one line, `GreetingText` drops the name rather than cutting it.
   - **Ink.** Special lines are a shade darker (`inkSoft`) than the plain hello (`muted`), same size.
@@ -2450,7 +2463,7 @@ drops the name when the line would not fit (8.3).
 (21 entries: 9 planets, 12 signs; id, kind, name, aliases, line, body, url) and exposes `byTerm`.
 The file comes from the website project so app and site say the same thing.
 
-**`services/local_store.dart`**: `LocalStore` (shared_preferences): visit count, notification asks,
+**`services/local_store.dart`**: `LocalStore` (shared_preferences): visit count (from the end of setup, 30 minutes away = a new visit; `startFirstVisit`, `recordOpen`), notification asks,
 arc hint seen, daily note time, `noteOn`, `notePaused`, `noteReadyShown`, `resetHints()`, yesterday check-ins (`checkIn`, `setCheckIn`),
 Ask Sitara questions (`askQuestions`, `addAskQuestion`), `clearAll()` (Delete my data), `consentAt`, `engineCache`. Loaded in `main`.
 

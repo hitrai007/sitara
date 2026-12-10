@@ -165,4 +165,46 @@ void main() {
       expect(LocalStore.instance.firstSession, isFalse);
     });
   });
+
+  group('visits count only after setup (build 25)', () {
+    test('reopening during setup is not a visit; the first Today is still the first visit', () async {
+      SharedPreferences.setMockInitialValues({});
+      await LocalStore.load(); // install, setup starts
+      expect(LocalStore.instance.visits, 1);
+      // Closed and reopened on the date wheel, twice, once after more than 30 minutes.
+      LocalStore.instance.recordOpen(DateTime.now().add(const Duration(minutes: 1)));
+      await LocalStore.load();
+      final p = await SharedPreferences.getInstance();
+      await p.setInt('last_seen_ms', DateTime.now().subtract(const Duration(hours: 2)).millisecondsSinceEpoch);
+      await LocalStore.load();
+      expect(LocalStore.instance.visits, 1);
+      // "Begin": the first visit starts now.
+      await p.setString('profile', '{}');
+      LocalStore.instance.startFirstVisit();
+      expect(LocalStore.instance.visits, 1);
+      expect(LocalStore.instance.firstSession, isTrue);
+      // Closed and reopened 5 minutes later: still the first visit.
+      await LocalStore.load();
+      expect(LocalStore.instance.visits, 1);
+      expect(LocalStore.instance.firstSession, isTrue);
+    });
+
+    test('a launch 30+ minutes after the last visit is the next visit', () async {
+      SharedPreferences.setMockInitialValues({
+        'profile': '{}',
+        'visits': 1,
+        'last_seen_ms': DateTime.now().subtract(const Duration(hours: 3)).millisecondsSinceEpoch,
+      });
+      await LocalStore.load();
+      expect(LocalStore.instance.visits, 2);
+      expect(LocalStore.instance.firstSession, isFalse);
+      // A quick relaunch is the same visit.
+      await LocalStore.load();
+      expect(LocalStore.instance.visits, 2);
+      // A return after 30+ minutes away, without a relaunch, counts too.
+      LocalStore.instance.recordLeave();
+      LocalStore.instance.recordOpen(DateTime.now().add(const Duration(minutes: 45)));
+      expect(LocalStore.instance.visits, 3);
+    });
+  });
 }
