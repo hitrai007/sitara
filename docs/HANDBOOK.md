@@ -402,6 +402,13 @@ it is fully down (at most 1 s) before the next screen fades in. Read the keyboar
 for the keyboard hides the keyboard from its body's MediaQuery (always 0), which is why v0.9.7's
 "wait for the keyboard" never waited. Any new screen with a text field follows the same rule.
 
+**Wrap anything costly to draw that rises in with `FadeRise` in a `RepaintBoundary`** (1.0.2, 10 Dec
+2026). The rise moves its child by repainting it on every frame. Text is cheap; the date and time wheels
+(three 3D cylinders with a magnified middle row) are not, and redrawing them every frame of the ~1 s rise
+dropped frames on the S24 Ultra once the keyboard stutter was gone. `_wheelTheme` in `birth_steps.dart`
+now wraps both pickers, so the rise moves a picture drawn once. `test/onboarding_wheels_test.dart` fails
+if the wheels lose that boundary or are redrawn during the rise.
+
 ### 4.3 Logo in the app, layout, sound
 
 **Logo and wordmark** (chosen 2 Dec 2026): **Bindu on paper**, a serif "s" in ink with a lavender

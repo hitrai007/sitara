@@ -16,6 +16,8 @@ Versions match `app/pubspec.yaml` and annotated git tags. Details for developers
 - **No more stutter on the name and birth date screens** (handbook 4.2): the keyboard now opens once the
   name screen has arrived and closes fully before the next screen fades in, so it never slides during a
   screen change.
+- **The date and time wheels come up smoothly** (handbook 4.2): drawn once and moved as they rise in,
+  instead of redrawn on every frame.
 
 ## v1.0.1 (build 21, 8 Dec 2026, TestFlight, tag `v1.0.1`)
 
