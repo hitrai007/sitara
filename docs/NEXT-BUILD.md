@@ -25,6 +25,11 @@ https://claude.ai/artifact/8AV4qHSiokSfyYb6qqqSdv.
 - **Reviewed by:** Fable and Grok; Hitesh then rejected "The quiet hours", "Early hours" (not plain) and
   "Enjoy today" (hurts on a real bad day). Full rules and reasons: handbook 8.3.
 - **Cost:** none. On the phone only, no server, no AI.
+- **Also in 1.0.2 (build 25): visits count only after setup** (Hitesh approved 10 Dec 2026). On a fresh
+  install he closed and reopened the app on the date wheel to check the stutter; each launch counted as a
+  visit, so his first Today showed the plain hello instead of "Nice to meet you", and the daily note card,
+  which must never show on the first visit (D30). Now the first visit starts at "Begin" and a new visit
+  needs 30 minutes away, the greeting's rule. Handbook 8.3.
 - **Also in 1.0.2:** the hours row label "Leave empty" becomes "Slow patch" (Hitesh approved 9 Dec 2026),
   matching the server's words; preview mocks regenerated.
 - **Also in 1.0.2: the onboarding stutter is fixed** (Hitesh approved 9 Dec 2026). He saw frames drop

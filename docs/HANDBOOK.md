@@ -1167,6 +1167,12 @@ Sitara felt like looking at old content, because nothing on the screen said "thi
     the notification shade, Control Center, a permission prompt or a call banner only make the app
     inactive, so they are never a return. "Back after 4 days" and "first open of the day" measure from
     when the app was last on screen before this visit.
+    **Visits count only after setup** (build 25, Hitesh found it 10 Dec 2026): the first visit starts at
+    "Begin" on the reveal screen (`LocalStore.startFirstVisit`), and `visits` goes up only on a new visit
+    by the rule above, once the profile is saved. Before build 25 every launch counted, setup included, so
+    closing and reopening the app on the date wheel made the first Today look like a third visit: no
+    "Nice to meet you", and the daily note card (from visit 2) showed on the very first Today. The same
+    count drives the day arc hint (first 3 visits).
   - **Names.** First name only. With no name, the same words without it. If the line would not fit
     on one line, `GreetingText` drops the name rather than cutting it.
   - **Ink.** Special lines are a shade darker (`inkSoft`) than the plain hello (`muted`), same size.
@@ -2435,7 +2441,7 @@ drops the name when the line would not fit (8.3).
 (21 entries: 9 planets, 12 signs; id, kind, name, aliases, line, body, url) and exposes `byTerm`.
 The file comes from the website project so app and site say the same thing.
 
-**`services/local_store.dart`**: `LocalStore` (shared_preferences): visit count, notification asks,
+**`services/local_store.dart`**: `LocalStore` (shared_preferences): visit count (from the end of setup, 30 minutes away = a new visit; `startFirstVisit`, `recordOpen`), notification asks,
 arc hint seen, daily note time, `noteOn`, `notePaused`, `noteReadyShown`, `resetHints()`, yesterday check-ins (`checkIn`, `setCheckIn`),
 Ask Sitara questions (`askQuestions`, `addAskQuestion`), `clearAll()` (Delete my data), `consentAt`, `engineCache`. Loaded in `main`.
 

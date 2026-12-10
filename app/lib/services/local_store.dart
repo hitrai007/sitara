@@ -11,14 +11,28 @@ class LocalStore {
   static LocalStore _instance = LocalStore._(null);
   static LocalStore get instance => _instance;
 
-  /// Load once at startup and count this launch as a visit. Never throws.
+  /// Load once at startup and record the launch (a new visit only after setup and at least
+  /// [newVisitAfter] away, see [recordOpen]). Never throws.
   static Future<void> load() async {
     try {
       final p = await SharedPreferences.getInstance();
       _instance = LocalStore._(p);
-      await p.setInt('visits', (p.getInt('visits') ?? 0) + 1);
       _instance.recordOpen();
     } catch (_) {}
+  }
+
+  /// Setup is done when the profile is kept on the phone (`ProfileController.save` writes it only
+  /// once onboarded).
+  bool get _setUp => _p?.getString('profile') != null;
+
+  /// Setup just finished ("Begin" on the reveal screen): the first visit starts now (1.0.2, build 25).
+  /// Launches during setup never count, so a person who closes and reopens the app on the date wheel
+  /// still gets "Nice to meet you" and no daily note card on their first Today (Hitesh, 10 Dec 2026:
+  /// before, every launch was a visit, setup included).
+  void startFirstVisit([DateTime? now]) {
+    _prevSeen = null;
+    _p?.setInt('visits', 1);
+    _p?.setInt('last_seen_ms', (now ?? DateTime.now()).millisecondsSinceEpoch);
   }
 
   /// A return to the app after at least this long away is a new visit; anything shorter (a reply
@@ -55,6 +69,9 @@ class LocalStore {
     if (last == null || t.millisecondsSinceEpoch - last >= newVisitAfter.inMilliseconds) {
       if (last != null) _prevSeen = DateTime.fromMillisecondsSinceEpoch(last);
       openSerial++;
+      // Visits count only after setup, by the same rule as the greeting: a launch or return at least
+      // 30 minutes after leaving (1.0.2, build 25; before, every launch counted, setup included).
+      if (_setUp && last != null) _p?.setInt('visits', visits + 1);
     }
     _p?.setInt('last_seen_ms', t.millisecondsSinceEpoch);
   }
@@ -96,6 +113,8 @@ class LocalStore {
     _p?.setInt('last_seen_ms', (now ?? DateTime.now()).millisecondsSinceEpoch);
   }
 
+  /// Visits since setup finished: 1 is the first visit (from "Begin" until 30 minutes away). Used by
+  /// "Nice to meet you", the daily note card (from visit 2) and the day arc hint (first 3 visits).
   int get visits => _p?.getInt('visits') ?? 1;
   int get notifyAsks => _p?.getInt('notify_asks') ?? 0;
   set notifyAsks(int v) => _p?.setInt('notify_asks', v);

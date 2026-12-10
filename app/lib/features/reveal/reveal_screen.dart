@@ -1,5 +1,6 @@
 import 'dart:math';
 import '../../services/analytics.dart';
+import '../../services/local_store.dart';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -53,6 +54,7 @@ class _RevealScreenState extends State<RevealScreen> with SingleTickerProviderSt
   void _toHome() {
     if (!mounted) return;
     ProfileScope.read(context).update((p) => p.onboarded = true);
+    LocalStore.instance.startFirstVisit(); // visits count from here, never during setup (build 25)
     Analytics.log('onboard_step', {'step': 'home'});
     Navigator.of(context).pushReplacement(calmRoute(const HomeScreen(firstReading: true)));
   }

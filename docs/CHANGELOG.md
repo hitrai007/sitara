@@ -10,6 +10,8 @@ Versions match `app/pubspec.yaml` and annotated git tags. Details for developers
   Rare by design. Your own Today only.
 - **Greeting first:** the greeting lands as the launch mark fades, and the reading follows a beat later.
   While a new day is being written, the greeting keeps you company at the top.
+- **Your first visit really is your first** (build 25): reopening the app during setup no longer counts
+  as a visit, so the first Today says "Nice to meet you" and never shows the daily note card.
 - **"Slow patch"** replaces "Leave empty" in the hours, the same words the reading uses.
 - **No more stutter on the name and birth date screens** (handbook 4.2): the keyboard now opens once the
   name screen has arrived and closes fully before the next screen fades in, so it never slides during a
