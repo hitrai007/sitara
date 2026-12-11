@@ -827,6 +827,8 @@ Home shows that persona's reading for today's date clamped into 1 to 7 Dec 2026
 
 ## 8. Screens, one by one
 
+**Screen names.** Every screen, sheet and section has one agreed name, listed with how you reach it and its code file in [`docs/SCREENS.md`](SCREENS.md) (approved by Hitesh, 11 Dec 2026). Use those names in feedback, tickets and commits, for example "Home > Yesterday > Yesterday check-in", and update that file in the same commit whenever a screen or section is added, removed or renamed.
+
 ### 8.1 Onboarding (`features/onboarding/`)
 
 **Order with the real engine (v0.9.0, every build with Supabase):** intro (consent), name, date of
@@ -2589,6 +2591,8 @@ slow motion theme, honest notification copy, Supabase anonymous accounts. Every 
 
 Plain definitions of every term this handbook and the code use. Astrology terms never appear in the
 app's main copy (3); they live in the engine, in tappable explainers and in store keywords.
+
+Names of screens, sheets and sections (Day line, People sheet, Pair view and so on) are in [`docs/SCREENS.md`](SCREENS.md), not here.
 
 **Astrology (the engine's vocabulary)**
 
