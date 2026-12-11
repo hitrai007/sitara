@@ -1,0 +1,182 @@
+# "You and Riya" with substance, and pull to refresh (1.0.3)
+
+Status: built on branch `claude/project-thread-ijce7r` (11 Dec 2026), approved by Hitesh ("Good to go
+from my side", 11 Dec 2026, 8:34am IST) after the mockup canvas
+https://claude.ai/artifact/DZevPYEYW6ydjSNq6bmdUb and reviews by Fable and Grok. Ships in app 1.0.3, after
+1.0.2 (25) goes out untouched. The server part goes live with the next deploy of the `person` function.
+
+Words used here:
+- **Pair view** = the "You and Riya" screen (`app/lib/features/people/friend_screen.dart`).
+- **Joined** = the friend tapped your WhatsApp invite and said yes in their own Sitara (`friend_links`).
+- **Hour together** (also "shared hour") = an hour of the day that suits both people, picked by
+  `engine/src/pair.ts`.
+- **Hora** = the traditional planetary hour; each hour of the day belongs to one planet, and that planet
+  decides what the hour suits.
+
+## 1. Why this was built
+
+Hitesh tested 1.0.2 (25) on 10 Dec with Richa joined and found the pair view thin and confusing:
+
+1. **Richa's day showed "Richa's good window was 5 to 7pm", different from Richa's own phone.** A joined
+   friend's birth time never reaches the inviter's phone (the join screen promises "Hitesh won't see your
+   birth time"), so their day on your phone is worked out without it. With no birth time the engine gives
+   a broad window, not an exact hour, so it differs from their real one. The note above it promised
+   "You see the hour you share", but that hour was not on the screen at all.
+2. **No hour together anywhere.** The server worked it out from Richa's real chart, but only between
+   7:30am and 8pm, and the app hid it once it had ended, so at 9pm nothing showed. The server also sent
+   tomorrow's hour together, and the app never showed it.
+3. **"You and Richa" was one generic line and one sentence** ("An easier evening for you both").
+4. **A friend joining only showed after closing and reopening the app.** The join check ran only when
+   Home first opened, and there was no refresh gesture.
+
+Hitesh's goal: "When I am seeing my day with someone, I need more meat. More things to do or not to do.
+Something I can take a screenshot of and share with that someone."
+
+## 2. The pair view
+
+Top to bottom:
+
+1. "JOINED" or "ADDED BY YOU", "You and Riya", the Moon-sign line and chips (unchanged).
+2. **Today / Tomorrow** switch.
+3. **Your hour together**, large, in your city's time. When the friend lives elsewhere, their own clock
+   time under it ("Richa's time in London: 12:30 to 1:30pm"). Then "Good for {what it suits}." and "You
+   are both in an easy stretch then."
+   - **After the hour has passed** (Hitesh, 11 Dec): it stays on Today and shows "Was 6 to 7pm" in grey,
+     "Today's hour together has passed." and a "See tomorrow's hour together" link. It never jumps to
+     Tomorrow by itself, because people glance at the big time and read it as today's.
+   - **No hour suits both**: "No single hour suits you both today." plus the easiest stretch and, on
+     Today, tomorrow's hour.
+   - **Friend not joined and no birth time**: the easiest stretch, then "Ask Riya for the exact hour".
+4. **Your day together**: Morning, Afternoon, Evening as "Easy for you both", "Even" or "Slow for you
+   both". Parts that are over read "done".
+5. **Good for you two**: 2 or 3 lines. **Easier another day**: 1 or 2 lines.
+6. **Send this to Riya**: the card (section 3). Shown only while the hour is still ahead.
+7. "See Riya's day", the paid "How you two really are together" door, the privacy line.
+
+### Where the words come from
+
+`engine/src/paircontent.ts` (server side, so lines can change without an app release):
+
+- **What the hour suits** comes from the hour's planet (Sun, Moon, Mars, Mercury, Jupiter, Venus,
+  Saturn): three ideas each for two people in the same city, one call idea each for people apart. Ideas
+  marked daylight are never offered for an hour after sunset. Each idea has an invitation for the card
+  ("Dinner, or chai?").
+- **The day together** comes from both people's bands per part: easy for both, slow for both (careful or
+  rough for both), otherwise "Even".
+- **Good for you two** comes from life areas (people, how you feel, work, money) that score well for
+  both today, topped up with general lines so there are always two.
+- **Easier another day** comes from a part that is slow for both, and areas that score low for both.
+- The choice between lines is a fixed hash of the date, so both phones and every open see the same words.
+
+### The rules every pair line keeps (and why)
+
+- **Fits any pair**: partner, parent, flatmate, friend, colleague. Never assumes you live together.
+  Hitesh caught "Sorting one home thing you keep putting off" (11 Dec): Richa could be a mum or a colleague.
+- **Never split per person.** "Easy for you, slow for them" reads as blame, and it would let you work out
+  the friend's own day. The server no longer even sends each person's own band (section 5).
+- **"Easier another day" names no topic** (no money, family, future, "the talk"), only pace and plans
+  ("Packed schedules. Leave some room in the day."). Grok's point: a line like "money talks can wait"
+  gets quoted mid-argument. The heading is "Easier another day", not "Better left", which sounds like a ruling.
+- Says what a time suits, never what will happen. No money, health or legal advice. Nothing risky.
+  No em dashes. No pronouns that could be misread.
+- Engine tests (`engine/test/server.test.ts`, "pair words") check these over 40 days, same city and apart.
+
+## 3. The card ("Send this to Riya")
+
+A 4:5 image, drawn on the phone (`showPairCard` in `friend_screen.dart`). It reads as an invitation, not
+a report (Fable and Grok): the date, "Hitesh and Richa", "OUR HOUR TOGETHER" (or "OUR HOUR TOMORROW"),
+the hour (both clocks when apart: "6 to 7pm for me", "12:30 to 1:30pm for you"), the invitation and what
+the hour suits, the day together as three bars, one "Also good for us" line, the Sitara wordmark and
+sitara.today. **Never** anything to hold off on, no signs, no birth details. The message text is first
+person with the day said plainly ("Our hour today is 6 to 7pm. Dinner, or chai?"), using the friend's
+own clock when they live elsewhere ("... your time."). Logged as `share_card` with `what: pair`.
+
+## 4. Pull to refresh
+
+**Where:** Home (your day on Yesterday, Today and Tomorrow, and someone else's day) and the pair view.
+Not onboarding or Settings.
+
+**What a pull really checks:** friends who joined from your invites, your readings on the server
+(`Engine.pull`), a new day in your city, and on someone's day their day again (`PersonDays.forget`). The
+same join check now also runs, silently, every time the app comes back to the screen; it speaks only if
+someone joined.
+
+**What you see** (`app/lib/widgets/pull_refresh.dart`):
+- No Material spinner. The day arc's dot drops **straight down from wherever it sits on the arc** (left
+  in the morning, right in the evening; Hitesh asked, 11 Dec) as you pull, breathes while the check runs
+  (at least 600ms), then springs back to its place. On the pair view, which has no arc, a lone dot does
+  the same at the top.
+- One light haptic tick when a release would refresh. Nothing on "no change".
+- Then one line in the greeting's place under the arc for 5 to 6 seconds (they never show together). The
+  line is read out to screen readers, which also get a Refresh action because they cannot pull. With
+  Reduce Motion the dot does not breathe and the line simply appears.
+
+**The lines** (`app/lib/core/refresh_lines.dart`):
+- Something that really changed comes first and never uses up a turn: "Richa joined. Your hour together
+  is ready." / "A new day has started. This is today's reading." / "Can't connect right now. This is the
+  reading you already have." / "Back online. Your reading is the same as before."
+- Otherwise, **two lines per visit**. The first pull: the reading is the same ("Still today's reading. It
+  stays the same all day."). The second: something useful ("Tomorrow's reading is on the Tomorrow tab,
+  whenever you want it."). Every later pull in that visit repeats the second line.
+- Which pair of lines shows depends on the moment, never on how often you pull: a normal day (two sets,
+  alternating by date), a slower day, 11pm to midnight, midnight to 4am, the Tomorrow tab, Yesterday,
+  someone else's day, the pair view.
+- One count per visit **across all screens**, so switching tabs does not hand out fresh lines. A visit is
+  the greeting's visit (a launch, or a return after 30 minutes away). A pull within 2 seconds of the last
+  does not move on.
+
+**Why two lines:** Hitesh wanted the pull to feel like a short conversation with Sitara. Grok called a new
+line on every pull a slot machine (a variable reward that invites pulling for its own sake, against G1,
+no dark patterns) and wanted one line; Fable was fine with three. Two lines, chosen by the moment,
+keep the personality with nothing left to farm. No first person "I": Sitara does not speak as "I" anywhere.
+
+## 5. Privacy and consent
+
+A joined friend agreed to: "Hitesh will see the hour you share each day." The day together and its lines
+are worked out from both charts, so they say a little more than the hour. From 1.0.3:
+
+- The join sheet says: "Hitesh will see **your hour and your day together**. Hitesh won't see your birth
+  time. You can remove the link anytime." The intro line for invited people says the same.
+- The joiner's app stores `consent: 2` with the details it shares (`joinerDetails`). The `person` function
+  gives the day lines only to links with `consent` 2 or more. Older links get the hour and what it suits
+  only (`hour_only: true`). Richa joined under the old line: she needs to join again from a fresh invite
+  (or the link can be upgraded by hand for testing) to see the full view on Hitesh's phone.
+- The server stopped sending each person's own band per part (`mine`, `theirs`) for anyone, which on a
+  joined friend's day showed their own day part by part.
+- The birth time still never leaves the server. The card carries no signs and no birth details.
+- **Privacy policy:** the sharing section needs the matching words ("your hour and your day together,
+  worked out on our server from both charts; your birth time is never shown"). Draft in the PR; the
+  website change goes live with the 1.0.3 build.
+
+## 6. Free and paid
+
+Free: today and tomorrow, the hour together and what it suits, the day together, good for you two, easier
+another day, the card. Paid ("How you two really are together", Rs 299, phase 2, not built): the why,
+best days this month, any date after tomorrow, the pattern over a year. Open for Hitesh (Grok, 11 Dec):
+drop "where you click, where you clash" (a compatibility score in words) and keep a "why" only if it
+talks about the sky, never about either person's chart. The door's text is unchanged until he decides.
+
+## 7. What changed where
+
+| Piece | File |
+| --- | --- |
+| Hour's planet kept with the hour together | `engine/src/pair.ts` |
+| Pair lines and their rules | `engine/src/paircontent.ts` |
+| `pairDay` adds `near`, `words`, `hour_theirs` | `engine/src/server/day.ts` |
+| `hour_day`, consent check, no per-person bands | `supabase/functions/person/index.ts` |
+| `share_card` gets `what` and `day` | `engine/src/server/events.ts` |
+| Pair view, card, hour block on a joined friend's day | `app/lib/features/people/friend_screen.dart` |
+| Joined friend's day shows the hour together | `app/lib/features/home/home_screen.dart` |
+| Pull to refresh widget, dot, line | `app/lib/widgets/pull_refresh.dart`, `app/lib/widgets/starfield.dart` (DayArc `pull`) |
+| Refresh lines and the per-visit count | `app/lib/core/refresh_lines.dart` |
+| Join check on return to the app | `home_screen.dart` `didChangeAppLifecycleState` |
+| Consent line and `consent: 2` | `app/lib/features/people/invite_consent.dart`, `onboarding/intro_step.dart` |
+| Tests | `engine/test/server.test.ts`, `app/test/pair_view_test.dart`, `app/test/fixtures/pair_days.json` |
+
+## 8. Shipping order
+
+1. Merge, then deploy every function that imports `engine/src` from main (refresh, person, nightly,
+   collect, events, notify; the 6 Dec lesson). Old apps keep working: they read `hour` and `parts.easy`,
+   both unchanged in meaning.
+2. Build 1.0.3 (version bump at build time), test on Android and iPhone, then the website privacy line
+   goes live with the store release.

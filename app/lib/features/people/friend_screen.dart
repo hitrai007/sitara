@@ -1,24 +1,34 @@
+import 'dart:ui' as ui;
+
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
+import 'package:share_plus/share_plus.dart';
 
 import '../../content/pairs.dart';
+import '../../core/refresh_lines.dart';
+import '../../core/share_sheet.dart';
 import '../../core/theme.dart';
 import '../../core/time_format.dart';
 import '../../data/models.dart';
 import '../../data/repository.dart';
 import '../../services/analytics.dart';
 import '../../services/engine.dart';
+import '../../services/local_store.dart';
 import '../../services/person_days.dart';
 import '../../state/profile.dart';
 import '../../widgets/common.dart';
+import '../../widgets/pull_refresh.dart';
 import '../../widgets/starfield.dart';
 import '../home/home_screen.dart' show cityMinutesNow;
 import '../home/home_widgets.dart';
 import '../home/reading_v5.dart' show minutesOnDay;
 import 'invite_compose.dart';
 
-/// "You and Riya" (v0.7.0 friend loop). Shown right after adding someone, and from the friend list.
-/// Before they join it speaks broadly ("an easier evening for you both"); their birth time, which
-/// comes when they join from your link, is what unlocks the exact shared hour.
+/// "You and Riya" (v0.7.0 friend loop; rebuilt 1.0.3, docs/pair-view.md). Today and Tomorrow, each
+/// with: your hour together and what it suits for the two of you, the day together in three parts,
+/// what suits you two, and what is easier another day. A card to send them. Every line comes from
+/// the engine (`person` function, engine/src/paircontent.ts) and fits any pair: partner, parent,
+/// flatmate, friend. Nothing is ever split per person.
 class FriendScreen extends StatefulWidget {
   const FriendScreen({super.key, required this.personId});
   final String personId;
@@ -27,7 +37,64 @@ class FriendScreen extends StatefulWidget {
   State<FriendScreen> createState() => _FriendScreenState();
 }
 
-/// What the two of you share today: from the engine's `person` function, or the preview data.
+/// One part of the day for both people at once (never per person).
+typedef LanePart = ({String id, String start, String end, String word});
+
+/// One day of "You and Riya", worded by the engine.
+class PairDay {
+  PairDay({
+    required this.date,
+    this.hourStart,
+    this.hourEnd,
+    this.theirStart,
+    this.theirEnd,
+    this.theirCity,
+    this.suits,
+    this.ask,
+    this.lane = const [],
+    this.good = const [],
+    this.easier = const [],
+    this.near = true,
+  });
+  final String date;
+  final String? hourStart, hourEnd; // the whole day's hour together, in your city's time
+  final String? theirStart, theirEnd, theirCity; // the same hour on their clock, when they live elsewhere
+  final String? suits; // after "Good for "
+  final String? ask; // the card's invitation: "Dinner, or chai?"
+  final List<LanePart> lane;
+  final List<String> good, easier;
+  final bool near;
+
+  bool get hasHour => hourStart != null && hourEnd != null;
+
+  /// From one entry of the `person` function's `shared` list (docs/server-api.md section 2b).
+  static PairDay? fromJson(Json? j) {
+    if (j == null) return null;
+    final hour = ((j['hour_day'] ?? j['hour']) as Map?)?.cast<String, dynamic>();
+    final theirs = (j['hour_theirs'] as Map?)?.cast<String, dynamic>();
+    final w = (j['words'] as Map?)?.cast<String, dynamic>() ?? const {};
+    List<String> strings(Object? x) => ((x as List?) ?? const []).cast<String>();
+    return PairDay(
+      date: j['date'] as String? ?? '',
+      hourStart: hour?['start'] as String?,
+      hourEnd: hour?['end'] as String?,
+      theirStart: theirs?['start'] as String?,
+      theirEnd: theirs?['end'] as String?,
+      theirCity: theirs?['city'] as String?,
+      suits: w['suits'] as String?,
+      ask: w['ask'] as String?,
+      lane: [
+        for (final p in ((w['lane'] as List?) ?? const []).cast<Map>())
+          (id: p['id'] as String, start: p['start'] as String, end: p['end'] as String, word: p['word'] as String),
+      ],
+      good: strings(w['good']),
+      easier: strings(w['easier']),
+      near: j['near'] as bool? ?? true,
+    );
+  }
+}
+
+/// What the two of you share: from the engine's `person` function, or the preview data.
 class SharedDay {
   SharedDay(
       {required this.part,
@@ -35,16 +102,16 @@ class SharedDay {
       this.hourEnd,
       required this.friendMoon,
       required this.friendMoonSure,
-      this.myNatal});
+      this.myNatal,
+      this.today,
+      this.tomorrow});
   final NatalChart? myNatal; // your own chart, for your Moon sign when the profile holds none
-  final String? part; // "evening"
-  final String? hour; // ISO start of the shared good hour (only when the friend's time is known)
+  final String? part; // "evening": the first easy part still ahead today (the people space on Home)
+  final String? hour; // ISO start of a shared hour still ahead today (the people space on Home)
   final String? hourEnd; // ISO end of that hour
   final String friendMoon;
   final bool friendMoonSure;
-
-  /// Headline when there is no exact hour. Late in the day nothing shared may be left.
-  String get partLine => part == null ? 'Most of today is done. Check back tomorrow.' : 'An easier $part for you both.';
+  final PairDay? today, tomorrow; // the full view (1.0.3)
 }
 
 /// Your Moon sign for "You and Riya": the one you picked or were shown, else the one in your chart,
@@ -79,6 +146,8 @@ Future<SharedDay?> sharedDayFor(ProfileController p, Person f) async {
       hourEnd: hour?['end'] as String?,
       friendMoon: natal.moonSign ?? natal.moonSignOptions?.first ?? '',
       friendMoonSure: natal.moonSign != null && !natal.moonIsAmbiguous,
+      today: PairDay.fromJson(today),
+      tomorrow: PairDay.fromJson(days.shared(1)),
     );
   }
   try {
@@ -92,23 +161,43 @@ Future<SharedDay?> sharedDayFor(ProfileController p, Person f) async {
     final theirs = await p.repo.reading(f.personaId, date);
     final natal = await p.repo.natalChart(f.personaId);
     String? part;
-    for (final id in const ['evening', 'afternoon', 'morning']) {
+    final lane = <LanePart>[];
+    for (final id in const ['morning', 'afternoon', 'evening']) {
       final a = mine.v5?.parts.where((x) => x.id == id).firstOrNull;
       final b = theirs.v5?.parts.where((x) => x.id == id).firstOrNull;
-      if (a != null && b != null && ahead(a.end) && !a.hard && !b.hard) {
+      if (a == null || b == null) continue;
+      lane.add((id: id, start: a.start, end: a.end, word: !a.hard && !b.hard ? 'Easy for you both' : a.hard && b.hard ? 'Slow for you both' : 'Even'));
+    }
+    for (final id in const ['evening', 'afternoon', 'morning']) {
+      final x = lane.where((l) => l.id == id).firstOrNull;
+      if (x != null && ahead(x.end) && x.word == 'Easy for you both') {
         part = id;
         break;
       }
     }
     final exact = f.joined || f.timeKnown();
     final own = await p.repo.natalChart(myId);
+    final best = exact ? mine.best : null;
+    // Preview data has no pair words: the engine's general lines stand in (engine/src/paircontent.ts).
+    PairDay preview(String d) => PairDay(
+          date: d,
+          hourStart: best?.window.start,
+          hourEnd: best?.window.end,
+          suits: best == null ? null : 'a slow meal, or a long talk with phones away',
+          ask: best == null ? null : 'Dinner, or chai?',
+          lane: lane,
+          good: const ['Making plans for the weekend.', 'Sharing one good thing from your day.'],
+          easier: const ['Cramming too much in. One plan is plenty.'],
+        );
     return SharedDay(
       myNatal: own,
       part: part,
-      hour: exact && mine.best != null && ahead(mine.best!.window.end) ? mine.best!.window.start : null,
-      hourEnd: mine.best?.window.end,
+      hour: best != null && ahead(best.window.end) ? best.window.start : null,
+      hourEnd: best?.window.end,
       friendMoon: natal.moonSign ?? natal.moonSignOptions?.first ?? '',
       friendMoonSure: !(natal.moonIsAmbiguous || !f.timeKnown()),
+      today: preview(date),
+      tomorrow: null,
     );
   } catch (_) {
     return null;
@@ -117,6 +206,14 @@ Future<SharedDay?> sharedDayFor(ProfileController p, Person f) async {
 
 class _FriendScreenState extends State<FriendScreen> {
   Future<SharedDay?>? _shared;
+  int _day = 0; // 0 today, 1 tomorrow. Stays on Today after 8pm too (Hitesh, 11 Dec 2026).
+  final _pull = PullState();
+
+  @override
+  void dispose() {
+    _pull.dispose();
+    super.dispose();
+  }
 
   /// Never an endless wait (6 Dec 2026): at most 20 seconds, and any error or empty answer shows a
   /// calm message with Try again and Back instead of the loading dots.
@@ -131,6 +228,21 @@ class _FriendScreenState extends State<FriendScreen> {
       Analytics.error('person', Analytics.codeFor(e), waitS: DateTime.now().difference(started).inSeconds);
       return null;
     }
+  }
+
+  /// Pull to refresh (1.0.3): asks the server again, then one calm line.
+  Future<String?> _refresh(ProfileController p, Person f) async {
+    PersonDays.forget(f, fallbackCity: p.currentPlace);
+    final next = _guarded(p, f);
+    final s = await next;
+    if (!mounted) return null;
+    if (s == null) return offlineLine;
+    setState(() => _shared = Future.value(s));
+    return RefreshTalk.instance.next(
+      spot: RefreshSpot.pair,
+      visit: LocalStore.instance.openSerial,
+      dayNumber: DateTime.now().difference(DateTime(2026)).inDays,
+    );
   }
 
   @override
@@ -167,79 +279,491 @@ class _FriendScreenState extends State<FriendScreen> {
                   ),
                 );
               }
-              final exact = s.hour != null;
               final my = myMoonSign(p.moonSign, s.myNatal);
-              return ListView(
-                padding: const EdgeInsets.fromLTRB(28, 8, 28, 32),
-                children: [
-                  Align(
-                    alignment: Alignment.centerLeft,
-                    child: IconButton(
-                      onPressed: () => Navigator.of(context).pop(),
-                      icon: const Icon(Icons.arrow_back_rounded, color: SitaraColors.muted),
-                      tooltip: 'Back',
-                    ),
-                  ),
-                  const SizedBox(height: 24),
-                  Text(f.joined ? 'JOINED' : 'ADDED BY YOU', style: SitaraType.label(11)),
-                  const SizedBox(height: 10),
-                  Text('You and ${f.name}', style: SitaraType.display(36)),
-                  const SizedBox(height: 18),
-                  Text(pairLine(my.sign, s.friendMoon), style: SitaraType.body(17, color: SitaraColors.inkSoft)),
-                  const SizedBox(height: 22),
-                  Wrap(spacing: 10, runSpacing: 10, children: [
-                    if (my.sign.isNotEmpty) SignChip(kind: 'Your Moon sign', sign: my.sure ? my.sign : 'likely ${my.sign}'),
-                    if (s.friendMoon.isNotEmpty) SignChip(kind: "${f.name}'s Moon sign", sign: s.friendMoonSure ? s.friendMoon : 'likely ${s.friendMoon}'),
-                  ]),
-                  const SizedBox(height: 34),
-                  const SectionLabel('Today, together'),
-                  const SizedBox(height: 10),
-                  if (exact)
-                    Text.rich(TextSpan(children: timeSpans(
-                      'You both have a good hour at ${LocalClock.fromIso(s.hour!).format()}. Good time to call.',
-                      SitaraType.display(24),
-                    )))
-                  else ...[
-                    Text(s.partLine, style: SitaraType.display(24)),
-                    // Ask only while their birth time is missing; once they joined there is nothing to ask.
-                    if (!f.joined && !f.timeKnown()) ...[
-                      const SizedBox(height: 14),
-                      Text("With ${f.name}'s birth time, Sitara can find the exact hour you share today.",
-                          style: SitaraType.body(15, color: SitaraColors.muted)),
-                      const SizedBox(height: 14),
-                      SitaraButton(label: 'Ask ${f.name}', onPressed: () => askFriend(context, f, s)),
+              final hasTomorrow = s.tomorrow != null;
+              final day = hasTomorrow ? _day : 0;
+              final pd = day == 0 ? s.today : s.tomorrow;
+              return PullToRefresh(
+                state: _pull,
+                onRefresh: () => _refresh(p, f),
+                child: ListView(
+                  physics: const BouncingScrollPhysics(parent: AlwaysScrollableScrollPhysics()),
+                  padding: const EdgeInsets.fromLTRB(28, 8, 28, 32),
+                  children: [
+                    Row(children: [
+                      IconButton(
+                        onPressed: () => Navigator.of(context).pop(),
+                        icon: const Icon(Icons.arrow_back_rounded, color: SitaraColors.muted),
+                        tooltip: 'Back',
+                      ),
+                      Expanded(child: PullDot(state: _pull)),
+                      const SizedBox(width: 48),
+                    ]),
+                    PullLine(state: _pull, center: true, otherwise: const SizedBox(height: 0)),
+                    const SizedBox(height: 16),
+                    Text(f.joined ? 'JOINED' : 'ADDED BY YOU', style: SitaraType.label(11)),
+                    const SizedBox(height: 10),
+                    Text('You and ${f.name}', style: SitaraType.display(36)),
+                    const SizedBox(height: 14),
+                    Text(pairLine(my.sign, s.friendMoon), style: SitaraType.body(16, color: SitaraColors.inkSoft)),
+                    const SizedBox(height: 16),
+                    Wrap(spacing: 10, runSpacing: 10, children: [
+                      if (my.sign.isNotEmpty) SignChip(kind: 'Your Moon sign', sign: my.sure ? my.sign : 'likely ${my.sign}'),
+                      if (s.friendMoon.isNotEmpty) SignChip(kind: "${f.name}'s Moon sign", sign: s.friendMoonSure ? s.friendMoon : 'likely ${s.friendMoon}'),
+                    ]),
+                    const SizedBox(height: 28),
+                    if (hasTomorrow) ...[
+                      _DaySwitch(day: day, onDay: (d) => setState(() => _day = d)),
+                      const SizedBox(height: 10),
                     ],
-                  ],
-                  const SizedBox(height: 14),
-                  Center(
-                    child: QuietButton(
-                      label: "See ${f.name}'s day",
-                      color: SitaraColors.dusk,
-                      onPressed: () {
-                        p.update((p) {
-                          p.activePersonId = f.id;
-                          p.getSitaraVisibleNow = null;
-                        });
-                        Navigator.of(context).pop();
-                      },
+                    if (pd != null) ...[
+                      Text(formatContractDate(pd.date).toUpperCase(), style: SitaraType.label(11, color: SitaraColors.dusk)),
+                      const SizedBox(height: 18),
+                      _PairDayView(
+                        f: f,
+                        pd: pd,
+                        today: day == 0,
+                        tomorrow: s.tomorrow,
+                        onTomorrow: hasTomorrow ? () => setState(() => _day = 1) : null,
+                        onAsk: () => askFriend(context, f, s),
+                      ),
+                    ],
+                    const SizedBox(height: 18),
+                    Center(
+                      child: QuietButton(
+                        label: "See ${f.name}'s day",
+                        color: SitaraColors.dusk,
+                        onPressed: () {
+                          p.update((p) {
+                            p.activePersonId = f.id;
+                            p.getSitaraVisibleNow = null;
+                          });
+                          Navigator.of(context).pop();
+                        },
+                      ),
                     ),
-                  ),
-                  const SizedBox(height: 30),
-                  // Paid feature, fake door without a price (D3).
-                  FakeDoorTile(
-                    id: 'pair_deep',
-                    title: 'How you two really are together',
-                    subtitle: 'Where you click, where you clash, your best days this month, and the pattern over a year.',
-                    onTap: (id, title) => showFakeDoorSheet(context, id: id, title: title),
-                  ),
-                  const SizedBox(height: 28),
-                  if (!f.joined)
-                    Text("Only you can see this. ${f.name} isn't told unless you send the link.",
-                        style: SitaraType.body(12.5, color: SitaraColors.muted)),
-                ],
+                    const SizedBox(height: 26),
+                    // Paid feature, fake door without a price (D3).
+                    FakeDoorTile(
+                      id: 'pair_deep',
+                      title: 'How you two really are together',
+                      subtitle: 'Where you click, where you clash, your best days this month, and the pattern over a year.',
+                      onTap: (id, title) => showFakeDoorSheet(context, id: id, title: title),
+                    ),
+                    const SizedBox(height: 28),
+                    if (!f.joined)
+                      Text("Only you can see this. ${f.name} isn't told unless you send the link.",
+                          style: SitaraType.body(12.5, color: SitaraColors.muted)),
+                  ],
+                ),
               );
             },
           ),
+        ),
+      ]),
+    );
+  }
+}
+
+class _DaySwitch extends StatelessWidget {
+  const _DaySwitch({required this.day, required this.onDay});
+  final int day;
+  final ValueChanged<int> onDay;
+
+  @override
+  Widget build(BuildContext context) {
+    Widget pill(String label, int d) => Expanded(
+          child: Semantics(
+            selected: day == d,
+            button: true,
+            child: GestureDetector(
+              onTap: () => onDay(d),
+              behavior: HitTestBehavior.opaque,
+              child: AnimatedContainer(
+                duration: SitaraMotion.quick,
+                height: 42,
+                alignment: Alignment.center,
+                decoration: BoxDecoration(
+                  color: day == d ? SitaraColors.paper : Colors.transparent,
+                  borderRadius: BorderRadius.circular(999),
+                ),
+                child: Text(label,
+                    style: SitaraType.body(15,
+                        color: day == d ? SitaraColors.ink : SitaraColors.muted,
+                        weight: day == d ? FontWeight.w600 : FontWeight.w400)),
+              ),
+            ),
+          ),
+        );
+    return Container(
+      padding: const EdgeInsets.all(4),
+      decoration: BoxDecoration(color: SitaraColors.paperDeep, borderRadius: BorderRadius.circular(999)),
+      child: Row(children: [pill('Today', 0), pill('Tomorrow', 1)]),
+    );
+  }
+}
+
+/// One day of "You and Riya": the hour, the day together, good for you two, easier another day.
+class _PairDayView extends StatelessWidget {
+  const _PairDayView({
+    required this.f,
+    required this.pd,
+    required this.today,
+    required this.tomorrow,
+    required this.onTomorrow,
+    required this.onAsk,
+  });
+  final Person f;
+  final PairDay pd;
+  final bool today;
+  final PairDay? tomorrow;
+  final VoidCallback? onTomorrow;
+  final VoidCallback onAsk;
+
+  @override
+  Widget build(BuildContext context) {
+    final now = DateTime.now();
+    bool over(String iso) => !DateTime.parse(iso).isAfter(now);
+    final passed = today && pd.hasHour && over(pd.hourEnd!);
+    final timeKnown = f.joined || f.timeKnown();
+    final when = today ? 'today' : 'tomorrow';
+    final easiest = pd.lane
+        .where((x) => x.word == 'Easy for you both' && !(today && over(x.end)))
+        .map((x) => x.id)
+        .firstOrNull;
+    return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+      const SectionLabel('Your hour together'),
+      const SizedBox(height: 8),
+      if (pd.hasHour && !passed) ...[
+        Text(formatSpan(pd.hourStart!, pd.hourEnd!), style: SitaraType.display(38, color: SitaraColors.dusk)),
+        if (pd.theirStart != null && pd.theirEnd != null) ...[
+          const SizedBox(height: 2),
+          Text("${f.name}'s time${pd.theirCity == null ? '' : ' in ${pd.theirCity}'}: ${formatSpan(pd.theirStart!, pd.theirEnd!)}",
+              style: SitaraType.body(13.5, color: SitaraColors.dusk)),
+        ],
+        if (pd.suits != null) ...[
+          const SizedBox(height: 8),
+          Text('Good for ${pd.suits}.', style: SitaraType.body(16.5)),
+        ],
+        const SizedBox(height: 6),
+        Text('You are both in an easy stretch then.', style: SitaraType.body(13.5, color: SitaraColors.muted)),
+      ] else if (passed) ...[
+        // After the hour (Hitesh, 11 Dec 2026): stay on Today, the time in grey, and a way to tomorrow.
+        Text('Was ${formatSpan(pd.hourStart!, pd.hourEnd!)}', style: SitaraType.display(26, color: SitaraColors.muted)),
+        const SizedBox(height: 6),
+        Text("Today's hour together has passed.", style: SitaraType.body(14, color: SitaraColors.muted)),
+        if (onTomorrow != null)
+          Align(
+            alignment: Alignment.centerLeft,
+            child: QuietButton(label: "See tomorrow's hour together", color: SitaraColors.dusk, onPressed: onTomorrow!),
+          ),
+      ] else if (!timeKnown) ...[
+        Text(easiest == null ? 'Most of $when is done. Check back tomorrow.' : 'The $easiest is the easiest stretch for you both.',
+            style: SitaraType.display(23)),
+        const SizedBox(height: 10),
+        Text("With ${f.name}'s birth time, Sitara can find the exact hour you share.",
+            style: SitaraType.body(14.5, color: SitaraColors.muted)),
+        const SizedBox(height: 14),
+        SitaraButton(label: 'Ask ${f.name} for the exact hour', onPressed: onAsk),
+        const SizedBox(height: 6),
+        Text("${f.name} adds it in Sitara. You won't see it.", style: SitaraType.body(12.5, color: SitaraColors.muted)),
+      ] else ...[
+        Text('No single hour suits you both $when.', style: SitaraType.display(23)),
+        const SizedBox(height: 8),
+        Text(
+            [
+              if (easiest != null) 'The $easiest is still the easiest stretch for you both.',
+              if (today && tomorrow?.hasHour == true) 'Tomorrow has one: ${formatSpan(tomorrow!.hourStart!, tomorrow!.hourEnd!)}.',
+            ].join(' '),
+            style: SitaraType.body(14.5, color: SitaraColors.muted)),
+      ],
+      if (pd.lane.isNotEmpty) ...[
+        const SizedBox(height: 28),
+        const SectionLabel('Your day together'),
+        const SizedBox(height: 10),
+        Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          for (final (i, x) in pd.lane.indexed) ...[
+            if (i > 0) const SizedBox(width: 4),
+            Expanded(child: _LaneCell(part: x, done: today && over(x.end))),
+          ],
+        ]),
+      ],
+      if (pd.good.isNotEmpty) ...[
+        const SizedBox(height: 26),
+        const SectionLabel('Good for you two'),
+        for (final line in pd.good) _Dot(line: line, color: SitaraColors.strong),
+      ],
+      if (pd.easier.isNotEmpty) ...[
+        const SizedBox(height: 22),
+        const SectionLabel('Easier another day'),
+        for (final line in pd.easier) _Dot(line: line, color: SitaraColors.careful),
+      ],
+      if (pd.hasHour && !passed) ...[
+        const SizedBox(height: 26),
+        Builder(
+          builder: (ctx) => SitaraButton(label: 'Send this to ${f.name}', onPressed: () => showPairCard(ctx, f, pd, today: today)),
+        ),
+        const SizedBox(height: 8),
+        Center(
+          child: Text('Sends a card with your hour and what it suits. No birth details, no signs.',
+              textAlign: TextAlign.center, style: SitaraType.body(12.5, color: SitaraColors.muted)),
+        ),
+      ],
+    ]);
+  }
+}
+
+class _LaneCell extends StatelessWidget {
+  const _LaneCell({required this.part, required this.done});
+  final LanePart part;
+  final bool done;
+
+  @override
+  Widget build(BuildContext context) {
+    final color = switch (part.word) {
+      'Easy for you both' => SitaraColors.good,
+      'Slow for you both' => SitaraColors.careful,
+      _ => SitaraColors.paperDeep,
+    };
+    final name = '${part.id[0].toUpperCase()}${part.id.substring(1)}';
+    return Opacity(
+      opacity: done ? 0.5 : 1,
+      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        Container(height: 10, decoration: BoxDecoration(color: color, borderRadius: BorderRadius.circular(5))),
+        const SizedBox(height: 6),
+        Text(name, style: SitaraType.body(12, color: SitaraColors.muted)),
+        Text(done ? 'done' : part.word, style: SitaraType.body(13.5)),
+      ]),
+    );
+  }
+}
+
+class _Dot extends StatelessWidget {
+  const _Dot({required this.line, required this.color});
+  final String line;
+  final Color color;
+
+  @override
+  Widget build(BuildContext context) => Padding(
+        padding: const EdgeInsets.only(top: 10),
+        child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Padding(
+            padding: const EdgeInsets.only(top: 7),
+            child: Container(width: 7, height: 7, decoration: BoxDecoration(color: color, shape: BoxShape.circle)),
+          ),
+          const SizedBox(width: 10),
+          Expanded(child: Text(line, style: SitaraType.body(15.5))),
+        ]),
+      );
+}
+
+/// On a joined friend's day (Home, 1.0.3): your hour together, in place of the rough "good window"
+/// worked out without their birth time, which differed from the hour on their own phone (Hitesh,
+/// 10 Dec 2026). Taps through to "You and Riya".
+class HourTogetherBlock extends StatefulWidget {
+  const HourTogetherBlock({super.key, required this.profile, required this.person, required this.day});
+  final ProfileController profile;
+  final Person person;
+  final int day; // 0 today, 1 tomorrow
+
+  @override
+  State<HourTogetherBlock> createState() => _HourTogetherBlockState();
+}
+
+class _HourTogetherBlockState extends State<HourTogetherBlock> {
+  late Future<SharedDay?> _s = sharedDayFor(widget.profile, widget.person);
+
+  @override
+  void didUpdateWidget(HourTogetherBlock old) {
+    super.didUpdateWidget(old);
+    if (old.person.id != widget.person.id) _s = sharedDayFor(widget.profile, widget.person);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final f = widget.person;
+    return FutureBuilder<SharedDay?>(
+      future: _s,
+      builder: (context, snap) {
+        final s = snap.data;
+        final pd = widget.day == 0 ? s?.today : s?.tomorrow;
+        final passed = widget.day == 0 && pd != null && pd.hasHour && !DateTime.parse(pd.hourEnd!).isAfter(DateTime.now());
+        final String title, line;
+        if (pd == null) {
+          title = snap.connectionState == ConnectionState.done ? 'Not ready yet' : '';
+          line = '';
+        } else if (passed) {
+          title = 'Was ${formatSpan(pd.hourStart!, pd.hourEnd!)}';
+          line = "Today's hour together has passed.";
+        } else if (pd.hasHour) {
+          title = formatSpan(pd.hourStart!, pd.hourEnd!);
+          line = pd.suits == null ? '' : 'Good for ${pd.suits}.';
+        } else {
+          title = 'No single hour';
+          line = 'No hour suits you both ${widget.day == 0 ? 'today' : 'tomorrow'}.';
+        }
+        return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          InkWell(
+            borderRadius: BorderRadius.circular(20),
+            onTap: () => Navigator.of(context).push(calmRoute(FriendScreen(personId: f.id), duration: SitaraMotion.calm)),
+            child: Container(
+              width: double.infinity,
+              padding: const EdgeInsets.fromLTRB(18, 16, 18, 14),
+              decoration: BoxDecoration(color: SitaraColors.paperDeep, borderRadius: BorderRadius.circular(20)),
+              child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                const SectionLabel('Your hour together'),
+                const SizedBox(height: 4),
+                Text(title, style: SitaraType.display(passed ? 24 : 30, color: passed ? SitaraColors.muted : SitaraColors.dusk)),
+                if (line.isNotEmpty) ...[
+                  const SizedBox(height: 4),
+                  Text(line, style: SitaraType.body(15)),
+                ],
+                const SizedBox(height: 10),
+                Text('See your day together', style: SitaraType.body(15, color: SitaraColors.dusk)),
+              ]),
+            ),
+          ),
+          const SizedBox(height: 12),
+          Text("${f.name}'s own good hours need ${f.name}'s birth time, which stays on ${f.name}'s phone.",
+              style: SitaraType.body(13, color: SitaraColors.muted)),
+        ]);
+      },
+    );
+  }
+}
+
+/// The words for the card's message. First person, with the day said plainly, because the friend
+/// reads it later and as themselves. When they live elsewhere, their own clock time.
+String pairCardText(PairDay pd, {required bool today}) {
+  final theirs = pd.theirStart != null && pd.theirEnd != null;
+  final span = theirs ? formatSpan(pd.theirStart!, pd.theirEnd!) : formatSpan(pd.hourStart!, pd.hourEnd!);
+  return 'Our hour ${today ? 'today' : 'tomorrow'} is $span${theirs ? ' your time' : ''}. ${pd.ask ?? ''}'.trim();
+}
+
+/// "Send this to Riya" (1.0.3): a 4:5 card that reads as an invitation, never a report. Both
+/// names, the hour, the invitation and what the hour suits, the day together. Nothing to hold off
+/// on, no signs, no birth details.
+Future<void> showPairCard(BuildContext context, Person f, PairDay pd, {required bool today}) {
+  return showDialog<void>(
+    context: context,
+    barrierColor: SitaraColors.ink.withValues(alpha: 0.55),
+    builder: (_) => _PairCardDialog(f: f, pd: pd, today: today, me: ProfileScope.read(context).name),
+  );
+}
+
+class _PairCardDialog extends StatefulWidget {
+  const _PairCardDialog({required this.f, required this.pd, required this.today, required this.me});
+  final Person f;
+  final PairDay pd;
+  final bool today;
+  final String me;
+
+  @override
+  State<_PairCardDialog> createState() => _PairCardDialogState();
+}
+
+class _PairCardDialogState extends State<_PairCardDialog> {
+  final _key = GlobalKey();
+  bool _busy = false;
+
+  Future<void> _share() async {
+    setState(() => _busy = true);
+    try {
+      final box = _key.currentContext!.findRenderObject() as RenderRepaintBoundary;
+      final img = await box.toImage(pixelRatio: 1080 / box.size.width);
+      final bytes = (await img.toByteData(format: ui.ImageByteFormat.png))!.buffer.asUint8List();
+      final res = await Share.shareXFiles(
+        [XFile.fromData(bytes, mimeType: 'image/png', name: 'sitara-our-hour.png')],
+        text: pairCardText(widget.pd, today: widget.today),
+        sharePositionOrigin: mounted ? shareOrigin(context) : null,
+      );
+      if (res.status != ShareResultStatus.dismissed) Analytics.log('share_card', {'what': 'pair', 'day': widget.today ? 'today' : 'tomorrow'});
+    } catch (e) {
+      if (mounted) shareFailed(context, e, 'pair card');
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final w = MediaQuery.sizeOf(context).width * 0.78;
+    final pd = widget.pd;
+    final me = widget.me.trim().isEmpty ? 'Me' : widget.me.trim().split(RegExp(r'\s+')).first;
+    final theirs = pd.theirStart != null && pd.theirEnd != null;
+    return Dialog(
+      backgroundColor: Colors.transparent,
+      elevation: 0,
+      child: Column(mainAxisSize: MainAxisSize.min, children: [
+        RepaintBoundary(
+          key: _key,
+          child: Container(
+            width: w,
+            height: w * 5 / 4,
+            decoration: BoxDecoration(color: SitaraColors.paper, borderRadius: BorderRadius.circular(18)),
+            padding: EdgeInsets.fromLTRB(w * 0.08, w * 0.09, w * 0.08, w * 0.06),
+            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              // The date, not "today": the card is often opened later.
+              Text(formatContractDate(pd.date).toUpperCase(), style: SitaraType.label(w * 0.03, color: SitaraColors.dusk)),
+              SizedBox(height: w * 0.025),
+              Text('$me and ${widget.f.name}', style: SitaraType.display(w * 0.085)),
+              SizedBox(height: w * 0.05),
+              Text(widget.today ? 'OUR HOUR TOGETHER' : 'OUR HOUR TOMORROW', style: SitaraType.label(w * 0.03)),
+              SizedBox(height: w * 0.01),
+              Text(theirs ? '${formatSpan(pd.hourStart!, pd.hourEnd!)} for me' : formatSpan(pd.hourStart!, pd.hourEnd!),
+                  style: SitaraType.display(w * (theirs ? 0.07 : 0.095), color: SitaraColors.dusk)),
+              if (theirs)
+                Text('${formatSpan(pd.theirStart!, pd.theirEnd!)} for you', style: SitaraType.display(w * 0.07, color: SitaraColors.dusk)),
+              if (pd.ask != null) ...[
+                SizedBox(height: w * 0.02),
+                Text(pd.ask!, style: SitaraType.display(w * 0.058)),
+              ],
+              if (pd.suits != null)
+                Text('Good for ${pd.suits}.', style: SitaraType.body(w * 0.04, color: SitaraColors.inkSoft)),
+              const Spacer(),
+              if (pd.lane.isNotEmpty)
+                Row(children: [
+                  for (final (i, x) in pd.lane.indexed) ...[
+                    if (i > 0) SizedBox(width: w * 0.01),
+                    Expanded(
+                      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                        Container(
+                          height: w * 0.02,
+                          decoration: BoxDecoration(
+                            color: switch (x.word) {
+                              'Easy for you both' => SitaraColors.good,
+                              'Slow for you both' => SitaraColors.careful,
+                              _ => SitaraColors.paperDeep,
+                            },
+                            borderRadius: BorderRadius.circular(4),
+                          ),
+                        ),
+                        SizedBox(height: w * 0.01),
+                        Text('${x.id[0].toUpperCase()}${x.id.substring(1)}', style: SitaraType.body(w * 0.028, color: SitaraColors.muted)),
+                      ]),
+                    ),
+                  ],
+                ]),
+              if (pd.good.isNotEmpty) ...[
+                SizedBox(height: w * 0.03),
+                Text('Also good for us: ${pd.good.first[0].toLowerCase()}${pd.good.first.substring(1)}',
+                    style: SitaraType.body(w * 0.034)),
+              ],
+              SizedBox(height: w * 0.035),
+              Container(height: 1, color: SitaraColors.paperDeep),
+              SizedBox(height: w * 0.025),
+              Row(crossAxisAlignment: CrossAxisAlignment.end, children: [
+                Image.asset('assets/brand/wordmark.png', height: w * 0.06),
+                const Spacer(),
+                Text('sitara.today', style: SitaraType.body(w * 0.032, color: SitaraColors.muted)),
+              ]),
+            ]),
+          ),
+        ),
+        const SizedBox(height: 18),
+        SizedBox(
+          width: w,
+          child: SitaraButton(label: _busy ? 'Getting it ready' : 'Send', dark: true, onPressed: _busy ? null : _share),
         ),
       ]),
     );

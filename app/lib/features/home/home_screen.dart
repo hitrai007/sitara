@@ -25,6 +25,7 @@ import 'ask_sitara.dart';
 import 'good_wish.dart';
 import 'greeting_line.dart';
 import '../people/invite_compose.dart';
+import '../people/friend_screen.dart' show HourTogetherBlock;
 import '../onboarding/onboarding_flow.dart';
 import '../../services/account_gone.dart';
 import '../../services/analytics.dart';
@@ -38,6 +39,8 @@ import '../../services/push.dart';
 import '../settings/note_time_sheet.dart';
 import 'engine_consent.dart';
 import '../../widgets/starfield.dart';
+import '../../widgets/pull_refresh.dart';
+import '../../core/refresh_lines.dart';
 
 /// Home (D22, D23, D35): headline big, fuller reading below by scrolling, then "What can you do"
 /// and "Why this" expanding in place. One screen, one gesture.
@@ -54,6 +57,7 @@ enum HourState { before, during, after }
 
 class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
   final _scroll = ScrollController();
+  final _pull = PullState(); // pull to refresh (1.0.3)
   final _remedyKey = GlobalKey();
   // Sections of the reading, for "how far down did people read" (analytics, counts only).
   final _sections = {for (final s in kReadSections) s: GlobalKey()};
@@ -244,7 +248,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
   /// v0.7.0 friend loop, on opening the day:
   /// 1. Arrived from someone's link: ask once whether to share good hours with them.
   /// 2. Someone joined from your link: their real details replace the ones you typed.
-  Future<void> _friendLoop() async {
+  Future<List<String>> _friendLoop({bool quiet = false}) async {
     final p = ProfileScope.read(context);
     final store = LocalStore.instance;
     final pending = store.pendingInvite;
@@ -256,7 +260,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
       _askingInvite = false;
     }
     final links = await InviteService.joined();
-    if (!mounted || links.isEmpty) return;
+    if (!mounted || links.isEmpty) return const [];
     final newly = <String>[];
     p.update((p) {
       for (final l in links) {
@@ -281,15 +285,40 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
         newly.add(f.name);
       }
     });
-    if (newly.isNotEmpty && mounted) {
-      // A soft note in place of a push until notifications exist.
-      ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-        behavior: SnackBarBehavior.floating,
-        backgroundColor: SitaraColors.ink,
-        content: Text('${newly.join(' and ')} joined. Your shared hours are sharper now.',
-            style: SitaraType.body(14, color: SitaraColors.paper)),
-      ));
+    // Said in the greeting's place under the arc (1.0.3), like every pull-to-refresh line. A pull
+    // says it itself, so it passes quiet.
+    if (newly.isNotEmpty && mounted && !quiet) _pull.say(joinedLine(newly));
+    return newly;
+  }
+
+  /// Pull to refresh on Home (1.0.3, docs/pair-view.md section 4): really checks for a friend who
+  /// joined, a new day, readings and (on someone's day) their day again, then says one line.
+  Future<String?> _onPull(RefreshSpot spot, String name) async {
+    final p = ProfileScope.read(context);
+    String quiet() => RefreshTalk.instance.next(
+        spot: spot, visit: LocalStore.instance.openSerial, dayNumber: DateTime.now().difference(DateTime(2026)).inDays, name: name);
+    if (!Engine.servesSelf(p)) return quiet();
+    final e = Engine.instance!;
+    final wasOffline = e.trouble.value == 'offline';
+    final active = p.activePerson;
+    if (active != null) PersonDays.forget(active, fallbackCity: p.currentPlace);
+    final r = await Future.wait<Object>([_friendLoop(quiet: true), e.pull()]);
+    if (!mounted) return null;
+    final joined = r[0] as List<String>;
+    final changed = r[1] as bool;
+    if (joined.isNotEmpty) return joinedLine(joined);
+    if (!e.lastPullOk) return offlineLine;
+    if (_shownBase != null && _shownBase != _baseDate(p)) {
+      unawaited(e.opened(source: 'pull'));
+      setState(() => _day = 0);
+      return newDayLine;
     }
+    if (changed || active != null) setState(() => _loadedKey = null);
+    if (wasOffline) {
+      e.trouble.value = null;
+      return backOnlineLine;
+    }
+    return quiet();
   }
 
   /// Testers who tapped "Yes, please" on the old "almost ready" card asked for this, so once the
@@ -373,6 +402,9 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
     final p = ProfileScope.read(context);
     if (!Engine.servesSelf(p)) return;
     unawaited(Engine.instance!.opened(source: _openSource()));
+    // Someone may have joined from your invite while you were away (1.0.3): before, this was checked
+    // only when the app started, so a friend joining showed only after closing and reopening it.
+    if (p.onboarded) unawaited(_friendLoop());
     setState(() {}); // the clock has moved on; build() goes to Today when the date has changed
   }
 
@@ -389,6 +421,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
     _minute?.cancel();
     InviteService.linkArrived.removeListener(_onInviteLink);
     _scroll.dispose();
+    _pull.dispose();
     super.dispose();
   }
 
@@ -638,6 +671,8 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                   onFakeDoor: _openFakeDoor,
                   onEdit: _editDetails,
                   onState: (s) => _state = s,
+                  pull: _pull,
+                  onPull: _onPull,
                     ),
                   ),
                 ),
@@ -711,7 +746,12 @@ class _ReadingView extends StatelessWidget {
     required this.onFakeDoor,
     required this.onEdit,
     required this.onState,
+    required this.pull,
+    required this.onPull,
   });
+
+  final PullState pull;
+  final Future<String?> Function(RefreshSpot spot, String name) onPull;
 
   final bool whole; // arrives as one piece, no line by line entrance
   final bool greetingFirst; // the greeting lands before the rest (1.0.2)
@@ -798,9 +838,19 @@ class _ReadingView extends StatelessWidget {
         : reading.smallThing;
     final sr = daily.sunrise == null ? 6 * 60 : LocalClock.fromIso(daily.sunrise!).hour * 60 + LocalClock.fromIso(daily.sunrise!).minute;
 
-    return CustomScrollView(
+    final firstName = name.trim().isEmpty ? '' : name.trim().split(RegExp(r'\s+')).first;
+    final spot = spotFor(
+      day: day,
+      someoneElse: person != null,
+      minutes: clock ?? 12 * 60,
+      slowerDay: reading.tone == 'careful' || reading.tone == 'rough',
+    );
+    return PullToRefresh(
+      state: pull,
+      onRefresh: () => onPull(spot, firstName),
+      child: CustomScrollView(
       controller: scroll,
-      physics: const BouncingScrollPhysics(),
+      physics: const BouncingScrollPhysics(parent: AlwaysScrollableScrollPhysics()),
       slivers: [
         SliverSafeArea(
           bottom: false,
@@ -825,7 +875,7 @@ class _ReadingView extends StatelessWidget {
                         daily: daily, reading: reading, nowMinutes: nowMin, state: state, tomorrow: v5?.tomorrow);
                   },
                   child: Column(children: [
-                    DayArc(fraction: () {
+                    DayArc(pull: pull, fraction: () {
                       if (day != 0) return day < 0 ? 1.0 : 0.0;
                       final n = daily.sunrise == null ? nowMin : cityMinutesNow(daily.sunrise!, debugOverride: p.debugMinutes);
                       return (n - sr) / (22 * 60 - sr);
@@ -836,7 +886,7 @@ class _ReadingView extends StatelessWidget {
                 // A quiet greeting with the name (1.0.0). Tap to see someone else's day.
                 FadeRise(
                   still: whole,
-                  child: Row(children: [
+                  child: PullLine(state: pull, otherwise: Row(children: [
                     Expanded(
                       child: Align(
                         alignment: Alignment.centerLeft,
@@ -870,7 +920,7 @@ class _ReadingView extends StatelessWidget {
                         onPressed: () => showShareMenu(context, headline: headline, block: reading.wish, date: daily.date),
                         icon: const Icon(Icons.ios_share_rounded, size: 20, color: SitaraColors.muted),
                       ),
-                  ]),
+                  ])),
                 ),
               ],
             ),
@@ -914,12 +964,8 @@ class _ReadingView extends StatelessWidget {
                   const SizedBox(height: 18),
                   _BirthTimeNudge(name: name, onAdd: onEdit, onAsk: () => showInviteComposer(context, person: person)),
                 ],
-                // Joined from your invite: their birth time stays with them (6 Dec 2026).
-                if (person != null && person.joined && !timeKnown) ...[
-                  const SizedBox(height: 14),
-                  Text("$name's own hours use $name's birth time, so only $name sees those. You see the hour you share.",
-                      style: SitaraType.body(13.5, color: SitaraColors.muted)),
-                ],
+                // Joined from your invite: their birth time stays with them (6 Dec 2026), so instead of
+                // a rough window worked out without it, the hour you share shows below (1.0.3).
                 if (day < 0 && person == null) ...[
                   const SizedBox(height: 22),
                   _YesterdayCheck(date: daily.date, tone: reading.tone, onToday: () => onDay(0)),
@@ -927,6 +973,8 @@ class _ReadingView extends StatelessWidget {
                 const SizedBox(height: 34),
                 if (day < 0)
                   const SizedBox.shrink()
+                else if (person != null && person.joined && !timeKnown && Engine.servesSelf(p))
+                  HourTogetherBlock(key: ValueKey('together-${person.id}-$day'), profile: p, person: person, day: day)
                 else if (daily.hasWindows)
                   FadeRise(
                     still: whole,
@@ -1057,6 +1105,7 @@ class _ReadingView extends StatelessWidget {
           ),
         ),
       ],
+    ),
     );
   }
 }

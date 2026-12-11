@@ -1240,6 +1240,22 @@ said yes to the old card get "Your daily note is ready" once.
 **Someone else's day** uses the engine's `home_third` copy ("it isn't Richa", "the people around
 them"), swapped in by `Reading.personalised` (since 1.0.0 in the good hour lines too; before, they could show a raw "{name}"); "How you feel" becomes "How Richa feels".
 
+**Pull to refresh (1.0.3, `widgets/pull_refresh.dart`, `core/refresh_lines.dart`; why and all lines in
+`docs/pair-view.md` section 4).** Pull Home down past the top (Yesterday, Today, Tomorrow, or someone's
+day) and let go: the app checks for friends who joined, your readings on the server, a new day in your
+city and, on someone's day, their day again. There is no Material spinner: the day arc's dot drops
+straight down from where it sits on the arc, breathes while the check runs (at least 600ms) and springs
+back. Then one line takes the greeting's place for 5 to 6 seconds. Something that really changed comes
+first ("Richa joined. Your hour together is ready.", "A new day has started. This is today's reading.",
+"Can't connect right now. This is the reading you already have."). Otherwise readings never change, so
+Sitara answers in two lines per visit: first "Still today's reading. It stays the same all day.", then a
+pointer ("Tomorrow's reading is on the Tomorrow tab, whenever you want it."), which then stays for the rest
+of the visit. The pair of lines depends on the moment (slower day, late, after midnight, Tomorrow,
+Yesterday, someone's day), never on how often you pull; one count per visit across all screens; a pull
+within 2 seconds does not move on. Why two: Hitesh wanted a small conversation, Grok warned that a new
+line on every pull is a slot machine (G1). A light haptic tick at the pull threshold; screen readers hear
+the line and get a Refresh action; Reduce Motion stops the breathing.
+
 ### 8.4 People and the friend loop (`features/people/`, v0.7.0)
 
 `showDayForSheet`: rows for you (labelled "You"), then each friend with an avatar and "Joined" or
@@ -1410,6 +1426,36 @@ security-definer `get_invite` and `accept_invite`. Every call is best effort (`s
 **Privacy:** details you add stay on the phone. Your own details go to the server only when you send
 an invite; a friend's go only when they say yes. No contacts upload, no "friend is having a bad day",
 no percentages, no streaks, no invite-to-unlock.
+
+**"You and Riya" with substance (1.0.3, 11 Dec 2026; full detail in `docs/pair-view.md`).** Hitesh
+found the pair view thin on 1.0.2 (25): one generic line, "An easier evening for you both", and no hour
+after 8pm. Now: a Today / Tomorrow switch; **your hour together**, large, with what it suits for two
+people ("Good for a slow meal, or a long talk with phones away.") and, when the friend lives elsewhere,
+their own clock time; after the hour has passed it stays on Today as "Was 6 to 7pm" in grey with a "See
+tomorrow's hour together" link (never a jump to Tomorrow, because people read the big time as today's);
+**your day together** (Morning, Afternoon, Evening: "Easy for you both", "Even", "Slow for you both");
+**good for you two** (2 to 3 lines) and **easier another day** (1 to 2 lines, pace and plans only, never
+a topic such as money or family, so no line can be quoted in an argument); and **Send this to Riya**, a
+4:5 card that reads as an invitation ("6 to 7pm. Dinner, or chai?"), never with anything to hold off on,
+signs or birth details. All the words come from the server (`engine/src/paircontent.ts`, via `person`'s
+`shared[].words`), fit any pair (partner, parent, flatmate, friend; never assume you live together) and
+are never split per person. Preview data (no engine) uses general stand-in lines.
+
+**A joined friend's day shows your hour together (1.0.3).** Their birth time never reaches your phone, so
+their day on your phone is worked out without it, and its "good window" differed from the good hour on
+their own phone (Hitesh and Richa, 10 Dec). For a joined friend (`person.joined`, no time on this phone)
+the hours block is replaced by `HourTogetherBlock` (your hour together, what it suits, "See your day
+together"), with "Riya's own good hours need Riya's birth time, which stays on Riya's phone."
+
+**Consent line (1.0.3).** The join sheet says "Hitesh will see your hour and your day together. Hitesh
+won't see your birth time." (was "the hour you share each day"), because the day lines come from both
+charts. The joiner's app sends `consent: 2` with its details; the server gives the day lines only to such
+links, older links get the hour only. The server also stopped sending each person's own band per part.
+
+**Pull to refresh and the join check on return (1.0.3).** A friend joining used to show only after
+restarting the app: the join check (`_friendLoop`) ran only when Home first opened. It now also runs every
+time the app comes back to the screen, silently unless someone joined ("Richa joined. Your hour together
+is ready.", said under the day arc). Pull to refresh works on the pair view too; see 8.3, "Pull to refresh".
 
 ### 8.5 Settings and account (`features/settings/`, `services/auth.dart`)
 

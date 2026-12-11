@@ -70,8 +70,12 @@ Deno.serve(async (req) => {
       const myToday = localNow(me.city.tz).date;
       const them = linked ?? natal;
       const hourOnly = linked !== null && !dayConsent;
+      // Never each person's own band per part (it would show a joined friend's own day): only
+      // whether the part is easy for both (1.0.3; before, `mine` and `theirs` were sent too).
       // deno-lint-ignore no-explicit-any
-      const trim = (d: any) => hourOnly ? { ...d, words: { suits: d.words.suits, ask: d.words.ask, lane: [], good: [], easier: [] }, hour_only: true } : d;
+      const both = (d: any) => ({ ...d, parts: d.parts.map(({ mine: _m, theirs: _t, ...rest }: any) => rest) });
+      // deno-lint-ignore no-explicit-any
+      const trim = (d: any) => both(hourOnly ? { ...d, words: { suits: d.words.suits, ask: d.words.ask, lane: [], good: [], easier: [] }, hour_only: true } : d);
       // 1.0.3 reads `hour_day`, the whole day's best hour (its words describe it), so after it has passed the app
       // says "Was 6 to 7pm", like your own good hour, and the hour never moves once seen. `hour` stays
       // the best one still ahead, for 1.0.2 and older (11 Dec 2026).

@@ -119,6 +119,12 @@ class PersonDays {
     return '${jsonEncode(body)}|${now.year}-${now.month}-${now.day}';
   }
 
+  /// Pull to refresh (1.0.3): drop the saved answer so the next [of] asks the server again.
+  static void forget(Person f, {Place? fallbackCity}) {
+    if (birthPlaceFor(f, fallbackCity) == null) return;
+    _cache.remove(_keyFor(body(f, fallbackCity)));
+  }
+
   /// True when [of] can answer at once, with no wait for the server.
   static bool has(Person f, {Place? fallbackCity}) =>
       birthPlaceFor(f, fallbackCity) != null && _cache.containsKey(_keyFor(body(f, fallbackCity)));

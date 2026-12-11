@@ -20,7 +20,7 @@ const DAY = e("yesterday", "today", "tomorrow");
 /** Where on the phone a fault happened (app_error.where). */
 export const APP_ERROR_WHERE = [
   "today", "yesterday", "tomorrow", "onboarding", "save", "person", "invite", "join",
-  "share_wish", "share_invite", "share_card", "card_upload", "note", "events", "version",
+  "share_wish", "share_invite", "share_card", "share_pair", "card_upload", "note", "events", "version",
 ] as const;
 /** What failed (app_error.code). */
 export const APP_ERROR_CODES = [
@@ -56,7 +56,8 @@ export const EVENT_RULES: Record<string, Record<string, Rule>> = {
   person_today: { on: bool },
   // Sharing and invites.
   share_menu: {},
-  share_card: {},
+  // Today's card, or (1.0.3) the "You and Riya" card with its day.
+  share_card: { what: e("today", "pair"), day: DAY },
   invite_sent: { story: e("birth_time", "new"), with_hour: bool },
   // The good wish. `ids` are line ids from the bank (wishlines.ts), never text.
   wish_shown: { mode: e("person", "open"), ids: { type: "ids" } },

@@ -18,7 +18,7 @@ Rect shareOrigin(BuildContext context) {
 /// When the share sheet can't open: a calm line instead of nothing, and the reason in the device log.
 void shareFailed(BuildContext context, Object error, String where) {
   debugPrint('Sitara share ($where): failed ($error)');
-  Analytics.error(switch (where) { 'today card' => 'share_card', 'invite' => 'share_invite', _ => 'share_wish' }, 'share_failed');
+  Analytics.error(switch (where) { 'today card' => 'share_card', 'pair card' => 'share_pair', 'invite' => 'share_invite', _ => 'share_wish' }, 'share_failed');
   if (!context.mounted) return;
   ScaffoldMessenger.maybeOf(context)?.showSnackBar(SnackBar(
     behavior: SnackBarBehavior.floating,

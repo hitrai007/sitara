@@ -2,6 +2,18 @@
 
 Versions match `app/pubspec.yaml` and annotated git tags. Details for developers: `docs/HANDBOOK.md`.
 
+## v1.0.3 (not built yet; branch `claude/project-thread-ijce7r`, approved by Hitesh 11 Dec 2026)
+
+- **"You and Riya" with substance** (`docs/pair-view.md`): Today and Tomorrow, your hour together and
+  what it suits for the two of you, your day together in three parts, good for you two, easier another
+  day, and a card to send them. After the hour it says "Was 6 to 7pm" and offers tomorrow's.
+- **A joined friend's day shows your hour together** instead of a rough window worked out without their
+  birth time, which differed from the hour on their own phone.
+- **Pull to refresh** on Home and "You and Riya": the day's dot drops and breathes, then one calm line.
+- **A friend joining shows when you come back to the app**, not only after restarting it.
+- **Consent line**: "will see your hour and your day together". Server: the day lines only for friends
+  who joined under it; each person's own band per part is no longer sent.
+
 ## v1.0.2 (build 25, not yet released; TestFlight builds 22 (9 Dec 2026, greeting changed within a visit) and 24 (10 Dec 2026, date and time wheels still stuttered as they rose in); build 23 was an APK only and had the Yesterday gap below)
 
 - **A greeting that notices the moment** (handbook 8.3): "Happy birthday", "Nice to meet you" on your

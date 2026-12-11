@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 
 import '../core/theme.dart';
 import 'package:flutter/scheduler.dart';
+import 'pull_refresh.dart';
 
 /// Motion theme (approved 2 Dec 2026): slow motion where there is no reading, stillness where
 /// there is. Dots drift a few pixels per second on their own slow paths, as if through a thick
@@ -199,10 +200,14 @@ class _ConvergePainter extends CustomPainter {
 /// A thin arc across the day with the lavender Bindu dot at "now". It moves with time (checked
 /// once a minute), so the day feels alive without anything on the reading moving.
 class DayArc extends StatefulWidget {
-  const DayArc({super.key, required this.fraction, this.color = const Color(0xFF6F5FA8), this.track});
+  const DayArc({super.key, required this.fraction, this.color = const Color(0xFF6F5FA8), this.track, this.pull});
   final double Function() fraction; // 0 at the start of the day, 1 at its end
   final Color color;
   final Color? track;
+
+  /// Pull to refresh (1.0.3): the dot drops straight down from its place on the arc as you pull,
+  /// breathes while the check runs, then springs back. It never jumps to the middle.
+  final PullState? pull;
 
   @override
   State<DayArc> createState() => _DayArcState();
@@ -263,19 +268,46 @@ class _DayArcState extends State<DayArc> with WidgetsBindingObserver {
         tween: Tween(end: _f.clamp(0.0, 1.0)),
         duration: lessMotion(context) ? Duration.zero : SitaraMotion.glide,
         curve: SitaraMotion.ease,
-        builder: (_, f, __) => CustomPaint(painter: _ArcPainter(f, widget.color, widget.track ?? const Color(0xFFE2DBD0))),
+        builder: (_, f, __) {
+          final pull = widget.pull;
+          final arc = CustomPaint(painter: _ArcPainter(f, widget.color, widget.track ?? const Color(0xFFE2DBD0)));
+          if (pull == null) return arc;
+          return ListenableBuilder(
+            listenable: Listenable.merge([pull.drop, pull.busy]),
+            builder: (context, _) {
+              final d = pull.drop.value, busy = pull.busy.value;
+              if (d == 0 && !busy) return arc;
+              return LayoutBuilder(builder: (context, box) {
+                final at = _ArcPainter.at(Size(box.maxWidth, 26), f.clamp(0.0, 1.0));
+                return Stack(clipBehavior: Clip.none, children: [
+                  CustomPaint(
+                      size: Size(box.maxWidth, 26),
+                      painter: _ArcPainter(f, widget.color, widget.track ?? const Color(0xFFE2DBD0), dot: false)),
+                  Positioned(
+                    left: at.dx - 9,
+                    top: at.dy - 9 + 26 * d,
+                    child: BreathingDot(breathing: busy, color: widget.color),
+                  ),
+                ]);
+              });
+            },
+          );
+        },
       ),
     );
   }
 }
 
 class _ArcPainter extends CustomPainter {
-  _ArcPainter(this.f, this.color, this.track);
+  _ArcPainter(this.f, this.color, this.track, {this.dot = true});
   final double f;
   final Color color;
   final Color track;
+  final bool dot; // false while pulling: the dot is drawn by DayArc, below its place
 
-  Offset _at(Size s, double t) {
+  Offset _at(Size s, double t) => at(s, t);
+
+  static Offset at(Size s, double t) {
     // A shallow arc: low at both ends, highest at midday.
     final x = s.width * t;
     final y = s.height - 4 - sin(pi * t) * (s.height - 10);
@@ -293,11 +325,12 @@ class _ArcPainter extends CustomPainter {
       ..style = PaintingStyle.stroke
       ..strokeWidth = 1
       ..color = track);
-    final dot = _at(size, f);
-    canvas.drawCircle(dot, 7, Paint()..color = color.withValues(alpha: 0.12));
-    canvas.drawCircle(dot, 3.6, Paint()..color = color);
+    if (!dot) return;
+    final c = _at(size, f);
+    canvas.drawCircle(c, 7, Paint()..color = color.withValues(alpha: 0.12));
+    canvas.drawCircle(c, 3.6, Paint()..color = color);
   }
 
   @override
-  bool shouldRepaint(_ArcPainter old) => old.f != f;
+  bool shouldRepaint(_ArcPainter old) => old.f != f || old.dot != dot;
 }

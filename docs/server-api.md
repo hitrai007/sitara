@@ -177,9 +177,20 @@ Response `200`:
   "time_known": true,
   "days": [ { "date": "2026-12-04", "facts": {}, "reading": {} }, { "date": "2026-12-05" }, { "date": "2026-12-06" } ],
   "shared": [
-    { "day": "today", "date": "2026-12-05", "hour": { "start": "...", "end": "..." },
-      "parts": [ { "id": "morning", "start": "...", "end": "...", "mine": "steady", "theirs": "good", "easy": true } ] },
-    { "day": "tomorrow", "date": "2026-12-06", "hour": null, "parts": [] }
+    { "day": "today", "date": "2026-12-05",
+      "hour": { "start": "...", "end": "...", "lord": "Venus" },
+      "hour_day": { "start": "2026-12-05T18:02:00+05:30", "end": "2026-12-05T19:01:00+05:30", "lord": "Venus" },
+      "hour_theirs": null,
+      "near": true,
+      "parts": [ { "id": "morning", "start": "...", "end": "...", "easy": true } ],
+      "words": {
+        "suits": "a slow meal or a small treat, together",
+        "ask": "Dinner?",
+        "lane": [ { "id": "morning", "start": "...", "end": "...", "word": "Easy for you both" } ],
+        "good": [ "Saying thank you for something small.", "Making plans for the weekend." ],
+        "easier": [ "Cramming too much in. One plan is plenty." ]
+      } },
+    { "day": "tomorrow", "date": "2026-12-06", "hour": null, "hour_day": null, "parts": [], "words": {} }
   ]
 }
 ```
@@ -193,12 +204,27 @@ Response `200`:
 - `confidence` is `"low"` and `time_known` false when the birth time is unknown: show the rougher-read
   nudge ("With Riya's birth time, Sitara can find the exact hour you share"). The reading's own lines
   already say "a window rather than an exact hour".
-- `shared` (null if the caller has no profile or consent yet): for today and tomorrow, each part of
-  the day with both people's bands (`easy` = steady or better for both, with no stuck stretch), and
-  `hour`, the one hora that suits both best, in the caller's city time. Today's `hour` is only ever
-  one that has not ended yet. `hour` is null when nothing suits both, or when the person's birth time
-  is unknown (D62: their birth time unlocks the exact hour); then use the first `easy` part still
-  ahead ("An easier evening for you both").
+- `shared` (null if the caller has no profile or consent yet): for today and tomorrow.
+  - `parts`: each part of the day with `easy` (steady or better for both, with no slow patch). Since
+    1.0.3 the server **no longer sends each person's own band** (`mine`, `theirs`): for a joined friend
+    that showed their own day part by part, which their consent never covered.
+  - `hour`: the one hora that suits both best, in the caller's city time, with the hora's planet
+    (`lord`). Today's `hour` is only ever one that has not ended yet (what 1.0.2 and older read).
+  - `hour_day` (1.0.3): the best hour over the **whole** day, ended or not. 1.0.3 reads this one, so
+    once it has passed the app says "Was 6 to 7pm" (like your own good hour), and the hour you saw
+    never moves to another one later in the day. `words` describe this hour.
+  - Both are null when nothing suits both, or when the person's birth time is unknown (D62: their birth
+    time unlocks the exact hour).
+  - `near` (1.0.3): both people are in the same city now (same zone, within about 50 km). When false,
+    `words.suits` is a call ("a proper catch-up call, not a quick one") and `hour_theirs` holds the same
+    hour on the friend's clock (`{start, end, city}`), for the card and the screen.
+  - `words` (1.0.3, engine/src/paircontent.ts, docs/pair-view.md): `suits` reads after "Good for ",
+    `ask` is the card's invitation, `lane` is the three parts worded for both at once ("Easy for you
+    both", "Even", "Slow for you both", never per person), `good` (2 to 3 lines) and `easier` (1 to 2
+    lines, pace and plans only, never a topic). The same day always gives the same words.
+  - `hour_only: true` and empty `lane`, `good`, `easier`: a friend who joined under the old consent line
+    ("will see the hour you share each day"). Only links whose `friend_links.invitee_details.consent`
+    is 2 or more (the 1.0.3 line "will see your hour and your day together") get the day lines.
 
 Errors: `401` not signed in; `400 {error: "bad birth details" | "bad city" | "no city"}`; `500 {error}`.
 

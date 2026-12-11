@@ -1211,6 +1211,13 @@ How the shared day works (`sharedDay` in `pair.ts`, reusable for any two people)
 - The exact hour needs the other person's birth time (D62); with an unknown time only the parts come
   back. On a 30-day test with two exact charts a shared hour exists on most days.
 
+- Words (1.0.3, `engine/src/paircontent.ts`, `docs/pair-view.md`): `pairDay` also returns `near` (same
+  city now), `words` (what the hour suits from the hour's planet, the day together worked for both,
+  good for you two from areas both score well on, easier another day from areas both score low on;
+  any pair, never per person, never a topic, a call when apart) and `hour_theirs` (the hour on the
+  other person's clock). `person` adds `hour_day` (the whole day's hour, for "Was 6 to 7pm") and
+  drops each person's own band per part.
+
 Planned later: push at the good hour
 (FCM).
 

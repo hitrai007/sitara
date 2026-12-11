@@ -7,6 +7,15 @@ Changes approved for the build after 1.0.0 go here, with the why. When an item s
 how Today arrives, the midnight fixes, Reduce Motion, both launch screens, the daily note card, the
 one-note-a-day docs and the iPhone privacy file. How and why: handbook 8.3 and `docs/daily-note.md` 8.
 
+## 1.0.3: "You and Riya" with substance, and pull to refresh (approved by Hitesh 11 Dec 2026)
+
+**Built on branch `claude/project-thread-ijce7r` (on top of 1.0.2 build 25), PR for review.** Hitesh's
+1.0.2 test with Richa joined (10 Dec): the pair view was thin, the hour on Richa's day differed from her
+phone, no hour together showed after 8pm, and a friend joining needed an app restart. What, why and every
+rule: `docs/pair-view.md`; handbook 8.3 (Pull to refresh) and 8.4. Needs, in order: Hitesh's review,
+merge, deploy of every function that imports `engine/src` (the `person` answer gains fields; old apps keep
+working), then the 1.0.3 build with the version bump, then the website privacy line with the store release.
+
 ## 1.0.2: a warm greeting that notices the moment, and lands first (approved by Hitesh 9 Dec 2026)
 
 **Built on branch `claude/project-thread-qy435i`; Hitesh holds the store release until 1.0.2 is approved.**

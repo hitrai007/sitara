@@ -120,6 +120,22 @@ The line above the headline is Sitara noticing you, not reading the sky. Full li
 - No facts, times, bands or advice: the headline under it carries those.
 - Nothing that shows counting: no "again", no "4 days", no "you usually".
 
+## Two people (Hitesh, Fable and Grok, 10 and 11 Dec 2026)
+
+Lines about you and someone else ("You and Riya", the pair card; `engine/src/paircontent.ts`):
+
+- Fit any pair: partner, parent, flatmate, friend, colleague. Never assume you live together.
+- Never split per person ("easy for you, slow for them" reads as blame). Say "for you both".
+- What is easier another day is about pace and plans, never a topic (no money, family, the future,
+  "the talk"), so a line can never be quoted in an argument. "Easier another day", not "Better left".
+- The card is an invitation, not a report: "6 to 7pm. Dinner, or chai?" Nothing to hold off on.
+- When the two live apart, suggest a call and show each person's own clock.
+
+## Pull to refresh (Hitesh, 11 Dec 2026)
+
+Plain and calm, never app-speak ("You're up to date", "Checked again" read like a server log). Two lines
+per visit, then the second stays. No "I". Full list: `app/lib/core/refresh_lines.dart`.
+
 ## Never
 
 1. Give an order in the headline, or invent a task to fill the line under it.
