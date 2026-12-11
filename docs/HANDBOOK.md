@@ -933,7 +933,7 @@ by the city's clock (`cityMinutesNow`, `hourStateFor`). Top to bottom:
      wrongly marked NOW before v0.9.4, the line under says what we read
      (`ourReadOfYesterday`: "We read it as a day that leaned towards the people around you."; it also reads the mind theme's "leans inward, towards ...", which left the line blank about one day in five before v0.9.5), then
      Easy, Mixed, Hard as three equal pills (own day only, `_YesterdayCheck`, saved as `checkin_<date>`).
-     Before a tap: "Just tap one. Your answer is saved only on this phone." (1.0.4; it used to say "One tap helps Sitara learn how your days really go", untrue while answers never leave the phone)
+     Before a tap there is no line under the pills (1.0.4, Hitesh 11 Dec 2026). It used to say "One tap helps Sitara learn how your days really go. Only you see your answers.", untrue while answers never leave the phone; no law asks for a notice here because nothing is collected, so the line was dropped rather than reworded. If check-ins are ever sent to the server (planned for phase 2), the consent line and privacy policy must cover it first
      After a tap, a warm reply card (`checkInReply`, using the engine's `tone` for that day): "Hard" on a
      day we read as rough or careful says "Sorry it was a hard one. The heavy part was the sky, not you.";
      "Easy" on such a day says "Easier than we read it. Good."; never an argument, never guilt. "Hard" on

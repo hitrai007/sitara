@@ -1395,11 +1395,7 @@ class _YesterdayCheckState extends State<_YesterdayCheck> {
         curve: SitaraMotion.ease,
         alignment: Alignment.topLeft,
         child: reply == null
-            ? Padding(
-                padding: const EdgeInsets.only(top: 12),
-                child: Text('Just tap one. Your answer is saved only on this phone.',
-                    style: SitaraType.body(12.5, color: SitaraColors.muted, height: 1.5)),
-              )
+            ? const SizedBox(width: double.infinity)
             : Container(
                 width: double.infinity,
                 margin: const EdgeInsets.only(top: 18),
