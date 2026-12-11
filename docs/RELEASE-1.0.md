@@ -140,7 +140,7 @@ taste. Those go to the parked list for after 1.0.0.
 | E1 | Upload the 0.9.7 AAB (`~/Desktop/sitara-play/sitara-0.9.7-17.aab`) to the closed test (guide G1) | Hitesh | Done (6 Dec, 10:42pm) | none | 6 Dec |
 | E2 | Keep 12 or more testers opted in, without a break, until 19 Dec. Do not remove testers or swap the tester list | Hitesh | Running | none | to 19 Dec |
 | E3 | **Apply for production** on 19 Dec (guide G6). Google asks about the closed test (recruiting, engagement, feedback), the app (audience, value, first-year installs) and readiness (what changed after testing). Claude drafts honest answers from the soak log | Claude drafts; Hitesh submits | To do | E2, S5 | 19 Dec |
-| E4 | Play listing: same text update as I4 and 8 new screenshots at 1080x1920 from real readings (retaken from 1.0.4 on 11 Dec 2026, waiting for Hitesh to approve and upload) | Claude; Hitesh uploads and approves | To do | B1, I4 | about 10 Dec |
+| E4 | Play listing: same text update as I4 and 8 new screenshots at 1080x1920 from real readings (retaken from 1.0.4 on 11 Dec 2026) | Claude; Hitesh uploads and approves | Sent to Google review 12 Dec 2026 with build 29 on the closed test; waiting for Google | B1, I4 | about 10 Dec |
 | E5 | Data safety re-check (P5) | Claude | Done 8 Dec | B4 | about 11 Dec |
 | E6 | **Production release** of 1.0.0 (guide G7): Production track, all countries (EU included), full rollout (a staged rollout means nothing with no users yet), release notes, managed publishing on so it goes live only when we click Publish | Hitesh | To do | E3 approved, B4 | about 27 Dec |
 | E7 | Read the pre-launch report (Google's own test devices) for crashes on each new upload | Claude reads what Hitesh shares | To do | E1 | each upload |
