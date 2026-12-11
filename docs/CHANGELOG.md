@@ -18,7 +18,8 @@ Versions match `app/pubspec.yaml` and annotated git tags. Details for developers
 - **Yesterday after a skipped day** is written on your next open, instead of "Your first day with Sitara
   is today".
 - **Add someone close**: "Their details are saved only on this phone, just for you." Check-in thank-you
-  without "It helps us read your days better".
+  without "It helps us read your days better", and the line under Easy / Mixed / Hard now reads "Just tap one.
+  Your answer is saved only on this phone." (it claimed taps help Sitara learn; they stay on the phone).
 
 ## v1.0.3 (built as 1.0.3 (26) and deployed 11 Dec 2026, not released; branch `claude/project-thread-ijce7r`, approved by Hitesh 11 Dec 2026)
 

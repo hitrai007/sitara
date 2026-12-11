@@ -1397,7 +1397,7 @@ class _YesterdayCheckState extends State<_YesterdayCheck> {
         child: reply == null
             ? Padding(
                 padding: const EdgeInsets.only(top: 12),
-                child: Text('One tap helps Sitara learn how your days really go. Only you see your answers.',
+                child: Text('Just tap one. Your answer is saved only on this phone.',
                     style: SitaraType.body(12.5, color: SitaraColors.muted, height: 1.5)),
               )
             : Container(
