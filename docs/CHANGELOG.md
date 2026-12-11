@@ -2,7 +2,7 @@
 
 Versions match `app/pubspec.yaml` and annotated git tags. Details for developers: `docs/HANDBOOK.md`.
 
-## v1.0.4 (not built yet; branch `claude/project-thread-ijce7r`, approved by Hitesh 11 Dec 2026)
+## v1.0.4 (built as 1.0.4 (28) on 11 Dec 2026, server deploy and TestFlight upload pending, not released; branch `claude/project-thread-ijce7r`, approved by Hitesh 11 Dec 2026)
 
 - **Pull to refresh, the rubber band** (`docs/pair-view.md` section 4): the day switch stays still, the
   day line stretches from the dot like a rubber band pinned at both edges, the reading rides down with
