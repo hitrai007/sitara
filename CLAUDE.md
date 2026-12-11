@@ -86,7 +86,7 @@ disagree, the log wins; fix the PRD.
 
 ## Running the app
 
-Current version 1.0.1 (build 21, tested by Hitesh, on TestFlight and tagged `v1.0.1` on 8 Dec 2026; the one to submit to the stores); in testing on this branch: 1.0.4, built as 1.0.4 (28) on 11 Dec 2026 (`docs/CHANGELOG.md`; server deployed the same day, TestFlight upload pending, not tagged or released). Android application id `today.sitara.app` (permanent once on
+Current version 1.0.1 (build 21, tested by Hitesh, on TestFlight and tagged `v1.0.1` on 8 Dec 2026; the one to submit to the stores); in testing on this branch: 1.0.4, built as 1.0.4 (28) on 11 Dec 2026 (`docs/CHANGELOG.md`; server deployed and uploaded to TestFlight the same day, not tagged or released). Android application id `today.sitara.app` (permanent once on
 Play; matches sitara.today's assetlinks.json). Flutter (Homebrew) and Android Studio are installed on
 Hitesh's Mac (1 Dec 2026), with an emulator `Medium_Phone_API_37.0`. From `app/`: `flutter test`, `flutter run --dart-define-from-file=config/supabase.json` (config is gitignored;
 copy `config/supabase.example.json`). See `app/README.md`.
