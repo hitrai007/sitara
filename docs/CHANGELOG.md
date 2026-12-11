@@ -2,6 +2,27 @@
 
 Versions match `app/pubspec.yaml` and annotated git tags. Details for developers: `docs/HANDBOOK.md`.
 
+## v1.0.2 (build 25, not yet released; TestFlight builds 22 (9 Dec 2026, greeting changed within a visit) and 24 (10 Dec 2026, date and time wheels still stuttered as they rose in); build 23 was an APK only and had the Yesterday gap below)
+
+- **A greeting that notices the moment** (handbook 8.3): "Happy birthday", "Nice to meet you" on your
+  first day, "Good to see you" after a few days away, "Good timing" inside your good hour, "Up late?"
+  after 11pm, "Up early?" before 5am, "No rush today" on a slower morning; otherwise the plain hello.
+  Rare by design. Your own Today only.
+- **Greeting first:** the greeting lands as the launch mark fades, and the reading follows a beat later.
+  While a new day is being written, the greeting keeps you company at the top.
+- **Your first visit really is your first** (build 25): reopening the app during setup no longer counts
+  as a visit, so the first Today says "Nice to meet you" and never shows the daily note card.
+- **"Slow patch"** replaces "Leave empty" in the hours, the same words the reading uses.
+- **No more stutter on the name and birth date screens** (handbook 4.2): the keyboard now opens once the
+  name screen has arrived and closes fully before the next screen fades in, so it never slides during a
+  screen change.
+- **Yesterday works on your first day** (handbook 8.3): it used to say "Your first day with Sitara is
+  today" for your whole first visit, although yesterday's reading was ready on the server seconds later.
+  Now the tab fetches it, and while a brand-new account's yesterday is still being written it shows
+  "Putting yesterday in words" for a few seconds. The first-day line is left for when you are offline.
+- **The date and time wheels come up smoothly** (handbook 4.2): drawn once and moved as they rise in,
+  instead of redrawn on every frame.
+
 ## v1.0.1 (build 21, 8 Dec 2026, TestFlight, tag `v1.0.1`)
 
 - **In the evening, Today keeps its own good hour:** "Your good hour was 2:55 to 3:48pm." with a "See

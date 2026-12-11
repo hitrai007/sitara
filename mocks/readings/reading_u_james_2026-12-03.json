@@ -44,7 +44,7 @@
    "avoid": {
     "start": "2026-12-03T12:50:36+00:00",
     "end": "2026-12-03T13:51:04+00:00",
-    "text": "Better to hold fresh starts and big decisions until after."
+    "text": "Better for routine things. New starts and big decisions fit better after 1:51pm."
    }
   },
   "segments": [
@@ -126,7 +126,7 @@
     "start": "2026-12-03T12:00:00+00:00",
     "end": "2026-12-03T17:00:00+00:00",
     "feel": "Patchy, then clear",
-    "line": "A stuck stretch from 12:50pm to 1:51pm. Then the clearest part of the day from 3:11pm."
+    "line": "A slow patch from 12:50pm to 1:51pm, better for routine things than for starting something new. Then the clearest part of the day from 3:11pm."
    },
    {
     "id": "evening",
@@ -175,8 +175,8 @@
     "text": "From 3:11pm the hour is ruled by Mercury, a friendly planet for your Moon sign. It lasts until 3:52pm."
    },
    {
-    "tag": "Leave empty",
-    "text": "12:50pm to 1:51pm is Rahu kaal in London today, a daily stretch kept free of new starts."
+    "tag": "Slow patch",
+    "text": "12:50pm to 1:51pm is Rahu kaal in London today. In Vedic tradition this stretch comes every day, and it is kept for routine things, not new starts."
    },
    {
     "tag": "Night",
@@ -218,7 +218,7 @@
    "avoid": {
     "start": "2026-12-03T12:50:36+00:00",
     "end": "2026-12-03T13:51:04+00:00",
-    "text": "Better to hold fresh starts and big decisions until after."
+    "text": "Better for routine things. New starts and big decisions fit better after 1:51pm."
    }
   },
   "segments": [
@@ -284,7 +284,7 @@
     "start": "2026-12-03T12:00:00+00:00",
     "end": "2026-12-03T17:00:00+00:00",
     "feel": "Patchy, then clear",
-    "line": "A stuck stretch from 12:50pm to 1:51pm. Then the clearest part of the day from 3:11pm."
+    "line": "A slow patch from 12:50pm to 1:51pm, better for routine things than for starting something new. Then the clearest part of the day from 3:11pm."
    },
    {
     "id": "evening",
@@ -333,8 +333,8 @@
     "text": "From 3:11pm the hour is ruled by Mercury, a friendly planet for their Moon sign. It lasts until 3:52pm."
    },
    {
-    "tag": "Leave empty",
-    "text": "12:50pm to 1:51pm is Rahu kaal in London today, a daily stretch kept free of new starts."
+    "tag": "Slow patch",
+    "text": "12:50pm to 1:51pm is Rahu kaal in London today. In Vedic tradition this stretch comes every day, and it is kept for routine things, not new starts."
    },
    {
     "tag": "Night",

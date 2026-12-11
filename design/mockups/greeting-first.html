@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Greeting first arrival</title>
+<meta name="claude:search" content="A motion mockup of a calm daily app's opening: two phones side by side replay how the day screen arrives, today versus a version where a short personal greeting appears first. Controls pick the kind of open, the greeting line and reduced motion. Warm paper colours, serif headline.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* VOICE calm product prototype for one decision
+   IDEA two real phones replaying the same open, side by side
+   PICTURE the phones themselves, large, with the motion
+   COLOUR Sitara paper #F6F2EC, ink #1F1D2B, dusk #7B6FAE, deep paper ground
+   TYPE Fraunces headline, Inter everything else
+   LAYOUT controls on top, two phones in a row; stacked on a phone */
+:root{color-scheme:light;--bg:#EDE7DE;--paper:#F6F2EC;--ink:#1F1D2B;--soft:#4A4658;--muted:#8A8597;--dusk:#7B6FAE;--line:#E0D8CC}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1100px;margin:0 auto;padding:32px max(4vw,16px) 48px}
+h1{font:400 clamp(30px,4vw,42px)/1.1 Fraunces,Georgia,serif;letter-spacing:-.02em;margin:0 0 8px}
+.lede{color:var(--soft);margin:0 0 22px;max-width:70ch}
+.controls{display:flex;flex-wrap:wrap;gap:12px 22px;align-items:flex-end;margin-bottom:26px}
+.ctl{display:flex;flex-direction:column;gap:6px}
+.ctl span{font-size:13px;color:var(--soft);font-weight:500}
+.seg{display:flex;background:#E2DACE;border-radius:12px;padding:3px;flex-wrap:wrap}
+.seg button{border:0;background:none;font:500 14px Inter,sans-serif;color:var(--soft);padding:10px 14px;border-radius:9px;min-height:44px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--paper);color:var(--ink);box-shadow:0 1px 2px #0001}
+.seg button:focus-visible,.replay:focus-visible{outline:2px solid var(--dusk);outline-offset:2px}
+.replay{border:0;background:var(--ink);color:var(--paper);font:600 15px Inter,sans-serif;padding:0 22px;min-height:44px;border-radius:12px;cursor:pointer}
+.phones{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+@media(max-width:700px){.phones{grid-template-columns:minmax(0,1fr)}}
+.col{display:flex;flex-direction:column;align-items:center;gap:12px}
+.col h2{font:600 15px Inter,sans-serif;margin:0}
+.col p.cap{margin:0;font-size:14px;color:var(--soft);text-align:center;max-width:40ch;min-height:42px}
+.phone{width:min(340px,100%);aspect-ratio:9/18.5;background:var(--paper);border-radius:40px;box-shadow:0 0 0 10px #1F1D2B,0 18px 40px #0002;position:relative;overflow:hidden}
+.scr{position:absolute;inset:0;padding:54px 24px 24px;display:flex;flex-direction:column}
+.mark{position:absolute;inset:0;display:grid;place-items:center;background:var(--paper);transition:opacity .4s ease;z-index:2}
+.mark svg{width:84px;height:84px}
+.f{opacity:0;transform:translateY(6px);transition:opacity .4s ease,transform .4s ease}
+.f.on{opacity:1;transform:none}
+.arc{width:100%;height:46px;display:block}
+.row{display:flex;justify-content:space-between;align-items:center;margin-top:22px}
+.greet{font-size:15px;color:var(--muted);transition:color .3s}
+.greet.special{color:var(--soft)}
+.date{font:500 11px Inter,sans-serif;letter-spacing:1.2px;color:var(--dusk);margin-top:10px}
+.head{font:400 27px/1.18 Fraunces,Georgia,serif;letter-spacing:-.3px;margin:8px 0 0}
+.under{color:var(--soft);font-size:14px;margin:10px 0 0}
+.parts{margin-top:22px;border-top:1px solid var(--line)}
+.part{display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px solid var(--line);font-size:14px}
+.part b{font-weight:500}.part i{font-style:normal;color:var(--muted)}
+.writing{font-size:14px;color:var(--muted);margin-top:14px}
+.clock{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.note{margin-top:30px;font-size:14px;color:var(--soft);max-width:75ch}
+.note li{margin-bottom:6px}
+@media(prefers-reduced-motion:reduce){.f,.mark{transition:opacity .15s}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Greeting first, or everything at once</h1>
+<p class="lede">The same open on two phones. Pick the kind of open and the greeting, then press Replay. Sample person: Hitesh, Pune, at 9:12am.</p>
+<div class="controls">
+<div class="ctl"><span>Open</span><div class="seg" id="open">
+<button aria-pressed="true" data-v="fast">Reading ready</button>
+<button aria-pressed="false" data-v="slow">New day, still writing</button></div></div>
+<div class="ctl"><span>Greeting</span><div class="seg" id="line">
+<button aria-pressed="true" data-v="bday">Happy birthday</button>
+<button aria-pressed="false" data-v="rush">No rush today</button>
+<button aria-pressed="false" data-v="plain">Good morning</button></div></div>
+<div class="ctl"><span>Motion</span><div class="seg" id="motion">
+<button aria-pressed="false" data-v="full">Full</button>
+<button aria-pressed="false" data-v="reduce">Reduce Motion</button></div></div>
+<button class="replay" id="replay">Replay</button>
+</div>
+<div class="phones">
+<div class="col"><h2>Now, in 1.0.1</h2><div class="phone" id="pA"></div><p class="cap">Everything arrives together when the mark fades. The greeting is one quiet line among many.</p></div>
+<div class="col"><h2>Proposed: greeting first</h2><div class="phone" id="pB"></div><p class="cap" id="capB"></p></div>
+</div>
+<ul class="note">
+<li>Coming back to the app during the same visit moves nothing; this only plays on a fresh open or a new day.</li>
+<li>Special lines sit in slightly darker ink than the plain hello. Same size, same place.</li>
+<li>If today's reading is not ready yet, "No rush today" cannot be known, so that visit gets the plain hello. The greeting never changes in front of you.</li>
+<li>Timings: mark fades over 400ms, the reading follows the greeting 300ms later. With Reduce Motion everything appears at once with a 150ms fade.</li>
+</ul>
+</div>
+<script>
+{
+const mark='<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="22" r="7" fill="#7B6FAE"/><text x="50" y="82" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-size="64" fill="#1F1D2B">S</text></svg>';
+const lines={bday:['Happy birthday, Hitesh',true],rush:['No rush today, Hitesh',true],plain:['Good morning, Hitesh',false]};
+const heads={bday:['A lighter day, with your good hour at 11:40am.','Good for plans with people you like.'],rush:['A slower start, and it gets better from 4:53pm.','Keep the morning for routine things.'],plain:['An easy morning, with a good hour at 9:55am.','A calm day for steady work.']};
+const st={open:'fast',line:'bday',motion:matchMedia('(prefers-reduced-motion: reduce)').matches?'reduce':'full'};
+let timers=[];
+function seg(id){const el=document.getElementById(id);const set=()=>el.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===st[id])));el.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st[id]=b.dataset.v;set();play()});set()}
+function screen(g,special){const [h,u]=heads[st.line];return `<div class="mark">${mark}</div><div class="scr">
+<div class="f a"><svg class="arc" viewBox="0 0 292 46" preserveAspectRatio="none" aria-hidden="true"><path d="M8 40 Q146 -8 284 40" fill="none" stroke="#D9D1C4" stroke-width="1.5"/><circle class="dot" cx="8" cy="40" r="5.5" fill="#7B6FAE"/></svg></div>
+<div class="f g row"><span class="greet${special?' special':''}">${g} &#8964;</span><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#8A8597" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 8l5-5 5 5M5 14v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"/></svg></div>
+<div class="f w writing" hidden>Writing your day</div>
+<div class="f r"><div class="date">WED 9 DEC</div><p class="head">${h}</p><p class="under">${u}</p>
+<div class="parts"><div class="part"><b>Morning</b><i>${st.line==='rush'?'A slow patch':'Easy'}</i></div><div class="part"><b>Afternoon</b><i>Even</i></div><div class="part"><b>Evening</b><i>Easy</i></div></div></div>
+</div>`}
+function at(ms,fn){timers.push(setTimeout(fn,ms))}
+function glide(p,ms){const d=p.querySelector('.dot');const go=()=>{const t=0.32;const x=8+276*t,y=40-96*t*(1-t);d.setAttribute('cx',x);d.setAttribute('cy',y)};if(st.motion==='reduce'){go();return}at(ms,()=>{const s=performance.now();const tick=n=>{const k=Math.min(1,(n-s)/500),e=1-(1-k)**3,t=0.32*e;d.setAttribute('cx',8+276*t);d.setAttribute('cy',40-96*t*(1-t));if(k<1)requestAnimationFrame(tick)};requestAnimationFrame(tick)})}
+function play(){
+timers.forEach(clearTimeout);timers=[];
+const red=st.motion==='reduce';const ready=st.open==='fast'?250:2900;
+const A=document.getElementById('pA'),B=document.getElementById('pB');
+const [gl,sp]=lines[st.line];
+A.innerHTML=screen(gl,false);
+const mood=st.line==='rush'&&st.open==='slow';
+B.innerHTML=screen(mood?'Good morning, Hitesh':gl,mood?false:sp);
+document.getElementById('capB').textContent=mood?'The reading was not ready, so this visit gets the plain hello rather than a line that changes later.':(st.open==='slow'?'The greeting keeps you company while the day is written, then the reading arrives in one piece.':'The greeting lands alone for a beat, then the reading arrives in one piece.');
+[A,B].forEach(p=>p.querySelectorAll('.f,.mark').forEach(e=>e.style.transitionDuration=red?'.15s':''));
+const show=(p,s)=>p.querySelectorAll(s).forEach(e=>{e.hidden=false;requestAnimationFrame(()=>e.classList.add('on'))});
+const hideMark=p=>{p.querySelector('.mark').style.opacity=0};
+// 1.0.1: mark stays until the reading is ready (Writing your day after 2s), then all together.
+if(st.open==='slow')at(2000,()=>{hideMark(A);show(A,'.w')});
+at(ready,()=>{hideMark(A);A.querySelector('.w').classList.remove('on');A.querySelector('.w').hidden=true;show(A,'.a,.g,.r');glide(A,300)});
+// Proposed: the greeting does not wait for the server.
+at(150,()=>{hideMark(B);show(B,'.a,.g');glide(B,300)});
+const after=red?150:150+400+300;
+if(st.open==='slow')at(1000,()=>show(B,'.w'));
+at(Math.max(after,ready),()=>{const w=B.querySelector('.w');w.classList.remove('on');w.hidden=true;show(B,'.r')});
+}
+seg('open');seg('line');seg('motion');
+document.getElementById('replay').addEventListener('click',play);
+play();
+}
+</script>
+</body>
+</html>

@@ -56,7 +56,7 @@
    "avoid": {
     "start": "2026-12-06T15:35:51-08:00",
     "end": "2026-12-06T16:48:16-08:00",
-    "text": "Better to hold fresh starts and big decisions until after."
+    "text": "Better for routine things. New starts and big decisions fit better after 4:48pm."
    }
   },
   "segments": [
@@ -133,7 +133,7 @@
     "start": "2026-12-06T12:00:00-08:00",
     "end": "2026-12-06T17:00:00-08:00",
     "feel": "Patchy",
-    "line": "A stuck stretch from 3:35pm to 4:48pm. Otherwise, things may take longer than you want."
+    "line": "A slow patch from 3:35pm to 4:48pm, better for routine things than for starting something new. Things may take longer than you want."
    },
    {
     "id": "evening",
@@ -203,8 +203,8 @@
     "text": "Without a birth time we can only narrow it to a two-hour window."
    },
    {
-    "tag": "Leave empty",
-    "text": "3:35pm to 4:48pm is Rahu kaal in San Jose today, a daily stretch kept free of new starts."
+    "tag": "Slow patch",
+    "text": "3:35pm to 4:48pm is Rahu kaal in San Jose today. In Vedic tradition this stretch comes every day, and it is kept for routine things, not new starts."
    },
    {
     "tag": "Night",
@@ -258,7 +258,7 @@
    "avoid": {
     "start": "2026-12-06T15:35:51-08:00",
     "end": "2026-12-06T16:48:16-08:00",
-    "text": "Better to hold fresh starts and big decisions until after."
+    "text": "Better for routine things. New starts and big decisions fit better after 4:48pm."
    }
   },
   "segments": [
@@ -319,7 +319,7 @@
     "start": "2026-12-06T12:00:00-08:00",
     "end": "2026-12-06T17:00:00-08:00",
     "feel": "Patchy",
-    "line": "A stuck stretch from 3:35pm to 4:48pm. Otherwise, things may take longer than you want."
+    "line": "A slow patch from 3:35pm to 4:48pm, better for routine things than for starting something new. Things may take longer than you want."
    },
    {
     "id": "evening",
@@ -389,8 +389,8 @@
     "text": "Without a birth time we can only narrow it to a two-hour window."
    },
    {
-    "tag": "Leave empty",
-    "text": "3:35pm to 4:48pm is Rahu kaal in San Jose today, a daily stretch kept free of new starts."
+    "tag": "Slow patch",
+    "text": "3:35pm to 4:48pm is Rahu kaal in San Jose today. In Vedic tradition this stretch comes every day, and it is kept for routine things, not new starts."
    },
    {
     "tag": "Night",

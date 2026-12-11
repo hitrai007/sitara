@@ -3,9 +3,50 @@
 Changes approved for the build after 1.0.0 go here, with the why. When an item ships, move it to
 `docs/CHANGELOG.md` and update `docs/HANDBOOK.md` in the same commit.
 
-**App: one small item waiting** (the "Leave empty" label, section "App: waiting for the next app build" below). 1.0.1 (next section) went out on 8 Dec 2026. Build 20 (8 Dec 2026) is a fix, not a queued change: a reinstall starts fresh, handbook 8.5. Ask Sitara's questions went out in build 19 on 8 Dec 2026 (below, for the why). Everything else that was queued here went into 1.0.0 (build 18) on 7 Dec 2026:
+**App: 1.0.2 (the greeting, next section, plus the "Slow patch" row label) is built and waiting for the stores.** 1.0.1 (next section) went out on 8 Dec 2026. Build 20 (8 Dec 2026) is a fix, not a queued change: a reinstall starts fresh, handbook 8.5. Ask Sitara's questions went out in build 19 on 8 Dec 2026 (below, for the why). Everything else that was queued here went into 1.0.0 (build 18) on 7 Dec 2026:
 how Today arrives, the midnight fixes, Reduce Motion, both launch screens, the daily note card, the
 one-note-a-day docs and the iPhone privacy file. How and why: handbook 8.3 and `docs/daily-note.md` 8.
+
+## 1.0.2: a warm greeting that notices the moment, and lands first (approved by Hitesh 9 Dec 2026)
+
+**Built on branch `claude/project-thread-qy435i`; Hitesh holds the store release until 1.0.2 is approved.**
+Canvas (lines and order, version 3): https://claude.ai/artifact/UVenw1vKsXevRJbJ5aX7qw. Motion mockup:
+https://claude.ai/artifact/8AV4qHSiokSfyYb6qqqSdv.
+
+- **Why:** Hitesh wants Sitara to have a personality made of many small moments (Claude's "Up late,
+  Hitesh?" was the spark). The greeting is the first one. Personality as a whole is a separate
+  workstream still to be discussed.
+- **What:** on your own Today the name row picks, in order: birthday (and New Year), "Nice to meet you",
+  "Good to see you" (after 4+ days), "Good timing" (inside the good hour), "Up late?" (11pm to 4am),
+  "Up early?" (4 to 5am), "No rush today" (slower day, slow part still ahead, before 5pm), else the plain
+  hello. Capped: each of the good hour, late, early and no-rush lines on at most 2 days in any 7, one a day.
+- **Greeting first:** the greeting shows as the launch mark fades; the reading follows 300ms later. While a
+  day is written, the greeting sits at the top of the writing view.
+- **Reviewed by:** Fable and Grok; Hitesh then rejected "The quiet hours", "Early hours" (not plain) and
+  "Enjoy today" (hurts on a real bad day). Full rules and reasons: handbook 8.3.
+- **Cost:** none. On the phone only, no server, no AI.
+- **Also in 1.0.2 (build 25): visits count only after setup** (Hitesh approved 10 Dec 2026). On a fresh
+  install he closed and reopened the app on the date wheel to check the stutter; each launch counted as a
+  visit, so his first Today showed the plain hello instead of "Nice to meet you", and the daily note card,
+  which must never show on the first visit (D30). Now the first visit starts at "Begin" and a new visit
+  needs 30 minutes away, the greeting's rule. Handbook 8.3.
+- **Also in 1.0.2:** the hours row label "Leave empty" becomes "Slow patch" (Hitesh approved 9 Dec 2026),
+  matching the server's words; preview mocks regenerated.
+- **Also in 1.0.2: the onboarding stutter is fixed** (Hitesh approved 9 Dec 2026). He saw frames drop
+  "when the keyboard moves" on the name and birth date screens since v0.9.6; birth time and city search
+  were smooth. Cause: the keyboard slid while a screen was cross-fading (the name screen opened it on its
+  first frame; it was still closing as the birth date screen faded in). Now the keyboard opens once the
+  name screen has arrived, and Continue and Back wait for it to be fully down. v0.9.7 meant to do the
+  second part but read the keyboard height from a place that always says 0, so it never waited.
+  Handbook 4.2. Nothing on screen looks different.
+- **Also in 1.0.2 (build 24): Yesterday on your first day** (Hitesh: "Lets fix it please", 9 Dec 2026).
+  On a new install, Yesterday said "Your first day with Sitara is today" for the whole first visit. The
+  server writes yesterday a few seconds after today (D84), but the phone never looked again until the
+  app came back to the front. Now the tab asks the server, and on day one waits up to 30 seconds with
+  "Putting yesterday in words". Handbook 8.3 and 10.4.
+- **Also in 1.0.2: the date and time wheels rise in smoothly** (Hitesh approved 10 Dec 2026, after testing
+  build 24: the name screen was fixed, but both wheels "stutter for a bit" as they come up). The wheels
+  were redrawn on every frame of their rise; now they are drawn once and moved. Handbook 4.2.
 
 ## 1.0.1: late in the day, Today keeps its own good hour (approved by Hitesh 8 Dec 2026)
 
@@ -89,12 +130,8 @@ List with reasons: `docs/review/reading-copy-2026-12-09.md`.
 
 ## App: waiting for the next app build
 
-- **"Leave empty" row label becomes "Slow patch"** (Hitesh approved 9 Dec 2026). In
-  `app/lib/features/home/reading_v5.dart` (`_row('Leave empty', ...)`) and
-  `app/lib/features/home/home_widgets.dart`. Why: "Leave empty" reads as an instruction nobody can follow
-  (empty of what?), and the server now calls the same window "slow patch" everywhere. In the same
-  build, regenerate the preview readings (`mocks/readings/`, copied to `app/assets/mocks/readings/`)
-  so they use the new wording too.
+Nothing waiting. The "Leave empty" to "Slow patch" row label (approved 9 Dec 2026) went into 1.0.2 with the
+greeting, with the preview mocks regenerated (`tools/make_readings.py`).
 
 ## Already shipped, not in this list
 

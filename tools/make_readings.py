@@ -507,7 +507,7 @@ def make(natal, daily, prev, lighter_next=None, next_hour=None):
                      "text": (f"Good for {suits}." if suits else "Your kinder hour today." if hard else "The better hour today.")}
     if rk.get("start") and iso(rk["start"]) >= send and not (
             hour_start and overlaps(iso(rk["start"]), iso(rk["end"]), iso(hour_start), iso(hour_end))):
-        avoid_line = {"start": rk["start"], "end": rk["end"], "text": "No fresh starts. No big decisions."}
+        avoid_line = {"start": rk["start"], "end": rk["end"], "text": f"Better for routine things. New starts and big decisions fit better after {clock(rk['end'])}."}
 
     # Chapters: before your hour, your hour, after it.
     def chapter_text(v, when):
@@ -614,9 +614,12 @@ def make(natal, daily, prev, lighter_next=None, next_hour=None):
         elif has_best:
             feel = "Clearer" if bnd in ("careful", "rough") else feel
         if has_rk:
-            line = f"A stuck stretch from {clock(rk['start'])} to {clock(rk['end'])}. " + (
+            # "Slow patch" (9 Dec 2026, matches the engine): every mention says what the time suits;
+            # no "Otherwise", which had nothing to point at.
+            line = (f"A slow patch from {clock(rk['start'])} to {clock(rk['end'])}, better for routine things "
+                    "than for starting something new. ") + (
                 f"Then the clearest part of the day from {clock(hour_start)}." if has_best and b_s > rk_s
-                else "Otherwise, " + line[0].lower() + line[1:])
+                else line)
         elif has_best:
             line = f"The clearest part of the day from {clock(hour_start)}. " + line
         return {"id": pid, "name": name, "range": rng, "start": s.isoformat(), "end": e.isoformat(), "feel": feel, "line": line}
@@ -702,8 +705,9 @@ def make(natal, daily, prev, lighter_next=None, next_hour=None):
     elif best:
         why_tagged.append({"tag": "Good hour", "text": "Without a birth time we can only narrow it to a two-hour window."})
     if rk.get("start"):
-        why_tagged.append({"tag": "Leave empty", "text": f"{clock(rk['start'])} to {clock(rk['end'])} is Rahu kaal in "
-                           f"{daily['city']['name']} today, a daily stretch kept free of new starts."})
+        why_tagged.append({"tag": "Slow patch", "text": f"{clock(rk['start'])} to {clock(rk['end'])} is Rahu kaal in "
+                           f"{daily['city']['name']} today. In Vedic tradition this stretch comes every day, and it is "
+                           "kept for routine things, not new starts."})
     if night_event:
         why_tagged.append({"tag": "Night", "text": f"The Moon moves on at {clock(night_event)}."})
 

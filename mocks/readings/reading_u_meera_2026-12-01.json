@@ -37,7 +37,7 @@
    "avoid": {
     "start": "2026-12-01T14:46:21+05:30",
     "end": "2026-12-01T16:04:31+05:30",
-    "text": "Better to hold fresh starts and big decisions until after."
+    "text": "Better for routine things. New starts and big decisions fit better after 4:04pm."
    }
   },
   "segments": [
@@ -124,7 +124,7 @@
     "start": "2026-12-01T12:00:00+05:30",
     "end": "2026-12-01T17:00:00+05:30",
     "feel": "Even",
-    "line": "A stuck stretch from 2:46pm to 4:04pm. Otherwise, even and workable."
+    "line": "A slow patch from 2:46pm to 4:04pm, better for routine things than for starting something new. Even and workable."
    },
    {
     "id": "evening",
@@ -148,8 +148,8 @@
     "text": "From 8:41am the hour is ruled by Venus, a friendly planet for your Moon sign. It lasts until 9:33am."
    },
    {
-    "tag": "Leave empty",
-    "text": "2:46pm to 4:04pm is Rahu kaal in Delhi today, a daily stretch kept free of new starts."
+    "tag": "Slow patch",
+    "text": "2:46pm to 4:04pm is Rahu kaal in Delhi today. In Vedic tradition this stretch comes every day, and it is kept for routine things, not new starts."
    }
   ]
  },
@@ -180,7 +180,7 @@
    "avoid": {
     "start": "2026-12-01T14:46:21+05:30",
     "end": "2026-12-01T16:04:31+05:30",
-    "text": "Better to hold fresh starts and big decisions until after."
+    "text": "Better for routine things. New starts and big decisions fit better after 4:04pm."
    }
   },
   "segments": [
@@ -251,7 +251,7 @@
     "start": "2026-12-01T12:00:00+05:30",
     "end": "2026-12-01T17:00:00+05:30",
     "feel": "Even",
-    "line": "A stuck stretch from 2:46pm to 4:04pm. Otherwise, even and workable."
+    "line": "A slow patch from 2:46pm to 4:04pm, better for routine things than for starting something new. Even and workable."
    },
    {
     "id": "evening",
@@ -275,8 +275,8 @@
     "text": "From 8:41am the hour is ruled by Venus, a friendly planet for their Moon sign. It lasts until 9:33am."
    },
    {
-    "tag": "Leave empty",
-    "text": "2:46pm to 4:04pm is Rahu kaal in Delhi today, a daily stretch kept free of new starts."
+    "tag": "Slow patch",
+    "text": "2:46pm to 4:04pm is Rahu kaal in Delhi today. In Vedic tradition this stretch comes every day, and it is kept for routine things, not new starts."
    }
   ]
  }

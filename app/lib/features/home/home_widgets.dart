@@ -70,7 +70,7 @@ class HourBlock extends StatelessWidget {
       children: [
         if (best != null) _row(bestLabel, best!, SitaraColors.dusk),
         if (best != null && avoid != null) const SizedBox(height: 22),
-        if (avoid != null) _row('Leave empty', avoid!, SitaraColors.ink),
+        if (avoid != null) _row('Slow patch', avoid!, SitaraColors.ink),
         if (showCity) ...[
           const SizedBox(height: 14),
           Text('Times in $cityName', style: SitaraType.body(12, color: SitaraColors.muted)),

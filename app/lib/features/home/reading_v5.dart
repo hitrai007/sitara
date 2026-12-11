@@ -61,7 +61,7 @@ class HoursBlockV5 extends StatelessWidget {
             : _row('Good hour', best!, true, live: state == 'during'));
       }
       if ((state == 'before' || state == 'after_day') && avoid != null && minutesOnDay(avoid!.window.end, date) > nowMinutes) {
-        rows.add(_row('Leave empty', avoid!, false));
+        rows.add(_row('Slow patch', avoid!, false));
       }
     }
     // A day with no good hour never reaches 'after': from 5pm, once nothing is ahead, only the link.
