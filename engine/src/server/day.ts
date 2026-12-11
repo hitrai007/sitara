@@ -3,7 +3,8 @@
 // supabase/functions/ only load rows, call these, and save rows. See docs/ENGINE.md section 11.
 
 import { buildNatal, type BirthInput } from "../natal.ts";
-import { buildDaily, type City } from "../daily.ts";
+import { buildDaily, isoLocal, type City } from "../daily.ts";
+import { pairWords } from "../paircontent.ts";
 import { buildReadings } from "../reading.ts";
 import { scoreDay } from "../rules.ts";
 import { SMALL_PREFIX, smallIdsOf } from "../smallthing.ts";
@@ -172,5 +173,14 @@ export function pairDay(meNatal: any, meCity: City, themNatal: any, themCity: Ci
     return { brief: scoreDay(natal, daily, null), daily };
   };
   const withHour = themNatal.birth.time_precision !== "unknown";
-  return sharedDay(side(meNatal, meCity), side(themNatal, themCity), { withHour, after });
+  const me = side(meNatal, meCity), them = side(themNatal, themCity);
+  const day = sharedDay(me, them, { withHour, after });
+  // Same city now (same zone and within ~50 km): the hour suits time together; otherwise a call.
+  const near = meCity.tz === themCity.tz && Math.hypot(meCity.lat - themCity.lat, meCity.lon - themCity.lon) < 0.5;
+  const words = pairWords(day, { near, sunset: me.daily.sun?.sunset ?? null, shown: [me.brief.shown, them.brief.shown] });
+  // The same hour on the other person's clock, for the card when they live elsewhere.
+  const theirs = day.hour && themCity.tz !== meCity.tz
+    ? { start: isoLocal(new Date(day.hour.start), themCity.tz), end: isoLocal(new Date(day.hour.end), themCity.tz), city: themCity.name }
+    : null;
+  return { ...day, near, words, hour_theirs: theirs };
 }

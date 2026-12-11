@@ -45,9 +45,13 @@ Deno.serve(async (req) => {
   // A friend who joined from the caller's invite: their own chart, for the shared hour only.
   // deno-lint-ignore no-explicit-any
   let linked: any = null;
+  // Joined under the 1.0.3 consent line ("will see your hour and your day together"): the day
+  // together and its lines come back too. Older links agreed to the hour only (11 Dec 2026).
+  let dayConsent = true;
   if (typeof body.link === "string" && /^[a-z0-9]{8,32}$/.test(body.link)) {
-    const { data: l } = await db.from("friend_links").select("invitee").eq("code", body.link).eq("inviter", uid).maybeSingle();
+    const { data: l } = await db.from("friend_links").select("invitee, invitee_details").eq("code", body.link).eq("inviter", uid).maybeSingle();
     if (l?.invitee) {
+      dayConsent = Number(l.invitee_details?.consent ?? 1) >= 2;
       const { data: f } = await db.from("profiles").select("natal, consent_at").eq("user_id", l.invitee).maybeSingle();
       if (f?.natal && f.consent_at) linked = f.natal;
     }
@@ -65,9 +69,18 @@ Deno.serve(async (req) => {
     if (me?.natal && me.city && me.consent_at) {
       const myToday = localNow(me.city.tz).date;
       const them = linked ?? natal;
+      const hourOnly = linked !== null && !dayConsent;
+      // deno-lint-ignore no-explicit-any
+      const trim = (d: any) => hourOnly ? { ...d, words: { suits: d.words.suits, ask: d.words.ask, lane: [], good: [], easier: [] }, hour_only: true } : d;
+      // 1.0.3 reads `hour_day`, the whole day's best hour (its words describe it), so after it has passed the app
+      // says "Was 6 to 7pm", like your own good hour, and the hour never moves once seen. `hour` stays
+      // the best one still ahead, for 1.0.2 and older (11 Dec 2026).
+      const whole = trim(pairDay(me.natal, me.city, them, city, myToday));
+      const ahead = pairDay(me.natal, me.city, them, city, myToday, new Date().toISOString());
       shared = [
-        { ...pairDay(me.natal, me.city, them, city, myToday, new Date().toISOString()), day: "today" },
-        { ...pairDay(me.natal, me.city, them, city, addDays(myToday, 1)), day: "tomorrow" },
+        { ...whole, hour: ahead.hour, hour_day: whole.hour, day: "today" },
+        // deno-lint-ignore no-explicit-any
+        { ...((t: any) => ({ ...t, hour_day: t.hour }))(trim(pairDay(me.natal, me.city, them, city, addDays(myToday, 1)))), day: "tomorrow" },
       ];
     }
     return json({
