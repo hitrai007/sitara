@@ -9,7 +9,8 @@
 //   - The engine's facts (good hour, feel labels, times; never changed by the writer) come back at
 //     once with stream: true, as the first NDJSON line, so the app can show them while it waits.
 //   - On a person's first call ever it also writes yesterday, in the background, so the Yesterday
-//     tab and check-in work from the first open.
+//     tab and check-in work from the first open. Since 1.0.4 it does the same whenever today is opened
+//     and yesterday has no reading (a skipped day), so Yesterday is never empty for a returning person.
 // Body (JSON, every field optional): { day: "today"|"tomorrow", source: "open"|"note_tap"|"tab"|"edit",
 //   wait_ms: number, stream: boolean }. Contract: docs/server-api.md.
 // Failures are recorded in ops_events (0010_errors.sql), without the account id.
@@ -84,8 +85,15 @@ Deno.serve(async (req) => {
     }
     const status = res.existed && !res.meta ? "existing" : res.status;
     send({ type: "reading", date, status, reading: res.reading });
-    // First call ever: yesterday too, after the answer, so it never delays today.
-    if (firstCall) {
+    // Yesterday too, after the answer, so it never delays today: on the first call ever (D84), and
+    // since 1.0.4 whenever an open of today finds yesterday missing (the person skipped a day, so it
+    // was never written; Hitesh, 11 Dec 2026). Never rewrites one that exists (first write wins).
+    let missed = false;
+    if (!firstCall && want !== "tomorrow") {
+      const y = await db.from("readings").select("date").eq("user_id", uid).eq("date", addDays(today, -1)).maybeSingle();
+      missed = !y.error && !y.data;
+    }
+    if (firstCall || missed) {
       const later = writeLive(db, client, profile, addDays(today, -1)).catch((e) => console.error("yesterday backfill", e));
       if (typeof EdgeRuntime !== "undefined") EdgeRuntime.waitUntil(later);
       else await later;

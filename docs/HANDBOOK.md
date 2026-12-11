@@ -933,10 +933,13 @@ by the city's clock (`cityMinutesNow`, `hourStateFor`). Top to bottom:
      wrongly marked NOW before v0.9.4, the line under says what we read
      (`ourReadOfYesterday`: "We read it as a day that leaned towards the people around you."; it also reads the mind theme's "leans inward, towards ...", which left the line blank about one day in five before v0.9.5), then
      Easy, Mixed, Hard as three equal pills (own day only, `_YesterdayCheck`, saved as `checkin_<date>`).
-     Before a tap: "One tap helps Sitara learn how your days really go. Only you see your answers."
+     Before a tap there is no line under the pills (1.0.4, Hitesh 11 Dec 2026). It used to say "One tap helps Sitara learn how your days really go. Only you see your answers.", untrue while answers never leave the phone; no law asks for a notice here because nothing is collected, so the line was dropped rather than reworded. If check-ins are ever sent to the server (planned for phase 2), the consent line and privacy policy must cover it first
      After a tap, a warm reply card (`checkInReply`, using the engine's `tone` for that day): "Hard" on a
      day we read as rough or careful says "Sorry it was a hard one. The heavy part was the sky, not you.";
-     "Easy" on such a day says "Easier than we read it. Good."; never an argument, never guilt. Then
+     "Easy" on such a day says "Easier than we read it. Good."; never an argument, never guilt. "Hard" on
+     a day we did not read as heavy says "Sorry yesterday was hard. Thank you for sharing." (1.0.4; it
+     used to add "It helps us read your days better", untrue while check-ins stay on the phone; sending
+     them to the server is planned for phase 2, Hitesh 11 Dec 2026). Then
      "Today is a new one." and "See today →". Parts are folded; no hours, areas, remedy, Ask or Why.
      **Not built yet, on purpose:** the "trust mirror" (how many of your last five days Sitara matched).
      It waits until the real engine's hit rate has been checked on testers, so it can never show a
@@ -953,14 +956,20 @@ by the city's clock (`cityMinutesNow`, `hourStateFor`). Top to bottom:
      install Yesterday showed the first-day line for the whole first visit, although the reading was on
      the server seconds later. Hitesh saw it on 9 Dec 2026, and saw yesterday appear once a permission
      prompt had made the app check in. Now tapping Yesterday with no reading on the phone always asks the
-     server (`Engine.ensureYesterday`, one `pull`). If the account is brand new (consent tapped less than
-     10 minutes ago, `Engine.newAccountFor`), it keeps asking every 2 seconds for up to 30 seconds
+     server (`Engine.ensureYesterday`) and keeps asking every 2 seconds for up to 30 seconds
      (`Engine.yesterdayWait`, `waitForReading`) while the screen shows "Putting yesterday in words" with
      "Back to today", the same wait screen as Tomorrow. It stops at once if the server cannot be reached.
-     The first-day line now shows only offline, or when yesterday was never written. Tests:
-     `test/yesterday_wait_test.dart`. Known gap, not changed: someone away for more than 3 days who opens
-     Yesterday can also lack a reading (the nightly job writes only for recent users), and would see the
-     first-day line although it is not their first day.
+     Tests: `test/yesterday_wait_test.dart`.
+     **A skipped day (1.0.4, Hitesh 11 Dec 2026).** A reading is written only when the app is opened, so
+     someone who used Sitara on Monday, skipped Tuesday and came back on Wednesday had no Tuesday reading,
+     and Yesterday told them "Your first day with Sitara is today." Now `refresh`, after answering an open
+     of today, checks whether yesterday has a reading and, if not, writes it in the background, exactly as
+     on day one (about one writer call, roughly Rs 1, per return after a gap; a reading still never
+     changes once written). So the app waits for it on every account, not only new ones (the old
+     10-minute "brand new" rule, `newAccountFor`, is gone). If it still is not there (offline),
+     `_NoYesterdayView` says "Your first day with Sitara is today." only when the account started today
+     (consent time), and otherwise "Yesterday's reading isn't here yet." / "Check your connection, then
+     come back to this tab."
      With the engine, all three days are always tappable. Tomorrow
      with no reading on the phone asks the server to write it there and then, at any hour, and shows
      "Writing tomorrow" with "Back to today" while it does (v0.9.3; before, Tomorrow opened only after
@@ -1240,6 +1249,36 @@ said yes to the old card get "Your daily note is ready" once.
 **Someone else's day** uses the engine's `home_third` copy ("it isn't Richa", "the people around
 them"), swapped in by `Reading.personalised` (since 1.0.0 in the good hour lines too; before, they could show a raw "{name}"); "How you feel" becomes "How Richa feels".
 
+**Pull to refresh (1.0.3, `widgets/pull_refresh.dart`, `core/refresh_lines.dart`; why and all lines in
+`docs/pair-view.md` section 4).** Pull Home down past the top (Yesterday, Today, Tomorrow, or someone's
+day) and let go: the app checks for friends who joined, your readings on the server, a new day in your
+city and, on someone's day, their day again. There is no Material spinner and, since 1.0.4, the page
+itself never slides: the day switch stays still (`TopBandPhysics` stops the scroll at the top), the day
+line stretches like a rubber band pinned at both screen edges and deepest under the dot ("Line B": a soft
+belly with ends that leave their pins at an angle, `DayLine` in `widgets/starfield.dart`), and the
+reading below rides down with the dot (`PullFollow`). At a corner (after 10pm, or midnight to sunrise)
+the stretch point glides in to 18% from the edge. On release the line snaps straight back with one small
+overshoot, never pausing; the dot then breathes in place while the check runs (at least 600ms). A quick
+fling to the top gives the line the same springy stretch. Then one line takes the greeting's place for 5 to 6 seconds. Something that really changed comes
+first ("Richa joined. Your hour together is ready.", "A new day has started. This is today's reading.",
+"Can't connect right now. This is the reading you already have."). Otherwise readings never change, so
+Sitara answers in two lines per visit: first "Still today's reading. It stays the same all day.", then a
+pointer ("Tomorrow's reading is on the Tomorrow tab, whenever you want it."), which then stays for the rest
+of the visit. The pair of lines depends on the moment (slower day, late, after midnight, Tomorrow,
+Yesterday, someone's day), never on how often you pull; one count per visit across all screens; a pull
+within 2 seconds does not move on. Why two: Hitesh wanted a small conversation, Grok warned that a new
+line on every pull is a slot machine (G1). A light haptic tick at the pull threshold; screen readers hear
+the line and get a Refresh action; Reduce Motion turns off the stretch and the breathing.
+
+**Today's reveal after the greeting (1.0.4).** On a fresh open of Today the greeting arrives alone as the
+launch mark fades, and the reading follows 300ms later (1.0.2). Until 1.0.4 the reading then appeared all
+at once: on that path its `FadeRise` lines were marked `still`, so the one-line-at-a-time entrance that
+Yesterday and Tomorrow have never showed on Today (Hitesh, 11 Dec 2026). Now `_AfterGreeting` wraps the
+reading in `RevealAfter` (`widgets/common.dart`): while the arrival plays, each line waits until the
+reading is visible (the launch fade plus the 300ms beat) and then rises in turn (headline, the line under
+it, the hours); once that arrival has played, a rebuild shows everything in place. Tests:
+`test/pull_band_test.dart`.
+
 ### 8.4 People and the friend loop (`features/people/`, v0.7.0)
 
 `showDayForSheet`: rows for you (labelled "You"), then each friend with an avatar and "Joined" or
@@ -1253,9 +1292,13 @@ wish card either. The sheet scrolls when the list is long. Remove also calls `In
 
 **Adding** (`openDetailsForm(friendMode: true)`): name, date wheel, time starting as unknown with the
 nudge "Don't know it? Ask <name>, or skip for now.", optional place of birth, and "Where is <name>
-these days?" (default "Same city as you"). DPDP line: "Only add someone who is happy for you to.
-Their details are saved only on this phone, and used to work out their day, never stored." (v0.9.4,
-when their details started going to the `person` function without a name.) Save is
+these days?" (default "Same city as you"). The note under it, since 1.0.4: "Their details are saved only
+on this phone, just for you." plus, only without a birth time, "Once they join Sitara too, you'll see your
+hour together." Until 1.0.4 it read "Only add someone who is happy for you to. ..."; Hitesh found any
+"only if they agreed" gate negative and dropped it (11 Dec 2026), knowing it was the consent cover for
+someone else's details; the residual risk is low because nothing is stored and no name is sent
+(docs/voice-guide.md, "Adding someone"). Never say the details "stay" on the phone: they go, without a
+name, to the `person` function to work out the day (v0.9.4). Save is
 "See you two", which opens `FriendScreen`. `showProtectPrompt` (hidden until phase 2, see 8.5) offers sign-in once after the
 second person.
 
@@ -1410,6 +1453,40 @@ security-definer `get_invite` and `accept_invite`. Every call is best effort (`s
 **Privacy:** details you add stay on the phone. Your own details go to the server only when you send
 an invite; a friend's go only when they say yes. No contacts upload, no "friend is having a bad day",
 no percentages, no streaks, no invite-to-unlock.
+
+**"You and Riya" with substance (1.0.3, 11 Dec 2026; full detail in `docs/pair-view.md`).** Hitesh
+found the pair view thin on 1.0.2 (25): one generic line, "An easier evening for you both", and no hour
+after 8pm. Now: a Today / Tomorrow switch; **your hour together**, large, with what it suits for two
+people ("Good for a slow meal, or a long talk with phones away.") and, when the friend lives elsewhere,
+their own clock time; after the hour has passed it stays on Today as "Was 6 to 7pm" in grey with a "See
+tomorrow's hour together" link (never a jump to Tomorrow, because people read the big time as today's);
+**your day together** (Morning, Afternoon, Evening: "Easy for you both", "Even", "Slow for you both";
+since 1.0.4 a repeat says "Still easy"); **good for you two** (2 to 3 lines) and **go easy on** (1 to 2
+lines, pace and plans only, never a topic such as money or family, so no line can be quoted in an
+argument; called "easier another day" until 1.0.4); and **Send this to Riya**, a card that reads as an
+invitation ("6 to 7pm. Dinner?", meal words by the clock), never with anything to hold off on, signs or
+birth details (since 1.0.4 as tall as its words, at least square, so no empty gap). Since 1.0.4 the top
+of the screen has its own day line: the bindu at now, the hour together as a soft violet glow, and once
+a day two hollow rings that meet in the glow (`widgets/pair_line.dart`, docs/pair-view.md 4b). All
+pair lines had a plain-words pass with Fable's review (docs/pair-view.md, "The plain-words pass"). All the words come from the server (`engine/src/paircontent.ts`, via `person`'s
+`shared[].words`), fit any pair (partner, parent, flatmate, friend; never assume you live together) and
+are never split per person. Preview data (no engine) uses general stand-in lines.
+
+**A joined friend's day shows your hour together (1.0.3).** Their birth time never reaches your phone, so
+their day on your phone is worked out without it, and its "good window" differed from the good hour on
+their own phone (Hitesh and Richa, 10 Dec). For a joined friend (`person.joined`, no time on this phone)
+the hours block is replaced by `HourTogetherBlock` (your hour together, what it suits, "See your day
+together"), with "Riya's own good hours need Riya's birth time, which stays on Riya's phone."
+
+**Consent line (1.0.3).** The join sheet says "Hitesh will see your hour and your day together. Hitesh
+won't see your birth time." (was "the hour you share each day"), because the day lines come from both
+charts. The joiner's app sends `consent: 2` with its details; the server gives the day lines only to such
+links, older links get the hour only. The server also stopped sending each person's own band per part.
+
+**Pull to refresh and the join check on return (1.0.3).** A friend joining used to show only after
+restarting the app: the join check (`_friendLoop`) ran only when Home first opened. It now also runs every
+time the app comes back to the screen, silently unless someone joined ("Richa joined. Your hour together
+is ready.", said under the day arc). Pull to refresh works on the pair view too; see 8.3, "Pull to refresh".
 
 ### 8.5 Settings and account (`features/settings/`, `services/auth.dart`)
 
@@ -2664,6 +2741,7 @@ slow motion theme, honest notification copy, Supabase anonymous accounts. Every 
 | 1 Dec 2026 | v0.1.1 | After Grok's review: one story per day, type-only hour block, chapters, only moved areas, plain Why, wider window for unknown birth time, coming-soon follow-up question |
 | 1 Dec 2026 | v0.2.0 | Forecast-first voice ("It's the sky, not you, and it passes"), voice guide, what-the-hour-suits, when-it-gets-better look-ahead |
 | 1 Dec 2026 | | App named "Sitara" on the home screen; INTERNET permission for fonts; release APK side-loaded on Hitesh's phone; this handbook |
+| 11 Dec 2026 | 1.0.4 (build 28) | Rubber-band pull, visible Today reveal, plain pair words, Yesterday after a skipped day (8.3, 8.4, `docs/pair-view.md`). Built for testing from branch `claude/project-thread-ijce7r`, before merge. Server deployed from this branch on 11 Dec 2026 (person 12, refresh 17, events 7, nightly 16, collect 16; notify stays 5). Uploaded to TestFlight the same day, 10:59pm IST. To undo the deploy, redeploy those five from commit 7956355 (the 1.0.3 code that was live before), not from `main`: `main` does not have 1.0.3 yet and would also take away the 1.0.3 pair words |
 | 9 Dec 2026 | 1.0.2 (build 24) | Yesterday on day one asks the server and waits while it is written, instead of "Your first day with Sitara is today" for the whole first visit (8.3, 10.4) |
 | 9 Dec 2026 | 1.0.2 | Onboarding stutter fixed: the keyboard never moves while a screen fades (4.2). v0.9.7's keyboard wait read MediaQuery inside a Scaffold, which always says 0, so it never waited |
 | 8 Dec 2026 | 1.0.1 (build 21) | In the evening Today keeps its own good hour, with "See tomorrow" (8.3, Hours). The build to submit to both stores |

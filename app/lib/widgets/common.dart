@@ -63,6 +63,20 @@ class QuietButton extends StatelessWidget {
   }
 }
 
+/// Today's greeting-first arrival (1.0.2) around the reading below the greeting. Before 1.0.4 the
+/// reading's [FadeRise] stagger was switched off there (the whole reading faded in at once behind the
+/// greeting), so the one-line-at-a-time entrance Yesterday and Tomorrow have never showed on Today
+/// (Hitesh, 11 Dec 2026). Now, while [play] is true, each [FadeRise] below waits [after] (until the
+/// reading is visible) and then plays its own delay; once the arrival has played, they show at once.
+class RevealAfter extends InheritedWidget {
+  const RevealAfter({super.key, required this.play, required this.after, required super.child});
+  final bool play;
+  final Duration after;
+
+  @override
+  bool updateShouldNotify(RevealAfter old) => false; // read once, when each FadeRise starts
+}
+
 /// Fades and rises its child in after [delay]. Used to stagger text on every screen.
 class FadeRise extends StatefulWidget {
   const FadeRise(
@@ -90,7 +104,14 @@ class _FadeRiseState extends State<FadeRise> with SingleTickerProviderStateMixin
     super.didChangeDependencies();
     if (_started) return;
     _started = true;
-    if (widget.still) {
+    // Inside Today's greeting-first arrival (1.0.4): the arrival decides. Playing, the stagger starts
+    // when the reading becomes visible, after the greeting; already played, everything is in place.
+    final reveal = context.dependOnInheritedWidgetOfExactType<RevealAfter>();
+    if (reveal != null && !reveal.play) {
+      _c.value = 1;
+      return;
+    }
+    if (widget.still && reveal == null) {
       _c.value = 1;
       return;
     }
@@ -101,7 +122,7 @@ class _FadeRiseState extends State<FadeRise> with SingleTickerProviderStateMixin
       _c.forward();
       return;
     }
-    Future.delayed(widget.delay, () {
+    Future.delayed(widget.delay + (reveal?.after ?? Duration.zero), () {
       if (mounted) _c.forward();
     });
   }

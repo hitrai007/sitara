@@ -263,9 +263,15 @@ class _DetailsFormState extends State<_DetailsForm> {
                     const SizedBox(height: 24),
                     // DPDP: adding someone else's birth details needs their say-so.
                     Text(
-                      // v0.9.4: their details go to the engine to work out their day, and are never stored.
-                      'Only add someone who is happy for you to. Their details are saved only on this '
-                      'phone, and used to work out their day, never stored.',
+                      // 1.0.4 (Hitesh, 11 Dec 2026): warm, no gate. The old "Only add someone who is happy
+                      // for you to" read as a warning. "Saved" keeps it true: the details are stored only on
+                      // this phone; working out their day sends them without a name to the `person`
+                      // function, which keeps nothing (privacy policy). Never say they "stay" on the phone.
+                      [
+                        'Their details are saved only on this phone, just for you.',
+                        // Without a birth time, joining is what gives the two of you your hour.
+                        if (!_timeKnown) "Once they join Sitara too, you'll see your hour together.",
+                      ].join(' '),
                       style: SitaraType.body(12.5, color: SitaraColors.muted, height: 1.45),
                     ),
                   ],

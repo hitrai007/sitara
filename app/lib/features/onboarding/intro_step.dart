@@ -103,7 +103,7 @@ class _IntroStepState extends State<IntroStep> {
                   const SizedBox(height: 12),
                   FadeRise(
                     delay: const Duration(milliseconds: 750),
-                    child: Text("${_inviter()} won't see your birth time. ${_inviter()} only sees the hour you share.",
+                    child: Text("${_inviter()} won't see your birth time. ${_inviter()} only sees your hour and your day together.",
                         style: SitaraType.body(14, color: SitaraColors.muted)),
                   ),
                 ] else ...[

@@ -24,7 +24,7 @@ export interface SharedDay {
   parts: SharedPart[];
   /** The best hour for both, in the first person's city time; null when nothing suits both
    *  (or `withHour` was false, for example when the second person's birth time is unknown). */
-  hour: { start: string; end: string } | null;
+  hour: { start: string; end: string; lord?: string } | null;
 }
 
 const segAt = (b: DayBrief, t: number) => b.segs.find((s) => T(s.start) <= t && t < T(s.end))?.v ?? b.v_day;
@@ -72,7 +72,7 @@ export function sharedDay(me: Side, them: Side, opts: { withHour?: boolean; afte
       const lo = Math.min(m.sc, t.sc);
       if (lo < 0) continue;
       const sc = lo + 0.01 * (m.sc + t.sc);
-      if (sc > bestScore) { bestScore = sc; hour = { start: h.start, end: h.end }; }
+      if (sc > bestScore) { bestScore = sc; hour = { start: h.start, end: h.end, lord: h.lord }; }
     }
   }
   return { date: me.brief.date, parts, hour };

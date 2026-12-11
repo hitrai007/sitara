@@ -78,7 +78,7 @@ Sent by the app (whitelist in `engine/src/server/events.ts`; anything else is dr
 | `person_view` | day | someone's day opened | do added people get looked at? |
 | `person_today` | on | "Shown on your Today screen" switch changed | is the people space wanted? |
 | `share_menu` | none | share icon opened | |
-| `share_card` | none | today's card handed to the share sheet (since v0.9.6; before, logged when the card opened) | |
+| `share_card` | `what` (today, pair), `day` | a card handed to the share sheet: today's card (since v0.9.6; before, logged when the card opened) or, since 1.0.3, the "You and Riya" card (`what: pair`, `day` today or tomorrow) | |
 | `invite_sent` | story (birth_time/new), with_hour | an invite handed to the share sheet | which invite story is used |
 | `wish_shown` | mode (person/open), ids | the good wish card first appears that day | weekly reach; feeds no-repeat |
 | `wish_remind` | none | "Remind me" tapped | |

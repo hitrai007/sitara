@@ -39,8 +39,11 @@ Future<void> showInviteConsent(BuildContext context, String code, String from) a
           const SizedBox(height: 10),
           // Since 6 Dec 2026 the birth time is never sent to the inviter: only your birth date and
           // place (so $from can see your day) and the hour you share, worked out on the server.
+          // 1.0.3: "your hour and your day together" (was "the hour you share each day"): the day
+          // together and its lines are worked out from both charts, so the line says so. The server
+          // gives the richer view only to links accepted with this wording (`consent: 2` below).
           Text(
-            '$from will see the hour you share each day. $from won\'t see your birth time. '
+            '$from will see your hour and your day together. $from won\'t see your birth time. '
             'You can remove the link anytime.',
             style: SitaraType.body(15),
           ),
@@ -95,4 +98,7 @@ Map<String, dynamic> joinerDetails(ProfileController p) => {
       ...inviterDetails(p),
       'timeMode': BirthTimeMode.unknown.name,
       'time': null,
+      // Which consent line the person said yes to (1.0.3): 2 = "your hour and your day together".
+      // Missing (1.0.2 and older) = the hour only; the `person` function checks it.
+      'consent': 2,
     };

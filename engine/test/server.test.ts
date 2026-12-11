@@ -163,6 +163,55 @@ test("the shared hour suits both, is never in a blocked window, and needs their 
   assert.ok(found >= 15, `a shared hour on most days (${found} of 30)`);
 });
 
+test("pair words (11 Dec 2026): any pair, never per person, never a topic, a call when apart", () => {
+  const me = makeNatal(birth), them = makeNatal(friend);
+  const london = { name: "London", lat: 51.5074, lon: -0.1278, tz: "Europe/London" };
+  const banned = /\b(money|finance|family|future|marriage|wedding|divorce|argue|fight|home|house|live together|husband|wife|partner|you|your) (talk|talks|topic)|\b(he|she|him|her|they|them)\b|for one of you|for you,|\u2014/i;
+  const topics = /money|spend|purchase|family|future|the talk|relationship/i;
+  let seenFar = 0;
+  for (let k = 0; k < 40; k++) {
+    const date = addDays("2027-03-01", k);
+    for (const [where, c2] of [["near", city], ["far", london]] as const) {
+      const s = pairDay(me, city, them, c2, date);
+      const w = s.words;
+      assert.equal(s.near, where === "near");
+      assert.equal(w.lane.length, 3);
+      for (const [i, p] of w.lane.entries()) {
+        const again = i > 0 && w.lane[i - 1].tone === p.tone;
+        const want = again ? { easy: "Still easy", even: "Still even", slow: "Still slow" }[p.tone] : { easy: "Easy for you both", even: "Even", slow: "Slow for you both" }[p.tone];
+        assert.equal(p.word, want, "a repeated part says Still (1.0.4)");
+      }
+      // G1 to G3 (1.0.4): never contradict on one screen.
+      const all = [w.suits ?? "", w.ask ?? "", ...w.good, ...w.easier];
+      if (w.easier.some((l) => /^Big decisions/.test(l))) for (const l of [w.suits ?? "", ...w.good]) assert.ok(!/^decid/i.test(l), `deciding line beside big decisions: ${l}`);
+      if (s.hour && Number(s.hour.start.slice(11, 13)) >= 18) assert.ok(!w.easier.some((l) => /late, busy evening/.test(l)), "late evening hold beside an evening hour");
+      assert.ok(all.filter((l) => /\bplans?\b/i.test(l)).length <= 1, `"plan" twice: ${all.join(" | ")}`);
+      const ws = (x: string) => new Set(x.toLowerCase().match(/[a-z']{4,}/g) ?? []);
+      for (const g of w.good) assert.ok([...ws(g)].filter((x) => ws(w.suits ?? "").has(x)).length < 2, `echoes the hour: ${g} / ${w.suits}`);
+      if (w.ask && /Breakfast|Lunch|Tea or coffee|Dinner/.test(w.ask)) {
+        const m = Number(s.hour!.start.slice(11, 13));
+        assert.equal(w.ask, m < 11 ? "Breakfast?" : m < 14 ? "Lunch?" : m < 18 ? "Tea or coffee?" : "Dinner?");
+      }
+      assert.ok(w.good.length >= 2 && w.good.length <= 3, `good ${w.good.length}`);
+      assert.ok(w.easier.length >= 1 && w.easier.length <= 2);
+      for (const line of [...w.good, ...w.easier, w.suits ?? "", w.ask ?? ""]) assert.ok(!banned.test(line), line);
+      for (const line of w.easier) assert.ok(!topics.test(line), `easier names a topic: ${line}`);
+      if (s.hour) {
+        assert.ok(w.suits && w.ask, "an hour always says what it suits");
+        if (where === "far") {
+          seenFar++;
+          assert.ok(/call/i.test(w.suits!), `apart means a call: ${w.suits}`);
+          assert.ok(s.hour_theirs, "their clock time when apart");
+          assert.equal(Date.parse(s.hour_theirs!.start), Date.parse(s.hour.start), "same moment, their clock");
+        } else assert.equal(s.hour_theirs, null);
+      } else assert.equal(w.suits, null);
+      // The same day always gives the same words (both phones, every open).
+      assert.deepEqual(pairDay(me, city, them, c2, date).words, w);
+    }
+  }
+  assert.ok(seenFar > 0, "some far hours found");
+});
+
 test("Today's \"Tomorrow's good hour\" is the hour the next day's own reading has (8 Dec 2026)", () => {
   const place = { name: "Mumbai", lat: 19.076, lon: 72.8777, tz: "Asia/Kolkata" };
   for (let u = 0; u < 6; u++) {
