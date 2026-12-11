@@ -850,7 +850,8 @@ class _ReadingView extends StatelessWidget {
       onRefresh: () => onPull(spot, firstName),
       child: CustomScrollView(
       controller: scroll,
-      physics: const BouncingScrollPhysics(parent: AlwaysScrollableScrollPhysics()),
+      // Never past the top: there the rubber band takes over (1.0.4, widgets/pull_refresh.dart).
+      physics: const TopBandPhysics(parent: AlwaysScrollableScrollPhysics()),
       slivers: [
         SliverSafeArea(
           bottom: false,
@@ -882,6 +883,12 @@ class _ReadingView extends StatelessWidget {
                     }),
                   ]),
                 ),
+              ],
+            ),
+            // Everything below the day line rides down with the dot while the line is stretched (1.0.4).
+            PullFollow(state: pull, sliver: SliverMainAxisGroup(slivers: [
+            SliverList.list(
+              children: [
                 const SizedBox(height: 26),
                 // A quiet greeting with the name (1.0.0). Tap to see someone else's day.
                 FadeRise(
@@ -1101,6 +1108,7 @@ class _ReadingView extends StatelessWidget {
               ],
             ),
             ),
+            ])),
             ]),
           ),
         ),
@@ -1422,7 +1430,7 @@ String checkInReply(String pick, String tone) {
     case 'hard':
       return heavy
           ? 'Sorry it was a hard one. The heavy part was the sky, not you.'
-          : 'Sorry it was a hard one. Thank you for telling us. It helps us read your days better.';
+          : 'Sorry yesterday was hard. Thank you for sharing.'; // 1.0.4: check-ins stay on the phone until phase 2
     case 'easy':
       return heavy ? 'Easier than we read it. Good.' : 'Good. That is how we read it too.';
     default:
@@ -1622,7 +1630,7 @@ Future<void> showDayArcSheet(BuildContext context,
 }
 
 /// No reading for yesterday on the phone: the account started today (the engine writes yesterday
-/// on day one, so this is mostly the offline case). Approved by Hitesh, 4 Dec 2026. Since build 24
+/// on day one, and since 1.0.4 after a skipped day too, so this is mostly the offline case). Approved by Hitesh, 4 Dec 2026. Since build 24
 /// the tab asks the server first and, on day one, waits for it ([Engine.ensureYesterday]), so this
 /// shows only when the server cannot be reached or yesterday was never written.
 class _NoYesterday implements Exception {
@@ -1633,6 +1641,14 @@ class _NoYesterdayView extends StatelessWidget {
   const _NoYesterdayView({required this.onDay, required this.hasDay});
   final ValueChanged<int> onDay;
   final bool Function(int) hasDay;
+
+  /// The account started today (consent tapped today, phone time). Missing consent time: assume yes.
+  bool get firstDay {
+    final c = DateTime.tryParse(LocalStore.instance.consentAt ?? '')?.toLocal();
+    if (c == null) return true;
+    final now = DateTime.now();
+    return c.year == now.year && c.month == now.month && c.day == now.day;
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -1650,9 +1666,12 @@ class _NoYesterdayView extends StatelessWidget {
               child: DaySwitch(day: -1, onDay: onDay, hasDay: hasDay),
             ),
             const Spacer(),
-            Text('Your first day with Sitara is today.', style: SitaraType.display(26)),
+            // Day one says so; a returning person (since 1.0.4 the server writes a skipped yesterday on
+            // the next open) only sees this when the server could not be reached.
+            Text(firstDay ? 'Your first day with Sitara is today.' : "Yesterday's reading isn't here yet.",
+                style: SitaraType.display(26)),
             const SizedBox(height: 10),
-            Text("Yesterday's reading isn't on your phone yet.",
+            Text(firstDay ? "Yesterday's reading isn't on your phone yet." : 'Check your connection, then come back to this tab.',
                 style: SitaraType.body(16, color: SitaraColors.inkSoft, height: 1.5)),
             const SizedBox(height: 8),
             TextButton(
@@ -1944,6 +1963,7 @@ class _AfterGreeting extends StatefulWidget {
 
 class _AfterGreetingState extends State<_AfterGreeting> {
   bool _shown = true;
+  bool _playing = false; // this arrival is playing now (not a rebuild of one already played)
   Timer? _timer;
 
   @override
@@ -1952,6 +1972,7 @@ class _AfterGreetingState extends State<_AfterGreeting> {
     if (!widget.enabled || _AfterGreeting._played == widget.arrival) return;
     _AfterGreeting._played = widget.arrival;
     _shown = false;
+    _playing = true;
     // The launch mark fades over [SitaraMotion.arrive] once the reading is ready; then a short beat.
     _timer = Timer(SitaraMotion.arrive + SitaraMotion.greetingBeat, () {
       if (mounted) setState(() => _shown = true);
@@ -1966,10 +1987,16 @@ class _AfterGreetingState extends State<_AfterGreeting> {
   }
 
   @override
-  Widget build(BuildContext context) => SliverAnimatedOpacity(
-        opacity: _shown ? 1 : 0,
-        duration: SitaraMotion.arrive,
-        curve: Curves.easeOutCubic,
-        sliver: widget.sliver,
-      );
+  Widget build(BuildContext context) {
+    final inner = SliverAnimatedOpacity(
+      opacity: _shown ? 1 : 0,
+      // The lines bring themselves in; the group itself only needs to switch on (1.0.4).
+      duration: _playing ? SitaraMotion.quick : SitaraMotion.arrive,
+      curve: Curves.easeOutCubic,
+      sliver: widget.sliver,
+    );
+    if (!widget.enabled) return inner; // Yesterday, Tomorrow: their own stagger, as before
+    // Playing: each line waits until the reading shows, then rises in turn (1.0.4).
+    return RevealAfter(play: _playing, after: SitaraMotion.arrive + SitaraMotion.greetingBeat, child: inner);
+  }
 }

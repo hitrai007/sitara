@@ -1,141 +1,144 @@
 {
  "near": {
-  "date": "2026-12-10",
+  "date": "2026-12-13",
   "parts": [
    {
     "id": "morning",
-    "start": "2026-12-10T06:57:06+05:30",
-    "end": "2026-12-10T12:00:00+05:30",
+    "start": "2026-12-13T06:58:50+05:30",
+    "end": "2026-12-13T12:00:00+05:30",
     "easy": true
    },
    {
     "id": "afternoon",
-    "start": "2026-12-10T12:00:00+05:30",
-    "end": "2026-12-10T17:00:00+05:30",
+    "start": "2026-12-13T12:00:00+05:30",
+    "end": "2026-12-13T17:00:00+05:30",
     "easy": false
    },
    {
     "id": "evening",
-    "start": "2026-12-10T17:00:00+05:30",
-    "end": "2026-12-10T22:00:00+05:30",
-    "easy": true
+    "start": "2026-12-13T17:00:00+05:30",
+    "end": "2026-12-13T22:00:00+05:30",
+    "easy": false
    }
   ],
   "hour": {
-   "start": "2026-12-10T17:57:24+05:30",
-   "end": "2026-12-10T19:02:25+05:30",
-   "lord": "Moon"
+   "start": "2026-12-13T10:38:41+05:30",
+   "end": "2026-12-13T11:33:39+05:30",
+   "lord": "Saturn"
   },
   "near": true,
   "words": {
-   "suits": "looking after each other a little",
-   "ask": "Tea together?",
+   "suits": "time together at a gentle pace",
+   "ask": "Tea?",
    "lane": [
     {
      "id": "morning",
-     "start": "2026-12-10T06:57:06+05:30",
-     "end": "2026-12-10T12:00:00+05:30",
+     "start": "2026-12-13T06:58:50+05:30",
+     "end": "2026-12-13T12:00:00+05:30",
+     "tone": "easy",
      "word": "Easy for you both"
     },
     {
      "id": "afternoon",
-     "start": "2026-12-10T12:00:00+05:30",
-     "end": "2026-12-10T17:00:00+05:30",
+     "start": "2026-12-13T12:00:00+05:30",
+     "end": "2026-12-13T17:00:00+05:30",
+     "tone": "even",
      "word": "Even"
     },
     {
      "id": "evening",
-     "start": "2026-12-10T17:00:00+05:30",
-     "end": "2026-12-10T22:00:00+05:30",
-     "word": "Easy for you both"
+     "start": "2026-12-13T17:00:00+05:30",
+     "end": "2026-12-13T22:00:00+05:30",
+     "tone": "even",
+     "word": "Still even"
     }
    ],
    "good": [
-    "Sharing one good thing from your day.",
-    "Making plans for the weekend."
+    "A slow hour together, with no hurry.",
+    "Agreeing on a plan you've both been talking about."
    ],
    "easier": [
-    "Packed schedules. Leave some room in the day.",
-    "Big plans and big decisions suit a clearer day."
+    "Doing too much in one day. One thing together is enough."
    ]
   },
   "hour_theirs": null,
   "hour_day": {
-   "start": "2026-12-10T17:57:24+05:30",
-   "end": "2026-12-10T19:02:25+05:30",
-   "lord": "Moon"
-  },
-  "day": "today"
+   "start": "2026-12-13T10:38:41+05:30",
+   "end": "2026-12-13T11:33:39+05:30",
+   "lord": "Saturn"
+  }
  },
  "far": {
-  "date": "2026-12-12",
+  "date": "2026-12-11",
   "parts": [
    {
     "id": "morning",
-    "start": "2026-12-12T06:58:17+05:30",
-    "end": "2026-12-12T12:00:00+05:30",
-    "easy": false
-   },
-   {
-    "id": "afternoon",
-    "start": "2026-12-12T12:00:00+05:30",
-    "end": "2026-12-12T17:00:00+05:30",
+    "start": "2026-12-11T06:57:40+05:30",
+    "end": "2026-12-11T12:00:00+05:30",
     "easy": true
    },
    {
+    "id": "afternoon",
+    "start": "2026-12-11T12:00:00+05:30",
+    "end": "2026-12-11T17:00:00+05:30",
+    "easy": false
+   },
+   {
     "id": "evening",
-    "start": "2026-12-12T17:00:00+05:30",
-    "end": "2026-12-12T22:00:00+05:30",
+    "start": "2026-12-11T17:00:00+05:30",
+    "end": "2026-12-11T22:00:00+05:30",
     "easy": true
    }
   ],
   "hour": {
-   "start": "2026-12-12T17:03:05+05:30",
-   "end": "2026-12-12T17:58:04+05:30",
+   "start": "2026-12-11T13:22:41+05:30",
+   "end": "2026-12-11T14:17:41+05:30",
    "lord": "Venus"
   },
   "near": false,
   "words": {
-   "suits": "a warm call, or sending something kind",
+   "suits": "a warm call, or a kind message",
    "ask": "Call then?",
    "lane": [
     {
      "id": "morning",
-     "start": "2026-12-12T06:58:17+05:30",
-     "end": "2026-12-12T12:00:00+05:30",
-     "word": "Even"
-    },
-    {
-     "id": "afternoon",
-     "start": "2026-12-12T12:00:00+05:30",
-     "end": "2026-12-12T17:00:00+05:30",
+     "start": "2026-12-11T06:57:40+05:30",
+     "end": "2026-12-11T12:00:00+05:30",
+     "tone": "easy",
      "word": "Easy for you both"
     },
     {
+     "id": "afternoon",
+     "start": "2026-12-11T12:00:00+05:30",
+     "end": "2026-12-11T17:00:00+05:30",
+     "tone": "even",
+     "word": "Even"
+    },
+    {
      "id": "evening",
-     "start": "2026-12-12T17:00:00+05:30",
-     "end": "2026-12-12T22:00:00+05:30",
+     "start": "2026-12-11T17:00:00+05:30",
+     "end": "2026-12-11T22:00:00+05:30",
+     "tone": "easy",
      "word": "Easy for you both"
     }
    ],
    "good": [
-    "Settling one plan you both keep putting off.",
-    "Making plans for the weekend."
+    "Making plans for next week.",
+    "Deciding one thing you've both been delaying."
    ],
    "easier": [
-    "Cramming too much in. One plan is plenty."
+    "Doing too much in one day. One thing together is enough."
    ]
   },
   "hour_theirs": {
-   "start": "2026-12-12T11:33:05+00:00",
-   "end": "2026-12-12T12:28:04+00:00",
+   "start": "2026-12-11T07:52:41+00:00",
+   "end": "2026-12-11T08:47:41+00:00",
    "city": "London"
   },
   "hour_day": {
-   "start": "2026-12-12T17:03:05+05:30",
-   "end": "2026-12-12T17:58:04+05:30",
+   "start": "2026-12-11T13:22:41+05:30",
+   "end": "2026-12-11T14:17:41+05:30",
    "lord": "Venus"
-  },
-  "day": "today"
+  }
  }
 }

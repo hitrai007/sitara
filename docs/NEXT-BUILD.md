@@ -7,6 +7,20 @@ Changes approved for the build after 1.0.0 go here, with the why. When an item s
 how Today arrives, the midnight fixes, Reduce Motion, both launch screens, the daily note card, the
 one-note-a-day docs and the iPhone privacy file. How and why: handbook 8.3 and `docs/daily-note.md` 8.
 
+## 1.0.4: the rubber-band pull, a visible Today reveal, plain pair words (approved by Hitesh 11 Dec 2026)
+
+**Built on branch `claude/project-thread-ijce7r`, on top of 1.0.3, in PR 16.** Hitesh's feedback on
+1.0.3 (26), consolidated into nine items and designed in the mockup
+https://claude.ai/artifact/A9tDFudBkFb133RBPdXRJh (every motion detail tried and chosen there), with
+Fable's review of the words. Plus one bug: Yesterday after a skipped day. What and why:
+`docs/pair-view.md` sections 2 (plain-words pass), 3 (card), 4 (pull), 4b (pair day line); handbook 8.3
+(pull, Today reveal, skipped day) and 8.4 (pair view, adding someone). Needs, in order: Hitesh's review,
+merge PRs 14 and 16, deploy every function that imports `engine/src` plus `refresh` (the skipped-day
+write), then the 1.0.4 build with the version bump. Build 27 (Mac only, unpushed: the 1.0.3 dot no longer
+hanging below the line) is superseded by the new pull and can be dropped. Not in this build, on purpose:
+frame rate (parked), the love-interest flow (birthday and city, no birth time; its own design pass),
+check-ins sent to the server and the Rs 299 report changes (phase 2).
+
 ## 1.0.3: "You and Riya" with substance, and pull to refresh (approved by Hitesh 11 Dec 2026)
 
 **Built on branch `claude/project-thread-ijce7r` (on top of 1.0.2 build 25), PR for review.** Hitesh's

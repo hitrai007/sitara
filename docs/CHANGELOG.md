@@ -2,7 +2,25 @@
 
 Versions match `app/pubspec.yaml` and annotated git tags. Details for developers: `docs/HANDBOOK.md`.
 
-## v1.0.3 (not built yet; branch `claude/project-thread-ijce7r`, approved by Hitesh 11 Dec 2026)
+## v1.0.4 (not built yet; branch `claude/project-thread-ijce7r`, approved by Hitesh 11 Dec 2026)
+
+- **Pull to refresh, the rubber band** (`docs/pair-view.md` section 4): the day switch stays still, the
+  day line stretches from the dot like a rubber band pinned at both edges, the reading rides down with
+  it, and it snaps straight back with no pause. Corners glide in. A quick fling to the top stretches the
+  line too. Replaces the 1.0.3 dropping dot (and the dot that hung below the line until the check ended).
+- **Today's reveal is visible**: after the greeting, the reading rises in one line at a time, as on
+  Yesterday and Tomorrow, instead of appearing all at once.
+- **"You and Riya" day line** (`docs/pair-view.md` 4b): the bindu stays at now, your hour together is a
+  soft glow, and once a day two rings meet in it.
+- **Plain words for every pair line** (Fable review): "Go easy on", "Still easy", meal asks by the clock,
+  no idioms, lines never contradict each other. The card has no empty gap; its text says "A good hour
+  for us today".
+- **Yesterday after a skipped day** is written on your next open, instead of "Your first day with Sitara
+  is today".
+- **Add someone close**: "Their details are saved only on this phone, just for you." Check-in thank-you
+  without "It helps us read your days better".
+
+## v1.0.3 (built as 1.0.3 (26) and deployed 11 Dec 2026, not released; branch `claude/project-thread-ijce7r`, approved by Hitesh 11 Dec 2026)
 
 - **"You and Riya" with substance** (`docs/pair-view.md`): Today and Tomorrow, your hour together and
   what it suits for the two of you, your day together in three parts, good for you two, easier another

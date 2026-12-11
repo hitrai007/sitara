@@ -16,12 +16,15 @@ void main() {
     expect(pd.ask, isNotEmpty);
     expect(pd.lane.length, 3);
     for (final p in pd.lane) {
-      expect(['Easy for you both', 'Even', 'Slow for you both'], contains(p.word));
+      expect(['Easy for you both', 'Even', 'Slow for you both', 'Still easy', 'Still even', 'Still slow'], contains(p.word));
+      expect(['easy', 'even', 'slow'], contains(p.tone));
     }
+    // 1.0.4: a part that repeats the one before says "Still ..." (the fixture day has one).
+    expect(pd.lane.any((p) => p.word.startsWith('Still ')), isTrue);
     expect(pd.good.length, inInclusiveRange(2, 3));
     expect(pd.easier, isNotEmpty);
     expect(pd.theirStart, isNull, reason: 'same city: one clock');
-    expect(pairCardText(pd, today: true), startsWith('Our hour today is '));
+    expect(pairCardText(pd, today: true), startsWith('A good hour for us today: '));
   });
 
   test('apart: a call, and the card text uses the friend\'s own clock', () {
@@ -31,7 +34,14 @@ void main() {
     expect(pd.theirStart, isNotNull);
     expect(pd.theirCity, 'London');
     expect(pairCardText(pd, today: false), contains('your time'));
-    expect(pairCardText(pd, today: false), startsWith('Our hour tomorrow is '));
+    expect(pairCardText(pd, today: false), startsWith('A good hour for us tomorrow: '));
+  });
+
+  test('an older server without tone: the colour comes from the words', () {
+    expect(laneTone(null, 'Still easy'), 'easy');
+    expect(laneTone(null, 'Slow for you both'), 'slow');
+    expect(laneTone(null, 'Even'), 'even');
+    expect(laneTone('slow', 'Still slow'), 'slow');
   });
 
   test('a link joined before 1.0.3 (hour only) still reads, with no day lines', () {

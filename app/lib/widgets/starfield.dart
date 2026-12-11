@@ -205,8 +205,8 @@ class DayArc extends StatefulWidget {
   final Color color;
   final Color? track;
 
-  /// Pull to refresh (1.0.3): the dot drops straight down from its place on the arc as you pull,
-  /// breathes while the check runs, then springs back. It never jumps to the middle.
+  /// Pull to refresh (1.0.4): the line stretches like a rubber band from the dot's own place
+  /// ([DayLine]), snaps back, and the dot breathes in place while the check runs.
   final PullState? pull;
 
   @override
@@ -270,24 +270,20 @@ class _DayArcState extends State<DayArc> with WidgetsBindingObserver {
         curve: SitaraMotion.ease,
         builder: (_, f, __) {
           final pull = widget.pull;
-          final arc = CustomPaint(painter: _ArcPainter(f, widget.color, widget.track ?? const Color(0xFFE2DBD0)));
+          final track = widget.track ?? const Color(0xFFE2DBD0);
+          final arc = CustomPaint(painter: _ArcPainter(f, widget.color, track));
           if (pull == null) return arc;
           return ListenableBuilder(
-            listenable: Listenable.merge([pull.drop, pull.busy]),
+            listenable: Listenable.merge([pull.stretch, pull.busy]),
             builder: (context, _) {
-              final d = pull.drop.value, busy = pull.busy.value;
+              final d = pull.stretch.value, busy = pull.busy.value;
               if (d == 0 && !busy) return arc;
               return LayoutBuilder(builder: (context, box) {
-                final at = _ArcPainter.at(Size(box.maxWidth, 26), f.clamp(0.0, 1.0));
+                final size = Size(box.maxWidth, 26);
+                final at = DayLine.dot(size, f.clamp(0.0, 1.0), d);
                 return Stack(clipBehavior: Clip.none, children: [
-                  CustomPaint(
-                      size: Size(box.maxWidth, 26),
-                      painter: _ArcPainter(f, widget.color, widget.track ?? const Color(0xFFE2DBD0), dot: false)),
-                  Positioned(
-                    left: at.dx - 9,
-                    top: at.dy - 9 + 26 * d,
-                    child: BreathingDot(breathing: busy, color: widget.color),
-                  ),
+                  CustomPaint(size: size, painter: _ArcPainter(f, widget.color, track, dot: false, stretch: d)),
+                  Positioned(left: at.dx - 9, top: at.dy - 9, child: BreathingDot(breathing: busy, color: widget.color)),
                 ]);
               });
             },
@@ -298,39 +294,74 @@ class _DayArcState extends State<DayArc> with WidgetsBindingObserver {
   }
 }
 
+/// The day line's shape, at rest and stretched by a pull (1.0.4). Shared by Home's [DayArc] and the
+/// pair view's line, so both stretch the same way.
+///
+/// At rest it is a shallow arc, low at both ends and highest at midday. A pull of [d] pixels pulls
+/// the line down under the dot: both ends stay pinned to the screen edges and leave them at a slight
+/// angle, and the line sags in a soft round curve under the dot ("Line B", chosen by Hitesh over a
+/// pure soft curve, whose ends looked stiff, and over a straight elastic, which lost the drama;
+/// 11 Dec 2026). When the dot sits on or near an end (after 10pm it rests on the right end, from
+/// midnight to sunrise on the left), there is no room to stretch, so as the pull starts the stretch
+/// point glides in to 18% from the edge and glides back as the line settles.
+abstract final class DayLine {
+  /// A point on the resting arc, [t] from 0 (sunrise) to 1 (10pm).
+  static Offset rest(Size s, double t) => Offset(s.width * t, s.height - 4 - sin(pi * t) * (s.height - 10));
+
+  /// Where the stretch peaks: the dot's place, moved in from a corner while stretched.
+  static double peak(double f, double d) {
+    final inner = f.clamp(0.18, 0.82);
+    return f + (inner - f) * min(1.0, d.abs() / 30);
+  }
+
+  /// How much of the stretch reaches [t], 1 at the peak and 0 at both pinned ends.
+  static double sag(double t, double peak) {
+    final u = t <= peak ? t / max(peak, 0.001) : (1 - t) / max(1 - peak, 0.001);
+    return 0.55 * sin(pi / 2 * u) + 0.45 * (1 - cos(pi * u)) / 2;
+  }
+
+  /// A point on the line stretched by [d] pixels, for a dot at [f].
+  static Offset at(Size s, double t, double f, double d) {
+    final p = rest(s, t);
+    return d == 0 ? p : Offset(p.dx, p.dy + d * sag(t, peak(f, d)));
+  }
+
+  /// Where the dot is drawn while stretched.
+  static Offset dot(Size s, double f, double d) => at(s, peak(f, d), f, d);
+
+  /// The whole line as a path.
+  static Path path(Size s, double f, double d) {
+    const n = 90;
+    final first = at(s, 0, f, d);
+    final path = Path()..moveTo(first.dx, first.dy);
+    for (var i = 1; i <= n; i++) {
+      final p = at(s, i / n, f, d);
+      path.lineTo(p.dx, p.dy);
+    }
+    return path;
+  }
+}
+
 class _ArcPainter extends CustomPainter {
-  _ArcPainter(this.f, this.color, this.track, {this.dot = true});
+  _ArcPainter(this.f, this.color, this.track, {this.dot = true, this.stretch = 0});
   final double f;
   final Color color;
   final Color track;
-  final bool dot; // false while pulling: the dot is drawn by DayArc, below its place
-
-  Offset _at(Size s, double t) => at(s, t);
-
-  static Offset at(Size s, double t) {
-    // A shallow arc: low at both ends, highest at midday.
-    final x = s.width * t;
-    final y = s.height - 4 - sin(pi * t) * (s.height - 10);
-    return Offset(x, y);
-  }
+  final bool dot; // false while pulling: the dot is drawn by DayArc, so it can breathe
+  final double stretch;
 
   @override
   void paint(Canvas canvas, Size size) {
-    final path = Path()..moveTo(_at(size, 0).dx, _at(size, 0).dy);
-    for (var i = 1; i <= 60; i++) {
-      final p = _at(size, i / 60);
-      path.lineTo(p.dx, p.dy);
-    }
-    canvas.drawPath(path, Paint()
+    canvas.drawPath(DayLine.path(size, f, stretch), Paint()
       ..style = PaintingStyle.stroke
       ..strokeWidth = 1
       ..color = track);
     if (!dot) return;
-    final c = _at(size, f);
+    final c = DayLine.dot(size, f, stretch);
     canvas.drawCircle(c, 7, Paint()..color = color.withValues(alpha: 0.12));
     canvas.drawCircle(c, 3.6, Paint()..color = color);
   }
 
   @override
-  bool shouldRepaint(_ArcPainter old) => old.f != f || old.dot != dot;
+  bool shouldRepaint(_ArcPainter old) => old.f != f || old.dot != dot || old.stretch != stretch;
 }

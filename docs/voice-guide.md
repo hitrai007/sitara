@@ -126,15 +126,29 @@ Lines about you and someone else ("You and Riya", the pair card; `engine/src/pai
 
 - Fit any pair: partner, parent, flatmate, friend, colleague. Never assume you live together.
 - Never split per person ("easy for you, slow for them" reads as blame). Say "for you both".
-- What is easier another day is about pace and plans, never a topic (no money, family, the future,
-  "the talk"), so a line can never be quoted in an argument. "Easier another day", not "Better left".
-- The card is an invitation, not a report: "6 to 7pm. Dinner, or chai?" Nothing to hold off on.
+- What to go easy on is about pace and plans, never a topic (no money, family, the future, "the talk"),
+  so a line can never be quoted in an argument. The heading is "Go easy on" (1.0.4; it was "Easier
+  another day", and before that "Better left") and each line must read after it.
+- The card is an invitation, not a report: "6 to 7pm. Dinner?" Nothing to hold off on. Meal words follow
+  the clock (breakfast, lunch, tea or coffee, dinner).
+- Plain words (1.0.4 pass, Fable review): no idioms ("my treat", "proper", "putting off"), no vague "it",
+  nothing romantic by accident ("dates"), nothing that hints at a problem, and never two lines on one
+  screen that contradict or repeat each other.
 - When the two live apart, suggest a call and show each person's own clock.
 
 ## Pull to refresh (Hitesh, 11 Dec 2026)
 
 Plain and calm, never app-speak ("You're up to date", "Checked again" read like a server log). Two lines
 per visit, then the second stays. No "I". Full list: `app/lib/core/refresh_lines.dart`.
+
+## Adding someone (1.0.4)
+
+The note under "Add someone close" is warm and has no gate: "Their details are saved only on this phone,
+just for you." and, only without a birth time, "Once they join Sitara too, you'll see your hour
+together." Hitesh found every form of "only add someone who agreed" or "just check first" negative: it
+stops people, and a likely use is adding someone you are interested in, from a birthday and a city.
+Keep the word "saved": the details are stored only on the phone, but they do leave it for a moment
+(to the `person` function, without a name, kept nowhere), so never say they "stay" on the phone.
 
 ## Never
 

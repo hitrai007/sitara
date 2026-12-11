@@ -46,8 +46,7 @@ void main() {
     expect(calls, inInclusiveRange(2, 10));
   });
 
-  test('the wait is short and only for new accounts', () {
+  test('the wait is short (since 1.0.4 also after a skipped day, not only for new accounts)', () {
     expect(Engine.yesterdayWait, const Duration(seconds: 30));
-    expect(Engine.newAccountFor, const Duration(minutes: 10));
   });
 }

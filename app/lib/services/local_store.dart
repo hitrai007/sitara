@@ -179,6 +179,10 @@ class LocalStore {
 
   /// When the person agreed to the consent line on the intro (tapping Begin), ISO UTC. The server
   /// refuses to write readings without it (D83).
+  /// The day the pair view's meeting last played for this person (1.0.4): once a day per pair.
+  String? pairMet(String personId) => _p?.getString('pair_met_$personId');
+  void setPairMet(String personId, String date) => _p?.setString('pair_met_$personId', date);
+
   String? get consentAt => _p?.getString('consent_at');
   set consentAt(String? v) => v == null ? _p?.remove('consent_at') : _p?.setString('consent_at', v);
 

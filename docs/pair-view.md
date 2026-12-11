@@ -1,4 +1,4 @@
-# "You and Riya" with substance, and pull to refresh (1.0.3)
+# "You and Riya" with substance, and pull to refresh (1.0.3, motion and words refined in 1.0.4)
 
 Status: built on branch `claude/project-thread-ijce7r` (11 Dec 2026), approved by Hitesh ("Good to go
 from my side", 11 Dec 2026, 8:34am IST) after the mockup canvas
@@ -81,7 +81,33 @@ Top to bottom:
   No em dashes. No pronouns that could be misread.
 - Engine tests (`engine/test/server.test.ts`, "pair words") check these over 40 days, same city and apart.
 
+
+### The plain-words pass (1.0.4)
+
+Every pair line was rewritten in plain words after Hitesh found "Easier another day", "Cramming too much
+in" and "one shared job in one go" unclear, then reviewed line by line by Fable (11 Dec 2026). The full
+before and after list, with the reason for each line, is in the mockup
+(https://claude.ai/artifact/A9tDFudBkFb133RBPdXRJh, "Every pair line"). What changed, in short:
+
+- **"Easier another day" became "Go easy on"**, and every line under it reads after that heading ("A busy
+  schedule. Leave free time in the day."). The field is still called `easier` so older apps read it.
+- **A part that repeats the one before says "Still easy"** (also "Still even", "Still slow"), the same rule
+  as your own reading. Each part also carries a `tone` (easy, even, slow) for its colour.
+- **No idioms** ("my treat", "proper", "putting off", "on your plate", "room"), **no vague "it"**,
+  **nothing romantic by accident** ("dates", "something new together") and nothing that hints at a problem
+  ("how the other is really doing").
+- **Meal asks follow the clock**: before 11am "Breakfast?", 11am to 2pm "Lunch?", 2 to 6pm "Tea or
+  coffee?", from 6pm "Dinner?". Before, a 10am hour could say "Dinner, or chai?".
+- **Lines never contradict on one screen** (rules in `pairWords`): G1, a day that says "Big decisions. Save
+  those for another day." shows no deciding idea; G2, when the hour starts at 6pm or later, "A late, busy
+  evening" gives way to the plain line; G3, no two lines say "plan"; and no "Good for you two" line echoes
+  the hour's own words. G4 is on the phone: the WhatsApp text says "A good hour for us today: 6 to 7pm."
+  rather than "Our hour", because the friend may not have the app.
+
 ## 3. The card ("Send this to Riya")
+
+Since 1.0.4 the card is as tall as its words, never shorter than square, with the group centred: the
+1.0.3 card was a fixed tall 4:5 shape with a spacer, which left an empty gap on short days (Hitesh).
 
 A 4:5 image, drawn on the phone (`showPairCard` in `friend_screen.dart`). It reads as an invitation, not
 a report (Fable and Grok): the date, "Hitesh and Richa", "OUR HOUR TOGETHER" (or "OUR HOUR TOMORROW"),
@@ -101,11 +127,30 @@ Not onboarding or Settings.
 same join check now also runs, silently, every time the app comes back to the screen; it speaks only if
 someone joined.
 
-**What you see** (`app/lib/widgets/pull_refresh.dart`):
-- No Material spinner. The day arc's dot drops **straight down from wherever it sits on the arc** (left
-  in the morning, right in the evening; Hitesh asked, 11 Dec) as you pull, breathes while the check runs
-  (at least 600ms), then springs back to its place. On the pair view, which has no arc, a lone dot does
-  the same at the top.
+**What you see, since 1.0.4** (`app/lib/widgets/pull_refresh.dart`, `DayLine` in
+`app/lib/widgets/starfield.dart`; mockup https://claude.ai/artifact/A9tDFudBkFb133RBPdXRJh, every
+detail below tried and chosen by Hitesh on 11 Dec 2026):
+- **The day switch stays still.** In 1.0.3 the whole page slid down, tab bar included, and the dot fell on
+  its own under an unmoved line (Hitesh: "looks bad"). Now the scroll view never goes past the top
+  (`TopBandPhysics`; iOS still bounces at the bottom). A pull past the top becomes a stretch, in pixels.
+- **The day line stretches like a rubber band pinned at both screen edges**, deepest under the Bindu dot,
+  wherever the dot is on the line. Everything below the line rides down with the dot (`PullFollow`, a
+  growing top padding). The further you pull, the harder it gets (96px at most, `bandStretch`).
+- **The shape is "Line B"**: a soft round belly under the dot, with ends that leave their pins at a slight
+  angle. Hitesh tried three: a pure soft curve (ends looked stiff and flat), a straight elastic (lost the
+  drama), and Line B, which he chose.
+- **Corners.** After 10pm the dot rests on the right end of the line and from midnight to sunrise on the
+  left end, right on a pin, with no room to stretch. So as the pull starts, the stretch point glides in to
+  18% from the edge, and glides back as the line settles. The overshoot uses the same glide, so the ends
+  never come loose (a mockup bug Hitesh caught at 12:30am).
+- **Let go and it snaps straight back** with one small overshoot (an underdamped spring), never pausing
+  halfway. The 1.0.3 design held the line low while the check ran; Hitesh read that as a stall. If the
+  pull was past the arming point (about 100px of finger travel), the dot breathes in its own place on the
+  line while the check runs (at least 600ms), then the line of text appears.
+- **A quick fling back to the top** gives the line the same springy stretch (the fling's speed becomes the
+  spring's push), so the bounce and the pull feel like one thing.
+- **Reduce Motion:** no stretch and no bounce; the line of text simply appears.
+- **The pair view** has its own day line now (section 4b), and it stretches exactly the same way.
 - One light haptic tick when a release would refresh. Nothing on "no change".
 - Then one line in the greeting's place under the arc for 5 to 6 seconds (they never show together). The
   line is read out to screen readers, which also get a Refresh action because they cannot pull. With
@@ -129,6 +174,29 @@ someone joined.
 line on every pull a slot machine (a variable reward that invites pulling for its own sake, against G1,
 no dark patterns) and wanted one line; Fable was fine with three. Two lines, chosen by the moment,
 keep the personality with nothing left to farm. No first person "I": Sitara does not speak as "I" anywhere.
+
+## 4b. The pair view's day line (1.0.4)
+
+`app/lib/widgets/pair_line.dart`. **The solid Bindu dot always means now, on every screen** (Hitesh,
+11 Dec 2026): people learn on Home that the dot is the time now, so a dot that settled at 6pm while it is
+noon would break that. So on "You and Riya":
+
+- The bindu sits at now on Today, and at the start of the line on Tomorrow (as on your own Tomorrow).
+- **Your hour together is a soft violet glow on the line itself**: a flat, wide, low-alpha stroke with soft
+  ends, no blur (Fable: a neon glow looks cheap). Once the hour has passed it turns a quiet grey violet.
+- **The meeting**, the first time you open the pair view each day (`LocalStore.pairMet`): the bindu gives
+  one soft pulse (0 to 300ms) so the eye lands on now; two small hollow rings, one for each of you, fade in
+  at the ends (400ms), glide in (to 1300ms), turn violet over the last 30% of the way, meet inside the hour
+  and dissolve (to 1550ms) as the glow blooms outward from where they met (to 1800ms). Then everything is
+  still. A ring passes behind the bindu.
+- **Why rings and these colours.** Hitesh first liked two dots merging into one bindu, then saw the
+  problem above. His next idea was two lighter coloured dots; Fable's view was that any filled dot reads as
+  a bindu at a glance, so for a moment there would be three "nows" on the line, and hollow rings are a
+  different kind of thing. Hitesh compared both in the mockup and chose the rings. Clay (#B8776A) and teal
+  (#4F8A99) were picked to avoid pink and blue, so the pair never reads as a gender pair.
+- **When now is inside the hour**, the bindu breathes slowly there (about 4 seconds a breath).
+- **No hour, or a friend who has not joined:** no glow and no rings, just the bindu. The meeting is the
+  reward for joining. Reduce Motion: no meeting; the glow is simply there.
 
 ## 5. Privacy and consent
 
@@ -167,11 +235,14 @@ talks about the sky, never about either person's chart. The door's text is uncha
 | `share_card` gets `what` and `day` | `engine/src/server/events.ts` |
 | Pair view, card, hour block on a joined friend's day | `app/lib/features/people/friend_screen.dart` |
 | Joined friend's day shows the hour together | `app/lib/features/home/home_screen.dart` |
-| Pull to refresh widget, dot, line | `app/lib/widgets/pull_refresh.dart`, `app/lib/widgets/starfield.dart` (DayArc `pull`) |
+| Pull to refresh: band, physics, follow | `app/lib/widgets/pull_refresh.dart` (1.0.4) |
+| The day line's shape, rest and stretched | `app/lib/widgets/starfield.dart` (`DayLine`, `DayArc`) |
+| The pair view's day line, glow and meeting | `app/lib/widgets/pair_line.dart` (1.0.4) |
+| Today reveal after the greeting | `RevealAfter` in `app/lib/widgets/common.dart`, `_AfterGreeting` in `home_screen.dart` (1.0.4) |
 | Refresh lines and the per-visit count | `app/lib/core/refresh_lines.dart` |
 | Join check on return to the app | `home_screen.dart` `didChangeAppLifecycleState` |
 | Consent line and `consent: 2` | `app/lib/features/people/invite_consent.dart`, `onboarding/intro_step.dart` |
-| Tests | `engine/test/server.test.ts`, `app/test/pair_view_test.dart`, `app/test/fixtures/pair_days.json` |
+| Tests | `engine/test/server.test.ts`, `app/test/pair_view_test.dart`, `app/test/pull_band_test.dart`, `app/test/fixtures/pair_days.json` |
 
 ## 8. Shipping order
 

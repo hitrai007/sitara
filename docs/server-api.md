@@ -100,7 +100,9 @@ in `ops_events` without the account id (`supabase/0010_errors.sql`).
 (select is open to the app) and shows the Update card when its own version is lower.
 
 On a person's very first call, yesterday is also written in the background after the answer, so
-the Yesterday tab and check-in work from the first open; the usual pull picks it up.
+the Yesterday tab and check-in work from the first open; the usual pull picks it up. Since 1.0.4 the
+same happens on any open of today when yesterday has no reading (the person skipped a day), so a
+returning person always finds a Yesterday.
 
 The server also logs usage in `engine_events` (opens with days since the last open, note taps,
 Tomorrow tab taps, wait times), server only and deleted with the account, to tune the batch windows.
@@ -120,7 +122,7 @@ supabase.from('readings').select('date, reading, status')
   `{day: "tomorrow"}` call. Keep the Tomorrow tab tappable; when there is no row, call refresh for
   it and show the facts while it is written.
 - Yesterday: written on a person's first call (section 2) and, after that, it is simply the reading
-  written the day before, if they opened the app that day.
+  written the day before; if they did not open the app that day, it is written on today's open (1.0.4).
 - `home.parts[].band` (`strong | good | steady | careful | rough`): use it for logic (hard parts,
   shared hours), never the `feel` text, which can read "Still clear and bright" and the like.
 - `home.parts_summary`: when not null (rare), show that one line above the parts and hide each
@@ -219,9 +221,12 @@ Response `200`:
     `words.suits` is a call ("a proper catch-up call, not a quick one") and `hour_theirs` holds the same
     hour on the friend's clock (`{start, end, city}`), for the card and the screen.
   - `words` (1.0.3, engine/src/paircontent.ts, docs/pair-view.md): `suits` reads after "Good for ",
-    `ask` is the card's invitation, `lane` is the three parts worded for both at once ("Easy for you
-    both", "Even", "Slow for you both", never per person), `good` (2 to 3 lines) and `easier` (1 to 2
-    lines, pace and plans only, never a topic). The same day always gives the same words.
+    `ask` is the card's invitation (meal words follow the clock since 1.0.4), `lane` is the three parts
+    worded for both at once ("Easy for you both", "Even", "Slow for you both", never per person; since
+    1.0.4 a part that repeats the one before says "Still easy", "Still even" or "Still slow", and each
+    part has `tone`: `easy`, `even` or `slow`, for its colour), `good` (2 to 3 lines) and `easier` (1 to 2
+    lines, shown under "Go easy on" since 1.0.4, pace and plans only, never a topic). The same day always
+    gives the same words.
   - `hour_only: true` and empty `lane`, `good`, `easier`: a friend who joined under the old consent line
     ("will see the hour you share each day"). Only links whose `friend_links.invitee_details.consent`
     is 2 or more (the 1.0.3 line "will see your hour and your day together") get the day lines.

@@ -31,7 +31,7 @@ disagree, the log wins; fix the PRD.
 | `docs/HANDBOOK.md` | **Developer handbook: start here.** How everything is built and why |
 | `docs/voice-guide.md` | Content philosophy and voice rules for all copy |
 | `docs/daily-note.md` | The daily note: push notifications, time picker, `notify` job, Firebase setup |
-| `docs/pair-view.md` | "You and Riya" with substance, the pair card, pull to refresh (1.0.3): what, why, the rules |
+| `docs/pair-view.md` | "You and Riya" with substance, the pair card, pull to refresh (1.0.3; rubber band, pair day line and plain words in 1.0.4): what, why, the rules |
 | `docs/NEXT-BUILD.md` | Changes approved for the next build during the feature freeze, with the why |
 | `docs/PRD.md` | Product requirements distilled from the decisions log |
 | `docs/RELEASE-1.0.md` | The 1.0.0 public release checklist (both stores): owner, status, date, console steps |

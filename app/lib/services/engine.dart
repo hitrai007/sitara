@@ -381,11 +381,9 @@ class Engine {
     return readings.containsKey(date);
   }
 
-  /// How long Yesterday waits for a brand-new account's yesterday to be written (1.0.2, build 24).
+  /// How long Yesterday waits for its reading to be written: day one (1.0.2, build 24), or a skipped
+  /// day (1.0.4).
   static const yesterdayWait = Duration(seconds: 30);
-
-  /// For how long after the consent tap an account counts as brand new, so Yesterday waits for it.
-  static const newAccountFor = Duration(minutes: 10);
 
   /// Yesterday, when its tab is tapped and [date]'s reading is not on the phone (1.0.2, build 24).
   /// Returns whether it is on the phone now.
@@ -396,23 +394,24 @@ class Engine {
   /// front, so on every new install Yesterday said "Your first day with Sitara is today" for the whole
   /// first visit, although the reading was on the server seconds later (Hitesh, 9 Dec 2026).
   ///
-  /// Now it always asks the server once. If the account is brand new (consent tapped less than
-  /// [newAccountFor] ago) it keeps asking every 2 seconds for up to [yesterdayWait], while the screen
-  /// shows "Putting yesterday in words". It stops at once when the server cannot be reached.
+  /// Now it asks the server and keeps asking every 2 seconds for up to [yesterdayWait], while the
+  /// screen shows "Putting yesterday in words": on day one, and since 1.0.4 after a skipped day,
+  /// yesterday is being written in the background. It stops at once when the server cannot be reached.
   Future<bool> ensureYesterday(String date) async {
     if (readings.containsKey(date)) {
       if (natal == null) await pull(); // the chart comes only with a pull
       return true;
     }
-    final consent = DateTime.tryParse(LocalStore.instance.consentAt ?? '');
-    final brandNew = consent != null && DateTime.now().toUtc().difference(consent) < newAccountFor;
+    // Since 1.0.4 the server also writes a skipped yesterday in the background when today is opened
+    // (Hitesh, 11 Dec 2026), so a returning person waits for it too, not only a brand-new account.
+    // A missing yesterday now always means one is on its way, or the server cannot be reached.
     return waitForReading(
       has: () => readings.containsKey(date),
       fetch: () async {
         await pull();
         return lastPullOk;
       },
-      keepTrying: brandNew,
+      keepTrying: true,
     );
   }
 

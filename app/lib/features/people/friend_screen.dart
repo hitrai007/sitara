@@ -17,6 +17,7 @@ import '../../services/local_store.dart';
 import '../../services/person_days.dart';
 import '../../state/profile.dart';
 import '../../widgets/common.dart';
+import '../../widgets/pair_line.dart';
 import '../../widgets/pull_refresh.dart';
 import '../../widgets/starfield.dart';
 import '../home/home_screen.dart' show cityMinutesNow;
@@ -38,7 +39,15 @@ class FriendScreen extends StatefulWidget {
 }
 
 /// One part of the day for both people at once (never per person).
-typedef LanePart = ({String id, String start, String end, String word});
+typedef LanePart = ({String id, String start, String end, String word, String tone});
+
+/// The colour group of a lane part: easy, even or slow. 1.0.4 sends `tone`; for older servers it is
+/// read from the words ("Still easy" is still easy).
+String laneTone(Object? tone, String word) {
+  if (tone is String && tone.isNotEmpty) return tone;
+  final w = word.toLowerCase();
+  return w.contains('easy') ? 'easy' : w.contains('slow') ? 'slow' : 'even';
+}
 
 /// One day of "You and Riya", worded by the engine.
 class PairDay {
@@ -85,7 +94,13 @@ class PairDay {
       ask: w['ask'] as String?,
       lane: [
         for (final p in ((w['lane'] as List?) ?? const []).cast<Map>())
-          (id: p['id'] as String, start: p['start'] as String, end: p['end'] as String, word: p['word'] as String),
+          (
+            id: p['id'] as String,
+            start: p['start'] as String,
+            end: p['end'] as String,
+            word: p['word'] as String,
+            tone: laneTone(p['tone'], p['word'] as String),
+          ),
       ],
       good: strings(w['good']),
       easier: strings(w['easier']),
@@ -166,11 +181,15 @@ Future<SharedDay?> sharedDayFor(ProfileController p, Person f) async {
       final a = mine.v5?.parts.where((x) => x.id == id).firstOrNull;
       final b = theirs.v5?.parts.where((x) => x.id == id).firstOrNull;
       if (a == null || b == null) continue;
-      lane.add((id: id, start: a.start, end: a.end, word: !a.hard && !b.hard ? 'Easy for you both' : a.hard && b.hard ? 'Slow for you both' : 'Even'));
+      final tone = !a.hard && !b.hard ? 'easy' : a.hard && b.hard ? 'slow' : 'even';
+      final again = lane.isNotEmpty && lane.last.tone == tone;
+      const first = {'easy': 'Easy for you both', 'even': 'Even', 'slow': 'Slow for you both'};
+      const still = {'easy': 'Still easy', 'even': 'Still even', 'slow': 'Still slow'};
+      lane.add((id: id, start: a.start, end: a.end, word: (again ? still : first)[tone]!, tone: tone));
     }
     for (final id in const ['evening', 'afternoon', 'morning']) {
       final x = lane.where((l) => l.id == id).firstOrNull;
-      if (x != null && ahead(x.end) && x.word == 'Easy for you both') {
+      if (x != null && ahead(x.end) && x.tone == 'easy') {
         part = id;
         break;
       }
@@ -184,10 +203,10 @@ Future<SharedDay?> sharedDayFor(ProfileController p, Person f) async {
           hourStart: best?.window.start,
           hourEnd: best?.window.end,
           suits: best == null ? null : 'a slow meal, or a long talk with phones away',
-          ask: best == null ? null : 'Dinner, or chai?',
+          ask: best == null ? null : 'Tea together?',
           lane: lane,
-          good: const ['Making plans for the weekend.', 'Sharing one good thing from your day.'],
-          easier: const ['Cramming too much in. One plan is plenty.'],
+          good: const ['Making plans for next week.', 'Sharing one good thing from your day.'],
+          easier: const ['Doing too much in one day. One thing together is enough.'],
         );
     return SharedDay(
       myNatal: own,
@@ -245,6 +264,35 @@ class _FriendScreenState extends State<FriendScreen> {
     );
   }
 
+  bool? _meetToday; // decided once per screen: the meeting plays once a day per pair
+
+  /// The pair view's day line (1.0.4, widgets/pair_line.dart). The scale runs from sunrise (the
+  /// morning part's start) to 10pm, like Home's line; the bindu is now on Today and the start of the
+  /// line on Tomorrow, as on your own Tomorrow. The glow and the meeting need a joined friend's hour.
+  Widget _line(Person f, PairDay pd, {required bool today, required bool joined}) {
+    final sunrise = pd.lane.isNotEmpty ? pd.lane.first.start : null;
+    final sr = sunrise == null ? 6 * 60 : minutesOnDay(sunrise, pd.date);
+    double at(int m) => (m - sr) / (22 * 60 - sr);
+    final nowMin = sunrise == null ? 12 * 60 : cityMinutesNow(sunrise, debugOverride: ProfileScope.of(context).debugMinutes);
+    final hour = joined && pd.hasHour;
+    final from = hour ? at(minutesOnDay(pd.hourStart!, pd.date)).clamp(0.0, 1.0) : null;
+    final to = hour ? at(minutesOnDay(pd.hourEnd!, pd.date)).clamp(0.0, 1.0) : null;
+    final past = hour && today && !DateTime.parse(pd.hourEnd!).isAfter(DateTime.now());
+    if (_meetToday == null && hour && today) {
+      _meetToday = LocalStore.instance.pairMet(f.id) != pd.date;
+      if (_meetToday!) LocalStore.instance.setPairMet(f.id, pd.date);
+    }
+    return PairLine(
+      key: ValueKey('line-${pd.date}'),
+      now: today ? at(nowMin) : 0,
+      hourFrom: from,
+      hourTo: to,
+      past: past,
+      meet: today && (_meetToday ?? false),
+      pull: _pull,
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final p = ProfileScope.of(context);
@@ -287,18 +335,25 @@ class _FriendScreenState extends State<FriendScreen> {
                 state: _pull,
                 onRefresh: () => _refresh(p, f),
                 child: ListView(
-                  physics: const BouncingScrollPhysics(parent: AlwaysScrollableScrollPhysics()),
+                  // Never past the top: there the line stretches instead (1.0.4).
+                  physics: const TopBandPhysics(parent: AlwaysScrollableScrollPhysics()),
                   padding: const EdgeInsets.fromLTRB(28, 8, 28, 32),
                   children: [
-                    Row(children: [
-                      IconButton(
+                    Align(
+                      alignment: Alignment.centerLeft,
+                      child: IconButton(
                         onPressed: () => Navigator.of(context).pop(),
                         icon: const Icon(Icons.arrow_back_rounded, color: SitaraColors.muted),
                         tooltip: 'Back',
                       ),
-                      Expanded(child: PullDot(state: _pull)),
-                      const SizedBox(width: 48),
-                    ]),
+                    ),
+                    const SizedBox(height: 6),
+                    // The day line: the bindu at now, your hour together as a glow (1.0.4).
+                    if (pd != null) _line(f, pd, today: day == 0, joined: f.joined),
+                    PullFollow.box(
+                      state: _pull,
+                      child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+                    const SizedBox(height: 18),
                     PullLine(state: _pull, center: true, otherwise: const SizedBox(height: 0)),
                     const SizedBox(height: 16),
                     Text(f.joined ? 'JOINED' : 'ADDED BY YOU', style: SitaraType.label(11)),
@@ -354,6 +409,8 @@ class _FriendScreenState extends State<FriendScreen> {
                     if (!f.joined)
                       Text("Only you can see this. ${f.name} isn't told unless you send the link.",
                           style: SitaraType.body(12.5, color: SitaraColors.muted)),
+                      ]),
+                    ),
                   ],
                 ),
               );
@@ -428,7 +485,7 @@ class _PairDayView extends StatelessWidget {
     final timeKnown = f.joined || f.timeKnown();
     final when = today ? 'today' : 'tomorrow';
     final easiest = pd.lane
-        .where((x) => x.word == 'Easy for you both' && !(today && over(x.end)))
+        .where((x) => x.tone == 'easy' && !(today && over(x.end)))
         .map((x) => x.id)
         .firstOrNull;
     return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -446,7 +503,7 @@ class _PairDayView extends StatelessWidget {
           Text('Good for ${pd.suits}.', style: SitaraType.body(16.5)),
         ],
         const SizedBox(height: 6),
-        Text('You are both in an easy stretch then.', style: SitaraType.body(13.5, color: SitaraColors.muted)),
+        Text('This hour is in an easy part of the day for you both.', style: SitaraType.body(13.5, color: SitaraColors.muted)),
       ] else if (passed) ...[
         // After the hour (Hitesh, 11 Dec 2026): stay on Today, the time in grey, and a way to tomorrow.
         Text('Was ${formatSpan(pd.hourStart!, pd.hourEnd!)}', style: SitaraType.display(26, color: SitaraColors.muted)),
@@ -458,7 +515,7 @@ class _PairDayView extends StatelessWidget {
             child: QuietButton(label: "See tomorrow's hour together", color: SitaraColors.dusk, onPressed: onTomorrow!),
           ),
       ] else if (!timeKnown) ...[
-        Text(easiest == null ? 'Most of $when is done. Check back tomorrow.' : 'The $easiest is the easiest stretch for you both.',
+        Text(easiest == null ? 'Today is nearly over. See the Tomorrow tab.' : 'The $easiest is easiest for you both.',
             style: SitaraType.display(23)),
         const SizedBox(height: 10),
         Text("With ${f.name}'s birth time, Sitara can find the exact hour you share.",
@@ -468,12 +525,12 @@ class _PairDayView extends StatelessWidget {
         const SizedBox(height: 6),
         Text("${f.name} adds it in Sitara. You won't see it.", style: SitaraType.body(12.5, color: SitaraColors.muted)),
       ] else ...[
-        Text('No single hour suits you both $when.', style: SitaraType.display(23)),
+        Text('No hour suits you both $when.', style: SitaraType.display(23)),
         const SizedBox(height: 8),
         Text(
             [
-              if (easiest != null) 'The $easiest is still the easiest stretch for you both.',
-              if (today && tomorrow?.hasHour == true) 'Tomorrow has one: ${formatSpan(tomorrow!.hourStart!, tomorrow!.hourEnd!)}.',
+              if (easiest != null) 'The $easiest is easiest for you both.',
+              if (today && tomorrow?.hasHour == true) "Tomorrow's hour together: ${formatSpan(tomorrow!.hourStart!, tomorrow!.hourEnd!)}.",
             ].join(' '),
             style: SitaraType.body(14.5, color: SitaraColors.muted)),
       ],
@@ -495,7 +552,7 @@ class _PairDayView extends StatelessWidget {
       ],
       if (pd.easier.isNotEmpty) ...[
         const SizedBox(height: 22),
-        const SectionLabel('Easier another day'),
+        const SectionLabel('Go easy on'),
         for (final line in pd.easier) _Dot(line: line, color: SitaraColors.careful),
       ],
       if (pd.hasHour && !passed) ...[
@@ -520,9 +577,9 @@ class _LaneCell extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final color = switch (part.word) {
-      'Easy for you both' => SitaraColors.good,
-      'Slow for you both' => SitaraColors.careful,
+    final color = switch (part.tone) {
+      'easy' => SitaraColors.good,
+      'slow' => SitaraColors.careful,
       _ => SitaraColors.paperDeep,
     };
     final name = '${part.id[0].toUpperCase()}${part.id.substring(1)}';
@@ -637,7 +694,8 @@ class _HourTogetherBlockState extends State<HourTogetherBlock> {
 String pairCardText(PairDay pd, {required bool today}) {
   final theirs = pd.theirStart != null && pd.theirEnd != null;
   final span = theirs ? formatSpan(pd.theirStart!, pd.theirEnd!) : formatSpan(pd.hourStart!, pd.hourEnd!);
-  return 'Our hour ${today ? 'today' : 'tomorrow'} is $span${theirs ? ' your time' : ''}. ${pd.ask ?? ''}'.trim();
+  // "A good hour for us", not "our hour": a friend without the app reads it cold (Fable, 11 Dec 2026).
+  return 'A good hour for us ${today ? 'today' : 'tomorrow'}: $span${theirs ? ' your time' : ''}. ${pd.ask ?? ''}'.trim();
 }
 
 /// "Send this to Riya" (1.0.3): a 4:5 card that reads as an invitation, never a report. Both
@@ -697,12 +755,14 @@ class _PairCardDialogState extends State<_PairCardDialog> {
       child: Column(mainAxisSize: MainAxisSize.min, children: [
         RepaintBoundary(
           key: _key,
+          // As tall as its words, never shorter than square, the group centred (1.0.4): the old fixed
+          // 4:5 card with a spacer left an empty gap on short days (Hitesh, 11 Dec 2026).
           child: Container(
             width: w,
-            height: w * 5 / 4,
+            constraints: BoxConstraints(minHeight: w),
             decoration: BoxDecoration(color: SitaraColors.paper, borderRadius: BorderRadius.circular(18)),
             padding: EdgeInsets.fromLTRB(w * 0.08, w * 0.09, w * 0.08, w * 0.06),
-            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            child: Column(mainAxisSize: MainAxisSize.min, mainAxisAlignment: MainAxisAlignment.center, crossAxisAlignment: CrossAxisAlignment.start, children: [
               // The date, not "today": the card is often opened later.
               Text(formatContractDate(pd.date).toUpperCase(), style: SitaraType.label(w * 0.03, color: SitaraColors.dusk)),
               SizedBox(height: w * 0.025),
@@ -720,7 +780,7 @@ class _PairCardDialogState extends State<_PairCardDialog> {
               ],
               if (pd.suits != null)
                 Text('Good for ${pd.suits}.', style: SitaraType.body(w * 0.04, color: SitaraColors.inkSoft)),
-              const Spacer(),
+              if (pd.lane.isNotEmpty) SizedBox(height: w * 0.05),
               if (pd.lane.isNotEmpty)
                 Row(children: [
                   for (final (i, x) in pd.lane.indexed) ...[
@@ -730,9 +790,9 @@ class _PairCardDialogState extends State<_PairCardDialog> {
                         Container(
                           height: w * 0.02,
                           decoration: BoxDecoration(
-                            color: switch (x.word) {
-                              'Easy for you both' => SitaraColors.good,
-                              'Slow for you both' => SitaraColors.careful,
+                            color: switch (x.tone) {
+                              'easy' => SitaraColors.good,
+                              'slow' => SitaraColors.careful,
                               _ => SitaraColors.paperDeep,
                             },
                             borderRadius: BorderRadius.circular(4),
