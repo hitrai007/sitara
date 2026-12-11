@@ -980,11 +980,12 @@ by the city's clock (`cityMinutesNow`, `hourStateFor`). Top to bottom:
 2. **Debug bar** (debug builds only, hidden on your own engine day): persona switcher, time override (Now, 9am, 1:30pm, 7pm), days.
 3. **Day arc** (`DayArc`): a thin arc from sunrise to 10pm with the lavender Bindu dot at "now",
    moving with time (checked once a minute). Tap it for `showDayArcSheet`: the time now (city time),
-   today's good hour (ahead, now or earlier) and tomorrow's. No caption under it (the old "your day"
+   today's good hour (ahead, now or earlier) and tomorrow's, under the title "Where you are today" (1.0.5;
+   it said "Your day" before, which clashed with the Greeting's own "Your day" when no name is set). No caption under it (the old "your day"
    hint went in the declutter).
    While you are away the dot stays where you last saw it; when you come back it waits 300ms (the
    phone's own opening animation) and glides to now in 500ms (1.0.0; before, 2 seconds).
-4. **Greeting** with your first name and a chevron, opening "This day is for" (8.4). On your own Today
+4. **Greeting** with your first name and a chevron, opening the People sheet, titled "Your people" (8.4). On your own Today
    it notices the moment ("Happy birthday", "Up late?", "No rush today") and lands first (1.0.2). See
    "How Today arrives" below. Someone else's day says "Riya's day".
 5. **Headline** (Fraunces 31), one per state from the engine: before ("A good day that gets better
@@ -1283,7 +1284,9 @@ it, the hours); once that arrival has played, a rebuild shows everything in plac
 
 ### 8.4 People and the friend loop (`features/people/`, v0.7.0)
 
-`showDayForSheet`: rows for you (labelled "You"), then each friend with an avatar and "Joined" or
+`showDayForSheet`, the **People sheet**, titled "Your people" (1.0.5, approved by Hitesh 11 Dec 2026; before
+that the title read "This day is for", a sentence that could not serve as the sheet's name, so screen and
+name now match, `docs/SCREENS.md`): rows for you (labelled "You"), then each friend with an avatar and "Joined" or
 "Added by you, only on this phone". Tapping a friend opens `FriendScreen`; Edit and a one-tap
 remove (X) sit beside it. Below the people, **"Shown on your Today screen"** (6 Dec 2026): a switch per
 person, at most two on (a third stays disabled until one is turned off). The first two people added
@@ -1336,7 +1339,7 @@ share_plus (13.x) is the longer-term fix.
 **A close (×) on tall sheets (6 Dec 2026).** An iPhone has no back gesture for bottom sheets, and a sheet
 that fills the screen leaves almost no dim strip to tap: on Richa's iPhone there was no way out of "Send a
 good wish". `SheetClose` (`lib/widgets/common.dart`) puts a muted × at the top right of the tall sheets:
-Send a good wish, the invite composer, This day is for, Settings and the Coming soon (fake door) sheets.
+Send a good wish, the invite composer, the People sheet, Settings and the Coming soon (fake door) sheets.
 Short sheets keep the drag handle and the dim strip.
 
 **Invite card in link previews (6 Dec 2026).** The app uploads the card fine (Storage held
@@ -2618,9 +2621,10 @@ chart; notification ask on scroll; edit details), `HourState`, `cityMinutesNow`,
 
 **`features/home/ask_sitara.dart`**: `AskSitaraTile(questions)`, the Ask Sitara door, its typing placeholder and its sheet; `askExamples(friends)`.
 
-**`features/home/home_widgets.dart`**: `bandColor`, `SectionLabel`, `timeSpans` (violet times),
-`HourBlock`, `ChapterList`, `AreaList`, `ExpandSection`, `WhyContent`, `RemedyContent`,
-`PlanetText`, `showPlanetSheet`, `FakeDoorTile`, `showFakeDoorSheet` and `_FakeDoorSheet`.
+**`features/home/home_widgets.dart`**: `bandColor`, `SectionLabel`, `timeSpans` (violet times), `ExpandSection`, `WhyContent`, `RemedyContent`,
+`PlanetText`, `showPlanetSheet`, `FakeDoorTile`, `showFakeDoorSheet` and `_FakeDoorSheet`. The old
+`HourBlock`, `ChapterList` ("How the day runs") and `AreaList`, left over from designs before the v5
+reading and shown nowhere, were deleted in 1.0.5 (approved by Hitesh 11 Dec 2026).
 
 **Assets:** `assets/content/traits.json` (Sun and Moon sign nickname and line, 16 element-pair lines;
 warm or neutral only, never a flaw, D42), `assets/content/glossary.json`; `assets/content/cities.tsv` (GeoNames cities15000, CC BY 4.0, credit in Settings, Licences; rebuild with `python3 -I tools/make_cities.py <folder>`); `assets/mocks` (symlink).
