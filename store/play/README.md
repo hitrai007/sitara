@@ -46,7 +46,8 @@ The descriptions use the app's own voice (`docs/voice-guide.md`, HANDBOOK sectio
 
 ## The screenshots
 
-Real screens of the v0.8.0 app, not mockups. Each sits in a paper card under a one-line caption in
+Real screens of the 1.0.4 app, not mockups (retaken 11 Dec 2026, because the first set showed the old
+"You and Riya" screen, "Leave empty" and a check-in line the app no longer has). Each sits in a paper card under a one-line caption in
 Fraunces, on a slightly darker paper background.
 
 | File | Caption | What the screen is |
@@ -60,24 +61,24 @@ Fraunces, on a slightly darker paper background.
 | `07-yesterday.png` | Tell Sitara how yesterday really felt. | Yesterday check-in (Easy, Mixed, Hard) |
 | `08-share-card.png` | Share your day as a simple card. | The share card |
 
-**Honest by construction.** The readings come from the app's mock data (`mocks/`, 1 to 7 Dec 2026),
-because v0.8.0 runs on mocks. Crops were chosen to keep out screens that are not live yet: Ask
-Sitara (early access, no answers) is cropped out of 03, and the paid "How you two really are
-together" card is painted out of 06. Mock lines that break the newer engine rules (for example "Say
-yes to the invitation", "kinder hour", "ask, settle or plan") were kept out of every crop.
+**Honest by construction.** The people are made up (James, Meera and Riya, from `mocks/`), and so is
+Riya's birth time. Everything they read is what the live engine writes for those charts and dates
+(3 to 5 Dec 2026), in its own template wording: no AI writer, and no line written for the store. Crops
+keep out what is not live yet: Ask Sitara, "Planning something big?" and the paid "How you two really
+are together" card. Where the bottom edge would cut a line in half, the rest is plain paper.
 
-**Retake them** when the screens change, or once the app reads real engine readings:
+**Retake them** when the screens change. From the repo root, with Flutter, Node, Playwright with Chromium,
+and Python with Pillow (`W` is any empty work folder outside the repo):
 
-1. Install Flutter (3.50.1 stable was used). Copy the repo somewhere else, then in the copy's `app/`:
-   `flutter create --platforms web .` and
-   `flutter build web --release --no-web-resources-cdn`. The web platform is only for capturing,
-   so it is not committed. `--no-web-resources-cdn` bundles CanvasKit, because the cloud sandbox
-   blocks www.gstatic.com.
-2. Serve it: `cd build/web && python3 -m http.server 8765`.
-3. From `tools/store-screens/` in this repo (needs Node, Playwright with Chromium, and Python with Pillow):
-   `MOCKS=../../mocks node capture.js spec.json`, then `python3 crop.py play`, then
-   `node frame.js play ../../store/play/screenshots`. (The App Store set uses the preset `ios`;
-   see `store/appstore/README.md`.)
+1. `sh tools/store-screens/prepare.sh $W` copies the app, writes the sample days with the engine
+   (`make_data.ts`) and builds a web version. The copy differs from the app in two ways only, both
+   explained in the script; `app/` is never touched.
+2. Serve it: `cd $W/app/build/web && python3 -m http.server 8765`.
+3. In another terminal, from a copy of `tools/store-screens/`: `MOCKS=<repo>/mocks node capture.js spec.json`,
+   then `python3 crop.py play` and `node frame.js play <repo>/store/play/screenshots`. (The App Store set
+   uses the preset `ios`; see `store/appstore/README.md`.)
+4. A plain grey capture means the web copy crashed: read the "page error" lines, usually new code that
+   uses something a browser lacks (`Platform` did this on 11 Dec 2026).
 
 `capture.js` writes a saved profile into the web app's storage (a mock persona, a city, a friend
 "Riya" who joined), sets the browser clock and time zone to the city's, and taps through to each

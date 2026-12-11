@@ -566,7 +566,7 @@ sitara/
     make_readings.py        old mock reading generator (superseded by engine/scripts/make_readings.ts)
     make_cities.py          builds app/assets/content/cities.tsv from GeoNames
     api-eval/               accuracy kit (Swiss Ephemeris baseline, 53 charts)
-    store-screens/          retakes store screenshots from a web build of the app
+    store-screens/          retakes store screenshots from a web build of the app (steps: store/play/README.md)
   app/                      the Flutter app
     pubspec.yaml            version (0.9.0+10)
     lib/ ...                see section 16
@@ -2743,7 +2743,7 @@ slow motion theme, honest notification copy, Supabase anonymous accounts. Every 
 | 1 Dec 2026 | v0.1.1 | After Grok's review: one story per day, type-only hour block, chapters, only moved areas, plain Why, wider window for unknown birth time, coming-soon follow-up question |
 | 1 Dec 2026 | v0.2.0 | Forecast-first voice ("It's the sky, not you, and it passes"), voice guide, what-the-hour-suits, when-it-gets-better look-ahead |
 | 1 Dec 2026 | | App named "Sitara" on the home screen; INTERNET permission for fonts; release APK side-loaded on Hitesh's phone; this handbook |
-| 11 Dec 2026 | 1.0.4 (build 29) | Same app as build 28 with the right version number inside it. Build 28 showed "Version 1.0.1" in Settings and sent 1.0.1 in usage and error counts, because `kAppVersion` was not raised with `pubspec.yaml`; `app/test/app_version_test.dart` now fails when they differ. Use 29, not 28, for the stores. No server change |
+| 11 Dec 2026 | 1.0.4 (build 29) | Same app as build 28 with the right version number inside it. Build 28 showed "Version 1.0.1" in Settings and sent 1.0.1 in usage and error counts, because `kAppVersion` was not raised with `pubspec.yaml`; `app/test/app_version_test.dart` now fails when they differ. Use 29, not 28, for the stores. No server change. On TestFlight 11 Dec, 11:41pm IST. Store screenshots retaken from this version the same night (`store/`) |
 | 11 Dec 2026 | 1.0.4 (build 28) | Rubber-band pull, visible Today reveal, plain pair words, Yesterday after a skipped day (8.3, 8.4, `docs/pair-view.md`). Built for testing from branch `claude/project-thread-ijce7r`, before merge. Server deployed from this branch on 11 Dec 2026 (person 12, refresh 17, events 7, nightly 16, collect 16; notify stays 5). Uploaded to TestFlight the same day, 10:59pm IST. To undo the deploy, redeploy those five from commit 7956355 (the 1.0.3 code that was live before), not from `main`: `main` does not have 1.0.3 yet and would also take away the 1.0.3 pair words |
 | 9 Dec 2026 | 1.0.2 (build 24) | Yesterday on day one asks the server and waits while it is written, instead of "Your first day with Sitara is today" for the whole first visit (8.3, 10.4) |
 | 9 Dec 2026 | 1.0.2 | Onboarding stutter fixed: the keyboard never moves while a screen fades (4.2). v0.9.7's keyboard wait read MediaQuery inside a Scaffold, which always says 0, so it never waited |
