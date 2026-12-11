@@ -53,15 +53,16 @@ orientation. Rebuild it by opening the HTML in a browser at 3840x1646 and taking
 
 `screenshots-6.3/01` to `08`, 1206x2622 PNG: App Store Connect (Dec 2026) asks for "iPhone with
 Dynamic Island (medium display)", 6.1 or 6.3 inch, at 1206x2622 or 1179x2556, and rejected 1320x2868
-there. They are the 1320x2868 set in `screenshots/` scaled down (kept in case a 6.9-inch slot is needed). Same real v0.8.0 screens and capture tooling as Play
+there. They are the 1320x2868 set in `screenshots/` scaled down (kept in case a 6.9-inch slot is needed). Same real 1.0.4 screens (retaken 11 Dec 2026) and capture tooling as Play
 (`tools/store-screens/`, preset `ios`), reordered so the distinct features come first:
 
 1. Your good hour, to the minute. 2. Find the hour you share with someone close. 3. Hard days, said
 kindly. 4. The whole day, part by part. 5. One small, free thing for today. 6. The reasons, in plain
 words. 7. Tell Sitara how yesterday felt. 8. Share your day as a simple card.
 
-Not live features are kept out, as on Play (see `store/play/README.md`). They show mock readings;
-retake them once the app reads real engine readings.
+Not live features are kept out, as on Play (see `store/play/README.md`). The people are made up;
+what they read comes from the live engine. No. 2 shows Thursday 3 Dec, because James and Riya have no shared
+hour on the 5th.
 
 ## Age rating answers
 

@@ -40,7 +40,7 @@ const P={
   em{font-style:normal;color:#6f5fa8}
   .card{position:absolute;left:${P.cardX}px;top:${P.cardTop}px;width:${P.cardW}px;height:${P.H-P.cardTop+60}px;border-radius:${P.radius}px ${P.radius}px 0 0;overflow:hidden;background:#f6f2ec;
    box-shadow:0 0 0 2px #e0d8cc, 0 30px 80px rgba(31,27,46,.10)}
-  .card img{display:block;width:${P.cardW}px;margin-top:${Math.round(20*P.cardW/960)}px}
+  .card img{display:block;width:${P.cardW}px;margin-top:${name.endsWith('share-card')?0:Math.round(20*P.cardW/960)}px}
   </style></head><body><div class="cap"><div>${cap}</div></div><div class="card"><img src="data:image/png;base64,${img}"></div></body></html>`);
   await p.evaluate(()=>document.fonts.ready); await p.waitForTimeout(500);
   await p.screenshot({path:`${OUT}/${name}.png`});

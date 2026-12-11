@@ -2,8 +2,10 @@
 
 Versions match `app/pubspec.yaml` and annotated git tags. Details for developers: `docs/HANDBOOK.md`.
 
-## v1.0.4 (built as 1.0.4 (28) on 11 Dec 2026, server deployed and uploaded to TestFlight the same day, not released; branch `claude/project-thread-ijce7r`, approved by Hitesh 11 Dec 2026)
+## v1.0.4 (build 29, 11 Dec 2026; build 28 the same day, server deployed with it; not released; branch `claude/project-thread-ijce7r`, approved by Hitesh 11 Dec 2026)
 
+- **The right version number** (build 29): build 28 showed "Version 1.0.1" in Settings and in our usage and error
+  counts, because the number inside the app (`kAppVersion`) was not raised. A test now keeps it in step.
 - **Pull to refresh, the rubber band** (`docs/pair-view.md` section 4): the day switch stays still, the
   day line stretches from the dot like a rubber band pinned at both edges, the reading rides down with
   it, and it snaps straight back with no pause. Corners glide in. A quick fling to the top stretches the
