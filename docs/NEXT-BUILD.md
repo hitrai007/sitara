@@ -7,7 +7,7 @@ Changes approved for the build after 1.0.0 go here, with the why. When an item s
 how Today arrives, the midnight fixes, Reduce Motion, both launch screens, the daily note card, the
 one-note-a-day docs and the iPhone privacy file. How and why: handbook 8.3 and `docs/daily-note.md` 8.
 
-## 1.0.5 (queued, not built): when a joined friend leaves or comes back (Hitesh, 12 Dec 2026)
+## 1.0.5 (queued, not built): when a joined friend leaves or comes back, and old accounts (Hitesh, 12 Dec 2026)
 
 Hitesh asked what happens to a joined friend in his app when that friend deletes the app or
 reinstalls it. Checked against the code on 12 Dec 2026 (`supabase/0001_friend_links.sql`,
@@ -42,10 +42,17 @@ Fix, about 10 lines in each place:
 - App: before adding someone from a link the phone doesn't know, look for an existing person with the
   same name and birth date and attach the link to them.
 
-**Open, needs Hitesh's call (not queued):** an account whose owner just uninstalls stays on the server
-for good, with their birth details. If they reinstall they get a new account and can't reach the old
-one to delete it. GDPR and the DPDP Act expect data not to be kept longer than needed. Proposal: delete
-accounts not opened for 12 months, and say so in the privacy policy. The period is his decision.
+**3. Delete accounts nobody has opened for 12 months (Hitesh, 12 Dec 2026).** When someone just
+uninstalls, their account and birth details stay on the server for good. If they reinstall, they get
+a new account and can't reach the old one to delete it. GDPR and the DPDP Act expect personal data to
+be kept no longer than needed (storage limitation). Rule: a daily `pg_cron` job deletes the
+`auth.users` row of any account whose `profiles.last_open_at` (set by `refresh` on every open, SQL 0008)
+is more than 12 months old, or which never opened and was created more than 12 months ago. Every user
+table cascades from `auth.users` (SQL 0003), so their profile, readings and friend links go with it. A
+friend linked to them then drops back to "added by you" through fix 1. Also: one line in the privacy
+policy ("If you don't open Sitara for 12 months, we delete your account and everything in it."),
+wording to Hitesh for his OK before it goes live. Nothing is old enough to be deleted yet (the oldest
+accounts are from early December 2026), so there is no hurry beyond having the rule in place.
 
 ## 1.0.4: the rubber-band pull, a visible Today reveal, plain pair words (approved by Hitesh 11 Dec 2026)
 
