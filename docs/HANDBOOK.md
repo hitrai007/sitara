@@ -5,8 +5,9 @@ asking anyone. It explains what was built, how, and **why**. Keep it current: **
 changes behaviour, copy rules, data shapes or setup updates this file in the same commit** (project
 rule, Hitesh, 4 Dec 2026).
 
-Last updated: 8 Dec 2026 (IST), with a reinstall starts fresh (8.5). App version 1.0.1 (build 21, tested by Hitesh, on TestFlight and tagged `v1.0.1` on 8 Dec 2026). Covers
-everything built or decided up to decision D101 in the decisions log (write on open: branch `claude/engine-on-open`).
+Last updated: 12 Dec 2026 (IST), launch day: section 0's status table brought up to date. Live on the
+App Store: 1.0.4 (build 29), public 12 Dec 2026. Covers everything built or decided up to decision D101 in
+the decisions log; what is queued for the next build (1.0.5) is in `docs/NEXT-BUILD.md`.
 
 Companion documents (read them when you work in that area; this handbook summarises each):
 
@@ -62,16 +63,17 @@ in Mumbai, London or Texas. Positioning: premium, soothing, never scary.
 default), then a home screen with today's reading. People can also look at yesterday and tomorrow,
 add someone close and see the hour they share, and ask questions (an "early access" door for now).
 
-**Where things stand on 5 Dec 2026:**
+**Where things stand on 12 Dec 2026 (launch day):**
 
 | Area | State |
 | --- | --- |
-| Android app | v0.9.1 on main and tagged: real readings from our own engine, written by an AI writer, stored in each person's private account. In Google Play **closed testing**: 12 testers opted in on 5 Dec 2026, so the 14-day clock runs to about 19 Dec, when production unlocks. |
-| iPhone app | Built from the same code. 0.8.0 (build 9) on **TestFlight**. Ships alongside Android and may release first (D70). |
-| Engine (server) | Live on Supabase since 4 Dec 2026: computes charts, writes every reading the evening before with Claude Sonnet 5.5, emails alerts if writing fails. |
-| Daily note (push) | Built on a branch, waiting on Hitesh's Firebase setup and an Apple push key. |
-| Four reading fixes (D84 to D87) | Built and live (server functions v3 deployed 5 Dec 2026, app v0.9.1) (10.4). |
-| Website | https://sitara.today is live: privacy policy, /delete page, and smart install and invite links (merged 5 Dec 2026). |
+| iPhone app | **Public on the App Store** (app id 6842907706). 1.0.1 (build 21) was the first public release, 11 Dec 2026, 11:59pm IST; **1.0.4 (build 29)** was approved and went public on 12 Dec 2026 and is the version people get now (19, `docs/RELEASE-1.0.md`). |
+| Android app | 1.0.4 sent to Google Play's **closed test** and in Google's review (12 Dec 2026). Production cannot be applied for until the 14-day, 12-tester closed test ends, about **19 Dec 2026** (14.1). The website shows "coming soon" for Android until then. |
+| Launch | Launch posts went out on Sitara's social accounts on 12 Dec 2026, about 2:27pm IST. sitara.today's install buttons now point to the App Store (sitara-web PR 9, merged 12 Dec 2026). |
+| Engine (server) | Live on Supabase since 4 Dec 2026. Since 5 Dec it writes a reading **when the app is opened** ("write on open", D96 to D99): today once and never rewritten, tomorrow only when its tab is tapped, with Claude Sonnet 5.5; alert emails if writing fails (10, 11). |
+| Daily note (push) | Shipped (v0.9.4 onwards): one note a day at the time the person picks, Firebase for Android and Apple push for iPhone (12). |
+| Next build | 1.0.5 is queued, not built: `docs/NEXT-BUILD.md` is the single list (approved items with the why). |
+| Website | https://sitara.today is live: privacy policy, /delete page, App Store links, and smart install and invite links (15). |
 | Markets | Every country except China mainland, **EU included from day 1** (Hitesh, 5 Dec 2026), on both stores (14.3). |
 | Money | Free for launch. Two one-off purchases are designed and priced for Phase 2 (D63 to D79). |
 
@@ -90,7 +92,7 @@ D-number.
 | Resend | Alert emails to hello@sitara.today | Free tier |
 | Google Play Console | Android app `today.sitara.app`, developer name "Sitara Today" | Personal account, $25 paid |
 | Apple Developer (Individual) | iPhone app, Team ID `U74B27F6Y8` | $99 a year paid |
-| Firebase | Push notifications (FCM, and APNs for iPhone) | **Not created yet** (Hitesh, see 12) |
+| Firebase | Push notifications (FCM, and APNs for iPhone) | Project "Sitara", set up 5 Dec 2026 with the Apple push key for both environments (12) |
 | Cloudflare | DNS for sitara.today, website hosting (Pages), email forwarding | Domain registered at GoDaddy |
 | Meta | Future ads | Not used yet |
 
@@ -2656,7 +2658,7 @@ the unknown-time persona, and the one-story rule. `test/cities_test.dart` covers
 
 ## 18. Known gaps, open questions and who owes what
 
-As of 7 Dec 2026 (1.0.0 built, not yet tested by Hitesh). Update this section whenever an item closes.
+As of 12 Dec 2026 (1.0.4 public on the App Store; Android in the Play closed test). Items closed since 7 Dec say "done" or "Fixed". Update this section whenever an item closes.
 
 ### 18.1 Hitesh's open tasks (only he can do these)
 
@@ -2695,13 +2697,13 @@ As of 7 Dec 2026 (1.0.0 built, not yet tested by Hitesh). Update this section wh
 - **Historical time zones** (Bombay Time, Calcutta Time, wartime clocks, P24) for old birth times.
 - **Privacy forms** for Device ID (Play Data safety, App Store answers) when the daily note ships;
   the iPhone manifest already lists it and Coarse Location (13.2, 14.1).
-- **Store screenshots** show mock readings; retake from real engine readings before 1.0.0
-  (`docs/RELEASE-1.0.md` I3, E4).
+- **Store screenshots:** done. Retaken 11 Dec 2026 from 1.0.4 screens with the production engine's
+  readings, both stores (`store/`, `docs/RELEASE-1.0.md` I3, E4).
 - **Headline and day part disagree** (seen 6 Dec 2026, 10:19pm): headline "An even evening" over an
   Evening part labelled "A slow patch". Breaks the rule that every section agrees with the headline.
-  Diagnose in the engine before 1.0.0 (`docs/RELEASE-1.0.md` B1).
-- **iPhone privacy manifest:** add Other Diagnostic Data (not linked) for our own error reports in
-  1.0.0, to match App Store Connect (`docs/RELEASE-1.0.md` B5).
+  Fixed in the engine 7 Dec 2026 (PR 10): evening and afternoon headlines follow the rows shown.
+- **iPhone privacy manifest:** done. Other Diagnostic Data (not linked, our own error reports) is in
+  `app/ios/Runner/PrivacyInfo.xcprivacy`, matching App Store Connect (`docs/RELEASE-1.0.md` B5).
 - **Cleanup:** unused tables in `tools/make_readings.py` (`ACTIONS`, `AREA_GUIDE`, `AREA_STRONG`,
   `AREA_WEAK`, `AREA_LINE`, `SPLIT_FEEL`, `TARA_PLAIN`, `TOPIC`), and unused `Reading.dayShape`,
   `signGlyph`, `bandColor`. Safe to remove in one commit.
@@ -2743,6 +2745,7 @@ slow motion theme, honest notification copy, Supabase anonymous accounts. Every 
 | 1 Dec 2026 | v0.1.1 | After Grok's review: one story per day, type-only hour block, chapters, only moved areas, plain Why, wider window for unknown birth time, coming-soon follow-up question |
 | 1 Dec 2026 | v0.2.0 | Forecast-first voice ("It's the sky, not you, and it passes"), voice guide, what-the-hour-suits, when-it-gets-better look-ahead |
 | 1 Dec 2026 | | App named "Sitara" on the home screen; INTERNET permission for fonts; release APK side-loaded on Hitesh's phone; this handbook |
+| 12 Dec 2026 | 1.0.4 (build 29) | **Launch day.** Apple approved 1.0.4 and it went public on the App Store, replacing 1.0.1. Launch posts out about 2:27pm IST; sitara.today's install buttons point to the App Store, Android shows "coming soon" (sitara-web PR 9). Android 1.0.4 sent to the Play closed test, in Google's review; production can be applied for about 19 Dec |
 | 11 Dec 2026 | 1.0.1 (build 21) | **First public release, iPhone.** Approved by Apple and released by Hitesh at 11:59pm IST. App Store id 6842907706. 1.0.4 (29) was submitted to App Review as an update on 12 Dec, 12:05am IST (`docs/RELEASE-1.0.md` I6) |
 | 11 Dec 2026 | 1.0.4 (build 29) | Same app as build 28 with the right version number inside it. Build 28 showed "Version 1.0.1" in Settings and sent 1.0.1 in usage and error counts, because `kAppVersion` was not raised with `pubspec.yaml`; `app/test/app_version_test.dart` now fails when they differ. Use 29, not 28, for the stores. No server change. On TestFlight 11 Dec, 11:41pm IST. Store screenshots retaken from this version the same night (`store/`) |
 | 11 Dec 2026 | 1.0.4 (build 28) | Rubber-band pull, visible Today reveal, plain pair words, Yesterday after a skipped day (8.3, 8.4, `docs/pair-view.md`). Built for testing from branch `claude/project-thread-ijce7r`, before merge. Server deployed from this branch on 11 Dec 2026 (person 12, refresh 17, events 7, nightly 16, collect 16; notify stays 5). Uploaded to TestFlight the same day, 10:59pm IST. To undo the deploy, redeploy those five from commit 7956355 (the 1.0.3 code that was live before), not from `main`: `main` does not have 1.0.3 yet and would also take away the 1.0.3 pair words |
