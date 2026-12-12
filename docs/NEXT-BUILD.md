@@ -7,6 +7,53 @@ Changes approved for the build after 1.0.0 go here, with the why. When an item s
 how Today arrives, the midnight fixes, Reduce Motion, both launch screens, the daily note card, the
 one-note-a-day docs and the iPhone privacy file. How and why: handbook 8.3 and `docs/daily-note.md` 8.
 
+## 1.0.5 (queued, not built): when a joined friend leaves or comes back, and old accounts (Hitesh, 12 Dec 2026)
+
+Hitesh asked what happens to a joined friend in his app when that friend deletes the app or
+reinstalls it. Checked against the code on 12 Dec 2026 (`supabase/0001_friend_links.sql`,
+`supabase/0009_analytics.sql`, `supabase/functions/person/index.ts`, `_friendLoop` in
+`app/lib/features/home/home_screen.dart`). He asked for both fixes below to go into the next build.
+No code yet: build them only when he gives the go for that build.
+
+Background, in plain words: when Riya says yes to your invite, the server keeps a link
+(`friend_links`) between your account and hers. Her birth time never reaches your phone. The server
+uses her own saved chart to work out your hour together. Your phone marks her "JOINED" once and
+never unmarks her.
+
+**1. A friend who taps Delete my data still shows as "JOINED".** Delete my data removes her account,
+and the link goes with it (`on delete cascade`). Your phone is never told. It keeps saying JOINED and
+keeps drawing the glow and the meeting rings. The `person` function now has no link, so it works out the
+hour from the details on your phone, which have no birth time. The hour is a guess shown as if it were
+exact. Fix: when `person` answers `linked: false` for someone the phone has as joined, quietly set them
+back to "added by you" (rough hours, no glow, the "Once they join Sitara too" line). Say nothing loud;
+she may simply have left.
+
+**2. A friend who reinstalls and joins again can appear twice.** A reinstall gives her a new
+anonymous account (Android backup is off, build 20).
+- If she taps the same old link, `accept_invite` ignores her (`on conflict (code) do nothing`) but
+  still tells her it worked. You stay linked to her abandoned old account, so anything she changes on
+  the new install never reaches you.
+- If she taps a new link from you, your phone adds a second "JOINED" Riya. A new "Find our hour" only
+  claims a link for someone who has none yet (`invite_compose.dart`), so the new link matches nobody.
+
+Fix, about 10 lines in each place:
+- Server: when a link is accepted again, move it to the new account and details (`on conflict (code)
+  do update`) instead of ignoring it. Needs a small SQL file run in the SQL Editor.
+- App: before adding someone from a link the phone doesn't know, look for an existing person with the
+  same name and birth date and attach the link to them.
+
+**3. Delete accounts nobody has opened for 12 months (Hitesh, 12 Dec 2026).** When someone just
+uninstalls, their account and birth details stay on the server for good. If they reinstall, they get
+a new account and can't reach the old one to delete it. GDPR and the DPDP Act expect personal data to
+be kept no longer than needed (storage limitation). Rule: a daily `pg_cron` job deletes the
+`auth.users` row of any account whose `profiles.last_open_at` (set by `refresh` on every open, SQL 0008)
+is more than 12 months old, or which never opened and was created more than 12 months ago. Every user
+table cascades from `auth.users` (SQL 0003), so their profile, readings and friend links go with it. A
+friend linked to them then drops back to "added by you" through fix 1. Also: one line in the privacy
+policy ("If you don't open Sitara for 12 months, we delete your account and everything in it."),
+wording to Hitesh for his OK before it goes live. Nothing is old enough to be deleted yet (the oldest
+accounts are from early December 2026), so there is no hurry beyond having the rule in place.
+
 ## 1.0.4: the rubber-band pull, a visible Today reveal, plain pair words (approved by Hitesh 11 Dec 2026)
 
 **Built on branch `claude/project-thread-ijce7r`, on top of 1.0.3, in PR 16.** Hitesh's feedback on
