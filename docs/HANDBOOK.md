@@ -1620,6 +1620,11 @@ Full guides: `docs/good-wish.md` (the feature, its rules and every piece of code
   by country using the city people picked. Views: `analytics.install_sources` (installs per channel and
   country, and how many finished onboarding, switched the note on and came back), `note_open_rate`,
   `countries` (SQL 0011; website SQL `0004_install_taps.sql`). Full guide: `docs/analytics.md` 6a.
+- **"Sitara numbers" (12 Dec 2026, launch day).** One read-only query for the headline numbers (new
+  accounts, installs by platform and source, opens, people added, invites) for today in India time, the
+  last 7 days and all time, without Hitesh's and Richa's test accounts. Saved in the Supabase SQL Editor
+  under Favorites as "Sitara numbers"; the copy of record is `supabase/queries/sitara-numbers.sql`.
+  How to run it and what each row means: `docs/analytics.md` 6b.
 
 ## 9. Data contracts
 

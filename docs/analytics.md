@@ -155,6 +155,76 @@ notes sent. **Countries:** from the city each person picked (its time zone, mapp
 app's own GeoNames list in `analytics.tz_country`), not from the phone or the network, so no new data
 is collected for it.
 
+## 6b. One query for the headline numbers: "Sitara numbers" (Hitesh, 12 Dec 2026, launch day)
+
+**What it is.** One read-only query that answers "how are we doing right now?" in a single table, so
+nobody has to remember which view to open. It lives in two places, the same query in both:
+
+- the Supabase SQL Editor, as a saved query called **Sitara numbers** under **Favorites**;
+- this repo, `supabase/queries/sitara-numbers.sql` (the copy of record: if you change one, change both).
+
+It only reads (`select`), never changes anything, so it is safe to run as often as you like.
+
+**How to run it.** Supabase dashboard, project Sitara, left bar **SQL Editor**, then in the list on the
+left open **Favorites**, click **Sitara numbers**, press **Run** (or Cmd+Enter). The table appears below
+the query. Saved queries are private to the Supabase account that saved them (the
+login Hitesh uses for the dashboard); another team member must save their own copy from the repo file.
+
+**Why it was built.** On launch day (iPhone public on 12 Dec 2026) Hitesh wanted the numbers at once and
+by himself, without asking anyone. The views in section 6 answer one question each and count by UTC
+week or day; this query puts the launch questions side by side, in India time.
+
+**Columns.**
+
+| Column | Means |
+| --- | --- |
+| `today_ist` | since 00:00 today, India time (Asia/Kolkata), whatever time zone the dashboard is in |
+| `last_7_days` | the last 7 x 24 hours up to now |
+| `all_time` | everything stored |
+
+**Who is left out.** Every account whose saved first name is Hitesh or Richa (the two testers;
+there were 23 such test profiles on 12 Dec because each reinstall makes a new account). A new account
+that has not saved its birth details yet has no first name, so a tester's fresh install counts until
+they finish onboarding. Accounts that were deleted are gone from every table and are not counted.
+
+**Rows.**
+
+| Row | What it counts | Where from |
+| --- | --- | --- |
+| New accounts | installs that opened the app (each install makes an anonymous account at first launch, D47) | `auth.users.created_at` |
+| Finished birth details | people who gave consent and saved their details (end of onboarding) | `profiles.consent_at` |
+| Install: platform / via / source | one row per channel: `ios` or `android`; `via` is `invite`, `link` (our sitara.today/get link), `campaign` (tagged ad), `store` (found in the store) or `unknown`; `source` is the label on the link, e.g. `whatsapp`, `instagram`, `site` (the website's own button). See 6a | first `install` event per account |
+| People who opened the app | different people who opened at least once in the period | `open` and `note_tap` events |
+| Opens (total) | every open, so 1 person opening 5 times counts 5 | same |
+| Opens from the daily note | opens that came from tapping the daily note | `note_tap` |
+| People who opened "Why this reading?" | different people who opened the reason behind the reading | `why_open` |
+| People who looked at Tomorrow | different people who tapped the Tomorrow tab | `tab` |
+| Daily note: said yes | answers of yes to the daily note ask | `note_prompt` |
+| People added | people saved in "People" (step 1 of the friend loop) | `person_added` |
+| Invites sent to share sheet | invites handed to WhatsApp or another app (the phone cannot tell us if it was then sent) | `invite_sent` |
+| Invite links created | invite codes made on the server | `invites.created_at` |
+| Good wishes sent to share sheet | good wishes handed to the share sheet | `wish_sent` |
+| Share cards sent to share sheet | Today or "You and X" cards shared | `share_card` |
+| Ask Sitara / coming-soon taps | taps on coming-soon doors and Ask Sitara (demand for paid features) | `fake_door`, `ask_sent` |
+| Invite link taps | people (not link-preview bots) who opened an invite link; only an all-time total is kept | `invites.taps` |
+| iPhone sitara.today/get taps waiting to match | iPhone taps on our /get link in the last hour that have not yet been matched to an install | `install_taps` |
+
+**What it cannot tell you.**
+
+- **Clicks on sitara.today/get per source.** They are not stored: an iPhone tap is kept for one hour only,
+  so it can be matched to the install (6a), and an Android tap goes straight to Google Play, which hands
+  the label to the app. So the "Install:" rows count people who installed **and opened**, not clicks.
+  For raw clicks use Cloudflare's analytics for sitara.today, App Store Connect (Analytics, Acquisition)
+  or the Play Console.
+- **Store installs.** Someone who installs but never opens is not counted here; the stores count them.
+- **iPhone `unknown`.** An iPhone install with no source either came from an App Store search or a
+  direct App Store link, or tapped our link but the one-hour match failed (for example a different
+  network between tap and open). Read it as "not from a tracked link we could match".
+
+**Changing it.** Edit `supabase/queries/sitara-numbers.sql`, run it in the SQL Editor to check it, paste
+it over the saved **Sitara numbers** query and save (Cmd+S), and update this table in the same commit.
+Keep it read-only: no `insert`, `update`, `delete`, `create` or `alter`.
+
 ## 7. Privacy and store labels
 
 - **Install source (v0.9.7)**, a change to the existing "Install source" row of the privacy policy, for
