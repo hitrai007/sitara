@@ -122,7 +122,9 @@ line, and reaching people who did not open the app is the whole point of D7 and 
 - `index.ts`: checks the cron secret, loads unpaused devices and their profile city zones, and for
   each phone that is due (`dueDate()`) reads that date's row in `readings`, picks the line, marks
   `last_sent_date` first (so a slow or failed run can never double-send), then sends. A dead token
-  (`UNREGISTERED`, app uninstalled) deletes the row. If several sends fail in one run, an email
+  (`UNREGISTERED`, app uninstalled) deletes the row, and if that was the person's last phone it also
+  sets `profiles.notes_on` to false (13 Dec 2026), so the counts stay true and the nightly batch
+  stops writing tomorrow for someone who removed the app. If several sends fail in one run, an email
   alert goes to hello@sitara.today (same Resend alerts as the engine, at most once a day).
 - `pick.ts`: pure functions, tested. `cityClock()` (date and minutes in an IANA zone), `dueDate()`
   (due when not paused, the chosen time arrived within the last 30 minutes, and nothing was sent
@@ -149,9 +151,19 @@ line, and reaching people who did not open the app is the whole point of D7 and 
 - On only when the engine is on (the default since v0.9.0; off with `SITARA_SYNC=false`, because the
   note needs a server reading) **and** the Firebase values are in the build. Otherwise everything
   behaves exactly as in v0.9.2.
-- `profiles.notes_on` (column from the engine's `0008_on_open.sql`): the app sets it true while the
-  note is on and the phone allows it, false otherwise, on every state change and launch
-  (`Push._syncNotesOn`). Since write-on-open (D96 to D99), readings are written only for people who
+- `profiles.notes_on` (column from the engine's `0008_on_open.sql`): the app sets it true only while
+  the note is on, the phone allows it, **and this phone's token has reached the server**
+  (`save_push_device` succeeded, `Push._registered`); false otherwise, on every state change and
+  launch (`Push._syncNotesOn`). Before 13 Dec 2026 it was set on "yes" alone, so a phone that never
+  registered still counted as on (live data that day: 10 real users with notes on, 1 registered).
+- **iPhone registration** (`Push._token`): Firebase can only make a token after Apple has given the
+  phone its APNs address, which often lands a few seconds after "Allow"; asking at once throws
+  `apns-token-not-set`. The app now waits up to 15 seconds for it. If it still has not come, the
+  `onTokenRefresh` listener saves the token when Firebase makes it, and every launch tries again.
+  Most first-time users never reopen, so the first try has to work.
+- **Registration failures are reported** as `app_error` with where `note` and code `no_push_token`
+  (no APNs address in time), `save_failed`, `offline` or `timeout`, unlinked from the account
+  (`analytics.errors`, docs/analytics.md). Before 13 Dec they were only printed on the phone. Since write-on-open (D96 to D99), readings are written only for people who
   open the app; the nightly batch writes tomorrow ahead for people who opened in the last 3 days, or
   the last 7 with notes on. Past that there is no reading and `notify` sends nothing.
 - `Push.openedFromNote`: true when the note was tapped to open the app (cold start or from the
