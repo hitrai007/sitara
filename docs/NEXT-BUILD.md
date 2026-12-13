@@ -51,7 +51,7 @@ is more than 12 months old, or which never opened and was created more than 12 m
 table cascades from `auth.users` (SQL 0003), so their profile, readings and friend links go with it. A
 friend linked to them then drops back to "added by you" through fix 1. Also: one line in the privacy
 policy ("If you don't open Sitara for 12 months, we delete your account and everything in it."),
-wording to Hitesh for his OK before it goes live. Nothing is old enough to be deleted yet (the oldest
+wording approved by Hitesh 13 Dec 2026; it goes live on sitara.today/privacy together with the job. Nothing is old enough to be deleted yet (the oldest
 accounts are from early December 2026), so there is no hurry beyond having the rule in place.
 
 ## 1.0.4: the rubber-band pull, a visible Today reveal, plain pair words (approved by Hitesh 11 Dec 2026)
