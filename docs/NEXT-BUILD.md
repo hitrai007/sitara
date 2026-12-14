@@ -42,6 +42,14 @@ Fix, about 10 lines in each place:
 - App: before adding someone from a link the phone doesn't know, look for an existing person with the
   same name and birth date and attach the link to them.
 
+**4. The pair day line skips the glow and the rings for someone you added with a birth time
+(Hitesh, 14 Dec 2026, on Android 1.0.4).** "You and Richa" (added by you, birth time typed in) showed
+"Your hour together 9:44 to 10:39am" but a plain line, with no glow and no meeting rings. 1.0.4 drew
+them only for a friend who joined through your invite (`_line` in `friend_screen.dart`:
+`joined && pd.hasHour`). The rest of the screen already treats the hour as exact when the friend joined
+OR their birth time is known (`f.joined || f.timeKnown()`). Fix: use that same rule for the line, plus
+a test. Someone added without a birth time still gets no glow, because their hour is a rough guess.
+
 **3. Delete accounts nobody has opened for 12 months (Hitesh, 12 Dec 2026).** When someone just
 uninstalls, their account and birth details stay on the server for good. If they reinstall, they get
 a new account and can't reach the old one to delete it. GDPR and the DPDP Act expect personal data to
