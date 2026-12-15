@@ -74,6 +74,15 @@ today. The server's allowed list is unchanged, and the privacy policy's usage li
 covers it. About 20 lines, a test and a note in `docs/analytics.md`. Payoff: per ad tag, how many
 opened, tapped Begin, and the step where they stopped.
 
+**7. Daily note delivery fix (approved by Hitesh 13 Dec 2026; owned by the thread "Add daily
+notifications and time picker"; commit c94a74d on branch `claude/push-registration-fix`, NOT pushed
+yet, waits for his word).** On iPhone, registering for the note fails right after the person taps
+Allow, because Apple's push token isn't ready yet, so almost no one on iPhone gets a note. Also,
+`notes_on` was set before the token was saved, so the server thought notes were on for phones it could
+not reach. The fix reports a failed save, retries iPhone registration, sets `notes_on` only after the
+save succeeds, and the `notify` job clears `notes_on` when a person's last device is gone. Ship with the
+build: redeploy `notify` and `events`. Item 6 depends on this.
+
 **6. The daily note can arrive when your good hour starts (Hitesh, 15 Dec 2026, thread "Make people
 come back to Sitara").** After someone's first reading, ask once whether they'd like one short note a
 day, with three choices: "When my good hour starts" (the default; the time moves each day), "At a time
