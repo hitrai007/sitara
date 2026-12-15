@@ -62,6 +62,18 @@ policy ("If you don't open Sitara for 12 months, we delete your account and ever
 wording approved by Hitesh 13 Dec 2026; it goes live on sitara.today/privacy together with the job. Nothing is old enough to be deleted yet (the oldest
 accounts are from early December 2026), so there is no hurry beyond having the rule in place.
 
+**5. Send setup activity as it happens (growth thread, approved by Hitesh 15 Dec 2026).** Today the
+app sends its anonymous usage events only from Home (on start and pause) or once 20 are queued. So
+anyone who quits during setup leaves an anonymous account with no events and no install tag. Between
+13 and 15 Dec there were 4 such accounts, including Hitesh's own fresh App Store test at 6:07pm IST on
+15 Dec, and we can't tell someone from an ad who stopped halfway from someone who never tapped Begin.
+Fix: in `onboarding_flow.dart`, call `Analytics.flush()` after the Begin tap (the consent) and after
+each setup step (`_go`), and flush when the app is paused during setup (a lifecycle observer). Nothing
+is sent before Begin. No new fields: the install tag and `onboard_step` (with the birth-time mode) as
+today. The server's allowed list is unchanged, and the privacy policy's usage line (6 Dec) already
+covers it. About 20 lines, a test and a note in `docs/analytics.md`. Payoff: per ad tag, how many
+opened, tapped Begin, and the step where they stopped.
+
 ## 1.0.4: the rubber-band pull, a visible Today reveal, plain pair words (approved by Hitesh 11 Dec 2026)
 
 **Built on branch `claude/project-thread-ijce7r`, on top of 1.0.3, in PR 16.** Hitesh's feedback on
