@@ -67,9 +67,10 @@ app sends its anonymous usage events only from Home (on start and pause) or once
 anyone who quits during setup leaves an anonymous account with no events and no install tag. Between
 13 and 15 Dec there were 4 such accounts, including Hitesh's own fresh App Store test at 6:07pm IST on
 15 Dec, and we can't tell someone from an ad who stopped halfway from someone who never tapped Begin.
-Fix: in `onboarding_flow.dart`, call `Analytics.flush()` after the Begin tap (the consent) and after
+Fix: in `onboarding_flow.dart`, call `Analytics.flush()` after the consent tap and after
 each setup step (`_go`), and flush when the app is paused during setup (a lifecycle observer). Nothing
-is sent before Begin. No new fields: the install tag and `onboard_step` (with the birth-time mode) as
+is sent before the consent tap, which moves to the birth date screen in item 8 (Hitesh, 15 Dec 2026), so
+drop-off on Welcome and Name is read as first opens minus consent taps. No new fields: the install tag and `onboard_step` (with the birth-time mode) as
 today. The server's allowed list is unchanged, and the privacy policy's usage line (6 Dec) already
 covers it. About 20 lines, a test and a note in `docs/analytics.md`. Payoff: per ad tag, how many
 opened, tapped Begin, and the step where they stopped.
@@ -95,6 +96,22 @@ choice is picked. Mockup: the Note artboard in https://claude.ai/artifact/RWSYom
 Why: the good hour is the one moment Sitara is most useful, and a note at that moment is a reason to
 open the app that a fixed 7am note is not. Depends on the note delivery fix (commit c94a74d, from that
 thread), which is also in 1.0.5.
+
+**8. A welcome screen that says what Sitara does, and consent on the birth date screen (Hitesh, 15 Dec
+2026, thread "Rework the App Store listing story").** Store downloads reach the welcome screen and quit
+there or in setup (item 5 explains why we could not see it before). The old screen said only "How is
+your day?" and "What the day ahead is like, and when it turns." above Begin and a legal line, which
+does not tell a new person what will happen. New welcome (still the first screen, `intro_step.dart`):
+a small dusk "How is your day?", the headline "See how today is likely to feel, and the hour that suits
+you best.", and Begin. Nothing else: Hitesh cut an explainer line ("too much information takes away
+from calm") and a "Next:" line. The consent line, word for word as today, moves under Continue on the
+birth date screen (`DobStep`); that tap is the agreement (D83): `consentAt` is set there (only if not
+already set) and `consent` is logged there. Invite versions of the welcome lose the consent line too.
+Nothing is sent or stored before that tap (no install tag, no setup events); the name stays on the phone
+as today. Full spec: `/mnt/project-files/appstore-listing/story-2026-12-15/welcome-screen-spec-1.0.5.md`.
+Mockup: the Welcome artboard in https://claude.ai/artifact/88FviuzMbWMfMabFQ8wLvz (it still shows the
+two cut lines; the spec wins). Update `docs/SCREENS.md` (Intro and Birth date rows) and
+`docs/analytics.md` in the same change. Built together with item 5 by the 1.0.5 build thread.
 
 ## 1.0.4: the rubber-band pull, a visible Today reveal, plain pair words (approved by Hitesh 11 Dec 2026)
 

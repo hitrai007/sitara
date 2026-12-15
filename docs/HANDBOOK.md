@@ -2386,15 +2386,18 @@ which forwards to Play; new installs still work through the referrer.
 
 ### 14.3 App Store (iPhone)
 
-Everything for App Store Connect is in `store/appstore/README.md`, with the text files and 8
-screenshots. The set actually uploaded is `screenshots-6.3/` at 1206x2622: App Store Connect asked for
+Everything for App Store Connect is in `store/appstore/README.md`, with the text files and 5
+screenshots (cut from 8 on 15 Dec 2026, see "The listing story" in that README for the rules behind it:
+captions name what the app does, never a feeling or "free"; on iOS 27 the search card replaces the
+screenshots in search, so it carries a sample reading). The set actually uploaded is `screenshots-6.3/` at 1206x2622: App Store Connect asked for
 the 6.1 or 6.3 inch iPhone size and rejected 1320x2868 there (that larger set is kept in
 `screenshots/` in case a 6.9-inch slot is needed). Hitesh filled every field in App Store Connect on
 5 Dec 2026; "Add for Review" waits for the 1.0.0 build. Key points:
 
 - **The 4.3(b) risk.** Apple's guideline 4.3(b) rejects apps in "saturated categories", and astrology
-  is named. So the listing leads with what only Sitara does: the good hour, to the minute (subtitle
-  "Your good hour, to the minute", first screenshot) and the hour you share with someone close
+  is named. So the listing leads with what only Sitara does: how today is likely to feel and
+  your best hour to the minute (search card, first screenshot; subtitle "Your day, read from the stars"
+  from 1.0.5, before that "Your good hour, to the minute") and the hour you share with someone close
   (second screenshot, promotional text, review notes). If rejected, the answer is to show these more
   plainly, not to argue.
 - **Keywords** (never shown to users, so they can carry the Vedic search terms the visible copy
