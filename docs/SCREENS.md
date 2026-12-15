@@ -3,8 +3,8 @@
 The one agreed name for every screen, sheet and section of the Sitara app. Use these names in
 feedback, tickets, commits, docs and conversations, so everyone means the same thing.
 
-Approved by Hitesh on 11 Dec 2026. Covers the app on `main` (1.0.2) plus the 1.0.3 pair view and
-pull to refresh (PR 16, `docs/pair-view.md`); rows marked "(1.0.3)" exist only once PR 16 is merged.
+Approved by Hitesh on 11 Dec 2026, written against 1.0.2 to 1.0.4. Rows marked "(1.0.3)" arrived with
+the richer pair view and pull to refresh (`docs/pair-view.md`); titles marked "(1.0.5)" changed then.
 
 **Keeping it current.** When you add, remove or rename a screen or a section, update this file in
 the same commit, like the handbook. If the words on screen change, check whether the name here
@@ -120,7 +120,7 @@ Code: `features/people/`.
 
 | Name | On screen | What it is | How you get there | Code |
 | --- | --- | --- | --- | --- |
-| People sheet | "This day is for" | Everyone you added, with You at the top. Tap a person for the Pair view; Edit or remove; "Shown on your Today screen" picks up to two; an "Add someone close" row. | Tap the Greeting, or any "See everyone's day" link | `day_for_sheet.dart` |
+| People sheet | "Your people" (1.0.5; "This day is for" before) | Everyone you added, with You at the top. Tap a person for the Pair view; Edit or remove; "Shown on your Today screen" picks up to two; an "Add someone close" row. | Tap the Greeting, or any "See everyone's day" link | `day_for_sheet.dart` |
 | Add someone close | The "Add someone close" form | Name, date, time and place of birth, where they are now, and a privacy note. Button "See you two". The same form edits a person (call it **Edit person**). | People sheet > Add someone close | `details_form.dart` |
 | Pair view | "You and Richa" | You and one person. | People sheet > tap a person; Your people today card; Hour together block | `friend_screen.dart` |
 
@@ -160,7 +160,7 @@ Your day together, Good for you two and Easier another day show only for people 
 
 | Name | On screen | How you get there | Code |
 | --- | --- | --- | --- |
-| Day line sheet | "Your day" (Now, Good hour, Tomorrow) | Tap the Day line on Today | `features/home/home_screen.dart` (showDayArcSheet) |
+| Day line sheet | "Where you are today" (1.0.5; "Your day" before), with Now, Good hour, Tomorrow | Tap the Day line on Today | `features/home/home_screen.dart` (showDayArcSheet) |
 | Planet explainer | Planet name, one line, body, "Read more on sitara.today" | Tap an underlined planet name anywhere | `features/home/home_widgets.dart` |
 | Jupiter's hour explainer | What Jupiter's hour is, and today's | Tap "Jupiter" on the Good wish card | `features/home/good_wish.dart` |
 | Coming soon sheet | "COMING SOON" + "Want a quiet note when it's ready?" + Notify me | Any fake door tile (Planning something big, How you two really are together) | `features/home/home_widgets.dart` (_FakeDoorSheet) |
@@ -188,15 +188,14 @@ Code: `features/settings/`.
 | Good wish reminder | Local notification "Jupiter's hour has started". | `services/reminder.dart` |
 | Invite link | sitara.today/i/CODE; opens the store or the app. | `services/invites.dart`, the sitara-web repo |
 
-## Proposals raised with this list (not decided)
+## Changes that came from this list
 
-These came up while naming. None is built; each needs Hitesh's go before any change.
+Three proposals raised while naming were approved by Hitesh on 11 Dec 2026 and built for 1.0.5
+(`docs/NEXT-BUILD.md`):
 
-1. **People sheet title.** The sheet's on-screen title is "This day is for", which does not work as
-   a name, so the name here is People sheet. Proposal: change the on-screen title to "Your people"
-   so the screen and the name match.
-2. **Two things read "Your day" on screen**: the Day line sheet title and the Greeting when no name
-   is set. Proposal: title the Day line sheet "Where you are today".
-3. **Old code with no screen.** `features/home/home_widgets.dart` still holds HourBlock, ChapterList
-   ("How the day runs") and AreaList from earlier designs. Nothing shows them, so they are not in
-   this list. Proposal: delete them in a later cleanup.
+1. **People sheet title** is now "Your people" (was "This day is for", which did not work as a
+   name), so the screen and its name match.
+2. **Day line sheet title** is now "Where you are today" (was "Your day", the same words the
+   Greeting shows when no name is set).
+3. **Old code with no screen removed**: HourBlock, ChapterList ("How the day runs") and AreaList in
+   `features/home/home_widgets.dart`, left from earlier designs and shown nowhere.

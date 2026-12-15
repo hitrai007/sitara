@@ -1603,7 +1603,7 @@ Future<void> showDayArcSheet(BuildContext context,
       child: Padding(
         padding: const EdgeInsets.fromLTRB(28, 0, 28, 20),
         child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Text('Your day', style: SitaraType.display(24)),
+          Text('Where you are today', style: SitaraType.display(24)),
           const SizedBox(height: 6),
           Text('The bindu, our little dot, shows where you are in the day, from sunrise to night.',
               style: SitaraType.body(14, color: SitaraColors.muted)),

@@ -25,7 +25,7 @@ extension BirthTimeRangeLabel on BirthTimeRange {
       };
 }
 
-/// Someone else whose day the user follows (D-list, 2 Dec 2026: "This day is for" sheet).
+/// Someone else whose day the user follows (D-list, 2 Dec 2026: "This day is for" sheet, titled "Your people" since 1.0.5).
 class Person {
   Person({
     required this.id,

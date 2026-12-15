@@ -96,6 +96,23 @@ Why: the good hour is the one moment Sitara is most useful, and a note at that m
 open the app that a fixed 7am note is not. Depends on the note delivery fix (commit c94a74d, from that
 thread), which is also in 1.0.5.
 
+### 8. Screen names match the screens (approved by Hitesh 11 Dec 2026, PR 19)
+
+**Built on branch `claude/project-thread-zxho9s`, PR for review.** While naming every screen
+(`docs/SCREENS.md`), three small changes came up and Hitesh approved all three:
+
+1. The People sheet (tap the Greeting) is titled **"Your people"** instead of "This day is for". Why: the
+   old title is a sentence, so nobody could use it as the sheet's name; now the words on screen and the
+   agreed name are the same. (`features/people/day_for_sheet.dart`)
+2. The Day line sheet (tap the Day line on Today) is titled **"Where you are today"** instead of "Your
+   day". Why: "Your day" is also what the Greeting shows when no name is set, so two different things
+   had the same words. (`features/home/home_screen.dart`, `showDayArcSheet`)
+3. **Old code removed**: `HourBlock`, `ChapterList` and `AreaList` in `features/home/home_widgets.dart`,
+   from designs before the v5 reading. Nothing showed them. No visible change.
+
+Copy and code only: no server change, no data change, nothing for the stores. Needs: Hitesh's merge, then
+it rides along in the 1.0.5 build with the version bump.
+
 ## 1.0.4: the rubber-band pull, a visible Today reveal, plain pair words (approved by Hitesh 11 Dec 2026)
 
 **Built on branch `claude/project-thread-ijce7r`, on top of 1.0.3, in PR 16.** Hitesh's feedback on
