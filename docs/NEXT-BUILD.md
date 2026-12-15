@@ -74,6 +74,17 @@ today. The server's allowed list is unchanged, and the privacy policy's usage li
 covers it. About 20 lines, a test and a note in `docs/analytics.md`. Payoff: per ad tag, how many
 opened, tapped Begin, and the step where they stopped.
 
+**6. The daily note can arrive when your good hour starts (Hitesh, 15 Dec 2026, thread "Make people
+come back to Sitara").** After someone's first reading, ask once whether they'd like one short note a
+day, with three choices: "When my good hour starts" (the default; the time moves each day), "At a time
+I pick" (today's daily note, `docs/daily-note.md`) and "Not now". If the good hour falls outside 7am to
+9pm, that day's note goes in the morning instead. Still one note per phone per day. Example note: "Your
+good hour has started. It runs to 5:59pm, and suits paying a bill or planning your spending." Log which
+choice is picked. Mockup: the Note artboard in https://claude.ai/artifact/RWSYomz3h2svJLt2t9QM58 .
+Why: the good hour is the one moment Sitara is most useful, and a note at that moment is a reason to
+open the app that a fixed 7am note is not. Depends on the note delivery fix (commit c94a74d, from that
+thread), which is also in 1.0.5.
+
 ## 1.0.4: the rubber-band pull, a visible Today reveal, plain pair words (approved by Hitesh 11 Dec 2026)
 
 **Built on branch `claude/project-thread-ijce7r`, on top of 1.0.3, in PR 16.** Hitesh's feedback on
