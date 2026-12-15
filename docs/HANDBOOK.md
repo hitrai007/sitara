@@ -2168,8 +2168,14 @@ reaching people who did not open the app is the whole point of retention.
   app behaves exactly like v0.9.0. Phone flags in `LocalStore`: `daily_note_minutes`, `note_on`,
   `note_paused`, `note_ready_shown`.
 - **`profiles.notes_on`** (added by the engine's `0008_on_open.sql`, write-on-open, D96 to D99): the
-  app sets it true while the note is on and the phone allows it, false otherwise (`Push._syncNotesOn`,
-  on every state change and every launch). It matters because readings are now written only for
+  app sets it true only while the note is on, the phone allows it and this phone's token has been
+  saved on the server; false otherwise (`Push._syncNotesOn`, on every state change and every launch).
+  `notify` sets it false when it deletes a person's last phone as gone (app removed). Both rules date
+  from 13 Dec 2026, when live data showed 10 real users with notes on but only 1 registered phone:
+  Android phones had removed the app (10 "gone"), and iPhones had never registered because the token
+  was asked for before Apple's APNs address arrived. The app now waits up to 15 seconds for it on
+  iPhone (`Push._token`) and reports failures as `app_error` (where `note`, code `no_push_token` or
+  `save_failed`) instead of only printing them. It matters because readings are now written only for
   people who open the app: the nightly batch writes tomorrow ahead for people who opened in the last
   3 days, or the last 7 with notes on. Someone with notes on who has not opened for more than 7 days
   has no reading, so `notify` sends nothing (it never invents a line).

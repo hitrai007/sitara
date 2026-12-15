@@ -25,6 +25,8 @@ export const APP_ERROR_WHERE = [
 /** What failed (app_error.code). */
 export const APP_ERROR_CODES = [
   "timeout", "offline", "server_error", "bad_answer", "share_failed", "upload_failed", "save_failed", "version_blocked",
+  // The daily note: the phone could not get a push token (iPhone: no APNs address in time).
+  "no_push_token",
 ] as const;
 
 /** Event kinds that must never be stored with the account id. */

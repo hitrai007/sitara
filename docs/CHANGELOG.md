@@ -2,6 +2,14 @@
 
 Versions match `app/pubspec.yaml` and annotated git tags. Details for developers: `docs/HANDBOOK.md`.
 
+
+## Next build (not yet versioned): daily note registration fix (13 Dec 2026)
+
+- iPhone: saying yes to the daily note now waits for Apple's push address before registering, so the
+  note actually reaches people who never reopen the app. Before, most iPhones were never registered.
+- "Notes on" on the server now means a registered phone, and turns off when the app is removed.
+- Registration failures show in the error report (`app_error`, where `note`).
+- Server: `notify` and `events` need redeploying with this build.
 ## v1.0.4 (build 29, 11 Dec 2026; build 28 the same day, server deployed with it; not released; branch `claude/project-thread-ijce7r`, approved by Hitesh 11 Dec 2026)
 
 - **The right version number** (build 29): build 28 showed "Version 1.0.1" in Settings and in our usage and error

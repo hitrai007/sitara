@@ -5,6 +5,7 @@ import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/foundation.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import 'analytics.dart';
 import 'local_store.dart';
 
 /// Where this phone stands with the daily note.
@@ -88,6 +89,12 @@ class Push {
   NoteState _state = NoteState.off;
   NoteState get state => _state;
 
+  /// True once this launch has handed the server a working push token (`save_push_device`
+  /// succeeded). `profiles.notes_on` is true only while the note is on AND this is true, so the
+  /// server never counts a "yes" whose phone could not be registered (13 Dec 2026: 9 of 10 real users
+  /// with notes on had no registered phone).
+  bool _registered = false;
+
   String get _platform => defaultTargetPlatform == TargetPlatform.iOS ? 'ios' : 'android';
 
   /// Re-reads the phone's permission (the person may have changed it in the phone's settings) and
@@ -128,6 +135,9 @@ class Push {
         return false;
       }
       _set(NoteState.on);
+      // Settings shows "on" because the person said yes and the phone allows it. If registration
+      // fails here (on iPhone, Apple's address can arrive late), the token listener and the next
+      // launch try again, and notes_on stays false until one succeeds.
       await _save();
       return true;
     } catch (e) {
@@ -155,6 +165,7 @@ class Push {
     try {
       await FirebaseMessaging.instance.deleteToken();
     } catch (_) {}
+    _registered = false;
     _set(NoteState.off);
   }
 
@@ -173,29 +184,55 @@ class Push {
     final uid = _c.auth.currentUser?.id;
     if (uid == null) return;
     try {
-      await _c.from('profiles').update({'notes_on': _state == NoteState.on}).eq('user_id', uid);
+      await _c.from('profiles').update({'notes_on': _state == NoteState.on && _registered}).eq('user_id', uid);
     } catch (e) {
       debugPrint('push: notes_on not saved: $e');
     }
   }
 
   /// Sends this phone's token, time and pause setting to the server. Quietly does nothing when
-  /// offline or not signed in yet; the next launch tries again.
+  /// offline or not signed in yet; the next launch tries again. Failures go to the error log
+  /// (`app_error`, where `note`) with no account id, so a broken registration is visible.
   Future<void> _save({String? token}) async {
     final store = LocalStore.instance;
     if (!store.noteOn || _c.auth.currentUser == null) return;
     try {
-      if (_platform == 'ios') await FirebaseMessaging.instance.getAPNSToken();
-      final t = token ?? await FirebaseMessaging.instance.getToken();
-      if (t == null) return;
+      final t = token ?? await _token();
+      if (t == null) {
+        Analytics.error('note', 'no_push_token');
+        return;
+      }
       await _c.rpc('save_push_device', params: {
         'p_token': t,
         'p_platform': _platform,
         'p_minutes': store.dailyNoteMinutes,
         'p_paused': store.notePaused,
       });
+      if (!_registered) {
+        _registered = true;
+        unawaited(_syncNotesOn());
+      }
     } catch (e) {
       debugPrint('push: save failed: $e');
+      Analytics.error('note', Analytics.codeFor(e) == 'server_error' ? 'save_failed' : Analytics.codeFor(e));
     }
   }
+
+  /// The FCM token. On iPhone, Firebase can only make one after Apple has given the phone its APNs
+  /// address, which often lands a few seconds after "Allow". Asking straight away throws
+  /// (`apns-token-not-set`), and people who never reopen the app were never registered. So wait up
+  /// to [apnsWait] for it first. If it still has not come, `onTokenRefresh` saves the token when
+  /// Firebase makes it, and the next launch tries again.
+  Future<String?> _token() async {
+    if (_platform == 'ios') {
+      final deadline = DateTime.now().add(apnsWait);
+      while (await FirebaseMessaging.instance.getAPNSToken() == null) {
+        if (DateTime.now().isAfter(deadline)) return null;
+        await Future<void>.delayed(const Duration(milliseconds: 500));
+      }
+    }
+    return FirebaseMessaging.instance.getToken();
+  }
+
+  static const apnsWait = Duration(seconds: 15);
 }

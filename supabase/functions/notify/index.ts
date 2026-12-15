@@ -52,7 +52,15 @@ Deno.serve(async (req) => {
     await db.from("push_devices").update({ last_sent_date: date }).eq("token", d.token);
     const r = await sendNote(sa, d.token, text, date);
     if (r.result === "sent") { sent++; t(d.platform).sent++; }
-    else if (r.result === "gone") { gone++; t(d.platform).gone++; await db.from("push_devices").delete().eq("token", d.token); }
+    else if (r.result === "gone") {
+      gone++; t(d.platform).gone++;
+      await db.from("push_devices").delete().eq("token", d.token);
+      // The app is gone from that phone. If it was this person's last phone, their note is no longer
+      // on: clear notes_on so the counts are true and the nightly batch stops writing tomorrow for
+      // them (13 Dec 2026). If they reinstall and say yes again, the app sets it back.
+      const { count } = await db.from("push_devices").select("token", { count: "exact", head: true }).eq("user_id", d.user_id);
+      if (count === 0) await db.from("profiles").update({ notes_on: false }).eq("user_id", d.user_id);
+    }
     else { failed.push(String(r.detail ?? "unknown").slice(0, 120)); t(d.platform).failed++; } // no account id in alerts or ops_events
   }
 

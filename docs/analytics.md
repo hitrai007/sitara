@@ -90,6 +90,8 @@ Sent by the app (whitelist in `engine/src/server/events.ts`; anything else is dr
 | `note_prompt` | result | daily note ask answered | opt-in funnel |
 | `app_error` | where, code, platform, version, os_major, wait_s | a fault on the phone (v0.9.6, error plan). **Stored in `ops_events` without the account id**, not in `engine_events`; kept 90 days | what breaks, how often, on which build (`analytics.errors`) |
 
+Daily note registration (13 Dec 2026): `app_error` with where `note` and code `no_push_token` means an iPhone got no APNs address within 15 seconds of saying yes; `save_failed` means `save_push_device` failed.
+
 "Sent to the share sheet" is the most we can know: the phone does not tell an app whether the person then
 actually pressed send in WhatsApp or Messages.
 
