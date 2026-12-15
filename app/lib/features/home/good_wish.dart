@@ -153,7 +153,7 @@ Future<WishCardData?> decideWish(ProfileController p, Reading r, String date, in
     for (final f in p.onToday) {
       final last = mem.named[f.id];
       if (last != null && _days(last, date) < 30) continue;
-      final days = await PersonDays.of(f, fallbackCity: p.currentPlace);
+      final days = await PersonDays.of(f, fallbackCity: p.currentPlace, profile: p);
       final tone = days?.reading(0)?.tone;
       if (days == null || tone == null || !_slower.contains(tone) || days.natal.moonSign == null) continue;
       candidates.add(f);

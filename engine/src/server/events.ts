@@ -71,7 +71,8 @@ export const EVENT_RULES: Record<string, Record<string, Rule>> = {
   fake_door: { door: e("muhurat", "pair_deep", "compatibility", "ask_sitara"), answer: e(...answerList()), notify: bool },
   ask_sent: {},
   // The daily note ask.
-  note_prompt: { result: e("yes", "later", "granted", "denied") },
+  // 1.0.5: "hour" (When my good hour starts) and "time" (At a time I pick) are the new card's yes.
+  note_prompt: { result: e("yes", "hour", "time", "later", "granted", "denied") },
   // A fault on the phone (error plan, 6 Dec 2026). NOT linked to the person: the events function
   // stores these in ops_events without the account id (0010_errors.sql). Codes and places only.
   app_error: {

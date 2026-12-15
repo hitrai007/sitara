@@ -9,7 +9,6 @@ import '../../services/invites.dart';
 import '../../services/local_store.dart';
 import '../../widgets/intro_stars.dart';
 import '../../data/models.dart';
-import '../../services/analytics.dart';
 import '../../services/engine.dart';
 
 /// The name on an invite this install arrived with (v0.7.0 friend loop).
@@ -33,7 +32,8 @@ class _IntroStepState extends State<IntroStep> {
   @override
   void initState() {
     super.initState();
-    Analytics.log('onboard_step', {'step': 'intro'});
+    // Nothing is logged here (1.0.5): no event is stored or sent before the birth date screen's
+    // Continue, which is the consent tap (docs/analytics.md).
     _readInvite();
   }
 
@@ -74,7 +74,12 @@ class _IntroStepState extends State<IntroStep> {
               children: [
                 // The brand sits small at the top, so the question reads as the headline and nothing
                 // looks like the user's name (Hitesh, 2 Dec 2026).
-                FadeRise(child: Image.asset('assets/brand/wordmark.png', height: 30, semanticLabel: 'Sitara')),
+                FadeRise(
+                  child: Align(
+                    alignment: _inviter() == null ? Alignment.center : Alignment.centerLeft,
+                    child: Image.asset('assets/brand/wordmark.png', height: 30, semanticLabel: 'Sitara'),
+                  ),
+                ),
                 const Spacer(flex: 3),
                 // Where the stars gather into the Bindu (drawn by IntroStars).
                 SizedBox(key: _bindu, height: 12, width: double.infinity),
@@ -106,15 +111,13 @@ class _IntroStepState extends State<IntroStep> {
                     child: Text("${_inviter()} won't see your birth time. ${_inviter()} only sees your hour and your day together.",
                         style: SitaraType.body(14, color: SitaraColors.muted)),
                   ),
-                ] else ...[
-                  if (_inviter() != null) ...[
-                    FadeRise(
-                      delay: const Duration(milliseconds: 150),
-                      child: Text('${_inviter()} wants to find your shared hour',
-                          style: SitaraType.body(15, color: SitaraColors.dusk)),
-                    ),
-                    const SizedBox(height: 10),
-                  ],
+                ] else if (_inviter() != null) ...[
+                  FadeRise(
+                    delay: const Duration(milliseconds: 150),
+                    child: Text('${_inviter()} wants to find your shared hour',
+                        style: SitaraType.body(15, color: SitaraColors.dusk)),
+                  ),
+                  const SizedBox(height: 10),
                   FadeRise(
                     delay: const Duration(milliseconds: 300),
                     child: Text('How is your day?', style: SitaraType.display(44)),
@@ -123,10 +126,31 @@ class _IntroStepState extends State<IntroStep> {
                   FadeRise(
                     delay: const Duration(milliseconds: 600),
                     child: Text(
-                      _inviter() == null
-                          ? 'What the day ahead is like, and when it turns.'
-                          : "What the day ahead is like, and when it turns. ${_inviter()} won't see your birth time.",
+                      "What the day ahead is like, and when it turns. ${_inviter()} won't see your birth time.",
                       style: SitaraType.body(17),
+                    ),
+                  ),
+                ] else ...[
+                  // The welcome screen (1.0.5, approved 15 Dec 2026): say what the app does, calmly,
+                  // and nothing else. "How is your day?" is now the small line above the headline.
+                  FadeRise(
+                    delay: const Duration(milliseconds: 150),
+                    child: SizedBox(
+                      width: double.infinity,
+                      child: Text('How is your day?',
+                          textAlign: TextAlign.center, style: SitaraType.body(17, color: SitaraColors.dusk)),
+                    ),
+                  ),
+                  const SizedBox(height: 14),
+                  FadeRise(
+                    delay: const Duration(milliseconds: 300),
+                    child: SizedBox(
+                      width: double.infinity,
+                      child: Text(
+                        'See how today is likely to feel, and the hour that suits you best.',
+                        textAlign: TextAlign.center,
+                        style: SitaraType.display(34).copyWith(height: 1.16),
+                      ),
                     ),
                   ),
                 ],
@@ -136,21 +160,6 @@ class _IntroStepState extends State<IntroStep> {
                   child: Column(
                     children: [
                       SitaraButton(label: _story == 'birth_time' ? 'Add my birth time' : 'Begin', onPressed: onBegin),
-                      const SizedBox(height: 16),
-                      // D12 and D83: consent before collecting birth data, as one quiet line that
-                      // says where they are kept, why, and how to undo it (approved 4 Dec 2026).
-                      // "Settings" is tinted, not a link, so Begin stays the only action here.
-                      Text.rich(
-                        TextSpan(children: [
-                          const TextSpan(
-                              text: 'By continuing, you agree that your birth details are kept in your private '
-                                  'account so Sitara can write your day. Delete them any time in '),
-                          TextSpan(text: 'Settings', style: SitaraType.body(12, color: SitaraColors.dusk)),
-                          const TextSpan(text: '.'),
-                        ]),
-                        textAlign: TextAlign.center,
-                        style: SitaraType.body(12, color: SitaraColors.inkSoft, height: 1.45),
-                      ),
                     ],
                   ),
                 ),

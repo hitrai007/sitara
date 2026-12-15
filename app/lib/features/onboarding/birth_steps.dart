@@ -47,12 +47,34 @@ class _DobStepState extends State<DobStep> {
       hint: ProfileScope.read(context).prefilledBy != null
           ? 'From ${ProfileScope.read(context).prefilledBy}\'s entry. You can change it.'
           : 'Your date of birth tells us your Sun sign.',
-      action: SitaraButton(
-        label: 'Continue',
-        onPressed: () {
-          ProfileScope.read(context).update((p) => p.dob = _dob);
-          widget.onNext();
-        },
+      action: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          SitaraButton(
+            label: 'Continue',
+            onPressed: () {
+              ProfileScope.read(context).update((p) => p.dob = _dob);
+              widget.onNext();
+            },
+          ),
+          const SizedBox(height: 16),
+          // D12 and D83: consent before any birth detail is kept, as one quiet line that says where
+          // they are kept, why, and how to undo it (wording approved 4 Dec 2026). It moved here from
+          // the welcome screen in 1.0.5 (15 Dec 2026): this is the first screen that asks for a birth
+          // detail, so Continue here is the agreement (onboarding_flow.dart). "Settings" is tinted,
+          // not a link, so Continue stays the only action.
+          Text.rich(
+            TextSpan(children: [
+              const TextSpan(
+                  text: 'By continuing, you agree that your birth details are kept in your private '
+                      'account so Sitara can write your day. Delete them any time in '),
+              TextSpan(text: 'Settings', style: SitaraType.body(12, color: SitaraColors.dusk)),
+              const TextSpan(text: '.'),
+            ]),
+            textAlign: TextAlign.center,
+            style: SitaraType.body(12, color: SitaraColors.inkSoft, height: 1.45),
+          ),
+        ],
       ),
       child: SizedBox(
         height: 220,

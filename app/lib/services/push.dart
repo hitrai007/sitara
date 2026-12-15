@@ -146,9 +146,18 @@ class Push {
     }
   }
 
-  /// A new time from the time sheet, in minutes after midnight (15 minute steps).
+  /// A new time from the time sheet, in minutes after midnight (15 minute steps). Picking a time
+  /// means "At a time I pick".
   Future<void> setMinutes(int minutes) async {
     LocalStore.instance.dailyNoteMinutes = minutes;
+    LocalStore.instance.noteMode = 'time';
+    changes.value++;
+    await _save();
+  }
+
+  /// "When my good hour starts" (1.0.5): the server sends the note as each day's good hour starts.
+  Future<void> setGoodHour() async {
+    LocalStore.instance.noteMode = 'hour';
     changes.value++;
     await _save();
   }
@@ -207,6 +216,7 @@ class Push {
         'p_platform': _platform,
         'p_minutes': store.dailyNoteMinutes,
         'p_paused': store.notePaused,
+        'p_mode': store.noteMode, // needs supabase/0012_build_105.sql (1.0.5)
       });
       if (!_registered) {
         _registered = true;

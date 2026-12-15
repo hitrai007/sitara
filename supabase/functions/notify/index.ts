@@ -1,12 +1,13 @@
 // notify: run by pg_cron every 15 minutes (supabase/0007_push.sql). Sends each phone its daily note
-// when the time the person chose arrives in their profile city. The text comes from that day's
+// when the time the person chose arrives in their profile city, or (note_mode 'hour', 1.0.5,
+// supabase/0012_build_105.sql) as that day's good hour starts. The text comes from that day's
 // stored reading (pick.ts, noteText), so nothing is written here and no AI is called.
 // Deploy with --no-verify-jwt: it checks the cron secret instead.
 
 import { admin, fromCron, json, opsEvent } from "../_shared/common.ts";
 import { noteProblem } from "../_shared/engine/server/alerts.ts";
 import { sendAlerts } from "../_shared/alert.ts";
-import { type DeviceRow, dueDate, noteText } from "./pick.ts";
+import { cityClock, type DeviceRow, dueDate, hourMinutes, noteText } from "./pick.ts";
 import { sendNote, serviceAccount } from "./fcm.ts";
 
 Deno.serve(async (req) => {
@@ -43,9 +44,22 @@ Deno.serve(async (req) => {
   for (const d of devices) {
     const tz = zones.get(d.user_id);
     if (!tz) continue; // no profile yet: nothing to say
-    const date = dueDate(d, tz, now);
-    if (!date) continue;
-    const { data: row } = await db.from("readings").select("reading").eq("user_id", d.user_id).eq("date", date).maybeSingle();
+    let date: string | null;
+    // deno-lint-ignore no-explicit-any
+    let row: { reading: any } | null = null;
+    if (d.note_mode === "hour") {
+      // "When my good hour starts" (1.0.5): the time comes from today's reading, so read it first.
+      // Skipped quickly when today's note already went or the phone is paused.
+      const today = cityClock(tz, now).date;
+      if (d.paused || d.last_sent_date === today) continue;
+      ({ data: row } = await db.from("readings").select("reading").eq("user_id", d.user_id).eq("date", today).maybeSingle());
+      date = dueDate(d, tz, now, hourMinutes(row?.reading));
+      if (!date) continue;
+    } else {
+      date = dueDate(d, tz, now);
+      if (!date) continue;
+      ({ data: row } = await db.from("readings").select("reading").eq("user_id", d.user_id).eq("date", date).maybeSingle());
+    }
     const text = row ? noteText(row.reading, now) : null;
     if (!text) { noReading++; t(d.platform).no_reading++; continue; }
     // Mark first, so an error or a slow run can never send the same note twice.
