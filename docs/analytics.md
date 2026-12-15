@@ -67,8 +67,8 @@ Sent by the app (whitelist in `engine/src/server/events.ts`; anything else is dr
 | Event | Fields | When the app sends it | Why |
 | --- | --- | --- | --- |
 | `client` | platform, version | once per app start | know which builds are in use |
-| `install` | platform, via (invite/link/campaign/store/unknown), source, medium, campaign, content, gclid (yes/no) | once per install, at the first onboarding step (v0.9.7) | which ad, post, link or invite brought each install, and whether those people stay (section 6a) |
-| `onboard_step` | step, time (exact/range/unknown) | each onboarding screen reached | find where new people give up |
+| `install` | platform, via (invite/link/campaign/store/unknown), source, medium, campaign, content, gclid (yes/no) | once per install, at the consent tap on the birth date screen (1.0.5; before, at the first onboarding step) | which ad, post, link or invite brought each install, and whether those people stay (section 6a) |
+| `onboard_step` | step, time (exact/range/unknown) | since 1.0.5: `consent` (Continue on the birth date screen), then `time`, `place`, `city` as each screen is reached, and `reveal`. `intro`, `name` and `dob` are no longer sent (they came before consent) | find where new people give up |
 | `read_depth` | section, day | first time a section scrolls into view, per day | is the reading read, or only the headline? |
 | `why_open` | day | "Why this reading?" opened | do people want the reason? |
 | `planet_tap` | planet | a planet explainer opened | is the astrology layer interesting? |
@@ -87,8 +87,27 @@ Sent by the app (whitelist in `engine/src/server/events.ts`; anything else is dr
 | `wish_sent` | from, in_hour, starter, edited | a wish handed to the share sheet | does the moment work? |
 | `fake_door` | door, answer (option id), notify | a coming-soon question answered; since build 19 also a tap on the Ask Sitara field, where `answer` is the example question showing: `opt0` heavy day, `opt1` talk went wrong, `opt2` good week to decide, `opt3` talk to someone added, `opt4` hard conversation (once a day each) | demand for each future feature, and which question brings people to Ask Sitara (`analytics.fake_doors`) |
 | `ask_sent` | none | an Ask Sitara question sent | demand (the typed question is never sent) |
-| `note_prompt` | result | daily note ask answered | opt-in funnel |
+| `note_prompt` | result: `hour` (When my good hour starts) or `time` (At a time I pick) on the 1.0.5 card, `yes` on older cards, `later`, then `granted` or `denied` from the phone's own prompt | daily note ask answered | opt-in funnel, and which kind of note people choose |
 | `app_error` | where, code, platform, version, os_major, wait_s | a fault on the phone (v0.9.6, error plan). **Stored in `ops_events` without the account id**, not in `engine_events`; kept 90 days | what breaks, how often, on which build (`analytics.errors`) |
+
+### 5a. Setup: nothing before consent, then sent as it happens (1.0.5, 15 Dec 2026)
+
+Two rules, approved by Hitesh on 15 Dec 2026 (spec in `docs/NEXT-BUILD.md` 1.0.5, items 5 and 9):
+
+1. **Nothing is stored or sent before consent.** Consent is the tap on Continue on the birth date
+   screen, under the consent line. Before it, `Analytics.log` drops every event (it checks
+   `LocalStore.consentAt`), so the welcome and name screens leave no trace, not even on the phone.
+2. **From that tap, setup events go straight away.** At the tap: the `install` event (where the install
+   came from), then `onboard_step consent`, then a send. After that, a send after each setup step, at
+   the reveal, and whenever the app is put in the background during setup. Before 1.0.5 setup events
+   waited in the phone's queue until the home screen, so people who quit halfway were never seen.
+
+**How to read setup drop-off.** An anonymous account is created when the app first opens (it holds no
+personal data). So:
+- Quit on the welcome or name screen (or on the birth date screen before Continue) = an account with
+  **0 events**. This is expected, not a bug. Count it as first opens minus `consent` steps.
+- Quit later = the last `onboard_step` that account sent.
+- The `dob` step is implied by `consent` (it is the same screen).
 
 Daily note registration (13 Dec 2026): `app_error` with where `note` and code `no_push_token` means an iPhone got no APNs address within 15 seconds of saying yes; `save_failed` means `save_push_device` failed.
 

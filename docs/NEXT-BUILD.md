@@ -7,13 +7,42 @@ Changes approved for the build after 1.0.0 go here, with the why. When an item s
 how Today arrives, the midnight fixes, Reduce Motion, both launch screens, the daily note card, the
 one-note-a-day docs and the iPhone privacy file. How and why: handbook 8.3 and `docs/daily-note.md` 8.
 
-## 1.0.5 (queued, not built): when a joined friend leaves or comes back, and old accounts (Hitesh, 12 Dec 2026)
+## 1.0.5 (BUILT 15 Dec 2026, build 30, branch `claude/project-thread-ijce7r`; not yet deployed or uploaded): friends who leave or come back, old accounts, the welcome screen, the good-hour note (Hitesh, 12 to 15 Dec 2026)
+
+**Status.** Hitesh froze the list and gave the go on 15 Dec 2026 ("lets also finalise and release the
+next build with all the changes that we have discussed and kept in pipeline"). Everything below is
+built, with tests (app 153, `notify` 5, engine 71). The engine headline coherence fix is server-only and
+ships on its own (thread "Make people come back to Sitara"); it is not part of this build.
+
+How each item was built, and where:
+
+| # | What | Where | Server step |
+| --- | --- | --- | --- |
+| 1 | A friend who deleted their data goes back to "added by you" | `person` returns `link_gone: true` only when the link row is really gone (not on a query error, not when only the chart is missing); `PersonDays.settleLink` in `services/person_days.dart` | deploy `person` |
+| 2 | Same friend joining again: no duplicate | Same link: `accept_invite` moves the link to the new account only when the first name and birth date match (`supabase/0012_build_105.sql`). New link: `sameFriend` + `joinedLater` in `features/people/invite_consent.dart`, used by `_friendLoop`; the newest link wins | run SQL 0012 |
+| 3 | Delete accounts unopened for 12 months | `delete_unopened_accounts()` + daily cron `sitara-unopened-accounts` at 03:40 UTC (SQL 0012). Privacy line goes live on sitara.today with it | run SQL 0012, then the web privacy line |
+| 4 | Pair line glow for people added with a birth time | `pairLineHasHour` in `features/people/friend_screen.dart` | none |
+| 5 | Setup events as they happen | `onboarding_flow.dart`: flush after the consent tap, after each step and on pause; `Analytics.log` drops everything before consent | redeploy `events` |
+| 6 | Good-hour note option | Card in `home_screen.dart` (`_NotifyAsk`, asked once at the end of the first reading); choice in `note_time_sheet.dart`; `push_devices.note_mode` + `save_push_device(..., p_mode)` (SQL 0012); `notify` sends at the hour's start (`hourMinutes` in `notify/pick.ts`) | run SQL 0012 BEFORE the app ships, deploy `notify` |
+| 7 | Note delivery fix | PR 23 merged into this branch | deploy `notify`, `events` |
+| 8 | Screen names | PR 19 merged into this branch | none |
+| 9 | Welcome screen, consent on the birth date screen | `intro_step.dart`, `birth_steps.dart`, `onboarding_flow.dart` | none |
+
+Order matters for item 6: the 1.0.5 app sends `p_mode` when it registers a phone, and a server without
+SQL 0012 rejects that call, so run SQL 0012 before any 1.0.5 build reaches testers. Older apps keep
+working after it (they leave `p_mode` out and get the default, `time`).
+
+The note text in item 6: the mockup's example ("Your good hour has started. It runs to 5:59pm, and
+suits paying a bill...") needs new engine lines. 1.0.5 sends the engine's existing, validated
+"during" line instead ("You're in your good hour now, until 5:59pm."), which `notify` already picks
+when a note goes out inside the hour. A richer line can follow with the engine coherence work, with no
+app change.
+
 
 Hitesh asked what happens to a joined friend in his app when that friend deletes the app or
 reinstalls it. Checked against the code on 12 Dec 2026 (`supabase/0001_friend_links.sql`,
 `supabase/0009_analytics.sql`, `supabase/functions/person/index.ts`, `_friendLoop` in
 `app/lib/features/home/home_screen.dart`). He asked for both fixes below to go into the next build.
-No code yet: build them only when he gives the go for that build.
 
 Background, in plain words: when Riya says yes to your invite, the server keeps a link
 (`friend_links`) between your account and hers. Her birth time never reaches your phone. The server
@@ -24,8 +53,9 @@ never unmarks her.
 and the link goes with it (`on delete cascade`). Your phone is never told. It keeps saying JOINED and
 keeps drawing the glow and the meeting rings. The `person` function now has no link, so it works out the
 hour from the details on your phone, which have no birth time. The hour is a guess shown as if it were
-exact. Fix: when `person` answers `linked: false` for someone the phone has as joined, quietly set them
-back to "added by you" (rough hours, no glow, the "Once they join Sitara too" line). Say nothing loud;
+exact. Fix: when `person` says the link is gone (`link_gone: true`; built that way instead of reading
+`linked: false`, which also happens when only the friend's chart is missing for a moment) for someone
+the phone has as joined, quietly set them back to "added by you" (rough hours, no glow, the "Once they join Sitara too" line). Say nothing loud;
 she may simply have left.
 
 **2. A friend who reinstalls and joins again can appear twice.** A reinstall gives her a new
@@ -67,9 +97,9 @@ app sends its anonymous usage events only from Home (on start and pause) or once
 anyone who quits during setup leaves an anonymous account with no events and no install tag. Between
 13 and 15 Dec there were 4 such accounts, including Hitesh's own fresh App Store test at 6:07pm IST on
 15 Dec, and we can't tell someone from an ad who stopped halfway from someone who never tapped Begin.
-Fix: in `onboarding_flow.dart`, call `Analytics.flush()` after the Begin tap (the consent) and after
-each setup step (`_go`), and flush when the app is paused during setup (a lifecycle observer). Nothing
-is sent before Begin. No new fields: the install tag and `onboard_step` (with the birth-time mode) as
+Fix: in `onboarding_flow.dart`, call `Analytics.flush()` after the consent tap and after each setup
+step (`_go`), and flush when the app is paused during setup (a lifecycle observer). Nothing is sent
+or even queued before consent, which since item 9 is Continue on the birth date screen. No new fields: the install tag and `onboard_step` (with the birth-time mode) as
 today. The server's allowed list is unchanged, and the privacy policy's usage line (6 Dec) already
 covers it. About 20 lines, a test and a note in `docs/analytics.md`. Payoff: per ad tag, how many
 opened, tapped Begin, and the step where they stopped.
@@ -95,6 +125,19 @@ choice is picked. Mockup: the Note artboard in https://claude.ai/artifact/RWSYom
 Why: the good hour is the one moment Sitara is most useful, and a note at that moment is a reason to
 open the app that a fixed 7am note is not. Depends on the note delivery fix (commit c94a74d, from that
 thread), which is also in 1.0.5.
+
+**9. A welcome screen that says what Sitara does, and consent on the birth date screen (approved by
+Hitesh 15 Dec 2026, 11:17pm IST, thread "Rework the App Store listing story").** Spec:
+`/mnt/project-files/appstore-listing/story-2026-12-15/welcome-screen-spec-1.0.5.md`; mockup
+https://claude.ai/artifact/88FviuzMbWMfMabFQ8wLvz (Welcome artboard; the spec wins where they differ).
+Why: store downloads reached the first screen and quit there or in setup. The old screen said "How is
+your day?" and "What the day ahead is like, and when it turns.", which did not say what the app does.
+Now, centred: the wordmark and stars, a small dusk line "How is your day?", the headline "See how today
+is likely to feel, and the hour that suits you best.", and Begin. Nothing else. Invite versions keep
+their own words but lose the consent line too. The consent line, word for word as approved on 4 Dec,
+now sits under Continue on the birth date screen, the first screen that asks for a birth detail; that
+tap is the agreement (D83). `consentAt` is set once there, then the install source is logged, then the
+`consent` step, then events start going (item 5). The welcome, name and birth date screens log nothing.
 
 ### 8. Screen names match the screens (approved by Hitesh 11 Dec 2026, PR 19)
 

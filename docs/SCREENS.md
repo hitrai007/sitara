@@ -33,11 +33,11 @@ why it is that way: `docs/HANDBOOK.md` section 8.1.
 | Name | On screen | What it is | Code |
 | --- | --- | --- | --- |
 | Launch mark | The Sitara mark on paper | The splash while the app starts, on every open. | `widgets/launch_mark.dart` |
-| Intro | "How is your day?" + Begin + consent line | First page. Stars gather into the bindu. The consent line says where birth details are kept. | `intro_step.dart` |
+| Intro (the welcome screen) | "See how today is likely to feel, and the hour that suits you best." + Begin | First page. Stars gather into the bindu. A small "How is your day?" above the headline. No consent line since 1.0.5. | `intro_step.dart` |
 | Intro (invite) | "Riya wants to find your shared hour" | The Intro when the install came from an invite link. | `intro_step.dart` |
 | Intro (birth time ask) | "Riya asked for your birth time" | The Intro when Riya asked for your birth time. Date and place come pre-filled. | `intro_step.dart` |
 | Name step | "What should we call you?" | First name. | `intro_step.dart` |
-| Birth date step | "When were you born?" | Date wheel. | `birth_steps.dart` |
+| Birth date step | "When were you born?" | Date wheel. Since 1.0.5 the consent line sits under Continue, and Continue is the agreement. | `birth_steps.dart` |
 | Sun sign reveal | "Your Sun sign" | Shows the Western Sun sign people already know. | `sign_reveal_steps.dart` |
 | Birth time step | "What time were you born?" | Time wheel, plus "I don't know my birth time". | `birth_steps.dart` |
 | No birth time step | "That is okay." | A rough range, or "I have no idea". | `birth_steps.dart` |

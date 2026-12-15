@@ -168,6 +168,12 @@ Call it as a signed-in POST with a JSON body:
   the friend's own saved chart from their profile row, and uses it for `shared` only, so the exact
   shared hour still comes back while the time never leaves the server. `days` stay the version without
   a birth time. The answer then has `linked: true`.
+- `link_gone` in the answer (1.0.5): `true` only when `link` was sent and there is no such
+  `friend_links` row any more (the friend tapped Delete my data, or their account was deleted after 12
+  months unopened, and the link went with it by `on delete cascade`). The app then sets that person
+  back to "added by you" on the phone (`PersonDays.settleLink`). It is `false` when the lookup itself
+  failed, and when the link exists but the friend's chart is missing for a moment (`linked: false`), so
+  a passing problem never unlinks anyone.
 
 Response `200`:
 

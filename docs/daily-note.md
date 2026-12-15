@@ -22,10 +22,10 @@ note is the daily habit) set it.
 
 | Rule | Why |
 | --- | --- |
-| Never ask on the first visit. Ask only on Today, once the reader reaches the remedy, at most once a session and twice ever (D30, v0.6.0). | Value before friction (G1). The first visit is for a good first impression. |
+| Ask ONCE, at the end of the first reading: on Today, once the reader reaches the remedy (1.0.5, Hitesh 15 Dec 2026; replaces "never on the first visit, twice ever", D30, v0.6.0). People already asked twice under the old rule are not asked again. | Value still comes first: the ask follows a whole reading. But waiting for a second visit missed nearly everyone: 0 of about 25 real users opened on a second day (15 Dec 2026), and the note is what brings people back. |
 | The phone's own permission prompt appears only right after "Yes, please". Never a cold prompt. | Android 13+ lets an app show the system prompt only twice in its life, and a cold "Allow notifications?" with no context is mostly declined. |
 | After "Allow": a one-line confirmation, "Your note comes at 7am each day.", with "Change". No extra screen. | Most people keep defaults; one fewer step between yes and done. |
-| One note a day at a fixed time. No "just before my good hour" mode yet. | A fixed time is the easier habit and the simpler thing to test. The other mode reuses the same plumbing if testers ask (Hitesh, 4 Dec 2026). |
+| Two kinds of note, still one a day (1.0.5, Hitesh 15 Dec 2026): **"When my good hour starts"** (the default; the time moves each day) or **"At a time I pick"** (a fixed time, as before). If that day's good hour starts before 7am, or at 9pm or later, the note comes at 7am. | The good hour is the moment Sitara is most useful, and a note at that moment is a reason to open the app that a fixed 7am note is not. The 7am to 9pm window keeps it from waking people or arriving at bedtime. (On 4 Dec 2026 Hitesh started with the fixed time as the simpler habit to test; the good-hour mode reuses the same plumbing.) |
 | Times are in the person's profile city, in 15 minute steps. | Hard rule: never the phone's zone (a traveller's phone can lag). Quarter hours cover every real time zone, including +5:30 and +5:45. |
 | The note plays Sitara's own soft bowl tone, about a second, with no vibration (Hitesh picked it from three candidates, 4 Dec 2026). | A silent note mostly goes unseen, which defeats the habit loop; the phone's default ping is jarring. D32 (sound off by default) is about sound inside the app, not the note. People can change or mute it in the phone's settings ("Daily note" channel on Android). |
 | People who tapped "Yes, please" on the old "almost ready" card get "Your daily note is ready" once. | Their yes was to a promise; we keep it, but the phone still needs its own prompt. |
@@ -33,22 +33,31 @@ note is the daily habit) set it.
 
 ## 3. What the person sees
 
-1. **The ask card** (`_NotifyAsk` in `app/lib/features/home/home_screen.dart`), same rules as
-   before. Copy in builds with the daily note: "Want your good hour each day?" / "One short note a
-   day, at a time you choose. Like this:" followed by a **sample note** (below), then "Yes, please"
-   or "Not now". Builds without it keep the old honest copy ("Daily notes are almost ready...").
+1. **The ask card** (`_NotifyAsk` in `app/lib/features/home/home_screen.dart`). Since 1.0.5 (mockup:
+   Note artboard in https://claude.ai/artifact/RWSYomz3h2svJLt2t9QM58): "Want one short note about
+   your day?" / "One a day, never more. Choose when it comes." then three buttons: **"When my good
+   hour starts"** (filled, the default), **"At a time I pick"** (outlined; after the phone's prompt it
+   opens the time sheet) and **"Not now"**. The choice is logged as `note_prompt` `hour`, `time` or
+   `later` (`docs/analytics.md`). Before 1.0.5 the card read "Want your good hour each day?" with a
+   sample note and "Yes, please". Builds without Firebase keep the old honest copy ("Daily notes are
+   almost ready...").
 2. **The phone's prompt** (Android 13+ and iPhone; older Android allows by default).
-3. **Confirmation**: allowed gives "Your note comes at 7am each day." with "Change" (opens the time
+3. **Confirmation**: allowed gives "Your note comes as your good hour starts, once a day." (or, for a
+   fixed time, "Your note comes at 7am each day.") with "Change" (opens the time
    sheet). Declined gives "No problem. You can turn it on in Settings any time."
 4. **The time sheet** (`app/lib/features/settings/note_time_sheet.dart`): title "Your daily note",
    then "Once a day, a short note with your good hour, so you know when the day is easiest. It
-   looks like this:", the sample note, "When should it come?" with "Pune time" under it (the
-   profile city's first name only, so "Dehradun, Uttarakhand, India" shows as "Dehradun"), a wheel
-   of quarter hours, "Save", and "Pause daily notes" (keeps the time). Save while paused resumes.
+   looks like this:", the sample note, "When should it come?", then two choices (1.0.5): "When my
+   good hour starts" ("Each day at a different time. Before 7am or after 9pm, it comes at 7am.") and
+   "At a time I pick" ("The same time every day, Pune time": the profile city's first name only, so
+   "Dehradun, Uttarakhand, India" shows as "Dehradun"). Only "At a time I pick" shows the wheel of
+   quarter hours. For the good hour the sample shows today's "you're in your good hour now" line,
+   timed "now". Then "Save", and "Pause daily notes" (keeps the time). Save while paused resumes.
    The sheet scrolls and sizes itself to its content, so "Pause daily notes" is never hidden under
    the phone's navigation bar on small screens (seen on v0.9.4).
 5. **Settings, "Daily note" row**, four states: "Off. Your good hour, once a day" (tap: the phone's
-   prompt, then the time sheet), "Your good hour, each day at 7am", "Paused. Your good hour, once a
+   prompt, then the time sheet), "Your good hour, each day at 7am" (or, since 1.0.5, "Each day, as
+   your good hour starts"), "Paused. Your good hour, once a
    day", and "Off in your phone's settings" with "Turn on", which opens the phone's own notification
    settings for Sitara (`app_settings` package). Builds without Firebase show "COMING SOON".
 6. **"Your daily note is ready"**: for people who said yes to the old card. Shown once, on Today,
@@ -117,6 +126,13 @@ line, and reaching people who did not open the app is the whole point of D7 and 
 - The `sitara-notify` pg_cron job calls `notify` every 15 minutes, using the vault secrets
   `project_url` and `cron_secret` that `0005_schedules.sql` created.
 
+**1.0.5 (`supabase/0012_build_105.sql`):** `push_devices.note_mode` is `time` (send at
+`note_minutes`) or `hour` (send as that day's good hour starts). `save_push_device` takes a fifth
+argument, `p_mode` (default `time`). The old four-argument function is dropped so a call is never
+ambiguous, and apps before 1.0.5 still work because they leave `p_mode` out. Run this SQL before any
+1.0.5 build reaches people: the 1.0.5 app sends `p_mode`, which an older server rejects, and the phone
+would not be registered.
+
 ### 5.2 The `notify` Edge Function: `supabase/functions/notify/`
 
 - `index.ts`: checks the cron secret, loads unpaused devices and their profile city zones, and for
@@ -128,7 +144,15 @@ line, and reaching people who did not open the app is the whole point of D7 and 
   alert goes to hello@sitara.today (same Resend alerts as the engine, at most once a day).
 - `pick.ts`: pure functions, tested. `cityClock()` (date and minutes in an IANA zone), `dueDate()`
   (due when not paused, the chosen time arrived within the last 30 minutes, and nothing was sent
-  today; the 30 minute grace covers one missed run), `noteText()` (section 4).
+  today; the 30 minute grace covers one missed run), `noteText()` (section 4), and since 1.0.5
+  `hourMinutes()`: for a `hour` phone, the minute today's good hour starts, read from the reading's
+  `home.window_lines.best.start` (always written in the city's own zone), or 7am when it starts
+  before 7am, at 9pm or later, or the reading has none. For those phones `index.ts` reads today's
+  reading first, then checks `dueDate` against that minute. Because the note goes out inside the hour,
+  `noteText()` picks the engine's "during" line ("You're in your good hour now, until 5:59pm."). The
+  mockup's richer wording ("Your good hour has started... and suits paying a bill") needs new engine
+  lines and can follow with the engine's coherence work, with no app change. A good hour that starts
+  at, say, 5:04pm is sent by the 5:15pm run (runs are every 15 minutes).
 - `fcm.ts`: FCM HTTP v1 without an SDK. Signs a JWT with the service account's private key
   (WebCrypto, RS256), swaps it for a Google access token (cached for its hour), and posts each
   message. Android: icon `ic_stat_sitara`, colour ink, channel `daily_note`, 6 hour time to live.

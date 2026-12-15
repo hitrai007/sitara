@@ -854,8 +854,8 @@ Home shows that persona's reading for today's date clamped into 1 to 7 Dec 2026
 
 ### 8.1 Onboarding (`features/onboarding/`)
 
-**Order with the real engine (v0.9.0, every build with Supabase):** intro (consent), name, date of
-birth, Sun sign reveal, birth time (or "I don't know"), birth place, current location, a short wait
+**Order with the real engine (v0.9.0, every build with Supabase):** welcome (intro), name, date of
+birth (consent, since 1.0.5), Sun sign reveal, birth time (or "I don't know"), birth place, current location, a short wait
 ("Finding your Moon sign", with "Try again" if offline), Moon sign reveal (or "closer to morning or
 night?"), then the reveal screen. The Moon sign moved after the places because a real Moon sign
 needs the birth place and its time zone. During the wait the app saves the profile, starts the
@@ -873,9 +873,9 @@ including `moon_sign_options` when the birth time is unknown.
 
 | Step | Widget | What it does |
 | --- | --- | --- |
-| Intro | `IntroStep` | Small "sitara" wordmark image at the top, "How is your day?" as the headline (Fraunces 44), "What the day ahead is like, and when it turns." under it, Begin button, and one quiet consent line (D12, D83): "By continuing, you agree that your birth details are kept in your private account so Sitara can write your day. Delete them any time in Settings." ("Settings" tinted dusk, not a link). Faint starfield. |
+| Intro (the welcome screen) | `IntroStep` | Since 1.0.5 (approved 15 Dec 2026; `docs/NEXT-BUILD.md` 1.0.5 item 9): centred "sitara" wordmark image at the top, the stars gathering into the bindu, a small dusk line "How is your day?" (body 17), the headline "See how today is likely to feel, and the hour that suits you best." (Fraunces 34, line height 1.16), and Begin. Nothing else: the old line "What the day ahead is like, and when it turns." did not say what the app does, and people from the store quit here. The two invite versions keep their own words ("Riya asked for your birth time", "Riya wants to find your shared hour"). No consent line here any more, and nothing is logged. |
 | Name | `NameStep` | Single text field, Fraunces 30. The keyboard opens 600ms after the screen appears (once the cross-fade is over), not on its first frame; tapping the field sooner works as usual. Continue enabled when non-empty. Continue and Back first close the keyboard and wait until it is fully down (at most 1 s, read from `View.of(context).viewInsets`) before moving on, so the keyboard never moves while a screen fades (1.0.2, the real stutter fix; 4.2 explains why and why v0.9.7's wait did nothing). `test/onboarding_keyboard_test.dart` covers both. |
-| Date of birth | `DobStep` | Cupertino wheel (day, month, year), 1920 to today, default 15 Jan 1995. Saves `dob`. Since v0.9.7 turning the wheel only stores the date; it no longer rebuilds the screen on every tick (the same for the birth time wheel). |
+| Date of birth | `DobStep` | Cupertino wheel (day, month, year), 1920 to today, default 15 Jan 1995. Saves `dob`. Since 1.0.5 the one quiet consent line (D12, D83) sits under Continue, centred, body 12: "By continuing, you agree that your birth details are kept in your private account so Sitara can write your day. Delete them any time in Settings." ("Settings" tinted dusk, not a link). This is the first screen that asks for a birth detail, so its Continue is the agreement. Since v0.9.7 turning the wheel only stores the date; it no longer rebuilds the screen on every tick (the same for the birth time wheel). |
 | Sun sign reveal | `SunRevealStep` | Western (tropical) Sun sign from `tropicalSunSign`, computed on the phone from the date alone; gold star mark, nickname and trait line from `traits.json`. Western on purpose (D90, section 3). |
 | Birth time | `TimeStep` | Cupertino time wheel (12-hour). "I don't know my birth time" goes to the next row. Saves `timeMode = exact`, `birthTime`. |
 | I don't know | `TimeUnknownStep` | Choose a rough range (morning, afternoon, evening, night) or "I have no idea". Saves `timeMode = range` or `unknown`. |
@@ -887,8 +887,10 @@ Every reveal step uses `_RevealLayout`. Since v0.9.0 the back arrow, footnote an
 and only the sign and its lines scroll, so small phones and large system text never push the button
 off screen (the text ran about 30 points past the bottom on an iPhone 17, 402 by 874 points).
 
-**Consent:** tapping Begin under the consent line stores `consent_at` on the phone and on the server
-profile. The server's `refresh` refuses to run without it (403), so no birth details are processed
+**Consent:** tapping Continue on the birth date screen, under the consent line, stores `consent_at`
+on the phone (once; Back and Continue again keeps the first time) and, with the profile, on the
+server. Until 1.0.5 this was Begin on the intro. The same tap starts usage counting: before it nothing
+is logged at all, from it setup events are sent as they happen (`docs/analytics.md` 5a). The server's `refresh` refuses to run without it (403), so no birth details are processed
 before consent (D83).
 
 ### 8.2 Reveal (`features/reveal/reveal_screen.dart`)
@@ -1773,8 +1775,8 @@ computes a chart or a reading. `services/engine.dart` (`Engine`) is the whole cl
   back to the app on a new day in the city opens on Today.
 - **Onboarding order changes** with the engine on, because the Moon sign needs the birth place:
   name, date, Sun sign, birth time, birth place, current location, a short wait ("Finding your Moon
-  sign", with "Try again" if offline), Moon sign, reveal. Tapping Begin under the consent line
-  stores `consent_at`. The wait saves the profile, starts `refresh` and polls only for the chart, so
+  sign", with "Try again" if offline), Moon sign, reveal. Tapping Continue under the consent line on
+  the birth date screen (Begin on the intro before 1.0.5) stores `consent_at`. The wait saves the profile, starts `refresh` and polls only for the chart, so
   the reading keeps being written during the Moon sign and the reveal.
 - **Home:** if the day is not on the phone, it shows "Writing your day" (or "Writing tomorrow") and
   then the engine's facts while the words are written (8.3); on failure, the error line plus "Try
@@ -2055,11 +2057,17 @@ night batch (`nightly`) included, or it keeps writing with old code.
 
 ## 12. The daily note (push notifications)
 
-**What it is.** Once a day, at a time the person picks (7am unless they change it), Sitara sends one
+**What it is.** Once a day, at a time the person picks (7am unless they change it) or, since 1.0.5,
+as that day's good hour starts (7am when the hour starts before 7am or from 9pm), Sitara sends one
 short notification with that day's good hour, for example "An ordinary day. 8:22am is a good hour
 for getting moving on something." It is the main habit loop behind the launch targets (D5:
 notification opt-in above 60%, day-7 retention above 25%, day-30 above 10%). Sitara is not a
 morning app; 7am is only the default.
+
+**1.0.5 (15 Dec 2026):** the ask comes once, at the end of the first reading, with "When my good
+hour starts" (default), "At a time I pick" and "Not now"; the time sheet offers both; the server keeps
+the choice in `push_devices.note_mode` (SQL 0012) and `notify` sends at the hour's start. Rules, copy
+and the why: `docs/daily-note.md` sections 2, 3 and 5.
 
 **Status (5 Dec 2026):** built and tested on branch `claude/project-thread-dt3xqp` (rebased on
 `main` at v0.9.2), decided as D88 (the push design) and D89 (the tone). Hitesh finished the Firebase
@@ -2073,7 +2081,7 @@ this section is its summary. Mockup:
 
 | Rule | Why |
 | --- | --- |
-| Never ask on the first visit. Ask only on Today, when the reader reaches the remedy, at most once a session and twice ever (D30) | Value before friction (G1). The first visit is for a good first impression |
+| Ask once, at the end of the first reading: on Today, when the reader reaches the remedy (1.0.5, Hitesh 15 Dec 2026; until then: never on the first visit, twice ever, D30) | The ask still follows a whole reading (G1). Waiting for a second visit missed nearly everyone: 0 of about 25 real users came back on a second day, and the note is what brings people back |
 | The phone's own permission prompt appears only right after the person taps "Yes, please" | Android 13 and later let an app show the system prompt only twice in its life, and a cold "Allow notifications?" is mostly declined |
 | After "Allow": one line, "Your note comes at 7am each day." with "Change" | Most people keep defaults; one fewer step |
 | One note a day at a fixed time. No "just before my good hour" mode yet | A fixed time is the easier habit and the simpler test. The other mode can reuse the same plumbing if testers ask |
@@ -2748,6 +2756,7 @@ slow motion theme, honest notification copy, Supabase anonymous accounts. Every 
 
 | Date | Tag | What changed |
 | --- | --- | --- |
+| 15 Dec 2026 | v1.0.5 (build 30, built, not released) | Welcome screen that says what Sitara does; consent line and agreement moved to the birth date screen; nothing counted before consent, setup events sent as they happen; daily note "When my good hour starts" option asked once after the first reading (SQL 0012 `note_mode`, `notify` `hourMinutes`); note registration fix (PR 23); friend who deleted their data returns to "added by you" (`person` `link_gone`); re-join without duplicates (SQL 0012 `accept_invite`, `sameFriend`); pair line glow for people added with a birth time; accounts unopened 12 months deleted (SQL 0012 cron); "Your people" and "Where you are today" titles (PR 19). `docs/NEXT-BUILD.md` 1.0.5 |
 | 30 Nov 2026 | | Repo set up: CLAUDE.md, PRD, contracts, mocks, accuracy kit, Flutter scaffold written before Flutter was installed |
 | 1 Dec 2026 | v0.1.0 | First run on emulator; Android folder generated; copy and layout iterations from Hitesh's reviews |
 | 1 Dec 2026 | v0.1.1 | After Grok's review: one story per day, type-only hour block, chapters, only moved areas, plain Why, wider window for unknown birth time, coming-soon follow-up question |
