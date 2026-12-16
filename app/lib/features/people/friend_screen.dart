@@ -509,7 +509,9 @@ class _DaySwitch extends StatelessWidget {
                 height: 42,
                 alignment: Alignment.center,
                 decoration: BoxDecoration(
-                  color: day == d ? SitaraColors.paper : Colors.transparent,
+                  // Fade to transparent PAPER, not Colors.transparent (transparent black): lerping paper
+                  // to black greyed both pills mid-animation, as if both were pressed (Hitesh, 17 Dec 2026).
+                  color: day == d ? SitaraColors.paper : SitaraColors.paper.withValues(alpha: 0),
                   borderRadius: BorderRadius.circular(999),
                 ),
                 child: Text(label,
