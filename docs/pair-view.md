@@ -41,15 +41,34 @@ Top to bottom:
 3. **Your hour together**, large, in your city's time. When the friend lives elsewhere, their own clock
    time under it ("Richa's time in London: 12:30 to 1:30pm"). Then "Good for {what it suits}." and "You
    are both in an easy stretch then."
-   - **After the hour has passed** (Hitesh, 11 Dec): it stays on Today and shows "Was 6 to 7pm" in grey,
-     "Today's hour together has passed." and a "See tomorrow's hour together" link. It never jumps to
-     Tomorrow by itself, because people glance at the big time and read it as today's.
-   - **No hour suits both**: "No single hour suits you both today." plus the easiest stretch and, on
-     Today, tomorrow's hour.
-   - **Friend not joined and no birth time**: the easiest stretch, then "Ask Riya for the exact hour".
+   - **Kinder words** (Hitesh, 16 Dec 2026, build 31; mockup https://claude.ai/artifact/KY15aNsL4NFnU1iLRnzWEc).
+     "No hour suits you both", right under "Different rhythms", read like a verdict on two people. The
+     rule now: lead with what does suit you both. An hour is never made up; without one the words name a
+     part of the day, read from the lane below. All of it is one function, `pairWords` in
+     `app/lib/features/people/pair_words.dart`, used by this screen and by the card on Riya's day.
+
+     | State | Label | Big line | Under it |
+     | --- | --- | --- | --- |
+     | Hour still ahead | Your hour together | 6 to 7pm | Good for ... |
+     | During the hour | Your hour together | Now, until 7pm | Good for ... |
+     | Hour passed, tomorrow has one | Your time together | Tomorrow, 6 to 7pm suits you both. | Today's hour together has passed. + See tomorrow together |
+     | Hour passed, none tomorrow | Your hour together | Was 6 to 7pm (grey) | Today's hour together has passed. + See tomorrow together |
+     | No hour, an easy part ahead | Your time together | The morning suits you both. | A good time for plans together. |
+     | No hour, a steady part ahead | Your time together | A steady afternoon for you both. | Good for ordinary plans together. |
+     | No hour, only slow parts ahead | Your time together | A quiet day for you two. | A day for simple plans and an easy pace. |
+     | Day over, tomorrow has an hour | Your time together | Tomorrow, 6 to 7pm suits you both. | Today is complete. + See tomorrow together |
+     | Day over, no hour tomorrow | Your time together | Tomorrow morning suits you both. (or a steady or quiet day) | Today is complete. + See tomorrow together |
+     | No hour, joined before 1.0.3 (hour only) | Your time together | Go with the time that works for you both. | No single hour stands out today. |
+
+     "Today is complete." waits until every part is over, because an hour can pass at 10 in the morning.
+     On a day with no hour but parts still ahead, tomorrow's hour is added below when there is one. The
+     screen checks the clock once a minute, so "Now" starts and ends on time. It still never jumps to
+     Tomorrow by itself (Hitesh, 11 Dec): people glance at the big time and read it as today's, so the
+     word "Tomorrow" always comes first.
+   - **Friend not joined and no birth time**: the same words as "No hour", then "Ask Riya for the exact hour".
 4. **Your day together**: Morning, Afternoon, Evening as "Easy for you both", "Even" or "Slow for you
-   both". Parts that are over read "done".
-5. **Good for you two**: 2 or 3 lines. **Easier another day**: 1 or 2 lines.
+   both". Parts that are over keep their word, dimmed ("done" three times in a row read as an ending).
+5. **Good for you two**: 2 or 3 lines. **Go easy on** (was "Easier another day"): at most 2 lines, hidden once the day is over.
 6. **Send this to Riya**: the card (section 3). Shown only while the hour is still ahead.
 7. "See Riya's day", the paid "How you two really are together" door, the privacy line.
 

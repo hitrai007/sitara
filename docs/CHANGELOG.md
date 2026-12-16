@@ -9,6 +9,9 @@ Details and the why for each: `docs/NEXT-BUILD.md`, section 1.0.5.
 
 - **Welcome screen, build 31 (16 Dec 2026, built for Hitesh to try, not uploaded)**: the stars meet and
   become the bindu on the left, and the words rise under it, higher on the screen. A tap skips the wait. In build 30 the words were centred and came first.
+- **Kinder words in "You and Richa", build 31 (16 Dec 2026, not uploaded)**: days without a shared hour lead with
+  what does suit you both, the hour says "Now, until 7pm" while it is on, and once it has passed the screen looks
+  to tomorrow. Four pair lines no longer say "Different rhythms". App only.
 - **A welcome screen that says what Sitara does**: "See how today is likely to feel, and the hour that
   suits you best." under a small "How is your day?", then Begin. Nothing else on it.
 - **Consent moves to the birth date screen**: the same approved line sits under Continue there, and that

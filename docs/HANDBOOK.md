@@ -1377,8 +1377,9 @@ share." Today on someone's day also has "Send Riya a good wish" (8.6). The error
 to your day".
 
 **`FriendScreen`** ("You and Riya"): JOINED or ADDED BY YOU, `pairLine` (`content/pairs.dart`, by
-element pair, warm or neutral, hard pairs as "Different rhythms"), Moon sign chips ("likely" when
-unsure), then TODAY, TOGETHER from `sharedDayFor`: an exact good hour when the friend's time is known
+element pair, warm or neutral, hard pairs say what each person brings, since build 31; "Different rhythms" before), Moon sign chips ("likely" when
+unsure), then your hour or time together (the words for every state are in
+`features/people/pair_words.dart`, the rules and the why in `docs/pair-view.md`) from `sharedDayFor`: an exact good hour when the friend's time is known
 or they joined, otherwise the first part of the day still ahead where neither feels low ("An easier
 evening for you both."), or "Most of today is done. Check back tomorrow." Below: "Ask Riya" (only
 without the exact hour), "See Riya's day", the `pair_deep` fake door, and "Only you can see this.
@@ -2774,7 +2775,7 @@ slow motion theme, honest notification copy, Supabase anonymous accounts. Every 
 
 | Date | Tag | What changed |
 | --- | --- | --- |
-| 16 Dec 2026 | 1.0.5 (build 31, built to try, not uploaded) | Welcome screen only: the stars make the bindu, the words rise under it on the left and sit higher, tap to skip (4.2). No server change |
+| 16 Dec 2026 | 1.0.5 (build 31, built to try, not uploaded) | Welcome screen: the stars make the bindu, the words rise under it on the left and sit higher, tap to skip (4.2). Kinder words in "You and Riya" (`docs/pair-view.md`). Times on one line. The note confirmation leaves by itself. No server change |
 | 15 Dec 2026 | v1.0.5 (build 30; SQL 0012 run and person v13, events v8, notify v6 deployed 16 Dec; TestFlight 16 Dec; not released) | Welcome screen that says what Sitara does; consent line and agreement moved to the birth date screen; nothing counted before consent, setup events sent as they happen; daily note "When my good hour starts" option asked once after the first reading (SQL 0012 `note_mode`, `notify` `hourMinutes`); note registration fix (PR 23); friend who deleted their data returns to "added by you" (`person` `link_gone`); re-join without duplicates (SQL 0012 `accept_invite`, `sameFriend`); pair line glow for people added with a birth time; accounts unopened 12 months deleted (SQL 0012 cron); "Your people" and "Where you are today" titles (PR 19). `docs/NEXT-BUILD.md` 1.0.5 |
 | 30 Nov 2026 | | Repo set up: CLAUDE.md, PRD, contracts, mocks, accuracy kit, Flutter scaffold written before Flutter was installed |
 | 1 Dec 2026 | v0.1.0 | First run on emulator; Android folder generated; copy and layout iterations from Hitesh's reviews |

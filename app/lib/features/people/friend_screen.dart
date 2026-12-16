@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
@@ -24,6 +25,7 @@ import '../home/home_screen.dart' show cityMinutesNow;
 import '../home/home_widgets.dart';
 import '../home/reading_v5.dart' show minutesOnDay;
 import 'invite_compose.dart';
+import 'pair_words.dart';
 
 /// "You and Riya" (v0.7.0 friend loop; rebuilt 1.0.3, docs/pair-view.md). Today and Tomorrow, each
 /// with: your hour together and what it suits for the two of you, the day together in three parts,
@@ -228,8 +230,18 @@ class _FriendScreenState extends State<FriendScreen> {
   int _day = 0; // 0 today, 1 tomorrow. Stays on Today after 8pm too (Hitesh, 11 Dec 2026).
   final _pull = PullState();
 
+  /// Once a minute, so "Now, until 7pm" starts and ends on time while the screen is open.
+  late final Timer _minute;
+
+  @override
+  void initState() {
+    super.initState();
+    _minute = Timer.periodic(const Duration(minutes: 1), (_) => setState(() {}));
+  }
+
   @override
   void dispose() {
+    _minute.cancel();
     _pull.dispose();
     super.dispose();
   }
@@ -481,58 +493,59 @@ class _PairDayView extends StatelessWidget {
   Widget build(BuildContext context) {
     final now = DateTime.now();
     bool over(String iso) => !DateTime.parse(iso).isAfter(now);
-    final passed = today && pd.hasHour && over(pd.hourEnd!);
+    final w = pairWords(pd, today: today, tomorrow: tomorrow, at: now);
+    final dayOver = pairDayOver(pd, today: today, at: now);
     final timeKnown = f.joined || f.timeKnown();
-    final when = today ? 'today' : 'tomorrow';
-    final easiest = pd.lane
-        .where((x) => x.tone == 'easy' && !(today && over(x.end)))
-        .map((x) => x.id)
-        .firstOrNull;
+    final tomorrowHour = today && !w.toTomorrow && !pd.hasHour && tomorrow?.hasHour == true;
     return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-      const SectionLabel('Your hour together'),
+      SectionLabel(w.label),
       const SizedBox(height: 8),
-      if (pd.hasHour && !passed) ...[
-        OneLineTime(formatSpan(pd.hourStart!, pd.hourEnd!), style: SitaraType.display(38, color: SitaraColors.dusk)),
+      if (w.isHour) ...[
+        OneLineTime(w.title, style: SitaraType.display(38, color: SitaraColors.dusk)),
         if (pd.theirStart != null && pd.theirEnd != null) ...[
           const SizedBox(height: 2),
           Text("${f.name}'s time${pd.theirCity == null ? '' : ' in ${pd.theirCity}'}: ${formatSpan(pd.theirStart!, pd.theirEnd!)}",
               style: SitaraType.body(13.5, color: SitaraColors.dusk)),
         ],
-        if (pd.suits != null) ...[
+        if (w.line.isNotEmpty) ...[
           const SizedBox(height: 8),
-          Text('Good for ${pd.suits}.', style: SitaraType.body(16.5)),
+          Text(w.line, style: SitaraType.body(16.5)),
         ],
         const SizedBox(height: 6),
         Text('This hour is in an easy part of the day for you both.', style: SitaraType.body(13.5, color: SitaraColors.muted)),
-      ] else if (passed) ...[
-        // After the hour (Hitesh, 11 Dec 2026): stay on Today, the time in grey, and a way to tomorrow.
-        OneLineTime('Was ${formatSpan(pd.hourStart!, pd.hourEnd!)}', style: SitaraType.display(26, color: SitaraColors.muted)),
-        const SizedBox(height: 6),
-        Text("Today's hour together has passed.", style: SitaraType.body(14, color: SitaraColors.muted)),
-        if (onTomorrow != null)
+      ] else ...[
+        // No hour ahead: lead with what does suit you both (pair_words.dart).
+        if (w.was)
+          OneLineTime(w.title, style: SitaraType.display(26, color: SitaraColors.muted))
+        else
+          Text(w.title, style: SitaraType.display(23, color: SitaraColors.dusk)),
+        if (w.line.isNotEmpty) ...[
+          const SizedBox(height: 6),
+          Text(w.line, style: SitaraType.body(14.5, color: SitaraColors.muted)),
+        ],
+        if (tomorrowHour) ...[
+          const SizedBox(height: 4),
+          Text("Tomorrow's hour together: ${formatSpan(tomorrow!.hourStart!, tomorrow!.hourEnd!)}.",
+              style: SitaraType.body(14.5, color: SitaraColors.muted)),
+        ],
+        if (w.toTomorrow && onTomorrow != null)
           Align(
             alignment: Alignment.centerLeft,
-            child: QuietButton(label: "See tomorrow's hour together", color: SitaraColors.dusk, onPressed: onTomorrow!),
+            // Back by the button's own side padding, so its words line up with the text above.
+            child: Transform.translate(
+              offset: const Offset(-12, 0),
+              child: QuietButton(label: 'See tomorrow together', color: SitaraColors.dusk, onPressed: onTomorrow!),
+            ),
           ),
-      ] else if (!timeKnown) ...[
-        Text(easiest == null ? 'Today is nearly over. See the Tomorrow tab.' : 'The $easiest is easiest for you both.',
-            style: SitaraType.display(23)),
-        const SizedBox(height: 10),
-        Text("With ${f.name}'s birth time, Sitara can find the exact hour you share.",
-            style: SitaraType.body(14.5, color: SitaraColors.muted)),
-        const SizedBox(height: 14),
-        SitaraButton(label: 'Ask ${f.name} for the exact hour', onPressed: onAsk),
-        const SizedBox(height: 6),
-        Text("${f.name} adds it in Sitara. You won't see it.", style: SitaraType.body(12.5, color: SitaraColors.muted)),
-      ] else ...[
-        Text('No hour suits you both $when.', style: SitaraType.display(23)),
-        const SizedBox(height: 8),
-        Text(
-            [
-              if (easiest != null) 'The $easiest is easiest for you both.',
-              if (today && tomorrow?.hasHour == true) "Tomorrow's hour together: ${formatSpan(tomorrow!.hourStart!, tomorrow!.hourEnd!)}.",
-            ].join(' '),
-            style: SitaraType.body(14.5, color: SitaraColors.muted)),
+        if (!timeKnown && !pd.hasHour) ...[
+          const SizedBox(height: 10),
+          Text("With ${f.name}'s birth time, Sitara can find the exact hour you share.",
+              style: SitaraType.body(14.5, color: SitaraColors.muted)),
+          const SizedBox(height: 14),
+          SitaraButton(label: 'Ask ${f.name} for the exact hour', onPressed: onAsk),
+          const SizedBox(height: 6),
+          Text("${f.name} adds it in Sitara. You won't see it.", style: SitaraType.body(12.5, color: SitaraColors.muted)),
+        ],
       ],
       if (pd.lane.isNotEmpty) ...[
         const SizedBox(height: 28),
@@ -550,12 +563,13 @@ class _PairDayView extends StatelessWidget {
         const SectionLabel('Good for you two'),
         for (final line in pd.good) _Dot(line: line, color: SitaraColors.strong),
       ],
-      if (pd.easier.isNotEmpty) ...[
+      // At most two, and none once the day is over (16 Dec 2026): too late to be useful.
+      if (pd.easier.isNotEmpty && !dayOver) ...[
         const SizedBox(height: 22),
         const SectionLabel('Go easy on'),
-        for (final line in pd.easier) _Dot(line: line, color: SitaraColors.careful),
+        for (final line in pd.easier.take(2)) _Dot(line: line, color: SitaraColors.careful),
       ],
-      if (pd.hasHour && !passed) ...[
+      if (w.isHour) ...[
         const SizedBox(height: 26),
         Builder(
           builder: (ctx) => SitaraButton(label: 'Send this to ${f.name}', onPressed: () => showPairCard(ctx, f, pd, today: today)),
@@ -589,7 +603,8 @@ class _LaneCell extends StatelessWidget {
         Container(height: 10, decoration: BoxDecoration(color: color, borderRadius: BorderRadius.circular(5))),
         const SizedBox(height: 6),
         Text(name, style: SitaraType.body(12, color: SitaraColors.muted)),
-        Text(done ? 'done' : part.word, style: SitaraType.body(13.5)),
+        // A part that is over keeps its word, only dimmed (16 Dec 2026): a row of "done" read as an ending.
+        Text(part.word, semanticsLabel: done ? '${part.word}, over' : null, style: SitaraType.body(13.5)),
       ]),
     );
   }
@@ -644,21 +659,9 @@ class _HourTogetherBlockState extends State<HourTogetherBlock> {
       builder: (context, snap) {
         final s = snap.data;
         final pd = widget.day == 0 ? s?.today : s?.tomorrow;
-        final passed = widget.day == 0 && pd != null && pd.hasHour && !DateTime.parse(pd.hourEnd!).isAfter(DateTime.now());
-        final String title, line;
-        if (pd == null) {
-          title = snap.connectionState == ConnectionState.done ? 'Not ready yet' : '';
-          line = '';
-        } else if (passed) {
-          title = 'Was ${formatSpan(pd.hourStart!, pd.hourEnd!)}';
-          line = "Today's hour together has passed.";
-        } else if (pd.hasHour) {
-          title = formatSpan(pd.hourStart!, pd.hourEnd!);
-          line = pd.suits == null ? '' : 'Good for ${pd.suits}.';
-        } else {
-          title = 'No single hour';
-          line = 'No hour suits you both ${widget.day == 0 ? 'today' : 'tomorrow'}.';
-        }
+        final w = pd == null ? null : pairWords(pd, today: widget.day == 0, tomorrow: widget.day == 0 ? s?.tomorrow : null);
+        final title = w?.cardTitle ?? (snap.connectionState == ConnectionState.done ? 'Not ready yet' : '');
+        final line = w?.cardLine ?? '';
         return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           InkWell(
             borderRadius: BorderRadius.circular(20),
@@ -668,9 +671,11 @@ class _HourTogetherBlockState extends State<HourTogetherBlock> {
               padding: const EdgeInsets.fromLTRB(18, 16, 18, 14),
               decoration: BoxDecoration(color: SitaraColors.paperDeep, borderRadius: BorderRadius.circular(20)),
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                const SectionLabel('Your hour together'),
+                SectionLabel(w?.label ?? 'Your hour together'),
                 const SizedBox(height: 4),
-                Text(title, style: SitaraType.display(passed ? 24 : 30, color: passed ? SitaraColors.muted : SitaraColors.dusk)),
+                OneLineTime(title,
+                    style: SitaraType.display(w?.isHour ?? false ? 30 : 24,
+                        color: w?.was ?? false ? SitaraColors.muted : SitaraColors.dusk)),
                 if (line.isNotEmpty) ...[
                   const SizedBox(height: 4),
                   Text(line, style: SitaraType.body(15)),
