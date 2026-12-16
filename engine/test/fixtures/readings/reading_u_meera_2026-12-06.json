@@ -11,7 +11,7 @@
  "topic_area": "work",
  "theme_good": false,
  "hard": false,
- "notification": "An ordinary day. 10:28am is a good hour for finishing a task you've started.",
+ "notification": "A slower day. 10:28am is a good hour for finishing a task you've started.",
  "lines_used": [
   "That hour suits {use}.",
   "An ordinary afternoon, good for routine tasks.",
@@ -20,12 +20,12 @@
   "A quiet evening, with nothing pressing.",
   "The slow patch lasts until {b}, so keep to routine tasks until then.",
   "is ordinary, with nothing pressing",
-  "This is the easiest stretch of your day, until {t}.",
+  "Your good hour is now, until {t}.",
   "Finishing suits the day more than starting.",
   "small:moon-4"
  ],
  "home": {
-  "headline": "An ordinary day. Its clearest hour is 10:28am.",
+  "headline": "A slower day, with its best hour at 10:28am.",
   "summary": "That hour suits finishing a task you've started.",
   "chapters": [
    {
@@ -51,7 +51,7 @@
    "avoid": {
     "start": "2026-12-06T16:05:13+05:30",
     "end": "2026-12-06T17:22:57+05:30",
-    "text": "Better for routine tasks. New starts and big decisions suit the time after 5:22pm."
+    "text": "Better for routine tasks than for starting something new."
    }
   },
   "segments": [
@@ -70,24 +70,24 @@
    {
     "reason_id": "moon",
     "title": "Your Moon sign is Aquarius",
-    "text": "You were born with the Moon in Aquarius. Today the Moon is in a spot where you look for meaning, advice and a bigger picture."
+    "text": "You were born with the Moon in Aquarius."
    },
    {
     "reason_id": "hour",
     "title": "Why 10:28am",
-    "text": "10:28 to 11:20am is the hour that works best with your chart today, and it stays clear of the day's slower windows."
+    "text": "10:28 to 11:20am is the hour that works best with your chart today, and it is outside today's slow patch."
    }
   ],
   "during": "You're in your good hour now, until 11:20am.",
   "later": {
    "headline": "Your good hour was at 10:28am. The rest of the day stays ordinary.",
-   "summary": "Tomorrow's good hour opens at 6:31pm."
+   "summary": "Tomorrow's good hour starts at 6:31pm."
   },
   "theme": "A day to finish tasks you've started, and leave new ones for another day.",
   "theme_past": "We read it as a day for finishing, not starting.",
   "headlines": {
-   "before": "An ordinary day. Its clearest hour is 10:28am.",
-   "during": "This is the easiest stretch of your day, until 11:20am.",
+   "before": "A slower day, with its best hour at 10:28am.",
+   "during": "Your good hour is now, until 11:20am.",
    "after": "An ordinary evening, with a slow patch until 5:22pm.",
    "after_day": "An ordinary afternoon ahead, with a slow patch from 4:05pm to 5:22pm."
   },
@@ -112,7 +112,7 @@
     "end": "2026-12-06T12:00:00+05:30",
     "feel": "Easy",
     "band": "good",
-    "line": "The clearest part of the day from 10:28am, a good time for finishing a task you've started."
+    "line": "Your good hour starts at 10:28am, a good time for finishing a task you've started."
    },
    {
     "id": "afternoon",
@@ -157,7 +157,7 @@
   "why_tagged": [
    {
     "tag": "The day",
-    "text": "Today's Moon sits in the part of your chart about chores, competition and health routines."
+    "text": "Today's Moon sits in the part of your chart about daily work, chores and routines. That's why today is about work."
    },
    {
     "tag": "Good hour",
@@ -178,7 +178,7 @@
   "small_thing_after_dark": null
  },
  "home_third": {
-  "headline": "An ordinary day. Its clearest hour is 10:28am.",
+  "headline": "A slower day, with its best hour at 10:28am.",
   "summary": "That hour suits finishing a task they've started.",
   "chapters": [
    {
@@ -204,7 +204,7 @@
    "avoid": {
     "start": "2026-12-06T16:05:13+05:30",
     "end": "2026-12-06T17:22:57+05:30",
-    "text": "Better for routine tasks. New starts and big decisions suit the time after 5:22pm."
+    "text": "Better for routine tasks than for starting something new."
    }
   },
   "segments": [
@@ -223,32 +223,32 @@
    {
     "reason_id": "moon",
     "title": "{name}'s Moon sign is Aquarius",
-    "text": "{name} was born with the Moon in Aquarius. Today the Moon is in a spot where they look for meaning, advice and a bigger picture."
+    "text": "{name} was born with the Moon in Aquarius."
    },
    {
     "reason_id": "hour",
     "title": "Why 10:28am",
-    "text": "10:28 to 11:20am is the hour that works best with {name}'s chart today, and it stays clear of the day's slower windows."
+    "text": "10:28 to 11:20am is the hour that works best with {name}'s chart today, and it is outside today's slow patch."
    }
   ],
   "during": "{name} is in their good hour now, until 11:20am.",
   "later": {
    "headline": "{name}'s good hour was at 10:28am. The rest of the day stays ordinary.",
-   "summary": "Tomorrow's good hour opens at 6:31pm."
+   "summary": "Tomorrow's good hour starts at 6:31pm."
   },
-  "theme": "A day to finish tasks they've started, and leave new ones for another day.",
+  "theme": "A day that suits {name} going at an easy pace.",
   "theme_past": "We read it as a day for finishing, not starting.",
   "headlines": {
-   "before": "An ordinary day. Its clearest hour is 10:28am.",
-   "during": "This is the easiest stretch of {name}'s day, until 11:20am.",
+   "before": "A slower day, with its best hour at 10:28am.",
+   "during": "{name}'s good hour is now, until 11:20am.",
    "after": "An ordinary evening, with a slow patch until 5:22pm.",
    "after_day": "An ordinary afternoon ahead, with a slow patch from 4:05pm to 5:22pm."
   },
   "unders": {
-   "before": "A day to finish tasks they've started, and leave new ones for another day.",
-   "during": "A day to finish tasks they've started, and leave new ones for another day.",
-   "after": "This evening suits finishing what they started, not starting something new.",
-   "after_day": "A day to finish tasks they've started, and leave new ones for another day."
+   "before": "A day that suits {name} going at an easy pace.",
+   "during": "A day that suits {name} going at an easy pace.",
+   "after": "A day that suits {name} going at an easy pace.",
+   "after_day": "A day that suits {name} going at an easy pace."
   },
   "tomorrow": {
    "label": "Tomorrow's hour",
@@ -265,7 +265,7 @@
     "end": "2026-12-06T12:00:00+05:30",
     "feel": "Easy",
     "band": "good",
-    "line": "The clearest part of the day from 10:28am, a good time for finishing a task they've started."
+    "line": "{name}'s good hour starts at 10:28am, a good time for finishing a task they've started."
    },
    {
     "id": "afternoon",
@@ -310,7 +310,7 @@
   "why_tagged": [
    {
     "tag": "The day",
-    "text": "Today's Moon sits in the part of their chart about chores, competition and health routines."
+    "text": "Today's Moon sits in the part of their chart about daily work, chores and routines. That's why today is about work."
    },
    {
     "tag": "Good hour",

@@ -11,21 +11,21 @@
  "topic_area": "work",
  "theme_good": true,
  "hard": false,
- "notification": "A steady day. 3:11pm is a good hour for emails, calls and paperwork.",
+ "notification": "An ordinary day. 3:11pm is a good hour for emails, calls and paperwork.",
  "lines_used": [
   "A good hour for {use}.",
   "An unhurried start, which suits routine work.",
   "is plain, with no rush in it",
   "{a} to {b} is a slow patch, for everyday tasks.",
   "A calm evening, fine at your own pace.",
-  "The day is at its easiest now, until {t}.",
+  "Your good hour is now, until {t}.",
   "A plain, calm evening.",
   "A good day for work that's already under way.",
   "A good day to work out what you need to spend this month.",
   "small:mercury-3"
  ],
  "home": {
-  "headline": "A steady day, with its best hour at 3:11pm.",
+  "headline": "An ordinary day, with its best hour at 3:11pm.",
   "summary": "A good hour for emails, calls and paperwork.",
   "chapters": [
    {
@@ -58,7 +58,7 @@
    "avoid": {
     "start": "2026-12-03T12:50:36+00:00",
     "end": "2026-12-03T13:51:04+00:00",
-    "text": "Better for routine tasks. New starts and big decisions suit the time after 1:51pm."
+    "text": "Better for routine tasks than for starting something new."
    }
   },
   "segments": [
@@ -72,24 +72,24 @@
    {
     "reason_id": "moon",
     "title": "Your Moon sign is Taurus",
-    "text": "You were born with the Moon in Taurus. Today the Moon is in a spot where your heart leads, which suits play more than big decisions."
+    "text": "You were born with the Moon in Taurus."
    },
    {
     "reason_id": "hour",
     "title": "Why 3:11pm",
-    "text": "3:11 to 3:52pm is the hour that works best with your chart today, and it stays clear of the day's slower windows."
+    "text": "3:11 to 3:52pm is the hour that works best with your chart today, and it is outside today's slow patch."
    }
   ],
   "during": "You're in your good hour now, until 3:52pm.",
   "later": {
    "headline": "Your good hour was at 3:11pm. The rest of the day stays ordinary.",
-   "summary": "Tomorrow's good hour opens at 6:31pm."
+   "summary": "Tomorrow's good hour starts at 6:31pm."
   },
   "theme": "A good day to get through the tasks on your list.",
   "theme_past": "We read it as a good day for getting tasks done.",
   "headlines": {
-   "before": "A steady day, with its best hour at 3:11pm.",
-   "during": "The day is at its easiest now, until 3:52pm.",
+   "before": "An ordinary day, with its best hour at 3:11pm.",
+   "during": "Your good hour is now, until 3:52pm.",
    "after": "A plain, calm evening.",
    "after_day": "An ordinary afternoon ahead, with a slow patch from 12:50pm to 1:51pm."
   },
@@ -103,7 +103,7 @@
    "label": "Tomorrow's hour",
    "start": "2026-12-04T18:31:24+00:00",
    "end": "2026-12-04T19:51:21+00:00",
-   "text": "Good for small leftover tasks."
+   "text": "Your good hour tomorrow."
   },
   "parts": [
    {
@@ -124,7 +124,7 @@
     "end": "2026-12-03T17:00:00+00:00",
     "feel": "Slow, then clear",
     "band": "steady",
-    "line": "12:50pm to 1:51pm is a slow patch, for everyday tasks. Then the clearest part of the day from 3:11pm, a good time for emails, calls and paperwork."
+    "line": "12:50pm to 1:51pm is a slow patch, for everyday tasks. Then your good hour starts at 3:11pm, a good time for emails, calls and paperwork."
    },
    {
     "id": "evening",
@@ -173,7 +173,7 @@
   "why_tagged": [
    {
     "tag": "The day",
-    "text": "Today's Moon sits in the part of your chart about messages, outreach and short trips."
+    "text": "Today's Moon sits in the part of your chart about everyday tasks, messages and short trips. That's why today is about work."
    },
    {
     "tag": "Good hour",
@@ -194,7 +194,7 @@
   "small_thing_after_dark": null
  },
  "home_third": {
-  "headline": "A steady day, with its best hour at 3:11pm.",
+  "headline": "An ordinary day, with its best hour at 3:11pm.",
   "summary": "A good hour for emails, calls and paperwork.",
   "chapters": [
    {
@@ -227,7 +227,7 @@
    "avoid": {
     "start": "2026-12-03T12:50:36+00:00",
     "end": "2026-12-03T13:51:04+00:00",
-    "text": "Better for routine tasks. New starts and big decisions suit the time after 1:51pm."
+    "text": "Better for routine tasks than for starting something new."
    }
   },
   "segments": [
@@ -241,38 +241,38 @@
    {
     "reason_id": "moon",
     "title": "{name}'s Moon sign is Taurus",
-    "text": "{name} was born with the Moon in Taurus. Today the Moon is in a spot where their heart leads, which suits play more than big decisions."
+    "text": "{name} was born with the Moon in Taurus."
    },
    {
     "reason_id": "hour",
     "title": "Why 3:11pm",
-    "text": "3:11 to 3:52pm is the hour that works best with {name}'s chart today, and it stays clear of the day's slower windows."
+    "text": "3:11 to 3:52pm is the hour that works best with {name}'s chart today, and it is outside today's slow patch."
    }
   ],
   "during": "{name} is in their good hour now, until 3:52pm.",
   "later": {
    "headline": "{name}'s good hour was at 3:11pm. The rest of the day stays ordinary.",
-   "summary": "Tomorrow's good hour opens at 6:31pm."
+   "summary": "Tomorrow's good hour starts at 6:31pm."
   },
-  "theme": "A good day to get through the tasks on their list.",
+  "theme": "A good day for {name} to get through tasks.",
   "theme_past": "We read it as a good day for getting tasks done.",
   "headlines": {
-   "before": "A steady day, with its best hour at 3:11pm.",
-   "during": "The day is at its easiest now, until 3:52pm.",
+   "before": "An ordinary day, with its best hour at 3:11pm.",
+   "during": "{name}'s good hour is now, until 3:52pm.",
    "after": "A plain, calm evening.",
    "after_day": "An ordinary afternoon ahead, with a slow patch from 12:50pm to 1:51pm."
   },
   "unders": {
-   "before": "A good day to get through the tasks on their list.",
-   "during": "A good day to get through the tasks on their list.",
-   "after": "This evening still suits finishing a task, if they want to.",
-   "after_day": "A good day to get through the tasks on their list."
+   "before": "A good day for {name} to get through tasks.",
+   "during": "A good day for {name} to get through tasks.",
+   "after": "A good day for {name} to get through tasks.",
+   "after_day": "A good day for {name} to get through tasks."
   },
   "tomorrow": {
    "label": "Tomorrow's hour",
    "start": "2026-12-04T18:31:24+00:00",
    "end": "2026-12-04T19:51:21+00:00",
-   "text": "Good for small leftover tasks."
+   "text": "{name}'s good hour tomorrow."
   },
   "parts": [
    {
@@ -293,7 +293,7 @@
     "end": "2026-12-03T17:00:00+00:00",
     "feel": "Slow, then clear",
     "band": "steady",
-    "line": "12:50pm to 1:51pm is a slow patch, for everyday tasks. Then the clearest part of the day from 3:11pm, a good time for emails, calls and paperwork."
+    "line": "12:50pm to 1:51pm is a slow patch, for everyday tasks. Then {name}'s good hour starts at 3:11pm, a good time for emails, calls and paperwork."
    },
    {
     "id": "evening",
@@ -342,7 +342,7 @@
   "why_tagged": [
    {
     "tag": "The day",
-    "text": "Today's Moon sits in the part of their chart about messages, outreach and short trips."
+    "text": "Today's Moon sits in the part of their chart about everyday tasks, messages and short trips. That's why today is about work."
    },
    {
     "tag": "Good hour",

@@ -44,6 +44,28 @@ test("every reading tells one story: area row first, same direction, named in th
       if (r.theme_good === false && h.window_lines.best) {
         assert.ok(AREA_USE[r.topic_area].hold.some((u: string) => hourText.includes(u)), `${where}: hold-back hour use ${h.window_lines.best.text}`);
       }
+      // Fable's audit (17 Dec 2026), approved by Hitesh: nothing later on the screen pulls against it.
+      const screen = JSON.stringify(h) + r.notification;
+      assert.ok(!/New starts|suit the time after|fresh day|Tonight is the best part|clearest|easiest stretch|This time,|could use/.test(screen), `${where}: ${screen.match(/New starts|suit the time after|fresh day|Tonight is the best part|clearest|easiest stretch|This time,|could use/)?.[0]}`);
+      const RANKS: Record<string, number> = { rough: 0, careful: 1, steady: 2, good: 3, strong: 4 };
+      const ORDER = ["morning", "afternoon", "evening"];
+      const hp = h.parts.findIndex((x: { line: string }) => /a good time for /.test(x.line));
+      const fromHour = hp >= 0 ? h.parts.slice(hp).filter((x: { id: string }) => ORDER.includes(x.id)) : [];
+      if (/(lighter|easier) from/.test(h.headlines.before)) assert.ok(fromHour.every((x: { band: string }) => RANKS[x.band] >= 2), `${where}: lighter from, but slow after`);
+      if (/easier from/.test(r.notification)) assert.ok(/(lighter|easier) from/.test(h.headlines.before), `${where}: push promises more than the headline`);
+      if (/^A strong start/.test(h.headlines.before)) assert.ok(h.parts[0].band === "strong" && hp === 0, `${where}: strong start`);
+      if ((r.brief.shown.feel ?? 0) <= 0) {
+        assert.ok(!h.areas_now.some((a: { area: string; lean: boolean }) => a.area === "work" && a.lean && a.area !== h.areas_now[0].area), `${where}: keep going on a low day`);
+      }
+      assert.ok(h.areas_now.filter((a: { lean: boolean }) => !a.lean).length <= 2, `${where}: three go-easy rows`);
+      const dayWhy = h.why_tagged.find((w: { tag: string }) => w.tag === "The day")?.text ?? "";
+      assert.match(dayWhy, /That's why today is about /, where);
+      assert.ok(!/(Tomorrow's hour|good hour)[^"]*"[^"]*Good for (a short rest|putting your feet)/.test(JSON.stringify(h.tomorrow ?? {})), where);
+      const ny = (h.headlines.before + " " + h.theme).match(/not you|isn't you/g) ?? [];
+      assert.ok(ny.length <= 1, `${where}: "not you" twice`);
+      if (h.parts.some((x: { line: string }) => /slow patch/.test(x.line))) assert.ok(h.window_lines.avoid, `${where}: slow patch row missing`);
+      assert.ok(!/(Short breaks|keep going|carry on)/.test(JSON.stringify(h.areas_evening)) || !/careful|rough/.test(h.parts.find((x: { id: string }) => x.id === "evening")?.band ?? ""), `${where}: daytime row on a slow evening`);
+      assert.ok(!/(lighter|easier) from/.test(r.notification) || /(lighter|easier) from/.test(h.headlines.before), where);
       assert.ok(!/until tomorrow/.test(h.areas_now.map((a: { text: string }) => a.text).join(" ")), where);
       n++;
     }

@@ -389,6 +389,14 @@ export function scoreDay(natal: any, daily: any, prev: PrevDay | null = null, op
       const h0 = v2 && sr && T(floorStart) < T(sr) ? Math.min(hh + 1, 21) : hh;
       hourStart = `${best.start.slice(0, 11)}${String(h0).padStart(2, "0")}:00:00${sfx}`;
       hourEnd = `${best.start.slice(0, 11)}${String(Math.min(h0 + 2, 23)).padStart(2, "0")}:00:00${sfx}`;
+      // A window never overlaps the slow patch (17 Dec 2026, Fable: by about an hour on 4 of 29
+      // screens, and the slow patch row went missing). It then starts at the first round hour after it.
+      if (v2 && rk && overlaps(T(rk.start), T(rk.end), T(hourStart), T(hourEnd))) {
+        const re = rk.end, rh = Number(re.slice(11, 13)) + (re.slice(14, 19) === "00:00" ? 0 : 1);
+        const h1 = Math.min(rh, 21);
+        hourStart = `${best.start.slice(0, 11)}${String(h1).padStart(2, "0")}:00:00${sfx}`;
+        hourEnd = `${best.start.slice(0, 11)}${String(Math.min(h1 + 2, 23)).padStart(2, "0")}:00:00${sfx}`;
+      }
     }
   }
   const startHour = hourStart ? Number(hourStart.slice(11, 13)) : 99;

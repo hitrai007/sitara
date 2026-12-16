@@ -166,6 +166,10 @@ Every line must pass all four, read cold by someone who has never opened the app
 Banned on the main screen: "leans towards", "practical side / practical things", "money day", "gains",
 "luck", "wait until tomorrow" (say "another day": tomorrow may be no better).
 
+**One name for the hour:** "good hour" ("good window" without a birth time). Never "clearest hour",
+"easiest stretch" or "best part of today". **No promises about later** ("lighter from 6pm", "Tomorrow is a
+fresh day") unless the parts after it really read that way. **"Not you" once per screen.**
+
 **One story, top to bottom:** headline, then the line under it (the day's area and direction), then the
 part of the day holding the good hour (same area, with a time), then the first row in What moved today
 (same area, same direction, different words). Everything else never pulls against it: no gift or date

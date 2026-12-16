@@ -45,24 +45,24 @@ export const WISH_STORY_THURSDAY: WishLine[] = [
 
 /** Names someone the user added. The app replaces {name}. Never says why they are named. */
 export const WISH_PERSON: WishLine[] = [
-  { id: "P1", text: "{name} could use a good wish today." },
+  { id: "P1", text: "{name} might like a good wish today." },
   { id: "P2", text: "{name} might like a kind word today." },
-  { id: "P4", text: "{name} would probably like a kind word today." },
+  { id: "P4", text: "{name} might like a warm word today." },
   { id: "P5", text: "{name} might enjoy a good wish from you today." },
-  { id: "P6", text: "{name} could use a kind word from you today." },
-  { id: "P9", text: "{name} would likely welcome a kind word today." },
+  { id: "P6", text: "{name} might like a kind word from you today." },
+  { id: "P9", text: "{name} might welcome a kind word today." },
   { id: "P10", text: "{name} might like a small good wish today." },
-  { id: "P13", text: "{name} would likely enjoy a good wish today." },
+  { id: "P13", text: "{name} might enjoy a good wish today." },
   { id: "P14", text: "{name} might be happy to get a kind word today." },
   { id: "P16", text: "{name} might like hearing a good wish from you." },
-  { id: "P17", text: "{name} could use a gentle good wish today." },
+  { id: "P17", text: "{name} might like a gentle good wish today." },
   { id: "P18", text: "{name} might appreciate a kind word today." },
-  { id: "P19", text: "{name} could use a warm good wish today." },
-  { id: "P20", text: "{name} would probably enjoy a good wish from you." },
-  { id: "P24", text: "{name} could use a short, kind word today." },
+  { id: "P19", text: "{name} might like a warm good wish today." },
+  { id: "P20", text: "{name} might enjoy a good wish from you." },
+  { id: "P24", text: "{name} might like a short, kind word today." },
   { id: "P25", text: "{name} might welcome a good wish today." },
   { id: "P27", text: "{name} might like a warm, kind word today." },
-  { id: "P28", text: "{name} would likely appreciate a good wish today." },
+  { id: "P28", text: "{name} might appreciate a good wish today." },
   { id: "P29", text: "{name} might value a kind word today." },
   { id: "P30", text: "{name} might like a simple good wish today." },
 ];
@@ -80,7 +80,7 @@ export const WISH_OPEN: WishLine[] = [
   { id: "O9", text: "Who would you like to send a kind word to today?" },
   { id: "O10", text: "Is there someone close to you who might like a good wish today?" },
   { id: "O11", text: "Would you like to send a kind word to someone today?" },
-  { id: "O12", text: "Is there someone you miss who might like a good wish today?" },
+  { id: "O12", text: "Is there someone far away who might like a good wish today?" },
 ];
 
 /** Starters for the writing sheet, in the user's own voice. tag: when the line fits (day: before

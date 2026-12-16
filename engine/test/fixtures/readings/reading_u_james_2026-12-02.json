@@ -11,7 +11,7 @@
  "topic_area": "money",
  "theme_good": false,
  "hard": false,
- "notification": "An ordinary day. 7:46am is a good hour for a list of what you really need.",
+ "notification": "A slower day. 7:46am is a good hour for a list of what you really need.",
  "lines_used": [
   "That hour suits {use}.",
   "Spend on what you need, and leave the rest for another day.",
@@ -19,17 +19,16 @@
   "Then a slow patch from {a} to {b}, for everyday tasks.",
   "A plain afternoon, fine for everyday tasks.",
   "The slow patch runs on until {b}.",
-  "is ordinary, fine for everyday tasks",
+  "is ordinary, fine for anything on your list",
   "A plain evening, good for winding down.",
-  "You're in the best part of today, until {t}.",
+  "You're in your good hour now, until {t}.",
   "A settled evening.",
   "Big purchases can wait for another day.",
-  "Energy is lower than usual. Small breaks help.",
-  "A day to finish tasks you've started, not begin new ones.",
+  "A slower pace suits the day, with small breaks.",
   "small:moon-5"
  ],
  "home": {
-  "headline": "An ordinary day. Its clearest hour is 7:46am.",
+  "headline": "A slower day, with its best hour at 7:46am.",
   "summary": "That hour suits a list of what you really need.",
   "chapters": [
    {
@@ -50,7 +49,7 @@
     "area": "feel",
     "band": "steady",
     "lean": false,
-    "text": "Energy is lower. Plan fewer tasks today."
+    "text": "A slower pace suits the day, so plan fewer tasks."
    },
    {
     "area": "work",
@@ -74,7 +73,7 @@
    "avoid": {
     "start": "2026-12-02T11:49:43+00:00",
     "end": "2026-12-02T12:50:26+00:00",
-    "text": "Better for routine tasks. New starts and big decisions suit the time after 12:50pm."
+    "text": "Better for routine tasks than for starting something new."
    }
   },
   "segments": [
@@ -93,24 +92,24 @@
    {
     "reason_id": "moon",
     "title": "Your Moon sign is Taurus",
-    "text": "You were born with the Moon in Taurus. Today the Moon is in a spot where you want comfort and home more than the outside world."
+    "text": "You were born with the Moon in Taurus."
    },
    {
     "reason_id": "hour",
     "title": "Why 7:46am",
-    "text": "7:46 to 8:27am is the hour that works best with your chart today, and it stays clear of the day's slower windows."
+    "text": "7:46 to 8:27am is the hour that works best with your chart today, and it is outside today's slow patch."
    }
   ],
   "during": "You're in your good hour now, until 8:27am.",
   "later": {
    "headline": "Your good hour was at 7:46am. The rest of the day stays ordinary.",
-   "summary": "Tomorrow's good hour opens at 3:11pm."
+   "summary": "Tomorrow's good hour starts at 3:11pm."
   },
   "theme": "A day to spend only on what you need. If a big purchase can wait, another day suits it better.",
   "theme_past": "We read it as a day to spend only on what you need.",
   "headlines": {
-   "before": "An ordinary day. Its clearest hour is 7:46am.",
-   "during": "You're in the best part of today, until 8:27am.",
+   "before": "A slower day, with its best hour at 7:46am.",
+   "during": "You're in your good hour now, until 8:27am.",
    "after": "A settled evening.",
    "after_day": "An ordinary afternoon ahead, with a slow patch until 12:50pm."
   },
@@ -135,7 +134,7 @@
     "end": "2026-12-02T12:00:00+00:00",
     "feel": "Clear, then slow",
     "band": "steady",
-    "line": "The clearest part of the day from 7:46am, a good time for a list of what you really need. Then a slow patch from 11:49am to 12:50pm, for everyday tasks."
+    "line": "Your good hour starts at 7:46am, a good time for a list of what you really need. Then a slow patch from 11:49am to 12:50pm, for everyday tasks."
    },
    {
     "id": "afternoon",
@@ -145,7 +144,7 @@
     "end": "2026-12-02T17:00:00+00:00",
     "feel": "A slow patch",
     "band": "steady",
-    "line": "The slow patch runs on until 12:50pm. The rest of the afternoon is ordinary, fine for everyday tasks."
+    "line": "The slow patch runs on until 12:50pm. The rest of the afternoon is ordinary, fine for anything on your list."
    },
    {
     "id": "evening",
@@ -171,14 +170,7 @@
     "area": "feel",
     "name": "How you feel",
     "word": "slow down",
-    "text": "Energy is lower than usual. Small breaks help.",
-    "lean": false
-   },
-   {
-    "area": "work",
-    "name": "Work",
-    "word": "finish things",
-    "text": "A day to finish tasks you've started, not begin new ones.",
+    "text": "A slower pace suits the day, with small breaks.",
     "lean": false
    }
   ],
@@ -196,19 +188,12 @@
     "word": "slow down",
     "text": "Wind down a little earlier than usual.",
     "lean": false
-   },
-   {
-    "area": "work",
-    "name": "Work",
-    "word": "finish things",
-    "text": "Leave new work for another day.",
-    "lean": false
    }
   ],
   "why_tagged": [
    {
     "tag": "The day",
-    "text": "Today's Moon sits in the part of your chart about savings, family and the way you speak."
+    "text": "Today's Moon sits in the part of your chart about money, savings and family. That's why today is about money."
    },
    {
     "tag": "Good hour",
@@ -229,7 +214,7 @@
   "small_thing_after_dark": null
  },
  "home_third": {
-  "headline": "An ordinary day. Its clearest hour is 7:46am.",
+  "headline": "A slower day, with its best hour at 7:46am.",
   "summary": "That hour suits a list of what they really need.",
   "chapters": [
    {
@@ -250,7 +235,7 @@
     "area": "feel",
     "band": "steady",
     "lean": false,
-    "text": "Energy is lower. Plan fewer tasks today."
+    "text": "A slower pace suits the day, so plan fewer tasks."
    },
    {
     "area": "work",
@@ -274,7 +259,7 @@
    "avoid": {
     "start": "2026-12-02T11:49:43+00:00",
     "end": "2026-12-02T12:50:26+00:00",
-    "text": "Better for routine tasks. New starts and big decisions suit the time after 12:50pm."
+    "text": "Better for routine tasks than for starting something new."
    }
   },
   "segments": [
@@ -293,32 +278,32 @@
    {
     "reason_id": "moon",
     "title": "{name}'s Moon sign is Taurus",
-    "text": "{name} was born with the Moon in Taurus. Today the Moon is in a spot where they want comfort and home more than the outside world."
+    "text": "{name} was born with the Moon in Taurus."
    },
    {
     "reason_id": "hour",
     "title": "Why 7:46am",
-    "text": "7:46 to 8:27am is the hour that works best with {name}'s chart today, and it stays clear of the day's slower windows."
+    "text": "7:46 to 8:27am is the hour that works best with {name}'s chart today, and it is outside today's slow patch."
    }
   ],
   "during": "{name} is in their good hour now, until 8:27am.",
   "later": {
    "headline": "{name}'s good hour was at 7:46am. The rest of the day stays ordinary.",
-   "summary": "Tomorrow's good hour opens at 3:11pm."
+   "summary": "Tomorrow's good hour starts at 3:11pm."
   },
-  "theme": "A day to spend only on what they need. If a big purchase can wait, another day suits it better.",
+  "theme": "A day that suits {name} going at an easy pace.",
   "theme_past": "We read it as a day to spend only on what they need.",
   "headlines": {
-   "before": "An ordinary day. Its clearest hour is 7:46am.",
-   "during": "{name} is in the best part of today, until 8:27am.",
+   "before": "A slower day, with its best hour at 7:46am.",
+   "during": "{name} is in their good hour now, until 8:27am.",
    "after": "A settled evening.",
    "after_day": "An ordinary afternoon ahead, with a slow patch until 12:50pm."
   },
   "unders": {
-   "before": "A day to spend only on what they need. If a big purchase can wait, another day suits it better.",
-   "during": "A day to spend only on what they need. If a big purchase can wait, another day suits it better.",
-   "after": "This evening suits spending only on what they need.",
-   "after_day": "A day to spend only on what they need. If a big purchase can wait, another day suits it better."
+   "before": "A day that suits {name} going at an easy pace.",
+   "during": "A day that suits {name} going at an easy pace.",
+   "after": "A day that suits {name} going at an easy pace.",
+   "after_day": "A day that suits {name} going at an easy pace."
   },
   "tomorrow": {
    "label": "Tomorrow's hour",
@@ -335,7 +320,7 @@
     "end": "2026-12-02T12:00:00+00:00",
     "feel": "Clear, then slow",
     "band": "steady",
-    "line": "The clearest part of the day from 7:46am, a good time for a list of what they really need. Then a slow patch from 11:49am to 12:50pm, for everyday tasks."
+    "line": "{name}'s good hour starts at 7:46am, a good time for a list of what they really need. Then a slow patch from 11:49am to 12:50pm, for everyday tasks."
    },
    {
     "id": "afternoon",
@@ -345,7 +330,7 @@
     "end": "2026-12-02T17:00:00+00:00",
     "feel": "A slow patch",
     "band": "steady",
-    "line": "The slow patch runs on until 12:50pm. The rest of the afternoon is ordinary, fine for everyday tasks."
+    "line": "The slow patch runs on until 12:50pm. The rest of the afternoon is ordinary, fine for anything on their list."
    },
    {
     "id": "evening",
@@ -371,14 +356,7 @@
     "area": "feel",
     "name": "How they feel",
     "word": "slow down",
-    "text": "Energy is lower than usual. Small breaks help.",
-    "lean": false
-   },
-   {
-    "area": "work",
-    "name": "Work",
-    "word": "finish things",
-    "text": "A day to finish tasks they've started, not begin new ones.",
+    "text": "A slower pace suits the day, with small breaks.",
     "lean": false
    }
   ],
@@ -396,19 +374,12 @@
     "word": "slow down",
     "text": "Wind down a little earlier than usual.",
     "lean": false
-   },
-   {
-    "area": "work",
-    "name": "Work",
-    "word": "finish things",
-    "text": "Leave new work for another day.",
-    "lean": false
    }
   ],
   "why_tagged": [
    {
     "tag": "The day",
-    "text": "Today's Moon sits in the part of their chart about savings, family and the way they speak."
+    "text": "Today's Moon sits in the part of their chart about money, savings and family. That's why today is about money."
    },
    {
     "tag": "Good hour",

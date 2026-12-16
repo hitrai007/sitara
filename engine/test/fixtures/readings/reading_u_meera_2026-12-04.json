@@ -11,17 +11,17 @@
  "topic_area": "love",
  "theme_good": false,
  "hard": true,
- "notification": "A heavy start. It should feel easier from 1:03pm.",
+ "notification": "A heavy start. It should feel lighter from 1:03pm.",
  "lines_used": [
   "and that's the day, not you",
   "Spend on what you need, and leave the rest for another day.",
   "A slow patch from {a} to {b}, good for chores and routine work.",
   "is ordinary, with nothing pressing",
-  "An evening that asks little of you.",
-  "The day is at its easiest now, until {t}.",
+  "A quiet evening, fine for resting.",
+  "Your good hour is now, until {t}.",
+  "A settled evening.",
   "Letting the other person finish before you reply helps.",
-  "Energy is lower than usual, so plan fewer tasks. That's the day, not you.",
-  "A day to finish tasks you've started, not begin new ones.",
+  "A gentler pace suits the day.",
   "small:moon-3"
  ],
  "home": {
@@ -46,7 +46,7 @@
     "area": "feel",
     "band": "careful",
     "lean": false,
-    "text": "Energy is lower. Plan fewer tasks today."
+    "text": "A slower pace suits the day, so plan fewer tasks."
    },
    {
     "area": "work",
@@ -70,7 +70,7 @@
    "avoid": {
     "start": "2026-12-04T10:53:16+05:30",
     "end": "2026-12-04T12:11:10+05:30",
-    "text": "Better for routine tasks. New starts and big decisions suit the time after 12:11pm."
+    "text": "Better for routine tasks than for starting something new."
    }
   },
   "segments": [
@@ -89,37 +89,37 @@
    {
     "reason_id": "moon",
     "title": "Your Moon sign is Aquarius",
-    "text": "You were born with the Moon in Aquarius. Today the Moon is in a spot where energy and mood run lower than usual."
+    "text": "You were born with the Moon in Aquarius."
    },
    {
     "reason_id": "turn",
     "title": "Why the day changes",
-    "text": "The Moon moves to a kinder place for you later today, which is why the morning is the hard part."
+    "text": "The Moon moves to a kinder place for you later today, which is why the day gets easier."
    },
    {
     "reason_id": "hour",
     "title": "Why 1:03pm",
-    "text": "1:03 to 1:55pm is the hour that works best with your chart today, and it stays clear of the day's slower windows."
+    "text": "1:03 to 1:55pm is the hour that works best with your chart today, and it is outside today's slow patch."
    }
   ],
   "during": "You're in your good hour now, until 1:55pm.",
   "later": {
    "headline": "Your good hour was at 1:03pm. The rest of the day stays ordinary.",
-   "summary": "Tomorrow starts lighter, and its good hour opens at 5:22pm."
+   "summary": "Tomorrow starts lighter, and its good hour starts at 5:22pm."
   },
-  "theme": "Today is still a day to listen more than you talk. This time, time with one person suits the day better than a group.",
+  "theme": "Today is still a day to listen more than you talk. A quiet talk with one person suits the day.",
   "theme_past": "We read it as a day to listen more than you talk.",
   "headlines": {
    "before": "A heavy start, and that's the day, not you. It should feel lighter from 1:03pm.",
-   "during": "The day is at its easiest now, until 1:55pm.",
-   "after": "A quiet evening, steady until 11:02pm.",
+   "during": "Your good hour is now, until 1:55pm.",
+   "after": "A settled evening.",
    "after_day": "An ordinary afternoon ahead, with a slow patch until 12:11pm."
   },
   "unders": {
-   "before": "Today is still a day to listen more than you talk. This time, time with one person suits the day better than a group.",
-   "during": "Today is still a day to listen more than you talk. This time, time with one person suits the day better than a group.",
+   "before": "Today is still a day to listen more than you talk. A quiet talk with one person suits the day.",
+   "during": "Today is still a day to listen more than you talk. A quiet talk with one person suits the day.",
    "after": "This evening still suits listening more than talking.",
-   "after_day": "Today is still a day to listen more than you talk. This time, time with one person suits the day better than a group."
+   "after_day": "Today is still a day to listen more than you talk. A quiet talk with one person suits the day."
   },
   "tomorrow": {
    "label": "Tomorrow's hour",
@@ -136,7 +136,7 @@
     "end": "2026-12-04T12:00:00+05:30",
     "feel": "Low and slow",
     "band": "rough",
-    "line": "A slow patch from 10:53am to 12:11pm, good for chores and routine work. Before 10:53am, the morning is low in energy, so a light plan is enough."
+    "line": "A slow patch from 10:53am to 12:11pm, good for chores and routine work. Before 10:53am, the morning is slower, so a light plan is enough."
    },
    {
     "id": "afternoon",
@@ -146,7 +146,7 @@
     "end": "2026-12-04T17:00:00+05:30",
     "feel": "Slow, then clear",
     "band": "steady",
-    "line": "The slow patch runs on until 12:11pm. Then the clearest part of the day from 1:03pm, a good time for listening to someone close to you."
+    "line": "The slow patch runs on until 12:11pm. Then your good hour starts at 1:03pm, a good time for listening to someone close to you."
    },
    {
     "id": "evening",
@@ -156,16 +156,7 @@
     "end": "2026-12-04T22:00:00+05:30",
     "feel": "Ordinary",
     "band": "steady",
-    "line": "An evening that asks little of you."
-   },
-   {
-    "id": "night",
-    "name": "Night",
-    "range": "after 10pm",
-    "start": "2026-12-04T22:00:00+05:30",
-    "end": "2026-12-05T07:00:19+05:30",
-    "feel": "A change overnight",
-    "line": "Tomorrow may feel different from today. The change comes at 11:02pm."
+    "line": "A quiet evening, fine for resting."
    }
   ],
   "parts_summary": null,
@@ -181,14 +172,7 @@
     "area": "feel",
     "name": "How you feel",
     "word": "slow down",
-    "text": "Energy is lower than usual, so plan fewer tasks. That's the day, not you.",
-    "lean": false
-   },
-   {
-    "area": "work",
-    "name": "Work",
-    "word": "finish things",
-    "text": "A day to finish tasks you've started, not begin new ones.",
+    "text": "A gentler pace suits the day.",
     "lean": false
    }
   ],
@@ -206,19 +190,12 @@
     "word": "slow down",
     "text": "Wind down a little earlier than usual.",
     "lean": false
-   },
-   {
-    "area": "work",
-    "name": "Work",
-    "word": "finish things",
-    "text": "Leave new work for another day.",
-    "lean": false
    }
   ],
   "why_tagged": [
    {
     "tag": "The day",
-    "text": "Today's Moon sits in the part of your chart about romance, children and play."
+    "text": "Today's Moon sits in the part of your chart about the people you enjoy, play and creative things. That's why today is about people."
    },
    {
     "tag": "Morning",
@@ -240,7 +217,7 @@
   "small_thing": {
    "id": "moon-3",
    "kind": "action",
-   "text": "Put your feet up for five minutes.",
+   "text": "Sit back and rest for five minutes.",
    "why": "The Moon is linked to rest and comfort.",
    "planet": "Moon"
   },
@@ -268,7 +245,7 @@
     "area": "feel",
     "band": "careful",
     "lean": false,
-    "text": "Energy is lower. Plan fewer tasks today."
+    "text": "A slower pace suits the day, so plan fewer tasks."
    },
    {
     "area": "work",
@@ -292,7 +269,7 @@
    "avoid": {
     "start": "2026-12-04T10:53:16+05:30",
     "end": "2026-12-04T12:11:10+05:30",
-    "text": "Better for routine tasks. New starts and big decisions suit the time after 12:11pm."
+    "text": "Better for routine tasks than for starting something new."
    }
   },
   "segments": [
@@ -311,37 +288,37 @@
    {
     "reason_id": "moon",
     "title": "{name}'s Moon sign is Aquarius",
-    "text": "{name} was born with the Moon in Aquarius. Today the Moon is in a spot where energy and mood run lower than usual."
+    "text": "{name} was born with the Moon in Aquarius."
    },
    {
     "reason_id": "turn",
     "title": "Why the day changes",
-    "text": "The Moon moves to a kinder place for {name} later today, which is why the morning is the hard part."
+    "text": "The Moon moves to a kinder place for {name} later today, which is why the day gets easier."
    },
    {
     "reason_id": "hour",
     "title": "Why 1:03pm",
-    "text": "1:03 to 1:55pm is the hour that works best with {name}'s chart today, and it stays clear of the day's slower windows."
+    "text": "1:03 to 1:55pm is the hour that works best with {name}'s chart today, and it is outside today's slow patch."
    }
   ],
   "during": "{name} is in their good hour now, until 1:55pm.",
   "later": {
    "headline": "{name}'s good hour was at 1:03pm. The rest of the day stays ordinary.",
-   "summary": "Tomorrow starts lighter, and its good hour opens at 5:22pm."
+   "summary": "Tomorrow starts lighter, and its good hour starts at 5:22pm."
   },
-  "theme": "Today is still a day to listen more than they talk. This time, time with one person suits the day better than a group.",
+  "theme": "A day that suits {name} going at an easy pace.",
   "theme_past": "We read it as a day to listen more than they talk.",
   "headlines": {
    "before": "A heavy start, and that's the day, not {name}. It should feel lighter from 1:03pm.",
-   "during": "The day is at its easiest now, until 1:55pm.",
-   "after": "A quiet evening, steady until 11:02pm.",
+   "during": "{name}'s good hour is now, until 1:55pm.",
+   "after": "A settled evening.",
    "after_day": "An ordinary afternoon ahead, with a slow patch until 12:11pm."
   },
   "unders": {
-   "before": "Today is still a day to listen more than they talk. This time, time with one person suits the day better than a group.",
-   "during": "Today is still a day to listen more than they talk. This time, time with one person suits the day better than a group.",
-   "after": "This evening still suits listening more than talking.",
-   "after_day": "Today is still a day to listen more than they talk. This time, time with one person suits the day better than a group."
+   "before": "A day that suits {name} going at an easy pace.",
+   "during": "A day that suits {name} going at an easy pace.",
+   "after": "A day that suits {name} going at an easy pace.",
+   "after_day": "A day that suits {name} going at an easy pace."
   },
   "tomorrow": {
    "label": "Tomorrow's hour",
@@ -358,7 +335,7 @@
     "end": "2026-12-04T12:00:00+05:30",
     "feel": "Low and slow",
     "band": "rough",
-    "line": "A slow patch from 10:53am to 12:11pm, good for chores and routine work. Before 10:53am, the morning is low in energy, so a light plan is enough."
+    "line": "A slow patch from 10:53am to 12:11pm, good for chores and routine work. Before 10:53am, the morning is slower, so a light plan is enough."
    },
    {
     "id": "afternoon",
@@ -368,7 +345,7 @@
     "end": "2026-12-04T17:00:00+05:30",
     "feel": "Slow, then clear",
     "band": "steady",
-    "line": "The slow patch runs on until 12:11pm. Then the clearest part of the day from 1:03pm, a good time for listening to someone close to them."
+    "line": "The slow patch runs on until 12:11pm. Then {name}'s good hour starts at 1:03pm, a good time for listening to someone close to them."
    },
    {
     "id": "evening",
@@ -378,16 +355,7 @@
     "end": "2026-12-04T22:00:00+05:30",
     "feel": "Ordinary",
     "band": "steady",
-    "line": "An evening that asks little of {name}."
-   },
-   {
-    "id": "night",
-    "name": "Night",
-    "range": "after 10pm",
-    "start": "2026-12-04T22:00:00+05:30",
-    "end": "2026-12-05T07:00:19+05:30",
-    "feel": "A change overnight",
-    "line": "Tomorrow may feel different from today. The change comes at 11:02pm."
+    "line": "A quiet evening, fine for resting."
    }
   ],
   "parts_summary": null,
@@ -403,14 +371,7 @@
     "area": "feel",
     "name": "How they feel",
     "word": "slow down",
-    "text": "Energy is lower than usual, so plan fewer tasks. That's the day, not {name}.",
-    "lean": false
-   },
-   {
-    "area": "work",
-    "name": "Work",
-    "word": "finish things",
-    "text": "A day to finish tasks they've started, not begin new ones.",
+    "text": "A gentler pace suits the day.",
     "lean": false
    }
   ],
@@ -428,19 +389,12 @@
     "word": "slow down",
     "text": "Wind down a little earlier than usual.",
     "lean": false
-   },
-   {
-    "area": "work",
-    "name": "Work",
-    "word": "finish things",
-    "text": "Leave new work for another day.",
-    "lean": false
    }
   ],
   "why_tagged": [
    {
     "tag": "The day",
-    "text": "Today's Moon sits in the part of their chart about romance, children and play."
+    "text": "Today's Moon sits in the part of their chart about the people they enjoy, play and creative things. That's why today is about people."
    },
    {
     "tag": "Morning",

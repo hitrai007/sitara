@@ -11,21 +11,20 @@
  "topic_area": "money",
  "theme_good": false,
  "hard": false,
- "notification": "An ordinary day. Around 11am to 1pm is your good window.",
+ "notification": "A slower day. Around 11am to 1pm is your good window.",
  "lines_used": [
   "Buying things you don't need can wait for another day.",
   "Fine for routine work and small jobs.",
   "A slow patch from {a} to {b}, good for chores and routine work.",
-  "is ordinary, fine for everyday tasks",
+  "is ordinary, fine for anything on your list",
   "A quiet evening, with nothing pressing.",
   "An ordinary evening.",
   "Spend on what you need, and leave the rest for another day.",
-  "Energy is lower than usual. Small breaks help.",
-  "Finishing suits the day more than starting.",
+  "A gentler pace suits the day.",
   "small:moon-5"
  ],
  "home": {
-  "headline": "An ordinary day, easier in the morning.",
+  "headline": "A slower day, easier in the morning.",
   "summary": "Your good window is around 11am to 1pm.",
   "chapters": [
    {
@@ -46,7 +45,7 @@
     "area": "feel",
     "band": "steady",
     "lean": false,
-    "text": "Energy is lower. Plan fewer tasks today."
+    "text": "A slower pace suits the day, so plan fewer tasks."
    },
    {
     "area": "work",
@@ -70,7 +69,7 @@
    "avoid": {
     "start": "2026-12-06T15:35:51-08:00",
     "end": "2026-12-06T16:48:16-08:00",
-    "text": "Better for routine tasks. New starts and big decisions suit the time after 4:48pm."
+    "text": "Better for routine tasks than for starting something new."
    }
   },
   "segments": [
@@ -84,7 +83,7 @@
    {
     "reason_id": "moon",
     "title": "Your Moon sign is Scorpio",
-    "text": "You were born with the Moon in Scorpio. Today the Moon is in a spot where you need rest and quiet, so big purchases can wait."
+    "text": "You were born with the Moon in Scorpio."
    },
    {
     "reason_id": "hour",
@@ -95,21 +94,21 @@
   "during": "You're in your good hour now, until 1pm.",
   "later": {
    "headline": "Your good window was around 11am to 1pm. The rest of the day stays ordinary.",
-   "summary": "Tomorrow has its own good hour."
+   "summary": "Tomorrow has its own good window."
   },
-  "theme": "Today is still a day to spend only on what you need. This time, a look at small daily costs, like food and travel, helps.",
+  "theme": "Today is still a day to spend only on what you need. A look at small daily costs, like food and travel, helps.",
   "theme_past": "We read it as a day to spend only on what you need.",
   "headlines": {
-   "before": "An ordinary day, easier in the morning.",
+   "before": "A slower day, easier in the morning.",
    "during": "Your good window is now, until 1pm.",
    "after": "An ordinary evening.",
    "after_day": "An ordinary afternoon ahead, with a slow patch from 3:35pm to 4:48pm."
   },
   "unders": {
-   "before": "Today is still a day to spend only on what you need. This time, a look at small daily costs, like food and travel, helps.",
-   "during": "Today is still a day to spend only on what you need. This time, a look at small daily costs, like food and travel, helps.",
+   "before": "Today is still a day to spend only on what you need. A look at small daily costs, like food and travel, helps.",
+   "during": "Today is still a day to spend only on what you need. A look at small daily costs, like food and travel, helps.",
    "after": "This evening suits spending only on what you need.",
-   "after_day": "Today is still a day to spend only on what you need. This time, a look at small daily costs, like food and travel, helps."
+   "after_day": "Today is still a day to spend only on what you need. A look at small daily costs, like food and travel, helps."
   },
   "tomorrow": null,
   "parts": [
@@ -121,7 +120,7 @@
     "end": "2026-12-06T12:00:00-08:00",
     "feel": "Easy",
     "band": "good",
-    "line": "The clearest part of the day from 11am, a good time for a list of what you really need."
+    "line": "Your good window starts at 11am, a good time for a list of what you really need."
    },
    {
     "id": "afternoon",
@@ -131,7 +130,7 @@
     "end": "2026-12-06T17:00:00-08:00",
     "feel": "A slow patch",
     "band": "steady",
-    "line": "A slow patch from 3:35pm to 4:48pm, good for chores and routine work. The rest of the afternoon is ordinary, fine for everyday tasks."
+    "line": "A slow patch from 3:35pm to 4:48pm, good for chores and routine work. The rest of the afternoon is ordinary, fine for anything on your list."
    },
    {
     "id": "evening",
@@ -157,14 +156,7 @@
     "area": "feel",
     "name": "How you feel",
     "word": "slow down",
-    "text": "Energy is lower than usual. Small breaks help.",
-    "lean": false
-   },
-   {
-    "area": "work",
-    "name": "Work",
-    "word": "finish things",
-    "text": "Finishing suits the day more than starting.",
+    "text": "A gentler pace suits the day.",
     "lean": false
    }
   ],
@@ -182,19 +174,12 @@
     "word": "slow down",
     "text": "Wind down a little earlier than usual.",
     "lean": false
-   },
-   {
-    "area": "work",
-    "name": "Work",
-    "word": "finish things",
-    "text": "Leave new work for another day.",
-    "lean": false
    }
   ],
   "why_tagged": [
    {
     "tag": "The day",
-    "text": "Today's Moon sits in the part of your chart about spending, rest and finishing things off."
+    "text": "Today's Moon sits in the part of your chart about spending, rest and finishing things. That's why today is about money."
    },
    {
     "tag": "Good hour",
@@ -215,7 +200,7 @@
   "small_thing_after_dark": null
  },
  "home_third": {
-  "headline": "An ordinary day, easier in the morning.",
+  "headline": "A slower day, easier in the morning.",
   "summary": "{name}'s good window is around 11am to 1pm.",
   "chapters": [
    {
@@ -236,7 +221,7 @@
     "area": "feel",
     "band": "steady",
     "lean": false,
-    "text": "Energy is lower. Plan fewer tasks today."
+    "text": "A slower pace suits the day, so plan fewer tasks."
    },
    {
     "area": "work",
@@ -260,7 +245,7 @@
    "avoid": {
     "start": "2026-12-06T15:35:51-08:00",
     "end": "2026-12-06T16:48:16-08:00",
-    "text": "Better for routine tasks. New starts and big decisions suit the time after 4:48pm."
+    "text": "Better for routine tasks than for starting something new."
    }
   },
   "segments": [
@@ -274,7 +259,7 @@
    {
     "reason_id": "moon",
     "title": "{name}'s Moon sign is Scorpio",
-    "text": "{name} was born with the Moon in Scorpio. Today the Moon is in a spot where they need rest and quiet, so big purchases can wait."
+    "text": "{name} was born with the Moon in Scorpio."
    },
    {
     "reason_id": "hour",
@@ -285,21 +270,21 @@
   "during": "{name} is in their good hour now, until 1pm.",
   "later": {
    "headline": "{name}'s good window was around 11am to 1pm. The rest of the day stays ordinary.",
-   "summary": "Tomorrow has its own good hour."
+   "summary": "Tomorrow has its own good window."
   },
-  "theme": "Today is still a day to spend only on what they need. This time, a look at small daily costs, like food and travel, helps.",
+  "theme": "A day that suits {name} going at an easy pace.",
   "theme_past": "We read it as a day to spend only on what they need.",
   "headlines": {
-   "before": "An ordinary day, easier in the morning.",
+   "before": "A slower day, easier in the morning.",
    "during": "{name}'s good window is now, until 1pm.",
    "after": "An ordinary evening.",
    "after_day": "An ordinary afternoon ahead, with a slow patch from 3:35pm to 4:48pm."
   },
   "unders": {
-   "before": "Today is still a day to spend only on what they need. This time, a look at small daily costs, like food and travel, helps.",
-   "during": "Today is still a day to spend only on what they need. This time, a look at small daily costs, like food and travel, helps.",
-   "after": "This evening suits spending only on what they need.",
-   "after_day": "Today is still a day to spend only on what they need. This time, a look at small daily costs, like food and travel, helps."
+   "before": "A day that suits {name} going at an easy pace.",
+   "during": "A day that suits {name} going at an easy pace.",
+   "after": "A day that suits {name} going at an easy pace.",
+   "after_day": "A day that suits {name} going at an easy pace."
   },
   "tomorrow": null,
   "parts": [
@@ -311,7 +296,7 @@
     "end": "2026-12-06T12:00:00-08:00",
     "feel": "Easy",
     "band": "good",
-    "line": "The clearest part of the day from 11am, a good time for a list of what they really need."
+    "line": "{name}'s good window starts at 11am, a good time for a list of what they really need."
    },
    {
     "id": "afternoon",
@@ -321,7 +306,7 @@
     "end": "2026-12-06T17:00:00-08:00",
     "feel": "A slow patch",
     "band": "steady",
-    "line": "A slow patch from 3:35pm to 4:48pm, good for chores and routine work. The rest of the afternoon is ordinary, fine for everyday tasks."
+    "line": "A slow patch from 3:35pm to 4:48pm, good for chores and routine work. The rest of the afternoon is ordinary, fine for anything on their list."
    },
    {
     "id": "evening",
@@ -347,14 +332,7 @@
     "area": "feel",
     "name": "How they feel",
     "word": "slow down",
-    "text": "Energy is lower than usual. Small breaks help.",
-    "lean": false
-   },
-   {
-    "area": "work",
-    "name": "Work",
-    "word": "finish things",
-    "text": "Finishing suits the day more than starting.",
+    "text": "A gentler pace suits the day.",
     "lean": false
    }
   ],
@@ -372,19 +350,12 @@
     "word": "slow down",
     "text": "Wind down a little earlier than usual.",
     "lean": false
-   },
-   {
-    "area": "work",
-    "name": "Work",
-    "word": "finish things",
-    "text": "Leave new work for another day.",
-    "lean": false
    }
   ],
   "why_tagged": [
    {
     "tag": "The day",
-    "text": "Today's Moon sits in the part of their chart about spending, rest and finishing things off."
+    "text": "Today's Moon sits in the part of their chart about spending, rest and finishing things. That's why today is about money."
    },
    {
     "tag": "Good hour",

@@ -955,6 +955,11 @@ phrases); `validate()` takes a guard from the template reading (`guardFrom`) and
 the good-hour words, calls a hold-back area good, or uses "leans towards", "practical side", "money day",
 "gains", "luck" or "wait until tomorrow".
 
+**Fable copy audit (17 Dec 2026, 1:22am IST, approved):** later lines never promise what the parts
+do not show, one name for the hour, Why names the day's area, the slow patch never sends new starts
+"after" it, pair and third-person lines never take sides. Full list in `docs/review/reading-lines-2026-12-17.md`
+section 4b; writer is now writer-v7.
+
 **How it is checked.** `test/coherence.test.ts` (120 readings, every `npm test`) and
 `node scripts/coherence_stats.ts [people] [days]` (default 150 x 60 = 9,000 readings). On 17 Dec 2026:
 area row first 100% (was 50.1% as any row), same direction 100% (was 85.1%), area named in the good hour

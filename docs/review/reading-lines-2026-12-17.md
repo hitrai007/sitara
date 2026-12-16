@@ -115,6 +115,53 @@ the same words (`hourUse` in `reading.ts`). The coherence test asserts it.
 Also: the AI writer wrote the headline "A steady, even day". "Even" was renamed "Ordinary" as a label, so
 the validator now rejects "even day/morning/afternoon/evening" unless the template draft has it.
 
+## 4b. Full copy audit by Fable, approved and built (17 Dec 2026, 1:22am IST)
+
+After the bills fix, Hitesh asked for every line to go through Fable before any more server changes.
+Fable read 108 full screens (one per combination of tone, area, direction, birth time known or not, good
+hour or not, carry-over) plus every line pool. The merged list with Claude's view on each item, approved by
+Hitesh ("yes to the list"): https://claude.ai/artifact/R13bA8knSoS3WKkEsjcTjB (sections A and B built;
+C waits for the next app build; D1 built as Claude suggested). Fable then did a second pass on the new
+screens and found 10 gaps in how the list was built; all fixed. Inputs and both screen samples:
+`/mnt/project-files/retention-2026-12-15/fable-copy-review/`.
+
+What changed, by rule:
+
+- **Nothing later on the screen pulls against the day.** The slow patch row and part lines no longer say
+  "New starts and big decisions suit the time after {t}" (it sat under "leave new ones for another day").
+  "A strong start" / "A strong {part}" only when that part really reads strong. "It should feel lighter
+  from {t}" (headline and push) only when every part from the good hour on reads ordinary or better; the
+  push copies the headline's own words. "Tomorrow is a fresh day" and "Tonight is the best part of the
+  day" are gone. "The rest of the day stays..." is said only when every part left reads the same; else the
+  slower part is named. On a slow evening the line under the headline is "A quiet evening suits the day."
+  and "keep going" / "get moving" rows are hidden. "A slower day" in the headline only on a go-easy day
+  with low energy.
+- **One name for the hour:** "good hour" ("good window" without a birth time). The part line reads "Your
+  good hour starts at {t}, a good time for {use}." The during line has two forms. The AI writer is told
+  the same (prompt rule 17) and the validator rejects "clearest", "easiest stretch", "lighter from".
+- **The good hour's use always fits the day:** low-energy days get "the one task you most want done
+  today" (not "a short rest"); plan-the-week days get planning uses; get-moving days get "your usual walk
+  or exercise". A go-easy tomorrow's preview shows the time only.
+- **Why explains the same thing as the screen:** one line for the day, "Today's Moon sits in the part of
+  your chart about {flavour}. That's why today is about {area}." (all 12 flavours rewritten to match the
+  area); the Moon sign line ends at "You were born with the Moon in {sign}."; the split-day Why no longer
+  says "the early hours are your best" when the hour is at 5pm; the chapter line explains "long planet
+  periods" in plain words.
+- **No overclaiming:** "Energy is lower" stays once, in the line under the headline, with "that's the
+  day, not you" (D1); rows and evening lines say "A slower pace suits the day". "Not you" never twice.
+  Small things never assume your life ("you've been putting off" gone); effort small things are skipped on
+  low-energy days and rest ones on get-moving days. Good wish lines say "might like", never "could use".
+- **Pair view and someone else's day:** ideas never assume shared history ("you've both been delaying")
+  and never go against either person's own day (no long talk when either People row goes easy). Someone
+  else's day has its own line under the headline; every go-easy one reads "A day that suits {name} going
+  at an easy pace.", so nothing can be quoted in an argument.
+- **No birth time:** the good window never overlaps the slow patch; the slow patch row shows whenever a
+  part mentions it.
+- **AI writer safety net:** on a go-easy day the writer cannot change the part that holds the good hour or
+  the first What moved row.
+
+The coherence test checks each of these on every `npm test`.
+
 ## 5. Known limits, still open
 
 - **Repetition:** the most repeated sentence for one person is "The slow patch runs on until {time}."

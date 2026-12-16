@@ -45,10 +45,13 @@ export function applyDraft(reading: any, d: WriterDraft) {
   r.home.headlines.during = d.during;
   r.home.headlines.after = d.after;
   r.home.headlines.after_day = d.after_day;
+  // On a hold-back day the part holding the good hour and the first What moved row stay exactly as the
+  // template wrote them (17 Dec 2026, Fable's audit): the safety net for the day's direction.
+  const lock = r.theme_good === false;
   // deno-lint-ignore no-explicit-any
-  r.home.parts.forEach((p: any, i: number) => (p.line = d.parts[i].line));
+  r.home.parts.forEach((p: any, i: number) => { if (!(lock && /a good time for /.test(p.line))) p.line = d.parts[i].line; });
   // deno-lint-ignore no-explicit-any
-  r.home.areas_now.forEach((a: any, i: number) => (a.text = d.areas[i].text));
+  r.home.areas_now.forEach((a: any, i: number) => { if (!(lock && i === 0)) a.text = d.areas[i].text; });
   return r;
 }
 

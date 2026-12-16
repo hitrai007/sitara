@@ -52,6 +52,9 @@ const PHRASES: [string, RegExp][] = [
   ["can wait until tomorrow", /\bwait until tomorrow\b/i],
   // "Even" was renamed "Ordinary" (17 Dec 2026); Sonnet still wrote "A steady, even day" on the first day.
   ["even day", /\beven (day|morning|afternoon|evening)\b/i],
+  // Fable's audit (17 Dec 2026): predictions and idioms.
+  ["you'll", /\byou'll\b/i], ["fresh day", /\bfresh day\b/i], ["to spare", /\bto spare\b/i], ["feet up", /\bfeet up\b/i], ["clearest / easiest stretch", /\b(clearest|easiest stretch|best part of today)\b/i],
+  ["lighter / easier from", /\b(lighter|easier) from\b/i],
 ];
 /** Streak words, checked only in the headline, the line under it and the push. */
 const STREAK = ["another", "again", "still", "finally"];

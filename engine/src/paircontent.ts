@@ -48,7 +48,7 @@ export const PAIR_HOUR: Record<string, { near: HourIdea[]; far: HourIdea[] }> = 
     near: [
       { suits: "a walk, or something active together", ask: "A walk?" },
       { suits: "finishing one small job together", ask: "Finish one small job together?" },
-      { suits: "starting something you've both talked about", ask: "Start the plan we talked about?" },
+      { suits: "starting one small thing together", ask: "Start something small together?" },
     ],
     far: [{ suits: "a quick call to move one plan forward", ask: "Quick call?" }],
   },
@@ -63,7 +63,7 @@ export const PAIR_HOUR: Record<string, { near: HourIdea[]; far: HourIdea[] }> = 
   Jupiter: {
     near: [
       { suits: "planning something to look forward to", ask: "Plan something fun?" },
-      { suits: "saying thank you, and saying why", ask: "Let me buy you tea?" },
+      { suits: "saying thank you, and saying why", ask: "Tea, to say thank you?" },
       { suits: "doing something you both enjoy", ask: "Do something we both enjoy?" },
     ],
     far: [{ suits: "a call to plan something to look forward to", ask: "Call then?" }],
@@ -71,7 +71,7 @@ export const PAIR_HOUR: Record<string, { near: HourIdea[]; far: HourIdea[] }> = 
   Venus: {
     near: [
       { suits: "a slow meal or a small treat, together", ask: "meal" },
-      { suits: "music, a film, or something beautiful together", ask: "Watch something?" },
+      { suits: "music or a film together", ask: "Watch something?" },
       { suits: "saying one kind thing to each other", ask: "Coffee?" },
     ],
     far: [{ suits: "a warm call, or a kind message", ask: "Call then?" }],
@@ -80,7 +80,7 @@ export const PAIR_HOUR: Record<string, { near: HourIdea[]; far: HourIdea[] }> = 
     near: [
       { suits: "a quiet hour together, no plans needed", ask: "A quiet hour together?" },
       { suits: "time together at a gentle pace", ask: "Tea?" },
-      { suits: "deciding one plan you've both been delaying", ask: "Decide together?", decide: true },
+      { suits: "choosing a day for something you both want to do", ask: "Pick a day together?", decide: true },
     ],
     far: [{ suits: "a calm, slow call", ask: "Call then?" }],
   },
@@ -97,9 +97,9 @@ interface GoodLine { text: string; decide?: boolean }
 export const PAIR_GOOD: Record<ShownArea | "any", GoodLine[]> = {
   love: [{ text: "Saying thank you for something small." }, { text: "Making time for a long talk." }],
   work: [{ text: "Telling each other how your week looks." }, { text: "Helping each other with one task." }],
-  money: [{ text: "Planning something simple to look forward to." }, { text: "Agreeing on a plan you've both been talking about.", decide: true }],
+  money: [{ text: "Planning something simple to look forward to." }, { text: "Agreeing on one simple plan.", decide: true }],
   feel: [{ text: "A walk together, or a call if you are apart." }, { text: "A slow hour together, with no hurry." }],
-  any: [{ text: "Making plans for next week." }, { text: "Deciding one thing you've both been delaying.", decide: true }, { text: "Sharing one good thing from your day." }],
+  any: [{ text: "Making plans for next week." }, { text: "Choosing one thing to do together.", decide: true }, { text: "Sharing one good thing from your day." }],
 };
 
 /** "Go easy on": pace and plans only, never a topic. Each reads after the heading "Go easy on". */
@@ -176,7 +176,13 @@ export function pairWords(day: SharedDay, opts: {
   if (day.hour) {
     const set = PAIR_HOUR[day.hour.lord ?? ""] ?? PAIR_HOUR.Moon;
     const afterSunset = opts.sunset ? T(day.hour.start) >= T(opts.sunset) : false;
-    const ideas = (opts.near ? set.near : set.far).filter((x) => !(x.day && afterSunset) && !(x.decide && noDeciding));
+    // Never against either person's own day (17 Dec 2026, Fable): no long talk when either People row
+    // is go-easy, nothing active when either is low on energy, no "starting" when either Work row says
+    // finish things.
+    const lowFor = (k: ShownArea) => a[k] <= 0 || b[k] <= 0;
+    const against = (x: { suits: string }) => (lowFor("love") && /\blong (talk|chat|call)\b/.test(x.suits))
+      || (lowFor("feel") && /\b(walk|active)\b/.test(x.suits)) || (lowFor("work") && /\bstarting\b/.test(x.suits));
+    const ideas = (opts.near ? set.near : set.far).filter((x) => !(x.day && afterSunset) && !(x.decide && noDeciding) && !against(x));
     const idea = pick(ideas.length ? ideas : set.far, `${day.date}|hour`);
     suits = idea.suits;
     ask = idea.ask === "meal" ? mealAsk(day.hour.start) : idea.ask;

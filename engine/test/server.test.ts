@@ -223,7 +223,9 @@ test("Today's \"Tomorrow's good hour\" is the hour the next day's own reading ha
       const { reading, memory: m } = makeReading(natal, place, date, "Asha", memory, prev);
       if (prev) {
         const said = prev.home.tomorrow, is = reading.home.window_lines.best;
-        assert.deepEqual([said?.start, said?.end, said?.text.replace("hour tomorrow", "hour today")], [is?.start, is?.end, is?.text], `${u} ${date}`);
+        // A go-easy tomorrow shows the time only ("Your good hour tomorrow.", 17 Dec 2026).
+        const text = reading.theme_good === false ? "Your good hour today." : is?.text;
+        assert.deepEqual([said?.start, said?.end, said?.text.replace("hour tomorrow", "hour today")], [is?.start, is?.end, text], `${u} ${date}`);
       }
       prev = reading;
       memory.push(m);

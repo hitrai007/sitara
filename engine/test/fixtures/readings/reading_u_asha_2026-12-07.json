@@ -11,16 +11,16 @@
  "topic_area": "love",
  "theme_good": true,
  "hard": false,
- "notification": "A strong start. 3:01pm is a good hour for making plans with someone.",
+ "notification": "A good day. 3:01pm is a good hour for making plans with someone.",
  "lines_used": [
   "A good hour for {use}.",
-  "More energy than usual, which suits something active.",
+  "Something active suits the day.",
   "A good day to follow up on a task you've started.",
   "An ordinary start, good for small jobs.",
   "A slow patch from {a} to {b}, good for chores and routine work.",
   "is ordinary, with nothing pressing",
   "A plain evening, good for winding down.",
-  "The clearest part of your day is now, until {t}.",
+  "Your good hour is now, until {t}.",
   "An ordinary evening.",
   "A good day to make plans with someone.",
   "A good day to sort bills, receipts and forms.",
@@ -28,7 +28,7 @@
   "small:jupiter-9"
  ],
  "home": {
-  "headline": "A strong start, with its best hour at 3:01pm.",
+  "headline": "A good day, with your best hour at 3:01pm.",
   "summary": "A good hour for making plans with someone.",
   "chapters": [
    {
@@ -55,7 +55,7 @@
     "area": "feel",
     "band": "good",
     "lean": true,
-    "text": "More energy than usual, which suits something active."
+    "text": "Something active suits the day."
    },
    {
     "area": "work",
@@ -73,7 +73,7 @@
    "avoid": {
     "start": "2026-12-07T07:55:20+05:30",
     "end": "2026-12-07T09:20:32+05:30",
-    "text": "Better for routine tasks. New starts and big decisions suit the time after 9:20am."
+    "text": "Better for routine tasks than for starting something new."
    }
   },
   "segments": [
@@ -97,17 +97,17 @@
    {
     "reason_id": "moon",
     "title": "Your Moon sign is Aquarius",
-    "text": "You were born with the Moon in Aquarius. Today the Moon is in a spot where you look for meaning, advice and a bigger picture."
+    "text": "You were born with the Moon in Aquarius."
    },
    {
     "reason_id": "turn",
     "title": "Why the day changes",
-    "text": "The Moon moves somewhere quieter for you later today, which is why the early hours are your best."
+    "text": "The Moon moves somewhere quieter for you later today."
    },
    {
     "reason_id": "hour",
     "title": "Why 3:01pm",
-    "text": "3:01 to 3:58pm is the hour that works best with your chart today, and it stays clear of the day's slower windows."
+    "text": "3:01 to 3:58pm is the hour that works best with your chart today, and it is outside today's slow patch."
    }
   ],
   "during": "You're in your good hour now, until 3:58pm.",
@@ -118,8 +118,8 @@
   "theme": "A good day to spend time with someone close to you, or to call them.",
   "theme_past": "We read it as a good day for time with people.",
   "headlines": {
-   "before": "A strong start, with its best hour at 3:01pm.",
-   "during": "The clearest part of your day is now, until 3:58pm.",
+   "before": "A good day, with your best hour at 3:01pm.",
+   "during": "Your good hour is now, until 3:58pm.",
    "after": "An ordinary evening.",
    "after_day": "An easy afternoon ahead."
   },
@@ -149,7 +149,7 @@
     "end": "2026-12-07T17:00:00+05:30",
     "feel": "Easy",
     "band": "good",
-    "line": "The clearest part of the day from 3:01pm, a good time for making plans with someone."
+    "line": "Your good hour starts at 3:01pm, a good time for making plans with someone."
    },
    {
     "id": "evening",
@@ -205,14 +205,14 @@
     "area": "feel",
     "name": "How you feel",
     "word": "get moving",
-    "text": "This evening still suits a walk.",
+    "text": "A short walk or a stretch suits tonight.",
     "lean": true
    }
   ],
   "why_tagged": [
    {
     "tag": "The day",
-    "text": "Today's Moon sits in the part of your chart about partners, deals and agreements."
+    "text": "Today's Moon sits in the part of your chart about partners and the people you deal with. That's why today is about people."
    },
    {
     "tag": "Good hour",
@@ -233,7 +233,7 @@
   "small_thing_after_dark": null
  },
  "home_third": {
-  "headline": "A strong start, with its best hour at 3:01pm.",
+  "headline": "A good day, with {name}'s best hour at 3:01pm.",
   "summary": "A good hour for making plans with someone.",
   "chapters": [
    {
@@ -260,7 +260,7 @@
     "area": "feel",
     "band": "good",
     "lean": true,
-    "text": "More energy than usual, which suits something active."
+    "text": "Something active suits the day."
    },
    {
     "area": "work",
@@ -278,7 +278,7 @@
    "avoid": {
     "start": "2026-12-07T07:55:20+05:30",
     "end": "2026-12-07T09:20:32+05:30",
-    "text": "Better for routine tasks. New starts and big decisions suit the time after 9:20am."
+    "text": "Better for routine tasks than for starting something new."
    }
   },
   "segments": [
@@ -302,17 +302,17 @@
    {
     "reason_id": "moon",
     "title": "{name}'s Moon sign is Aquarius",
-    "text": "{name} was born with the Moon in Aquarius. Today the Moon is in a spot where they look for meaning, advice and a bigger picture."
+    "text": "{name} was born with the Moon in Aquarius."
    },
    {
     "reason_id": "turn",
     "title": "Why the day changes",
-    "text": "The Moon moves somewhere quieter for {name} later today, which is why the early hours are their best."
+    "text": "The Moon moves somewhere quieter for {name} later today."
    },
    {
     "reason_id": "hour",
     "title": "Why 3:01pm",
-    "text": "3:01 to 3:58pm is the hour that works best with {name}'s chart today, and it stays clear of the day's slower windows."
+    "text": "3:01 to 3:58pm is the hour that works best with {name}'s chart today, and it is outside today's slow patch."
    }
   ],
   "during": "{name} is in their good hour now, until 3:58pm.",
@@ -320,19 +320,19 @@
    "headline": "{name}'s good hour was at 3:01pm. The rest of the day stays ordinary.",
    "summary": "Tomorrow has its own good hour."
   },
-  "theme": "A good day to spend time with someone close to them, or to call them.",
+  "theme": "A good day for {name} to spend time with someone close.",
   "theme_past": "We read it as a good day for time with people.",
   "headlines": {
-   "before": "A strong start, with its best hour at 3:01pm.",
-   "during": "The clearest part of {name}'s day is now, until 3:58pm.",
+   "before": "A good day, with {name}'s best hour at 3:01pm.",
+   "during": "{name}'s good hour is now, until 3:58pm.",
    "after": "An ordinary evening.",
    "after_day": "An easy afternoon ahead."
   },
   "unders": {
-   "before": "A good day to spend time with someone close to them, or to call them.",
-   "during": "A good day to spend time with someone close to them, or to call them.",
-   "after": "This evening still suits time with someone close to them.",
-   "after_day": "A good day to spend time with someone close to them, or to call them."
+   "before": "A good day for {name} to spend time with someone close.",
+   "during": "A good day for {name} to spend time with someone close.",
+   "after": "A good day for {name} to spend time with someone close.",
+   "after_day": "A good day for {name} to spend time with someone close."
   },
   "tomorrow": null,
   "parts": [
@@ -354,7 +354,7 @@
     "end": "2026-12-07T17:00:00+05:30",
     "feel": "Easy",
     "band": "good",
-    "line": "The clearest part of the day from 3:01pm, a good time for making plans with someone."
+    "line": "{name}'s good hour starts at 3:01pm, a good time for making plans with someone."
    },
    {
     "id": "evening",
@@ -410,14 +410,14 @@
     "area": "feel",
     "name": "How they feel",
     "word": "get moving",
-    "text": "This evening still suits a walk.",
+    "text": "A short walk or a stretch suits tonight.",
     "lean": true
    }
   ],
   "why_tagged": [
    {
     "tag": "The day",
-    "text": "Today's Moon sits in the part of their chart about partners, deals and agreements."
+    "text": "Today's Moon sits in the part of their chart about partners and the people they deal with. That's why today is about people."
    },
    {
     "tag": "Good hour",

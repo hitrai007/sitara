@@ -25,7 +25,7 @@ export const SMALL_THINGS: Record<string, SmallThing[]> = {
       why: "The Sun is tied to confidence and how you carry yourself." },
     { id: "sun-4", kind: "action", text: "Write down one thing you did well recently, on paper or your phone.",
       why: "The Sun stands for your sense of self." },
-    { id: "sun-5", kind: "action", text: "Make one small decision you've been putting off.",
+    { id: "sun-5", kind: "action", text: "Make one small decision, like what to cook or what to wear.",
       why: "The Sun rules leadership, starting with leading yourself." },
     { id: "sun-6", kind: "wear", text: "Wear or keep something orange or gold near you.",
       why: "Orange and gold are the Sun's traditional colours." },
@@ -43,7 +43,7 @@ export const SMALL_THINGS: Record<string, SmallThing[]> = {
       why: "The Moon is linked to water and calm." },
     { id: "moon-2", kind: "action", text: "Take five slow breaths. Breathe out for longer than you breathe in.",
       why: "The Moon stands for the mind, and a slow moment suits it." },
-    { id: "moon-3", kind: "action", text: "Put your feet up for five minutes.",
+    { id: "moon-3", kind: "action", text: "Sit back and rest for five minutes.",
       why: "The Moon is linked to rest and comfort." },
     { id: "moon-4", kind: "action", text: "Choose one word for how you feel right now. Say it quietly to yourself.",
       why: "The Moon stands for feelings." },
@@ -53,7 +53,7 @@ export const SMALL_THINGS: Record<string, SmallThing[]> = {
       why: "White and pale shades are the Moon's traditional colours." },
     { id: "moon-7", kind: "kindness", text: "Send a short thank-you message to someone who has looked after you.",
       why: "The Moon stands for care, and returning it is its part in the tradition of giving." },
-    { id: "moon-8", kind: "kindness", text: "Ask someone how they really are, and listen.",
+    { id: "moon-8", kind: "kindness", text: "Ask someone how their day is going, and listen.",
       why: "The Moon rules emotions, yours and other people's." },
     { id: "moon-9", kind: "kindness", text: "Offer to do one small chore for someone you live with or see often.",
       why: "The Moon stands for care and home, and looking after someone is its part in the tradition of giving." },
@@ -65,7 +65,7 @@ export const SMALL_THINGS: Record<string, SmallThing[]> = {
       why: "Mars stands for energy and moving your body." },
     { id: "mars-2", kind: "action", text: "Reach your arms up gently, then let them drop. Do it three times.",
       why: "Mars stands for strength." },
-    { id: "mars-3", kind: "action", text: "Spend five minutes on a task you've been putting off.",
+    { id: "mars-3", kind: "action", text: "Spend five minutes on one task you haven't started yet.",
       why: "Mars is courage and getting started." },
     { id: "mars-4", kind: "action", text: "Stand up and shake out your hands and shoulders.",
       why: "Mars stands for physical energy, and a little movement suits it." },
@@ -89,7 +89,7 @@ export const SMALL_THINGS: Record<string, SmallThing[]> = {
       why: "Mercury is language and learning." },
     { id: "mercury-3", kind: "action", text: "Read one page of something you enjoy.",
       why: "Mercury is the curious, reading mind." },
-    { id: "mercury-4", kind: "action", text: "Reply to one message you've been putting off.",
+    { id: "mercury-4", kind: "action", text: "Reply to one message you haven't answered yet.",
       why: "Mercury rules communication." },
     { id: "mercury-5", kind: "action", text: "Do one small puzzle, like a crossword clue or a riddle.",
       why: "Mercury is wit and a quick mind." },
@@ -185,7 +185,7 @@ export const SMALL_THINGS: Record<string, SmallThing[]> = {
       why: "Rahu is drawn to what is new to you." },
     { id: "rahu-7", kind: "wear", text: "Wear or keep something grey or smoky blue near you.",
       why: "Smoky, hazy shades are linked to Rahu." },
-    { id: "rahu-8", kind: "kindness", text: "Reply warmly to a message from someone you know but rarely talk to.",
+    { id: "rahu-8", kind: "kindness", text: "Send a short hello to someone you know but rarely talk to.",
       why: "Rahu is linked to people outside your usual circle." },
     { id: "rahu-9", kind: "kindness", text: "Help someone sort out something on their phone or computer.",
       why: "Rahu rules technology, and sharing that know-how is its part in the tradition of giving." },
@@ -195,7 +195,7 @@ export const SMALL_THINGS: Record<string, SmallThing[]> = {
   "Ketu": [
     { id: "ketu-1", kind: "action", text: "Sit quietly for five minutes, doing nothing.",
       why: "Ketu, the quiet shadow point, stands for stillness." },
-    { id: "ketu-2", kind: "action", text: "Delete a few old photos or files you don't need.",
+    { id: "ketu-2", kind: "action", text: "Delete a few blurry or duplicate photos.",
       why: "Ketu is letting go." },
     { id: "ketu-3", kind: "action", text: "Count ten breaths, breathing as you normally do.",
       why: "Ketu is attention turned inward." },
@@ -238,32 +238,32 @@ export const HOUR_LINES: Record<string, HourLines> = {
     situations: [["meeting someone senior or important", "day"], "time with someone you look up to", ["time outdoors", "day"], ["a job interview or a presentation, if you have one", "day"], "showing your work to others"],
   },
   Moon: {
-    theme: { work: "work that needs care and patience", money: "household bills and the weekly budget", love: "family and the people closest to you", health: "rest and a slower pace", mind: "writing a few lines about how you feel" },
+    theme: { work: "work that needs care and patience", money: "household bills and the weekly budget", love: "being with family or the people closest to you", health: "rest and a slower pace", mind: "writing down what you want from the week" },
     general: ["looking after someone", "calling someone close to you"],
     situations: ["catching up with relatives", "having people over", "reaching out to an old friend", ["a short trip", "day"], "cooking a meal at home", "a video call with family far away"],
   },
   Mars: {
-    theme: { work: "a task that's been waiting", money: "paying a bill, if one is due", love: "doing something active with someone", health: "an easy walk or some light stretching", mind: "finishing something you started a while ago" },
+    theme: { work: "a task you want to get done", money: "paying a bill, if one is due", love: "doing something active with someone", health: "an easy walk or some light stretching", mind: "finishing something you started a while ago" },
     general: ["making a start on something", "asking for something you want", "saying no, kindly"],
     situations: ["physical work, like moving or fixing things", "exercise you are used to, or a game", ["a trip that needs energy", "day"], "tiring chores you want to finish", "a deep clean or a big clear-out", "cooking something that takes effort"],
   },
   Mercury: {
-    theme: { work: "emails, calls and paperwork", money: "bills and forms", love: "a long talk", health: "planning when you'll walk or stretch this week", mind: "writing things down" },
+    theme: { work: "emails, calls and paperwork", money: "sorting bills and filling in forms", love: "a long talk", health: "planning when you'll walk or stretch this week", mind: "writing down your plans for the week" },
     general: ["learning something new", ["errands", "day"], "games, puzzles or a good laugh"],
     situations: ["catching up with friends", ["meeting new people", "day"], ["a day out", "day"], "messages to people you've lost touch with", ["groceries and quick shopping", "day"], "studying or revising", "sorting out your phone, laptop or apps"],
   },
   Jupiter: {
-    theme: { work: "asking someone experienced for advice", money: "making a plan for the months ahead", love: "a small kind gesture for someone", health: "doing your usual routine without rushing", mind: "reading, learning or reflecting" },
+    theme: { work: "asking someone experienced for advice", money: "planning your spending for the next few months", love: "a small kind gesture for someone", health: "your usual walk or exercise, without rushing", mind: "reading or thinking a plan through" },
     general: ["helping someone learn something", "planning the weeks ahead"],
     situations: ["a longer journey, or planning one", "time with elders or teachers", "a celebration or a gathering", "meeting someone who can teach you something", "prayer or quiet worship", "looking into a course or a class", "planning a family occasion"],
   },
   Venus: {
-    theme: { work: "making your work look good, like a slide or a report", money: "planning what you'd like to save up for", love: "time with someone you love", health: "something you enjoy, like a favourite film", mind: "music and slowing down" },
+    theme: { work: "tidying up a piece of work, like a report or a slide", money: "planning what you'd like to save up for", love: "being with someone you love", health: "something you enjoy, like a favourite film", mind: "music and slowing down" },
     general: ["making plans with someone", "making your space a little nicer", "making peace after a disagreement"],
     situations: ["meeting friends", ["a date or an evening out", "evening"], "guests, if anyone drops by", "an unplanned meetup, if one comes up", "a creative hobby you enjoy", "choosing a gift", ["getting ready to go out", "evening"]],
   },
   Saturn: {
-    theme: { work: "steady, careful work", money: "tidying accounts and paperwork", love: "keeping a promise", health: "sticking to a routine", mind: "finishing what you started" },
+    theme: { work: "steady, careful work", money: "tidying accounts and paperwork", love: "doing something you said you would do for someone", health: "your usual walk or exercise", mind: "going over a plan you already have" },
     general: ["clearing a backlog", "small repairs and upkeep", "a task that needs care, like checking your work"],
     situations: ["visiting an older relative", ["a long drive or a slow journey", "day"], "helping someone who needs it", "laundry, dishes and the weekly chores", ["renewals, forms and queues", "day"], "an hour on your own", ["gardening or looking after plants", "day"]],
   },
@@ -294,38 +294,42 @@ export const GOOD_DAY_SKIP: Record<string, string[]> = { feel: ["rest and a slow
  * in the good-hour part; then the plain area use (AREA_USE in reading.ts) is named instead. */
 export const THEME_OFF: Record<string, { good: string[]; hold: string[] }> = {
   health: { good: ["something you enjoy, like a favourite film", "rest and a slower pace"], hold: [] },
-  mind: { good: ["music and slowing down"], hold: [] },
+  mind: { good: ["music and slowing down", "finishing something you started a while ago"], hold: [] },
 };
 export const SMALL_HOLD_BACK_SKIP: Record<string, string[]> = { mind: ["sun-5"] };
+/** Small things that ask for effort, skipped when How you feel is go-easy; and rest ones, skipped on a
+ *  get-moving day (Fable, 17 Dec 2026: "Offer to do one small chore" on low-energy days). */
+export const SMALL_LOW_ENERGY_SKIP = ["mars-3", "mars-7", "moon-9", "saturn-8", "rahu-9"];
+export const SMALL_GET_MOVING_SKIP = ["moon-3", "ketu-1"];
 
 /** Chandra house (Moon from birth Moon) in plain words. */
 export const CHANDRA_PLAIN: Record<number, string> = {
-  "1": "you feel things more strongly than usual",
-  "2": "your mind turns to money, food and family",
-  "3": "you have more courage than usual to start and follow through",
-  "4": "you want comfort and home more than the outside world",
-  "5": "your heart leads, which suits play more than big decisions",
-  "6": "you are sharp at clearing problems and beating a to-do list",
-  "7": "your attention goes to partners and the people you deal with",
-  "8": "energy and mood run lower than usual",
-  "9": "you look for meaning, advice and a bigger picture",
-  "10": "your work and public side get the spotlight",
-  "11": "friends and the things you hope for are on your mind",
-  "12": "you need rest and quiet, so big purchases can wait"
+  "1": "strong feelings",
+  "2": "money, home and family",
+  "3": "courage and getting started",
+  "4": "home and comfort",
+  "5": "play and the things you enjoy",
+  "6": "clearing tasks and solving problems",
+  "7": "partners and the people you deal with",
+  "8": "rest and a slower pace",
+  "9": "learning, advice and the bigger picture",
+  "10": "work and being seen",
+  "11": "friends and hopes",
+  "12": "rest, quiet and spending less"
 };
 
 /** The part of life each house is about, for the "why" line. */
 export const TOPIC_FLAVOUR: Record<number, string> = {
-  "1": "your energy and how you come across",
-  "2": "savings, family and the way you speak",
-  "3": "messages, outreach and short trips",
-  "4": "home, family and comfort",
-  "5": "romance, children and play",
-  "6": "chores, competition and health routines",
-  "7": "partners, deals and agreements",
-  "8": "research, private matters and rest",
-  "9": "teachers, advice and travel",
-  "10": "your career and how you are seen",
-  "11": "friends, hopes and plans",
-  "12": "spending, rest and finishing things off"
+  "1": "your body and energy",
+  "2": "money, savings and family",
+  "3": "everyday tasks, messages and short trips",
+  "4": "home, family and the people close to you",
+  "5": "the people you enjoy, play and creative things",
+  "6": "daily work, chores and routines",
+  "7": "partners and the people you deal with",
+  "8": "your body, energy and private matters",
+  "9": "thinking, learning and advice",
+  "10": "your work and how you are seen",
+  "11": "money plans, friends and hopes",
+  "12": "spending, rest and finishing things"
 };
