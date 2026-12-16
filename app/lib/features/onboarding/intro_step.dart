@@ -60,22 +60,47 @@ class _IntroStepState extends State<IntroStep> {
     } catch (_) {}
   }
 
-  final _since = Stopwatch()..start();
+  /// The words arrive with the bindu (16 Dec 2026): the stars have the screen to themselves until
+  /// they meet, then the text rises under the bindu. A tap anywhere skips the wait; with Reduce Motion
+  /// or a screen reader on, there is no wait at all.
+  bool _met = false;
+  bool _skipped = false;
+  Timer? _meeting;
 
-  /// The words arrive with the bindu (16 Dec 2026): the stars have the screen to themselves, and the
-  /// text rises under the bindu as it lands. [ms] is the stagger after that moment. Counted from when
-  /// the screen opened, so invite words that load a little later do not wait all over again.
-  Duration _withBindu(int ms) {
-    final left = IntroStars.wordsAt + Duration(milliseconds: ms) - _since.elapsed;
-    return left.isNegative ? Duration.zero : left;
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (_met || _meeting != null) return;
+    if (lessMotion(context) || MediaQuery.accessibleNavigationOf(context)) {
+      _met = true;
+    } else {
+      _meeting = Timer(IntroStars.meetAt, () => setState(() => _met = true));
+    }
   }
+
+  @override
+  void dispose() {
+    _meeting?.cancel();
+    super.dispose();
+  }
+
+  void _skip() {
+    if (_met) return;
+    _meeting?.cancel();
+    setState(() => _met = _skipped = true);
+  }
+
+  /// [child] keeps its place but stays unseen until the stars meet, then rises after [delay].
+  Widget _arrive({required int delay, required Widget child}) => _met
+      ? FadeRise(delay: Duration(milliseconds: delay), child: child)
+      : Visibility.maintain(visible: false, child: IgnorePointer(child: child));
 
   @override
   Widget build(BuildContext context) {
     final onBegin = widget.onBegin;
-    return Stack(
+    final stack = Stack(
       children: [
-        Positioned.fill(child: IntroStars(target: _bindu, color: SitaraColors.dusk)),
+        Positioned.fill(child: IntroStars(target: _bindu, color: SitaraColors.dusk, hurry: _skipped)),
         SafeArea(
           child: Padding(
             padding: const EdgeInsets.fromLTRB(28, 24, 28, 20),
@@ -85,25 +110,27 @@ class _IntroStepState extends State<IntroStep> {
                 // The brand sits small at the top, so the question reads as the headline and nothing
                 // looks like the user's name (Hitesh, 2 Dec 2026).
                 FadeRise(child: Image.asset('assets/brand/wordmark.png', height: 30, semanticLabel: 'Sitara')),
-                const Spacer(flex: 3),
+                // High on the screen, close under the wordmark (16 Dec 2026): lower down, the space the
+                // stars leave behind looked empty once they had gathered.
+                const Spacer(),
                 // Where the stars gather into the Bindu (drawn by IntroStars).
                 SizedBox(key: _bindu, height: 12, width: double.infinity),
                 const SizedBox(height: 22),
                 // An invite (6 Dec 2026): story 1 asks for the birth time; any other invite says who
                 // wants to find your shared hour. Either way the inviter never sees the birth time.
                 if (_inviter() != null && _story == 'birth_time') ...[
-                  FadeRise(
-                    delay: _withBindu(150),
+                  _arrive(
+                    delay: 0,
                     child: Text('FROM ${_inviter()!.toUpperCase()}', style: SitaraType.label(11, color: SitaraColors.dusk)),
                   ),
                   const SizedBox(height: 10),
-                  FadeRise(
-                    delay: _withBindu(300),
+                  _arrive(
+                    delay: 150,
                     child: Text('${_inviter()} asked for your birth time', style: SitaraType.display(36)),
                   ),
                   const SizedBox(height: 16),
-                  FadeRise(
-                    delay: _withBindu(600),
+                  _arrive(
+                    delay: 450,
                     child: Text(
                       'Add your birth time, and Sitara finds the exact hour that suits you both today. '
                       'You also get your own good hours, every day.',
@@ -111,25 +138,25 @@ class _IntroStepState extends State<IntroStep> {
                     ),
                   ),
                   const SizedBox(height: 12),
-                  FadeRise(
-                    delay: _withBindu(750),
+                  _arrive(
+                    delay: 600,
                     child: Text("${_inviter()} won't see your birth time. ${_inviter()} only sees your hour and your day together.",
                         style: SitaraType.body(14, color: SitaraColors.muted)),
                   ),
                 ] else if (_inviter() != null) ...[
-                  FadeRise(
-                    delay: _withBindu(150),
+                  _arrive(
+                    delay: 0,
                     child: Text('${_inviter()} wants to find your shared hour',
                         style: SitaraType.body(15, color: SitaraColors.dusk)),
                   ),
                   const SizedBox(height: 10),
-                  FadeRise(
-                    delay: _withBindu(300),
+                  _arrive(
+                    delay: 150,
                     child: Text('How is your day?', style: SitaraType.display(44)),
                   ),
                   const SizedBox(height: 18),
-                  FadeRise(
-                    delay: _withBindu(600),
+                  _arrive(
+                    delay: 450,
                     child: Text(
                       "What the day ahead is like, and when it turns. ${_inviter()} won't see your birth time.",
                       style: SitaraType.body(17),
@@ -138,13 +165,13 @@ class _IntroStepState extends State<IntroStep> {
                 ] else ...[
                   // The welcome screen (1.0.5, approved 15 Dec 2026): say what the app does, calmly,
                   // and nothing else. "How is your day?" is now the small line above the headline.
-                  FadeRise(
-                    delay: _withBindu(150),
+                  _arrive(
+                    delay: 0,
                     child: Text('How is your day?', style: SitaraType.body(17, color: SitaraColors.dusk)),
                   ),
                   const SizedBox(height: 14),
-                  FadeRise(
-                    delay: _withBindu(300),
+                  _arrive(
+                    delay: 150,
                     child: Text(
                       'See how today is likely to feel, and the hour that suits you best.',
                       style: SitaraType.display(34).copyWith(height: 1.16),
@@ -152,8 +179,8 @@ class _IntroStepState extends State<IntroStep> {
                   ),
                 ],
                 const Spacer(flex: 4),
-                FadeRise(
-                  delay: _withBindu(900),
+                _arrive(
+                  delay: 750,
                   child: Column(
                     children: [
                       SitaraButton(label: _story == 'birth_time' ? 'Add my birth time' : 'Begin', onPressed: onBegin),
@@ -166,6 +193,7 @@ class _IntroStepState extends State<IntroStep> {
         ),
       ],
     );
+    return GestureDetector(behavior: HitTestBehavior.opaque, onTap: _skip, child: stack);
   }
 }
 

@@ -13,19 +13,21 @@ import 'package:flutter/scheduler.dart';
 /// `target` is the widget the stars gather on; its centre becomes the Bindu. With Android's
 /// "remove animations" on, only the still Bindu is drawn.
 class IntroStars extends StatefulWidget {
-  const IntroStars({super.key, required this.target, required this.color, this.count = 16, this.seed = 11});
+  const IntroStars({super.key, required this.target, required this.color, this.count = 16, this.seed = 11, this.hurry = false});
   final GlobalKey target;
   final Color color;
   final int count;
   final int seed;
 
-  /// Twinkling, then gathering, in seconds.
-  /// Shorter since 1.0.5 (31) (2.6 and 2.4 before), because the words now wait for the Bindu.
-  static const twinkleFor = 1.6;
-  static const gatherFor = 1.6;
+  /// Someone tapped to skip: the same movement, six times quicker, so nothing jumps.
+  final bool hurry;
 
-  /// When the words under the Bindu start to rise: as it forms, so both settle together.
-  static const wordsAt = Duration(milliseconds: 2100);
+  /// Twinkling, then gathering, in seconds.
+  static const twinkleFor = 1.6;
+  static const gatherFor = 2.0;
+
+  /// When the stars meet: the Bindu forms here, and the words under it start to rise.
+  static const meetAt = Duration(milliseconds: 3200);
 
   @override
   State<IntroStars> createState() => _IntroStarsState();
@@ -34,6 +36,7 @@ class IntroStars extends StatefulWidget {
 class _IntroStarsState extends State<IntroStars> with SingleTickerProviderStateMixin {
   late final Ticker _ticker;
   final _t = ValueNotifier<double>(0);
+  Duration _last = Duration.zero;
   late final List<_S> _stars = _make();
 
   List<_S> _make() {
@@ -41,11 +44,11 @@ class _IntroStarsState extends State<IntroStars> with SingleTickerProviderStateM
     return List.generate(widget.count, (i) {
       return _S(
         x: 0.08 + r.nextDouble() * 0.84,
-        y: 0.07 + r.nextDouble() * 0.26, // above the headline, never over words
+        y: 0.14 + r.nextDouble() * 0.36, // the words are not there yet, so the sky can be wide
         r: 1.9 + r.nextDouble() * 1.3,
         start: 0.08 + (i / widget.count) * 0.6 + r.nextDouble() * 0.15, // first ones within ~0.2s
         period: 2.2 + r.nextDouble() * 1.6,
-        lag: r.nextDouble() * 0.5, // each star leaves for the Bindu at its own moment
+        lag: r.nextDouble() * 0.5, // each star leaves at its own moment, but they all arrive together
       );
     });
   }
@@ -53,7 +56,12 @@ class _IntroStarsState extends State<IntroStars> with SingleTickerProviderStateM
   @override
   void initState() {
     super.initState();
-    _ticker = createTicker((e) => _t.value = e.inMilliseconds / 1000.0)..start();
+    _ticker = createTicker((e) {
+      final dt = (e - _last).inMicroseconds / 1e6;
+      _last = e;
+      final rush = widget.hurry && _t.value < IntroStars.twinkleFor + IntroStars.gatherFor;
+      _t.value += dt * (rush ? 6 : 1);
+    })..start();
   }
 
   @override
@@ -110,6 +118,9 @@ class _P extends CustomPainter {
     const tw = IntroStars.twinkleFor;
     const ga = IntroStars.gatherFor;
 
+    // The Bindu is made of the stars that have reached it: nothing shows there before they meet
+    // (Hitesh, 16 Dec 2026: it used to fade in while they were still on their way).
+    var met = 0.0;
     for (final s in stars) {
       final home = Offset(s.x * size.width, s.y * size.height);
       // Twinkle: fade in from nothing, then breathe between faint and bright on its own period.
@@ -121,15 +132,16 @@ class _P extends CustomPainter {
       var p = home;
       var r = s.r;
       if (tg != null) {
-        final g = Curves.easeInOutCubic.transform(((t - tw - s.lag) / (ga - 0.5)).clamp(0.0, 1.0));
+        final g = Curves.easeInOutCubic.transform(((t - tw - s.lag) / (ga - s.lag)).clamp(0.0, 1.0));
         if (g > 0) {
           // A gentle curve in, not a straight line, so it feels drawn rather than sucked.
-          final mid = Offset.lerp(home, tg, 0.5)! + Offset(0, -24);
+          final mid = Offset.lerp(home, tg, 0.5)! + const Offset(0, -24);
           p = Offset.lerp(Offset.lerp(home, mid, g)!, Offset.lerp(mid, tg, g)!, g)!;
-          a = a * (1 - g) + 0.9 * g * (1 - g) * 2;
-          r = s.r * (1 - 0.4 * g);
+          final joined = Curves.easeInOut.transform(((g - 0.95) / 0.05).clamp(0.0, 1.0));
+          met += joined / stars.length;
+          // Stays lit all the way in, then becomes part of the Bindu.
+          a = (a + (1 - a) * (g * 2).clamp(0.0, 1.0)) * (1 - joined);
         }
-        if (g >= 1) continue;
       }
       if (a <= 0.01) continue;
       glow.color = color.withValues(alpha: 0.22 * a);
@@ -138,17 +150,14 @@ class _P extends CustomPainter {
       canvas.drawCircle(p, r, dot);
     }
 
-    // The Bindu: appears as the stars arrive, then breathes slowly.
-    if (tg != null) {
-      final b = Curves.easeOut.transform(((t - tw - 0.5) / (ga - 0.5)).clamp(0.0, 1.0));
-      if (b > 0) {
-        final settle = t - tw - ga;
-        final breath = settle > 0 ? 0.5 + 0.5 * cos(2 * pi * settle / 4.5) : 1.0;
-        glow.color = color.withValues(alpha: (0.10 + 0.08 * breath) * b);
-        canvas.drawCircle(tg, 11 + 3 * breath, glow);
-        dot.color = color.withValues(alpha: b);
-        canvas.drawCircle(tg, 5 * b, dot);
-      }
+    // The Bindu: grows as each star joins it, then breathes slowly.
+    if (tg != null && met > 0) {
+      final settle = t - tw - ga;
+      final breath = settle > 0 ? 0.5 + 0.5 * cos(2 * pi * settle / 4.5) : 1.0;
+      glow.color = color.withValues(alpha: (0.10 + 0.08 * breath) * met);
+      canvas.drawCircle(tg, 11 + 3 * breath, glow);
+      dot.color = color;
+      canvas.drawCircle(tg, 5 * sqrt(met), dot);
     }
   }
 

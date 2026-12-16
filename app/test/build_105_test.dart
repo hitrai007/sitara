@@ -103,22 +103,43 @@ void main() {
       expect(find.text('Begin'), findsOneWidget);
       expect(find.textContaining('By continuing'), findsNothing);
       expect(LocalStore.instance.consentAt, isNull);
-      await tester.pump(const Duration(seconds: 4)); // the words wait for the bindu
+      await tester.pump(const Duration(seconds: 2)); // the words wait for the bindu
+      await tester.pump(const Duration(seconds: 2));
     });
+
+    const headline = 'See how today is likely to feel, and the hour that suits you best.';
+    // Unseen while the stars gather, then the opacity of the rise.
+    double seen(WidgetTester tester) {
+      final fade = find.ancestor(of: find.text(headline), matching: find.byType(FadeTransition));
+      final inIntro = find.descendant(of: find.byType(IntroStep), matching: fade);
+      return inIntro.evaluate().isEmpty ? 0 : tester.widget<FadeTransition>(inIntro.first).opacity.value;
+    }
+
+    Future<void> run(WidgetTester tester, int ms) async {
+      for (var t = 0; t < ms; t += 100) {
+        await tester.pump(const Duration(milliseconds: 100));
+      }
+    }
 
     testWidgets('the words arrive with the bindu, on the left under it (build 31)', (tester) async {
       await pump(tester, IntroStep(onBegin: () {}));
-      final headline = find.text('See how today is likely to feel, and the hour that suits you best.');
-      double seen() => tester
-          .widget<FadeTransition>(find.ancestor(of: headline, matching: find.byType(FadeTransition)).first)
-          .opacity
-          .value;
-      expect(seen(), 0, reason: '2 seconds in, the stars still have the screen to themselves');
-      await tester.pump(const Duration(milliseconds: 1000));
-      await tester.pump(const Duration(milliseconds: 1200));
-      await tester.pump(const Duration(milliseconds: 500));
-      expect(seen(), 1);
-      expect(tester.getTopLeft(headline).dx, tester.getTopLeft(find.text('How is your day?')).dx);
+      await run(tester, 1000);
+      expect(seen(tester), 0, reason: '3 seconds in, the stars have not met yet');
+      await run(tester, 2200);
+      expect(seen(tester), 1);
+      expect(tester.getTopLeft(find.text(headline)).dx, tester.getTopLeft(find.text('How is your day?')).dx);
+    });
+
+    testWidgets('a tap skips the wait, and does not press the unseen Begin (build 31)', (tester) async {
+      var began = 0;
+      await pump(tester, IntroStep(onBegin: () => began++));
+      await tester.tapAt(tester.getCenter(find.text('Begin')));
+      await run(tester, 2000);
+      expect(began, 0);
+      expect(seen(tester), 1);
+      await tester.tap(find.text('Begin'));
+      await run(tester, 500);
+      expect(began, 1);
     });
 
     testWidgets('the birth date screen carries the consent line under Continue', (tester) async {

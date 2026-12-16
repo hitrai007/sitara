@@ -133,7 +133,8 @@ https://claude.ai/artifact/88FviuzMbWMfMabFQ8wLvz (Welcome artboard; the spec wi
 Why: store downloads reached the first screen and quit there or in setup. The old screen said "How is
 your day?" and "What the day ahead is like, and when it turns.", which did not say what the app does.
 Build 31 (Hitesh, 16 Dec 2026, after trying 30 on his phone) puts the words back on the left, under the bindu, and
-holds them until it lands (HANDBOOK 4.2). Build 30, centred: the wordmark and stars, a small dusk line "How is your day?", the headline "See how today
+holds them until the stars have met and become it (HANDBOOK 4.2). Open, waiting for Hitesh: layout A (built: small
+wordmark on top, bindu above the words) or B (the stars become the dot of the "i" in a larger wordmark that heads the words). Build 30, centred: the wordmark and stars, a small dusk line "How is your day?", the headline "See how today
 is likely to feel, and the hour that suits you best.", and Begin. Nothing else. Invite versions keep
 their own words but lose the consent line too. The consent line, word for word as approved on 4 Dec,
 now sits under Continue on the birth date screen, the first screen that asks for a birth detail; that
