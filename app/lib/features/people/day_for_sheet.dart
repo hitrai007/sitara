@@ -14,7 +14,7 @@ import 'friend_screen.dart';
 import '../../services/invites.dart';
 import '../../services/analytics.dart';
 
-/// "This day is for": tap the name on home to see your own day or someone else's.
+/// The People sheet, titled "Your people" (was "This day is for" until 1.0.5): tap the name on home to see your own day or someone else's.
 /// Rows: you, people you added, and "Someone else".
 Future<void> showDayForSheet(BuildContext context) {
   return showModalBottomSheet<void>(
@@ -133,7 +133,7 @@ class _DayForSheet extends StatelessWidget {
           children: [
             Padding(
               padding: const EdgeInsets.only(left: 4, bottom: 8),
-              child: Text('This day is for', style: SitaraType.display(24)),
+              child: Text('Your people', style: SitaraType.display(24)),
             ),
             if (p.people.isNotEmpty)
               Padding(

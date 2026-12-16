@@ -2,6 +2,36 @@
 
 Versions match `app/pubspec.yaml` and annotated git tags. Details for developers: `docs/HANDBOOK.md`.
 
+
+## v1.0.5 (build 30, built 15 Dec 2026 on branch `claude/project-thread-ijce7r`; SQL 0012 run on the live database 16 Dec 2026; functions deployed 16 Dec 2026 about 1:05pm IST from b757391 (person v13, events v8, notify v6; the 1:15pm notify run returned ok, 0 sent, 0 failed); uploaded to TestFlight 16 Dec 1:14pm IST; Android APK/AAB in ~/Desktop/sitara-play/; not merged, tagged or submitted; go from Hitesh 15 Dec 2026)
+
+Details and the why for each: `docs/NEXT-BUILD.md`, section 1.0.5.
+
+- **A welcome screen that says what Sitara does**: "See how today is likely to feel, and the hour that
+  suits you best." under a small "How is your day?", then Begin. Nothing else on it.
+- **Consent moves to the birth date screen**: the same approved line sits under Continue there, and that
+  tap is the agreement. Nothing is counted or sent before it.
+- **Setup counts go as they happen**, so people who stop halfway through setup are seen
+  (`docs/analytics.md` 5a).
+- **The daily note can come when your good hour starts**: asked once, at the end of the first reading,
+  with "When my good hour starts", "At a time I pick" and "Not now". A good hour before 7am or from 9pm
+  means a 7am note. Still one a day. The time sheet offers both.
+- **The daily note registration fix** (below) is part of this build.
+- **A friend who deleted their data** goes back to "added by you" instead of staying "JOINED".
+- **A friend who reinstalls and joins again** is not listed twice, from the same link or a new one.
+- **"You and Richa" glows** for someone you added with a birth time, not only for someone who joined.
+- **Accounts not opened for 12 months are deleted** (server job; the privacy policy says so once it runs).
+- **Screen names**: "Your people" and "Where you are today" sheet titles; unused old widgets removed.
+- Server: run `supabase/0012_build_105.sql` first; deploy `person`, `notify`, `events` (after
+  `sync_supabase`).
+
+## Next build (folded into 1.0.5): daily note registration fix (13 Dec 2026)
+
+- iPhone: saying yes to the daily note now waits for Apple's push address before registering, so the
+  note actually reaches people who never reopen the app. Before, most iPhones were never registered.
+- "Notes on" on the server now means a registered phone, and turns off when the app is removed.
+- Registration failures show in the error report (`app_error`, where `note`).
+- Server: `notify` and `events` need redeploying with this build.
 ## v1.0.4 (build 29, 11 Dec 2026; build 28 the same day, server deployed with it; not released; branch `claude/project-thread-ijce7r`, approved by Hitesh 11 Dec 2026)
 
 - **The right version number** (build 29): build 28 showed "Version 1.0.1" in Settings and in our usage and error

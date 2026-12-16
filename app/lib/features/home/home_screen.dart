@@ -265,6 +265,19 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
     p.update((p) {
       for (final l in links) {
         var f = p.people.where((x) => x.inviteCode == l['code']).firstOrNull;
+        // The same friend joining again from a new link after reinstalling Sitara (1.0.5): match them
+        // by name and birth date and move them to the newer link, so they are not listed twice. An
+        // older link of theirs (the account before the reinstall) is skipped.
+        if (f == null) {
+          final same = sameFriend(p.people, l);
+          if (same != null) {
+            final current = links.where((x) => x['code'] == same.inviteCode).firstOrNull;
+            if (!joinedLater(l, current)) continue;
+            same.inviteCode = l['code'] as String?;
+            same.joined = false; // take the details from the new link below
+            f = same;
+          }
+        }
         if (f == null) {
           // Joined from a "Find our hour" invite, sent before this person was on the phone
           // (6 Dec 2026): add them now. Removed people's invites are deleted on the server, so an
@@ -335,18 +348,24 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
     });
   }
 
-  /// "Yes, please" (or "Turn it on"): the phone's own prompt follows straight away, never cold.
-  Future<void> _answerNote(bool yes) async {
+  /// The answer on the note card. `hour` "When my good hour starts" and `time` "At a time I pick"
+  /// (1.0.5), `yes` "Turn it on" on the old ready card, `later` "Not now". A yes is followed straight
+  /// away by the phone's own prompt, never cold.
+  Future<void> _answerNote(String choice) async {
     HapticFeedback.lightImpact();
     final p = ProfileScope.read(context);
     final ready = _readyCard;
+    final yes = choice != 'later';
     p.update((p) => p.notificationsAccepted = yes);
-    Analytics.log('note_prompt', {'result': yes ? 'yes' : 'later'});
+    Analytics.log('note_prompt', {'result': choice});
     setState(() {
       _showNotifyAsk = false;
       _readyCard = false;
     });
     if (!yes) return;
+    // Set before the phone registers, so the first save already carries the choice.
+    if (choice == 'hour') LocalStore.instance.noteMode = 'hour';
+    if (choice == 'time') LocalStore.instance.noteMode = 'time';
     final push = Push.instance;
     if (push == null) {
       // Builds without the daily note keep the honest copy.
@@ -356,8 +375,13 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
     final ok = await push.enable();
     Analytics.log('note_prompt', {'result': ok ? 'granted' : 'denied'});
     if (!mounted) return;
-    if (ok) {
-      _snack('Your note comes at ${noteTimeLabel(LocalStore.instance.dailyNoteMinutes)} each day.',
+    if (ok && choice == 'time') {
+      await showNoteTimeSheet(context); // pick the time now; Save sends it
+    } else if (ok) {
+      _snack(
+          LocalStore.instance.noteMode == 'hour'
+              ? 'Your note comes as your good hour starts, once a day.'
+              : 'Your note comes at ${noteTimeLabel(LocalStore.instance.dailyNoteMinutes)} each day.',
           action: SnackBarAction(
             label: 'Change',
             textColor: const Color(0xFFC9C0F0),
@@ -430,14 +454,17 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
   /// v0.6.0 (Hitesh, 2 Dec 2026): the first visit is about a good first impression, so never ask
   /// then. On a later visit, ask only once the reader is past "Now" on a day with something still
   /// ahead (not after the good hour), at most once per session and twice in total.
-  HourState _state = HourState.before;
-
+  ///
+  /// 1.0.5 (Hitesh, 15 Dec 2026, "Make people come back to Sitara"): asked ONCE, at the end of the
+  /// first reading, with the choice of when the note comes. Waiting for a second visit missed nearly
+  /// everyone (0 of ~25 real users opened on a second day), and the note is what brings people back.
+  /// People asked twice under the old rule are not asked again.
   void _maybeAskForNotifications() {
     final p = ProfileScope.read(context);
     final store = LocalStore.instance;
     // noteOn: the note may have been turned on from Settings, not from this card (1.0.0).
-    if (store.noteOn || _day != 0 || _showNotifyAsk || p.activePerson != null || p.notificationsAccepted == true || p.notifyAskedThisSession ||
-        store.visits < 2 || store.notifyAsks >= 2 || _state == HourState.after) {
+    if (store.noteOn || store.noteOfferShown || store.notifyAsks >= 2 || _day != 0 || _showNotifyAsk ||
+        p.activePerson != null || p.notificationsAccepted == true || p.notifyAskedThisSession) {
       return;
     }
     final box = _remedyKey.currentContext?.findRenderObject() as RenderBox?;
@@ -446,6 +473,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
     if (top < MediaQuery.sizeOf(context).height * 0.75) {
       p.update((p) => p.notifyAskedThisSession = true);
       store.notifyAsks = store.notifyAsks + 1;
+      store.noteOfferShown = true;
       setState(() => _showNotifyAsk = true);
     }
   }
@@ -478,7 +506,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
     // Someone added by hand: their real day from the engine, worked out on request and never stored
     // (v0.9.4). Before, it was one of the preview people, which showed another city and made-up hours.
     if (person != null && Engine.servesSelf(p)) {
-      final days = await PersonDays.of(person, fallbackCity: p.currentPlace);
+      final days = await PersonDays.of(person, fallbackCity: p.currentPlace, profile: p);
       final city = person.currentPlace ?? p.currentPlace;
       final r = days?.reading(_day);
       final d = city == null ? null : days?.daily(_day, city);
@@ -670,7 +698,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                   profile: p,
                   onFakeDoor: _openFakeDoor,
                   onEdit: _editDetails,
-                  onState: (s) => _state = s,
+                  onState: (_) {}, // the note card no longer waits on the hour (1.0.5)
                   pull: _pull,
                   onPull: _onPull,
                     ),
@@ -1505,10 +1533,13 @@ class _NotifyAsk extends StatelessWidget {
   final bool visible;
   final bool ready;
   final bool real;
-  final ValueChanged<bool> onAnswer;
+  final ValueChanged<String> onAnswer;
 
   @override
   Widget build(BuildContext context) {
+    // The 1.0.5 offer (mockup https://claude.ai/artifact/RWSYomz3h2svJLt2t9QM58, Note artboard): one
+    // question, the choice of when, and Not now. The good hour comes first: it is the default.
+    final offer = real && !ready;
     return AnimatedPositioned(
       duration: SitaraMotion.slow,
       curve: SitaraMotion.ease,
@@ -1527,7 +1558,12 @@ class _NotifyAsk extends StatelessWidget {
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(ready ? 'Your daily note is ready' : 'Want your good hour each day?',
+                Text(
+                    ready
+                        ? 'Your daily note is ready'
+                        : offer
+                            ? 'Want one short note about your day?'
+                            : 'Want your good hour each day?',
                     style: SitaraType.display(22, color: SitaraColors.paper)),
                 const SizedBox(height: 6),
                 Text(
@@ -1535,27 +1571,47 @@ class _NotifyAsk extends StatelessWidget {
                       ? 'You asked for this earlier. It comes at '
                           '${noteTimeLabel(LocalStore.instance.dailyNoteMinutes)} with your good hour.'
                       : real
-                          ? 'One short note a day, at a time you choose. Like this:'
+                          ? 'One a day, never more. Choose when it comes.'
                           : 'Daily notes are almost ready. Say yes and yours will start with your good hour, '
                               'around 7am, as soon as they switch on.',
                   style: SitaraType.body(14, color: SitaraColors.paper.withValues(alpha: 0.7)),
                 ),
-                if (real && !ready) ...[
-                  const SizedBox(height: 12),
-                  NotePreview(
-                      text: tomorrowNoteText(), time: noteTimeLabel(LocalStore.instance.dailyNoteMinutes), dark: true),
-                ],
                 const SizedBox(height: 14),
+                if (offer) ...[
+                  SitaraButton(label: 'When my good hour starts', dark: true, onPressed: () => onAnswer('hour')),
+                  const SizedBox(height: 8),
+                  SizedBox(
+                    width: double.infinity,
+                    height: 52,
+                    child: OutlinedButton(
+                      style: OutlinedButton.styleFrom(
+                        foregroundColor: SitaraColors.paper,
+                        side: BorderSide(color: SitaraColors.paper.withValues(alpha: 0.5)),
+                        shape: const StadiumBorder(),
+                      ),
+                      onPressed: () => onAnswer('time'),
+                      child: Text('At a time I pick',
+                          style: SitaraType.body(15, color: SitaraColors.paper, weight: FontWeight.w500, height: 1)),
+                    ),
+                  ),
+                  Center(
+                    child: QuietButton(
+                      label: 'Not now',
+                      color: SitaraColors.paper.withValues(alpha: 0.7),
+                      onPressed: () => onAnswer('later'),
+                    ),
+                  ),
+                ] else
                 Row(
                   children: [
                     Expanded(
                         child: SitaraButton(
-                            label: ready ? 'Turn it on' : 'Yes, please', dark: true, onPressed: () => onAnswer(true))),
+                            label: ready ? 'Turn it on' : 'Yes, please', dark: true, onPressed: () => onAnswer('yes'))),
                     const SizedBox(width: 8),
                     QuietButton(
                       label: 'Not now',
                       color: SitaraColors.paper.withValues(alpha: 0.7),
-                      onPressed: () => onAnswer(false),
+                      onPressed: () => onAnswer('later'),
                     ),
                   ],
                 ),
@@ -1603,7 +1659,7 @@ Future<void> showDayArcSheet(BuildContext context,
       child: Padding(
         padding: const EdgeInsets.fromLTRB(28, 0, 28, 20),
         child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Text('Your day', style: SitaraType.display(24)),
+          Text('Where you are today', style: SitaraType.display(24)),
           const SizedBox(height: 6),
           Text('The bindu, our little dot, shows where you are in the day, from sunrise to night.',
               style: SitaraType.body(14, color: SitaraColors.muted)),

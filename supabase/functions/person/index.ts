@@ -48,8 +48,12 @@ Deno.serve(async (req) => {
   // Joined under the 1.0.3 consent line ("will see your hour and your day together"): the day
   // together and its lines come back too. Older links agreed to the hour only (11 Dec 2026).
   let dayConsent = true;
+  // The phone thinks this friend joined, but the link is gone: they tapped Delete my data, which
+  // deletes the link with their account. The app then shows them as "added by you" again (1.0.5).
+  let linkGone = false;
   if (typeof body.link === "string" && /^[a-z0-9]{8,32}$/.test(body.link)) {
-    const { data: l } = await db.from("friend_links").select("invitee, invitee_details").eq("code", body.link).eq("inviter", uid).maybeSingle();
+    const { data: l, error: le } = await db.from("friend_links").select("invitee, invitee_details").eq("code", body.link).eq("inviter", uid).maybeSingle();
+    if (!le && !l) linkGone = true;
     if (l?.invitee) {
       dayConsent = Number(l.invitee_details?.consent ?? 1) >= 2;
       const { data: f } = await db.from("profiles").select("natal, consent_at").eq("user_id", l.invitee).maybeSingle();
@@ -94,6 +98,7 @@ Deno.serve(async (req) => {
       time_known: precision !== "unknown",
       // The shared hour used the friend's own chart (birth time included) without revealing it.
       linked: linked !== null,
+      link_gone: linkGone,
       days,
       shared,
     });

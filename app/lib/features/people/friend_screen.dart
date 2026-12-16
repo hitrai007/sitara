@@ -141,7 +141,7 @@ class SharedDay {
 Future<SharedDay?> sharedDayFor(ProfileController p, Person f) async {
   // Real engine (v0.9.4): the `person` function returns the hours you share, from both charts.
   if (Engine.servesSelf(p)) {
-    final days = await PersonDays.of(f, fallbackCity: p.currentPlace);
+    final days = await PersonDays.of(f, fallbackCity: p.currentPlace, profile: p);
     if (days == null) {
       debugPrint('Sitara you-two: no days (offline, server error, or no place to work from)');
       return null;
@@ -268,13 +268,13 @@ class _FriendScreenState extends State<FriendScreen> {
 
   /// The pair view's day line (1.0.4, widgets/pair_line.dart). The scale runs from sunrise (the
   /// morning part's start) to 10pm, like Home's line; the bindu is now on Today and the start of the
-  /// line on Tomorrow, as on your own Tomorrow. The glow and the meeting need a joined friend's hour.
+  /// line on Tomorrow, as on your own Tomorrow. The glow and the meeting need an exact hour: a joined friend, or one added with a birth time (1.0.5).
   Widget _line(Person f, PairDay pd, {required bool today, required bool joined}) {
     final sunrise = pd.lane.isNotEmpty ? pd.lane.first.start : null;
     final sr = sunrise == null ? 6 * 60 : minutesOnDay(sunrise, pd.date);
     double at(int m) => (m - sr) / (22 * 60 - sr);
     final nowMin = sunrise == null ? 12 * 60 : cityMinutesNow(sunrise, debugOverride: ProfileScope.of(context).debugMinutes);
-    final hour = joined && pd.hasHour;
+    final hour = pairLineHasHour(f, joined: joined, hasHour: pd.hasHour);
     final from = hour ? at(minutesOnDay(pd.hourStart!, pd.date)).clamp(0.0, 1.0) : null;
     final to = hour ? at(minutesOnDay(pd.hourEnd!, pd.date)).clamp(0.0, 1.0) : null;
     final past = hour && today && !DateTime.parse(pd.hourEnd!).isAfter(DateTime.now());
@@ -849,3 +849,9 @@ Map<String, dynamic> inviterDetails(ProfileController p) => {
               ? MockRepository.personasWithTime.last
               : MockRepository.personaFor(dob: p.dob!, timeKnown: p.timeKnown),
     };
+
+/// Whether the pair day line shows the hour together as a glow with the two rings meeting (1.0.5).
+/// It needs an exact hour: a friend who joined from your link, or one you added WITH a birth time.
+/// 1.0.4 asked for a joined friend only, so Richa, added by Hitesh with her birth time, showed the
+/// exact hour in words but no glow (Hitesh, 14 Dec 2026).
+bool pairLineHasHour(Person f, {required bool joined, required bool hasHour}) => (joined || f.timeKnown()) && hasHour;

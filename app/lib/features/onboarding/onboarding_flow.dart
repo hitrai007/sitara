@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 
 import '../../core/theme.dart';
@@ -31,7 +33,7 @@ class OnboardingFlow extends StatefulWidget {
   State<OnboardingFlow> createState() => _OnboardingFlowState();
 }
 
-class _OnboardingFlowState extends State<OnboardingFlow> {
+class _OnboardingFlowState extends State<OnboardingFlow> with WidgetsBindingObserver {
   final _history = <OnboardingStep>[OnboardingStep.intro];
   NatalChart? _natal;
   TraitBank? _traits;
@@ -41,7 +43,36 @@ class _OnboardingFlowState extends State<OnboardingFlow> {
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addObserver(this);
     WidgetsBinding.instance.addPostFrameCallback((_) => LaunchMark.ready());
+  }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    super.dispose();
+  }
+
+  /// Setup events go as they happen (1.0.5): someone who leaves setup half way still counts. Before,
+  /// they waited in the phone's queue until the home screen, so people who quit in setup were never
+  /// seen. Nothing goes before consent ([_consented]).
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.paused && _consented) unawaited(Analytics.flush());
+  }
+
+  bool get _consented => LocalStore.instance.consentAt != null;
+
+  /// Continue on the birth date screen, under the consent line, is the agreement (D83; moved from
+  /// the welcome screen's Begin in 1.0.5). The time is set once, so Back and Continue again does not
+  /// move it. Then, in this order: the install source, the consent step, and the first send.
+  void _consent() {
+    if (!_consented) {
+      LocalStore.instance.consentAt = DateTime.now().toUtc().toIso8601String();
+      Analytics.install(); // first, so the funnel can be split by where people came from
+      Analytics.log('onboard_step', {'step': 'consent'});
+    }
+    unawaited(Analytics.flush());
   }
 
   @override
@@ -64,14 +95,15 @@ class _OnboardingFlowState extends State<OnboardingFlow> {
       OnboardingStep.currentPlace => 'city',
       _ => null,
     };
-    if (step != null) {
+    // Nothing before consent (1.0.5): the welcome, name and birth date screens are never logged.
+    if (step != null && _consented) {
       final p = ProfileScope.read(context);
-      Analytics.install(); // first, so the funnel can be split by where people came from
       Analytics.log('onboard_step', {
         'step': step,
         if (step == 'place' || step == 'city')
           'time': p.timeMode == BirthTimeMode.unknown ? 'unknown' : (p.timeMode == BirthTimeMode.exact ? 'exact' : 'range'),
       });
+      unawaited(Analytics.flush());
     }
     setState(() => _history.add(next));
   }
@@ -126,6 +158,7 @@ class _OnboardingFlowState extends State<OnboardingFlow> {
 
   void _finish() {
     Analytics.log('onboard_step', {'step': 'reveal'});
+    unawaited(Analytics.flush());
     Navigator.of(context).pushReplacement(calmRoute(const RevealScreen(), duration: SitaraMotion.slow));
   }
 
@@ -134,14 +167,16 @@ class _OnboardingFlowState extends State<OnboardingFlow> {
     final p = ProfileScope.of(context);
     final traits = _traits;
     final Widget body = switch (_step) {
-      OnboardingStep.intro => IntroStep(onBegin: () {
-          // Tapping Begin under the consent line is the agreement (D83).
-          LocalStore.instance.consentAt = DateTime.now().toUtc().toIso8601String();
-          Analytics.log('onboard_step', {'step': 'consent'});
-          _go(OnboardingStep.name);
-        }),
+      // Begin only moves on: consent is on the birth date screen since 1.0.5.
+      OnboardingStep.intro => IntroStep(onBegin: () => _go(OnboardingStep.name)),
       OnboardingStep.name => NameStep(onBack: _back, onNext: () => _go(OnboardingStep.dob)),
-      OnboardingStep.dob => DobStep(onBack: _back, onNext: () => _go(OnboardingStep.sunReveal)),
+      OnboardingStep.dob => DobStep(
+          onBack: _back,
+          onNext: () {
+            _consent();
+            _go(OnboardingStep.sunReveal);
+          },
+        ),
       OnboardingStep.sunReveal => SunRevealStep(
           sign: tropicalSunSign(p.dob!),
           traits: traits,
