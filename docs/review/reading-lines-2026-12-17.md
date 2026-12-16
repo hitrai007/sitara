@@ -1,6 +1,6 @@
 # One story per reading: the misread test and the chain (17 Dec 2026)
 
-Status: **LIVE since 17 Dec 2026, ~12:40am IST** (Hitesh's "deploy"): refresh v18, person v14, nightly v17, collect v17,
+Status: **LIVE. Latest deploy 17 Dec 2026, 2:12am IST** (section 4b fixes, d360b90 merged with 1.0.5 branch 894e920): refresh v19, person v15, nightly v18, collect v18. **First deploy ~12:40am IST** (Hitesh's "deploy"): refresh v18, person v14, nightly v17, collect v17,
 deployed from a local merge of this branch (3fef44e) with the 1.0.5 branch `claude/project-thread-ijce7r` (b8115ab),
 so person keeps its 1.0.5 friend-link change; notify v6 and events v8 untouched. Rollback: refresh, nightly and
 collect from main 3fe4e7d, person from the 1.0.5 branch. Until this PR and the 1.0.5 PR are both merged, never
