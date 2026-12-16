@@ -24,6 +24,12 @@ Details and the why for each: `docs/NEXT-BUILD.md`, section 1.0.5.
 - **Screen names**: "Your people" and "Where you are today" sheet titles; unused old widgets removed.
 - Server: run `supabase/0012_build_105.sql` first; deploy `person`, `notify`, `events` (after
   `sync_supabase`).
+- **Build 31 fix, the note confirmation that never left** (found by Hitesh on Android, 16 Dec 2026):
+  after "When my good hour starts", the bar "Your note comes as your good hour starts, once a day.
+  [Change]" stayed pinned over The day in parts. Cause: Flutter keeps any snack bar that has an action
+  button on screen until it is tapped (`persist` defaults to true when `action` is set). Home's
+  `_snack` now sets `persist: false`, so it leaves after 6 seconds like every other message. It was
+  the only snack bar in the app with an action.
 
 ## Next build (folded into 1.0.5): daily note registration fix (13 Dec 2026)
 
