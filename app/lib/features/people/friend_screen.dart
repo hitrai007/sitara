@@ -105,6 +105,15 @@ HourHead _nextDay(PairDay? t, {String? was}) {
       sub: 'See what tomorrow holds for you two.', was: was, card: 'Today is complete', cardSub: 'See tomorrow for you two.');
 }
 
+/// Whether the rings meeting may play on this tab (16 Dec 2026). Today: always (once a day). Tomorrow:
+/// only when today has no hour together still to come, because then tomorrow's hour is the one that
+/// matters, and the screen already points there ("Tomorrow, 6 to 7pm suits you both.").
+bool pairMeetsOn({required bool today, PairDay? todayPd, DateTime? now}) {
+  if (today) return true;
+  if (todayPd == null || !todayPd.hasHour) return true;
+  return !DateTime.parse(todayPd.hourEnd!).isAfter(now ?? DateTime.now());
+}
+
 /// One day of "You and Riya", worded by the engine.
 class PairDay {
   PairDay({
@@ -320,12 +329,12 @@ class _FriendScreenState extends State<FriendScreen> {
     );
   }
 
-  bool? _meetToday; // decided once per screen: the meeting plays once a day per pair
+  final _meets = <int, bool>{}; // per tab, decided once per screen: the meeting plays once a day per pair
 
   /// The pair view's day line (1.0.4, widgets/pair_line.dart). The scale runs from sunrise (the
   /// morning part's start) to 10pm, like Home's line; the bindu is now on Today and the start of the
   /// line on Tomorrow, as on your own Tomorrow. The glow and the meeting need an exact hour: a joined friend, or one added with a birth time (1.0.5).
-  Widget _line(Person f, PairDay pd, {required bool today, required bool joined}) {
+  Widget _line(Person f, PairDay pd, {required bool today, required bool joined, PairDay? todayPd}) {
     final sunrise = pd.lane.isNotEmpty ? pd.lane.first.start : null;
     final sr = sunrise == null ? 6 * 60 : minutesOnDay(sunrise, pd.date);
     double at(int m) => (m - sr) / (22 * 60 - sr);
@@ -334,9 +343,12 @@ class _FriendScreenState extends State<FriendScreen> {
     final from = hour ? at(minutesOnDay(pd.hourStart!, pd.date)).clamp(0.0, 1.0) : null;
     final to = hour ? at(minutesOnDay(pd.hourEnd!, pd.date)).clamp(0.0, 1.0) : null;
     final past = hour && today && !DateTime.parse(pd.hourEnd!).isAfter(DateTime.now());
-    if (_meetToday == null && hour && today) {
-      _meetToday = LocalStore.instance.pairMet(f.id) != pd.date;
-      if (_meetToday!) LocalStore.instance.setPairMet(f.id, pd.date);
+    final tab = today ? 0 : 1;
+    if (!_meets.containsKey(tab) && hour && pairMeetsOn(today: today, todayPd: todayPd)) {
+      // Tomorrow's meeting has its own slot, so it plays again on the real day.
+      final slot = today ? f.id : '${f.id}_next';
+      _meets[tab] = LocalStore.instance.pairMet(slot) != pd.date;
+      if (_meets[tab]!) LocalStore.instance.setPairMet(slot, pd.date);
     }
     return PairLine(
       key: ValueKey('line-${pd.date}'),
@@ -344,7 +356,7 @@ class _FriendScreenState extends State<FriendScreen> {
       hourFrom: from,
       hourTo: to,
       past: past,
-      meet: today && (_meetToday ?? false),
+      meet: _meets[tab] ?? false,
       pull: _pull,
     );
   }
@@ -405,7 +417,7 @@ class _FriendScreenState extends State<FriendScreen> {
                     ),
                     const SizedBox(height: 6),
                     // The day line: the bindu at now, your hour together as a glow (1.0.4).
-                    if (pd != null) _line(f, pd, today: day == 0, joined: f.joined),
+                    if (pd != null) _line(f, pd, today: day == 0, joined: f.joined, todayPd: s.today),
                     PullFollow.box(
                       state: _pull,
                       child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [

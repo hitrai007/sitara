@@ -65,4 +65,12 @@ void main() {
       }
     }
   });
+
+  test('the rings meet on Tomorrow only when today has no hour still to come', () {
+    final withHour = day(from: '18:00', to: '19:00', lane: lane);
+    expect(pairMeetsOn(today: true, todayPd: withHour, now: at('10:00')), isTrue);
+    expect(pairMeetsOn(today: false, todayPd: withHour, now: at('10:00')), isFalse);
+    expect(pairMeetsOn(today: false, todayPd: withHour, now: at('20:00')), isTrue);
+    expect(pairMeetsOn(today: false, todayPd: day(lane: lane), now: at('10:00')), isTrue);
+  });
 }

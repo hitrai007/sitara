@@ -211,6 +211,12 @@ noon would break that. So on "You and Riya":
   a bindu at a glance, so for a moment there would be three "nows" on the line, and hollow rings are a
   different kind of thing. Hitesh compared both in the mockup and chose the rings. Clay (#B8776A) and teal
   (#4F8A99) were picked to avoid pink and blue, so the pair never reads as a gender pair.
+- **The meeting on Tomorrow (build 31, 16 Dec 2026).** When today has no hour together still to come
+  (none today, or it has passed), the meeting also plays once on the Tomorrow tab, because tomorrow's
+  hour is then the one that matters and the screen already points there. It has its own slot
+  (`pair_met_<id>_next`), so it plays again on the real day. While today's hour is still ahead,
+  Tomorrow stays still, as before. Why: Hitesh saw the meeting on Today but not on Tomorrow and asked
+  why; he left the call to Claude (`pairMeetsOn` in `friend_screen.dart`).
 - **When now is inside the hour**, the bindu breathes slowly there (about 4 seconds a breath).
 - **No hour, or a friend who has not joined:** no glow and no rings, just the bindu. The meeting is the
   reward for joining. Reduce Motion: no meeting; the glow is simply there.

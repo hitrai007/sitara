@@ -47,6 +47,8 @@ Details and the why for each: `docs/NEXT-BUILD.md`, section 1.0.5.
   pair lines lose "Different rhythms"; past lane parts keep their word dimmed instead of "done"; "Go
   easy on" shows at most 2 lines and hides once the day is over; the Home card follows the same words.
   App only (`hourHeadFor`, `content/pairs.dart`). Details: `docs/pair-view.md` section 2.
+- **Build 31, the rings meet on Tomorrow too** when today has no hour together still to come (once,
+  with its own slot so the real day plays it again). `docs/pair-view.md` section 4b.
 
 ## Next build (folded into 1.0.5): daily note registration fix (13 Dec 2026)
 
