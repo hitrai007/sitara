@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Sitara welcome text</title>
+<meta name="claude:search" content="An interactive mockup of the Sitara welcome screen with four ways for the text to appear after the stars form the bindu: the current rise, a typewriter, word by word, and spoken in phrases with pauses.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:wght@400&family=Inter:wght@400;500&display=swap">
+<style>
+:root{color-scheme:light;--paper:#f6f2ec;--deep:#e6dfd4;--ink:#1f1d2b;--soft:#4a4658;--dusk:#6f5fa8}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--deep);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif}
+main{max-width:430px;margin:auto;padding:20px 16px 32px}
+nav{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 12px}
+button{font:500 15px Inter,system-ui,sans-serif;min-height:44px;padding:0 10px;border:1px solid #cfc6b8;border-radius:22px;background:var(--paper);color:var(--ink);cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+button:focus-visible{outline:2px solid var(--dusk);outline-offset:2px}
+#note{margin:0 0 14px;color:var(--soft);min-height:3em}
+#phone{position:relative;background:var(--paper);border-radius:32px;height:620px;padding:34px 28px 26px;overflow:hidden;display:flex;flex-direction:column}
+#brand{font:400 26px/1 Fraunces,Georgia,serif}
+#bindu{width:10px;height:10px;border-radius:50%;background:var(--dusk);margin:64px 0 26px;box-shadow:0 0 0 7px rgba(111,95,168,.13)}
+#q{color:var(--dusk);font-size:17px;margin:0 0 14px}
+#h{font:400 33px/1.18 Fraunces,Georgia,serif;margin:0}
+#begin{margin-top:auto;background:var(--ink);color:var(--paper);border-radius:28px;height:54px;display:grid;place-items:center;font-weight:500}
+.s{opacity:0;animation:in var(--d) cubic-bezier(.2,.6,.3,1) var(--t) forwards}
+.r{opacity:0;animation:rise var(--d) cubic-bezier(.2,.6,.3,1) var(--t) forwards}
+@keyframes in{to{opacity:1}}
+@keyframes rise{from{opacity:0;transform:translateY(15%)}to{opacity:1;transform:none}}
+#bindu.s{animation-name:in}
+canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+@media(prefers-reduced-motion:reduce){.s,.r{animation:none;opacity:1}}
+</style></head><body><main>
+<nav id="nav" aria-label="How the text appears"></nav><p id="note"></p>
+<div id="phone"></div>
+</main><script>{
+const Q='How is your day?',P=['See how today is likely to feel,','and the hour that suits you best.'],H=P.join(' ');
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const MEET=still?0:2650;
+const modes={
+ spoken:['Spoken','A question, a pause, then the answer in two breaths. My pick.'],
+ words:['Word by word','Every word fades in at an even pace, with no pauses.'],
+ type:['Typewriter','One letter at a time, like a chat window.'],
+ rise:['As built now','Each block rises in one piece.']};
+const span=(txt,t,d,c='s')=>`<span class="${c}" style="--t:${t}ms;--d:${d}ms">${txt}</span>`;
+// Every word is laid out from the start, so a line never jumps while it fills in.
+const seq=(txt,t0,gap,d)=>txt.split(' ').map((w,i)=>span(w,t0+i*gap,d)).join(' ');
+const type=(txt,t0,gap)=>{let i=0;return txt.split(' ').map(w=>'<span style="white-space:nowrap">'+[...w].map(c=>span(c,t0+(i++)*gap,1)).join('')+'</span>'+(i++,'')).join(' ')};
+let cur='spoken',run=0;
+const build=m=>{const T=MEET;let q,h,b;
+ if(m=='rise'){q=`<span class="r" style="display:block;--t:${T}ms;--d:900ms">${Q}</span>`;h=`<span class="r" style="display:block;--t:${T+150}ms;--d:900ms">${H}</span>`;b=T+750}
+ if(m=='type'){q=type(Q,T,48);h=type(H,T+Q.length*48+350,48);b=T+Q.length*48+350+H.length*48}
+ if(m=='words'){q=seq(Q,T,110,500);h=seq(H,T+440,110,500);b=T+440+14*110}
+ if(m=='spoken'){q=seq(Q,T,90,600);const a=T+1150,c=a+1050;h=seq(P[0],a,75,650)+' '+seq(P[1],c,75,650);b=c}
+ return `<div id="brand">sitara</div><div id="bindu" class="s" style="--t:${T-60}ms;--d:200ms"></div><p id="q">${q}</p><h1 id="h">${h}</h1><div id="begin" class="s" style="--t:${b}ms;--d:900ms">Begin</div><canvas aria-hidden="true"></canvas>`};
+const stars=id=>{const c=document.querySelector('canvas'),p=document.getElementById('phone'),w=p.clientWidth,h=p.clientHeight,k=devicePixelRatio||1;c.width=w*k;c.height=h*k;const g=c.getContext('2d');g.scale(k,k);
+ let s=11;const r=()=>(s=(s*16807)%2147483647)/2147483647;for(let i=0;i<9;i++)r();
+ const b=document.getElementById('bindu'),tx=b.offsetLeft+5,ty=b.offsetTop+5;
+ const S=Array.from({length:16},(_,i)=>({x:w*(.08+r()*.84),y:h*(.15+r()*.45),r:1.9+r()*1.2,s:i/16*.5+r()*.15,l:r()*.45})),t0=performance.now();
+ const f=n=>{if(id!=run)return;const t=(n-t0)/1000;g.clearRect(0,0,w,h);if(t>2.9)return;
+  for(const a of S){const u=Math.min(1,Math.max(0,(t-1.3-a.l)/(1.4-a.l))),e=u<.5?4*u**3:1-(-2*u+2)**3/2;let o=Math.min(1,Math.max(0,(t-a.s)/.6))*(.6+.4*Math.cos(4*(t-a.s)));o=o+(1-o)*Math.min(1,e*2);if(t<a.s)o=0;if(t>2.65)o*=Math.max(0,1-(t-2.65)/.15);
+   const x=a.x+(tx-a.x)*e,y=a.y+(ty-a.y)*e-48*e*(1-e);g.fillStyle=`rgba(111,95,168,${.14*o})`;g.beginPath();g.arc(x,y,a.r*2.6,0,7);g.fill();g.fillStyle=`rgba(111,95,168,${.8*o})`;g.beginPath();g.arc(x,y,a.r,0,7);g.fill()}
+  requestAnimationFrame(f)};requestAnimationFrame(f)};
+const play=m=>{cur=m;const id=++run;document.getElementById('nav').innerHTML=Object.entries(modes).map(([k,v])=>`<button data-m="${k}" aria-pressed="${k==m}">${v[0]}</button>`).join('');
+ document.getElementById('note').textContent=modes[m][1]+' Tap again to replay.';document.getElementById('phone').innerHTML=build(m);if(!still)stars(id)};
+document.getElementById('nav').addEventListener('click',e=>{const b=e.target.closest('button');if(b){play(b.dataset.m);document.querySelector(`[data-m=${cur}]`).focus({preventScroll:true})}});
+play('spoken');
+}</script></body></html>
