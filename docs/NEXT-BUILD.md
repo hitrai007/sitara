@@ -133,9 +133,10 @@ https://claude.ai/artifact/88FviuzMbWMfMabFQ8wLvz (Welcome artboard; the spec wi
 Why: store downloads reached the first screen and quit there or in setup. The old screen said "How is
 your day?" and "What the day ahead is like, and when it turns.", which did not say what the app does.
 Build 31 (Hitesh, 16 Dec 2026, after trying 30 on his phone) puts the words back on the left, under the bindu, and
-holds them until the stars have met and become it (HANDBOOK 4.2). Open, waiting for Hitesh: layout A (built: small
-wordmark on top, bindu above the words) or B (the stars become the dot of the "i" in a larger wordmark that heads the words). Also open: how the words
-appear and where. Hitesh (16 Dec) found the text "too fast, too non personal, too non soft". Proposal, playable in
+holds them until the stars have met and become it (HANDBOOK 4.2). Settled 16 Dec 2026: the bindu
+sits above the words, under the small wordmark (layout A). An idea not taken: the stars becoming the dot of the "i" in a
+larger wordmark. **Parked by Hitesh, 16 Dec 2026 ("lets park this discussion on the appearing of words later"): how the
+words appear.** Build 31 keeps the simple rise as the stars meet. Do not build the following without a new go from him. Hitesh (16 Dec) found the text "too fast, too non personal, too non soft". Proposal, playable in
 `design/welcome-text/index.html` (https://claude.ai/artifact/FiL1iUVSmUihzDJSszW46x), with Fable's opinion taken in: Sitara
 speaks only when meeting you (welcome screen, invite versions, "Your day is ready", the first headline once ever) and
 stays still everywhere else (setup questions, sign reveals, waits, the daily reading, People, sheets). Whole phrases, not
