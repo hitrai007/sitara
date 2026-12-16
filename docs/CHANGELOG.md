@@ -5,9 +5,13 @@ Versions match `app/pubspec.yaml` and annotated git tags. Details for developers
 
 ## v1.0.5 (build 30, built 15 Dec 2026 on branch `claude/project-thread-ijce7r`; SQL 0012 run on the live database 16 Dec 2026; functions deployed 16 Dec 2026 about 1:05pm IST from b757391 (person v13, events v8, notify v6; the 1:15pm notify run returned ok, 0 sent, 0 failed); uploaded to TestFlight 16 Dec 1:14pm IST; Android APK/AAB in ~/Desktop/sitara-play/; not merged, tagged or submitted; go from Hitesh 15 Dec 2026)
 
+**Build 31** replaces build 30: uploaded to TestFlight 17 Dec 2026, 1:03am IST, after Hitesh tried it on his
+Android phone. Built from commit eb8462a on `claude/project-thread-bh63nt`. App changes only, nothing to
+deploy. The Play bundle is `~/Desktop/sitara-play/sitara-1.0.5-31.aab`, not uploaded to Play yet. The lines below marked "build 31" are what changed since 30.
+
 Details and the why for each: `docs/NEXT-BUILD.md`, section 1.0.5.
 
-- **Welcome screen, build 31 (16 Dec 2026, built for Hitesh to try, not uploaded)**: the stars meet and
+- **Welcome screen, build 31 (17 Dec 2026)**: the stars meet and
   become the bindu on the left, then the words come one at a time under it: "How is your day?" as the
   headline, the promise below it in two smaller lines, then Begin. A tap skips to the end. Invites keep
   their own words with the same look and timing. In build 30 the words were centred and came first; the

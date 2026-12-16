@@ -9,6 +9,12 @@ one-note-a-day docs and the iPhone privacy file. How and why: handbook 8.3 and `
 
 ## 1.0.5 (BUILT 15 Dec 2026, build 30, branch `claude/project-thread-ijce7r`; SQL 0012 RUN on the live database 16 Dec 2026 about 1:05pm IST and verified; functions deployed 16 Dec 2026 about 1:05pm IST from b757391 (person v13, events v8, notify v6; the 1:15pm notify run returned ok, 0 sent, 0 failed); uploaded to TestFlight 16 Dec 1:14pm IST; Android APK/AAB in ~/Desktop/sitara-play/; not merged, tagged or submitted; rollback = redeploy functions from main 48983cd): friends who leave or come back, old accounts, the welcome screen, the good-hour note (Hitesh, 12 to 15 Dec 2026)
 
+**Build 31 (17 Dec 2026) replaces build 30.** It holds what Hitesh asked for after trying 30 on his phone: the new
+welcome screen (item 9), kinder words on "You and Riya" (`docs/pair-view.md`), times on one line, the note confirmation
+that now leaves by itself, and the Today / Tomorrow switch that greyed both buttons. Uploaded to TestFlight 17 Dec
+2026, 1:03am IST, from commit eb8462a on `claude/project-thread-bh63nt`. Play bundle: `~/Desktop/sitara-play/sitara-1.0.5-31.aab`,
+not uploaded yet. No server change. Not merged, tagged or submitted to a store.
+
 **Status.** Hitesh froze the list and gave the go on 15 Dec 2026 ("lets also finalise and release the
 next build with all the changes that we have discussed and kept in pipeline"). Everything below is
 built, with tests (app 153, `notify` 5, engine 71). The engine headline coherence fix is server-only and
