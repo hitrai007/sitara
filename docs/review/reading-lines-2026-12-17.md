@@ -1,6 +1,10 @@
 # One story per reading: the misread test and the chain (17 Dec 2026)
 
-Status: **built on branch `claude/project-thread-sq6wv1`, server only, not live until Hitesh says "deploy".**
+Status: **LIVE since 17 Dec 2026, ~12:40am IST** (Hitesh's "deploy"): refresh v18, person v14, nightly v17, collect v17,
+deployed from a local merge of this branch (3fef44e) with the 1.0.5 branch `claude/project-thread-ijce7r` (b8115ab),
+so person keeps its 1.0.5 friend-link change; notify v6 and events v8 untouched. Rollback: refresh, nightly and
+collect from main 3fe4e7d, person from the 1.0.5 branch. Until this PR and the 1.0.5 PR are both merged, never
+deploy these four functions from main alone (it would undo one or the other).
 Approved by Hitesh on 17 Dec 2026, 12:06am IST ("yes to the doc and I will follow your lead on section 13"),
 after a proofread and audit by Fable (Claude Fable 5.2, run on Hitesh's Max plan). The approved line list,
 with every before and after, is the Claude Doc "Reading lines v2":
