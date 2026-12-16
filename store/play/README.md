@@ -8,7 +8,7 @@ If the listing changes in the Console, change it here too, so this folder is alw
 | --- | --- | --- |
 | App name | (typed) `Sitara: How is your day?` | 30 characters (24 used) |
 | Short description | `short-description.txt` | 80 characters (66 used) |
-| Full description | `full-description.txt` (same text as the App Store description since 16 Dec 2026) | 4,000 characters (959 used; kept short on purpose, Hitesh 4 Dec 2026: calm and premium, no jargon) |
+| Full description | `full-description.txt` (same text as the App Store description since 16 Dec 2026) | 4,000 characters (976 used; kept short on purpose, Hitesh 4 Dec 2026: calm and premium, no jargon) |
 | App icon | `app-icon-512.png` (source `app-icon-512.svg`) | 512x512 PNG, up to 1 MB (11 KB) |
 | Feature graphic | `feature-graphic-1024x500.png` (source `feature-graphic-1024x500.html`) | 1024x500 PNG or JPEG, up to 15 MB |
 | Phone screenshots | `screenshots/01` to `05` | 2 to 8, 9:16 or 16:9, each side 320 to 3,840 px; at least 4 at 1080 px or more to be eligible for promotion. Ours: 5 at 1080x1920 |
@@ -21,7 +21,7 @@ On 15 Dec 2026 Hitesh reworked the App Store listing story (rules and reasons in
 `store/appstore/README.md`, "The listing story"). On 16 Dec he asked for the same on Play, so Play now
 matches it before the production application (19 Dec 2026): short description = the welcome screen's
 headline "See how today is likely to feel, and the hour that suits you best." (Play has no subtitle);
-full description = the App Store description; the same five screenshots and captions, in the same
+full description = the App Store description, whose first line was changed on 16 Dec so it does not repeat the short description (Play shows the short description right above "About this app"; on the App Store the promotional text sits in the same place); the same five screenshots and captions, in the same
 order; and a feature graphic that is the App Store search card at 1024x500 ("How is your day?" /
 "Slow until 1pm, then lighter." / "Your best hour: 1:03 to 1:54pm"). The rules that came with it:
 captions name what the app does, never a feeling ("said kindly", "calm, plain words") and never "free";
