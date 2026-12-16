@@ -130,7 +130,7 @@ Code: `features/people/`.
 | --- | --- | --- |
 | Pair header | "JOINED" or "ADDED BY YOU", "You and Richa", one pair line, two Moon sign chips | Who this is and how your Moons get on. |
 | Pair day switch (1.0.3) | Today · Tomorrow | Only when tomorrow is available. |
-| Your hour together | "YOUR HOUR TOGETHER", the time, "Good for ...". Without an hour: "YOUR TIME TOGETHER" | The shared hour, "Now, until 7pm" while it is on. Without one, the part of the day that suits you both; after it, tomorrow's (all states: `docs/pair-view.md`). Without Richa's birth time: "Ask Richa for the exact hour". |
+| Your hour together | "YOUR HOUR TOGETHER", the time, "Good for ..." | The shared hour; "Now, until 7pm" during it. After it passes: "Tomorrow, 6 to 7pm suits you both." with "Today's was 6 to 7pm." and a way to tomorrow's. No shared hour: "YOUR TIME TOGETHER" and the part that suits you both ("The morning suits you both."). Without Richa's birth time: "Ask Richa for the exact hour". (build 31) |
 | Your day together (1.0.3) | "YOUR DAY TOGETHER" | A Morning / Afternoon / Evening lane for the two of you. |
 | Good for you two (1.0.3) | "GOOD FOR YOU TWO" | Things that suit the pair that day. |
 | Easier another day (1.0.3) | "EASIER ANOTHER DAY" | Pace and plans to hold off on. |

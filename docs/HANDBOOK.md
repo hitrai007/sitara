@@ -1379,7 +1379,7 @@ to your day".
 **`FriendScreen`** ("You and Riya"): JOINED or ADDED BY YOU, `pairLine` (`content/pairs.dart`, by
 element pair, warm or neutral, hard pairs say what each person brings, since build 31; "Different rhythms" before), Moon sign chips ("likely" when
 unsure), then your hour or time together (the words for every state are in
-`features/people/pair_words.dart`, the rules and the why in `docs/pair-view.md`) from `sharedDayFor`: an exact good hour when the friend's time is known
+`hourHeadFor` in `features/people/friend_screen.dart`, the rules and the why in `docs/pair-view.md`) from `sharedDayFor`: an exact good hour when the friend's time is known
 or they joined, otherwise the first part of the day still ahead where neither feels low ("An easier
 evening for you both."), or "Most of today is done. Check back tomorrow." Below: "Ask Riya" (only
 without the exact hour), "See Riya's day", the `pair_deep` fake door, and "Only you can see this.

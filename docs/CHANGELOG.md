@@ -9,9 +9,6 @@ Details and the why for each: `docs/NEXT-BUILD.md`, section 1.0.5.
 
 - **Welcome screen, build 31 (16 Dec 2026, built for Hitesh to try, not uploaded)**: the stars meet and
   become the bindu on the left, and the words rise under it, higher on the screen. A tap skips the wait. In build 30 the words were centred and came first.
-- **Kinder words in "You and Richa", build 31 (16 Dec 2026, not uploaded)**: days without a shared hour lead with
-  what does suit you both, the hour says "Now, until 7pm" while it is on, and once it has passed the screen looks
-  to tomorrow. Four pair lines no longer say "Different rhythms". App only.
 - **A welcome screen that says what Sitara does**: "See how today is likely to feel, and the hour that
   suits you best." under a small "How is your day?", then Begin. Nothing else on it.
 - **Consent moves to the birth date screen**: the same approved line sits under Continue there, and that
@@ -45,6 +42,13 @@ Details and the why for each: `docs/NEXT-BUILD.md`, section 1.0.5.
   you live in different cities) uses `OneLineTime`, as does the good wish's Jupiter's hour row. Where a
   time sits inside a sentence (the Today card, reading lines), `timeSpans` now joins the span with
   non-breaking spaces, so "11:35am to 12:30pm" wraps as one piece and never splits.
+- **Build 31, kinder words on "You and Riya"** (Hitesh, 16 Dec 2026, "yes to both"; mockup
+  https://claude.ai/artifact/KY15aNsL4NFnU1iLRnzWEc, Fable reviewed): the hour headline is never an
+  absence ("No hour suits you both" is gone; it names the part that suits you both, or tomorrow);
+  "Now, until 7pm" during the hour; after it, tomorrow first with "Today's was 6 to 7pm." in grey;
+  pair lines lose "Different rhythms"; past lane parts keep their word dimmed instead of "done"; "Go
+  easy on" shows at most 2 lines and hides once the day is over; the Home card follows the same words.
+  App only (`hourHeadFor`, `content/pairs.dart`). Details: `docs/pair-view.md` section 2.
 
 ## Next build (folded into 1.0.5): daily note registration fix (13 Dec 2026)
 
