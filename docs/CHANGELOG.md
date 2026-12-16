@@ -3,7 +3,7 @@
 Versions match `app/pubspec.yaml` and annotated git tags. Details for developers: `docs/HANDBOOK.md`.
 
 
-## v1.0.5 (build 30, built 15 Dec 2026 on branch `claude/project-thread-ijce7r`; not yet deployed, uploaded or released; go from Hitesh 15 Dec 2026)
+## v1.0.5 (build 30, built 15 Dec 2026 on branch `claude/project-thread-ijce7r`; SQL 0012 run on the live database 16 Dec 2026; functions not yet deployed, app not yet uploaded or released; go from Hitesh 15 Dec 2026)
 
 Details and the why for each: `docs/NEXT-BUILD.md`, section 1.0.5.
 
