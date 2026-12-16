@@ -742,7 +742,7 @@ Install CocoaPods only if a future plugin lacks a Swift package (Flutter will th
   in Xcode (Runner target, Signing & Capabilities, "+ Capability"), which adds it to
   `Runner/Runner.entitlements`.
 
-*Signing and TestFlight* (set up 4 Dec 2026). The Apple Developer account is an Individual
+*Signing and TestFlight* (set up 4 Dec 2026). **Unlock the Mac before exporting the IPA** (16 Dec 2026): with the screen locked, macOS will not let Xcode read the Apple sign-in from the keychain, and the export fails with "No Accounts" and "No signing certificate". Unlock and run the export again; if macOS asks to let Xcode or codesign use the keychain, enter the Mac password and choose Always Allow. The Apple Developer account is an Individual
 membership; its team is "Hitesh Rai Rajwania", **Team ID `U74B27F6Y8`** (not secret, it is in every
 signed app). The App Store Connect record is "Sitara: How is your day?", SKU `sitara-ios`, bundle id
 `today.sitara.app`. The Runner target uses automatic signing with `DEVELOPMENT_TEAM = U74B27F6Y8` in
@@ -2756,7 +2756,7 @@ slow motion theme, honest notification copy, Supabase anonymous accounts. Every 
 
 | Date | Tag | What changed |
 | --- | --- | --- |
-| 15 Dec 2026 | v1.0.5 (build 30, built, not released) | Welcome screen that says what Sitara does; consent line and agreement moved to the birth date screen; nothing counted before consent, setup events sent as they happen; daily note "When my good hour starts" option asked once after the first reading (SQL 0012 `note_mode`, `notify` `hourMinutes`); note registration fix (PR 23); friend who deleted their data returns to "added by you" (`person` `link_gone`); re-join without duplicates (SQL 0012 `accept_invite`, `sameFriend`); pair line glow for people added with a birth time; accounts unopened 12 months deleted (SQL 0012 cron); "Your people" and "Where you are today" titles (PR 19). `docs/NEXT-BUILD.md` 1.0.5 |
+| 15 Dec 2026 | v1.0.5 (build 30; SQL 0012 run and person v13, events v8, notify v6 deployed 16 Dec; TestFlight 16 Dec; not released) | Welcome screen that says what Sitara does; consent line and agreement moved to the birth date screen; nothing counted before consent, setup events sent as they happen; daily note "When my good hour starts" option asked once after the first reading (SQL 0012 `note_mode`, `notify` `hourMinutes`); note registration fix (PR 23); friend who deleted their data returns to "added by you" (`person` `link_gone`); re-join without duplicates (SQL 0012 `accept_invite`, `sameFriend`); pair line glow for people added with a birth time; accounts unopened 12 months deleted (SQL 0012 cron); "Your people" and "Where you are today" titles (PR 19). `docs/NEXT-BUILD.md` 1.0.5 |
 | 30 Nov 2026 | | Repo set up: CLAUDE.md, PRD, contracts, mocks, accuracy kit, Flutter scaffold written before Flutter was installed |
 | 1 Dec 2026 | v0.1.0 | First run on emulator; Android folder generated; copy and layout iterations from Hitesh's reviews |
 | 1 Dec 2026 | v0.1.1 | After Grok's review: one story per day, type-only hour block, chapters, only moved areas, plain Why, wider window for unknown birth time, coming-soon follow-up question |

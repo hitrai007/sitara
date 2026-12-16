@@ -7,7 +7,7 @@ Changes approved for the build after 1.0.0 go here, with the why. When an item s
 how Today arrives, the midnight fixes, Reduce Motion, both launch screens, the daily note card, the
 one-note-a-day docs and the iPhone privacy file. How and why: handbook 8.3 and `docs/daily-note.md` 8.
 
-## 1.0.5 (BUILT 15 Dec 2026, build 30, branch `claude/project-thread-ijce7r`; SQL 0012 RUN on the live database 16 Dec 2026 about 1:05pm IST and verified; functions not yet deployed, app not yet uploaded): friends who leave or come back, old accounts, the welcome screen, the good-hour note (Hitesh, 12 to 15 Dec 2026)
+## 1.0.5 (BUILT 15 Dec 2026, build 30, branch `claude/project-thread-ijce7r`; SQL 0012 RUN on the live database 16 Dec 2026 about 1:05pm IST and verified; functions deployed 16 Dec 2026 about 1:05pm IST from b757391 (person v13, events v8, notify v6; the 1:15pm notify run returned ok, 0 sent, 0 failed); uploaded to TestFlight 16 Dec 1:14pm IST; Android APK/AAB in ~/Desktop/sitara-play/; not merged, tagged or submitted; rollback = redeploy functions from main 48983cd): friends who leave or come back, old accounts, the welcome screen, the good-hour note (Hitesh, 12 to 15 Dec 2026)
 
 **Status.** Hitesh froze the list and gave the go on 15 Dec 2026 ("lets also finalise and release the
 next build with all the changes that we have discussed and kept in pipeline"). Everything below is
