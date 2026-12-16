@@ -50,7 +50,7 @@ Top to bottom:
      - **During the hour**: "Now, until 7pm" instead of the span, so the best moment of the day says so.
      - **After the hour**: it stays on Today (the 11 Dec rule) but leads with tomorrow: "Tomorrow, 6 to
        7pm suits you both." and, small and grey, "Today's was 6 to 7pm.", then "See tomorrow together".
-       Without a hour tomorrow: "Tomorrow morning suits you both."
+       Without an hour tomorrow: "Tomorrow morning suits you both."
      - **No hour suits both**: the label becomes "YOUR TIME TOGETHER" and the headline is the easiest
        part still ahead: "The morning suits you both." / "A good time for plans together."; with only
        steady parts left, "A steady afternoon for you both." / "Good for ordinary plans together."; with
