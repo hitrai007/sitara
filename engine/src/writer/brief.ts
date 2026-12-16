@@ -3,7 +3,7 @@
 // the writer's job is to make it read freshly, never to add facts.
 
 import type { DayBrief } from "../rules.ts";
-import { AREA_USE, clock } from "../reading.ts";
+import { clock, hourUse } from "../reading.ts";
 
 /** The fields the writer rewrites. Everything else in the reading (times, windows, why, small thing,
  *  chapters, structure) stays exactly as the engine made it. */
@@ -64,7 +64,7 @@ export function factsFrom(b: DayBrief) {
     // things", which read as money coming in.
     theme: { work: "work tasks", money: "money: bills and spending", love: "time with people", health: "energy", mind: "thoughts and plans" }[b.topic_area],
     theme_direction: b.theme_good === false ? "hold back" : "good",
-    best_hour: b.best ? { from: clock(b.hour_start!), to: clock(b.hour_end!), part_of_day: b.part_of_day, good_for: b.theme_use ?? AREA_USE[b.topic_area][b.theme_good === false ? "hold" : "good"][0] } : null,
+    best_hour: b.best ? { from: clock(b.hour_start!), to: clock(b.hour_end!), part_of_day: b.part_of_day, good_for: hourUse(b) } : null,
     leave_empty: b.avoid ? { from: clock(b.avoid.start), to: clock(b.avoid.end) } : null,
     night_shift_at: b.night_event ? clock(b.night_event) : null,
     parts: Object.fromEntries(b.parts.map((p) => [p.id, p.band])),

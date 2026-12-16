@@ -341,7 +341,10 @@ export function scoreDay(natal: any, daily: any, prev: PrevDay | null = null, op
   // The day's area for the part that holds the good hour: the hour's own line for that area when it
   // fits the time and the day's direction, else null (reading.ts then uses AREA_USE).
   let themeUse: string | null = null;
-  if (best && HOUR_LINES[best.lord]) {
+  // Hold-back days (Hitesh, 17 Dec 2026): never the hour's own line. "Good for household bills and the
+  // weekly budget" under "A day to spend only on what you need" read as a clash: bills are spending. On a
+  // hold-back day the hour always gets a use written for that direction (AREA_USE hold in reading.ts).
+  if (themeGood && best && HOUR_LINES[best.lord]) {
     const tl = HOUR_LINES[best.lord].theme[topicArea];
     const hStart = T(best.start);
     const sunset = daily.sun.sunset ? T(daily.sun.sunset) : -Infinity;

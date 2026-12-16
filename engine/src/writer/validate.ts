@@ -50,6 +50,8 @@ const PHRASES: [string, RegExp][] = [
   ["leans towards", /\bleans? (inward, )?towards\b/i], ["practical side", /\bpractical (side|things)\b/i],
   ["money day", /\bmoney day\b/i], ["gains", /\bgains?\b/i], ["luck", /\bluck\b/i],
   ["can wait until tomorrow", /\bwait until tomorrow\b/i],
+  // "Even" was renamed "Ordinary" (17 Dec 2026); Sonnet still wrote "A steady, even day" on the first day.
+  ["even day", /\beven (day|morning|afternoon|evening)\b/i],
 ];
 /** Streak words, checked only in the headline, the line under it and the push. */
 const STREAK = ["another", "again", "still", "finally"];

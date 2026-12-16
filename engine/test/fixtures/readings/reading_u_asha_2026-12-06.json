@@ -11,7 +11,7 @@
  "topic_area": "love",
  "theme_good": false,
  "hard": false,
- "notification": "A steady day. 5:51pm is a good hour for a quiet catch-up with one person.",
+ "notification": "A steady day. 5:51pm is a good hour for listening to someone close to you.",
  "lines_used": [
   "That hour suits {use}.",
   "An unhurried start, which suits routine work.",
@@ -25,7 +25,7 @@
  ],
  "home": {
   "headline": "A steady day, with its best hour at 5:51pm.",
-  "summary": "That hour suits a quiet catch-up with one person.",
+  "summary": "That hour suits listening to someone close to you.",
   "chapters": [
    {
     "label": "Until 5:51pm",
@@ -45,7 +45,7 @@
    "best": {
     "start": "2026-12-06T17:51:25+05:30",
     "end": "2026-12-06T18:54:39+05:30",
-    "text": "Good for a quiet catch-up with one person."
+    "text": "Good for listening to someone close to you."
    },
    "avoid": {
     "start": "2026-12-06T16:26:12+05:30",
@@ -131,7 +131,7 @@
     "end": "2026-12-06T22:00:00+05:30",
     "feel": "Slow, then clear",
     "band": "steady",
-    "line": "The slow patch runs on until 5:51pm. Then the clearest part of the day from 5:51pm, a good time for a quiet catch-up with one person."
+    "line": "The slow patch runs on until 5:51pm. Then the clearest part of the day from 5:51pm, a good time for listening to someone close to you."
    }
   ],
   "parts_summary": null,
@@ -178,7 +178,7 @@
  },
  "home_third": {
   "headline": "A steady day, with its best hour at 5:51pm.",
-  "summary": "That hour suits a quiet catch-up with one person.",
+  "summary": "That hour suits listening to someone close to them.",
   "chapters": [
    {
     "label": "Until 5:51pm",
@@ -198,7 +198,7 @@
    "best": {
     "start": "2026-12-06T17:51:25+05:30",
     "end": "2026-12-06T18:54:39+05:30",
-    "text": "Good for a quiet catch-up with one person."
+    "text": "Good for listening to someone close to them."
    },
    "avoid": {
     "start": "2026-12-06T16:26:12+05:30",
@@ -284,7 +284,7 @@
     "end": "2026-12-06T22:00:00+05:30",
     "feel": "Slow, then clear",
     "band": "steady",
-    "line": "The slow patch runs on until 5:51pm. Then the clearest part of the day from 5:51pm, a good time for a quiet catch-up with one person."
+    "line": "The slow patch runs on until 5:51pm. Then the clearest part of the day from 5:51pm, a good time for listening to someone close to them."
    }
   ],
   "parts_summary": null,

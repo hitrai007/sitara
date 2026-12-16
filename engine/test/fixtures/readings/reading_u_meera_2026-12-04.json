@@ -26,7 +26,7 @@
  ],
  "home": {
   "headline": "A heavy start, and that's the day, not you. It should feel lighter from 1:03pm.",
-  "summary": "1:03pm suits a quiet catch-up with one person, if you feel like it. Tomorrow starts lighter.",
+  "summary": "1:03pm suits listening to someone close to you, if you feel like it. Tomorrow starts lighter.",
   "chapters": [
    {
     "label": "Until 1:03pm",
@@ -65,7 +65,7 @@
    "best": {
     "start": "2026-12-04T13:03:06+05:30",
     "end": "2026-12-04T13:55:02+05:30",
-    "text": "Good for a quiet catch-up with one person."
+    "text": "Good for listening to someone close to you."
    },
    "avoid": {
     "start": "2026-12-04T10:53:16+05:30",
@@ -146,7 +146,7 @@
     "end": "2026-12-04T17:00:00+05:30",
     "feel": "Slow, then clear",
     "band": "steady",
-    "line": "The slow patch runs on until 12:11pm. Then the clearest part of the day from 1:03pm, a good time for a quiet catch-up with one person."
+    "line": "The slow patch runs on until 12:11pm. Then the clearest part of the day from 1:03pm, a good time for listening to someone close to you."
    },
    {
     "id": "evening",
@@ -248,7 +248,7 @@
  },
  "home_third": {
   "headline": "A heavy start, and that's the day, not {name}. It should feel lighter from 1:03pm.",
-  "summary": "1:03pm suits a quiet catch-up with one person, if {name} feels like it. Tomorrow starts lighter.",
+  "summary": "1:03pm suits listening to someone close to them, if {name} feels like it. Tomorrow starts lighter.",
   "chapters": [
    {
     "label": "Until 1:03pm",
@@ -287,7 +287,7 @@
    "best": {
     "start": "2026-12-04T13:03:06+05:30",
     "end": "2026-12-04T13:55:02+05:30",
-    "text": "Good for a quiet catch-up with one person."
+    "text": "Good for listening to someone close to them."
    },
    "avoid": {
     "start": "2026-12-04T10:53:16+05:30",
@@ -368,7 +368,7 @@
     "end": "2026-12-04T17:00:00+05:30",
     "feel": "Slow, then clear",
     "band": "steady",
-    "line": "The slow patch runs on until 12:11pm. Then the clearest part of the day from 1:03pm, a good time for a quiet catch-up with one person."
+    "line": "The slow patch runs on until 12:11pm. Then the clearest part of the day from 1:03pm, a good time for listening to someone close to them."
    },
    {
     "id": "evening",

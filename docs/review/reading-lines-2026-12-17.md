@@ -98,6 +98,23 @@ New York, 10 days each, `/tmp/screens.ts` in the build session):
    if you have one", "meeting someone senior or important" and "meeting new people"; kept "Energy is
    up / lower" lines, with "that's the day, not you" on the low ones.
 
+## 4a. First live reading fix (17 Dec 2026, 12:50am IST)
+
+Hitesh's first v2 reading: "A day to spend only on what you need. If a big purchase can wait, another day
+suits it better." above "Good hour 6 to 7:05pm. Good for household bills and the weekly budget." Bills are
+spending, so it read as a clash. Cause: on a hold-back day the good hour could still use its own line for
+the area, and those lines were written for any day (several money ones are about paying: "paying a bill,
+if one is due", "bills and forms"). Fix: on a hold-back day the hour **always** uses a line written for
+that direction (`AREA_USE[area].hold`, for example "a list of what you really need", "looking over this
+week's spending", "writing down what you need to buy"). The hour's own area lines are used on good days
+only. Checked across all five areas; love, work, energy and thoughts had the same risk ("sharing work you
+are proud of" on a finish-things day, "doing something active with someone" on a listen-first day). The
+plain uses now rotate by day number, so two days running never share one, and the AI writer gets exactly
+the same words (`hourUse` in `reading.ts`). The coherence test asserts it.
+
+Also: the AI writer wrote the headline "A steady, even day". "Even" was renamed "Ordinary" as a label, so
+the validator now rejects "even day/morning/afternoon/evening" unless the template draft has it.
+
 ## 5. Known limits, still open
 
 - **Repetition:** the most repeated sentence for one person is "The slow patch runs on until {time}."

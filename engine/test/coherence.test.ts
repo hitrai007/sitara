@@ -6,6 +6,7 @@ import { buildNatal } from "../src/natal.ts";
 import { buildDaily } from "../src/daily.ts";
 import { buildReadings } from "../src/reading.ts";
 import { HOLD_BACK_SKIP, THEME_OFF } from "../src/content.ts";
+import { AREA_USE } from "../src/reading.ts";
 
 const BANNED = /\bleans? (inward, )?towards\b|\bpractical (side|things)\b|\bmoney day\b|\bgains?\b|\bluck\b|\bturning point\b/i;
 const rowOf = (a: string) => (a === "health" || a === "mind" ? "feel" : a);
@@ -37,6 +38,11 @@ test("every reading tells one story: area row first, same direction, named in th
       }
       for (const line of THEME_OFF[r.topic_area]?.[r.theme_good ? "good" : "hold"] ?? []) {
         assert.ok(!hourText.includes(line), `${where}: "${line}" points away from the day's ${r.topic_area} line`);
+      }
+      // Hold-back day: the hour's use is written for that direction (Hitesh, 17 Dec 2026: "household bills"
+      // under "spend only on what you need" read as a clash).
+      if (r.theme_good === false && h.window_lines.best) {
+        assert.ok(AREA_USE[r.topic_area].hold.some((u: string) => hourText.includes(u)), `${where}: hold-back hour use ${h.window_lines.best.text}`);
       }
       assert.ok(!/until tomorrow/.test(h.areas_now.map((a: { text: string }) => a.text).join(" ")), where);
       n++;

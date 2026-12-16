@@ -11,7 +11,7 @@
  "topic_area": "work",
  "theme_good": false,
  "hard": false,
- "notification": "A steady day. 12:09pm is a good hour for small leftover tasks.",
+ "notification": "A steady day. 12:09pm is a good hour for tidying your inbox or desk.",
  "lines_used": [
   "A good hour for {use}.",
   "Small tasks go quickly this morning.",
@@ -26,7 +26,7 @@
  ],
  "home": {
   "headline": "A steady day, with its best hour at 12:09pm.",
-  "summary": "A good hour for small leftover tasks.",
+  "summary": "A good hour for tidying your inbox or desk.",
   "chapters": [
    {
     "label": "Until 12:09pm",
@@ -53,7 +53,7 @@
    "best": {
     "start": "2026-12-04T12:09:40+05:30",
     "end": "2026-12-04T13:06:32+05:30",
-    "text": "Good for small leftover tasks."
+    "text": "Good for tidying your inbox or desk."
    },
    "avoid": {
     "start": "2026-12-04T10:44:22+05:30",
@@ -108,7 +108,7 @@
    "label": "Tomorrow's hour",
    "start": "2026-12-05T08:22:43+05:30",
    "end": "2026-12-05T09:19:33+05:30",
-   "text": "Good for doing something active with someone."
+   "text": "Good for a short, kind message to someone."
   },
   "parts": [
    {
@@ -129,7 +129,7 @@
     "end": "2026-12-04T17:00:00+05:30",
     "feel": "Slow, then clear",
     "band": "steady",
-    "line": "The slow patch runs on until 12:09pm. Then the clearest part of the day from 12:09pm, a good time for small leftover tasks."
+    "line": "The slow patch runs on until 12:09pm. Then the clearest part of the day from 12:09pm, a good time for tidying your inbox or desk."
    },
    {
     "id": "evening",
@@ -213,7 +213,7 @@
  },
  "home_third": {
   "headline": "A steady day, with its best hour at 12:09pm.",
-  "summary": "A good hour for small leftover tasks.",
+  "summary": "A good hour for tidying their inbox or desk.",
   "chapters": [
    {
     "label": "Until 12:09pm",
@@ -240,7 +240,7 @@
    "best": {
     "start": "2026-12-04T12:09:40+05:30",
     "end": "2026-12-04T13:06:32+05:30",
-    "text": "Good for small leftover tasks."
+    "text": "Good for tidying their inbox or desk."
    },
    "avoid": {
     "start": "2026-12-04T10:44:22+05:30",
@@ -295,7 +295,7 @@
    "label": "Tomorrow's hour",
    "start": "2026-12-05T08:22:43+05:30",
    "end": "2026-12-05T09:19:33+05:30",
-   "text": "Good for doing something active with someone."
+   "text": "Good for a short, kind message to someone."
   },
   "parts": [
    {
@@ -316,7 +316,7 @@
     "end": "2026-12-04T17:00:00+05:30",
     "feel": "Slow, then clear",
     "band": "steady",
-    "line": "The slow patch runs on until 12:09pm. Then the clearest part of the day from 12:09pm, a good time for small leftover tasks."
+    "line": "The slow patch runs on until 12:09pm. Then the clearest part of the day from 12:09pm, a good time for tidying their inbox or desk."
    },
    {
     "id": "evening",

@@ -66,7 +66,7 @@
    "best": {
     "start": "2026-12-03T14:59:56+05:30",
     "end": "2026-12-03T15:56:49+05:30",
-    "text": "Good for sharing work you are proud of."
+    "text": "Good for small leftover tasks."
    },
    "avoid": {
     "start": "2026-12-03T13:34:36+05:30",
@@ -126,7 +126,7 @@
    "label": "Tomorrow's hour",
    "start": "2026-12-04T12:09:40+05:30",
    "end": "2026-12-04T13:06:32+05:30",
-   "text": "Good for sharing work you are proud of."
+   "text": "Good for tidying your inbox or desk."
   },
   "parts": [
    {
@@ -147,7 +147,7 @@
     "end": "2026-12-03T17:00:00+05:30",
     "feel": "Slow, then clear",
     "band": "steady",
-    "line": "A slow patch from 1:34pm to 2:59pm, for routine tasks. Then the clearest part of the day from 2:59pm, a good time for sharing work you are proud of."
+    "line": "A slow patch from 1:34pm to 2:59pm, for routine tasks. Then the clearest part of the day from 2:59pm, a good time for small leftover tasks."
    },
    {
     "id": "evening",
@@ -275,7 +275,7 @@
    "best": {
     "start": "2026-12-03T14:59:56+05:30",
     "end": "2026-12-03T15:56:49+05:30",
-    "text": "Good for sharing work they are proud of."
+    "text": "Good for small leftover tasks."
    },
    "avoid": {
     "start": "2026-12-03T13:34:36+05:30",
@@ -335,7 +335,7 @@
    "label": "Tomorrow's hour",
    "start": "2026-12-04T12:09:40+05:30",
    "end": "2026-12-04T13:06:32+05:30",
-   "text": "Good for sharing work they are proud of."
+   "text": "Good for tidying their inbox or desk."
   },
   "parts": [
    {
@@ -356,7 +356,7 @@
     "end": "2026-12-03T17:00:00+05:30",
     "feel": "Slow, then clear",
     "band": "steady",
-    "line": "A slow patch from 1:34pm to 2:59pm, for routine tasks. Then the clearest part of the day from 2:59pm, a good time for sharing work they are proud of."
+    "line": "A slow patch from 1:34pm to 2:59pm, for routine tasks. Then the clearest part of the day from 2:59pm, a good time for small leftover tasks."
    },
    {
     "id": "evening",

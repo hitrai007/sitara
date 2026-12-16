@@ -63,7 +63,7 @@
    "best": {
     "start": "2026-12-02T09:18:08+05:30",
     "end": "2026-12-02T10:15:03+05:30",
-    "text": "Good for a small kind gesture for someone."
+    "text": "Good for a short, kind message to someone."
    },
    "avoid": {
     "start": "2026-12-02T12:08:53+05:30",
@@ -123,7 +123,7 @@
    "label": "Tomorrow's hour",
    "start": "2026-12-03T14:59:56+05:30",
    "end": "2026-12-03T15:56:49+05:30",
-   "text": "Good for sharing work you are proud of."
+   "text": "Good for small leftover tasks."
   },
   "parts": [
    {
@@ -134,7 +134,7 @@
     "end": "2026-12-02T12:00:00+05:30",
     "feel": "Easy",
     "band": "good",
-    "line": "The clearest part of the day from 9:18am, a good time for a small kind gesture for someone."
+    "line": "The clearest part of the day from 9:18am, a good time for a short, kind message to someone."
    },
    {
     "id": "afternoon",
@@ -268,7 +268,7 @@
    "best": {
     "start": "2026-12-02T09:18:08+05:30",
     "end": "2026-12-02T10:15:03+05:30",
-    "text": "Good for a small kind gesture for someone."
+    "text": "Good for a short, kind message to someone."
    },
    "avoid": {
     "start": "2026-12-02T12:08:53+05:30",
@@ -328,7 +328,7 @@
    "label": "Tomorrow's hour",
    "start": "2026-12-03T14:59:56+05:30",
    "end": "2026-12-03T15:56:49+05:30",
-   "text": "Good for sharing work they are proud of."
+   "text": "Good for small leftover tasks."
   },
   "parts": [
    {
@@ -339,7 +339,7 @@
     "end": "2026-12-02T12:00:00+05:30",
     "feel": "Easy",
     "band": "good",
-    "line": "The clearest part of the day from 9:18am, a good time for a small kind gesture for someone."
+    "line": "The clearest part of the day from 9:18am, a good time for a short, kind message to someone."
    },
    {
     "id": "afternoon",

@@ -930,10 +930,12 @@ today (always the day's area, same direction, action label from `WORD`), and not
 
 **What the rules layer adds** (`rules.ts`, `scoreDay`):
 - `theme_good`: direction of the day's area (row value above zero).
-- `theme_use`: the best hour's own line for the day's area (`HOUR_LINES[lord].theme[area]`), only if it
+- `theme_use`: the best hour's own line for the day's area (`HOUR_LINES[lord].theme[area]`), only on a
+  good day (never on a hold-back day: those always get a use written for that direction), only if it
   fits the time of day, is not in a skip list, and was not used in the last 7 days; else null, and
-  `reading.ts` names the area from `AREA_USE` (3 per area and direction, picked by person and date only,
-  so the "Tomorrow's hour" preview matches tomorrow's reading). The good hour row and the memory
+  `reading.ts` names the area from `AREA_USE` (3 per area and direction, the next one each day by day
+  number, so two days running differ and the "Tomorrow's hour" preview matches tomorrow's reading;
+  `hourUse()` gives the AI writer the same words). The good hour row and the memory
   (`good_for`) use the same words.
 - Skip lists in `content.ts`: `HOLD_BACK_SKIP` (hour uses that push a hold-back area forward, for
   example "choosing a gift" on a go-easy money day), `GOOD_DAY_SKIP` ("rest and a slower pace" on a

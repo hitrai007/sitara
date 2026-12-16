@@ -11,7 +11,7 @@
  "topic_area": "work",
  "theme_good": false,
  "hard": false,
- "notification": "An ordinary day. 10:28am is a good hour for steady, careful work.",
+ "notification": "An ordinary day. 10:28am is a good hour for finishing a task you've started.",
  "lines_used": [
   "That hour suits {use}.",
   "An ordinary afternoon, good for routine tasks.",
@@ -26,7 +26,7 @@
  ],
  "home": {
   "headline": "An ordinary day. Its clearest hour is 10:28am.",
-  "summary": "That hour suits steady, careful work.",
+  "summary": "That hour suits finishing a task you've started.",
   "chapters": [
    {
     "label": "Until 10:28am",
@@ -46,7 +46,7 @@
    "best": {
     "start": "2026-12-06T10:28:21+05:30",
     "end": "2026-12-06T11:20:11+05:30",
-    "text": "Good for steady, careful work."
+    "text": "Good for finishing a task you've started."
    },
    "avoid": {
     "start": "2026-12-06T16:05:13+05:30",
@@ -112,7 +112,7 @@
     "end": "2026-12-06T12:00:00+05:30",
     "feel": "Easy",
     "band": "good",
-    "line": "The clearest part of the day from 10:28am, a good time for steady, careful work."
+    "line": "The clearest part of the day from 10:28am, a good time for finishing a task you've started."
    },
    {
     "id": "afternoon",
@@ -179,7 +179,7 @@
  },
  "home_third": {
   "headline": "An ordinary day. Its clearest hour is 10:28am.",
-  "summary": "That hour suits steady, careful work.",
+  "summary": "That hour suits finishing a task they've started.",
   "chapters": [
    {
     "label": "Until 10:28am",
@@ -199,7 +199,7 @@
    "best": {
     "start": "2026-12-06T10:28:21+05:30",
     "end": "2026-12-06T11:20:11+05:30",
-    "text": "Good for steady, careful work."
+    "text": "Good for finishing a task they've started."
    },
    "avoid": {
     "start": "2026-12-06T16:05:13+05:30",
@@ -265,7 +265,7 @@
     "end": "2026-12-06T12:00:00+05:30",
     "feel": "Easy",
     "band": "good",
-    "line": "The clearest part of the day from 10:28am, a good time for steady, careful work."
+    "line": "The clearest part of the day from 10:28am, a good time for finishing a task they've started."
    },
    {
     "id": "afternoon",

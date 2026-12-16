@@ -342,6 +342,15 @@ const PART_META = {
 } as const;
 const AREA_NAME: Record<ShownArea, string> = { love: "People", work: "Work", money: "Money", feel: "How you feel" };
 const key = (a: string, pos: boolean) => `${a}:${pos}`;
+/** What the good hour suits: the hour's own line for the day's area (good days only, rules.ts), else a
+ *  plain use written for the area and its direction. Picked by person and date only, so "Tomorrow's good
+ *  hour" shown today matches the next day's own reading, and the AI writer gets the same words. */
+export function hourUse(b: DayBrief): string {
+  const uses = AREA_USE[b.topic_area][b.theme_good === false ? "hold" : "good"];
+  // Next line each day (by day number, offset per person), so two days running never share it.
+  const day = Math.floor(Date.parse(b.date + "T12:00:00Z") / 86400e3);
+  return b.theme_use ?? uses[(day + pickIndex(uses.length, b.user_id, "", "area_use")) % uses.length];
+}
 /** Row labels in What moved today (17 Dec 2026): short actions, never a bare mood word. "Money · good"
  *  read as money coming in, or as an order to spend (Hitesh). "mind" is the How you feel row on a day
  *  whose area is thoughts and plans. */
@@ -406,8 +415,7 @@ export function renderReading(b: DayBrief, firstName: string, prev: any | null, 
   const fill = (s: string) => s.startsWith("@") ? pick(s.slice(1)) : s;
   // Picked by person and date only (not by the last 7 days), so "Tomorrow's good hour" shown today is
   // the same line the next day's own reading has.
-  const uses = AREA_USE[b.topic_area][b.theme_good === false ? "hold" : "good"];
-  const suits = b.theme_use ?? uses[pickIndex(uses.length, b.user_id, b.date, "area_use")];
+  const suits = hourUse(b);
   // A split day that starts slower on paper but whose morning still bands easy reads as a good day,
   // so the headline never says "slow start" above "An easy start" (Grok review, days 1 and 16).
   const easyMorning = split && after.v > before.v && ["good", "strong"].includes(b.parts[0]?.band);
