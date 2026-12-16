@@ -8,9 +8,12 @@ Versions match `app/pubspec.yaml` and annotated git tags. Details for developers
 Details and the why for each: `docs/NEXT-BUILD.md`, section 1.0.5.
 
 - **Welcome screen, build 31 (16 Dec 2026, built for Hitesh to try, not uploaded)**: the stars meet and
-  become the bindu on the left, and the words rise under it, higher on the screen. A tap skips the wait. In build 30 the words were centred and came first.
+  become the bindu on the left, then the words come one at a time under it: "How is your day?" as the
+  headline, the promise below it in two smaller lines, then Begin. A tap skips to the end. Invites keep
+  their own words with the same look and timing. In build 30 the words were centred and came first; the
+  first build 31 (16 Dec, 11:59pm) still showed one big block of text at once, which Hitesh sent back.
 - **A welcome screen that says what Sitara does**: "See how today is likely to feel, and the hour that
-  suits you best." under a small "How is your day?", then Begin. Nothing else on it.
+  suits you best." with "How is your day?", then Begin. Nothing else on it.
 - **Consent moves to the birth date screen**: the same approved line sits under Continue there, and that
   tap is the agreement. Nothing is counted or sent before it.
 - **Setup counts go as they happen**, so people who stop halfway through setup are seen

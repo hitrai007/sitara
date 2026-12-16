@@ -33,7 +33,7 @@ why it is that way: `docs/HANDBOOK.md` section 8.1.
 | Name | On screen | What it is | Code |
 | --- | --- | --- | --- |
 | Launch mark | The Sitara mark on paper | The splash while the app starts, on every open. | `widgets/launch_mark.dart` |
-| Intro (the welcome screen) | "See how today is likely to feel, and the hour that suits you best." + Begin | First page. Stars gather into the bindu. A small "How is your day?" above the headline. No consent line since 1.0.5. | `intro_step.dart` |
+| Intro (the welcome screen) | "How is your day?", then "See how today is likely to feel, and the hour that suits you best." in two smaller lines + Begin | First page. Stars gather into the bindu, then each piece arrives on its own (build 31). No consent line since 1.0.5. | `intro_step.dart` |
 | Intro (invite) | "Riya wants to find your shared hour" | The Intro when the install came from an invite link. | `intro_step.dart` |
 | Intro (birth time ask) | "Riya asked for your birth time" | The Intro when Riya asked for your birth time. Date and place come pre-filled. | `intro_step.dart` |
 | Name step | "What should we call you?" | First name. | `intro_step.dart` |

@@ -26,8 +26,8 @@ class IntroStars extends StatefulWidget {
   static const twinkleFor = 1.3;
   static const gatherFor = 1.7;
 
-  /// When the stars meet: the Bindu forms here, and the words under it start to rise.
-  static const meetAt = Duration(milliseconds: 2650);
+  /// When the stars meet: the Bindu forms here, and the headline under it starts to rise.
+  static const meetAt = Duration(milliseconds: 2900);
 
   @override
   State<IntroStars> createState() => _IntroStarsState();

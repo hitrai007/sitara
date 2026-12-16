@@ -42,8 +42,8 @@ curiosity), not only after the 7am push, so nothing is anchored to mornings.
 
 One input per screen, with small reveals between them.
 
-1. **Intro.** "Sitara", "How is your day?", "What the day ahead is like, and when it turns." One
-   quiet consent line for birth data (D12).
+1. **Intro.** "Sitara", "How is your day?", "See how today is likely to feel, and the hour that suits you
+   best.", then Begin. The consent line for birth data (D12) is on the date of birth screen since 1.0.5.
 2. **Name.**
 3. **Date of birth**, then a **Sun sign reveal** (Western Sun sign from the date, labelled "Sun sign").
 4. **Time of birth**, with an **"I don't know"** path. Fallback ladder from the rules doc: exact

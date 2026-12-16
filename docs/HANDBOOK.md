@@ -378,13 +378,28 @@ to one point on the left (1.7 s), each leaving at its own moment but all arrivin
 make the Bindu**: they stay lit all the way in, nothing shows at that point before they meet, and the
 Bindu grows as each star joins it. Then it breathes on a 4.5 s cycle. (Until 16 Dec 2026 the stars faded
 out on the way while the Bindu was already fading in; Hitesh saw that it broke the story.) **The words
-arrive with the Bindu** (build 31, Hitesh 16 Dec 2026): only the wordmark and the stars show at first,
-the text rises under the Bindu when the stars meet, at about 2.7 s (`IntroStars.meetAt`), then Begin; all is in
-place by about 4.5 s. **A tap anywhere skips the wait**: the stars finish six times quicker and the words
-rise at once; Begin cannot be pressed while it is unseen. With Reduce Motion or a screen reader on there
-is no wait. The text is left-aligned under the Bindu and sits high, close under the wordmark, because
-lower down the space the stars left behind looked empty. Build 30 had centred the words and showed them
-before the Bindu. The stars took 2.6 s and 2.4 s before; they are shorter because the words wait, and
+arrive one at a time, after the Bindu** (build 31, Hitesh 17 Dec 2026). Times are from when the screen opens:
+
+| When | What arrives | Look |
+| --- | --- | --- |
+| 0 s | The wordmark and the stars, nothing else | |
+| 2.9 s | "How is your day?", the headline, as the Bindu forms (`IntroStars.meetAt`) | Fraunces, 8.4% of the screen's width (about 33), ink |
+| 4.1 s | "See how today is likely to feel," | Fraunces, 5.1% of the width (about 20), line height 1.4, soft ink |
+| 4.85 s | "and the hour that suits you best." | the same |
+| 5.85 s | Begin | in place by about 7 s |
+
+Each fades in and rises by 2.5% of the width over 1.1 s (`Cubic(.2, .7, .2, 1)`), and all run on one clock
+(`_clock` in `intro_step.dart`), so an invite whose words load late does not start the wait again. Sizes stop
+growing at a width of 480. Why: in the first build 31 the question was a small line over a four-line
+promise in headline size, and everything came together at 2.7 s. On his phone Hitesh saw "this whole block of text
+coming at once". Now the question leads, the promise is its quieter answer, and each has a moment alone.
+There is no word-by-word reveal (parked, `docs/NEXT-BUILD.md` 1.0.5 item 9). **The two invite versions keep their own
+words but use the same look and times**: the small "from Riya" line comes with the headline, the explanation at
+4.1 s, "Riya won't see your birth time" at 4.85 s. **A tap anywhere skips to the end**: the stars hurry and the
+rest follows in the same order within half a second; Begin cannot be pressed while it is unseen. With Reduce Motion or
+a screen reader on, the finished screen shows at once. The text is left-aligned under the Bindu, and the group is
+centred about 40% down the screen, because lower down the space the stars left behind looked empty. Build 30 had
+centred the words and showed them before the Bindu. The stars took 2.6 s and 2.4 s before; they are shorter because the words wait, and
 Hitesh asked for both to be a bit quicker (16 Dec 2026). With "remove animations" on, only the still Bindu shows. On the Sun and Moon sign reveals the dots form that sign's constellation (`Constellation`,
 simplified real star patterns in `widgets/constellation.dart`), centred in the open space directly
 above the sign word: they drift in, settle, link up, hold a beat, then soften. The text stays clean. Loading uses `ConvergingDots`. Home
@@ -883,7 +898,7 @@ including `moon_sign_options` when the birth time is unknown.
 
 | Step | Widget | What it does |
 | --- | --- | --- |
-| Intro (the welcome screen) | `IntroStep` | Since 1.0.5 (approved 15 Dec 2026; `docs/NEXT-BUILD.md` 1.0.5 item 9): centred "sitara" wordmark image at the top, the stars gathering into the bindu, a small dusk line "How is your day?" (body 17), the headline "See how today is likely to feel, and the hour that suits you best." (Fraunces 34, line height 1.16), and Begin. Nothing else: the old line "What the day ahead is like, and when it turns." did not say what the app does, and people from the store quit here. The two invite versions keep their own words ("Riya asked for your birth time", "Riya wants to find your shared hour"). No consent line here any more, and nothing is logged. |
+| Intro (the welcome screen) | `IntroStep` | Since 1.0.5 (approved 15 Dec 2026; `docs/NEXT-BUILD.md` 1.0.5 item 9): small "sitara" wordmark at the top left, the stars gathering into the bindu, then one at a time the headline "How is your day?", the smaller promise "See how today is likely to feel," / "and the hour that suits you best." and Begin (sizes and times in 4.2; changed in build 31, when the promise stopped being the headline). Nothing else: the old line "What the day ahead is like, and when it turns." did not say what the app does, and people from the store quit here. The two invite versions keep their own words ("Riya asked for your birth time", "Riya wants to find your shared hour"). No consent line here any more, and nothing is logged. |
 | Name | `NameStep` | Single text field, Fraunces 30. The keyboard opens 600ms after the screen appears (once the cross-fade is over), not on its first frame; tapping the field sooner works as usual. Continue enabled when non-empty. Continue and Back first close the keyboard and wait until it is fully down (at most 1 s, read from `View.of(context).viewInsets`) before moving on, so the keyboard never moves while a screen fades (1.0.2, the real stutter fix; 4.2 explains why and why v0.9.7's wait did nothing). `test/onboarding_keyboard_test.dart` covers both. |
 | Date of birth | `DobStep` | Cupertino wheel (day, month, year), 1920 to today, default 15 Jan 1995. Saves `dob`. Since 1.0.5 the one quiet consent line (D12, D83) sits under Continue, centred, body 12: "By continuing, you agree that your birth details are kept in your private account so Sitara can write your day. Delete them any time in Settings." ("Settings" tinted dusk, not a link). This is the first screen that asks for a birth detail, so its Continue is the agreement. Since v0.9.7 turning the wheel only stores the date; it no longer rebuilds the screen on every tick (the same for the birth time wheel). |
 | Sun sign reveal | `SunRevealStep` | Western (tropical) Sun sign from `tropicalSunSign`, computed on the phone from the date alone; gold star mark, nickname and trait line from `traits.json`. Western on purpose (D90, section 3). |
@@ -2775,7 +2790,7 @@ slow motion theme, honest notification copy, Supabase anonymous accounts. Every 
 
 | Date | Tag | What changed |
 | --- | --- | --- |
-| 16 Dec 2026 | 1.0.5 (build 31, built to try, not uploaded) | Welcome screen: the stars make the bindu, the words rise under it on the left and sit higher, tap to skip (4.2). Kinder words in "You and Riya" (`docs/pair-view.md`). Times on one line. The note confirmation leaves by itself. No server change |
+| 16 Dec 2026 | 1.0.5 (build 31, built to try, not uploaded) | Welcome screen: the stars make the bindu, then "How is your day?" as the headline, the promise in two smaller lines and Begin arrive one at a time, on the left, tap to skip (4.2). Kinder words in "You and Riya" (`docs/pair-view.md`). Times on one line. The note confirmation leaves by itself. No server change |
 | 15 Dec 2026 | v1.0.5 (build 30; SQL 0012 run and person v13, events v8, notify v6 deployed 16 Dec; TestFlight 16 Dec; not released) | Welcome screen that says what Sitara does; consent line and agreement moved to the birth date screen; nothing counted before consent, setup events sent as they happen; daily note "When my good hour starts" option asked once after the first reading (SQL 0012 `note_mode`, `notify` `hourMinutes`); note registration fix (PR 23); friend who deleted their data returns to "added by you" (`person` `link_gone`); re-join without duplicates (SQL 0012 `accept_invite`, `sameFriend`); pair line glow for people added with a birth time; accounts unopened 12 months deleted (SQL 0012 cron); "Your people" and "Where you are today" titles (PR 19). `docs/NEXT-BUILD.md` 1.0.5 |
 | 30 Nov 2026 | | Repo set up: CLAUDE.md, PRD, contracts, mocks, accuracy kit, Flutter scaffold written before Flutter was installed |
 | 1 Dec 2026 | v0.1.0 | First run on emulator; Android folder generated; copy and layout iterations from Hitesh's reviews |
