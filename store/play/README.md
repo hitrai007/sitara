@@ -7,13 +7,25 @@ If the listing changes in the Console, change it here too, so this folder is alw
 | Console field | File | Limits Play sets |
 | --- | --- | --- |
 | App name | (typed) `Sitara: How is your day?` | 30 characters (24 used) |
-| Short description | `short-description.txt` | 80 characters (67 used) |
-| Full description | `full-description.txt` | 4,000 characters (about 930 used; kept short on purpose, Hitesh 4 Dec 2026: calm and premium, no jargon) |
+| Short description | `short-description.txt` | 80 characters (66 used) |
+| Full description | `full-description.txt` (same text as the App Store description since 16 Dec 2026) | 4,000 characters (959 used; kept short on purpose, Hitesh 4 Dec 2026: calm and premium, no jargon) |
 | App icon | `app-icon-512.png` (source `app-icon-512.svg`) | 512x512 PNG, up to 1 MB (11 KB) |
-| Feature graphic | `feature-graphic-1024x500.png` | 1024x500 PNG or JPEG, up to 15 MB |
-| Phone screenshots | `screenshots/01` to `08` | 2 to 8, 9:16 or 16:9, each side 320 to 3,840 px; at least 4 at 1080 px or more to be eligible for promotion. Ours: 8 at 1080x1920 |
+| Feature graphic | `feature-graphic-1024x500.png` (source `feature-graphic-1024x500.html`) | 1024x500 PNG or JPEG, up to 15 MB |
+| Phone screenshots | `screenshots/01` to `05` | 2 to 8, 9:16 or 16:9, each side 320 to 3,840 px; at least 4 at 1080 px or more to be eligible for promotion. Ours: 5 at 1080x1920 |
 
 Skipped on purpose (optional): video, foldable, tablet, Chromebook and XR screenshots.
+
+## Same story as the App Store (16 Dec 2026)
+
+On 15 Dec 2026 Hitesh reworked the App Store listing story (rules and reasons in
+`store/appstore/README.md`, "The listing story"). On 16 Dec he asked for the same on Play, so Play now
+matches it before the production application (19 Dec 2026): short description = the welcome screen's
+headline "See how today is likely to feel, and the hour that suits you best." (Play has no subtitle);
+full description = the App Store description; the same five screenshots and captions, in the same
+order; and a feature graphic that is the App Store search card at 1024x500 ("How is your day?" /
+"Slow until 1pm, then lighter." / "Your best hour: 1:03 to 1:54pm"). The rules that came with it:
+captions name what the app does, never a feeling ("said kindly", "calm, plain words") and never "free";
+the Yesterday check-in and the share card are not reasons to download, so they are no longer sold.
 
 ## The copy, and the rules it follows
 
@@ -41,8 +53,11 @@ The descriptions use the app's own voice (`docs/voice-guide.md`, HANDBOOK sectio
   the edges. Play shows the whole 512 square with only rounded corners, so the unscaled mark looked
   small next to other apps. Scaling it 1.4 times makes it read about as large on Play as on a phone's
   home screen. Same shapes and colours; nothing redrawn.
-- **Feature graphic:** the brand kit's `04-dev-and-store/google-play/feature-graphic-1024x500.png`
-  unchanged: wordmark, "How is your day?" with "day" in lavender, and the faint day arc with the Bindu dot.
+- **Feature graphic:** since 16 Dec 2026 the App Store search card at 1024x500: wordmark, the small
+  lavender question "How is your day?", the sample answer "Slow until 1pm, then lighter." (only
+  "lighter" in lavender), "Your best hour: 1:03 to 1:54pm", and the faint day arc with the Bindu dot.
+  The sample day is illustrative, in the engine's own wording. Rebuild by rendering
+  `feature-graphic-1024x500.html` at 1024x500. (Before: the brand kit's plain "How is your day?" graphic.)
 
 ## The screenshots
 
@@ -52,14 +67,15 @@ Fraunces, on a slightly darker paper background.
 
 | File | Caption | What the screen is |
 | --- | --- | --- |
-| `01-today.png` | How your day will feel, and when it turns. | Today, a strong day (James, London, 9am) |
-| `02-hard-days.png` | Hard days, said kindly. It's the sky, not you. | Today, a hard day (Meera, Delhi, 10am) |
-| `03-day-in-parts.png` | The whole day, part by part. | The day in parts, with a Night part |
-| `04-small-thing.png` | One small, free thing for today. | What moved today, and the remedy |
-| `05-why-this.png` | The reasons, in plain words. | Why this reading, open: Moon and Sun sign chips, tagged reasons |
-| `06-you-and-a-friend.png` | Find the hour you share with someone close. | You and Riya, with the shared good hour |
-| `07-yesterday.png` | Tell Sitara how yesterday really felt. | Yesterday check-in (Easy, Mixed, Hard) |
-| `08-share-card.png` | Share your day as a simple card. | The share card |
+| `01-today.png` | How today is likely to feel, and your best hour. | Today, a good day with the best hour (James, London) |
+| `02-you-and-a-friend.png` | Find the hour that suits you and someone close. | You and Riya, with the shared good hour |
+| `03-hard-days.png` | Heavy day? It's the day, not you. See when it eases. | Today, a heavy start that lifts at 1:03pm (Meera, Delhi) |
+| `04-day-in-parts.png` | Plan around the easier part of your day. | The day in parts, with a Night part |
+| `05-why-this.png` | See the reason behind every reading. | Why this reading, open: Moon and Sun sign chips, tagged reasons |
+
+Dropped on 16 Dec 2026: one small thing, Yesterday, share card. The 16 Dec set was made by redrawing
+only the captions on the 11 Dec screens (`node tools/store-screens/recaption.js <old> <out> play`), so
+the screens themselves are unchanged.
 
 **Honest by construction.** The people are made up (James, Meera and Riya, from `mocks/`), and so is
 Riya's birth time. Everything they read is what the live engine writes for those charts and dates

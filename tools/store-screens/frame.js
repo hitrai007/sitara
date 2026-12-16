@@ -5,16 +5,14 @@
 const {chromium}=require('playwright'); const fs=require('fs');
 const preset=process.argv[2]||'play'; const OUT=process.argv[3]||'out';
 const P={
+ // Play: same story as the App Store since 16 Dec 2026 (store/play/README.md).
  play:{W:1080,H:1920,capTop:120,capH:230,font:68,side:90,cardX:60,cardTop:420,cardW:960,radius:52,
   shots:[
-   ['01-today','How your day will feel, and <em>when it turns.</em>'],
-   ['02-hard-days','Hard days, said kindly. <em>It’s the sky, not you.</em>'],
-   ['03-day-in-parts','The whole day, <em>part by part.</em>'],
-   ['04-small-thing','One small, <em>free</em> thing for today.'],
-   ['05-why-this','The reasons, <em>in plain words.</em>'],
-   ['06-you-and-a-friend','Find the hour you share with <em>someone close.</em>'],
-   ['07-yesterday','Tell Sitara how <em>yesterday</em> really felt.'],
-   ['08-share-card','Share your day as a <em>simple card.</em>']]},
+   ['01-today','How today is likely to feel, and your <em>best hour.</em>'],
+   ['02-you-and-a-friend','Find the hour that suits you and <em>someone close.</em>'],
+   ['03-hard-days','Heavy day? It’s the day, not you. <em>See when it eases.</em>'],
+   ['04-day-in-parts','Plan around the <em>easier part</em> of your day.'],
+   ['05-why-this','See the <em>reason</em> behind every reading.']]},
  // App Store captions and order decided by Hitesh 15 Dec 2026 (store/appstore/README.md, "The listing story").
  ios:{W:1320,H:2868,capTop:250,capH:330,font:88,side:110,cardX:72,cardTop:660,cardW:1176,radius:64,
   shots:[

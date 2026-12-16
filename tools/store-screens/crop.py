@@ -1,7 +1,7 @@
 """Cut the 960 px wide raw captures into the screens that frame.js puts in a card.
 
 Usage (from this folder, after capture.js):
-  python3 crop.py play   -> crops/play/1..8.png, 960x1520 (Google Play, 1080x1920 frames)
+  python3 crop.py play   -> crops/play/1..5.png, 960x1520 (Google Play, 1080x1920 frames)
   python3 crop.py ios    -> crops/ios/1..5.png,  960x1840 (App Store, 1320x2868 frames)
 
 Pixel offsets fit 1.0.4 and the 3 to 5 Dec 2026 days from make_data.ts; re-check by eye if the mocks or the layout change.
@@ -18,14 +18,11 @@ preset = sys.argv[1] if len(sys.argv) > 1 else "play"
 # edge and features that are not live stay out (Ask Sitara, "How you two really are together").
 PLAY = dict(h=1520, shots=[
     ("1", "jtall.png", 0, 1450),         # Today, a good day (James, London)
-    ("2", "mtall.png", 0, None),         # A hard day said kindly (Meera, Delhi)
-    ("3", "mtall.png", 1480, 2790),      # The day in parts
-    ("4", "jtall.png", 2380, 3850),      # What moved today + one small thing
+    ("2", "friend.png", 250, None),      # You and Riya: the hour and the day together
+    ("3", "mtall.png", 0, None),         # A heavy start (Meera, Delhi)
+    ("4", "mtall.png", 1480, 2790),      # The day in parts
     ("5", "jwhy.png", 3640, 5060),       # Why this reading, opened
-    ("6", "friend.png", 250, None),      # You and Riya: the hour and the day together
-    ("7", "yesterday.png", 0, None),     # Yesterday check-in
-    ("8", "share_play.png", 0, None),    # Share card
-])
+])  # 16 Dec 2026: same five as the App Store (store/play/README.md)
 # App Store: lead with what is distinct (guideline 4.3(b)): the good hour, then the shared hour.
 IOS = dict(h=1840, shots=[
     ("1", "jtall.png", -30, None),
