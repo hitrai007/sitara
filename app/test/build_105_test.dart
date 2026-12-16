@@ -103,6 +103,22 @@ void main() {
       expect(find.text('Begin'), findsOneWidget);
       expect(find.textContaining('By continuing'), findsNothing);
       expect(LocalStore.instance.consentAt, isNull);
+      await tester.pump(const Duration(seconds: 4)); // the words wait for the bindu
+    });
+
+    testWidgets('the words arrive with the bindu, on the left under it (build 31)', (tester) async {
+      await pump(tester, IntroStep(onBegin: () {}));
+      final headline = find.text('See how today is likely to feel, and the hour that suits you best.');
+      double seen() => tester
+          .widget<FadeTransition>(find.ancestor(of: headline, matching: find.byType(FadeTransition)).first)
+          .opacity
+          .value;
+      expect(seen(), 0, reason: '2 seconds in, the stars still have the screen to themselves');
+      await tester.pump(const Duration(milliseconds: 1000));
+      await tester.pump(const Duration(milliseconds: 1200));
+      await tester.pump(const Duration(milliseconds: 500));
+      expect(seen(), 1);
+      expect(tester.getTopLeft(headline).dx, tester.getTopLeft(find.text('How is your day?')).dx);
     });
 
     testWidgets('the birth date screen carries the consent line under Continue', (tester) async {

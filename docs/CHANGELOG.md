@@ -7,6 +7,8 @@ Versions match `app/pubspec.yaml` and annotated git tags. Details for developers
 
 Details and the why for each: `docs/NEXT-BUILD.md`, section 1.0.5.
 
+- **Welcome screen, build 31 (16 Dec 2026, built for Hitesh to try, not uploaded)**: the stars gather into the
+  bindu on the left, and the words rise under it as it lands. In build 30 the words were centred and came first.
 - **A welcome screen that says what Sitara does**: "See how today is likely to feel, and the hour that
   suits you best." under a small "How is your day?", then Begin. Nothing else on it.
 - **Consent moves to the birth date screen**: the same approved line sits under Continue there, and that

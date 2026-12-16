@@ -373,9 +373,14 @@ there is. `Starfield` dots drift a few pixels per second on independent slow pat
 periods since v0.6.0, about 40% quicker than v0.5.0), as if through a thick liquid, on
 onboarding. **The intro** (next build, approved by Hitesh 3 Dec 2026, after Richa read the old drift
 as dirt on the screen) uses `IntroStars` instead: 16 soft dots with a faint glow, only above the
-headline, twinkle in at staggered times from the first fraction of a second (2.6 s), then glide on a
-gentle curve into one lavender point, the Bindu, just above "How is your day?" (2.4 s), which then
-breathes on a 4.5 s cycle. With "remove animations" on, only the still Bindu shows. On the Sun and Moon sign reveals the dots form that sign's constellation (`Constellation`,
+headline, twinkle in at staggered times from the first fraction of a second (1.6 s), then glide on a
+gentle curve into one lavender point, the Bindu, on the left just above the words (1.6 s), which then
+breathes on a 4.5 s cycle. **The words arrive with the Bindu** (build 31, Hitesh 16 Dec 2026): only the
+wordmark and the stars show at first, the text rises under the Bindu from 2.1 s as it forms
+(`IntroStars.wordsAt`), Begin follows, and everything is in place by about 4 s. The text is left-aligned
+so it sits under the Bindu. Build 30 had centred the words while the Bindu still landed on the left, and
+showed them about 4 s before it, so the two looked unrelated. The stars were 2.6 s and 2.4 s before;
+they are shorter because the words now wait for them. With "remove animations" on, only the still Bindu shows. On the Sun and Moon sign reveals the dots form that sign's constellation (`Constellation`,
 simplified real star patterns in `widgets/constellation.dart`), centred in the open space directly
 above the sign word: they drift in, settle, link up, hold a beat, then soften. The text stays clean. Loading uses `ConvergingDots`. Home
 has the `DayArc` with the Bindu dot at now and no drifting dots at all (removed 4 Dec 2026: on
@@ -2759,6 +2764,7 @@ slow motion theme, honest notification copy, Supabase anonymous accounts. Every 
 
 | Date | Tag | What changed |
 | --- | --- | --- |
+| 16 Dec 2026 | 1.0.5 (build 31, built to try, not uploaded) | Welcome screen only: words left-aligned under the bindu and rising as it lands, stars 3.2 s instead of 5 s (4.2). No server change |
 | 15 Dec 2026 | v1.0.5 (build 30; SQL 0012 run and person v13, events v8, notify v6 deployed 16 Dec; TestFlight 16 Dec; not released) | Welcome screen that says what Sitara does; consent line and agreement moved to the birth date screen; nothing counted before consent, setup events sent as they happen; daily note "When my good hour starts" option asked once after the first reading (SQL 0012 `note_mode`, `notify` `hourMinutes`); note registration fix (PR 23); friend who deleted their data returns to "added by you" (`person` `link_gone`); re-join without duplicates (SQL 0012 `accept_invite`, `sameFriend`); pair line glow for people added with a birth time; accounts unopened 12 months deleted (SQL 0012 cron); "Your people" and "Where you are today" titles (PR 19). `docs/NEXT-BUILD.md` 1.0.5 |
 | 30 Nov 2026 | | Repo set up: CLAUDE.md, PRD, contracts, mocks, accuracy kit, Flutter scaffold written before Flutter was installed |
 | 1 Dec 2026 | v0.1.0 | First run on emulator; Android folder generated; copy and layout iterations from Hitesh's reviews |

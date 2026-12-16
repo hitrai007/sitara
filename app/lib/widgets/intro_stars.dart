@@ -20,8 +20,12 @@ class IntroStars extends StatefulWidget {
   final int seed;
 
   /// Twinkling, then gathering, in seconds.
-  static const twinkleFor = 2.6;
-  static const gatherFor = 2.4;
+  /// Shorter since 1.0.5 (31) (2.6 and 2.4 before), because the words now wait for the Bindu.
+  static const twinkleFor = 1.6;
+  static const gatherFor = 1.6;
+
+  /// When the words under the Bindu start to rise: as it forms, so both settle together.
+  static const wordsAt = Duration(milliseconds: 2100);
 
   @override
   State<IntroStars> createState() => _IntroStarsState();
@@ -39,7 +43,7 @@ class _IntroStarsState extends State<IntroStars> with SingleTickerProviderStateM
         x: 0.08 + r.nextDouble() * 0.84,
         y: 0.07 + r.nextDouble() * 0.26, // above the headline, never over words
         r: 1.9 + r.nextDouble() * 1.3,
-        start: 0.08 + (i / widget.count) * 0.9 + r.nextDouble() * 0.15, // first ones within ~0.2s
+        start: 0.08 + (i / widget.count) * 0.6 + r.nextDouble() * 0.15, // first ones within ~0.2s
         period: 2.2 + r.nextDouble() * 1.6,
         lag: r.nextDouble() * 0.5, // each star leaves for the Bindu at its own moment
       );
@@ -136,7 +140,7 @@ class _P extends CustomPainter {
 
     // The Bindu: appears as the stars arrive, then breathes slowly.
     if (tg != null) {
-      final b = Curves.easeOut.transform(((t - tw - 0.6) / (ga - 0.4)).clamp(0.0, 1.0));
+      final b = Curves.easeOut.transform(((t - tw - 0.5) / (ga - 0.5)).clamp(0.0, 1.0));
       if (b > 0) {
         final settle = t - tw - ga;
         final breath = settle > 0 ? 0.5 + 0.5 * cos(2 * pi * settle / 4.5) : 1.0;

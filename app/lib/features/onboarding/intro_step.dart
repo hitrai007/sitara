@@ -60,6 +60,16 @@ class _IntroStepState extends State<IntroStep> {
     } catch (_) {}
   }
 
+  final _since = Stopwatch()..start();
+
+  /// The words arrive with the bindu (16 Dec 2026): the stars have the screen to themselves, and the
+  /// text rises under the bindu as it lands. [ms] is the stagger after that moment. Counted from when
+  /// the screen opened, so invite words that load a little later do not wait all over again.
+  Duration _withBindu(int ms) {
+    final left = IntroStars.wordsAt + Duration(milliseconds: ms) - _since.elapsed;
+    return left.isNegative ? Duration.zero : left;
+  }
+
   @override
   Widget build(BuildContext context) {
     final onBegin = widget.onBegin;
@@ -74,12 +84,7 @@ class _IntroStepState extends State<IntroStep> {
               children: [
                 // The brand sits small at the top, so the question reads as the headline and nothing
                 // looks like the user's name (Hitesh, 2 Dec 2026).
-                FadeRise(
-                  child: Align(
-                    alignment: _inviter() == null ? Alignment.center : Alignment.centerLeft,
-                    child: Image.asset('assets/brand/wordmark.png', height: 30, semanticLabel: 'Sitara'),
-                  ),
-                ),
+                FadeRise(child: Image.asset('assets/brand/wordmark.png', height: 30, semanticLabel: 'Sitara')),
                 const Spacer(flex: 3),
                 // Where the stars gather into the Bindu (drawn by IntroStars).
                 SizedBox(key: _bindu, height: 12, width: double.infinity),
@@ -88,17 +93,17 @@ class _IntroStepState extends State<IntroStep> {
                 // wants to find your shared hour. Either way the inviter never sees the birth time.
                 if (_inviter() != null && _story == 'birth_time') ...[
                   FadeRise(
-                    delay: const Duration(milliseconds: 150),
+                    delay: _withBindu(150),
                     child: Text('FROM ${_inviter()!.toUpperCase()}', style: SitaraType.label(11, color: SitaraColors.dusk)),
                   ),
                   const SizedBox(height: 10),
                   FadeRise(
-                    delay: const Duration(milliseconds: 300),
+                    delay: _withBindu(300),
                     child: Text('${_inviter()} asked for your birth time', style: SitaraType.display(36)),
                   ),
                   const SizedBox(height: 16),
                   FadeRise(
-                    delay: const Duration(milliseconds: 600),
+                    delay: _withBindu(600),
                     child: Text(
                       'Add your birth time, and Sitara finds the exact hour that suits you both today. '
                       'You also get your own good hours, every day.',
@@ -107,24 +112,24 @@ class _IntroStepState extends State<IntroStep> {
                   ),
                   const SizedBox(height: 12),
                   FadeRise(
-                    delay: const Duration(milliseconds: 750),
+                    delay: _withBindu(750),
                     child: Text("${_inviter()} won't see your birth time. ${_inviter()} only sees your hour and your day together.",
                         style: SitaraType.body(14, color: SitaraColors.muted)),
                   ),
                 ] else if (_inviter() != null) ...[
                   FadeRise(
-                    delay: const Duration(milliseconds: 150),
+                    delay: _withBindu(150),
                     child: Text('${_inviter()} wants to find your shared hour',
                         style: SitaraType.body(15, color: SitaraColors.dusk)),
                   ),
                   const SizedBox(height: 10),
                   FadeRise(
-                    delay: const Duration(milliseconds: 300),
+                    delay: _withBindu(300),
                     child: Text('How is your day?', style: SitaraType.display(44)),
                   ),
                   const SizedBox(height: 18),
                   FadeRise(
-                    delay: const Duration(milliseconds: 600),
+                    delay: _withBindu(600),
                     child: Text(
                       "What the day ahead is like, and when it turns. ${_inviter()} won't see your birth time.",
                       style: SitaraType.body(17),
@@ -134,29 +139,21 @@ class _IntroStepState extends State<IntroStep> {
                   // The welcome screen (1.0.5, approved 15 Dec 2026): say what the app does, calmly,
                   // and nothing else. "How is your day?" is now the small line above the headline.
                   FadeRise(
-                    delay: const Duration(milliseconds: 150),
-                    child: SizedBox(
-                      width: double.infinity,
-                      child: Text('How is your day?',
-                          textAlign: TextAlign.center, style: SitaraType.body(17, color: SitaraColors.dusk)),
-                    ),
+                    delay: _withBindu(150),
+                    child: Text('How is your day?', style: SitaraType.body(17, color: SitaraColors.dusk)),
                   ),
                   const SizedBox(height: 14),
                   FadeRise(
-                    delay: const Duration(milliseconds: 300),
-                    child: SizedBox(
-                      width: double.infinity,
-                      child: Text(
-                        'See how today is likely to feel, and the hour that suits you best.',
-                        textAlign: TextAlign.center,
-                        style: SitaraType.display(34).copyWith(height: 1.16),
-                      ),
+                    delay: _withBindu(300),
+                    child: Text(
+                      'See how today is likely to feel, and the hour that suits you best.',
+                      style: SitaraType.display(34).copyWith(height: 1.16),
                     ),
                   ),
                 ],
                 const Spacer(flex: 4),
                 FadeRise(
-                  delay: const Duration(milliseconds: 900),
+                  delay: _withBindu(900),
                   child: Column(
                     children: [
                       SitaraButton(label: _story == 'birth_time' ? 'Add my birth time' : 'Begin', onPressed: onBegin),
