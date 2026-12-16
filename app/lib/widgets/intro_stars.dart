@@ -23,11 +23,11 @@ class IntroStars extends StatefulWidget {
   final bool hurry;
 
   /// Twinkling, then gathering, in seconds.
-  static const twinkleFor = 1.6;
-  static const gatherFor = 2.0;
+  static const twinkleFor = 1.3;
+  static const gatherFor = 1.7;
 
   /// When the stars meet: the Bindu forms here, and the words under it start to rise.
-  static const meetAt = Duration(milliseconds: 3200);
+  static const meetAt = Duration(milliseconds: 2650);
 
   @override
   State<IntroStars> createState() => _IntroStarsState();
@@ -46,7 +46,7 @@ class _IntroStarsState extends State<IntroStars> with SingleTickerProviderStateM
         x: 0.08 + r.nextDouble() * 0.84,
         y: 0.14 + r.nextDouble() * 0.36, // the words are not there yet, so the sky can be wide
         r: 1.9 + r.nextDouble() * 1.3,
-        start: 0.08 + (i / widget.count) * 0.6 + r.nextDouble() * 0.15, // first ones within ~0.2s
+        start: 0.08 + (i / widget.count) * 0.5 + r.nextDouble() * 0.15, // first ones within ~0.2s
         period: 2.2 + r.nextDouble() * 1.6,
         lag: r.nextDouble() * 0.5, // each star leaves at its own moment, but they all arrive together
       );

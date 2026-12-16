@@ -373,18 +373,19 @@ there is. `Starfield` dots drift a few pixels per second on independent slow pat
 periods since v0.6.0, about 40% quicker than v0.5.0), as if through a thick liquid, on
 onboarding. **The intro** (next build, approved by Hitesh 3 Dec 2026, after Richa read the old drift
 as dirt on the screen) uses `IntroStars` instead: 16 soft dots with a faint glow, only above the
-headline, twinkle in at staggered times from the first fraction of a second (1.6 s), then glide on a gentle curve
-to one point on the left (2.0 s), each leaving at its own moment but all arriving together. **The stars
+headline, twinkle in at staggered times from the first fraction of a second (1.3 s), then glide on a gentle curve
+to one point on the left (1.7 s), each leaving at its own moment but all arriving together. **The stars
 make the Bindu**: they stay lit all the way in, nothing shows at that point before they meet, and the
 Bindu grows as each star joins it. Then it breathes on a 4.5 s cycle. (Until 16 Dec 2026 the stars faded
 out on the way while the Bindu was already fading in; Hitesh saw that it broke the story.) **The words
 arrive with the Bindu** (build 31, Hitesh 16 Dec 2026): only the wordmark and the stars show at first,
-the text rises under the Bindu when the stars meet, at 3.2 s (`IntroStars.meetAt`), then Begin; all is in
-place by about 5 s. **A tap anywhere skips the wait**: the stars finish six times quicker and the words
+the text rises under the Bindu when the stars meet, at about 2.7 s (`IntroStars.meetAt`), then Begin; all is in
+place by about 4.5 s. **A tap anywhere skips the wait**: the stars finish six times quicker and the words
 rise at once; Begin cannot be pressed while it is unseen. With Reduce Motion or a screen reader on there
 is no wait. The text is left-aligned under the Bindu and sits high, close under the wordmark, because
 lower down the space the stars left behind looked empty. Build 30 had centred the words and showed them
-before the Bindu. The stars took 2.6 s and 2.4 s before; they are shorter because the words wait. With "remove animations" on, only the still Bindu shows. On the Sun and Moon sign reveals the dots form that sign's constellation (`Constellation`,
+before the Bindu. The stars took 2.6 s and 2.4 s before; they are shorter because the words wait, and
+Hitesh asked for both to be a bit quicker (16 Dec 2026). With "remove animations" on, only the still Bindu shows. On the Sun and Moon sign reveals the dots form that sign's constellation (`Constellation`,
 simplified real star patterns in `widgets/constellation.dart`), centred in the open space directly
 above the sign word: they drift in, settle, link up, hold a beat, then soften. The text stays clean. Loading uses `ConvergingDots`. Home
 has the `DayArc` with the Bindu dot at now and no drifting dots at all (removed 4 Dec 2026: on

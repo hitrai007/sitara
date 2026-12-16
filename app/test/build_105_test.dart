@@ -123,8 +123,8 @@ void main() {
 
     testWidgets('the words arrive with the bindu, on the left under it (build 31)', (tester) async {
       await pump(tester, IntroStep(onBegin: () {}));
-      await run(tester, 1000);
-      expect(seen(tester), 0, reason: '3 seconds in, the stars have not met yet');
+      await run(tester, 400);
+      expect(seen(tester), 0, reason: '2.4 seconds in, the stars have not met yet');
       await run(tester, 2200);
       expect(seen(tester), 1);
       expect(tester.getTopLeft(find.text(headline)).dx, tester.getTopLeft(find.text('How is your day?')).dx);
