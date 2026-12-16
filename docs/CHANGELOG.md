@@ -54,6 +54,10 @@ Details and the why for each: `docs/NEXT-BUILD.md`, section 1.0.5.
   App only (`hourHeadFor`, `content/pairs.dart`). Details: `docs/pair-view.md` section 2.
 - **Build 31, the rings meet on Tomorrow too** when today has no hour together still to come (once,
   with its own slot so the real day plays it again). `docs/pair-view.md` section 4b.
+- **Build 31 fix, the Today / Tomorrow switch on "You and Riya"** (Hitesh, 17 Dec 2026): tapping one
+  tab greyed both for a moment, as if both were pressed. Cause: the pills animated between paper and
+  `Colors.transparent`, which is transparent black, so the colour passed through grey. They now fade to
+  transparent paper. Home's Yesterday / Today / Tomorrow switch slides one thumb and never had this.
 
 ## Next build (folded into 1.0.5): daily note registration fix (13 Dec 2026)
 
