@@ -49,6 +49,62 @@ String laneTone(Object? tone, String word) {
   return w.contains('easy') ? 'easy' : w.contains('slow') ? 'slow' : 'even';
 }
 
+/// What leads "Your hour together" on "You and Riya" and the Home card (kinder words, Hitesh 16 Dec 2026).
+/// The headline is never an absence ("No hour suits you both" read like a verdict on the relationship):
+/// it names what suits you both next, and never invents an hour.
+/// - kind `ahead`: the hour is still to come; `now`: you are inside it ("Now, until 7pm");
+/// - `next`: today is over (or today's hour has passed), so it leads with tomorrow; `was` keeps today's
+///   passed hour in small grey ("Today's was 6 to 7pm");
+/// - `part`: no shared hour, so the easiest part still ahead (easy, else steady, else a quiet day).
+typedef HourHead = ({String kind, String label, String title, String sub, String? was, String card, String cardSub});
+
+HourHead hourHeadFor(PairDay pd, {required bool today, PairDay? tomorrow, DateTime? now}) {
+  final at = now ?? DateTime.now();
+  bool over(String iso) => !DateTime.parse(iso).isAfter(at);
+  final when = today ? 'today' : 'tomorrow';
+  if (pd.hasHour) {
+    final span = formatSpan(pd.hourStart!, pd.hourEnd!);
+    final good = pd.suits == null ? '' : 'Good for ${pd.suits}.';
+    if (!today || !over(pd.hourEnd!)) {
+      if (today && over(pd.hourStart!)) {
+        final until = 'Now, until ${LocalClock.fromIso(pd.hourEnd!).format()}';
+        return (kind: 'now', label: 'Your hour together', title: until, sub: good, was: null, card: until, cardSub: good);
+      }
+      return (kind: 'ahead', label: 'Your hour together', title: span, sub: good, was: null, card: span, cardSub: good);
+    }
+    return _nextDay(tomorrow, was: "Today's was $span.");
+  }
+  final ahead = pd.lane.where((x) => !(today && over(x.end))).toList();
+  if (ahead.isEmpty && today) return _nextDay(tomorrow);
+  final easy = ahead.where((x) => x.tone == 'easy').firstOrNull;
+  final even = ahead.where((x) => x.tone == 'even').firstOrNull;
+  if (easy != null) {
+    return (kind: 'part', label: 'Your time together', title: 'The ${easy.id} suits you both.',
+        sub: 'A good time for plans together.', was: null, card: 'The ${easy.id}', cardSub: 'Suits you both $when.');
+  }
+  if (even != null) {
+    return (kind: 'part', label: 'Your time together', title: 'A steady ${even.id} for you both.',
+        sub: 'Good for ordinary plans together.', was: null, card: 'The ${even.id}', cardSub: 'Steady for you both $when.');
+  }
+  return (kind: 'part', label: 'Your time together', title: 'A quiet day for you two.',
+      sub: 'A day for simple plans and an easy pace.', was: null, card: 'A quiet day', cardSub: 'For simple plans together.');
+}
+
+HourHead _nextDay(PairDay? t, {String? was}) {
+  if (t != null && t.hasHour) {
+    final span = formatSpan(t.hourStart!, t.hourEnd!);
+    return (kind: 'next', label: 'Your hour together', title: 'Tomorrow, $span suits you both.',
+        sub: was == null ? 'Today is complete.' : '', was: was, card: 'Tomorrow, $span', cardSub: 'Suits you both.');
+  }
+  final part = t?.lane.where((x) => x.tone == 'easy').firstOrNull ?? t?.lane.where((x) => x.tone == 'even').firstOrNull;
+  if (part != null) {
+    return (kind: 'next', label: 'Your time together', title: 'Tomorrow ${part.id} suits you both.',
+        sub: was == null ? 'Today is complete.' : '', was: was, card: 'Tomorrow ${part.id}', cardSub: 'Suits you both.');
+  }
+  return (kind: 'next', label: was == null ? 'Your time together' : 'Your hour together', title: 'Today is complete.',
+      sub: 'See what tomorrow holds for you two.', was: was, card: 'Today is complete', cardSub: 'See tomorrow for you two.');
+}
+
 /// One day of "You and Riya", worded by the engine.
 class PairDay {
   PairDay({
@@ -483,39 +539,18 @@ class _PairDayView extends StatelessWidget {
     bool over(String iso) => !DateTime.parse(iso).isAfter(now);
     final passed = today && pd.hasHour && over(pd.hourEnd!);
     final timeKnown = f.joined || f.timeKnown();
-    final when = today ? 'today' : 'tomorrow';
     final easiest = pd.lane
         .where((x) => x.tone == 'easy' && !(today && over(x.end)))
         .map((x) => x.id)
         .firstOrNull;
+    final head = hourHeadFor(pd, today: today, tomorrow: tomorrow, now: now);
+    final dayOver = today && pd.lane.isNotEmpty && pd.lane.every((x) => over(x.end));
+    final ask = !timeKnown && !pd.hasHour; // no birth time: the rough easiest part, and a way to ask
     return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-      const SectionLabel('Your hour together'),
+      SectionLabel(ask ? 'Your time together' : head.label),
       const SizedBox(height: 8),
-      if (pd.hasHour && !passed) ...[
-        OneLineTime(formatSpan(pd.hourStart!, pd.hourEnd!), style: SitaraType.display(38, color: SitaraColors.dusk)),
-        if (pd.theirStart != null && pd.theirEnd != null) ...[
-          const SizedBox(height: 2),
-          Text("${f.name}'s time${pd.theirCity == null ? '' : ' in ${pd.theirCity}'}: ${formatSpan(pd.theirStart!, pd.theirEnd!)}",
-              style: SitaraType.body(13.5, color: SitaraColors.dusk)),
-        ],
-        if (pd.suits != null) ...[
-          const SizedBox(height: 8),
-          Text('Good for ${pd.suits}.', style: SitaraType.body(16.5)),
-        ],
-        const SizedBox(height: 6),
-        Text('This hour is in an easy part of the day for you both.', style: SitaraType.body(13.5, color: SitaraColors.muted)),
-      ] else if (passed) ...[
-        // After the hour (Hitesh, 11 Dec 2026): stay on Today, the time in grey, and a way to tomorrow.
-        OneLineTime('Was ${formatSpan(pd.hourStart!, pd.hourEnd!)}', style: SitaraType.display(26, color: SitaraColors.muted)),
-        const SizedBox(height: 6),
-        Text("Today's hour together has passed.", style: SitaraType.body(14, color: SitaraColors.muted)),
-        if (onTomorrow != null)
-          Align(
-            alignment: Alignment.centerLeft,
-            child: QuietButton(label: "See tomorrow's hour together", color: SitaraColors.dusk, onPressed: onTomorrow!),
-          ),
-      ] else if (!timeKnown) ...[
-        Text(easiest == null ? 'Today is nearly over. See the Tomorrow tab.' : 'The $easiest is easiest for you both.',
+      if (ask) ...[
+        Text(easiest == null ? 'Today is nearly over. See the Tomorrow tab.' : 'The $easiest suits you both.',
             style: SitaraType.display(23)),
         const SizedBox(height: 10),
         Text("With ${f.name}'s birth time, Sitara can find the exact hour you share.",
@@ -524,15 +559,35 @@ class _PairDayView extends StatelessWidget {
         SitaraButton(label: 'Ask ${f.name} for the exact hour', onPressed: onAsk),
         const SizedBox(height: 6),
         Text("${f.name} adds it in Sitara. You won't see it.", style: SitaraType.body(12.5, color: SitaraColors.muted)),
+      ] else if (head.kind == 'ahead' || head.kind == 'now') ...[
+        OneLineTime(head.title, style: SitaraType.display(38, color: SitaraColors.dusk)),
+        if (pd.theirStart != null && pd.theirEnd != null) ...[
+          const SizedBox(height: 2),
+          Text("${f.name}'s time${pd.theirCity == null ? '' : ' in ${pd.theirCity}'}: ${formatSpan(pd.theirStart!, pd.theirEnd!)}",
+              style: SitaraType.body(13.5, color: SitaraColors.dusk)),
+        ],
+        if (head.sub.isNotEmpty) ...[
+          const SizedBox(height: 8),
+          Text(head.sub, style: SitaraType.body(16.5)),
+        ],
+        const SizedBox(height: 6),
+        Text('This hour is in an easy part of the day for you both.', style: SitaraType.body(13.5, color: SitaraColors.muted)),
       ] else ...[
-        Text('No hour suits you both $when.', style: SitaraType.display(23)),
-        const SizedBox(height: 8),
-        Text(
-            [
-              if (easiest != null) 'The $easiest is easiest for you both.',
-              if (today && tomorrow?.hasHour == true) "Tomorrow's hour together: ${formatSpan(tomorrow!.hourStart!, tomorrow!.hourEnd!)}.",
-            ].join(' '),
-            style: SitaraType.body(14.5, color: SitaraColors.muted)),
+        // No shared hour, or today is over: lead with what suits you both next (Hitesh, 16 Dec 2026).
+        Text(head.title, style: SitaraType.display(23, color: SitaraColors.dusk)),
+        if (head.sub.isNotEmpty) ...[
+          const SizedBox(height: 8),
+          Text(head.sub, style: SitaraType.body(14.5, color: SitaraColors.muted)),
+        ],
+        if (head.was != null) ...[
+          const SizedBox(height: 6),
+          Text(head.was!, style: SitaraType.body(14, color: SitaraColors.muted)),
+        ],
+        if (head.kind == 'next' && onTomorrow != null)
+          Align(
+            alignment: Alignment.centerLeft,
+            child: QuietButton(label: 'See tomorrow together', color: SitaraColors.dusk, onPressed: onTomorrow!),
+          ),
       ],
       if (pd.lane.isNotEmpty) ...[
         const SizedBox(height: 28),
@@ -550,10 +605,11 @@ class _PairDayView extends StatelessWidget {
         const SectionLabel('Good for you two'),
         for (final line in pd.good) _Dot(line: line, color: SitaraColors.strong),
       ],
-      if (pd.easier.isNotEmpty) ...[
+      // At most two, and gone once the day is over: cautions for a finished day only weigh (16 Dec 2026).
+      if (pd.easier.isNotEmpty && !dayOver) ...[
         const SizedBox(height: 22),
         const SectionLabel('Go easy on'),
-        for (final line in pd.easier) _Dot(line: line, color: SitaraColors.careful),
+        for (final line in pd.easier.take(2)) _Dot(line: line, color: SitaraColors.careful),
       ],
       if (pd.hasHour && !passed) ...[
         const SizedBox(height: 26),
@@ -589,7 +645,7 @@ class _LaneCell extends StatelessWidget {
         Container(height: 10, decoration: BoxDecoration(color: color, borderRadius: BorderRadius.circular(5))),
         const SizedBox(height: 6),
         Text(name, style: SitaraType.body(12, color: SitaraColors.muted)),
-        Text(done ? 'done' : part.word, style: SitaraType.body(13.5)),
+        Text(part.word, style: SitaraType.body(13.5)), // a part that is over keeps its word, dimmed (not "done")
       ]),
     );
   }
@@ -644,21 +700,10 @@ class _HourTogetherBlockState extends State<HourTogetherBlock> {
       builder: (context, snap) {
         final s = snap.data;
         final pd = widget.day == 0 ? s?.today : s?.tomorrow;
-        final passed = widget.day == 0 && pd != null && pd.hasHour && !DateTime.parse(pd.hourEnd!).isAfter(DateTime.now());
-        final String title, line;
-        if (pd == null) {
-          title = snap.connectionState == ConnectionState.done ? 'Not ready yet' : '';
-          line = '';
-        } else if (passed) {
-          title = 'Was ${formatSpan(pd.hourStart!, pd.hourEnd!)}';
-          line = "Today's hour together has passed.";
-        } else if (pd.hasHour) {
-          title = formatSpan(pd.hourStart!, pd.hourEnd!);
-          line = pd.suits == null ? '' : 'Good for ${pd.suits}.';
-        } else {
-          title = 'No single hour';
-          line = 'No hour suits you both ${widget.day == 0 ? 'today' : 'tomorrow'}.';
-        }
+        final head = pd == null ? null : hourHeadFor(pd, today: widget.day == 0, tomorrow: s?.tomorrow);
+        final String label = head?.label ?? 'Your hour together';
+        final String title = head?.card ?? (snap.connectionState == ConnectionState.done ? 'Not ready yet' : '');
+        final String line = head?.cardSub ?? '';
         return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           InkWell(
             borderRadius: BorderRadius.circular(20),
@@ -668,9 +713,9 @@ class _HourTogetherBlockState extends State<HourTogetherBlock> {
               padding: const EdgeInsets.fromLTRB(18, 16, 18, 14),
               decoration: BoxDecoration(color: SitaraColors.paperDeep, borderRadius: BorderRadius.circular(20)),
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                const SectionLabel('Your hour together'),
+                SectionLabel(label),
                 const SizedBox(height: 4),
-                Text(title, style: SitaraType.display(passed ? 24 : 30, color: passed ? SitaraColors.muted : SitaraColors.dusk)),
+                OneLineTime(title, style: SitaraType.display(30, color: SitaraColors.dusk)),
                 if (line.isNotEmpty) ...[
                   const SizedBox(height: 4),
                   Text(line, style: SitaraType.body(15)),

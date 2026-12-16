@@ -1367,7 +1367,8 @@ share." Today on someone's day also has "Send Riya a good wish" (8.6). The error
 to your day".
 
 **`FriendScreen`** ("You and Riya"): JOINED or ADDED BY YOU, `pairLine` (`content/pairs.dart`, by
-element pair, warm or neutral, hard pairs as "Different rhythms"), Moon sign chips ("likely" when
+element pair, warm only; since build 31 pairs whose elements differ say what each one brings, see
+`docs/pair-view.md` section 2), Moon sign chips ("likely" when
 unsure), then TODAY, TOGETHER from `sharedDayFor`: an exact good hour when the friend's time is known
 or they joined, otherwise the first part of the day still ahead where neither feels low ("An easier
 evening for you both."), or "Most of today is done. Check back tomorrow." Below: "Ask Riya" (only
