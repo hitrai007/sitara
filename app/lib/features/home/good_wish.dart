@@ -312,8 +312,10 @@ class _GoodWishCardState extends State<GoodWishCard> {
         Row(crossAxisAlignment: CrossAxisAlignment.baseline, textBaseline: TextBaseline.alphabetic, children: [
           Text(during ? "Jupiter's hour is on now, until " : "Jupiter's hour  ",
               style: SitaraType.body(13.5, color: SitaraColors.muted)),
-          Text(during ? LocalClock.fromIso(h.end).format() : formatSpan(h.start, h.end),
-              style: SitaraType.display(19, color: SitaraColors.dusk)),
+          Flexible(
+            child: OneLineTime(during ? LocalClock.fromIso(h.end).format() : formatSpan(h.start, h.end),
+                style: SitaraType.display(19, color: SitaraColors.dusk)),
+          ),
         ]),
         const SizedBox(height: 16),
         if (during)

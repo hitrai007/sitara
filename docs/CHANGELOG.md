@@ -36,6 +36,10 @@ Details and the why for each: `docs/NEXT-BUILD.md`, section 1.0.5.
   for the hour together (and "Was ..."), Home's Good hour and Slow patch rows, and the good wish hour.
   The shared am/pm was already dropped when both ends share it ("6 to 7:05pm"); a span that crosses noon
   keeps both.
+  Share cards too (Hitesh, 16 Dec 2026): the pair card's hour (and the "for me" / "for you" lines when
+  you live in different cities) uses `OneLineTime`, as does the good wish's Jupiter's hour row. Where a
+  time sits inside a sentence (the Today card, reading lines), `timeSpans` now joins the span with
+  non-breaking spaces, so "11:35am to 12:30pm" wraps as one piece and never splits.
 
 ## Next build (folded into 1.0.5): daily note registration fix (13 Dec 2026)
 

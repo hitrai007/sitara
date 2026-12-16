@@ -770,10 +770,10 @@ class _PairCardDialogState extends State<_PairCardDialog> {
               SizedBox(height: w * 0.05),
               Text(widget.today ? 'OUR HOUR TOGETHER' : 'OUR HOUR TOMORROW', style: SitaraType.label(w * 0.03)),
               SizedBox(height: w * 0.01),
-              Text(theirs ? '${formatSpan(pd.hourStart!, pd.hourEnd!)} for me' : formatSpan(pd.hourStart!, pd.hourEnd!),
+              OneLineTime(theirs ? '${formatSpan(pd.hourStart!, pd.hourEnd!)} for me' : formatSpan(pd.hourStart!, pd.hourEnd!),
                   style: SitaraType.display(w * (theirs ? 0.07 : 0.095), color: SitaraColors.dusk)),
               if (theirs)
-                Text('${formatSpan(pd.theirStart!, pd.theirEnd!)} for you', style: SitaraType.display(w * 0.07, color: SitaraColors.dusk)),
+                OneLineTime('${formatSpan(pd.theirStart!, pd.theirEnd!)} for you', style: SitaraType.display(w * 0.07, color: SitaraColors.dusk)),
               if (pd.ask != null) ...[
                 SizedBox(height: w * 0.02),
                 Text(pd.ask!, style: SitaraType.display(w * 0.058)),

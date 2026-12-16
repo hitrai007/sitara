@@ -34,7 +34,8 @@ List<InlineSpan> timeSpans(String text, TextStyle base) {
   var i = 0;
   for (final m in re.allMatches(text)) {
     if (m.start > i) spans.add(TextSpan(text: text.substring(i, m.start), style: base));
-    spans.add(TextSpan(text: m.group(0), style: base.copyWith(color: SitaraColors.dusk)));
+    // Non-breaking spaces: a span like "11:35am to 12:30pm" never splits across two lines (Hitesh, 16 Dec 2026).
+    spans.add(TextSpan(text: m.group(0)!.replaceAll(' ', '\u00A0'), style: base.copyWith(color: SitaraColors.dusk)));
     i = m.end;
   }
   if (i < text.length) spans.add(TextSpan(text: text.substring(i), style: base));
