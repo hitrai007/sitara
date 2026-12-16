@@ -9,18 +9,22 @@
  "start_flag": "maintain",
  "headline_area": "love",
  "topic_area": "love",
+ "theme_good": false,
  "hard": false,
- "notification": "A strong start. 8:42am is your good hour, if something can wait.",
+ "notification": "A strong start. 8:42am is a good hour for a short, kind message to someone.",
  "lines_used": [
-  "Buying things you don't need can wait a day.",
+  "A good hour for {use}.",
+  "Big purchases can wait for another day.",
+  "From {a} to {b} is a slow patch, so keep that time for everyday tasks.",
   "Right now is the clearest it gets today, until {t}.",
-  "Big money decisions can wait for another day.",
-  "A lower-energy day, better for steady than fast.",
+  "Short, kind messages suit the day more than long talks.",
+  "Buying things you don't need can wait for another day.",
+  "A lower-energy day. A slower pace suits it.",
   "small:moon-2"
  ],
  "home": {
   "headline": "A strong start, with its best hour at 8:42am.",
-  "summary": "8:42am is the easiest point of the day, for anything that can wait.",
+  "summary": "A good hour for a short, kind message to someone.",
   "chapters": [
    {
     "label": "Until 8:42am",
@@ -28,7 +32,7 @@
    },
    {
     "label": "8:42 to 9:34am",
-    "text": "Your good hour, if something needs it."
+    "text": "Your good hour, if a task needs it."
    },
    {
     "label": "After that",
@@ -40,7 +44,7 @@
     "area": "money",
     "band": "careful",
     "lean": false,
-    "text": "Buying things you don't need can wait a day."
+    "text": "Big purchases can wait for another day."
    },
    {
     "area": "love",
@@ -52,19 +56,19 @@
     "area": "feel",
     "band": "careful",
     "lean": false,
-    "text": "Energy is lower. Plan fewer things today."
+    "text": "Energy is lower. Plan fewer tasks today."
    }
   ],
   "window_lines": {
    "best": {
     "start": "2026-12-03T08:42:48+05:30",
     "end": "2026-12-03T09:34:48+05:30",
-    "text": "Your good hour today."
+    "text": "Good for a short, kind message to someone."
    },
    "avoid": {
     "start": "2026-12-03T13:28:45+05:30",
     "end": "2026-12-03T14:46:45+05:30",
-    "text": "Better for routine things. New starts and big decisions fit better after 2:46pm."
+    "text": "Better for routine tasks. New starts and big decisions suit the time after 2:46pm."
    }
   },
   "segments": [
@@ -101,19 +105,19 @@
    "headline": "Your good hour was at 8:42am. The rest of the day stays slower, so a light pace is best.",
    "summary": "Tomorrow's good hour opens at 1:03pm."
   },
-  "theme": "Today is still a people day. This time, a message to someone you haven't spoken to in a while fits it.",
-  "theme_past": "We read it as another people day.",
+  "theme": "A day to listen more than you talk. If a serious talk can wait, another day suits it better.",
+  "theme_past": "We read it as a day to listen more than you talk.",
   "headlines": {
    "before": "A strong start, with its best hour at 8:42am.",
    "during": "Right now is the clearest it gets today, until 9:34am.",
    "after": "A low-key evening.",
-   "after_day": "A low-energy afternoon. The essentials are enough."
+   "after_day": "A low-energy afternoon. Doing only what has to be done is enough."
   },
   "unders": {
-   "before": "Today is still a people day. This time, a message to someone you haven't spoken to in a while fits it.",
-   "during": "Today is still a people day. This time, a message to someone you haven't spoken to in a while fits it.",
-   "after": "The day is still a people day.",
-   "after_day": "Today is still a people day. This time, a message to someone you haven't spoken to in a while fits it."
+   "before": "A day to listen more than you talk. If a serious talk can wait, another day suits it better.",
+   "during": "A day to listen more than you talk. If a serious talk can wait, another day suits it better.",
+   "after": "This evening still suits listening more than talking.",
+   "after_day": "A day to listen more than you talk. If a serious talk can wait, another day suits it better."
   },
   "tomorrow": {
    "label": "Tomorrow's hour",
@@ -130,7 +134,7 @@
     "end": "2026-12-03T12:00:00+05:30",
     "feel": "Clearer",
     "band": "rough",
-    "line": "The clearest part of the day from 8:42am. After that the day slows down, so a light pace is best."
+    "line": "The clearest part of the day from 8:42am, a good time for a short, kind message to someone. After your good hour, a slower pace suits the day."
    },
    {
     "id": "afternoon",
@@ -140,7 +144,7 @@
     "end": "2026-12-03T17:00:00+05:30",
     "feel": "Low and slow",
     "band": "rough",
-    "line": "A slow patch from 1:28pm to 2:46pm, better for routine things than for starting something new. The rest of the afternoon is low in energy, so a light plan is enough."
+    "line": "From 1:28pm to 2:46pm is a slow patch, so keep that time for everyday tasks. The rest of the afternoon is low in energy, so a light plan is enough."
    },
    {
     "id": "evening",
@@ -156,46 +160,46 @@
   "parts_summary": null,
   "areas_now": [
    {
-    "area": "money",
-    "name": "Money",
-    "word": "hold back",
-    "text": "Big money decisions can wait for another day.",
+    "area": "love",
+    "name": "People",
+    "word": "listen first",
+    "text": "Short, kind messages suit the day more than long talks.",
     "lean": false
    },
    {
-    "area": "love",
-    "name": "People",
-    "word": "tender",
-    "text": "A small comment can feel bigger than it was meant to, so listening first helps.",
+    "area": "money",
+    "name": "Money",
+    "word": "only what you need",
+    "text": "Buying things you don't need can wait for another day.",
     "lean": false
    },
    {
     "area": "feel",
     "name": "How you feel",
-    "word": "low",
-    "text": "A lower-energy day, better for steady than fast.",
+    "word": "slow down",
+    "text": "A lower-energy day. A slower pace suits it.",
     "lean": false
    }
   ],
   "areas_evening": [
    {
-    "area": "money",
-    "name": "Money",
-    "word": "hold back",
-    "text": "Spending decisions can wait until tomorrow.",
+    "area": "love",
+    "name": "People",
+    "word": "listen first",
+    "text": "Keep tonight's conversations light.",
     "lean": false
    },
    {
-    "area": "love",
-    "name": "People",
-    "word": "tender",
-    "text": "Keep tonight's conversations light.",
+    "area": "money",
+    "name": "Money",
+    "word": "only what you need",
+    "text": "Big purchases can wait for another day.",
     "lean": false
    },
    {
     "area": "feel",
     "name": "How you feel",
-    "word": "low",
+    "word": "slow down",
     "text": "Wind down a little earlier than usual.",
     "lean": false
    }
@@ -225,7 +229,7 @@
  },
  "home_third": {
   "headline": "A strong start, with its best hour at 8:42am.",
-  "summary": "8:42am is the easiest point of the day, for anything that can wait.",
+  "summary": "A good hour for a short, kind message to someone.",
   "chapters": [
    {
     "label": "Until 8:42am",
@@ -233,7 +237,7 @@
    },
    {
     "label": "8:42 to 9:34am",
-    "text": "{name}'s good hour, if something needs it."
+    "text": "{name}'s good hour, if a task needs it."
    },
    {
     "label": "After that",
@@ -245,7 +249,7 @@
     "area": "money",
     "band": "careful",
     "lean": false,
-    "text": "Buying things they don't need can wait a day."
+    "text": "Big purchases can wait for another day."
    },
    {
     "area": "love",
@@ -257,19 +261,19 @@
     "area": "feel",
     "band": "careful",
     "lean": false,
-    "text": "Energy is lower. Plan fewer things today."
+    "text": "Energy is lower. Plan fewer tasks today."
    }
   ],
   "window_lines": {
    "best": {
     "start": "2026-12-03T08:42:48+05:30",
     "end": "2026-12-03T09:34:48+05:30",
-    "text": "{name}'s good hour today."
+    "text": "Good for a short, kind message to someone."
    },
    "avoid": {
     "start": "2026-12-03T13:28:45+05:30",
     "end": "2026-12-03T14:46:45+05:30",
-    "text": "Better for routine things. New starts and big decisions fit better after 2:46pm."
+    "text": "Better for routine tasks. New starts and big decisions suit the time after 2:46pm."
    }
   },
   "segments": [
@@ -306,19 +310,19 @@
    "headline": "{name}'s good hour was at 8:42am. The rest of the day stays slower, so a light pace is best.",
    "summary": "Tomorrow's good hour opens at 1:03pm."
   },
-  "theme": "Today is still a people day. This time, a message to someone they haven't spoken to in a while fits it.",
-  "theme_past": "We read it as another people day.",
+  "theme": "A day to listen more than they talk. If a serious talk can wait, another day suits it better.",
+  "theme_past": "We read it as a day to listen more than they talk.",
   "headlines": {
    "before": "A strong start, with its best hour at 8:42am.",
    "during": "Right now is the clearest it gets today, until 9:34am.",
    "after": "A low-key evening.",
-   "after_day": "A low-energy afternoon. The essentials are enough."
+   "after_day": "A low-energy afternoon. Doing only what has to be done is enough."
   },
   "unders": {
-   "before": "Today is still a people day. This time, a message to someone they haven't spoken to in a while fits it.",
-   "during": "Today is still a people day. This time, a message to someone they haven't spoken to in a while fits it.",
-   "after": "The day is still a people day.",
-   "after_day": "Today is still a people day. This time, a message to someone they haven't spoken to in a while fits it."
+   "before": "A day to listen more than they talk. If a serious talk can wait, another day suits it better.",
+   "during": "A day to listen more than they talk. If a serious talk can wait, another day suits it better.",
+   "after": "This evening still suits listening more than talking.",
+   "after_day": "A day to listen more than they talk. If a serious talk can wait, another day suits it better."
   },
   "tomorrow": {
    "label": "Tomorrow's hour",
@@ -335,7 +339,7 @@
     "end": "2026-12-03T12:00:00+05:30",
     "feel": "Clearer",
     "band": "rough",
-    "line": "The clearest part of the day from 8:42am. After that the day slows down, so a light pace is best."
+    "line": "The clearest part of the day from 8:42am, a good time for a short, kind message to someone. After {name}'s good hour, a slower pace suits the day."
    },
    {
     "id": "afternoon",
@@ -345,7 +349,7 @@
     "end": "2026-12-03T17:00:00+05:30",
     "feel": "Low and slow",
     "band": "rough",
-    "line": "A slow patch from 1:28pm to 2:46pm, better for routine things than for starting something new. The rest of the afternoon is low in energy, so a light plan is enough."
+    "line": "From 1:28pm to 2:46pm is a slow patch, so keep that time for everyday tasks. The rest of the afternoon is low in energy, so a light plan is enough."
    },
    {
     "id": "evening",
@@ -361,46 +365,46 @@
   "parts_summary": null,
   "areas_now": [
    {
-    "area": "money",
-    "name": "Money",
-    "word": "hold back",
-    "text": "Big money decisions can wait for another day.",
+    "area": "love",
+    "name": "People",
+    "word": "listen first",
+    "text": "Short, kind messages suit the day more than long talks.",
     "lean": false
    },
    {
-    "area": "love",
-    "name": "People",
-    "word": "tender",
-    "text": "A small comment can feel bigger than it was meant to, so listening first helps.",
+    "area": "money",
+    "name": "Money",
+    "word": "only what they need",
+    "text": "Buying things they don't need can wait for another day.",
     "lean": false
    },
    {
     "area": "feel",
     "name": "How they feel",
-    "word": "low",
-    "text": "A lower-energy day, better for steady than fast.",
+    "word": "slow down",
+    "text": "A lower-energy day. A slower pace suits it.",
     "lean": false
    }
   ],
   "areas_evening": [
    {
-    "area": "money",
-    "name": "Money",
-    "word": "hold back",
-    "text": "Spending decisions can wait until tomorrow.",
+    "area": "love",
+    "name": "People",
+    "word": "listen first",
+    "text": "Keep tonight's conversations light.",
     "lean": false
    },
    {
-    "area": "love",
-    "name": "People",
-    "word": "tender",
-    "text": "Keep tonight's conversations light.",
+    "area": "money",
+    "name": "Money",
+    "word": "only what they need",
+    "text": "Big purchases can wait for another day.",
     "lean": false
    },
    {
     "area": "feel",
     "name": "How they feel",
-    "word": "low",
+    "word": "slow down",
     "text": "Wind down a little earlier than usual.",
     "lean": false
    }

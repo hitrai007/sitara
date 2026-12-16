@@ -991,8 +991,14 @@ by the city's clock (`cityMinutesNow`, `hourStateFor`). Top to bottom:
    from 2:46pm."), during ("The clearest part of your day is now, until 3:38pm."), after ("A quiet
    evening."), or, after the hour but before 5pm, the afternoon ("A slower afternoon. Keep it light.").
    A past hour never leads. Times in dusk violet.
-6. **The line under it:** what the day is about (the engine's theme, e.g. "Today leans towards the
-   people around you. Conversations go further than tasks."); in the evening "The day still leans...".
+6. **The line under it:** what the day suits, by the day's area and its direction (17 Dec 2026, engine
+   only: "A good day to sort out money, like paying a bill or planning this month's spending." or "A day
+   to spend only on what you need. If a big purchase can wait, another day suits it better."). It always
+   points the same way as the first row of What moved today, and the part of the day holding the good
+   hour names the same area with a time. Until 17 Dec it read "Today leans towards <area>...", which
+   people took as a prediction and which could sit above a hold-back row for the same area. Why and how:
+   `docs/review/reading-lines-2026-12-17.md`, `docs/ENGINE.md` ("One story per reading"). In the evening
+   the engine sends a whole evening line ("This evening suits spending only on what you need.").
    **Theme carry-over (v0.9.6, Hitesh's v0.9.5 review):** the Moon stays about 2.25 days in a sign, so
    the same area (people, work, money...) often leads two or three days running, and the old line
    read word for word the same on Yesterday, Today and Tomorrow, which felt broken. Now, when the area

@@ -130,6 +130,14 @@ App Information > Apple ID) once the app is live. Website change only, no app bu
 
 ## Server only, built, waiting (not part of the app build)
 
+- **One story per reading (17 Dec 2026, approved by Hitesh, branch `claude/project-thread-sq6wv1`).**
+  Engine only: line under the headline by area and direction, area named in the good-hour part, area
+  row always first with action labels, skips, writer-v6 guard, feel labels "Ordinary" and "Slower".
+  Goes live with a deploy of refresh, person, nightly and collect on Hitesh's "deploy"; no app build
+  needed. **App follow-up (not built):** the app's own `Band.label` still says "Even" (pair view and
+  someone else's day bands); rename to "Ordinary" in the next app build to match. Details:
+  `docs/review/reading-lines-2026-12-17.md`.
+
 **Headline agrees with the day part rows.** At 10:19pm on 6 Dec the headline said "An even evening"
 while the Evening row said "A slow patch". The headline was taken from a different measure than the
 rows. The fix takes headlines from the part shown, and says "An even evening, after a slow patch

@@ -9,18 +9,20 @@
  "start_flag": "maintain",
  "headline_area": "work",
  "topic_area": "work",
+ "theme_good": false,
  "hard": true,
  "notification": "A slower day. It should feel easier from 2:59pm.",
  "lines_used": [
   "and it's the sky, not you",
-  "Big money decisions can wait for another day.",
-  "An ordinary afternoon, easy to work through.",
+  "Big purchases can wait for another day.",
+  "is ordinary, with nothing pressing",
+  "A slow patch from {a} to {b}, for routine tasks.",
   "A calm evening, fine at your own pace.",
   "This is the easiest stretch of your day, until {t}.",
-  "A plain, steady evening.",
-  "Energy is lower than usual, so a shorter to-do list is fine.",
-  "Not a day for new starts at work. Finishing things suits it better.",
-  "Nothing about money needs deciding in a rush.",
+  "A plain, calm evening.",
+  "A day to finish tasks you've started, not begin new ones.",
+  "Energy is lower than usual. Small breaks help.",
+  "Buying things you don't need can wait for another day.",
   "small:moon-1"
  ],
  "home": {
@@ -33,7 +35,7 @@
    },
    {
     "label": "2:59 to 3:56pm",
-    "text": "Your good hour, if something needs it."
+    "text": "Your good hour, if a task needs it."
    },
    {
     "label": "After that",
@@ -45,7 +47,7 @@
     "area": "feel",
     "band": "careful",
     "lean": false,
-    "text": "Energy is lower. Plan fewer things today."
+    "text": "Energy is lower. Plan fewer tasks today."
    },
    {
     "area": "work",
@@ -57,7 +59,7 @@
     "area": "money",
     "band": "steady",
     "lean": false,
-    "text": "Big money decisions can wait for another day."
+    "text": "Big purchases can wait for another day."
    }
   ],
   "window_lines": {
@@ -69,7 +71,7 @@
    "avoid": {
     "start": "2026-12-03T13:34:36+05:30",
     "end": "2026-12-03T14:59:56+05:30",
-    "text": "Better for routine things. New starts and big decisions fit better after 2:59pm."
+    "text": "Better for routine tasks. New starts and big decisions suit the time after 2:59pm."
    }
   },
   "segments": [
@@ -103,22 +105,22 @@
   ],
   "during": "You're in your good hour now, until 3:56pm.",
   "later": {
-   "headline": "Your good hour was at 2:59pm. The rest of the day runs steady.",
+   "headline": "Your good hour was at 2:59pm. The rest of the day stays ordinary.",
    "summary": "Tomorrow starts lighter, and its good hour opens at 12:09pm."
   },
-  "theme": "Today leans towards work and getting things done. Steady effort counts more than talk.",
-  "theme_past": "We read it as a day that leaned towards work and getting things done.",
+  "theme": "A day to finish tasks you've started, and leave new ones for another day.",
+  "theme_past": "We read it as a day for finishing, not starting.",
   "headlines": {
    "before": "A slower day, and it's the sky, not you. Your good hour is 2:59pm.",
    "during": "This is the easiest stretch of your day, until 3:56pm.",
-   "after": "A plain, steady evening.",
-   "after_day": "An even afternoon ahead, with a slow patch from 1:34pm to 2:59pm."
+   "after": "A plain, calm evening.",
+   "after_day": "An ordinary afternoon ahead, with a slow patch from 1:34pm to 2:59pm."
   },
   "unders": {
-   "before": "Today leans towards work and getting things done. Steady effort counts more than talk.",
-   "during": "Today leans towards work and getting things done. Steady effort counts more than talk.",
-   "after": "The day still leans towards work and getting things done.",
-   "after_day": "Today leans towards work and getting things done. Steady effort counts more than talk."
+   "before": "A day to finish tasks you've started, and leave new ones for another day.",
+   "during": "A day to finish tasks you've started, and leave new ones for another day.",
+   "after": "This evening suits finishing what you started, not starting something new.",
+   "after_day": "A day to finish tasks you've started, and leave new ones for another day."
   },
   "tomorrow": {
    "label": "Tomorrow's hour",
@@ -135,7 +137,7 @@
     "end": "2026-12-03T12:00:00+05:30",
     "feel": "Low and slow",
     "band": "rough",
-    "line": "A slow start. The essentials are enough."
+    "line": "A slow start. Doing only what has to be done is enough."
    },
    {
     "id": "afternoon",
@@ -143,9 +145,9 @@
     "range": "12 to 5pm",
     "start": "2026-12-03T12:00:00+05:30",
     "end": "2026-12-03T17:00:00+05:30",
-    "feel": "Patchy, then clear",
+    "feel": "Slow, then clear",
     "band": "steady",
-    "line": "A slow patch from 1:34pm to 2:59pm, better for routine things than for starting something new. Then the clearest part of the day from 2:59pm."
+    "line": "A slow patch from 1:34pm to 2:59pm, for routine tasks. Then the clearest part of the day from 2:59pm, a good time for sharing work you are proud of."
    },
    {
     "id": "evening",
@@ -153,7 +155,7 @@
     "range": "5 to 10pm",
     "start": "2026-12-03T17:00:00+05:30",
     "end": "2026-12-03T22:00:00+05:30",
-    "feel": "Even",
+    "feel": "Ordinary",
     "band": "steady",
     "line": "A calm evening, fine at your own pace."
    }
@@ -161,40 +163,47 @@
   "parts_summary": null,
   "areas_now": [
    {
-    "area": "feel",
-    "name": "How you feel",
-    "word": "low",
-    "text": "Energy is lower than usual, so a shorter to-do list is fine.",
+    "area": "work",
+    "name": "Work",
+    "word": "finish things",
+    "text": "A day to finish tasks you've started, not begin new ones.",
     "lean": false
    },
    {
-    "area": "work",
-    "name": "Work",
-    "word": "slow start",
-    "text": "Not a day for new starts at work. Finishing things suits it better.",
+    "area": "feel",
+    "name": "How you feel",
+    "word": "slow down",
+    "text": "Energy is lower than usual. Small breaks help.",
     "lean": false
    },
    {
     "area": "money",
     "name": "Money",
-    "word": "hold back",
-    "text": "Nothing about money needs deciding in a rush.",
+    "word": "only what you need",
+    "text": "Buying things you don't need can wait for another day.",
     "lean": false
    }
   ],
   "areas_evening": [
    {
+    "area": "work",
+    "name": "Work",
+    "word": "finish things",
+    "text": "Leave new work for another day.",
+    "lean": false
+   },
+   {
     "area": "feel",
     "name": "How you feel",
-    "word": "low",
+    "word": "slow down",
     "text": "Wind down a little earlier than usual.",
     "lean": false
    },
    {
     "area": "money",
     "name": "Money",
-    "word": "hold back",
-    "text": "Spending decisions can wait until tomorrow.",
+    "word": "only what you need",
+    "text": "Big purchases can wait for another day.",
     "lean": false
    }
   ],
@@ -235,7 +244,7 @@
    },
    {
     "label": "2:59 to 3:56pm",
-    "text": "{name}'s good hour, if something needs it."
+    "text": "{name}'s good hour, if a task needs it."
    },
    {
     "label": "After that",
@@ -247,7 +256,7 @@
     "area": "feel",
     "band": "careful",
     "lean": false,
-    "text": "Energy is lower. Plan fewer things today."
+    "text": "Energy is lower. Plan fewer tasks today."
    },
    {
     "area": "work",
@@ -259,7 +268,7 @@
     "area": "money",
     "band": "steady",
     "lean": false,
-    "text": "Big money decisions can wait for another day."
+    "text": "Big purchases can wait for another day."
    }
   ],
   "window_lines": {
@@ -271,7 +280,7 @@
    "avoid": {
     "start": "2026-12-03T13:34:36+05:30",
     "end": "2026-12-03T14:59:56+05:30",
-    "text": "Better for routine things. New starts and big decisions fit better after 2:59pm."
+    "text": "Better for routine tasks. New starts and big decisions suit the time after 2:59pm."
    }
   },
   "segments": [
@@ -305,22 +314,22 @@
   ],
   "during": "{name} is in their good hour now, until 3:56pm.",
   "later": {
-   "headline": "{name}'s good hour was at 2:59pm. The rest of the day runs steady.",
+   "headline": "{name}'s good hour was at 2:59pm. The rest of the day stays ordinary.",
    "summary": "Tomorrow starts lighter, and its good hour opens at 12:09pm."
   },
-  "theme": "Today leans towards work and getting things done. Steady effort counts more than talk.",
-  "theme_past": "We read it as a day that leaned towards work and getting things done.",
+  "theme": "A day to finish tasks they've started, and leave new ones for another day.",
+  "theme_past": "We read it as a day for finishing, not starting.",
   "headlines": {
    "before": "A slower day, and it's the sky, not {name}. {name}'s good hour is 2:59pm.",
    "during": "This is the easiest stretch of {name}'s day, until 3:56pm.",
-   "after": "A plain, steady evening.",
-   "after_day": "An even afternoon ahead, with a slow patch from 1:34pm to 2:59pm."
+   "after": "A plain, calm evening.",
+   "after_day": "An ordinary afternoon ahead, with a slow patch from 1:34pm to 2:59pm."
   },
   "unders": {
-   "before": "Today leans towards work and getting things done. Steady effort counts more than talk.",
-   "during": "Today leans towards work and getting things done. Steady effort counts more than talk.",
-   "after": "The day still leans towards work and getting things done.",
-   "after_day": "Today leans towards work and getting things done. Steady effort counts more than talk."
+   "before": "A day to finish tasks they've started, and leave new ones for another day.",
+   "during": "A day to finish tasks they've started, and leave new ones for another day.",
+   "after": "This evening suits finishing what they started, not starting something new.",
+   "after_day": "A day to finish tasks they've started, and leave new ones for another day."
   },
   "tomorrow": {
    "label": "Tomorrow's hour",
@@ -337,7 +346,7 @@
     "end": "2026-12-03T12:00:00+05:30",
     "feel": "Low and slow",
     "band": "rough",
-    "line": "A slow start. The essentials are enough."
+    "line": "A slow start. Doing only what has to be done is enough."
    },
    {
     "id": "afternoon",
@@ -345,9 +354,9 @@
     "range": "12 to 5pm",
     "start": "2026-12-03T12:00:00+05:30",
     "end": "2026-12-03T17:00:00+05:30",
-    "feel": "Patchy, then clear",
+    "feel": "Slow, then clear",
     "band": "steady",
-    "line": "A slow patch from 1:34pm to 2:59pm, better for routine things than for starting something new. Then the clearest part of the day from 2:59pm."
+    "line": "A slow patch from 1:34pm to 2:59pm, for routine tasks. Then the clearest part of the day from 2:59pm, a good time for sharing work they are proud of."
    },
    {
     "id": "evening",
@@ -355,7 +364,7 @@
     "range": "5 to 10pm",
     "start": "2026-12-03T17:00:00+05:30",
     "end": "2026-12-03T22:00:00+05:30",
-    "feel": "Even",
+    "feel": "Ordinary",
     "band": "steady",
     "line": "A calm evening, fine at their own pace."
    }
@@ -363,40 +372,47 @@
   "parts_summary": null,
   "areas_now": [
    {
-    "area": "feel",
-    "name": "How they feel",
-    "word": "low",
-    "text": "Energy is lower than usual, so a shorter to-do list is fine.",
+    "area": "work",
+    "name": "Work",
+    "word": "finish things",
+    "text": "A day to finish tasks they've started, not begin new ones.",
     "lean": false
    },
    {
-    "area": "work",
-    "name": "Work",
-    "word": "slow start",
-    "text": "Not a day for new starts at work. Finishing things suits it better.",
+    "area": "feel",
+    "name": "How they feel",
+    "word": "slow down",
+    "text": "Energy is lower than usual. Small breaks help.",
     "lean": false
    },
    {
     "area": "money",
     "name": "Money",
-    "word": "hold back",
-    "text": "Nothing about money needs deciding in a rush.",
+    "word": "only what they need",
+    "text": "Buying things they don't need can wait for another day.",
     "lean": false
    }
   ],
   "areas_evening": [
    {
+    "area": "work",
+    "name": "Work",
+    "word": "finish things",
+    "text": "Leave new work for another day.",
+    "lean": false
+   },
+   {
     "area": "feel",
     "name": "How they feel",
-    "word": "low",
+    "word": "slow down",
     "text": "Wind down a little earlier than usual.",
     "lean": false
    },
    {
     "area": "money",
     "name": "Money",
-    "word": "hold back",
-    "text": "Spending decisions can wait until tomorrow.",
+    "word": "only what they need",
+    "text": "Big purchases can wait for another day.",
     "lean": false
    }
   ],

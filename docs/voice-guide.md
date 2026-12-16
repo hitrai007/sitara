@@ -150,6 +150,28 @@ stops people, and a likely use is adding someone you are interested in, from a b
 Keep the word "saved": the details are stored only on the phone, but they do leave it for a moment
 (to the `person` function, without a name, kept nowhere), so never say they "stay" on the phone.
 
+## The misread test and one story (Hitesh, 15 to 17 Dec 2026)
+
+Every line must pass all four, read cold by someone who has never opened the app:
+
+1. **Not a prediction.** It cannot be read as something that will happen to you. "Today leans towards
+   money" read as "money is coming in". Say what the day suits.
+2. **A doable action.** It names something you can do today. Never a bare label: "Money · good" (good
+   for spending? for earning?), "Even", "steady". Row labels are short actions: "sort out bills", "only
+   what you need", "reach out", "listen first", "keep going", "finish things", "get moving", "slow down".
+3. **One direction.** "Bills, spending and saving" points three ways. A hold-back area is never "a good
+   day/time/evening".
+4. **Makes sense alone.** No idioms ("dragging on"), no "the practical side of life", no vague "it".
+
+Banned on the main screen: "leans towards", "practical side / practical things", "money day", "gains",
+"luck", "wait until tomorrow" (say "another day": tomorrow may be no better).
+
+**One story, top to bottom:** headline, then the line under it (the day's area and direction), then the
+part of the day holding the good hour (same area, with a time), then the first row in What moved today
+(same area, same direction, different words). Everything else never pulls against it: no gift or date
+night on a go-easy money day, no "rest and a slower pace" on a get-moving day. Details:
+`docs/review/reading-lines-2026-12-17.md`.
+
 ## Never
 
 1. Give an order in the headline, or invent a task to fill the line under it.

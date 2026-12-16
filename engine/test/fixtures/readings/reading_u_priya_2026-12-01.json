@@ -9,15 +9,20 @@
  "start_flag": "begin",
  "headline_area": "work",
  "topic_area": "work",
+ "theme_good": true,
  "hard": false,
  "notification": "A good day. Around 7 to 9am is your good window.",
  "lines_used": [
-  "Energy is up today. A good day to get moving.",
-  "A good day for work that's already in motion.",
+  "You have energy to spare, good for a walk or starting a new habit.",
+  "A good day for work that's already under way.",
   "An ordinary afternoon, easy to work through.",
+  "A slow patch from {a} to {b}, better for routine tasks than for starting something new.",
+  "is ordinary, fine for everyday tasks",
+  "Good for an easy evening with people you like.",
   "A warm, easy evening.",
+  "A good day to follow up on a task you've started.",
   "More energy than usual, which suits something active.",
-  "Effort goes further today, good for following up on something already moving.",
+  "A good day to sort bills, receipts and forms.",
   "small:mercury-6"
  ],
  "home": {
@@ -30,7 +35,7 @@
    },
    {
     "label": "7 to 9am",
-    "text": "Your good hour, if something needs it."
+    "text": "Your good hour, if a task needs it."
    },
    {
     "label": "After that",
@@ -42,19 +47,19 @@
     "area": "feel",
     "band": "good",
     "lean": true,
-    "text": "Energy is up today. A good day to get moving."
+    "text": "You have energy to spare, good for a walk or starting a new habit."
    },
    {
     "area": "work",
     "band": "good",
     "lean": true,
-    "text": "A good day for work that's already in motion."
+    "text": "A good day for work that's already under way."
    },
    {
     "area": "money",
     "band": "good",
     "lean": true,
-    "text": "Money should be the easier subject today."
+    "text": "A good day to sort out money, like paying a bill."
    }
   ],
   "window_lines": {
@@ -66,7 +71,7 @@
    "avoid": {
     "start": "2026-12-01T14:22:37-08:00",
     "end": "2026-12-01T15:35:39-08:00",
-    "text": "Better for routine things. New starts and big decisions fit better after 3:35pm."
+    "text": "Better for routine tasks. New starts and big decisions suit the time after 3:35pm."
    }
   },
   "segments": [
@@ -91,21 +96,21 @@
   "during": "You're in your good hour now, until 9am.",
   "later": {
    "headline": "Your good window was around 7 to 9am. The rest of the day stays easy.",
-   "summary": "Tomorrow brings a new hour."
+   "summary": "Tomorrow has its own good hour."
   },
-  "theme": "Today leans towards work and getting things done. Steady effort counts more than talk.",
-  "theme_past": "We read it as a day that leaned towards work and getting things done.",
+  "theme": "A good day to get through the tasks on your list.",
+  "theme_past": "We read it as a good day for getting tasks done.",
   "headlines": {
    "before": "A good day, at its best in the morning.",
    "during": "Your good window is now, until 9am.",
    "after": "A warm, easy evening.",
-   "after_day": "An even afternoon ahead, with a slow patch from 2:22pm to 3:35pm."
+   "after_day": "An ordinary afternoon ahead, with a slow patch from 2:22pm to 3:35pm."
   },
   "unders": {
-   "before": "Today leans towards work and getting things done. Steady effort counts more than talk.",
-   "during": "Today leans towards work and getting things done. Steady effort counts more than talk.",
-   "after": "The day still leans towards work and getting things done, and tonight is the best of it.",
-   "after_day": "Today leans towards work and getting things done. Steady effort counts more than talk."
+   "before": "A good day to get through the tasks on your list.",
+   "during": "A good day to get through the tasks on your list.",
+   "after": "This evening still suits finishing a task, if you want to.",
+   "after_day": "A good day to get through the tasks on your list."
   },
   "tomorrow": null,
   "parts": [
@@ -127,7 +132,7 @@
     "end": "2026-12-01T17:00:00-08:00",
     "feel": "A slow patch",
     "band": "steady",
-    "line": "A slow patch from 2:22pm to 3:35pm, better for routine things than for starting something new. The rest of the afternoon is ordinary, with nothing pressing."
+    "line": "A slow patch from 2:22pm to 3:35pm, better for routine tasks than for starting something new. The rest of the afternoon is ordinary, fine for everyday tasks."
    },
    {
     "id": "evening",
@@ -137,7 +142,7 @@
     "end": "2026-12-01T22:00:00-08:00",
     "feel": "Easy",
     "band": "good",
-    "line": "Good for unhurried time with people."
+    "line": "Good for an easy evening with people you like."
    },
    {
     "id": "night",
@@ -145,47 +150,54 @@
     "range": "after 10pm",
     "start": "2026-12-01T22:00:00-08:00",
     "end": "2026-12-02T07:05:21-08:00",
-    "feel": "A turning point",
-    "line": "The Moon moves into a new sign overnight, at 1:29am, so tomorrow may feel different."
+    "feel": "A change overnight",
+    "line": "Tomorrow may feel different from today. The change comes at 1:29am."
    }
   ],
   "parts_summary": null,
   "areas_now": [
    {
-    "area": "feel",
-    "name": "How you feel",
-    "word": "bright",
-    "text": "More energy than usual, which suits something active.",
+    "area": "work",
+    "name": "Work",
+    "word": "keep going",
+    "text": "A good day to follow up on a task you've started.",
     "lean": true
    },
    {
-    "area": "work",
-    "name": "Work",
-    "word": "moving",
-    "text": "Effort goes further today, good for following up on something already moving.",
+    "area": "feel",
+    "name": "How you feel",
+    "word": "get moving",
+    "text": "More energy than usual, which suits something active.",
     "lean": true
    },
    {
     "area": "money",
     "name": "Money",
-    "word": "steady",
-    "text": "A calm day for everyday money things, like bills and lists.",
+    "word": "sort out bills",
+    "text": "A good day to sort bills, receipts and forms.",
     "lean": true
    }
   ],
   "areas_evening": [
    {
+    "area": "work",
+    "name": "Work",
+    "word": "keep going",
+    "text": "A good evening to finish a task you started, if you want to.",
+    "lean": true
+   },
+   {
     "area": "feel",
     "name": "How you feel",
-    "word": "bright",
-    "text": "You still have energy left this evening.",
+    "word": "get moving",
+    "text": "This evening still suits a walk.",
     "lean": true
    },
    {
     "area": "money",
     "name": "Money",
-    "word": "steady",
-    "text": "A calm evening to look over plans.",
+    "word": "sort out bills",
+    "text": "A good evening to plan this week's spending.",
     "lean": true
    }
   ],
@@ -226,7 +238,7 @@
    },
    {
     "label": "7 to 9am",
-    "text": "{name}'s good hour, if something needs it."
+    "text": "{name}'s good hour, if a task needs it."
    },
    {
     "label": "After that",
@@ -238,19 +250,19 @@
     "area": "feel",
     "band": "good",
     "lean": true,
-    "text": "Energy is up today. A good day to get moving."
+    "text": "{name} has energy to spare, good for a walk or starting a new habit."
    },
    {
     "area": "work",
     "band": "good",
     "lean": true,
-    "text": "A good day for work that's already in motion."
+    "text": "A good day for work that's already under way."
    },
    {
     "area": "money",
     "band": "good",
     "lean": true,
-    "text": "Money should be the easier subject today."
+    "text": "A good day to sort out money, like paying a bill."
    }
   ],
   "window_lines": {
@@ -262,7 +274,7 @@
    "avoid": {
     "start": "2026-12-01T14:22:37-08:00",
     "end": "2026-12-01T15:35:39-08:00",
-    "text": "Better for routine things. New starts and big decisions fit better after 3:35pm."
+    "text": "Better for routine tasks. New starts and big decisions suit the time after 3:35pm."
    }
   },
   "segments": [
@@ -287,21 +299,21 @@
   "during": "{name} is in their good hour now, until 9am.",
   "later": {
    "headline": "{name}'s good window was around 7 to 9am. The rest of the day stays easy.",
-   "summary": "Tomorrow brings a new hour."
+   "summary": "Tomorrow has its own good hour."
   },
-  "theme": "Today leans towards work and getting things done. Steady effort counts more than talk.",
-  "theme_past": "We read it as a day that leaned towards work and getting things done.",
+  "theme": "A good day to get through the tasks on their list.",
+  "theme_past": "We read it as a good day for getting tasks done.",
   "headlines": {
    "before": "A good day, at its best in the morning.",
    "during": "{name}'s good window is now, until 9am.",
    "after": "A warm, easy evening.",
-   "after_day": "An even afternoon ahead, with a slow patch from 2:22pm to 3:35pm."
+   "after_day": "An ordinary afternoon ahead, with a slow patch from 2:22pm to 3:35pm."
   },
   "unders": {
-   "before": "Today leans towards work and getting things done. Steady effort counts more than talk.",
-   "during": "Today leans towards work and getting things done. Steady effort counts more than talk.",
-   "after": "The day still leans towards work and getting things done, and tonight is the best of it.",
-   "after_day": "Today leans towards work and getting things done. Steady effort counts more than talk."
+   "before": "A good day to get through the tasks on their list.",
+   "during": "A good day to get through the tasks on their list.",
+   "after": "This evening still suits finishing a task, if they want to.",
+   "after_day": "A good day to get through the tasks on their list."
   },
   "tomorrow": null,
   "parts": [
@@ -323,7 +335,7 @@
     "end": "2026-12-01T17:00:00-08:00",
     "feel": "A slow patch",
     "band": "steady",
-    "line": "A slow patch from 2:22pm to 3:35pm, better for routine things than for starting something new. The rest of the afternoon is ordinary, with nothing pressing."
+    "line": "A slow patch from 2:22pm to 3:35pm, better for routine tasks than for starting something new. The rest of the afternoon is ordinary, fine for everyday tasks."
    },
    {
     "id": "evening",
@@ -333,7 +345,7 @@
     "end": "2026-12-01T22:00:00-08:00",
     "feel": "Easy",
     "band": "good",
-    "line": "Good for unhurried time with people."
+    "line": "Good for an easy evening with people they like."
    },
    {
     "id": "night",
@@ -341,47 +353,54 @@
     "range": "after 10pm",
     "start": "2026-12-01T22:00:00-08:00",
     "end": "2026-12-02T07:05:21-08:00",
-    "feel": "A turning point",
-    "line": "The Moon moves into a new sign overnight, at 1:29am, so tomorrow may feel different."
+    "feel": "A change overnight",
+    "line": "Tomorrow may feel different from today. The change comes at 1:29am."
    }
   ],
   "parts_summary": null,
   "areas_now": [
    {
-    "area": "feel",
-    "name": "How they feel",
-    "word": "bright",
-    "text": "More energy than usual, which suits something active.",
+    "area": "work",
+    "name": "Work",
+    "word": "keep going",
+    "text": "A good day to follow up on a task they've started.",
     "lean": true
    },
    {
-    "area": "work",
-    "name": "Work",
-    "word": "moving",
-    "text": "Effort goes further today, good for following up on something already moving.",
+    "area": "feel",
+    "name": "How they feel",
+    "word": "get moving",
+    "text": "More energy than usual, which suits something active.",
     "lean": true
    },
    {
     "area": "money",
     "name": "Money",
-    "word": "steady",
-    "text": "A calm day for everyday money things, like bills and lists.",
+    "word": "sort out bills",
+    "text": "A good day to sort bills, receipts and forms.",
     "lean": true
    }
   ],
   "areas_evening": [
    {
+    "area": "work",
+    "name": "Work",
+    "word": "keep going",
+    "text": "A good evening to finish a task they started, if they want to.",
+    "lean": true
+   },
+   {
     "area": "feel",
     "name": "How they feel",
-    "word": "bright",
-    "text": "They still have energy left this evening.",
+    "word": "get moving",
+    "text": "This evening still suits a walk.",
     "lean": true
    },
    {
     "area": "money",
     "name": "Money",
-    "word": "steady",
-    "text": "A calm evening to look over plans.",
+    "word": "sort out bills",
+    "text": "A good evening to plan this week's spending.",
     "lean": true
    }
   ],

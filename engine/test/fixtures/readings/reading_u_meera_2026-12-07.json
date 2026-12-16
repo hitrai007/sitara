@@ -9,22 +9,26 @@
  "start_flag": "maintain",
  "headline_area": "mind",
  "topic_area": "work",
+ "theme_good": true,
  "hard": false,
- "notification": "A good day. 5:23pm is a good hour for work where how things look matters.",
+ "notification": "A good day. 5:23pm is your good hour.",
  "lines_used": [
-  "That hour suits {use}.",
-  "A lively day, good for a walk or some light exercise.",
-  "Work moves well today. A good day for following up.",
-  "An ordinary start, good for small jobs.",
-  "You're in the best part of today, until {t}.",
-  "The evening keeps its pace.",
+  "A good hour for {use}.",
   "More energy than usual, which suits something active.",
-  "A productive day, good for moving something already started forward.",
+  "A good day to follow up on a task you've started.",
+  "An ordinary start, good for small jobs.",
+  "From {a} to {b} is a slow patch, so keep that time for everyday tasks.",
+  "is ordinary, fine for everyday tasks",
+  "You're in the best part of today, until {t}.",
+  "The evening stays lively.",
+  "A good day to move a started task forward.",
+  "A good day to get moving, like a walk.",
+  "A good day to sort bills, receipts and forms.",
   "small:jupiter-8"
  ],
  "home": {
   "headline": "A good day, with your best hour at 5:23pm.",
-  "summary": "That hour suits work where how things look matters.",
+  "summary": "A good hour for making your work look good, like a slide or a report.",
   "chapters": [
    {
     "label": "Until 5:23pm",
@@ -32,7 +36,7 @@
    },
    {
     "label": "5:23 to 6:31pm",
-    "text": "Your good hour, if something needs it."
+    "text": "Your good hour, if a task needs it."
    },
    {
     "label": "After that",
@@ -44,31 +48,31 @@
     "area": "feel",
     "band": "good",
     "lean": true,
-    "text": "A lively day, good for a walk or some light exercise."
+    "text": "More energy than usual, which suits something active."
    },
    {
     "area": "work",
     "band": "good",
     "lean": true,
-    "text": "Work moves well today. A good day for following up."
+    "text": "A good day to follow up on a task you've started."
    },
    {
     "area": "money",
     "band": "good",
     "lean": true,
-    "text": "Money should be the easier subject today."
+    "text": "A good day to sort out money, like paying a bill."
    }
   ],
   "window_lines": {
    "best": {
     "start": "2026-12-07T17:23:05+05:30",
     "end": "2026-12-07T18:31:22+05:30",
-    "text": "Good for work where how things look matters."
+    "text": "Good for making your work look good, like a slide or a report."
    },
    "avoid": {
     "start": "2026-12-07T08:19:27+05:30",
     "end": "2026-12-07T09:37:07+05:30",
-    "text": "Better for routine things. New starts and big decisions fit better after 9:37am."
+    "text": "Better for routine tasks. New starts and big decisions suit the time after 9:37am."
    }
   },
   "segments": [
@@ -102,22 +106,22 @@
   ],
   "during": "You're in your good hour now, until 6:31pm.",
   "later": {
-   "headline": "Your good hour was at 5:23pm. The rest of the day keeps its pace.",
-   "summary": "Tomorrow brings a new hour."
+   "headline": "Your good hour was at 5:23pm. The rest of the day stays lively.",
+   "summary": "Tomorrow has its own good hour."
   },
-  "theme": "Today is still a work day, and easier than yesterday. This time, finishing small leftover tasks helps.",
-  "theme_past": "We read it as another work day.",
+  "theme": "A good day to get through the tasks on your list.",
+  "theme_past": "We read it as a good day for getting tasks done.",
   "headlines": {
    "before": "A good day, with your best hour at 5:23pm.",
    "during": "You're in the best part of today, until 6:31pm.",
-   "after": "The evening keeps its pace.",
+   "after": "The evening stays lively.",
    "after_day": "An easy afternoon ahead."
   },
   "unders": {
-   "before": "Today is still a work day, and easier than yesterday. This time, finishing small leftover tasks helps.",
-   "during": "Today is still a work day, and easier than yesterday. This time, finishing small leftover tasks helps.",
-   "after": "The day is still a work day, and tonight is the best of it.",
-   "after_day": "Today is still a work day, and easier than yesterday. This time, finishing small leftover tasks helps."
+   "before": "A good day to get through the tasks on your list.",
+   "during": "A good day to get through the tasks on your list.",
+   "after": "This evening still suits finishing a task, if you want to. Tonight is the best part of the day.",
+   "after_day": "A good day to get through the tasks on your list."
   },
   "tomorrow": null,
   "parts": [
@@ -129,7 +133,7 @@
     "end": "2026-12-07T12:00:00+05:30",
     "feel": "A slow patch",
     "band": "steady",
-    "line": "A slow patch from 8:19am to 9:37am, better for routine things than for starting something new. The rest of the morning is ordinary, with nothing pressing."
+    "line": "From 8:19am to 9:37am is a slow patch, so keep that time for everyday tasks. The rest of the morning is ordinary, fine for everyday tasks."
    },
    {
     "id": "afternoon",
@@ -139,7 +143,7 @@
     "end": "2026-12-07T17:00:00+05:30",
     "feel": "Easy",
     "band": "good",
-    "line": "Things move without forcing."
+    "line": "A good afternoon for getting tasks done."
    },
    {
     "id": "evening",
@@ -149,46 +153,53 @@
     "end": "2026-12-07T22:00:00+05:30",
     "feel": "Clear and bright",
     "band": "strong",
-    "line": "The clearest part of the day from 5:23pm. Good for plans with people, if you have any."
+    "line": "The clearest part of the day from 5:23pm, a good time for making your work look good, like a slide or a report."
    }
   ],
   "parts_summary": null,
   "areas_now": [
    {
-    "area": "feel",
-    "name": "How you feel",
-    "word": "bright",
-    "text": "More energy than usual, which suits something active.",
+    "area": "work",
+    "name": "Work",
+    "word": "keep going",
+    "text": "A good day to move a started task forward.",
     "lean": true
    },
    {
-    "area": "work",
-    "name": "Work",
-    "word": "moving",
-    "text": "A productive day, good for moving something already started forward.",
+    "area": "feel",
+    "name": "How you feel",
+    "word": "get moving",
+    "text": "A good day to get moving, like a walk.",
     "lean": true
    },
    {
     "area": "money",
     "name": "Money",
-    "word": "steady",
-    "text": "A calm day for everyday money things, like bills and lists.",
+    "word": "sort out bills",
+    "text": "A good day to sort bills, receipts and forms.",
     "lean": true
    }
   ],
   "areas_evening": [
    {
+    "area": "work",
+    "name": "Work",
+    "word": "keep going",
+    "text": "A good evening to finish a task you started, if you want to.",
+    "lean": true
+   },
+   {
     "area": "feel",
     "name": "How you feel",
-    "word": "bright",
-    "text": "You still have energy left this evening.",
+    "word": "get moving",
+    "text": "This evening still suits a walk.",
     "lean": true
    },
    {
     "area": "money",
     "name": "Money",
-    "word": "steady",
-    "text": "A calm evening to look over plans.",
+    "word": "sort out bills",
+    "text": "A good evening to plan this week's spending.",
     "lean": true
    }
   ],
@@ -217,7 +228,7 @@
  },
  "home_third": {
   "headline": "A good day, with {name}'s best hour at 5:23pm.",
-  "summary": "That hour suits work where how things look matters.",
+  "summary": "A good hour for making their work look good, like a slide or a report.",
   "chapters": [
    {
     "label": "Until 5:23pm",
@@ -225,7 +236,7 @@
    },
    {
     "label": "5:23 to 6:31pm",
-    "text": "{name}'s good hour, if something needs it."
+    "text": "{name}'s good hour, if a task needs it."
    },
    {
     "label": "After that",
@@ -237,31 +248,31 @@
     "area": "feel",
     "band": "good",
     "lean": true,
-    "text": "A lively day, good for a walk or some light exercise."
+    "text": "More energy than usual, which suits something active."
    },
    {
     "area": "work",
     "band": "good",
     "lean": true,
-    "text": "Work moves well today. A good day for following up."
+    "text": "A good day to follow up on a task they've started."
    },
    {
     "area": "money",
     "band": "good",
     "lean": true,
-    "text": "Money should be the easier subject today."
+    "text": "A good day to sort out money, like paying a bill."
    }
   ],
   "window_lines": {
    "best": {
     "start": "2026-12-07T17:23:05+05:30",
     "end": "2026-12-07T18:31:22+05:30",
-    "text": "Good for work where how things look matters."
+    "text": "Good for making their work look good, like a slide or a report."
    },
    "avoid": {
     "start": "2026-12-07T08:19:27+05:30",
     "end": "2026-12-07T09:37:07+05:30",
-    "text": "Better for routine things. New starts and big decisions fit better after 9:37am."
+    "text": "Better for routine tasks. New starts and big decisions suit the time after 9:37am."
    }
   },
   "segments": [
@@ -295,22 +306,22 @@
   ],
   "during": "{name} is in their good hour now, until 6:31pm.",
   "later": {
-   "headline": "{name}'s good hour was at 5:23pm. The rest of the day keeps its pace.",
-   "summary": "Tomorrow brings a new hour."
+   "headline": "{name}'s good hour was at 5:23pm. The rest of the day stays lively.",
+   "summary": "Tomorrow has its own good hour."
   },
-  "theme": "Today is still a work day, and easier than yesterday. This time, finishing small leftover tasks helps.",
-  "theme_past": "We read it as another work day.",
+  "theme": "A good day to get through the tasks on their list.",
+  "theme_past": "We read it as a good day for getting tasks done.",
   "headlines": {
    "before": "A good day, with {name}'s best hour at 5:23pm.",
    "during": "{name} is in the best part of today, until 6:31pm.",
-   "after": "The evening keeps its pace.",
+   "after": "The evening stays lively.",
    "after_day": "An easy afternoon ahead."
   },
   "unders": {
-   "before": "Today is still a work day, and easier than yesterday. This time, finishing small leftover tasks helps.",
-   "during": "Today is still a work day, and easier than yesterday. This time, finishing small leftover tasks helps.",
-   "after": "The day is still a work day, and tonight is the best of it.",
-   "after_day": "Today is still a work day, and easier than yesterday. This time, finishing small leftover tasks helps."
+   "before": "A good day to get through the tasks on their list.",
+   "during": "A good day to get through the tasks on their list.",
+   "after": "This evening still suits finishing a task, if they want to. Tonight is the best part of the day.",
+   "after_day": "A good day to get through the tasks on their list."
   },
   "tomorrow": null,
   "parts": [
@@ -322,7 +333,7 @@
     "end": "2026-12-07T12:00:00+05:30",
     "feel": "A slow patch",
     "band": "steady",
-    "line": "A slow patch from 8:19am to 9:37am, better for routine things than for starting something new. The rest of the morning is ordinary, with nothing pressing."
+    "line": "From 8:19am to 9:37am is a slow patch, so keep that time for everyday tasks. The rest of the morning is ordinary, fine for everyday tasks."
    },
    {
     "id": "afternoon",
@@ -332,7 +343,7 @@
     "end": "2026-12-07T17:00:00+05:30",
     "feel": "Easy",
     "band": "good",
-    "line": "Things move without forcing."
+    "line": "A good afternoon for getting tasks done."
    },
    {
     "id": "evening",
@@ -342,46 +353,53 @@
     "end": "2026-12-07T22:00:00+05:30",
     "feel": "Clear and bright",
     "band": "strong",
-    "line": "The clearest part of the day from 5:23pm. Good for plans with people, if they have any."
+    "line": "The clearest part of the day from 5:23pm, a good time for making their work look good, like a slide or a report."
    }
   ],
   "parts_summary": null,
   "areas_now": [
    {
-    "area": "feel",
-    "name": "How they feel",
-    "word": "bright",
-    "text": "More energy than usual, which suits something active.",
+    "area": "work",
+    "name": "Work",
+    "word": "keep going",
+    "text": "A good day to move a started task forward.",
     "lean": true
    },
    {
-    "area": "work",
-    "name": "Work",
-    "word": "moving",
-    "text": "A productive day, good for moving something already started forward.",
+    "area": "feel",
+    "name": "How they feel",
+    "word": "get moving",
+    "text": "A good day to get moving, like a walk.",
     "lean": true
    },
    {
     "area": "money",
     "name": "Money",
-    "word": "steady",
-    "text": "A calm day for everyday money things, like bills and lists.",
+    "word": "sort out bills",
+    "text": "A good day to sort bills, receipts and forms.",
     "lean": true
    }
   ],
   "areas_evening": [
    {
+    "area": "work",
+    "name": "Work",
+    "word": "keep going",
+    "text": "A good evening to finish a task they started, if they want to.",
+    "lean": true
+   },
+   {
     "area": "feel",
     "name": "How they feel",
-    "word": "bright",
-    "text": "They still have energy left this evening.",
+    "word": "get moving",
+    "text": "This evening still suits a walk.",
     "lean": true
    },
    {
     "area": "money",
     "name": "Money",
-    "word": "steady",
-    "text": "A calm evening to look over plans.",
+    "word": "sort out bills",
+    "text": "A good evening to plan this week's spending.",
     "lean": true
    }
   ],

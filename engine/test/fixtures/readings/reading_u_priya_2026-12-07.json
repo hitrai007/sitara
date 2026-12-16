@@ -9,14 +9,16 @@
  "start_flag": "maintain",
  "headline_area": "health",
  "topic_area": "health",
+ "theme_good": true,
  "hard": false,
  "notification": "An ordinary day. Around 9 to 11am is your good window.",
  "lines_used": [
-  "Small tasks go quickly this morning.",
-  "An unremarkable afternoon, easy to get through.",
+  "is ordinary, with nothing pressing",
+  "A slow patch from {a} to {b}, for routine tasks.",
+  "A plain afternoon, fine for everyday tasks.",
   "An evening that asks little of you.",
   "A calm end to the day.",
-  "A lively day, good for a walk or some light exercise.",
+  "A good day to get moving, like a walk.",
   "small:mars-3"
  ],
  "home": {
@@ -29,7 +31,7 @@
    },
    {
     "label": "9 to 11am",
-    "text": "Your good hour, if something needs it."
+    "text": "Your good hour, if a task needs it."
    },
    {
     "label": "After that",
@@ -41,7 +43,7 @@
    "best": {
     "start": "2026-12-07T09:00:00-08:00",
     "end": "2026-12-07T11:00:00-08:00",
-    "text": "Good for some exercise or an easy walk."
+    "text": "Good for an easy walk or some light stretching."
    },
    "avoid": null
   },
@@ -66,22 +68,22 @@
   ],
   "during": "You're in your good hour now, until 11am.",
   "later": {
-   "headline": "Your good window was around 9 to 11am. The rest of the day runs steady.",
-   "summary": "Tomorrow brings a new hour."
+   "headline": "Your good window was around 9 to 11am. The rest of the day stays ordinary.",
+   "summary": "Tomorrow has its own good hour."
   },
-  "theme": "Today leans towards your body and energy. How you pace yourself shapes the day.",
-  "theme_past": "We read it as a day that leaned towards your body and energy.",
+  "theme": "A good day for a walk or something active you enjoy.",
+  "theme_past": "We read it as a good day to get moving.",
   "headlines": {
    "before": "An ordinary day, easier in the morning.",
    "during": "Your good window is now, until 11am.",
    "after": "A calm end to the day.",
-   "after_day": "An even afternoon ahead."
+   "after_day": "An ordinary afternoon ahead."
   },
   "unders": {
-   "before": "Today leans towards your body and energy. How you pace yourself shapes the day.",
-   "during": "Today leans towards your body and energy. How you pace yourself shapes the day.",
-   "after": "The day still leans towards your body and energy.",
-   "after_day": "Today leans towards your body and energy. How you pace yourself shapes the day."
+   "before": "A good day for a walk or something active you enjoy.",
+   "during": "A good day for a walk or something active you enjoy.",
+   "after": "This evening still suits a walk or something active.",
+   "after_day": "A good day for a walk or something active you enjoy."
   },
   "tomorrow": null,
   "parts": [
@@ -91,9 +93,9 @@
     "range": "until 12pm",
     "start": "2026-12-07T07:09:47-08:00",
     "end": "2026-12-07T12:00:00-08:00",
-    "feel": "Patchy, then clear",
+    "feel": "Slow, then clear",
     "band": "steady",
-    "line": "A slow patch from 8:22am to 9:34am, better for routine things than for starting something new. Then the clearest part of the day from 9:34am."
+    "line": "A slow patch from 8:22am to 9:34am, for routine tasks. Then the clearest part of the day from 9:34am, a good time for an easy walk or some light stretching."
    },
    {
     "id": "afternoon",
@@ -101,9 +103,9 @@
     "range": "12 to 5pm",
     "start": "2026-12-07T12:00:00-08:00",
     "end": "2026-12-07T17:00:00-08:00",
-    "feel": "Even",
+    "feel": "Ordinary",
     "band": "steady",
-    "line": "An unremarkable afternoon, easy to get through."
+    "line": "A plain afternoon, fine for everyday tasks."
    },
    {
     "id": "evening",
@@ -111,7 +113,7 @@
     "range": "5 to 10pm",
     "start": "2026-12-07T17:00:00-08:00",
     "end": "2026-12-07T22:00:00-08:00",
-    "feel": "Still even",
+    "feel": "Still ordinary",
     "band": "steady",
     "line": "An evening that asks little of you."
    }
@@ -121,8 +123,8 @@
    {
     "area": "feel",
     "name": "How you feel",
-    "word": "bright",
-    "text": "A lively day, good for a walk or some light exercise.",
+    "word": "get moving",
+    "text": "A good day to get moving, like a walk.",
     "lean": true
    }
   ],
@@ -130,8 +132,8 @@
    {
     "area": "feel",
     "name": "How you feel",
-    "word": "bright",
-    "text": "You still have energy left this evening.",
+    "word": "get moving",
+    "text": "This evening still suits a walk.",
     "lean": true
    }
   ],
@@ -168,7 +170,7 @@
    },
    {
     "label": "9 to 11am",
-    "text": "{name}'s good hour, if something needs it."
+    "text": "{name}'s good hour, if a task needs it."
    },
    {
     "label": "After that",
@@ -180,7 +182,7 @@
    "best": {
     "start": "2026-12-07T09:00:00-08:00",
     "end": "2026-12-07T11:00:00-08:00",
-    "text": "Good for some exercise or an easy walk."
+    "text": "Good for an easy walk or some light stretching."
    },
    "avoid": null
   },
@@ -205,22 +207,22 @@
   ],
   "during": "{name} is in their good hour now, until 11am.",
   "later": {
-   "headline": "{name}'s good window was around 9 to 11am. The rest of the day runs steady.",
-   "summary": "Tomorrow brings a new hour."
+   "headline": "{name}'s good window was around 9 to 11am. The rest of the day stays ordinary.",
+   "summary": "Tomorrow has its own good hour."
   },
-  "theme": "Today leans towards their body and energy. How they pace themselves shapes the day.",
-  "theme_past": "We read it as a day that leaned towards their body and energy.",
+  "theme": "A good day for a walk or something active they enjoy.",
+  "theme_past": "We read it as a good day to get moving.",
   "headlines": {
    "before": "An ordinary day, easier in the morning.",
    "during": "{name}'s good window is now, until 11am.",
    "after": "A calm end to the day.",
-   "after_day": "An even afternoon ahead."
+   "after_day": "An ordinary afternoon ahead."
   },
   "unders": {
-   "before": "Today leans towards their body and energy. How they pace themselves shapes the day.",
-   "during": "Today leans towards their body and energy. How they pace themselves shapes the day.",
-   "after": "The day still leans towards their body and energy.",
-   "after_day": "Today leans towards their body and energy. How they pace themselves shapes the day."
+   "before": "A good day for a walk or something active they enjoy.",
+   "during": "A good day for a walk or something active they enjoy.",
+   "after": "This evening still suits a walk or something active.",
+   "after_day": "A good day for a walk or something active they enjoy."
   },
   "tomorrow": null,
   "parts": [
@@ -230,9 +232,9 @@
     "range": "until 12pm",
     "start": "2026-12-07T07:09:47-08:00",
     "end": "2026-12-07T12:00:00-08:00",
-    "feel": "Patchy, then clear",
+    "feel": "Slow, then clear",
     "band": "steady",
-    "line": "A slow patch from 8:22am to 9:34am, better for routine things than for starting something new. Then the clearest part of the day from 9:34am."
+    "line": "A slow patch from 8:22am to 9:34am, for routine tasks. Then the clearest part of the day from 9:34am, a good time for an easy walk or some light stretching."
    },
    {
     "id": "afternoon",
@@ -240,9 +242,9 @@
     "range": "12 to 5pm",
     "start": "2026-12-07T12:00:00-08:00",
     "end": "2026-12-07T17:00:00-08:00",
-    "feel": "Even",
+    "feel": "Ordinary",
     "band": "steady",
-    "line": "An unremarkable afternoon, easy to get through."
+    "line": "A plain afternoon, fine for everyday tasks."
    },
    {
     "id": "evening",
@@ -250,7 +252,7 @@
     "range": "5 to 10pm",
     "start": "2026-12-07T17:00:00-08:00",
     "end": "2026-12-07T22:00:00-08:00",
-    "feel": "Still even",
+    "feel": "Still ordinary",
     "band": "steady",
     "line": "An evening that asks little of {name}."
    }
@@ -260,8 +262,8 @@
    {
     "area": "feel",
     "name": "How they feel",
-    "word": "bright",
-    "text": "A lively day, good for a walk or some light exercise.",
+    "word": "get moving",
+    "text": "A good day to get moving, like a walk.",
     "lean": true
    }
   ],
@@ -269,8 +271,8 @@
    {
     "area": "feel",
     "name": "How they feel",
-    "word": "bright",
-    "text": "They still have energy left this evening.",
+    "word": "get moving",
+    "text": "This evening still suits a walk.",
     "lean": true
    }
   ],

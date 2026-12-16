@@ -9,15 +9,18 @@
  "start_flag": "maintain",
  "headline_area": "work",
  "topic_area": "work",
+ "theme_good": false,
  "hard": false,
  "notification": "A steady day. 3:11pm is a good hour for emails, calls and paperwork.",
  "lines_used": [
   "It's a good hour for {use}.",
   "A regular morning, good for getting small things out of the way.",
-  "An ordinary afternoon, easy to work through.",
+  "is ordinary, fine for everyday tasks",
+  "A slow patch from {a} to {b}, for routine tasks.",
   "An evening that asks little of you.",
   "This is the easiest stretch of your day, until {t}.",
   "A settled evening.",
+  "Finishing suits the day more than starting.",
   "small:moon-1"
  ],
  "home": {
@@ -30,7 +33,7 @@
    },
    {
     "label": "3:11 to 3:52pm",
-    "text": "Your good hour, if something needs it."
+    "text": "Your good hour, if a task needs it."
    },
    {
     "label": "After that",
@@ -47,7 +50,7 @@
    "avoid": {
     "start": "2026-12-03T12:50:36+00:00",
     "end": "2026-12-03T13:51:04+00:00",
-    "text": "Better for routine things. New starts and big decisions fit better after 1:51pm."
+    "text": "Better for routine tasks. New starts and big decisions suit the time after 1:51pm."
    }
   },
   "segments": [
@@ -71,28 +74,28 @@
   ],
   "during": "You're in your good hour now, until 3:52pm.",
   "later": {
-   "headline": "Your good hour was at 3:11pm. The rest of the day runs steady.",
+   "headline": "Your good hour was at 3:11pm. The rest of the day stays ordinary.",
    "summary": "Tomorrow's good hour opens at 6:31pm."
   },
-  "theme": "Today leans towards work and getting things done. Steady effort counts more than talk.",
-  "theme_past": "We read it as a day that leaned towards work and getting things done.",
+  "theme": "A day to finish tasks you've started, and leave new ones for another day.",
+  "theme_past": "We read it as a day for finishing, not starting.",
   "headlines": {
    "before": "A steady day, with its best hour at 3:11pm.",
    "during": "This is the easiest stretch of your day, until 3:52pm.",
    "after": "A settled evening.",
-   "after_day": "An even afternoon ahead, with a slow patch from 12:50pm to 1:51pm."
+   "after_day": "An ordinary afternoon ahead, with a slow patch from 12:50pm to 1:51pm."
   },
   "unders": {
-   "before": "Today leans towards work and getting things done. Steady effort counts more than talk.",
-   "during": "Today leans towards work and getting things done. Steady effort counts more than talk.",
-   "after": "The day still leans towards work and getting things done.",
-   "after_day": "Today leans towards work and getting things done. Steady effort counts more than talk."
+   "before": "A day to finish tasks you've started, and leave new ones for another day.",
+   "during": "A day to finish tasks you've started, and leave new ones for another day.",
+   "after": "This evening suits finishing what you started, not starting something new.",
+   "after_day": "A day to finish tasks you've started, and leave new ones for another day."
   },
   "tomorrow": {
    "label": "Tomorrow's hour",
    "start": "2026-12-04T18:31:24+00:00",
    "end": "2026-12-04T19:51:21+00:00",
-   "text": "Your good hour tomorrow."
+   "text": "Good for making your work look good, like a slide or a report."
   },
   "parts": [
    {
@@ -101,7 +104,7 @@
     "range": "until 12pm",
     "start": "2026-12-03T07:48:13+00:00",
     "end": "2026-12-03T12:00:00+00:00",
-    "feel": "Even",
+    "feel": "Ordinary",
     "band": "steady",
     "line": "A regular morning, good for getting small things out of the way."
    },
@@ -111,9 +114,9 @@
     "range": "12 to 5pm",
     "start": "2026-12-03T12:00:00+00:00",
     "end": "2026-12-03T17:00:00+00:00",
-    "feel": "Patchy, then clear",
+    "feel": "Slow, then clear",
     "band": "steady",
-    "line": "A slow patch from 12:50pm to 1:51pm, better for routine things than for starting something new. Then the clearest part of the day from 3:11pm."
+    "line": "A slow patch from 12:50pm to 1:51pm, for routine tasks. Then the clearest part of the day from 3:11pm, a good time for emails, calls and paperwork."
    },
    {
     "id": "evening",
@@ -121,14 +124,30 @@
     "range": "5 to 10pm",
     "start": "2026-12-03T17:00:00+00:00",
     "end": "2026-12-03T22:00:00+00:00",
-    "feel": "Even",
+    "feel": "Ordinary",
     "band": "steady",
     "line": "An evening that asks little of you."
    }
   ],
   "parts_summary": null,
-  "areas_now": [],
-  "areas_evening": [],
+  "areas_now": [
+   {
+    "area": "work",
+    "name": "Work",
+    "word": "finish things",
+    "text": "Finishing suits the day more than starting.",
+    "lean": false
+   }
+  ],
+  "areas_evening": [
+   {
+    "area": "work",
+    "name": "Work",
+    "word": "finish things",
+    "text": "Leave new work for another day.",
+    "lean": false
+   }
+  ],
   "why_tagged": [
    {
     "tag": "The day",
@@ -162,7 +181,7 @@
    },
    {
     "label": "3:11 to 3:52pm",
-    "text": "{name}'s good hour, if something needs it."
+    "text": "{name}'s good hour, if a task needs it."
    },
    {
     "label": "After that",
@@ -179,7 +198,7 @@
    "avoid": {
     "start": "2026-12-03T12:50:36+00:00",
     "end": "2026-12-03T13:51:04+00:00",
-    "text": "Better for routine things. New starts and big decisions fit better after 1:51pm."
+    "text": "Better for routine tasks. New starts and big decisions suit the time after 1:51pm."
    }
   },
   "segments": [
@@ -203,28 +222,28 @@
   ],
   "during": "{name} is in their good hour now, until 3:52pm.",
   "later": {
-   "headline": "{name}'s good hour was at 3:11pm. The rest of the day runs steady.",
+   "headline": "{name}'s good hour was at 3:11pm. The rest of the day stays ordinary.",
    "summary": "Tomorrow's good hour opens at 6:31pm."
   },
-  "theme": "Today leans towards work and getting things done. Steady effort counts more than talk.",
-  "theme_past": "We read it as a day that leaned towards work and getting things done.",
+  "theme": "A day to finish tasks they've started, and leave new ones for another day.",
+  "theme_past": "We read it as a day for finishing, not starting.",
   "headlines": {
    "before": "A steady day, with its best hour at 3:11pm.",
    "during": "This is the easiest stretch of {name}'s day, until 3:52pm.",
    "after": "A settled evening.",
-   "after_day": "An even afternoon ahead, with a slow patch from 12:50pm to 1:51pm."
+   "after_day": "An ordinary afternoon ahead, with a slow patch from 12:50pm to 1:51pm."
   },
   "unders": {
-   "before": "Today leans towards work and getting things done. Steady effort counts more than talk.",
-   "during": "Today leans towards work and getting things done. Steady effort counts more than talk.",
-   "after": "The day still leans towards work and getting things done.",
-   "after_day": "Today leans towards work and getting things done. Steady effort counts more than talk."
+   "before": "A day to finish tasks they've started, and leave new ones for another day.",
+   "during": "A day to finish tasks they've started, and leave new ones for another day.",
+   "after": "This evening suits finishing what they started, not starting something new.",
+   "after_day": "A day to finish tasks they've started, and leave new ones for another day."
   },
   "tomorrow": {
    "label": "Tomorrow's hour",
    "start": "2026-12-04T18:31:24+00:00",
    "end": "2026-12-04T19:51:21+00:00",
-   "text": "{name}'s good hour tomorrow."
+   "text": "Good for making their work look good, like a slide or a report."
   },
   "parts": [
    {
@@ -233,7 +252,7 @@
     "range": "until 12pm",
     "start": "2026-12-03T07:48:13+00:00",
     "end": "2026-12-03T12:00:00+00:00",
-    "feel": "Even",
+    "feel": "Ordinary",
     "band": "steady",
     "line": "A regular morning, good for getting small things out of the way."
    },
@@ -243,9 +262,9 @@
     "range": "12 to 5pm",
     "start": "2026-12-03T12:00:00+00:00",
     "end": "2026-12-03T17:00:00+00:00",
-    "feel": "Patchy, then clear",
+    "feel": "Slow, then clear",
     "band": "steady",
-    "line": "A slow patch from 12:50pm to 1:51pm, better for routine things than for starting something new. Then the clearest part of the day from 3:11pm."
+    "line": "A slow patch from 12:50pm to 1:51pm, for routine tasks. Then the clearest part of the day from 3:11pm, a good time for emails, calls and paperwork."
    },
    {
     "id": "evening",
@@ -253,14 +272,30 @@
     "range": "5 to 10pm",
     "start": "2026-12-03T17:00:00+00:00",
     "end": "2026-12-03T22:00:00+00:00",
-    "feel": "Even",
+    "feel": "Ordinary",
     "band": "steady",
     "line": "An evening that asks little of {name}."
    }
   ],
   "parts_summary": null,
-  "areas_now": [],
-  "areas_evening": [],
+  "areas_now": [
+   {
+    "area": "work",
+    "name": "Work",
+    "word": "finish things",
+    "text": "Finishing suits the day more than starting.",
+    "lean": false
+   }
+  ],
+  "areas_evening": [
+   {
+    "area": "work",
+    "name": "Work",
+    "word": "finish things",
+    "text": "Leave new work for another day.",
+    "lean": false
+   }
+  ],
   "why_tagged": [
    {
     "tag": "The day",

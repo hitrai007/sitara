@@ -34,7 +34,7 @@ const JARGON = [
   "nakshatra", "hora", "dasha", "kaal", "retrograde", "transit", "planet", "zodiac", "horoscope", "house", "chart", "star",
 ];
 const MAX_LEN: Record<string, number> = {
-  headline: 90, under: 170, notification: 90, during: 90, after: 110, after_day: 90, part: 170, area: 140,
+  headline: 90, under: 170, notification: 90, during: 90, after: 110, after_day: 90, part: 190, area: 140,
 };
 
 /** Whole phrases from the round 2 review (4 Dec 2026). Matched as one phrase, never as single words,
@@ -46,6 +46,10 @@ const PHRASES: [string, RegExp][] = [
   ["harder conversation", /\bharder conversations?\b/i], ["ask, settle or plan", /\bask, settle or plan\b/i],
   ["keep it open", /\bkeep it open\b/i], ["worth going", /\bworth going\b/i], ["yours to spend", /\byours to spend\b/i],
   ["clearing the air without an if", /\bclearing the air\b(?!,? if\b)/i],
+  // Misread test (17 Dec 2026): lines people took as a prediction, mostly of money coming in.
+  ["leans towards", /\bleans? (inward, )?towards\b/i], ["practical side", /\bpractical (side|things)\b/i],
+  ["money day", /\bmoney day\b/i], ["gains", /\bgains?\b/i], ["luck", /\bluck\b/i],
+  ["can wait until tomorrow", /\bwait until tomorrow\b/i],
 ];
 /** Streak words, checked only in the headline, the line under it and the push. */
 const STREAK = ["another", "again", "still", "finally"];
@@ -99,7 +103,9 @@ function checkField(name: string, out: string, draft: string, allowedClocks: Set
 }
 
 /** Returns a list of problems; empty means the reading may be shown. */
-export function validate(out: WriterDraft, draft: WriterDraft, firstName?: string): string[] {
+export function validate(
+  out: WriterDraft, draft: WriterDraft, firstName?: string, guard: { must_keep: string[]; hold: string[] } = { must_keep: [], hold: [] },
+): string[] {
   const errors: string[] = [];
   if (!out || typeof out !== "object") return ["no output"];
   // The model never receives the name, so it should never appear (privacy guard, 5 Dec 2026). To
@@ -129,6 +135,15 @@ export function validate(out: WriterDraft, draft: WriterDraft, firstName?: strin
   else out.areas.forEach((a, i) => {
     if (a.area !== draft.areas[i].area) errors.push(`areas[${i}]: area must be ${draft.areas[i].area}`);
     checkField(`areas[${i}]`, a.text, draft.areas[i].text, allowed, errors);
+  });
+  // The chain (17 Dec 2026): the part that holds the good hour keeps the day's area in the
+  // template's words, and a hold-back area is never called good.
+  const partsText = (out.parts ?? []).map((p) => String(p?.line ?? "")).join(" ").toLowerCase();
+  for (const k of guard.must_keep) if (!partsText.includes(k.toLowerCase())) errors.push(`parts: keep the words "${k}" for the good hour`);
+  if (Array.isArray(out.areas)) out.areas.forEach((a, i) => {
+    if (guard.hold.includes(a?.area) && /\bgood (day|time|evening)\b/i.test(String(a?.text)) && !/\bgood (day|time|evening)\b/i.test(draft.areas[i]?.text ?? "")) {
+      errors.push(`areas[${i}]: ${a.area} is a hold-back area today; do not call the day good for it`);
+    }
   });
   // No sentence twice on one screen (voice guide).
   const sentences = [out.headline, out.under, ...(out.parts ?? []).map((p) => p.line), ...(out.areas ?? []).map((a) => a.text)]

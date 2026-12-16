@@ -9,24 +9,28 @@
  "start_flag": "maintain",
  "headline_area": "mind",
  "topic_area": "money",
+ "theme_good": false,
  "hard": false,
- "notification": "An even day. 7:46am is a good hour for numbers, bills and forms.",
+ "notification": "An ordinary day. 7:46am is a good hour for bills and forms.",
  "lines_used": [
   "That hour suits {use}.",
-  "Nothing about money needs deciding in a rush.",
-  "A plain start, fine for the everyday list.",
-  "An unremarkable afternoon, easy to get through.",
+  "Spend on what you need, and leave the rest for another day.",
+  "is ordinary, with nothing pressing",
+  "Then a slow patch from {a} to {b}, for everyday tasks.",
+  "A plain afternoon, fine for everyday tasks.",
+  "The slow patch runs on until {b}.",
+  "is ordinary, fine for everyday tasks",
   "A plain evening, good for winding down.",
   "You're in the best part of today, until {t}.",
   "A settled evening.",
-  "Energy is lower than usual, so a shorter to-do list is fine.",
-  "Work moves slower, so finishing suits it more than starting.",
-  "A day for everyday spending, not big purchases.",
+  "Big purchases can wait for another day.",
+  "Energy is lower than usual. Small breaks help.",
+  "A day to finish tasks you've started, not begin new ones.",
   "small:moon-5"
  ],
  "home": {
-  "headline": "An even day. Its clearest hour is 7:46am.",
-  "summary": "That hour suits numbers, bills and forms.",
+  "headline": "An ordinary day. Its clearest hour is 7:46am.",
+  "summary": "That hour suits bills and forms.",
   "chapters": [
    {
     "label": "Until 7:46am",
@@ -34,7 +38,7 @@
    },
    {
     "label": "7:46 to 8:27am",
-    "text": "Your good hour, if something needs it."
+    "text": "Your good hour, if a task needs it."
    },
    {
     "label": "After that",
@@ -46,7 +50,7 @@
     "area": "feel",
     "band": "steady",
     "lean": false,
-    "text": "Energy is lower. Plan fewer things today."
+    "text": "Energy is lower. Plan fewer tasks today."
    },
    {
     "area": "work",
@@ -58,19 +62,19 @@
     "area": "money",
     "band": "steady",
     "lean": false,
-    "text": "Nothing about money needs deciding in a rush."
+    "text": "Spend on what you need, and leave the rest for another day."
    }
   ],
   "window_lines": {
    "best": {
     "start": "2026-12-02T07:46:52+00:00",
     "end": "2026-12-02T08:27:21+00:00",
-    "text": "Good for numbers, bills and forms."
+    "text": "Good for bills and forms."
    },
    "avoid": {
     "start": "2026-12-02T11:49:43+00:00",
     "end": "2026-12-02T12:50:26+00:00",
-    "text": "Better for routine things. New starts and big decisions fit better after 12:50pm."
+    "text": "Better for routine tasks. New starts and big decisions suit the time after 12:50pm."
    }
   },
   "segments": [
@@ -99,22 +103,22 @@
   ],
   "during": "You're in your good hour now, until 8:27am.",
   "later": {
-   "headline": "Your good hour was at 7:46am. The rest of the day runs steady.",
+   "headline": "Your good hour was at 7:46am. The rest of the day stays ordinary.",
    "summary": "Tomorrow's good hour opens at 3:11pm."
   },
-  "theme": "Today is still a day for money and practical things. This time, the day suits checking rather than spending.",
-  "theme_past": "We read it as another day for money and practical things.",
+  "theme": "A day to spend only on what you need. If a big purchase can wait, another day suits it better.",
+  "theme_past": "We read it as a day to spend only on what you need.",
   "headlines": {
-   "before": "An even day. Its clearest hour is 7:46am.",
+   "before": "An ordinary day. Its clearest hour is 7:46am.",
    "during": "You're in the best part of today, until 8:27am.",
    "after": "A settled evening.",
-   "after_day": "An even afternoon ahead, with a slow patch until 12:50pm."
+   "after_day": "An ordinary afternoon ahead, with a slow patch until 12:50pm."
   },
   "unders": {
-   "before": "Today is still a day for money and practical things. This time, the day suits checking rather than spending.",
-   "during": "Today is still a day for money and practical things. This time, the day suits checking rather than spending.",
-   "after": "The day is still a day for money and practical things.",
-   "after_day": "Today is still a day for money and practical things. This time, the day suits checking rather than spending."
+   "before": "A day to spend only on what you need. If a big purchase can wait, another day suits it better.",
+   "during": "A day to spend only on what you need. If a big purchase can wait, another day suits it better.",
+   "after": "This evening suits spending only on what you need.",
+   "after_day": "A day to spend only on what you need. If a big purchase can wait, another day suits it better."
   },
   "tomorrow": {
    "label": "Tomorrow's hour",
@@ -129,9 +133,9 @@
     "range": "until 12pm",
     "start": "2026-12-02T07:46:52+00:00",
     "end": "2026-12-02T12:00:00+00:00",
-    "feel": "Clear, then patchy",
+    "feel": "Clear, then slow",
     "band": "steady",
-    "line": "The clearest part of the day from 7:46am. Then a slow patch from 11:49am to 12:50pm, better for routine things than for starting something new."
+    "line": "The clearest part of the day from 7:46am, a good time for bills and forms. Then a slow patch from 11:49am to 12:50pm, for everyday tasks."
    },
    {
     "id": "afternoon",
@@ -141,7 +145,7 @@
     "end": "2026-12-02T17:00:00+00:00",
     "feel": "A slow patch",
     "band": "steady",
-    "line": "The slow patch runs on until 12:50pm. The rest of the afternoon is ordinary, with nothing pressing."
+    "line": "The slow patch runs on until 12:50pm. The rest of the afternoon is ordinary, fine for everyday tasks."
    },
    {
     "id": "evening",
@@ -149,7 +153,7 @@
     "range": "5 to 10pm",
     "start": "2026-12-02T17:00:00+00:00",
     "end": "2026-12-02T22:00:00+00:00",
-    "feel": "Even",
+    "feel": "Ordinary",
     "band": "steady",
     "line": "A plain evening, good for winding down."
    }
@@ -157,40 +161,47 @@
   "parts_summary": null,
   "areas_now": [
    {
+    "area": "money",
+    "name": "Money",
+    "word": "only what you need",
+    "text": "Big purchases can wait for another day.",
+    "lean": false
+   },
+   {
     "area": "feel",
     "name": "How you feel",
-    "word": "low",
-    "text": "Energy is lower than usual, so a shorter to-do list is fine.",
+    "word": "slow down",
+    "text": "Energy is lower than usual. Small breaks help.",
     "lean": false
    },
    {
     "area": "work",
     "name": "Work",
-    "word": "slow start",
-    "text": "Work moves slower, so finishing suits it more than starting.",
-    "lean": false
-   },
-   {
-    "area": "money",
-    "name": "Money",
-    "word": "hold back",
-    "text": "A day for everyday spending, not big purchases.",
+    "word": "finish things",
+    "text": "A day to finish tasks you've started, not begin new ones.",
     "lean": false
    }
   ],
   "areas_evening": [
    {
+    "area": "money",
+    "name": "Money",
+    "word": "only what you need",
+    "text": "Big purchases can wait for another day.",
+    "lean": false
+   },
+   {
     "area": "feel",
     "name": "How you feel",
-    "word": "low",
+    "word": "slow down",
     "text": "Wind down a little earlier than usual.",
     "lean": false
    },
    {
-    "area": "money",
-    "name": "Money",
-    "word": "hold back",
-    "text": "Spending decisions can wait until tomorrow.",
+    "area": "work",
+    "name": "Work",
+    "word": "finish things",
+    "text": "Leave new work for another day.",
     "lean": false
    }
   ],
@@ -218,8 +229,8 @@
   "small_thing_after_dark": null
  },
  "home_third": {
-  "headline": "An even day. Its clearest hour is 7:46am.",
-  "summary": "That hour suits numbers, bills and forms.",
+  "headline": "An ordinary day. Its clearest hour is 7:46am.",
+  "summary": "That hour suits bills and forms.",
   "chapters": [
    {
     "label": "Until 7:46am",
@@ -227,7 +238,7 @@
    },
    {
     "label": "7:46 to 8:27am",
-    "text": "{name}'s good hour, if something needs it."
+    "text": "{name}'s good hour, if a task needs it."
    },
    {
     "label": "After that",
@@ -239,7 +250,7 @@
     "area": "feel",
     "band": "steady",
     "lean": false,
-    "text": "Energy is lower. Plan fewer things today."
+    "text": "Energy is lower. Plan fewer tasks today."
    },
    {
     "area": "work",
@@ -251,19 +262,19 @@
     "area": "money",
     "band": "steady",
     "lean": false,
-    "text": "Nothing about money needs deciding in a rush."
+    "text": "Spend on what they need, and leave the rest for another day."
    }
   ],
   "window_lines": {
    "best": {
     "start": "2026-12-02T07:46:52+00:00",
     "end": "2026-12-02T08:27:21+00:00",
-    "text": "Good for numbers, bills and forms."
+    "text": "Good for bills and forms."
    },
    "avoid": {
     "start": "2026-12-02T11:49:43+00:00",
     "end": "2026-12-02T12:50:26+00:00",
-    "text": "Better for routine things. New starts and big decisions fit better after 12:50pm."
+    "text": "Better for routine tasks. New starts and big decisions suit the time after 12:50pm."
    }
   },
   "segments": [
@@ -292,22 +303,22 @@
   ],
   "during": "{name} is in their good hour now, until 8:27am.",
   "later": {
-   "headline": "{name}'s good hour was at 7:46am. The rest of the day runs steady.",
+   "headline": "{name}'s good hour was at 7:46am. The rest of the day stays ordinary.",
    "summary": "Tomorrow's good hour opens at 3:11pm."
   },
-  "theme": "Today is still a day for money and practical things. This time, the day suits checking rather than spending.",
-  "theme_past": "We read it as another day for money and practical things.",
+  "theme": "A day to spend only on what they need. If a big purchase can wait, another day suits it better.",
+  "theme_past": "We read it as a day to spend only on what they need.",
   "headlines": {
-   "before": "An even day. Its clearest hour is 7:46am.",
+   "before": "An ordinary day. Its clearest hour is 7:46am.",
    "during": "{name} is in the best part of today, until 8:27am.",
    "after": "A settled evening.",
-   "after_day": "An even afternoon ahead, with a slow patch until 12:50pm."
+   "after_day": "An ordinary afternoon ahead, with a slow patch until 12:50pm."
   },
   "unders": {
-   "before": "Today is still a day for money and practical things. This time, the day suits checking rather than spending.",
-   "during": "Today is still a day for money and practical things. This time, the day suits checking rather than spending.",
-   "after": "The day is still a day for money and practical things.",
-   "after_day": "Today is still a day for money and practical things. This time, the day suits checking rather than spending."
+   "before": "A day to spend only on what they need. If a big purchase can wait, another day suits it better.",
+   "during": "A day to spend only on what they need. If a big purchase can wait, another day suits it better.",
+   "after": "This evening suits spending only on what they need.",
+   "after_day": "A day to spend only on what they need. If a big purchase can wait, another day suits it better."
   },
   "tomorrow": {
    "label": "Tomorrow's hour",
@@ -322,9 +333,9 @@
     "range": "until 12pm",
     "start": "2026-12-02T07:46:52+00:00",
     "end": "2026-12-02T12:00:00+00:00",
-    "feel": "Clear, then patchy",
+    "feel": "Clear, then slow",
     "band": "steady",
-    "line": "The clearest part of the day from 7:46am. Then a slow patch from 11:49am to 12:50pm, better for routine things than for starting something new."
+    "line": "The clearest part of the day from 7:46am, a good time for bills and forms. Then a slow patch from 11:49am to 12:50pm, for everyday tasks."
    },
    {
     "id": "afternoon",
@@ -334,7 +345,7 @@
     "end": "2026-12-02T17:00:00+00:00",
     "feel": "A slow patch",
     "band": "steady",
-    "line": "The slow patch runs on until 12:50pm. The rest of the afternoon is ordinary, with nothing pressing."
+    "line": "The slow patch runs on until 12:50pm. The rest of the afternoon is ordinary, fine for everyday tasks."
    },
    {
     "id": "evening",
@@ -342,7 +353,7 @@
     "range": "5 to 10pm",
     "start": "2026-12-02T17:00:00+00:00",
     "end": "2026-12-02T22:00:00+00:00",
-    "feel": "Even",
+    "feel": "Ordinary",
     "band": "steady",
     "line": "A plain evening, good for winding down."
    }
@@ -350,40 +361,47 @@
   "parts_summary": null,
   "areas_now": [
    {
+    "area": "money",
+    "name": "Money",
+    "word": "only what they need",
+    "text": "Big purchases can wait for another day.",
+    "lean": false
+   },
+   {
     "area": "feel",
     "name": "How they feel",
-    "word": "low",
-    "text": "Energy is lower than usual, so a shorter to-do list is fine.",
+    "word": "slow down",
+    "text": "Energy is lower than usual. Small breaks help.",
     "lean": false
    },
    {
     "area": "work",
     "name": "Work",
-    "word": "slow start",
-    "text": "Work moves slower, so finishing suits it more than starting.",
-    "lean": false
-   },
-   {
-    "area": "money",
-    "name": "Money",
-    "word": "hold back",
-    "text": "A day for everyday spending, not big purchases.",
+    "word": "finish things",
+    "text": "A day to finish tasks they've started, not begin new ones.",
     "lean": false
    }
   ],
   "areas_evening": [
    {
+    "area": "money",
+    "name": "Money",
+    "word": "only what they need",
+    "text": "Big purchases can wait for another day.",
+    "lean": false
+   },
+   {
     "area": "feel",
     "name": "How they feel",
-    "word": "low",
+    "word": "slow down",
     "text": "Wind down a little earlier than usual.",
     "lean": false
    },
    {
-    "area": "money",
-    "name": "Money",
-    "word": "hold back",
-    "text": "Spending decisions can wait until tomorrow.",
+    "area": "work",
+    "name": "Work",
+    "word": "finish things",
+    "text": "Leave new work for another day.",
     "lean": false
    }
   ],

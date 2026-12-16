@@ -102,7 +102,7 @@ test("evening and afternoon headlines agree with the rows shown (v0.9.7)", async
         const h = r.home.headlines;
         for (const [id, text] of [["evening", h.after], ["afternoon", h.after_day]] as const) {
           const part = r.home.parts.find((x: { id: string }) => x.id === id)!;
-          const slowRow = /slow patch|patchy/i.test(part.feel);
+          const slowRow = /slow patch|patchy|then slow|slow, then/i.test(part.feel);
           const where = `${r.date} ${city.name} ${id}: "${text}" vs row "${part.feel}"`;
           if (/slow patch/i.test(part.feel)) assert.match(text, /slow patch|slow|low/i, where);
           if (easy.test(text) && !/slow patch/.test(text)) assert.ok(["good", "strong"].includes(part.band), where);

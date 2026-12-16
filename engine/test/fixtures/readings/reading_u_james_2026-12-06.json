@@ -9,15 +9,18 @@
  "start_flag": "maintain",
  "headline_area": "love",
  "topic_area": "love",
+ "theme_good": true,
  "hard": false,
  "notification": "A steady day. 7:52am is a good hour for saying what you mean, kindly.",
  "lines_used": [
   "That hour suits {use}.",
-  "A steady afternoon, nothing out of the ordinary.",
+  "An ordinary afternoon, good for routine tasks.",
+  "A slow patch from {a} to {b}, good for chores and routine work.",
+  "is ordinary, fine for everyday tasks",
   "A quiet evening, with nothing pressing.",
   "This is the easiest stretch of your day, until {t}.",
   "An ordinary evening.",
-  "More energy than usual, which suits something active.",
+  "A good day to spend time with someone close to you.",
   "small:moon-2"
  ],
  "home": {
@@ -30,7 +33,7 @@
    },
    {
     "label": "7:52 to 8:31am",
-    "text": "Your good hour, if something needs it."
+    "text": "Your good hour, if a task needs it."
    },
    {
     "label": "After that",
@@ -47,7 +50,7 @@
    "avoid": {
     "start": "2026-12-06T14:50:51+00:00",
     "end": "2026-12-06T15:50:40+00:00",
-    "text": "Better for routine things. New starts and big decisions fit better after 3:50pm."
+    "text": "Better for routine tasks. New starts and big decisions suit the time after 3:50pm."
    }
   },
   "segments": [
@@ -76,22 +79,22 @@
   ],
   "during": "You're in your good hour now, until 8:31am.",
   "later": {
-   "headline": "Your good hour was at 7:52am. The rest of the day runs steady.",
+   "headline": "Your good hour was at 7:52am. The rest of the day stays ordinary.",
    "summary": "Tomorrow's good hour opens at 3:10pm."
   },
-  "theme": "Today is still a people day, but quieter than yesterday. This time, a message to someone you haven't spoken to in a while fits it.",
-  "theme_past": "We read it as another people day.",
+  "theme": "Today is still a good day for time with people, but quieter than yesterday. This time, time with one person suits the day better than a group.",
+  "theme_past": "We read it as a good day for time with people.",
   "headlines": {
    "before": "A steady day, with its best hour at 7:52am.",
    "during": "This is the easiest stretch of your day, until 8:31am.",
    "after": "An ordinary evening.",
-   "after_day": "An even afternoon ahead, with a slow patch from 2:50pm to 3:50pm."
+   "after_day": "An ordinary afternoon ahead, with a slow patch from 2:50pm to 3:50pm."
   },
   "unders": {
-   "before": "Today is still a people day, but quieter than yesterday. This time, a message to someone you haven't spoken to in a while fits it.",
-   "during": "Today is still a people day, but quieter than yesterday. This time, a message to someone you haven't spoken to in a while fits it.",
-   "after": "The day is still a people day.",
-   "after_day": "Today is still a people day, but quieter than yesterday. This time, a message to someone you haven't spoken to in a while fits it."
+   "before": "Today is still a good day for time with people, but quieter than yesterday. This time, time with one person suits the day better than a group.",
+   "during": "Today is still a good day for time with people, but quieter than yesterday. This time, time with one person suits the day better than a group.",
+   "after": "This evening still suits time with someone close to you.",
+   "after_day": "Today is still a good day for time with people, but quieter than yesterday. This time, time with one person suits the day better than a group."
   },
   "tomorrow": {
    "label": "Tomorrow's hour",
@@ -108,7 +111,7 @@
     "end": "2026-12-06T12:00:00+00:00",
     "feel": "Easy",
     "band": "good",
-    "line": "The clearest part of the day from 7:52am. If there's a task you've been putting off, the morning suits it."
+    "line": "The clearest part of the day from 7:52am, a good time for saying what you mean, kindly."
    },
    {
     "id": "afternoon",
@@ -118,7 +121,7 @@
     "end": "2026-12-06T17:00:00+00:00",
     "feel": "A slow patch",
     "band": "steady",
-    "line": "A slow patch from 2:50pm to 3:50pm, better for routine things than for starting something new. The rest of the afternoon is ordinary, with nothing pressing."
+    "line": "A slow patch from 2:50pm to 3:50pm, good for chores and routine work. The rest of the afternoon is ordinary, fine for everyday tasks."
    },
    {
     "id": "evening",
@@ -126,7 +129,7 @@
     "range": "5 to 10pm",
     "start": "2026-12-06T17:00:00+00:00",
     "end": "2026-12-06T22:00:00+00:00",
-    "feel": "Even",
+    "feel": "Ordinary",
     "band": "steady",
     "line": "A quiet evening, with nothing pressing."
    },
@@ -136,26 +139,26 @@
     "range": "after 10pm",
     "start": "2026-12-06T22:00:00+00:00",
     "end": "2026-12-07T07:53:18+00:00",
-    "feel": "A turning point",
-    "line": "The Moon moves into a new sign overnight, at 3:44am, so tomorrow may feel different."
+    "feel": "A change overnight",
+    "line": "Tomorrow may feel different from today. The change comes at 3:44am."
    }
   ],
   "parts_summary": null,
   "areas_now": [
    {
-    "area": "feel",
-    "name": "How you feel",
-    "word": "bright",
-    "text": "More energy than usual, which suits something active.",
+    "area": "love",
+    "name": "People",
+    "word": "reach out",
+    "text": "A good day to spend time with someone close to you.",
     "lean": true
    }
   ],
   "areas_evening": [
    {
-    "area": "feel",
-    "name": "How you feel",
-    "word": "bright",
-    "text": "You still have energy left this evening.",
+    "area": "love",
+    "name": "People",
+    "word": "reach out",
+    "text": "If someone has been on your mind, tonight is a good time to reach out.",
     "lean": true
    }
   ],
@@ -196,7 +199,7 @@
    },
    {
     "label": "7:52 to 8:31am",
-    "text": "{name}'s good hour, if something needs it."
+    "text": "{name}'s good hour, if a task needs it."
    },
    {
     "label": "After that",
@@ -213,7 +216,7 @@
    "avoid": {
     "start": "2026-12-06T14:50:51+00:00",
     "end": "2026-12-06T15:50:40+00:00",
-    "text": "Better for routine things. New starts and big decisions fit better after 3:50pm."
+    "text": "Better for routine tasks. New starts and big decisions suit the time after 3:50pm."
    }
   },
   "segments": [
@@ -242,22 +245,22 @@
   ],
   "during": "{name} is in their good hour now, until 8:31am.",
   "later": {
-   "headline": "{name}'s good hour was at 7:52am. The rest of the day runs steady.",
+   "headline": "{name}'s good hour was at 7:52am. The rest of the day stays ordinary.",
    "summary": "Tomorrow's good hour opens at 3:10pm."
   },
-  "theme": "Today is still a people day, but quieter than yesterday. This time, a message to someone they haven't spoken to in a while fits it.",
-  "theme_past": "We read it as another people day.",
+  "theme": "Today is still a good day for time with people, but quieter than yesterday. This time, time with one person suits the day better than a group.",
+  "theme_past": "We read it as a good day for time with people.",
   "headlines": {
    "before": "A steady day, with its best hour at 7:52am.",
    "during": "This is the easiest stretch of {name}'s day, until 8:31am.",
    "after": "An ordinary evening.",
-   "after_day": "An even afternoon ahead, with a slow patch from 2:50pm to 3:50pm."
+   "after_day": "An ordinary afternoon ahead, with a slow patch from 2:50pm to 3:50pm."
   },
   "unders": {
-   "before": "Today is still a people day, but quieter than yesterday. This time, a message to someone they haven't spoken to in a while fits it.",
-   "during": "Today is still a people day, but quieter than yesterday. This time, a message to someone they haven't spoken to in a while fits it.",
-   "after": "The day is still a people day.",
-   "after_day": "Today is still a people day, but quieter than yesterday. This time, a message to someone they haven't spoken to in a while fits it."
+   "before": "Today is still a good day for time with people, but quieter than yesterday. This time, time with one person suits the day better than a group.",
+   "during": "Today is still a good day for time with people, but quieter than yesterday. This time, time with one person suits the day better than a group.",
+   "after": "This evening still suits time with someone close to them.",
+   "after_day": "Today is still a good day for time with people, but quieter than yesterday. This time, time with one person suits the day better than a group."
   },
   "tomorrow": {
    "label": "Tomorrow's hour",
@@ -274,7 +277,7 @@
     "end": "2026-12-06T12:00:00+00:00",
     "feel": "Easy",
     "band": "good",
-    "line": "The clearest part of the day from 7:52am. If there's a task they've been putting off, the morning suits it."
+    "line": "The clearest part of the day from 7:52am, a good time for saying what they mean, kindly."
    },
    {
     "id": "afternoon",
@@ -284,7 +287,7 @@
     "end": "2026-12-06T17:00:00+00:00",
     "feel": "A slow patch",
     "band": "steady",
-    "line": "A slow patch from 2:50pm to 3:50pm, better for routine things than for starting something new. The rest of the afternoon is ordinary, with nothing pressing."
+    "line": "A slow patch from 2:50pm to 3:50pm, good for chores and routine work. The rest of the afternoon is ordinary, fine for everyday tasks."
    },
    {
     "id": "evening",
@@ -292,7 +295,7 @@
     "range": "5 to 10pm",
     "start": "2026-12-06T17:00:00+00:00",
     "end": "2026-12-06T22:00:00+00:00",
-    "feel": "Even",
+    "feel": "Ordinary",
     "band": "steady",
     "line": "A quiet evening, with nothing pressing."
    },
@@ -302,26 +305,26 @@
     "range": "after 10pm",
     "start": "2026-12-06T22:00:00+00:00",
     "end": "2026-12-07T07:53:18+00:00",
-    "feel": "A turning point",
-    "line": "The Moon moves into a new sign overnight, at 3:44am, so tomorrow may feel different."
+    "feel": "A change overnight",
+    "line": "Tomorrow may feel different from today. The change comes at 3:44am."
    }
   ],
   "parts_summary": null,
   "areas_now": [
    {
-    "area": "feel",
-    "name": "How they feel",
-    "word": "bright",
-    "text": "More energy than usual, which suits something active.",
+    "area": "love",
+    "name": "People",
+    "word": "reach out",
+    "text": "A good day to spend time with someone close to them.",
     "lean": true
    }
   ],
   "areas_evening": [
    {
-    "area": "feel",
-    "name": "How they feel",
-    "word": "bright",
-    "text": "They still have energy left this evening.",
+    "area": "love",
+    "name": "People",
+    "word": "reach out",
+    "text": "If someone has been on their mind, tonight is a good time to reach out.",
     "lean": true
    }
   ],

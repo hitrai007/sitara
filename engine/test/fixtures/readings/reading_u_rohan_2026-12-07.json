@@ -9,19 +9,22 @@
  "start_flag": "maintain",
  "headline_area": "health",
  "topic_area": "love",
+ "theme_good": false,
  "hard": true,
  "notification": "A heavy start. It should feel easier from 3:10pm.",
  "lines_used": [
   "and it passes",
+  "{a} to {b} is a slow patch. New starts suit the time after it.",
   "A gentle evening, with no rush in it.",
   "The clearest part of your day is now, until {t}.",
-  "An even evening.",
-  "Energy is lower than usual. Small breaks help.",
+  "A quiet evening.",
+  "Short, kind messages suit the day more than long talks.",
+  "Energy runs a little low, so a gentler pace suits the day.",
   "small:moon-4"
  ],
  "home": {
   "headline": "A heavy start, and it passes. It should feel lighter from 3:10pm.",
-  "summary": "3:10pm suits speaking up for yourself, if you feel like it.",
+  "summary": "3:10pm suits listening to someone close to you, if you feel like it.",
   "chapters": [
    {
     "label": "Until 3:10pm",
@@ -29,7 +32,7 @@
    },
    {
     "label": "3:10 to 3:50pm",
-    "text": "Your good hour, if something needs it."
+    "text": "Your good hour, if a task needs it."
    },
    {
     "label": "After that",
@@ -41,19 +44,19 @@
     "area": "feel",
     "band": "steady",
     "lean": false,
-    "text": "Energy is lower. Plan fewer things today."
+    "text": "Energy is lower. Plan fewer tasks today."
    }
   ],
   "window_lines": {
    "best": {
     "start": "2026-12-07T15:10:35+00:00",
     "end": "2026-12-07T15:50:20+00:00",
-    "text": "Good for speaking up for yourself."
+    "text": "Good for listening to someone close to you."
    },
    "avoid": {
     "start": "2026-12-07T08:52:55+00:00",
     "end": "2026-12-07T09:52:33+00:00",
-    "text": "Better for routine things. New starts and big decisions fit better after 9:52am."
+    "text": "Better for routine tasks. New starts and big decisions suit the time after 9:52am."
    }
   },
   "segments": [
@@ -87,22 +90,22 @@
   ],
   "during": "You're in your good hour now, until 3:50pm.",
   "later": {
-   "headline": "Your good hour was at 3:10pm. The rest of the day runs steady.",
-   "summary": "Tomorrow brings a new hour."
+   "headline": "Your good hour was at 3:10pm. The rest of the day stays ordinary.",
+   "summary": "Tomorrow has its own good hour."
   },
-  "theme": "Today is still a people day. This time, listening counts more than talking.",
-  "theme_past": "We read it as another people day.",
+  "theme": "Today is still a day to listen more than you talk. This time, a short, kind message is enough.",
+  "theme_past": "We read it as a day to listen more than you talk.",
   "headlines": {
    "before": "A heavy start, and it passes. It should feel lighter from 3:10pm.",
    "during": "The clearest part of your day is now, until 3:50pm.",
-   "after": "An even evening.",
+   "after": "A quiet evening.",
    "after_day": "An easy afternoon ahead."
   },
   "unders": {
-   "before": "Today is still a people day. This time, listening counts more than talking.",
-   "during": "Today is still a people day. This time, listening counts more than talking.",
-   "after": "The day is still a people day.",
-   "after_day": "Today is still a people day. This time, listening counts more than talking."
+   "before": "Today is still a day to listen more than you talk. This time, a short, kind message is enough.",
+   "during": "Today is still a day to listen more than you talk. This time, a short, kind message is enough.",
+   "after": "This evening still suits listening more than talking.",
+   "after_day": "Today is still a day to listen more than you talk. This time, a short, kind message is enough."
   },
   "tomorrow": null,
   "parts": [
@@ -114,7 +117,7 @@
     "end": "2026-12-07T12:00:00+00:00",
     "feel": "Slow to get going",
     "band": "careful",
-    "line": "A slow patch from 8:52am to 9:52am, better for routine things than for starting something new. The rest of the morning is slower, so plan fewer things for it."
+    "line": "8:52am to 9:52am is a slow patch. New starts suit the time after it. The rest of the morning is slower, so plan fewer tasks for it."
    },
    {
     "id": "afternoon",
@@ -124,7 +127,7 @@
     "end": "2026-12-07T17:00:00+00:00",
     "feel": "Easy",
     "band": "good",
-    "line": "The clearest part of the day from 3:10pm. Things move without forcing."
+    "line": "The clearest part of the day from 3:10pm, a good time for listening to someone close to you."
    },
    {
     "id": "evening",
@@ -132,7 +135,7 @@
     "range": "5 to 10pm",
     "start": "2026-12-07T17:00:00+00:00",
     "end": "2026-12-07T22:00:00+00:00",
-    "feel": "Even",
+    "feel": "Ordinary",
     "band": "steady",
     "line": "A gentle evening, with no rush in it."
    }
@@ -140,18 +143,32 @@
   "parts_summary": null,
   "areas_now": [
    {
+    "area": "love",
+    "name": "People",
+    "word": "listen first",
+    "text": "Short, kind messages suit the day more than long talks.",
+    "lean": false
+   },
+   {
     "area": "feel",
     "name": "How you feel",
-    "word": "low",
-    "text": "Energy is lower than usual. Small breaks help.",
+    "word": "slow down",
+    "text": "Energy runs a little low, so a gentler pace suits the day.",
     "lean": false
    }
   ],
   "areas_evening": [
    {
+    "area": "love",
+    "name": "People",
+    "word": "listen first",
+    "text": "Keep tonight's conversations light.",
+    "lean": false
+   },
+   {
     "area": "feel",
     "name": "How you feel",
-    "word": "low",
+    "word": "slow down",
     "text": "Wind down a little earlier than usual.",
     "lean": false
    }
@@ -185,7 +202,7 @@
  },
  "home_third": {
   "headline": "A heavy start, and it passes. It should feel lighter from 3:10pm.",
-  "summary": "3:10pm suits speaking up for themselves, if {name} feels like it.",
+  "summary": "3:10pm suits listening to someone close to them, if {name} feels like it.",
   "chapters": [
    {
     "label": "Until 3:10pm",
@@ -193,7 +210,7 @@
    },
    {
     "label": "3:10 to 3:50pm",
-    "text": "{name}'s good hour, if something needs it."
+    "text": "{name}'s good hour, if a task needs it."
    },
    {
     "label": "After that",
@@ -205,19 +222,19 @@
     "area": "feel",
     "band": "steady",
     "lean": false,
-    "text": "Energy is lower. Plan fewer things today."
+    "text": "Energy is lower. Plan fewer tasks today."
    }
   ],
   "window_lines": {
    "best": {
     "start": "2026-12-07T15:10:35+00:00",
     "end": "2026-12-07T15:50:20+00:00",
-    "text": "Good for speaking up for themselves."
+    "text": "Good for listening to someone close to them."
    },
    "avoid": {
     "start": "2026-12-07T08:52:55+00:00",
     "end": "2026-12-07T09:52:33+00:00",
-    "text": "Better for routine things. New starts and big decisions fit better after 9:52am."
+    "text": "Better for routine tasks. New starts and big decisions suit the time after 9:52am."
    }
   },
   "segments": [
@@ -251,22 +268,22 @@
   ],
   "during": "{name} is in their good hour now, until 3:50pm.",
   "later": {
-   "headline": "{name}'s good hour was at 3:10pm. The rest of the day runs steady.",
-   "summary": "Tomorrow brings a new hour."
+   "headline": "{name}'s good hour was at 3:10pm. The rest of the day stays ordinary.",
+   "summary": "Tomorrow has its own good hour."
   },
-  "theme": "Today is still a people day. This time, listening counts more than talking.",
-  "theme_past": "We read it as another people day.",
+  "theme": "Today is still a day to listen more than they talk. This time, a short, kind message is enough.",
+  "theme_past": "We read it as a day to listen more than they talk.",
   "headlines": {
    "before": "A heavy start, and it passes. It should feel lighter from 3:10pm.",
    "during": "The clearest part of {name}'s day is now, until 3:50pm.",
-   "after": "An even evening.",
+   "after": "A quiet evening.",
    "after_day": "An easy afternoon ahead."
   },
   "unders": {
-   "before": "Today is still a people day. This time, listening counts more than talking.",
-   "during": "Today is still a people day. This time, listening counts more than talking.",
-   "after": "The day is still a people day.",
-   "after_day": "Today is still a people day. This time, listening counts more than talking."
+   "before": "Today is still a day to listen more than they talk. This time, a short, kind message is enough.",
+   "during": "Today is still a day to listen more than they talk. This time, a short, kind message is enough.",
+   "after": "This evening still suits listening more than talking.",
+   "after_day": "Today is still a day to listen more than they talk. This time, a short, kind message is enough."
   },
   "tomorrow": null,
   "parts": [
@@ -278,7 +295,7 @@
     "end": "2026-12-07T12:00:00+00:00",
     "feel": "Slow to get going",
     "band": "careful",
-    "line": "A slow patch from 8:52am to 9:52am, better for routine things than for starting something new. The rest of the morning is slower, so plan fewer things for it."
+    "line": "8:52am to 9:52am is a slow patch. New starts suit the time after it. The rest of the morning is slower, so plan fewer tasks for it."
    },
    {
     "id": "afternoon",
@@ -288,7 +305,7 @@
     "end": "2026-12-07T17:00:00+00:00",
     "feel": "Easy",
     "band": "good",
-    "line": "The clearest part of the day from 3:10pm. Things move without forcing."
+    "line": "The clearest part of the day from 3:10pm, a good time for listening to someone close to them."
    },
    {
     "id": "evening",
@@ -296,7 +313,7 @@
     "range": "5 to 10pm",
     "start": "2026-12-07T17:00:00+00:00",
     "end": "2026-12-07T22:00:00+00:00",
-    "feel": "Even",
+    "feel": "Ordinary",
     "band": "steady",
     "line": "A gentle evening, with no rush in it."
    }
@@ -304,18 +321,32 @@
   "parts_summary": null,
   "areas_now": [
    {
+    "area": "love",
+    "name": "People",
+    "word": "listen first",
+    "text": "Short, kind messages suit the day more than long talks.",
+    "lean": false
+   },
+   {
     "area": "feel",
     "name": "How they feel",
-    "word": "low",
-    "text": "Energy is lower than usual. Small breaks help.",
+    "word": "slow down",
+    "text": "Energy runs a little low, so a gentler pace suits the day.",
     "lean": false
    }
   ],
   "areas_evening": [
    {
+    "area": "love",
+    "name": "People",
+    "word": "listen first",
+    "text": "Keep tonight's conversations light.",
+    "lean": false
+   },
+   {
     "area": "feel",
     "name": "How they feel",
-    "word": "low",
+    "word": "slow down",
     "text": "Wind down a little earlier than usual.",
     "lean": false
    }

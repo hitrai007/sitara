@@ -9,14 +9,18 @@
  "start_flag": "maintain",
  "headline_area": "love",
  "topic_area": "love",
+ "theme_good": false,
  "hard": false,
  "notification": "A steady day. 8:41am is a good hour for time with someone you love.",
  "lines_used": [
   "It's a good hour for {use}.",
   "An ordinary afternoon, easy to work through.",
+  "A slow patch from {a} to {b}, better for routine tasks than for starting something new.",
+  "is plain, with no rush in it",
   "A plain evening, good for winding down.",
   "This is the easiest stretch of your day, until {t}.",
-  "An even evening.",
+  "A quiet evening.",
+  "A day to listen more than you talk.",
   "small:moon-1"
  ],
  "home": {
@@ -29,7 +33,7 @@
    },
    {
     "label": "8:41 to 9:33am",
-    "text": "Your good hour, if something needs it."
+    "text": "Your good hour, if a task needs it."
    },
    {
     "label": "After that",
@@ -46,7 +50,7 @@
    "avoid": {
     "start": "2026-12-01T14:46:21+05:30",
     "end": "2026-12-01T16:04:31+05:30",
-    "text": "Better for routine things. New starts and big decisions fit better after 4:04pm."
+    "text": "Better for routine tasks. New starts and big decisions suit the time after 4:04pm."
    }
   },
   "segments": [
@@ -75,22 +79,22 @@
   ],
   "during": "You're in your good hour now, until 9:33am.",
   "later": {
-   "headline": "Your good hour was at 8:41am. The rest of the day runs steady.",
+   "headline": "Your good hour was at 8:41am. The rest of the day stays ordinary.",
    "summary": "Tomorrow's good hour opens at 2:46pm."
   },
-  "theme": "Today leans towards the people around you. Conversations go further than tasks.",
-  "theme_past": "We read it as a day that leaned towards the people around you.",
+  "theme": "A day to listen more than you talk. If a serious talk can wait, another day suits it better.",
+  "theme_past": "We read it as a day to listen more than you talk.",
   "headlines": {
    "before": "A steady day, with its best hour at 8:41am.",
    "during": "This is the easiest stretch of your day, until 9:33am.",
-   "after": "An even evening.",
-   "after_day": "An even afternoon ahead, with a slow patch from 2:46pm to 4:04pm."
+   "after": "A quiet evening.",
+   "after_day": "An ordinary afternoon ahead, with a slow patch from 2:46pm to 4:04pm."
   },
   "unders": {
-   "before": "Today leans towards the people around you. Conversations go further than tasks.",
-   "during": "Today leans towards the people around you. Conversations go further than tasks.",
-   "after": "The day still leans towards the people around you.",
-   "after_day": "Today leans towards the people around you. Conversations go further than tasks."
+   "before": "A day to listen more than you talk. If a serious talk can wait, another day suits it better.",
+   "during": "A day to listen more than you talk. If a serious talk can wait, another day suits it better.",
+   "after": "This evening still suits listening more than talking.",
+   "after_day": "A day to listen more than you talk. If a serious talk can wait, another day suits it better."
   },
   "tomorrow": {
    "label": "Tomorrow's hour",
@@ -107,7 +111,7 @@
     "end": "2026-12-01T12:00:00+05:30",
     "feel": "Easy",
     "band": "good",
-    "line": "The clearest part of the day from 8:41am. If there's a task you've been putting off, the morning suits it."
+    "line": "The clearest part of the day from 8:41am, a good time for time with someone you love."
    },
    {
     "id": "afternoon",
@@ -117,7 +121,7 @@
     "end": "2026-12-01T17:00:00+05:30",
     "feel": "A slow patch",
     "band": "steady",
-    "line": "A slow patch from 2:46pm to 4:04pm, better for routine things than for starting something new. The rest of the afternoon is ordinary, with nothing pressing."
+    "line": "A slow patch from 2:46pm to 4:04pm, better for routine tasks than for starting something new. The rest of the afternoon is plain, with no rush in it."
    },
    {
     "id": "evening",
@@ -125,14 +129,30 @@
     "range": "5 to 10pm",
     "start": "2026-12-01T17:00:00+05:30",
     "end": "2026-12-01T22:00:00+05:30",
-    "feel": "Even",
+    "feel": "Ordinary",
     "band": "steady",
     "line": "A plain evening, good for winding down."
    }
   ],
   "parts_summary": null,
-  "areas_now": [],
-  "areas_evening": [],
+  "areas_now": [
+   {
+    "area": "love",
+    "name": "People",
+    "word": "listen first",
+    "text": "A day to listen more than you talk.",
+    "lean": false
+   }
+  ],
+  "areas_evening": [
+   {
+    "area": "love",
+    "name": "People",
+    "word": "listen first",
+    "text": "Keep tonight's conversations light.",
+    "lean": false
+   }
+  ],
   "why_tagged": [
    {
     "tag": "The day",
@@ -166,7 +186,7 @@
    },
    {
     "label": "8:41 to 9:33am",
-    "text": "{name}'s good hour, if something needs it."
+    "text": "{name}'s good hour, if a task needs it."
    },
    {
     "label": "After that",
@@ -183,7 +203,7 @@
    "avoid": {
     "start": "2026-12-01T14:46:21+05:30",
     "end": "2026-12-01T16:04:31+05:30",
-    "text": "Better for routine things. New starts and big decisions fit better after 4:04pm."
+    "text": "Better for routine tasks. New starts and big decisions suit the time after 4:04pm."
    }
   },
   "segments": [
@@ -212,22 +232,22 @@
   ],
   "during": "{name} is in their good hour now, until 9:33am.",
   "later": {
-   "headline": "{name}'s good hour was at 8:41am. The rest of the day runs steady.",
+   "headline": "{name}'s good hour was at 8:41am. The rest of the day stays ordinary.",
    "summary": "Tomorrow's good hour opens at 2:46pm."
   },
-  "theme": "Today leans towards the people around them. Conversations go further than tasks.",
-  "theme_past": "We read it as a day that leaned towards the people around them.",
+  "theme": "A day to listen more than they talk. If a serious talk can wait, another day suits it better.",
+  "theme_past": "We read it as a day to listen more than they talk.",
   "headlines": {
    "before": "A steady day, with its best hour at 8:41am.",
    "during": "This is the easiest stretch of {name}'s day, until 9:33am.",
-   "after": "An even evening.",
-   "after_day": "An even afternoon ahead, with a slow patch from 2:46pm to 4:04pm."
+   "after": "A quiet evening.",
+   "after_day": "An ordinary afternoon ahead, with a slow patch from 2:46pm to 4:04pm."
   },
   "unders": {
-   "before": "Today leans towards the people around them. Conversations go further than tasks.",
-   "during": "Today leans towards the people around them. Conversations go further than tasks.",
-   "after": "The day still leans towards the people around them.",
-   "after_day": "Today leans towards the people around them. Conversations go further than tasks."
+   "before": "A day to listen more than they talk. If a serious talk can wait, another day suits it better.",
+   "during": "A day to listen more than they talk. If a serious talk can wait, another day suits it better.",
+   "after": "This evening still suits listening more than talking.",
+   "after_day": "A day to listen more than they talk. If a serious talk can wait, another day suits it better."
   },
   "tomorrow": {
    "label": "Tomorrow's hour",
@@ -244,7 +264,7 @@
     "end": "2026-12-01T12:00:00+05:30",
     "feel": "Easy",
     "band": "good",
-    "line": "The clearest part of the day from 8:41am. If there's a task they've been putting off, the morning suits it."
+    "line": "The clearest part of the day from 8:41am, a good time for time with someone they love."
    },
    {
     "id": "afternoon",
@@ -254,7 +274,7 @@
     "end": "2026-12-01T17:00:00+05:30",
     "feel": "A slow patch",
     "band": "steady",
-    "line": "A slow patch from 2:46pm to 4:04pm, better for routine things than for starting something new. The rest of the afternoon is ordinary, with nothing pressing."
+    "line": "A slow patch from 2:46pm to 4:04pm, better for routine tasks than for starting something new. The rest of the afternoon is plain, with no rush in it."
    },
    {
     "id": "evening",
@@ -262,14 +282,30 @@
     "range": "5 to 10pm",
     "start": "2026-12-01T17:00:00+05:30",
     "end": "2026-12-01T22:00:00+05:30",
-    "feel": "Even",
+    "feel": "Ordinary",
     "band": "steady",
     "line": "A plain evening, good for winding down."
    }
   ],
   "parts_summary": null,
-  "areas_now": [],
-  "areas_evening": [],
+  "areas_now": [
+   {
+    "area": "love",
+    "name": "People",
+    "word": "listen first",
+    "text": "A day to listen more than they talk.",
+    "lean": false
+   }
+  ],
+  "areas_evening": [
+   {
+    "area": "love",
+    "name": "People",
+    "word": "listen first",
+    "text": "Keep tonight's conversations light.",
+    "lean": false
+   }
+  ],
   "why_tagged": [
    {
     "tag": "The day",

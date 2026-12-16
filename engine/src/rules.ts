@@ -9,7 +9,7 @@
 import { createHash } from "node:crypto";
 import { SIGNS, SIGN_LORDS } from "./constants.ts";
 import { isoLocal } from "./daily.ts";
-import { HOUR_LINES, type Line, lineText, lineWhen, SMALL_THINGS } from "./content.ts";
+import { GOOD_DAY_SKIP, HOLD_BACK_SKIP, THEME_OFF, HOUR_LINES, type Line, lineText, lineWhen, SMALL_THINGS } from "./content.ts";
 import { type Dignity, type Personal, personalFactors } from "./personal.ts";
 
 /** Tara (count from birth nakshatra to today's, mod 9) to a score. 7 (low energy) is the worst. */
@@ -126,6 +126,10 @@ export interface DayBrief {
   friendly: boolean;
   /** What the hour is good for (reads after "a good hour for"), or null when the lord is not friendly. */
   suits: string | null;
+  /** The good hour's use for the day's area (topic), already filtered by time and direction, or null. */
+  theme_use?: string | null;
+  /** The day's area points the good way (its row's score is above zero); false = hold-back. */
+  theme_good?: boolean;
   /** The day before's headline as stored (set by buildReadings), so the writer never repeats it. */
   prev_headline?: string | null;
   part_of_day: "morning" | "afternoon" | "evening";
@@ -319,7 +323,35 @@ export function scoreDay(natal: any, daily: any, prev: PrevDay | null = null, op
   // time of the hour; else a general or life-situation line picked by person and date, skipping any
   // shown in the last 7 days. "day" lines need the hour to start before sunset, "evening" lines at
   // 16:00 or later.
+  // Direction (17 Dec 2026, misread test): each shown area is good (score above zero) or hold-back
+  // (zero or below). The day's area (topic) takes the direction of its own row, so the line under the
+  // headline and the row can never point different ways. Hour uses that push a hold-back area forward
+  // are skipped (HOLD_BACK_SKIP), so a go-easy money day never offers "choosing a gift".
+  const feelV = scores.health < 0 && scores.mind < 0 ? Math.min(scores.health, scores.mind)
+    : Math.abs(scores.health) >= Math.abs(scores.mind) ? scores.health : scores.mind;
+  const rowOf = (a: Area): ShownArea => (a === "health" || a === "mind" ? "feel" : a);
+  const rowV: Record<ShownArea, number> = { work: scores.work, money: scores.money, love: scores.love, feel: feelV };
+  const themeGood = rowV[rowOf(topicArea)] > 0;
+  const skip = new Set([
+    ...(Object.keys(HOLD_BACK_SKIP) as ShownArea[]).filter((a) => rowV[a] <= 0).flatMap((a) => HOLD_BACK_SKIP[a]),
+    ...(Object.keys(GOOD_DAY_SKIP) as ShownArea[]).filter((a) => rowV[a] > 0).flatMap((a) => GOOD_DAY_SKIP[a]),
+  ]);
+  const themeOff = new Set(THEME_OFF[topicArea]?.[themeGood ? "good" : "hold"] ?? []);
   let suits: string | null = null;
+  // The day's area for the part that holds the good hour: the hour's own line for that area when it
+  // fits the time and the day's direction, else null (reading.ts then uses AREA_USE).
+  let themeUse: string | null = null;
+  if (best && HOUR_LINES[best.lord]) {
+    const tl = HOUR_LINES[best.lord].theme[topicArea];
+    const hStart = T(best.start);
+    const sunset = daily.sun.sunset ? T(daily.sun.sunset) : -Infinity;
+    const w = tl ? lineWhen(tl) : null;
+    const fitsT = w === null || (w === "day" ? hStart < sunset : Number(best.start.slice(11, 13)) >= 16);
+    // Never the same use within 7 days (as before for the hour's line): then reading.ts names the
+    // area in plain words instead (AREA_USE).
+    const week = new Set((prev?.recent_suits ?? []).slice(-7));
+    if (tl && fitsT && !skip.has(lineText(tl)) && !themeOff.has(lineText(tl)) && !week.has(lineText(tl))) themeUse = lineText(tl);
+  }
   if (friendly && best && HOUR_LINES[best.lord]) {
     const L = HOUR_LINES[best.lord];
     const recent = new Set((prev?.recent_suits ?? []).slice(-7));
@@ -330,9 +362,9 @@ export function scoreDay(natal: any, daily: any, prev: PrevDay | null = null, op
       return w === null || (w === "day" ? hStart < sunset : Number(best!.start.slice(11, 13)) >= 16);
     };
     const themeLine = L.theme[topicArea];
-    if (themeLine && fits(themeLine) && !recent.has(lineText(themeLine))) suits = lineText(themeLine);
+    if (themeLine && fits(themeLine) && !recent.has(lineText(themeLine)) && !skip.has(lineText(themeLine)) && !themeOff.has(lineText(themeLine))) suits = lineText(themeLine);
     else {
-      const pool = [...L.general, ...L.situations].filter(fits).map(lineText);
+      const pool = [...L.general, ...L.situations].filter(fits).map(lineText).filter((x) => !skip.has(x));
       const fresh = pool.filter((x) => !recent.has(x));
       const from = fresh.length ? fresh : pool;
       suits = from.length ? from[pickIndex(from.length, uid, date, "suits")] : null;
@@ -432,7 +464,7 @@ export function scoreDay(natal: any, daily: any, prev: PrevDay | null = null, op
     ...(pf ? { hour_ctx: hourCtx, personal: pf, friendly_to: friendlyTo, chapter: pf.dasha, small_from_chapter: smallFromChapter } : {}),
     day_start: dayStart, day_end: dayEnd, segs, v_day: vDay, tone, split, before, after, hard,
     topic_house: topicHouse, topic_area: topicArea, scores, shown, headline_area: headlineArea, start_flag: startFlag,
-    best, hour_start: hourStart, hour_end: hourEnd, friendly, suits, part_of_day: partOfDay,
+    best, hour_start: hourStart, hour_end: hourEnd, friendly, suits, theme_use: themeUse, theme_good: themeGood, part_of_day: partOfDay,
     rahu: rk, avoid, night_event: nightEvent, next_sunrise: nextSr, parts,
     evening_band: bandR(vAt(T(five) + (T(ten) - T(five)) / 2)),
     afternoon_band: bandR(vAt(T(noon) + (T(five) - T(noon)) / 2)),

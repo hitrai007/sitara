@@ -73,7 +73,7 @@ export const SMALL_THINGS: Record<string, SmallThing[]> = {
       why: "Mars stands for strength; a short, steady press suits it." },
     { id: "mars-6", kind: "wear", text: "Wear or keep something red near you.",
       why: "Red is Mars's traditional colour." },
-    { id: "mars-7", kind: "kindness", text: "Offer to help someone with a small practical task.",
+    { id: "mars-7", kind: "kindness", text: "Offer to help someone with a small job, like tidying or fixing something small.",
       why: "Lending your strength is Mars's part in the tradition of giving." },
     { id: "mars-8", kind: "kindness", text: "Message a sibling, or someone who feels like one.",
       why: "Mars is traditionally linked to siblings." },
@@ -233,41 +233,70 @@ export const lineWhen = (l: Line): When | null => (typeof l === "string" ? null 
 
 export const HOUR_LINES: Record<string, HourLines> = {
   Sun: {
-    theme: { work: "sharing work you are proud of", money: "working out what you need this month", love: "saying what you mean, kindly", health: ["getting outside and into the light", "day"], mind: "a decision you keep putting off" },
+    theme: { work: "sharing work you are proud of", money: "working out what you need this month", love: "saying what you mean, kindly", health: ["getting outside and into the light", "day"], mind: "writing down a choice you need to make, if you have one" },
     general: ["speaking up for yourself", "taking the lead on something", "the conversation you'd rather have face to face"],
-    situations: [["meeting someone senior or important", "day"], "time with someone you look up to", ["time outdoors", "day"], ["a job interview or a presentation", "day"], "showing your work to others"],
+    situations: [["meeting someone senior or important", "day"], "time with someone you look up to", ["time outdoors", "day"], ["a job interview or a presentation, if you have one", "day"], "showing your work to others"],
   },
   Moon: {
-    theme: { work: "work that needs care and patience", money: "sorting out things at home", love: "family and the people closest to you", health: "rest and a slower pace", mind: "writing a few lines about how you feel" },
+    theme: { work: "work that needs care and patience", money: "household bills and the weekly budget", love: "family and the people closest to you", health: "rest and a slower pace", mind: "writing a few lines about how you feel" },
     general: ["looking after someone", "calling someone close to you"],
-    situations: ["catching up with relatives", "having people over", "reaching out to an old friend", ["a short trip", "day"], "cooking a proper meal at home", "a video call with family far away"],
+    situations: ["catching up with relatives", "having people over", "reaching out to an old friend", ["a short trip", "day"], "cooking a meal at home", "a video call with family far away"],
   },
   Mars: {
-    theme: { work: "a task that's been waiting", money: "a job you can finish in one go", love: "doing something active with someone", health: "some exercise or an easy walk", mind: "finishing something that's been dragging on" },
-    general: ["making a start on something", "anything that needs a bit of courage", "saying no, kindly"],
+    theme: { work: "a task that's been waiting", money: "paying a bill, if one is due", love: "doing something active with someone", health: "an easy walk or some light stretching", mind: "finishing something you started a while ago" },
+    general: ["making a start on something", "asking for something you want", "saying no, kindly"],
     situations: ["physical work, like moving or fixing things", "exercise you are used to, or a game", ["a trip that needs energy", "day"], "tiring chores you want to finish", "a deep clean or a big clear-out", "cooking something that takes effort"],
   },
   Mercury: {
-    theme: { work: "emails, calls and paperwork", money: "numbers, bills and forms", love: "a long talk", health: "planning a better routine", mind: "writing things down" },
+    theme: { work: "emails, calls and paperwork", money: "bills and forms", love: "a long talk", health: "planning when you'll walk or stretch this week", mind: "writing things down" },
     general: ["learning something new", ["errands", "day"], "games, puzzles or a good laugh"],
     situations: ["catching up with friends", ["meeting new people", "day"], ["a day out", "day"], "messages to people you've lost touch with", ["groceries and quick shopping", "day"], "studying or revising", "sorting out your phone, laptop or apps"],
   },
   Jupiter: {
-    theme: { work: "asking someone experienced for advice", money: "making a plan for the months ahead", love: "a generous gesture", health: "doing your usual routine without rushing", mind: "reading, learning or reflecting" },
+    theme: { work: "asking someone experienced for advice", money: "making a plan for the months ahead", love: "a small kind gesture for someone", health: "doing your usual routine without rushing", mind: "reading, learning or reflecting" },
     general: ["helping someone learn something", "planning the weeks ahead"],
-    situations: ["a longer journey, or planning one", "time with elders or teachers", "a celebration or a gathering", "meeting people who could help you grow", "prayer or quiet worship", "looking into a course or a class", "planning a family occasion"],
+    situations: ["a longer journey, or planning one", "time with elders or teachers", "a celebration or a gathering", "meeting someone who can teach you something", "prayer or quiet worship", "looking into a course or a class", "planning a family occasion"],
   },
   Venus: {
-    theme: { work: "work where how things look matters", money: "small pleasures that cost little", love: "time with someone you love", health: "something you enjoy, like a favourite film", mind: "music and slowing down" },
+    theme: { work: "making your work look good, like a slide or a report", money: "planning what you'd like to save up for", love: "time with someone you love", health: "something you enjoy, like a favourite film", mind: "music and slowing down" },
     general: ["making plans with someone", "making your space a little nicer", "making peace after a disagreement"],
     situations: ["meeting friends", ["a date or an evening out", "evening"], "guests, if anyone drops by", "an unplanned meetup, if one comes up", "a creative hobby you enjoy", "choosing a gift", ["getting ready to go out", "evening"]],
   },
   Saturn: {
     theme: { work: "steady, careful work", money: "tidying accounts and paperwork", love: "keeping a promise", health: "sticking to a routine", mind: "finishing what you started" },
-    general: ["clearing a backlog", "small repairs and upkeep", "patient work with lasting results"],
+    general: ["clearing a backlog", "small repairs and upkeep", "a task that needs care, like checking your work"],
     situations: ["visiting an older relative", ["a long drive or a slow journey", "day"], "helping someone who needs it", "laundry, dishes and the weekly chores", ["renewals, forms and queues", "day"], "an hour on your own", ["gardening or looking after plants", "day"]],
   },
 };
+
+/** Good-hour uses that push an area forward, skipped when that area is a hold-back area for the day
+ *  (17 Dec 2026, Hitesh approved the "misread test" list after Fable's audit): a go-easy money day
+ *  never offers "choosing a gift" for its good hour, a low-energy day never offers "a deep clean".
+ *  Keys are the shown areas (love = People, feel = How you feel). The lines themselves stay for
+ *  every other day. */
+export const HOLD_BACK_SKIP: Record<string, string[]> = {
+  money: ["groceries and quick shopping", "choosing a gift", "a date or an evening out"],
+  love: [
+    "a long talk", "saying what you mean, kindly", "the conversation you'd rather have face to face", "speaking up for yourself",
+  ],
+  work: ["making a start on something", "taking the lead on something"],
+  feel: [
+    "physical work, like moving or fixing things", "a trip that needs energy", "tiring chores you want to finish",
+    "a deep clean or a big clear-out", "exercise you are used to, or a game",
+  ],
+};
+/** The other way round: uses that pull against a GOOD day for an area ("rest and a slower pace" under
+ *  "A good day for a walk or something active you enjoy"). */
+export const GOOD_DAY_SKIP: Record<string, string[]> = { feel: ["rest and a slower pace"] };
+/** Small things that push a theme forward, skipped on a hold-back day for that theme (same rule). */
+/** An hour's own line for the day's area that points the other way from that area's direction (a
+ * film or music on a day whose line says get moving or plan the week). Used only for the day's area
+ * in the good-hour part; then the plain area use (AREA_USE in reading.ts) is named instead. */
+export const THEME_OFF: Record<string, { good: string[]; hold: string[] }> = {
+  health: { good: ["something you enjoy, like a favourite film", "rest and a slower pace"], hold: [] },
+  mind: { good: ["music and slowing down"], hold: [] },
+};
+export const SMALL_HOLD_BACK_SKIP: Record<string, string[]> = { mind: ["sun-5"] };
 
 /** Chandra house (Moon from birth Moon) in plain words. */
 export const CHANDRA_PLAIN: Record<number, string> = {
@@ -275,14 +304,14 @@ export const CHANDRA_PLAIN: Record<number, string> = {
   "2": "your mind turns to money, food and family",
   "3": "you have more courage than usual to start and follow through",
   "4": "you want comfort and home more than the outside world",
-  "5": "your heart leads, which is lovely for play and less good for big bets",
+  "5": "your heart leads, which suits play more than big decisions",
   "6": "you are sharp at clearing problems and beating a to-do list",
   "7": "your attention goes to partners and the people you deal with",
   "8": "energy and mood run lower than usual",
   "9": "you look for meaning, advice and a bigger picture",
   "10": "your work and public side get the spotlight",
-  "11": "wishes, gains and friends come together",
-  "12": "you need rest and quiet, and spending comes more easily"
+  "11": "friends and the things you hope for are on your mind",
+  "12": "you need rest and quiet, so big purchases can wait"
 };
 
 /** The part of life each house is about, for the "why" line. */
@@ -294,9 +323,9 @@ export const TOPIC_FLAVOUR: Record<number, string> = {
   "5": "romance, children and play",
   "6": "chores, competition and health routines",
   "7": "partners, deals and agreements",
-  "8": "hidden matters, research and rest",
-  "9": "mentors, luck and travel",
+  "8": "research, private matters and rest",
+  "9": "teachers, advice and travel",
   "10": "your career and how you are seen",
-  "11": "gains, friends and wishes",
-  "12": "expenses, rest and closing loops"
+  "11": "friends, hopes and plans",
+  "12": "spending, rest and finishing things off"
 };
