@@ -1,64 +1,89 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>Sitara welcome text</title>
-<meta name="claude:search" content="An interactive mockup of the Sitara welcome screen with four ways for the text to appear after the stars form the bindu: the current rise, a typewriter, word by word, and spoken in phrases with pauses.">
+<meta name="claude:search" content="An interactive mockup of where Sitara speaks in the app. It plays the title screen, the title screen from an invite, the day is ready screen, the first reading and an ordinary day, with slow, soft phrases that come out of the bindu.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:wght@400&family=Inter:wght@400;500&display=swap">
 <style>
 :root{color-scheme:light;--paper:#f6f2ec;--deep:#e6dfd4;--ink:#1f1d2b;--soft:#4a4658;--dusk:#6f5fa8}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--deep);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif}
-main{max-width:430px;margin:auto;padding:20px 16px 32px}
-nav{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 12px}
-button{font:500 15px Inter,system-ui,sans-serif;min-height:44px;padding:0 10px;border:1px solid #cfc6b8;border-radius:22px;background:var(--paper);color:var(--ink);cursor:pointer}
+main{max-width:430px;margin:auto;padding:20px 16px 36px}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px}
+button{font:500 14px Inter,system-ui,sans-serif;min-height:44px;padding:0 14px;border:1px solid #cfc6b8;border-radius:22px;background:var(--paper);color:var(--ink);cursor:pointer}
 button[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
 button:focus-visible{outline:2px solid var(--dusk);outline-offset:2px}
-#note{margin:0 0 14px;color:var(--soft);min-height:3em}
-#phone{position:relative;background:var(--paper);border-radius:32px;height:620px;padding:34px 28px 26px;overflow:hidden;display:flex;flex-direction:column}
-#brand{font:400 26px/1 Fraunces,Georgia,serif}
-#bindu{width:10px;height:10px;border-radius:50%;background:var(--dusk);margin:64px 0 26px;box-shadow:0 0 0 7px rgba(111,95,168,.13)}
-#q{color:var(--dusk);font-size:17px;margin:0 0 14px}
-#h{font:400 33px/1.18 Fraunces,Georgia,serif;margin:0}
-#begin{margin-top:auto;background:var(--ink);color:var(--paper);border-radius:28px;height:54px;display:grid;place-items:center;font-weight:500}
-.s{opacity:0;animation:in var(--d) cubic-bezier(.2,.6,.3,1) var(--t) forwards}
-.r{opacity:0;animation:rise var(--d) cubic-bezier(.2,.6,.3,1) var(--t) forwards}
-@keyframes in{to{opacity:1}}
-@keyframes rise{from{opacity:0;transform:translateY(15%)}to{opacity:1;transform:none}}
-#bindu.s{animation-name:in}
+#note{margin:0 0 14px;color:var(--soft);min-height:4.5em}
+#phone{--tone:var(--ink);position:relative;background:var(--paper);color:var(--tone);border-radius:32px;height:640px;padding:34px 28px 26px;overflow:hidden;display:flex;flex-direction:column;cursor:pointer}
+#phone.night{--tone:#f6f2ec;background:#15131f}
+#phone>*{flex:none}
+.brand{font:400 26px/1 Fraunces,Georgia,serif}
+.bindu{width:10px;height:10px;border-radius:50%;background:var(--dusk);margin:58px 0 26px;position:relative}
+.bindu::after{content:"";position:absolute;inset:-7px;border-radius:50%;background:var(--dusk);opacity:.14}
+.sm{font-size:17px;color:var(--dusk);margin:0 0 12px}
+.big{font:400 40px/1.12 Fraunces,Georgia,serif;margin:0 0 18px}
+.head{font:400 33px/1.18 Fraunces,Georgia,serif;margin:0}
+.ans{font:400 22px/1.4 Fraunces,Georgia,serif;margin:0}
+.body{font-size:17px;line-height:1.5;margin:0;color:var(--soft)}
+.begin{margin-top:auto;background:var(--ink);color:var(--paper);border-radius:28px;height:54px;display:grid;place-items:center;font-weight:500}
+/* A phrase: from nothing, out of the bindu's lavender and slightly soft, to ink and sharp. */
+.p{opacity:0;animation:say var(--d) cubic-bezier(.37,0,.63,1) var(--t) forwards}
+.p.keep{animation-name:show}
+@keyframes say{from{opacity:0;color:var(--dusk);filter:blur(3px)}60%{filter:blur(0)}to{opacity:1;color:var(--tone);filter:blur(0)}}
+@keyframes show{from{opacity:0;filter:blur(3px)}60%{filter:blur(0)}to{opacity:1;filter:blur(0)}}
 canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-@media(prefers-reduced-motion:reduce){.s,.r{animation:none;opacity:1}}
+.line{height:26px;width:100%;margin:26px 0 22px;overflow:visible}
+.row{display:flex;justify-content:space-between;border-top:1px solid #e0d8cb;padding:14px 0;font-size:15px}
+.mid{margin:auto;text-align:center}
+.star{width:60px;height:60px;border-radius:50%;background:#d9b45b;margin:0 auto 48px;box-shadow:0 0 40px rgba(217,180,91,.45);display:grid;place-items:center;color:#15131f;font-size:26px}
+@media(prefers-reduced-motion:reduce){.p{animation:none;opacity:1}}
 </style></head><body><main>
-<nav id="nav" aria-label="How the text appears"></nav><p id="note"></p>
-<div id="phone"></div>
+<nav id="where" aria-label="Screen"></nav>
+<nav id="opts" aria-label="Title screen options"></nav>
+<p id="note"></p><div id="phone"></div>
 </main><script>{
-const Q='How is your day?',P=['See how today is likely to feel,','and the hour that suits you best.'],H=P.join(' ');
-const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const MEET=still?0:2650;
-const modes={
- spoken:['Spoken','A question, a pause, then the answer in two breaths. My pick.'],
- words:['Word by word','Every word fades in at an even pace, with no pauses.'],
- type:['Typewriter','One letter at a time, like a chat window.'],
- rise:['As built now','Each block rises in one piece.']};
-const span=(txt,t,d,c='s')=>`<span class="${c}" style="--t:${t}ms;--d:${d}ms">${txt}</span>`;
-// Every word is laid out from the start, so a line never jumps while it fills in.
-const seq=(txt,t0,gap,d)=>txt.split(' ').map((w,i)=>span(w,t0+i*gap,d)).join(' ');
-const type=(txt,t0,gap)=>{let i=0;return txt.split(' ').map(w=>'<span style="white-space:nowrap">'+[...w].map(c=>span(c,t0+(i++)*gap,1)).join('')+'</span>'+(i++,'')).join(' ')};
-let cur='spoken',run=0;
-const build=m=>{const T=MEET;let q,h,b;
- if(m=='rise'){q=`<span class="r" style="display:block;--t:${T}ms;--d:900ms">${Q}</span>`;h=`<span class="r" style="display:block;--t:${T+150}ms;--d:900ms">${H}</span>`;b=T+750}
- if(m=='type'){q=type(Q,T,48);h=type(H,T+Q.length*48+350,48);b=T+Q.length*48+350+H.length*48}
- if(m=='words'){q=seq(Q,T,110,500);h=seq(H,T+440,110,500);b=T+440+14*110}
- if(m=='spoken'){q=seq(Q,T,90,600);const a=T+1150,c=a+1050;h=seq(P[0],a,75,650)+' '+seq(P[1],c,75,650);b=c}
- return `<div id="brand">sitara</div><div id="bindu" class="s" style="--t:${T-60}ms;--d:200ms"></div><p id="q">${q}</p><h1 id="h">${h}</h1><div id="begin" class="s" style="--t:${b}ms;--d:900ms">Begin</div><canvas aria-hidden="true"></canvas>`};
-const stars=id=>{const c=document.querySelector('canvas'),p=document.getElementById('phone'),w=p.clientWidth,h=p.clientHeight,k=devicePixelRatio||1;c.width=w*k;c.height=h*k;const g=c.getContext('2d');g.scale(k,k);
+const $=i=>document.getElementById(i),still=matchMedia('(prefers-reduced-motion:reduce)').matches,MEET=2650;
+const hr=new Date().getHours(),hello=hr>=4&&hr<12?'Good morning':hr>=12&&hr<17?'Good afternoon':'Good evening';
+const where={title:'Title screen',invite:'From an invite',ready:'Your day is ready',first:'First reading',daily:'Every day after'};
+const notes={
+ title:'Greeting, silence, question, silence, answer. Tap the phone to skip.',
+ invite:'The same pace when a friend sent the link. Tap the phone to skip.',
+ ready:'The last page of setup. One pause, then the name.',
+ first:'Once ever: the very first headline comes in two breaths, then the page settles.',
+ daily:'Nothing is spoken. The reading keeps the gentle rise it has today.'};
+let cur='title',words='new',pace=1,run=0,beats=[];
+const p=(txt,t,d=1400,c='')=>{beats.push(t);return `<span class="p ${c}" style="--t:${t*pace+base}ms;--d:${d*pace}ms">${txt}</span>`};
+let base=0;
+const begin=t=>`<div class="begin p keep" style="--t:${t*pace+base}ms;--d:${1200*pace}ms">Begin</div>`;
+const top=`<div class="brand">sitara</div><div class="bindu" id="dot"></div>`;
+const line=`<svg class="line" viewBox="0 0 330 26" preserveAspectRatio="none" aria-hidden="true"><path d="M0 22Q165 -10 330 22" fill="none" stroke="#d9d0c3" stroke-width="1.2"/></svg>`;
+const rows='<div class="row"><span>Good hour</span><span>5:10 to 6:00pm</span></div><div class="row"><span>Slow patch</span><span>1:30 to 2:20pm</span></div>';
+const build=()=>{beats=[];base=0;
+ if(cur=='title'){base=MEET;
+  if(words=='new')return top+`<p class="sm">${p(hello+'.',200,1200,'keep')}</p><h1 class="big">${p('How is your day?',1700,1500)}</h1><p class="ans">${p('Let’s see how today is likely to feel,',3700,1500)} ${p('and which hour suits you best.',5300,1500)}</p>`+begin(3900);
+  return top+`<p class="sm">${p('How is your day?',300,1200,'keep')}</p><h1 class="head">${p('See how today is likely to feel,',2100)} ${p('and the hour that suits you best.',3900)}</h1>`+begin(3900)}
+ if(cur=='invite'){base=MEET;return top+`<p class="sm">${p('Riya wants to find your shared hour',200,1200,'keep')}</p><h1 class="big">${p('How is your day?',1900,1500)}</h1><p class="body">${p('What the day ahead is like, and when it turns. Riya won’t see your birth time.',3700,1500,'keep')}</p>`+begin(3900)}
+ if(cur=='ready')return `<div class="mid"><div class="star">✓</div><h1 class="head" style="font-size:28px">${p('Your day is ready,',300,1300,'keep')} ${p('Hitesh.',1900,1500,'keep')}</h1><p style="opacity:.65;font-size:14px;margin:12px 0 0">${p('Written for you, from the sky you were born under.',3000,1200,'keep')}</p></div>`;
+ if(cur=='first')return line+`<p class="sm">${p(hello+', Hitesh',100,900,'keep')}</p><h1 class="head">${p('A steady day,',1100)} ${p('with a bright hour at 5:10pm.',2700)}</h1><div class="p keep" style="margin-top:26px;--t:${4100*pace}ms;--d:900ms">${rows}</div>`;
+ return line+`<p class="sm">${hello}, Hitesh</p><div class="p keep" style="--t:300ms;--d:600ms;filter:none"><h1 class="head">A light evening, after a full afternoon.</h1><div style="margin-top:26px">${rows}</div></div>`};
+// The bindu takes a small breath just before each phrase.
+const breathe=()=>{const d=$('dot');if(!d||still)return;
+ d.animate([{opacity:0,transform:'scale(.5)'},{opacity:1,transform:'scale(1)'}],{duration:200,delay:MEET-120,fill:'both'});
+ for(const b of beats)d.animate([{boxShadow:'0 0 0 0 rgba(111,95,168,0)'},{boxShadow:'0 0 0 12px rgba(111,95,168,.16)',offset:.4},{boxShadow:'0 0 0 0 rgba(111,95,168,0)'}],{duration:1500,delay:Math.max(0,base+b*pace-450),easing:'ease-in-out'})};
+const stars=id=>{const c=document.createElement('canvas');$('phone').append(c);const w=$('phone').clientWidth,h=$('phone').clientHeight,k=devicePixelRatio||1;c.width=w*k;c.height=h*k;const g=c.getContext('2d');g.scale(k,k);
  let s=11;const r=()=>(s=(s*16807)%2147483647)/2147483647;for(let i=0;i<9;i++)r();
- const b=document.getElementById('bindu'),tx=b.offsetLeft+5,ty=b.offsetTop+5;
- const S=Array.from({length:16},(_,i)=>({x:w*(.08+r()*.84),y:h*(.15+r()*.45),r:1.9+r()*1.2,s:i/16*.5+r()*.15,l:r()*.45})),t0=performance.now();
- const f=n=>{if(id!=run)return;const t=(n-t0)/1000;g.clearRect(0,0,w,h);if(t>2.9)return;
+ const b=$('dot'),tx=b.offsetLeft+5,ty=b.offsetTop+5,S=Array.from({length:16},(_,i)=>({x:w*(.08+r()*.84),y:h*(.15+r()*.45),r:1.9+r()*1.2,s:i/16*.5+r()*.15,l:r()*.45})),t0=performance.now();
+ const f=n=>{if(id!=run||!c.isConnected)return;const t=(n-t0)/1000;g.clearRect(0,0,w,h);if(t>2.9)return;
   for(const a of S){const u=Math.min(1,Math.max(0,(t-1.3-a.l)/(1.4-a.l))),e=u<.5?4*u**3:1-(-2*u+2)**3/2;let o=Math.min(1,Math.max(0,(t-a.s)/.6))*(.6+.4*Math.cos(4*(t-a.s)));o=o+(1-o)*Math.min(1,e*2);if(t<a.s)o=0;if(t>2.65)o*=Math.max(0,1-(t-2.65)/.15);
    const x=a.x+(tx-a.x)*e,y=a.y+(ty-a.y)*e-48*e*(1-e);g.fillStyle=`rgba(111,95,168,${.14*o})`;g.beginPath();g.arc(x,y,a.r*2.6,0,7);g.fill();g.fillStyle=`rgba(111,95,168,${.8*o})`;g.beginPath();g.arc(x,y,a.r,0,7);g.fill()}
   requestAnimationFrame(f)};requestAnimationFrame(f)};
-const play=m=>{cur=m;const id=++run;document.getElementById('nav').innerHTML=Object.entries(modes).map(([k,v])=>`<button data-m="${k}" aria-pressed="${k==m}">${v[0]}</button>`).join('');
- document.getElementById('note').textContent=modes[m][1]+' Tap again to replay.';document.getElementById('phone').innerHTML=build(m);if(!still)stars(id)};
-document.getElementById('nav').addEventListener('click',e=>{const b=e.target.closest('button');if(b){play(b.dataset.m);document.querySelector(`[data-m=${cur}]`).focus({preventScroll:true})}});
-play('spoken');
+const play=()=>{const id=++run;
+ $('where').innerHTML=Object.entries(where).map(([k,v])=>`<button data-w="${k}" aria-pressed="${k==cur}">${v}</button>`).join('');
+ const o=(k,v,t,on)=>`<button data-${k}="${v}" aria-pressed="${on}">${t}</button>`;
+ $('opts').innerHTML=(cur=='title'?o('words','new','New words',words=='new')+o('words','old','Words as now',words=='old'):'')+(cur=='daily'?'':o('pace',1,'Soft',pace==1)+o('pace',1.3,'Softer still',pace==1.3));
+ $('note').textContent=notes[cur];$('phone').className=cur=='ready'?'night':'';$('phone').innerHTML=build();
+ if(base&&!still)stars(id);breathe()};
+document.addEventListener('click',e=>{const b=e.target.closest('button');
+ if(b){const d=b.dataset;if(d.w)cur=d.w;if(d.words)words=d.words;if(d.pace)pace=+d.pace;const q=Object.entries(d)[0];play();document.querySelector(`[data-${q[0]}="${q[1]}"]`)?.focus({preventScroll:true});return}
+ if(e.target.closest('#phone')){$('phone').querySelector('canvas')?.remove();$('phone').getAnimations({subtree:true}).forEach(a=>a.finish())}});
+play();
 }</script></body></html>

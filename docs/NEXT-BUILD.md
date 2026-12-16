@@ -135,8 +135,13 @@ your day?" and "What the day ahead is like, and when it turns.", which did not s
 Build 31 (Hitesh, 16 Dec 2026, after trying 30 on his phone) puts the words back on the left, under the bindu, and
 holds them until the stars have met and become it (HANDBOOK 4.2). Open, waiting for Hitesh: layout A (built: small
 wordmark on top, bindu above the words) or B (the stars become the dot of the "i" in a larger wordmark that heads the words). Also open: how the words
-appear. Four playable options in `design/welcome-text/index.html` (https://claude.ai/artifact/FiL1iUVSmUihzDJSszW46x): spoken
-in phrases with pauses (recommended), word by word, typewriter, or the rise that is built now. Build 30, centred: the wordmark and stars, a small dusk line "How is your day?", the headline "See how today
+appear and where. Hitesh (16 Dec) found the text "too fast, too non personal, too non soft". Proposal, playable in
+`design/welcome-text/index.html` (https://claude.ai/artifact/FiL1iUVSmUihzDJSszW46x), with Fable's opinion taken in: Sitara
+speaks only when meeting you (welcome screen, invite versions, "Your day is ready", the first headline once ever) and
+stays still everywhere else (setup questions, sign reveals, waits, the daily reading, People, sheets). Whole phrases, not
+single words (14 separate starts read as a quick wipe), fade over about 1.5 s from the bindu's lavender to ink, with
+silences between; the bindu takes a small breath before each. Proposed welcome words: "Good evening." / "How is your
+day?" / "Let's see how today is likely to feel, and which hour suits you best." Nothing of this is built. Build 30, centred: the wordmark and stars, a small dusk line "How is your day?", the headline "See how today
 is likely to feel, and the hour that suits you best.", and Begin. Nothing else. Invite versions keep
 their own words but lose the consent line too. The consent line, word for word as approved on 4 Dec,
 now sits under Continue on the birth date screen, the first screen that asks for a birth detail; that
