@@ -2387,8 +2387,9 @@ which forwards to Play; new installs still work through the referrer.
   only on Hitesh's Mac and must be backed up offline; Google holds the real app signing key (Play App
   Signing). Lose the upload key and Google can reset it, slowly. Build: `flutter build appbundle`.
 - **Listing:** every field, image and the reasons in `store/play/README.md` (short and full
-  descriptions, 512 icon with the mark scaled for Play, 1024x500 feature graphic, 8 framed screenshots
-  of real v0.8.0 screens made with `tools/store-screens/`). Rules: Play's metadata policy (no "best",
+  descriptions, 512 icon with the mark scaled for Play, 1024x500 feature graphic, 5 framed screenshots
+  of real 1.0.4 screens made with `tools/store-screens/`; since 16 Dec 2026 the same story, captions and
+  search-card image as the App Store, see `store/appstore/README.md` "The listing story"). Rules: Play's metadata policy (no "best",
   no emoji, no keyword lists), only what the build really does (no daily notes, Ask Sitara answers,
   paid reads or Google sign-in until they ship), lead with the good hour and the shared hour, Vedic
   words only where needed.

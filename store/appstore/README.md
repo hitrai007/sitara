@@ -58,7 +58,7 @@ section). Promotional text can change any time.
 | Name | `Sitara: How is your day?` (reserved) | 30 (24) |
 | Subtitle | `subtitle.txt` | 30 (29) |
 | Promotional text | `promotional-text.txt` (can change any time without review) | 170 (110) |
-| Description | `description.txt` (differs from Play since 15 Dec 2026: no "free", no Yesterday, heavy-day and reason lines) | 4,000 (959) |
+| Description | `description.txt` (differs from Play since 15 Dec 2026: no "free", no Yesterday, heavy-day and reason lines) | 4,000 (976; first line differs from the promotional text, which shows right above it) |
 | Keywords | `keywords.txt` | 100 (97) |
 | Support URL | `https://sitara.today` (must show a way to contact us: hello@sitara.today) | |
 | Marketing URL | `https://sitara.today` | |
