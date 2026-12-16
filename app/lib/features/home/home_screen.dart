@@ -399,6 +399,9 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
       behavior: SnackBarBehavior.floating,
       backgroundColor: SitaraColors.ink,
       duration: Duration(seconds: action == null ? 4 : 6),
+      // Flutter keeps a snack bar with an action on screen until it is tapped
+      // (persist defaults to true when there is an action). Ours always leave on their own.
+      persist: false,
       action: action,
       content: Text(text, style: SitaraType.body(14, color: SitaraColors.paper)),
     ));

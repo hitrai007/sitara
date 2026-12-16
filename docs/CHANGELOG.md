@@ -26,6 +26,22 @@ Details and the why for each: `docs/NEXT-BUILD.md`, section 1.0.5.
 - **Screen names**: "Your people" and "Where you are today" sheet titles; unused old widgets removed.
 - Server: run `supabase/0012_build_105.sql` first; deploy `person`, `notify`, `events` (after
   `sync_supabase`).
+- **Build 31 fix, the note confirmation that never left** (found by Hitesh on Android, 16 Dec 2026):
+  after "When my good hour starts", the bar "Your note comes as your good hour starts, once a day.
+  [Change]" stayed pinned over The day in parts. Cause: Flutter keeps any snack bar that has an action
+  button on screen until it is tapped (`persist` defaults to true when `action` is set). Home's
+  `_snack` now sets `persist: false`, so it leaves after 6 seconds like every other message. It was
+  the only snack bar in the app with an action.
+- **Build 31 fix, a time span stays on one line** (Hitesh, 16 Dec 2026): "11:35am to 12:30pm" wrapped
+  onto two big lines on "You and Hittu", which felt overwhelming. New `OneLineTime`
+  (`widgets/common.dart`) shrinks a span to fit instead of wrapping; short spans keep their size. Used
+  for the hour together (and "Was ..."), Home's Good hour and Slow patch rows, and the good wish hour.
+  The shared am/pm was already dropped when both ends share it ("6 to 7:05pm"); a span that crosses noon
+  keeps both.
+  Share cards too (Hitesh, 16 Dec 2026): the pair card's hour (and the "for me" / "for you" lines when
+  you live in different cities) uses `OneLineTime`, as does the good wish's Jupiter's hour row. Where a
+  time sits inside a sentence (the Today card, reading lines), `timeSpans` now joins the span with
+  non-breaking spaces, so "11:35am to 12:30pm" wraps as one piece and never splits.
 
 ## Next build (folded into 1.0.5): daily note registration fix (13 Dec 2026)
 

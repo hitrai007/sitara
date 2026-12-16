@@ -2684,6 +2684,11 @@ the unknown-time persona, and the one-story rule. `test/cities_test.dart` covers
   built only after his go-ahead. He reviews on a real phone.
 - Ask Hitesh before pushing to GitHub or doing anything destructive.
 - Nothing anchors to mornings: people open the app at any hour.
+- A snack bar with an action button (such as "Change") must set `persist: false`. Flutter otherwise
+  keeps it on screen until it is tapped, and it covers the reading (found in 1.0.5 build 30, 16 Dec 2026).
+- A time span shown large ("11:35am to 12:30pm") uses `OneLineTime` (`widgets/common.dart`): it shrinks
+  to fit on one line rather than wrapping (Hitesh, 16 Dec 2026). That includes share cards. A span inside a
+  sentence goes through `timeSpans`, which keeps it unbroken with non-breaking spaces.
 
 ## 18. Known gaps, open questions and who owes what
 
