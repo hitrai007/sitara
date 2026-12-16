@@ -34,6 +34,11 @@ class PersonDays {
   /// The shared hour came from a joined friend's own chart (their birth time stays with them).
   bool get linked => json['linked'] as bool? ?? false;
 
+  /// The phone sent a joined friend's invite code, but the server has no link for it any more: the
+  /// friend tapped Delete my data, which deletes the link with their account (1.0.5). Not set when the
+  /// link is there but their chart is missing for a moment.
+  bool get linkGone => json['link_gone'] as bool? ?? false;
+
   String? dateAt(int d) => _day(d)?['date'] as String?;
 
   /// The reading, already about the person ("{name}" is filled in by `personalised`).
@@ -131,7 +136,10 @@ class PersonDays {
 
   /// Fetches (or returns the cached) days for this person. Null when offline, not configured, or
   /// there is no place at all to work from.
-  static Future<PersonDays?> of(Person f, {Place? fallbackCity}) {
+  ///
+  /// With [profile]: a joined friend whose link is gone ([linkGone]) goes back to "added by you" on
+  /// this phone, so the screens stop treating a guessed hour as exact (1.0.5, docs/pair-view.md 4c).
+  static Future<PersonDays?> of(Person f, {Place? fallbackCity, ProfileController? profile}) {
     if (!Engine.on || birthPlaceFor(f, fallbackCity) == null) return Future.value(null);
     final b = body(f, fallbackCity);
     final key = _keyFor(b);
@@ -139,10 +147,18 @@ class PersonDays {
     if (hit != null) return Future.value(hit);
     return _inflight[key] ??= _fetch(b).then((v) {
       if (v != null) _cache[key] = v;
+      if (v != null && profile != null) settleLink(profile, f, v);
       return v;
     }).whenComplete(() {
       _inflight.remove(key);
     });
+  }
+
+  /// A joined friend whose link the server no longer has: quietly back to "added by you". The invite
+  /// code stays, so if they join again on the same link the friend loop marks them joined again.
+  static void settleLink(ProfileController p, Person f, PersonDays d) {
+    if (!d.linkGone || !f.joined) return;
+    p.update((_) => f.joined = false);
   }
 
   static Future<PersonDays?> _fetch(Json body) async {

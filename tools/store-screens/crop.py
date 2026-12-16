@@ -2,7 +2,7 @@
 
 Usage (from this folder, after capture.js):
   python3 crop.py play   -> crops/play/1..8.png, 960x1520 (Google Play, 1080x1920 frames)
-  python3 crop.py ios    -> crops/ios/1..8.png,  960x1840 (App Store, 1320x2868 frames)
+  python3 crop.py ios    -> crops/ios/1..5.png,  960x1840 (App Store, 1320x2868 frames)
 
 Pixel offsets fit 1.0.4 and the 3 to 5 Dec 2026 days from make_data.ts; re-check by eye if the mocks or the layout change.
 Crops stop short of features that are not live (Ask Sitara answers, paid fake doors)."""
@@ -32,11 +32,8 @@ IOS = dict(h=1840, shots=[
     ("2", "friend.png", 0, 1750),
     ("3", "mtall.png", 0, None),
     ("4", "mtall.png", 1445, 3090),
-    ("5", "jtall.png", 2085, 3850),
-    ("6", "jwhy.png", 3130, 4870),
-    ("7", "yesterday.png", 0, 1820),
-    ("8", "share.png", 0, None),
-])
+    ("5", "jwhy.png", 3130, 4870),
+])  # 15 Dec 2026: five shots (small thing, Yesterday, share card dropped; store/appstore/README.md)
 cfg = {"play": PLAY, "ios": IOS}[preset]
 H = cfg["h"]
 out_dir = f"crops/{preset}"

@@ -126,6 +126,16 @@ class LocalStore {
   int get dailyNoteMinutes => _p?.getInt('daily_note_minutes') ?? 7 * 60;
   set dailyNoteMinutes(int v) => _p?.setInt('daily_note_minutes', v);
 
+  /// When the note comes (1.0.5): 'hour' = as that day's good hour starts (7am when it starts before
+  /// 7am or at 9pm or later), 'time' = at [dailyNoteMinutes]. Phones that turned the note on before
+  /// 1.0.5 stay 'time'. Sent to the server with the push token (save_push_device, p_mode).
+  String get noteMode => _p?.getString('note_mode') ?? 'time';
+  set noteMode(String v) => _p?.setString('note_mode', v);
+
+  /// The note offer ("Want one short note about your day?") was shown. It is asked once (1.0.5).
+  bool get noteOfferShown => _p?.getBool('note_offer_shown') ?? false;
+  set noteOfferShown(bool v) => _p?.setBool('note_offer_shown', v);
+
   /// The person said yes to the real daily note (not just the old "almost ready" card).
   bool get noteOn => _p?.getBool('note_on') ?? false;
   set noteOn(bool v) => _p?.setBool('note_on', v);

@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { cityClock, type DeviceRow, dueDate, noteText } from "./pick.ts";
+import { cityClock, type DeviceRow, dueDate, hourMinutes, noteText } from "./pick.ts";
 
 const dev = (o: Partial<DeviceRow> = {}): DeviceRow =>
   ({ token: "t", user_id: "u", platform: "android", note_minutes: 420, paused: false, last_sent_date: null, ...o });
@@ -37,4 +37,24 @@ test("noteText follows the good hour", () => {
   assert.equal(noteText(r, new Date("2026-12-04T10:15:00+05:30")), r.home.later.headline);
   assert.equal(noteText({ notification: "n", home: {} }, new Date()), "n");
   assert.equal(noteText(null, new Date()), null);
+});
+
+test("hourMinutes: the good hour's start in the city, else 7am (1.0.5)", () => {
+  const r = (start?: string) => ({ home: { window_lines: { best: start ? { start, end: start } : undefined } } });
+  assert.equal(hourMinutes(r("2026-12-15T17:04:00+05:30")), 17 * 60 + 4);
+  assert.equal(hourMinutes(r("2026-12-15T07:00:00-05:00")), 420); // written in the city's own zone
+  assert.equal(hourMinutes(r("2026-12-15T06:10:00+05:30")), 420); // before 7am: morning
+  assert.equal(hourMinutes(r("2026-12-15T21:00:00+05:30")), 420); // 9pm or later: morning
+  assert.equal(hourMinutes(r("2026-12-15T20:59:00+05:30")), 20 * 60 + 59);
+  assert.equal(hourMinutes(r()), 420);
+  assert.equal(hourMinutes(null), 420);
+});
+
+test("dueDate at the good hour's start: on time, within grace, one a day", () => {
+  const d = dev({ note_mode: "hour" });
+  const at = 17 * 60 + 4; // 5:04pm
+  assert.equal(dueDate(d, "Asia/Kolkata", new Date("2026-12-15T11:45:00Z"), at), "2026-12-15"); // 5:15pm run
+  assert.equal(dueDate(d, "Asia/Kolkata", new Date("2026-12-15T11:30:00Z"), at), null); // 5:00pm, not yet
+  assert.equal(dueDate(d, "Asia/Kolkata", new Date("2026-12-15T12:15:00Z"), at), null); // 5:45pm, too late
+  assert.equal(dueDate({ ...d, last_sent_date: "2026-12-15" }, "Asia/Kolkata", new Date("2026-12-15T11:45:00Z"), at), null);
 });

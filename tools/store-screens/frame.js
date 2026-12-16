@@ -15,16 +15,14 @@ const P={
    ['06-you-and-a-friend','Find the hour you share with <em>someone close.</em>'],
    ['07-yesterday','Tell Sitara how <em>yesterday</em> really felt.'],
    ['08-share-card','Share your day as a <em>simple card.</em>']]},
+ // App Store captions and order decided by Hitesh 15 Dec 2026 (store/appstore/README.md, "The listing story").
  ios:{W:1320,H:2868,capTop:250,capH:330,font:88,side:110,cardX:72,cardTop:660,cardW:1176,radius:64,
   shots:[
-   ['01-good-hour','Your good hour, <em>to the minute.</em>'],
-   ['02-shared-hour','Find the hour you share with <em>someone close.</em>'],
-   ['03-hard-days','Hard days, said kindly. <em>It’s the sky, not you.</em>'],
-   ['04-day-in-parts','The whole day, <em>part by part.</em>'],
-   ['05-small-thing','One small, <em>free</em> thing for today.'],
-   ['06-why-this','The reasons, <em>in plain words.</em>'],
-   ['07-yesterday','Tell Sitara how <em>yesterday</em> felt.'],
-   ['08-share-card','Share your day as a <em>simple card.</em>']]},
+   ['01-good-hour','How today is likely to feel, and your <em>best hour.</em>'],
+   ['02-shared-hour','Find the hour that suits you and <em>someone close.</em>'],
+   ['03-hard-days','Heavy day? It’s the day, not you. <em>See when it eases.</em>'],
+   ['04-day-in-parts','Plan around the <em>easier part</em> of your day.'],
+   ['05-why-this','See the <em>reason</em> behind every reading.']]},
 }[preset];
 (async()=>{
  fs.mkdirSync(OUT,{recursive:true});

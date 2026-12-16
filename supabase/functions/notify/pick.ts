@@ -16,14 +16,35 @@ export function cityClock(tz: string, now: Date): { date: string; minutes: numbe
 
 export interface DeviceRow {
   token: string; user_id: string; platform: "android" | "ios"; note_minutes: number; paused: boolean; last_sent_date: string | null;
+  /** 'time': at note_minutes. 'hour' (1.0.5): as the day's good hour starts (see hourMinutes). */
+  note_mode?: "time" | "hour";
+}
+
+/** The good-hour note's earliest and latest start, in minutes after midnight in the city (1.0.5,
+ *  Hitesh 15 Dec 2026): a good hour that starts before 7am or at 9pm or later would wake people or
+ *  arrive at bedtime, so the note comes at 7am instead, with the day's usual morning line. */
+export const HOUR_EARLIEST = 7 * 60;
+export const HOUR_LATEST = 21 * 60;
+
+/** When a 'hour' phone's note is due today: the minute the reading's good hour starts in the city,
+ *  read straight from its ISO time (always written in the city's own zone), or 7am when the hour
+ *  starts outside 7am to 9pm or the reading has no hour. */
+// deno-lint-ignore no-explicit-any
+export function hourMinutes(reading: any): number {
+  const start = reading?.home?.window_lines?.best?.start;
+  const m = typeof start === "string" ? /T(\d{2}):(\d{2})/.exec(start) : null;
+  if (!m) return HOUR_EARLIEST;
+  const minutes = Number(m[1]) * 60 + Number(m[2]);
+  return minutes >= HOUR_EARLIEST && minutes < HOUR_LATEST ? minutes : HOUR_EARLIEST;
 }
 
 /** The city date to send for, or null when this phone is not due now. Due means: not paused, the
- *  chosen time has arrived in the city within the grace window, and nothing was sent today. */
-export function dueDate(d: DeviceRow, tz: string, now: Date): string | null {
+ *  chosen time (`at`, default the phone's note_minutes; for a 'hour' phone, hourMinutes() of that
+ *  day's reading) has arrived in the city within the grace window, and nothing was sent today. */
+export function dueDate(d: DeviceRow, tz: string, now: Date, at: number = d.note_minutes): string | null {
   if (d.paused) return null;
   const { date, minutes } = cityClock(tz, now);
-  if (minutes < d.note_minutes || minutes >= d.note_minutes + GRACE_MINUTES) return null;
+  if (minutes < at || minutes >= at + GRACE_MINUTES) return null;
   if (d.last_sent_date === date) return null;
   return date;
 }

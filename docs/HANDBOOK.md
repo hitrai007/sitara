@@ -373,9 +373,34 @@ there is. `Starfield` dots drift a few pixels per second on independent slow pat
 periods since v0.6.0, about 40% quicker than v0.5.0), as if through a thick liquid, on
 onboarding. **The intro** (next build, approved by Hitesh 3 Dec 2026, after Richa read the old drift
 as dirt on the screen) uses `IntroStars` instead: 16 soft dots with a faint glow, only above the
-headline, twinkle in at staggered times from the first fraction of a second (2.6 s), then glide on a
-gentle curve into one lavender point, the Bindu, just above "How is your day?" (2.4 s), which then
-breathes on a 4.5 s cycle. With "remove animations" on, only the still Bindu shows. On the Sun and Moon sign reveals the dots form that sign's constellation (`Constellation`,
+headline, twinkle in at staggered times from the first fraction of a second (1.3 s), then glide on a gentle curve
+to one point on the left (1.7 s), each leaving at its own moment but all arriving together. **The stars
+make the Bindu**: they stay lit all the way in, nothing shows at that point before they meet, and the
+Bindu grows as each star joins it. Then it breathes on a 4.5 s cycle. (Until 16 Dec 2026 the stars faded
+out on the way while the Bindu was already fading in; Hitesh saw that it broke the story.) **The words
+arrive one at a time, after the Bindu** (build 31, Hitesh 17 Dec 2026). Times are from when the screen opens:
+
+| When | What arrives | Look |
+| --- | --- | --- |
+| 0 s | The wordmark and the stars, nothing else | |
+| 2.9 s | "How is your day?", the headline, as the Bindu forms (`IntroStars.meetAt`) | Fraunces, 8.4% of the screen's width (about 33), ink |
+| 4.1 s | "See how today is likely to feel," | Fraunces, 5.1% of the width (about 20), line height 1.4, soft ink |
+| 4.85 s | "and the hour that suits you best." | the same |
+| 5.85 s | Begin | in place by about 7 s |
+
+Each fades in and rises by 2.5% of the width over 1.1 s (`Cubic(.2, .7, .2, 1)`), and all run on one clock
+(`_clock` in `intro_step.dart`), so an invite whose words load late does not start the wait again. Sizes stop
+growing at a width of 480. Why: in the first build 31 the question was a small line over a four-line
+promise in headline size, and everything came together at 2.7 s. On his phone Hitesh saw "this whole block of text
+coming at once". Now the question leads, the promise is its quieter answer, and each has a moment alone.
+There is no word-by-word reveal (parked, `docs/NEXT-BUILD.md` 1.0.5 item 9). **The two invite versions keep their own
+words but use the same look and times**: the small "from Riya" line comes with the headline, the explanation at
+4.1 s, "Riya won't see your birth time" at 4.85 s. **A tap anywhere skips to the end**: the stars hurry and the
+rest follows in the same order within half a second; Begin cannot be pressed while it is unseen. With Reduce Motion or
+a screen reader on, the finished screen shows at once. The text is left-aligned under the Bindu, and the group is
+centred about 40% down the screen, because lower down the space the stars left behind looked empty. Build 30 had
+centred the words and showed them before the Bindu. The stars took 2.6 s and 2.4 s before; they are shorter because the words wait, and
+Hitesh asked for both to be a bit quicker (16 Dec 2026). With "remove animations" on, only the still Bindu shows. On the Sun and Moon sign reveals the dots form that sign's constellation (`Constellation`,
 simplified real star patterns in `widgets/constellation.dart`), centred in the open space directly
 above the sign word: they drift in, settle, link up, hold a beat, then soften. The text stays clean. Loading uses `ConvergingDots`. Home
 has the `DayArc` with the Bindu dot at now and no drifting dots at all (removed 4 Dec 2026: on
@@ -742,7 +767,7 @@ Install CocoaPods only if a future plugin lacks a Swift package (Flutter will th
   in Xcode (Runner target, Signing & Capabilities, "+ Capability"), which adds it to
   `Runner/Runner.entitlements`.
 
-*Signing and TestFlight* (set up 4 Dec 2026). The Apple Developer account is an Individual
+*Signing and TestFlight* (set up 4 Dec 2026). **Unlock the Mac before exporting the IPA** (16 Dec 2026): with the screen locked, macOS will not let Xcode read the Apple sign-in from the keychain, and the export fails with "No Accounts" and "No signing certificate". Unlock and run the export again; if macOS asks to let Xcode or codesign use the keychain, enter the Mac password and choose Always Allow. The Apple Developer account is an Individual
 membership; its team is "Hitesh Rai Rajwania", **Team ID `U74B27F6Y8`** (not secret, it is in every
 signed app). The App Store Connect record is "Sitara: How is your day?", SKU `sitara-ios`, bundle id
 `today.sitara.app`. The Runner target uses automatic signing with `DEVELOPMENT_TEAM = U74B27F6Y8` in
@@ -854,8 +879,8 @@ Home shows that persona's reading for today's date clamped into 1 to 7 Dec 2026
 
 ### 8.1 Onboarding (`features/onboarding/`)
 
-**Order with the real engine (v0.9.0, every build with Supabase):** intro (consent), name, date of
-birth, Sun sign reveal, birth time (or "I don't know"), birth place, current location, a short wait
+**Order with the real engine (v0.9.0, every build with Supabase):** welcome (intro), name, date of
+birth (consent, since 1.0.5), Sun sign reveal, birth time (or "I don't know"), birth place, current location, a short wait
 ("Finding your Moon sign", with "Try again" if offline), Moon sign reveal (or "closer to morning or
 night?"), then the reveal screen. The Moon sign moved after the places because a real Moon sign
 needs the birth place and its time zone. During the wait the app saves the profile, starts the
@@ -873,9 +898,9 @@ including `moon_sign_options` when the birth time is unknown.
 
 | Step | Widget | What it does |
 | --- | --- | --- |
-| Intro | `IntroStep` | Small "sitara" wordmark image at the top, "How is your day?" as the headline (Fraunces 44), "What the day ahead is like, and when it turns." under it, Begin button, and one quiet consent line (D12, D83): "By continuing, you agree that your birth details are kept in your private account so Sitara can write your day. Delete them any time in Settings." ("Settings" tinted dusk, not a link). Faint starfield. |
+| Intro (the welcome screen) | `IntroStep` | Since 1.0.5 (approved 15 Dec 2026; `docs/NEXT-BUILD.md` 1.0.5 item 9): small "sitara" wordmark at the top left, the stars gathering into the bindu, then one at a time the headline "How is your day?", the smaller promise "See how today is likely to feel," / "and the hour that suits you best." and Begin (sizes and times in 4.2; changed in build 31, when the promise stopped being the headline). Nothing else: the old line "What the day ahead is like, and when it turns." did not say what the app does, and people from the store quit here. The two invite versions keep their own words ("Riya asked for your birth time", "Riya wants to find your shared hour"). No consent line here any more, and nothing is logged. |
 | Name | `NameStep` | Single text field, Fraunces 30. The keyboard opens 600ms after the screen appears (once the cross-fade is over), not on its first frame; tapping the field sooner works as usual. Continue enabled when non-empty. Continue and Back first close the keyboard and wait until it is fully down (at most 1 s, read from `View.of(context).viewInsets`) before moving on, so the keyboard never moves while a screen fades (1.0.2, the real stutter fix; 4.2 explains why and why v0.9.7's wait did nothing). `test/onboarding_keyboard_test.dart` covers both. |
-| Date of birth | `DobStep` | Cupertino wheel (day, month, year), 1920 to today, default 15 Jan 1995. Saves `dob`. Since v0.9.7 turning the wheel only stores the date; it no longer rebuilds the screen on every tick (the same for the birth time wheel). |
+| Date of birth | `DobStep` | Cupertino wheel (day, month, year), 1920 to today, default 15 Jan 1995. Saves `dob`. Since 1.0.5 the one quiet consent line (D12, D83) sits under Continue, centred, body 12: "By continuing, you agree that your birth details are kept in your private account so Sitara can write your day. Delete them any time in Settings." ("Settings" tinted dusk, not a link). This is the first screen that asks for a birth detail, so its Continue is the agreement. Since v0.9.7 turning the wheel only stores the date; it no longer rebuilds the screen on every tick (the same for the birth time wheel). |
 | Sun sign reveal | `SunRevealStep` | Western (tropical) Sun sign from `tropicalSunSign`, computed on the phone from the date alone; gold star mark, nickname and trait line from `traits.json`. Western on purpose (D90, section 3). |
 | Birth time | `TimeStep` | Cupertino time wheel (12-hour). "I don't know my birth time" goes to the next row. Saves `timeMode = exact`, `birthTime`. |
 | I don't know | `TimeUnknownStep` | Choose a rough range (morning, afternoon, evening, night) or "I have no idea". Saves `timeMode = range` or `unknown`. |
@@ -887,8 +912,10 @@ Every reveal step uses `_RevealLayout`. Since v0.9.0 the back arrow, footnote an
 and only the sign and its lines scroll, so small phones and large system text never push the button
 off screen (the text ran about 30 points past the bottom on an iPhone 17, 402 by 874 points).
 
-**Consent:** tapping Begin under the consent line stores `consent_at` on the phone and on the server
-profile. The server's `refresh` refuses to run without it (403), so no birth details are processed
+**Consent:** tapping Continue on the birth date screen, under the consent line, stores `consent_at`
+on the phone (once; Back and Continue again keeps the first time) and, with the profile, on the
+server. Until 1.0.5 this was Begin on the intro. The same tap starts usage counting: before it nothing
+is logged at all, from it setup events are sent as they happen (`docs/analytics.md` 5a). The server's `refresh` refuses to run without it (403), so no birth details are processed
 before consent (D83).
 
 ### 8.2 Reveal (`features/reveal/reveal_screen.dart`)
@@ -980,11 +1007,12 @@ by the city's clock (`cityMinutesNow`, `hourStateFor`). Top to bottom:
 2. **Debug bar** (debug builds only, hidden on your own engine day): persona switcher, time override (Now, 9am, 1:30pm, 7pm), days.
 3. **Day arc** (`DayArc`): a thin arc from sunrise to 10pm with the lavender Bindu dot at "now",
    moving with time (checked once a minute). Tap it for `showDayArcSheet`: the time now (city time),
-   today's good hour (ahead, now or earlier) and tomorrow's. No caption under it (the old "your day"
+   today's good hour (ahead, now or earlier) and tomorrow's, under the title "Where you are today" (1.0.5;
+   it said "Your day" before, which clashed with the Greeting's own "Your day" when no name is set). No caption under it (the old "your day"
    hint went in the declutter).
    While you are away the dot stays where you last saw it; when you come back it waits 300ms (the
    phone's own opening animation) and glides to now in 500ms (1.0.0; before, 2 seconds).
-4. **Greeting** with your first name and a chevron, opening "This day is for" (8.4). On your own Today
+4. **Greeting** with your first name and a chevron, opening the People sheet, titled "Your people" (8.4). On your own Today
    it notices the moment ("Happy birthday", "Up late?", "No rush today") and lands first (1.0.2). See
    "How Today arrives" below. Someone else's day says "Riya's day".
 5. **Headline** (Fraunces 31), one per state from the engine: before ("A good day that gets better
@@ -1283,7 +1311,9 @@ it, the hours); once that arrival has played, a rebuild shows everything in plac
 
 ### 8.4 People and the friend loop (`features/people/`, v0.7.0)
 
-`showDayForSheet`: rows for you (labelled "You"), then each friend with an avatar and "Joined" or
+`showDayForSheet`, the **People sheet**, titled "Your people" (1.0.5, approved by Hitesh 11 Dec 2026; before
+that the title read "This day is for", a sentence that could not serve as the sheet's name, so screen and
+name now match, `docs/SCREENS.md`): rows for you (labelled "You"), then each friend with an avatar and "Joined" or
 "Added by you, only on this phone". Tapping a friend opens `FriendScreen`; Edit and a one-tap
 remove (X) sit beside it. Below the people, **"Shown on your Today screen"** (6 Dec 2026): a switch per
 person, at most two on (a third stays disabled until one is turned off). The first two people added
@@ -1336,7 +1366,7 @@ share_plus (13.x) is the longer-term fix.
 **A close (×) on tall sheets (6 Dec 2026).** An iPhone has no back gesture for bottom sheets, and a sheet
 that fills the screen leaves almost no dim strip to tap: on Richa's iPhone there was no way out of "Send a
 good wish". `SheetClose` (`lib/widgets/common.dart`) puts a muted × at the top right of the tall sheets:
-Send a good wish, the invite composer, This day is for, Settings and the Coming soon (fake door) sheets.
+Send a good wish, the invite composer, the People sheet, Settings and the Coming soon (fake door) sheets.
 Short sheets keep the drag handle and the dim strip.
 
 **Invite card in link previews (6 Dec 2026).** The app uploads the card fine (Storage held
@@ -1362,8 +1392,9 @@ share." Today on someone's day also has "Send Riya a good wish" (8.6). The error
 to your day".
 
 **`FriendScreen`** ("You and Riya"): JOINED or ADDED BY YOU, `pairLine` (`content/pairs.dart`, by
-element pair, warm or neutral, hard pairs as "Different rhythms"), Moon sign chips ("likely" when
-unsure), then TODAY, TOGETHER from `sharedDayFor`: an exact good hour when the friend's time is known
+element pair, warm or neutral, hard pairs say what each person brings, since build 31; "Different rhythms" before), Moon sign chips ("likely" when
+unsure), then your hour or time together (the words for every state are in
+`hourHeadFor` in `features/people/friend_screen.dart`, the rules and the why in `docs/pair-view.md`) from `sharedDayFor`: an exact good hour when the friend's time is known
 or they joined, otherwise the first part of the day still ahead where neither feels low ("An easier
 evening for you both."), or "Most of today is done. Check back tomorrow." Below: "Ask Riya" (only
 without the exact hour), "See Riya's day", the `pair_deep` fake door, and "Only you can see this.
@@ -1770,8 +1801,8 @@ computes a chart or a reading. `services/engine.dart` (`Engine`) is the whole cl
   back to the app on a new day in the city opens on Today.
 - **Onboarding order changes** with the engine on, because the Moon sign needs the birth place:
   name, date, Sun sign, birth time, birth place, current location, a short wait ("Finding your Moon
-  sign", with "Try again" if offline), Moon sign, reveal. Tapping Begin under the consent line
-  stores `consent_at`. The wait saves the profile, starts `refresh` and polls only for the chart, so
+  sign", with "Try again" if offline), Moon sign, reveal. Tapping Continue under the consent line on
+  the birth date screen (Begin on the intro before 1.0.5) stores `consent_at`. The wait saves the profile, starts `refresh` and polls only for the chart, so
   the reading keeps being written during the Moon sign and the reveal.
 - **Home:** if the day is not on the phone, it shows "Writing your day" (or "Writing tomorrow") and
   then the engine's facts while the words are written (8.3); on failure, the error line plus "Try
@@ -2052,11 +2083,17 @@ night batch (`nightly`) included, or it keeps writing with old code.
 
 ## 12. The daily note (push notifications)
 
-**What it is.** Once a day, at a time the person picks (7am unless they change it), Sitara sends one
+**What it is.** Once a day, at a time the person picks (7am unless they change it) or, since 1.0.5,
+as that day's good hour starts (7am when the hour starts before 7am or from 9pm), Sitara sends one
 short notification with that day's good hour, for example "An ordinary day. 8:22am is a good hour
 for getting moving on something." It is the main habit loop behind the launch targets (D5:
 notification opt-in above 60%, day-7 retention above 25%, day-30 above 10%). Sitara is not a
 morning app; 7am is only the default.
+
+**1.0.5 (15 Dec 2026):** the ask comes once, at the end of the first reading, with "When my good
+hour starts" (default), "At a time I pick" and "Not now"; the time sheet offers both; the server keeps
+the choice in `push_devices.note_mode` (SQL 0012) and `notify` sends at the hour's start. Rules, copy
+and the why: `docs/daily-note.md` sections 2, 3 and 5.
 
 **Status (5 Dec 2026):** built and tested on branch `claude/project-thread-dt3xqp` (rebased on
 `main` at v0.9.2), decided as D88 (the push design) and D89 (the tone). Hitesh finished the Firebase
@@ -2070,7 +2107,7 @@ this section is its summary. Mockup:
 
 | Rule | Why |
 | --- | --- |
-| Never ask on the first visit. Ask only on Today, when the reader reaches the remedy, at most once a session and twice ever (D30) | Value before friction (G1). The first visit is for a good first impression |
+| Ask once, at the end of the first reading: on Today, when the reader reaches the remedy (1.0.5, Hitesh 15 Dec 2026; until then: never on the first visit, twice ever, D30) | The ask still follows a whole reading (G1). Waiting for a second visit missed nearly everyone: 0 of about 25 real users came back on a second day, and the note is what brings people back |
 | The phone's own permission prompt appears only right after the person taps "Yes, please" | Android 13 and later let an app show the system prompt only twice in its life, and a cold "Allow notifications?" is mostly declined |
 | After "Allow": one line, "Your note comes at 7am each day." with "Change" | Most people keep defaults; one fewer step |
 | One note a day at a fixed time. No "just before my good hour" mode yet | A fixed time is the easier habit and the simpler test. The other mode can reuse the same plumbing if testers ask |
@@ -2165,8 +2202,14 @@ reaching people who did not open the app is the whole point of retention.
   app behaves exactly like v0.9.0. Phone flags in `LocalStore`: `daily_note_minutes`, `note_on`,
   `note_paused`, `note_ready_shown`.
 - **`profiles.notes_on`** (added by the engine's `0008_on_open.sql`, write-on-open, D96 to D99): the
-  app sets it true while the note is on and the phone allows it, false otherwise (`Push._syncNotesOn`,
-  on every state change and every launch). It matters because readings are now written only for
+  app sets it true only while the note is on, the phone allows it and this phone's token has been
+  saved on the server; false otherwise (`Push._syncNotesOn`, on every state change and every launch).
+  `notify` sets it false when it deletes a person's last phone as gone (app removed). Both rules date
+  from 13 Dec 2026, when live data showed 10 real users with notes on but only 1 registered phone:
+  Android phones had removed the app (10 "gone"), and iPhones had never registered because the token
+  was asked for before Apple's APNs address arrived. The app now waits up to 15 seconds for it on
+  iPhone (`Push._token`) and reports failures as `app_error` (where `note`, code `no_push_token` or
+  `save_failed`) instead of only printing them. It matters because readings are now written only for
   people who open the app: the nightly batch writes tomorrow ahead for people who opened in the last
   3 days, or the last 7 with notes on. Someone with notes on who has not opened for more than 7 days
   has no reading, so `notify` sends nothing (it never invents a line).
@@ -2386,15 +2429,18 @@ which forwards to Play; new installs still work through the referrer.
 
 ### 14.3 App Store (iPhone)
 
-Everything for App Store Connect is in `store/appstore/README.md`, with the text files and 8
-screenshots. The set actually uploaded is `screenshots-6.3/` at 1206x2622: App Store Connect asked for
+Everything for App Store Connect is in `store/appstore/README.md`, with the text files and 5
+screenshots (cut from 8 on 15 Dec 2026, see "The listing story" in that README for the rules behind it:
+captions name what the app does, never a feeling or "free"; on iOS 27 the search card replaces the
+screenshots in search, so it carries a sample reading). The set actually uploaded is `screenshots-6.3/` at 1206x2622: App Store Connect asked for
 the 6.1 or 6.3 inch iPhone size and rejected 1320x2868 there (that larger set is kept in
 `screenshots/` in case a 6.9-inch slot is needed). Hitesh filled every field in App Store Connect on
 5 Dec 2026; "Add for Review" waits for the 1.0.0 build. Key points:
 
 - **The 4.3(b) risk.** Apple's guideline 4.3(b) rejects apps in "saturated categories", and astrology
-  is named. So the listing leads with what only Sitara does: the good hour, to the minute (subtitle
-  "Your good hour, to the minute", first screenshot) and the hour you share with someone close
+  is named. So the listing leads with what only Sitara does: how today is likely to feel and
+  your best hour to the minute (search card, first screenshot; subtitle "Your day, read from the stars"
+  from 1.0.5, before that "Your good hour, to the minute") and the hour you share with someone close
   (second screenshot, promotional text, review notes). If rejected, the answer is to show these more
   plainly, not to argue.
 - **Keywords** (never shown to users, so they can carry the Vedic search terms the visible copy
@@ -2618,9 +2664,10 @@ chart; notification ask on scroll; edit details), `HourState`, `cityMinutesNow`,
 
 **`features/home/ask_sitara.dart`**: `AskSitaraTile(questions)`, the Ask Sitara door, its typing placeholder and its sheet; `askExamples(friends)`.
 
-**`features/home/home_widgets.dart`**: `bandColor`, `SectionLabel`, `timeSpans` (violet times),
-`HourBlock`, `ChapterList`, `AreaList`, `ExpandSection`, `WhyContent`, `RemedyContent`,
-`PlanetText`, `showPlanetSheet`, `FakeDoorTile`, `showFakeDoorSheet` and `_FakeDoorSheet`.
+**`features/home/home_widgets.dart`**: `bandColor`, `SectionLabel`, `timeSpans` (violet times), `ExpandSection`, `WhyContent`, `RemedyContent`,
+`PlanetText`, `showPlanetSheet`, `FakeDoorTile`, `showFakeDoorSheet` and `_FakeDoorSheet`. The old
+`HourBlock`, `ChapterList` ("How the day runs") and `AreaList`, left over from designs before the v5
+reading and shown nowhere, were deleted in 1.0.5 (approved by Hitesh 11 Dec 2026).
 
 **Assets:** `assets/content/traits.json` (Sun and Moon sign nickname and line, 16 element-pair lines;
 warm or neutral only, never a flaw, D42), `assets/content/glossary.json`; `assets/content/cities.tsv` (GeoNames cities15000, CC BY 4.0, credit in Settings, Licences; rebuild with `python3 -I tools/make_cities.py <folder>`); `assets/mocks` (symlink).
@@ -2653,6 +2700,11 @@ the unknown-time persona, and the one-story rule. `test/cities_test.dart` covers
   built only after his go-ahead. He reviews on a real phone.
 - Ask Hitesh before pushing to GitHub or doing anything destructive.
 - Nothing anchors to mornings: people open the app at any hour.
+- A snack bar with an action button (such as "Change") must set `persist: false`. Flutter otherwise
+  keeps it on screen until it is tapped, and it covers the reading (found in 1.0.5 build 30, 16 Dec 2026).
+- A time span shown large ("11:35am to 12:30pm") uses `OneLineTime` (`widgets/common.dart`): it shrinks
+  to fit on one line rather than wrapping (Hitesh, 16 Dec 2026). That includes share cards. A span inside a
+  sentence goes through `timeSpans`, which keeps it unbroken with non-breaking spaces.
 
 ## 18. Known gaps, open questions and who owes what
 
@@ -2738,13 +2790,15 @@ slow motion theme, honest notification copy, Supabase anonymous accounts. Every 
 
 | Date | Tag | What changed |
 | --- | --- | --- |
+| 17 Dec 2026 | 1.0.5 (build 31; TestFlight 17 Dec, 1:03am IST; not released) | Welcome screen: the stars make the bindu, then "How is your day?" as the headline, the promise in two smaller lines and Begin arrive one at a time, on the left, tap to skip (4.2). Kinder words in "You and Riya" (`docs/pair-view.md`). Times on one line. The note confirmation leaves by itself. The Today / Tomorrow switch on "You and Riya" no longer greys both buttons. No server change |
+| 15 Dec 2026 | v1.0.5 (build 30; SQL 0012 run and person v13, events v8, notify v6 deployed 16 Dec; TestFlight 16 Dec; not released) | Welcome screen that says what Sitara does; consent line and agreement moved to the birth date screen; nothing counted before consent, setup events sent as they happen; daily note "When my good hour starts" option asked once after the first reading (SQL 0012 `note_mode`, `notify` `hourMinutes`); note registration fix (PR 23); friend who deleted their data returns to "added by you" (`person` `link_gone`); re-join without duplicates (SQL 0012 `accept_invite`, `sameFriend`); pair line glow for people added with a birth time; accounts unopened 12 months deleted (SQL 0012 cron); "Your people" and "Where you are today" titles (PR 19). `docs/NEXT-BUILD.md` 1.0.5 |
 | 30 Nov 2026 | | Repo set up: CLAUDE.md, PRD, contracts, mocks, accuracy kit, Flutter scaffold written before Flutter was installed |
 | 1 Dec 2026 | v0.1.0 | First run on emulator; Android folder generated; copy and layout iterations from Hitesh's reviews |
 | 1 Dec 2026 | v0.1.1 | After Grok's review: one story per day, type-only hour block, chapters, only moved areas, plain Why, wider window for unknown birth time, coming-soon follow-up question |
 | 1 Dec 2026 | v0.2.0 | Forecast-first voice ("It's the sky, not you, and it passes"), voice guide, what-the-hour-suits, when-it-gets-better look-ahead |
 | 1 Dec 2026 | | App named "Sitara" on the home screen; INTERNET permission for fonts; release APK side-loaded on Hitesh's phone; this handbook |
-| 11 Dec 2026 | 1.0.1 (build 21) | **First public release, iPhone.** Approved by Apple and released by Hitesh at 11:59pm IST. App Store id 6842907706. 1.0.4 (29) was submitted to App Review as an update on 12 Dec, 12:05am IST (`docs/RELEASE-1.0.md` I6) |
-| 11 Dec 2026 | 1.0.4 (build 29) | Same app as build 28 with the right version number inside it. Build 28 showed "Version 1.0.1" in Settings and sent 1.0.1 in usage and error counts, because `kAppVersion` was not raised with `pubspec.yaml`; `app/test/app_version_test.dart` now fails when they differ. Use 29, not 28, for the stores. No server change. On TestFlight 11 Dec, 11:41pm IST. Store screenshots retaken from this version the same night (`store/`) |
+| 11 Dec 2026 | 1.0.1 (build 21) | **First public release, iPhone.** Approved by Apple and released by Hitesh at 11:59pm IST. App Store id 6842907706. 1.0.4 (29) was submitted as an update on 12 Dec, 12:05am IST, and was live the same day, 9:34am IST (`docs/RELEASE-1.0.md` I6) |
+| 11 Dec 2026 | 1.0.4 (build 29) | Same app as build 28 with the right version number inside it. Build 28 showed "Version 1.0.1" in Settings and sent 1.0.1 in usage and error counts, because `kAppVersion` was not raised with `pubspec.yaml`; `app/test/app_version_test.dart` now fails when they differ. Use 29, not 28, for the stores. No server change. On TestFlight 11 Dec, 11:41pm IST. Store screenshots retaken from this version the same night (`store/`). Sent to Google review for the Play closed test, with the new screenshots, 12 Dec |
 | 11 Dec 2026 | 1.0.4 (build 28) | Rubber-band pull, visible Today reveal, plain pair words, Yesterday after a skipped day (8.3, 8.4, `docs/pair-view.md`). Built for testing from branch `claude/project-thread-ijce7r`, before merge. Server deployed from this branch on 11 Dec 2026 (person 12, refresh 17, events 7, nightly 16, collect 16; notify stays 5). Uploaded to TestFlight the same day, 10:59pm IST. To undo the deploy, redeploy those five from commit 7956355 (the 1.0.3 code that was live before), not from `main`: `main` does not have 1.0.3 yet and would also take away the 1.0.3 pair words |
 | 9 Dec 2026 | 1.0.2 (build 24) | Yesterday on day one asks the server and waits while it is written, instead of "Your first day with Sitara is today" for the whole first visit (8.3, 10.4) |
 | 9 Dec 2026 | 1.0.2 | Onboarding stutter fixed: the keyboard never moves while a screen fades (4.2). v0.9.7's keyboard wait read MediaQuery inside a Scaffold, which always says 0, so it never waited |

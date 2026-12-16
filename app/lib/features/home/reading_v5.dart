@@ -4,6 +4,7 @@ import 'package:flutter/services.dart';
 import '../../core/theme.dart';
 import '../../core/time_format.dart';
 import '../../data/models.dart';
+import '../../widgets/common.dart';
 import 'home_widgets.dart';
 
 /// v0.5.0 reading layout (approved mocks "Sitara daily reading mocks", 2 Dec 2026).
@@ -137,7 +138,7 @@ class HoursBlockV5 extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(formatSpan(w.window.start, w.window.end),
+              OneLineTime(formatSpan(w.window.start, w.window.end),
                   style: SitaraType.display(24, color: accent ? SitaraColors.dusk : SitaraColors.ink)),
               if (liveRow != null) liveRow,
               const SizedBox(height: 3),

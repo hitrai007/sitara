@@ -10,7 +10,7 @@ import 'local_store.dart';
 
 /// The app version reported in the `client` event. Keep in step with `version:` in pubspec.yaml
 /// (docs/HANDBOOK.md section 14.6); test/app_version_test.dart fails when the two differ.
-const kAppVersion = '1.0.4';
+const kAppVersion = '1.0.5';
 
 /// First-party usage counts (6 Dec 2026, docs/analytics.md). Events go to our own Supabase project
 /// through the `events` function, never to an analytics company. Only counts and choices: never a
@@ -39,6 +39,9 @@ class Analytics {
   /// Queues one event. Never throws, never waits.
   static void log(String kind, [Map<String, Object?> props = const {}]) {
     if (!Engine.on) return; // preview builds count nothing
+    // Nothing is stored or sent before consent (1.0.5): the tap on Continue under the consent line
+    // on the birth date screen. Someone who quits on the welcome or name screen leaves no event.
+    if (LocalStore.instance.consentAt == null) return;
     _load();
     _queue.add({'kind': kind, 'props': props});
     if (_queue.length > 200) _queue.removeRange(0, _queue.length - 200);
@@ -125,7 +128,7 @@ class Analytics {
   }
 
   /// Once per install: where it came from (services/install_source.dart). Worked out in main.dart on
-  /// the first launch; queued at the first onboarding step (so people who stop early still count)
+  /// the first launch; queued at the consent tap on the birth date screen (1.0.5; nothing is logged before it)
   /// and on home start for installs from before v0.9.7 builds had it (they have no source: skipped).
   static void install() {
     final s = LocalStore.instance.installSource;

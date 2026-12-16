@@ -151,7 +151,9 @@ class _DailyNoteRowState extends State<_DailyNoteRow> {
     final subtitle = switch (state) {
       null => 'A short note about your day, each day at $time. Tap to change the time.',
       NoteState.off => 'Off. Your good hour, once a day',
-      NoteState.on => 'Your good hour, each day at $time',
+      NoteState.on => LocalStore.instance.noteMode == 'hour'
+          ? 'Each day, as your good hour starts'
+          : 'Your good hour, each day at $time',
       NoteState.paused => 'Paused. Your good hour, once a day',
       NoteState.blocked => "Off in your phone's settings",
     };

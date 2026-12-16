@@ -2,6 +2,74 @@
 
 Versions match `app/pubspec.yaml` and annotated git tags. Details for developers: `docs/HANDBOOK.md`.
 
+
+## v1.0.5 (build 30, built 15 Dec 2026 on branch `claude/project-thread-ijce7r`; SQL 0012 run on the live database 16 Dec 2026; functions deployed 16 Dec 2026 about 1:05pm IST from b757391 (person v13, events v8, notify v6; the 1:15pm notify run returned ok, 0 sent, 0 failed); uploaded to TestFlight 16 Dec 1:14pm IST; Android APK/AAB in ~/Desktop/sitara-play/; not merged, tagged or submitted; go from Hitesh 15 Dec 2026)
+
+**Build 31** replaces build 30: uploaded to TestFlight 17 Dec 2026, 1:03am IST, after Hitesh tried it on his
+Android phone. Built from commit eb8462a on `claude/project-thread-bh63nt`. App changes only, nothing to
+deploy. The Play bundle is `~/Desktop/sitara-play/sitara-1.0.5-31.aab`, not uploaded to Play yet. The lines below marked "build 31" are what changed since 30.
+
+Details and the why for each: `docs/NEXT-BUILD.md`, section 1.0.5.
+
+- **Welcome screen, build 31 (17 Dec 2026)**: the stars meet and
+  become the bindu on the left, then the words come one at a time under it: "How is your day?" as the
+  headline, the promise below it in two smaller lines, then Begin. A tap skips to the end. Invites keep
+  their own words with the same look and timing. In build 30 the words were centred and came first; the
+  first build 31 (16 Dec, 11:59pm) still showed one big block of text at once, which Hitesh sent back.
+- **A welcome screen that says what Sitara does**: "See how today is likely to feel, and the hour that
+  suits you best." with "How is your day?", then Begin. Nothing else on it.
+- **Consent moves to the birth date screen**: the same approved line sits under Continue there, and that
+  tap is the agreement. Nothing is counted or sent before it.
+- **Setup counts go as they happen**, so people who stop halfway through setup are seen
+  (`docs/analytics.md` 5a).
+- **The daily note can come when your good hour starts**: asked once, at the end of the first reading,
+  with "When my good hour starts", "At a time I pick" and "Not now". A good hour before 7am or from 9pm
+  means a 7am note. Still one a day. The time sheet offers both.
+- **The daily note registration fix** (below) is part of this build.
+- **A friend who deleted their data** goes back to "added by you" instead of staying "JOINED".
+- **A friend who reinstalls and joins again** is not listed twice, from the same link or a new one.
+- **"You and Richa" glows** for someone you added with a birth time, not only for someone who joined.
+- **Accounts not opened for 12 months are deleted** (server job; the privacy policy says so once it runs).
+- **Screen names**: "Your people" and "Where you are today" sheet titles; unused old widgets removed.
+- Server: run `supabase/0012_build_105.sql` first; deploy `person`, `notify`, `events` (after
+  `sync_supabase`).
+- **Build 31 fix, the note confirmation that never left** (found by Hitesh on Android, 16 Dec 2026):
+  after "When my good hour starts", the bar "Your note comes as your good hour starts, once a day.
+  [Change]" stayed pinned over The day in parts. Cause: Flutter keeps any snack bar that has an action
+  button on screen until it is tapped (`persist` defaults to true when `action` is set). Home's
+  `_snack` now sets `persist: false`, so it leaves after 6 seconds like every other message. It was
+  the only snack bar in the app with an action.
+- **Build 31 fix, a time span stays on one line** (Hitesh, 16 Dec 2026): "11:35am to 12:30pm" wrapped
+  onto two big lines on "You and Hittu", which felt overwhelming. New `OneLineTime`
+  (`widgets/common.dart`) shrinks a span to fit instead of wrapping; short spans keep their size. Used
+  for the hour together (and "Was ..."), Home's Good hour and Slow patch rows, and the good wish hour.
+  The shared am/pm was already dropped when both ends share it ("6 to 7:05pm"); a span that crosses noon
+  keeps both.
+  Share cards too (Hitesh, 16 Dec 2026): the pair card's hour (and the "for me" / "for you" lines when
+  you live in different cities) uses `OneLineTime`, as does the good wish's Jupiter's hour row. Where a
+  time sits inside a sentence (the Today card, reading lines), `timeSpans` now joins the span with
+  non-breaking spaces, so "11:35am to 12:30pm" wraps as one piece and never splits.
+- **Build 31, kinder words on "You and Riya"** (Hitesh, 16 Dec 2026, "yes to both"; mockup
+  https://claude.ai/artifact/KY15aNsL4NFnU1iLRnzWEc, Fable reviewed): the hour headline is never an
+  absence ("No hour suits you both" is gone; it names the part that suits you both, or tomorrow);
+  "Now, until 7pm" during the hour; after it, tomorrow first with "Today's was 6 to 7pm." in grey;
+  pair lines lose "Different rhythms"; past lane parts keep their word dimmed instead of "done"; "Go
+  easy on" shows at most 2 lines and hides once the day is over; the Home card follows the same words.
+  App only (`hourHeadFor`, `content/pairs.dart`). Details: `docs/pair-view.md` section 2.
+- **Build 31, the rings meet on Tomorrow too** when today has no hour together still to come (once,
+  with its own slot so the real day plays it again). `docs/pair-view.md` section 4b.
+- **Build 31 fix, the Today / Tomorrow switch on "You and Riya"** (Hitesh, 17 Dec 2026): tapping one
+  tab greyed both for a moment, as if both were pressed. Cause: the pills animated between paper and
+  `Colors.transparent`, which is transparent black, so the colour passed through grey. They now fade to
+  transparent paper. Home's Yesterday / Today / Tomorrow switch slides one thumb and never had this.
+
+## Next build (folded into 1.0.5): daily note registration fix (13 Dec 2026)
+
+- iPhone: saying yes to the daily note now waits for Apple's push address before registering, so the
+  note actually reaches people who never reopen the app. Before, most iPhones were never registered.
+- "Notes on" on the server now means a registered phone, and turns off when the app is removed.
+- Registration failures show in the error report (`app_error`, where `note`).
+- Server: `notify` and `events` need redeploying with this build.
 ## v1.0.4 (build 29, 11 Dec 2026; build 28 the same day, server deployed with it; not released; branch `claude/project-thread-ijce7r`, approved by Hitesh 11 Dec 2026)
 
 - **The right version number** (build 29): build 28 showed "Version 1.0.1" in Settings and in our usage and error
