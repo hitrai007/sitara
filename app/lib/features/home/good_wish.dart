@@ -358,7 +358,7 @@ Future<void> showJupiterSheet(BuildContext context, {TimeWindow? hour, required 
             Text('Sitara works out the Jupiter hours from sunrise and sunset in $cityName. Today, '
                 "your Jupiter's hour during waking hours is:", style: SitaraType.body(16)),
             const SizedBox(height: 6),
-            Text(formatSpan(hour.start, hour.end), style: SitaraType.display(22, color: SitaraColors.dusk)),
+            OneLineTime(formatSpan(hour.start, hour.end), style: SitaraType.display(22, color: SitaraColors.dusk)),
           ],
           const SizedBox(height: 14),
           Text("This is a tradition, not a promise. Jupiter's hour suits kindness. A good wish does not change "
