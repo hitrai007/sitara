@@ -9,14 +9,18 @@
  "start_flag": "begin",
  "headline_area": "money",
  "topic_area": "money",
+ "theme_good": true,
  "hard": false,
  "notification": "A bright day. Around 11am to 1pm is your good window.",
  "lines_used": [
-  "More energy than usual, which suits something active.",
-  "Effort goes further today, good for following up on something already moving.",
-  "A good evening to round things off.",
-  "Energy is good today, and it suits something active.",
-  "Things you've started move more easily today.",
+  "A good day for a walk or something active.",
+  "A good day for work that's already under way.",
+  "{a} to {b} is a slow patch, for everyday tasks.",
+  "Good for plans with people, if you have any.",
+  "A bright evening.",
+  "A good day to sort bills, receipts and forms.",
+  "Something active suits the day.",
+  "A good day to follow up on a task you've started.",
   "small:jupiter-1"
  ],
  "home": {
@@ -29,7 +33,7 @@
    },
    {
     "label": "11am to 1pm",
-    "text": "Your good hour, if something needs it."
+    "text": "Your good hour, if a task needs it."
    },
    {
     "label": "After that",
@@ -41,19 +45,19 @@
     "area": "feel",
     "band": "strong",
     "lean": true,
-    "text": "More energy than usual, which suits something active."
+    "text": "A good day for a walk or something active."
    },
    {
     "area": "work",
     "band": "good",
     "lean": true,
-    "text": "Effort goes further today, good for following up on something already moving."
+    "text": "A good day for work that's already under way."
    },
    {
     "area": "money",
     "band": "good",
     "lean": true,
-    "text": "Money should be the easier subject today."
+    "text": "A good day to sort out money, like paying a bill."
    }
   ],
   "window_lines": {
@@ -62,7 +66,11 @@
     "end": "2026-12-04T13:00:00-08:00",
     "text": "Good for working out what you need this month."
    },
-   "avoid": null
+   "avoid": {
+    "start": "2026-12-04T10:45:07-08:00",
+    "end": "2026-12-04T11:57:45-08:00",
+    "text": "Better for routine tasks than for starting something new."
+   }
   },
   "segments": [
    {
@@ -75,7 +83,7 @@
    {
     "reason_id": "moon",
     "title": "Your Moon sign is Scorpio",
-    "text": "You were born with the Moon in Scorpio. Today the Moon is in a spot where wishes, gains and friends come together."
+    "text": "You were born with the Moon in Scorpio."
    },
    {
     "reason_id": "hour",
@@ -85,22 +93,22 @@
   ],
   "during": "You're in your good hour now, until 1pm.",
   "later": {
-   "headline": "Your good window was around 11am to 1pm. The rest of the day keeps its pace.",
-   "summary": "Tomorrow brings a new hour."
+   "headline": "Your good window was around 11am to 1pm. The rest of the day stays lively.",
+   "summary": "Tomorrow has its own good window."
   },
-  "theme": "Today is still a day for money and practical things. This time, small everyday sums are the focus.",
-  "theme_past": "We read it as another day for money and practical things.",
+  "theme": "Today is still a good day to sort out money. Working out what you need to spend this month suits the day.",
+  "theme_past": "We read it as a good day to sort out money.",
   "headlines": {
    "before": "A bright day, at its best in the morning.",
    "during": "Your good window is now, until 1pm.",
-   "after": "A good evening to round things off.",
-   "after_day": "A strong afternoon, with momentum on your side."
+   "after": "A bright evening.",
+   "after_day": "A strong afternoon ahead."
   },
   "unders": {
-   "before": "Today is still a day for money and practical things. This time, small everyday sums are the focus.",
-   "during": "Today is still a day for money and practical things. This time, small everyday sums are the focus.",
-   "after": "The day is still a day for money and practical things, and tonight is the best of it.",
-   "after_day": "Today is still a day for money and practical things. This time, small everyday sums are the focus."
+   "before": "Today is still a good day to sort out money. Working out what you need to spend this month suits the day.",
+   "during": "Today is still a good day to sort out money. Working out what you need to spend this month suits the day.",
+   "after": "This evening still suits paying a bill or planning your spending.",
+   "after_day": "Today is still a good day to sort out money. Working out what you need to spend this month suits the day."
   },
   "tomorrow": null,
   "parts": [
@@ -110,9 +118,9 @@
     "range": "until 12pm",
     "start": "2026-12-04T07:07:11-08:00",
     "end": "2026-12-04T12:00:00-08:00",
-    "feel": "Patchy, then clear",
+    "feel": "Slow, then clear",
     "band": "strong",
-    "line": "A slow patch from 10:45am to 11:57am, better for routine things than for starting something new. Then the clearest part of the day from 11:57am."
+    "line": "10:45am to 11:57am is a slow patch, for everyday tasks. Then your good window starts at 11:57am, a good time for working out what you need this month."
    },
    {
     "id": "afternoon",
@@ -122,7 +130,7 @@
     "end": "2026-12-04T17:00:00-08:00",
     "feel": "Clear and bright",
     "band": "strong",
-    "line": "A strong stretch, good for what matters most."
+    "line": "A strong stretch, good for your most important task."
    },
    {
     "id": "evening",
@@ -138,47 +146,54 @@
   "parts_summary": null,
   "areas_now": [
    {
+    "area": "money",
+    "name": "Money",
+    "word": "sort out bills",
+    "text": "A good day to sort bills, receipts and forms.",
+    "lean": true
+   },
+   {
     "area": "feel",
     "name": "How you feel",
-    "word": "bright",
-    "text": "Energy is good today, and it suits something active.",
+    "word": "get moving",
+    "text": "Something active suits the day.",
     "lean": true
    },
    {
     "area": "work",
     "name": "Work",
-    "word": "moving",
-    "text": "Things you've started move more easily today.",
-    "lean": true
-   },
-   {
-    "area": "money",
-    "name": "Money",
-    "word": "steady",
-    "text": "A calm day for everyday money things, like bills and lists.",
+    "word": "keep going",
+    "text": "A good day to follow up on a task you've started.",
     "lean": true
    }
   ],
   "areas_evening": [
    {
-    "area": "feel",
-    "name": "How you feel",
-    "word": "bright",
-    "text": "You still have energy left this evening.",
+    "area": "money",
+    "name": "Money",
+    "word": "sort out bills",
+    "text": "A good evening to plan this week's spending.",
     "lean": true
    },
    {
-    "area": "money",
-    "name": "Money",
-    "word": "steady",
-    "text": "A calm evening to look over plans.",
+    "area": "feel",
+    "name": "How you feel",
+    "word": "get moving",
+    "text": "A short walk or a stretch suits tonight.",
+    "lean": true
+   },
+   {
+    "area": "work",
+    "name": "Work",
+    "word": "keep going",
+    "text": "A good evening to finish a task you started, if you want to.",
     "lean": true
    }
   ],
   "why_tagged": [
    {
     "tag": "The day",
-    "text": "Today's Moon sits in the part of your chart about gains, friends and wishes."
+    "text": "Today's Moon sits in the part of your chart about money plans, friends and hopes. That's why today is about money."
    },
    {
     "tag": "Good hour",
@@ -208,7 +223,7 @@
    },
    {
     "label": "11am to 1pm",
-    "text": "{name}'s good hour, if something needs it."
+    "text": "{name}'s good hour, if a task needs it."
    },
    {
     "label": "After that",
@@ -220,19 +235,19 @@
     "area": "feel",
     "band": "strong",
     "lean": true,
-    "text": "More energy than usual, which suits something active."
+    "text": "A good day for a walk or something active."
    },
    {
     "area": "work",
     "band": "good",
     "lean": true,
-    "text": "Effort goes further today, good for following up on something already moving."
+    "text": "A good day for work that's already under way."
    },
    {
     "area": "money",
     "band": "good",
     "lean": true,
-    "text": "Money should be the easier subject today."
+    "text": "A good day to sort out money, like paying a bill."
    }
   ],
   "window_lines": {
@@ -241,7 +256,11 @@
     "end": "2026-12-04T13:00:00-08:00",
     "text": "Good for working out what they need this month."
    },
-   "avoid": null
+   "avoid": {
+    "start": "2026-12-04T10:45:07-08:00",
+    "end": "2026-12-04T11:57:45-08:00",
+    "text": "Better for routine tasks than for starting something new."
+   }
   },
   "segments": [
    {
@@ -254,7 +273,7 @@
    {
     "reason_id": "moon",
     "title": "{name}'s Moon sign is Scorpio",
-    "text": "{name} was born with the Moon in Scorpio. Today the Moon is in a spot where wishes, gains and friends come together."
+    "text": "{name} was born with the Moon in Scorpio."
    },
    {
     "reason_id": "hour",
@@ -264,22 +283,22 @@
   ],
   "during": "{name} is in their good hour now, until 1pm.",
   "later": {
-   "headline": "{name}'s good window was around 11am to 1pm. The rest of the day keeps its pace.",
-   "summary": "Tomorrow brings a new hour."
+   "headline": "{name}'s good window was around 11am to 1pm. The rest of the day stays lively.",
+   "summary": "Tomorrow has its own good window."
   },
-  "theme": "Today is still a day for money and practical things. This time, small everyday sums are the focus.",
-  "theme_past": "We read it as another day for money and practical things.",
+  "theme": "A good day for {name} to sort out bills.",
+  "theme_past": "We read it as a good day to sort out money.",
   "headlines": {
    "before": "A bright day, at its best in the morning.",
    "during": "{name}'s good window is now, until 1pm.",
-   "after": "A good evening to round things off.",
-   "after_day": "A strong afternoon, with momentum on their side."
+   "after": "A bright evening.",
+   "after_day": "A strong afternoon ahead."
   },
   "unders": {
-   "before": "Today is still a day for money and practical things. This time, small everyday sums are the focus.",
-   "during": "Today is still a day for money and practical things. This time, small everyday sums are the focus.",
-   "after": "The day is still a day for money and practical things, and tonight is the best of it.",
-   "after_day": "Today is still a day for money and practical things. This time, small everyday sums are the focus."
+   "before": "A good day for {name} to sort out bills.",
+   "during": "A good day for {name} to sort out bills.",
+   "after": "A good day for {name} to sort out bills.",
+   "after_day": "A good day for {name} to sort out bills."
   },
   "tomorrow": null,
   "parts": [
@@ -289,9 +308,9 @@
     "range": "until 12pm",
     "start": "2026-12-04T07:07:11-08:00",
     "end": "2026-12-04T12:00:00-08:00",
-    "feel": "Patchy, then clear",
+    "feel": "Slow, then clear",
     "band": "strong",
-    "line": "A slow patch from 10:45am to 11:57am, better for routine things than for starting something new. Then the clearest part of the day from 11:57am."
+    "line": "10:45am to 11:57am is a slow patch, for everyday tasks. Then their good window starts at 11:57am, a good time for working out what they need this month."
    },
    {
     "id": "afternoon",
@@ -301,7 +320,7 @@
     "end": "2026-12-04T17:00:00-08:00",
     "feel": "Clear and bright",
     "band": "strong",
-    "line": "A strong stretch, good for what matters most."
+    "line": "A strong stretch, good for their most important task."
    },
    {
     "id": "evening",
@@ -317,47 +336,54 @@
   "parts_summary": null,
   "areas_now": [
    {
+    "area": "money",
+    "name": "Money",
+    "word": "sort out bills",
+    "text": "A good day to sort bills, receipts and forms.",
+    "lean": true
+   },
+   {
     "area": "feel",
     "name": "How they feel",
-    "word": "bright",
-    "text": "Energy is good today, and it suits something active.",
+    "word": "get moving",
+    "text": "Something active suits the day.",
     "lean": true
    },
    {
     "area": "work",
     "name": "Work",
-    "word": "moving",
-    "text": "Things they've started move more easily today.",
-    "lean": true
-   },
-   {
-    "area": "money",
-    "name": "Money",
-    "word": "steady",
-    "text": "A calm day for everyday money things, like bills and lists.",
+    "word": "keep going",
+    "text": "A good day to follow up on a task they've started.",
     "lean": true
    }
   ],
   "areas_evening": [
    {
-    "area": "feel",
-    "name": "How they feel",
-    "word": "bright",
-    "text": "They still have energy left this evening.",
+    "area": "money",
+    "name": "Money",
+    "word": "sort out bills",
+    "text": "A good evening to plan this week's spending.",
     "lean": true
    },
    {
-    "area": "money",
-    "name": "Money",
-    "word": "steady",
-    "text": "A calm evening to look over plans.",
+    "area": "feel",
+    "name": "How they feel",
+    "word": "get moving",
+    "text": "A short walk or a stretch suits tonight.",
+    "lean": true
+   },
+   {
+    "area": "work",
+    "name": "Work",
+    "word": "keep going",
+    "text": "A good evening to finish a task they started, if they want to.",
     "lean": true
    }
   ],
   "why_tagged": [
    {
     "tag": "The day",
-    "text": "Today's Moon sits in the part of their chart about gains, friends and wishes."
+    "text": "Today's Moon sits in the part of their chart about money plans, friends and hopes. That's why today is about money."
    },
    {
     "tag": "Good hour",

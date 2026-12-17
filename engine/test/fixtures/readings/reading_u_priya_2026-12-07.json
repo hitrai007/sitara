@@ -9,14 +9,16 @@
  "start_flag": "maintain",
  "headline_area": "health",
  "topic_area": "health",
+ "theme_good": true,
  "hard": false,
  "notification": "An ordinary day. Around 9 to 11am is your good window.",
  "lines_used": [
-  "Small tasks go quickly this morning.",
-  "An unremarkable afternoon, easy to get through.",
-  "An evening that asks little of you.",
+  "is ordinary, with nothing pressing",
+  "A slow patch from {a} to {b}, for routine tasks.",
+  "A plain afternoon, fine for everyday tasks.",
+  "A quiet evening, fine for resting.",
   "A calm end to the day.",
-  "A lively day, good for a walk or some light exercise.",
+  "A good day to get moving, like a walk.",
   "small:mars-3"
  ],
  "home": {
@@ -29,7 +31,7 @@
    },
    {
     "label": "9 to 11am",
-    "text": "Your good hour, if something needs it."
+    "text": "Your good hour, if a task needs it."
    },
    {
     "label": "After that",
@@ -41,9 +43,13 @@
    "best": {
     "start": "2026-12-07T09:00:00-08:00",
     "end": "2026-12-07T11:00:00-08:00",
-    "text": "Good for some exercise or an easy walk."
+    "text": "Good for an easy walk or some light stretching."
    },
-   "avoid": null
+   "avoid": {
+    "start": "2026-12-07T08:22:06-08:00",
+    "end": "2026-12-07T09:34:25-08:00",
+    "text": "Better for routine tasks than for starting something new."
+   }
   },
   "segments": [
    {
@@ -56,7 +62,7 @@
    {
     "reason_id": "moon",
     "title": "Your Moon sign is Scorpio",
-    "text": "You were born with the Moon in Scorpio. Today the Moon is in a spot where you feel things more strongly than usual."
+    "text": "You were born with the Moon in Scorpio."
    },
    {
     "reason_id": "hour",
@@ -66,22 +72,22 @@
   ],
   "during": "You're in your good hour now, until 11am.",
   "later": {
-   "headline": "Your good window was around 9 to 11am. The rest of the day runs steady.",
-   "summary": "Tomorrow brings a new hour."
+   "headline": "Your good window was around 9 to 11am. The rest of the day stays ordinary.",
+   "summary": "Tomorrow has its own good window."
   },
-  "theme": "Today leans towards your body and energy. How you pace yourself shapes the day.",
-  "theme_past": "We read it as a day that leaned towards your body and energy.",
+  "theme": "A good day for a walk or something active you enjoy.",
+  "theme_past": "We read it as a good day to get moving.",
   "headlines": {
    "before": "An ordinary day, easier in the morning.",
    "during": "Your good window is now, until 11am.",
    "after": "A calm end to the day.",
-   "after_day": "An even afternoon ahead."
+   "after_day": "An ordinary afternoon ahead."
   },
   "unders": {
-   "before": "Today leans towards your body and energy. How you pace yourself shapes the day.",
-   "during": "Today leans towards your body and energy. How you pace yourself shapes the day.",
-   "after": "The day still leans towards your body and energy.",
-   "after_day": "Today leans towards your body and energy. How you pace yourself shapes the day."
+   "before": "A good day for a walk or something active you enjoy.",
+   "during": "A good day for a walk or something active you enjoy.",
+   "after": "This evening still suits something active at home, or a short walk.",
+   "after_day": "A good day for a walk or something active you enjoy."
   },
   "tomorrow": null,
   "parts": [
@@ -91,9 +97,9 @@
     "range": "until 12pm",
     "start": "2026-12-07T07:09:47-08:00",
     "end": "2026-12-07T12:00:00-08:00",
-    "feel": "Patchy, then clear",
+    "feel": "Slow, then clear",
     "band": "steady",
-    "line": "A slow patch from 8:22am to 9:34am, better for routine things than for starting something new. Then the clearest part of the day from 9:34am."
+    "line": "A slow patch from 8:22am to 9:34am, for routine tasks. Then your good window starts at 9:34am, a good time for an easy walk or some light stretching."
    },
    {
     "id": "afternoon",
@@ -101,9 +107,9 @@
     "range": "12 to 5pm",
     "start": "2026-12-07T12:00:00-08:00",
     "end": "2026-12-07T17:00:00-08:00",
-    "feel": "Even",
+    "feel": "Ordinary",
     "band": "steady",
-    "line": "An unremarkable afternoon, easy to get through."
+    "line": "A plain afternoon, fine for everyday tasks."
    },
    {
     "id": "evening",
@@ -111,9 +117,9 @@
     "range": "5 to 10pm",
     "start": "2026-12-07T17:00:00-08:00",
     "end": "2026-12-07T22:00:00-08:00",
-    "feel": "Still even",
+    "feel": "Still ordinary",
     "band": "steady",
-    "line": "An evening that asks little of you."
+    "line": "A quiet evening, fine for resting."
    }
   ],
   "parts_summary": null,
@@ -121,8 +127,8 @@
    {
     "area": "feel",
     "name": "How you feel",
-    "word": "bright",
-    "text": "A lively day, good for a walk or some light exercise.",
+    "word": "get moving",
+    "text": "A good day to get moving, like a walk.",
     "lean": true
    }
   ],
@@ -130,15 +136,15 @@
    {
     "area": "feel",
     "name": "How you feel",
-    "word": "bright",
-    "text": "You still have energy left this evening.",
+    "word": "get moving",
+    "text": "A short walk or a stretch suits tonight.",
     "lean": true
    }
   ],
   "why_tagged": [
    {
     "tag": "The day",
-    "text": "Today's Moon sits in the part of your chart about your energy and how you come across."
+    "text": "Today's Moon sits in the part of your chart about your body and energy. That's why today is about energy."
    },
    {
     "tag": "Good hour",
@@ -152,7 +158,7 @@
   "small_thing": {
    "id": "mars-3",
    "kind": "action",
-   "text": "Spend five minutes on a task you've been putting off.",
+   "text": "Spend five minutes on one task you haven't started yet.",
    "why": "Mars is courage and getting started.",
    "planet": "Mars"
   },
@@ -168,7 +174,7 @@
    },
    {
     "label": "9 to 11am",
-    "text": "{name}'s good hour, if something needs it."
+    "text": "{name}'s good hour, if a task needs it."
    },
    {
     "label": "After that",
@@ -180,9 +186,13 @@
    "best": {
     "start": "2026-12-07T09:00:00-08:00",
     "end": "2026-12-07T11:00:00-08:00",
-    "text": "Good for some exercise or an easy walk."
+    "text": "Good for an easy walk or some light stretching."
    },
-   "avoid": null
+   "avoid": {
+    "start": "2026-12-07T08:22:06-08:00",
+    "end": "2026-12-07T09:34:25-08:00",
+    "text": "Better for routine tasks than for starting something new."
+   }
   },
   "segments": [
    {
@@ -195,7 +205,7 @@
    {
     "reason_id": "moon",
     "title": "{name}'s Moon sign is Scorpio",
-    "text": "{name} was born with the Moon in Scorpio. Today the Moon is in a spot where they feel things more strongly than usual."
+    "text": "{name} was born with the Moon in Scorpio."
    },
    {
     "reason_id": "hour",
@@ -205,22 +215,22 @@
   ],
   "during": "{name} is in their good hour now, until 11am.",
   "later": {
-   "headline": "{name}'s good window was around 9 to 11am. The rest of the day runs steady.",
-   "summary": "Tomorrow brings a new hour."
+   "headline": "{name}'s good window was around 9 to 11am. The rest of the day stays ordinary.",
+   "summary": "Tomorrow has its own good window."
   },
-  "theme": "Today leans towards their body and energy. How they pace themselves shapes the day.",
-  "theme_past": "We read it as a day that leaned towards their body and energy.",
+  "theme": "A good day for {name} to get moving, like a walk.",
+  "theme_past": "We read it as a good day to get moving.",
   "headlines": {
    "before": "An ordinary day, easier in the morning.",
    "during": "{name}'s good window is now, until 11am.",
    "after": "A calm end to the day.",
-   "after_day": "An even afternoon ahead."
+   "after_day": "An ordinary afternoon ahead."
   },
   "unders": {
-   "before": "Today leans towards their body and energy. How they pace themselves shapes the day.",
-   "during": "Today leans towards their body and energy. How they pace themselves shapes the day.",
-   "after": "The day still leans towards their body and energy.",
-   "after_day": "Today leans towards their body and energy. How they pace themselves shapes the day."
+   "before": "A good day for {name} to get moving, like a walk.",
+   "during": "A good day for {name} to get moving, like a walk.",
+   "after": "A good day for {name} to get moving, like a walk.",
+   "after_day": "A good day for {name} to get moving, like a walk."
   },
   "tomorrow": null,
   "parts": [
@@ -230,9 +240,9 @@
     "range": "until 12pm",
     "start": "2026-12-07T07:09:47-08:00",
     "end": "2026-12-07T12:00:00-08:00",
-    "feel": "Patchy, then clear",
+    "feel": "Slow, then clear",
     "band": "steady",
-    "line": "A slow patch from 8:22am to 9:34am, better for routine things than for starting something new. Then the clearest part of the day from 9:34am."
+    "line": "A slow patch from 8:22am to 9:34am, for routine tasks. Then their good window starts at 9:34am, a good time for an easy walk or some light stretching."
    },
    {
     "id": "afternoon",
@@ -240,9 +250,9 @@
     "range": "12 to 5pm",
     "start": "2026-12-07T12:00:00-08:00",
     "end": "2026-12-07T17:00:00-08:00",
-    "feel": "Even",
+    "feel": "Ordinary",
     "band": "steady",
-    "line": "An unremarkable afternoon, easy to get through."
+    "line": "A plain afternoon, fine for everyday tasks."
    },
    {
     "id": "evening",
@@ -250,9 +260,9 @@
     "range": "5 to 10pm",
     "start": "2026-12-07T17:00:00-08:00",
     "end": "2026-12-07T22:00:00-08:00",
-    "feel": "Still even",
+    "feel": "Still ordinary",
     "band": "steady",
-    "line": "An evening that asks little of {name}."
+    "line": "A quiet evening, fine for resting."
    }
   ],
   "parts_summary": null,
@@ -260,8 +270,8 @@
    {
     "area": "feel",
     "name": "How they feel",
-    "word": "bright",
-    "text": "A lively day, good for a walk or some light exercise.",
+    "word": "get moving",
+    "text": "A good day to get moving, like a walk.",
     "lean": true
    }
   ],
@@ -269,15 +279,15 @@
    {
     "area": "feel",
     "name": "How they feel",
-    "word": "bright",
-    "text": "They still have energy left this evening.",
+    "word": "get moving",
+    "text": "A short walk or a stretch suits tonight.",
     "lean": true
    }
   ],
   "why_tagged": [
    {
     "tag": "The day",
-    "text": "Today's Moon sits in the part of their chart about their energy and how they come across."
+    "text": "Today's Moon sits in the part of their chart about their body and energy. That's why today is about energy."
    },
    {
     "tag": "Good hour",

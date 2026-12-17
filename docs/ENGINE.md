@@ -582,7 +582,9 @@ guesses and are expected to change with real use.
 5. **Theme and headline area.** The Moon's house counted from the lagna (or from the birth Moon if
    the time is unknown) names the part of life the day leans towards (for example the 7th is
    partners). The headline area is the theme plus whichever area moved most, with a small penalty
-   for repeating yesterday's.
+   for repeating yesterday's. **Since 17 Dec 2026 the theme also has a direction** (`theme_good`):
+   good when its own row (How you feel for health and mind) scores above zero, hold back otherwise,
+   and every part of the reading follows it. See "One story per reading" below.
 6. **Good for beginnings?** "begin" when the day scores +1 or more and the tithi is not one
    traditionally poor for starts (Chaturthi, Navami, Chaturdashi, Amavasya) and the yoga is not
    Vyatipata or Vaidhriti. Otherwise "maintain".
@@ -909,6 +911,59 @@ list of words where "a" is right, such as "a one-off" or "a useful"), so the wri
   start before sunrise (7 to 9am in London with an 8am sunrise). If rounding down lands before
   sunrise, the window now starts at the next round hour.
 Both are checked by a test in `test/personal.test.ts` across 60 people x 10 days.
+
+### One story per reading: direction, the chain and the misread test (17 Dec 2026)
+
+Full write-up with numbers, deviations and how to change a line safely:
+`docs/review/reading-lines-2026-12-17.md`. Approved line list: https://claude.ai/artifact/YMG8Ed5C5qmh5Gn34fdNwd .
+
+**Why.** The line under the headline used to say "Today leans towards money" whatever the money row
+said, the day parts never named the area, and the area's row showed on only half of days. People read
+"leans towards money" as money coming in; one reading put "The day still leans towards money and the
+practical side of life" right above "Money · hold back". A reading that contradicts itself reads as
+random, and 0 of the first ~25 users came back on a second day.
+
+**The chain** (each step agrees with the one above it):
+headline, then the line under it (area + direction, `THEME_LINE`), then the part holding the good hour
+("The clearest part of the day from 4:10pm, a good time for <use>"), then the first row of What moved
+today (always the day's area, same direction, action label from `WORD`), and nothing else pulls against it.
+
+**What the rules layer adds** (`rules.ts`, `scoreDay`):
+- `theme_good`: direction of the day's area (row value above zero).
+- `theme_use`: the best hour's own line for the day's area (`HOUR_LINES[lord].theme[area]`), only on a
+  good day (never on a hold-back day: those always get a use written for that direction), only if it
+  fits the time of day, is not in a skip list, and was not used in the last 7 days; else null, and
+  `reading.ts` names the area from `AREA_USE` (3 per area and direction, the next one each day by day
+  number, so two days running differ and the "Tomorrow's hour" preview matches tomorrow's reading;
+  `hourUse()` gives the AI writer the same words). The good hour row and the memory
+  (`good_for`) use the same words.
+- Skip lists in `content.ts`: `HOLD_BACK_SKIP` (hour uses that push a hold-back area forward, for
+  example "choosing a gift" on a go-easy money day), `GOOD_DAY_SKIP` ("rest and a slower pace" on a
+  high-energy day), `THEME_OFF` (the hour's own area line points the other way, for example a
+  favourite film on a get-moving day), `SMALL_HOLD_BACK_SKIP` (small things, by id).
+
+**What the template writer does** (`reading.ts`): `THEME_LINE`, `THEME_EVENING` (whole evening lines,
+never a cut-down day line), `THEME_STILL` and `THEME_ANGLES` for carry-over days (only when yesterday had
+the same area and direction), action labels in `WORD`, present-tense part lines, people evening lines
+only when the People row is good, and feel labels "Ordinary" and "Slower" (were "Even" and "Patchy").
+The reading adds a top-level `theme_good` (true or false), which the next day uses to decide a carry-over. `LEGACY_THEME` keeps the old lines only to recognise the area of readings
+stored before this change.
+
+**What the AI writer gets** (writer-v6): the area in plain words (`theme`), `theme_direction`, and the
+exact `good_for` words; prompt rule 16 (one direction, keep the words after "a good time for", banned
+phrases); `validate()` takes a guard from the template reading (`guardFrom`) and rejects output that drops
+the good-hour words, calls a hold-back area good, or uses "leans towards", "practical side", "money day",
+"gains", "luck" or "wait until tomorrow".
+
+**Fable copy audit (17 Dec 2026, 1:22am IST, approved):** later lines never promise what the parts
+do not show, one name for the hour, Why names the day's area, the slow patch never sends new starts
+"after" it, pair and third-person lines never take sides. Full list in `docs/review/reading-lines-2026-12-17.md`
+section 4b; writer is now writer-v7.
+
+**How it is checked.** `test/coherence.test.ts` (120 readings, every `npm test`) and
+`node scripts/coherence_stats.ts [people] [days]` (default 150 x 60 = 9,000 readings). On 17 Dec 2026:
+area row first 100% (was 50.1% as any row), same direction 100% (was 85.1%), area named in the good hour
+100%, misread words 0, hold-back rows called good 0, skip violations 0, part lines over 190 characters 0.
 
 ### Reusable layers, built but not wired (7 Dec 2026)
 
@@ -1260,7 +1315,9 @@ import("./src/natal.ts").then(async ({ buildNatal }) => {
   `tools/make_readings.py` is superseded and kept only as history. After an intentional change to
   rules or copy, `test/reading.test.ts` will fail on purpose. Run `node scripts/make_readings.ts`,
   review the changed readings (git diff on `test/fixtures/readings/`), and commit them with the code.
-  Copy changes need Hitesh's OK first (CLAUDE.md).
+  Copy changes need Hitesh's OK first (CLAUDE.md), and every line must pass the misread test
+  (`docs/voice-guide.md`). After any copy or rules change run `node scripts/coherence_stats.ts`: the
+  chain numbers must stay at 100% and the misread counts at 0.
 - Rules v2 tools (7 Dec 2026): `RULES=v1 node scripts/backtest.ts` (or `v2`, the default) prints how
   often days read as slower; override cut-offs with `CAREFUL_BELOW`, `ROUGH_AT`, `SPLIT_JUMP`,
   `STRONG_FROM`, `BEGIN_FROM`. `node scripts/same_hour.ts` measures how often same-city people share

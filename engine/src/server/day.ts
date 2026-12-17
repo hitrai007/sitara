@@ -85,7 +85,7 @@ export function makeReading(
   // reading. The app decides whether the card shows; names never reach the server.
   reading.home.wish = wishBlock(natal.user_id ?? "", dailies[0], person.wish_seen ?? []);
   const brief = reading.brief;
-  const mem: DayMemory = { date, good_for: brief.suits ?? null, lines_used: reading.lines_used };
+  const mem: DayMemory = { date, good_for: brief.theme_use ?? brief.suits ?? null, lines_used: reading.lines_used };
   return { reading, brief, memory: mem };
 }
 

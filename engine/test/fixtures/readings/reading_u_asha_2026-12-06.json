@@ -9,19 +9,23 @@
  "start_flag": "maintain",
  "headline_area": "love",
  "topic_area": "love",
+ "theme_good": false,
  "hard": false,
- "notification": "A steady day. 5:51pm is a good hour for planning a family occasion.",
+ "notification": "A slower day. 5:51pm is a good hour for listening to someone close to you.",
  "lines_used": [
   "That hour suits {use}.",
   "An unhurried start, which suits routine work.",
   "A smooth afternoon, fine for routine work.",
-  "An evening that asks little of you.",
-  "Right now is the clearest it gets today, until {t}.",
-  "small:moon-3"
+  "{a} to {b} is a slow patch, better kept for routine tasks.",
+  "is ordinary, fine for anything on your list",
+  "is plain, with no rush in it",
+  "You're in your good hour now, until {t}.",
+  "Short, kind messages suit the day more than a serious talk.",
+  "small:moon-5"
  ],
  "home": {
-  "headline": "A steady day, with its best hour at 5:51pm.",
-  "summary": "That hour suits planning a family occasion.",
+  "headline": "A slower day, with its best hour at 5:51pm.",
+  "summary": "That hour suits listening to someone close to you.",
   "chapters": [
    {
     "label": "Until 5:51pm",
@@ -29,7 +33,7 @@
    },
    {
     "label": "5:51 to 6:54pm",
-    "text": "Your good hour, if something needs it."
+    "text": "Your good hour, if a task needs it."
    },
    {
     "label": "After that",
@@ -41,12 +45,12 @@
    "best": {
     "start": "2026-12-06T17:51:25+05:30",
     "end": "2026-12-06T18:54:39+05:30",
-    "text": "Good for planning a family occasion."
+    "text": "Good for listening to someone close to you."
    },
    "avoid": {
     "start": "2026-12-06T16:26:12+05:30",
     "end": "2026-12-06T17:51:25+05:30",
-    "text": "Better for routine things. New starts and big decisions fit better after 5:51pm."
+    "text": "Better for routine tasks than for starting something new."
    }
   },
   "segments": [
@@ -65,32 +69,32 @@
    {
     "reason_id": "moon",
     "title": "Your Moon sign is Aquarius",
-    "text": "You were born with the Moon in Aquarius. Today the Moon is in a spot where you look for meaning, advice and a bigger picture."
+    "text": "You were born with the Moon in Aquarius."
    },
    {
     "reason_id": "hour",
     "title": "Why 5:51pm",
-    "text": "5:51 to 6:54pm is the hour that works best with your chart today, and it stays clear of the day's slower windows."
+    "text": "5:51 to 6:54pm is the hour that works best with your chart today, and it is outside today's slow patch."
    }
   ],
   "during": "You're in your good hour now, until 6:54pm.",
   "later": {
-   "headline": "Your good hour was at 5:51pm. The rest of the day runs steady.",
-   "summary": "Tomorrow's good hour opens at 9:20am."
+   "headline": "Your good hour was at 5:51pm.",
+   "summary": "Tomorrow's good hour starts at 9:20am."
   },
-  "theme": "Today is still a people day. This time, listening counts more than talking.",
-  "theme_past": "We read it as another people day.",
+  "theme": "Today is still a day to listen more than you talk. Letting the other person finish before you reply helps.",
+  "theme_past": "We read it as a day to listen more than you talk.",
   "headlines": {
-   "before": "A steady day, with its best hour at 5:51pm.",
-   "during": "Right now is the clearest it gets today, until 6:54pm.",
-   "after": "An even evening, with a slow patch until 5:51pm.",
-   "after_day": "An even afternoon ahead, with a slow patch from 4:26pm to 5:51pm."
+   "before": "A slower day, with its best hour at 5:51pm.",
+   "during": "You're in your good hour now, until 6:54pm.",
+   "after": "An ordinary evening, with a slow patch until 5:51pm.",
+   "after_day": "An ordinary afternoon ahead, with a slow patch from 4:26pm to 5:51pm."
   },
   "unders": {
-   "before": "Today is still a people day. This time, listening counts more than talking.",
-   "during": "Today is still a people day. This time, listening counts more than talking.",
-   "after": "The day is still a people day.",
-   "after_day": "Today is still a people day. This time, listening counts more than talking."
+   "before": "Today is still a day to listen more than you talk. Letting the other person finish before you reply helps.",
+   "during": "Today is still a day to listen more than you talk. Letting the other person finish before you reply helps.",
+   "after": "This evening still suits listening more than talking.",
+   "after_day": "Today is still a day to listen more than you talk. Letting the other person finish before you reply helps."
   },
   "tomorrow": {
    "label": "Tomorrow's hour",
@@ -105,7 +109,7 @@
     "range": "until 12pm",
     "start": "2026-12-06T06:29:34+05:30",
     "end": "2026-12-06T12:00:00+05:30",
-    "feel": "Even",
+    "feel": "Ordinary",
     "band": "steady",
     "line": "An unhurried start, which suits routine work."
    },
@@ -117,7 +121,7 @@
     "end": "2026-12-06T17:00:00+05:30",
     "feel": "A slow patch",
     "band": "steady",
-    "line": "A slow patch from 4:26pm to 5:51pm, better for routine things than for starting something new. Before 4:26pm, the afternoon is ordinary, with nothing pressing."
+    "line": "4:26pm to 5:51pm is a slow patch, better kept for routine tasks. Before 4:26pm, the afternoon is ordinary, fine for anything on your list."
    },
    {
     "id": "evening",
@@ -125,18 +129,34 @@
     "range": "5 to 10pm",
     "start": "2026-12-06T17:00:00+05:30",
     "end": "2026-12-06T22:00:00+05:30",
-    "feel": "Patchy, then clear",
+    "feel": "Slow, then clear",
     "band": "steady",
-    "line": "The slow patch runs on until 5:51pm. Then the clearest part of the day from 5:51pm."
+    "line": "The slow patch runs on until 5:51pm. Then your good hour starts at 5:51pm, a good time for listening to someone close to you."
    }
   ],
   "parts_summary": null,
-  "areas_now": [],
-  "areas_evening": [],
+  "areas_now": [
+   {
+    "area": "love",
+    "name": "People",
+    "word": "listen first",
+    "text": "Short, kind messages suit the day more than a serious talk.",
+    "lean": false
+   }
+  ],
+  "areas_evening": [
+   {
+    "area": "love",
+    "name": "People",
+    "word": "listen first",
+    "text": "Keep tonight's conversations light.",
+    "lean": false
+   }
+  ],
   "why_tagged": [
    {
     "tag": "The day",
-    "text": "Today's Moon sits in the part of your chart about partners, deals and agreements."
+    "text": "Today's Moon sits in the part of your chart about partners and the people you deal with. That's why today is about people."
    },
    {
     "tag": "Good hour",
@@ -148,17 +168,17 @@
    }
   ],
   "small_thing": {
-   "id": "moon-3",
+   "id": "moon-5",
    "kind": "action",
-   "text": "Put your feet up for five minutes.",
-   "why": "The Moon is linked to rest and comfort.",
+   "text": "Make yourself a warm drink and drink it slowly.",
+   "why": "The Moon is nourishment and comfort.",
    "planet": "Moon"
   },
   "small_thing_after_dark": null
  },
  "home_third": {
-  "headline": "A steady day, with its best hour at 5:51pm.",
-  "summary": "That hour suits planning a family occasion.",
+  "headline": "A slower day, with its best hour at 5:51pm.",
+  "summary": "That hour suits listening to someone close to them.",
   "chapters": [
    {
     "label": "Until 5:51pm",
@@ -166,7 +186,7 @@
    },
    {
     "label": "5:51 to 6:54pm",
-    "text": "{name}'s good hour, if something needs it."
+    "text": "{name}'s good hour, if a task needs it."
    },
    {
     "label": "After that",
@@ -178,12 +198,12 @@
    "best": {
     "start": "2026-12-06T17:51:25+05:30",
     "end": "2026-12-06T18:54:39+05:30",
-    "text": "Good for planning a family occasion."
+    "text": "Good for listening to someone close to them."
    },
    "avoid": {
     "start": "2026-12-06T16:26:12+05:30",
     "end": "2026-12-06T17:51:25+05:30",
-    "text": "Better for routine things. New starts and big decisions fit better after 5:51pm."
+    "text": "Better for routine tasks than for starting something new."
    }
   },
   "segments": [
@@ -202,32 +222,32 @@
    {
     "reason_id": "moon",
     "title": "{name}'s Moon sign is Aquarius",
-    "text": "{name} was born with the Moon in Aquarius. Today the Moon is in a spot where they look for meaning, advice and a bigger picture."
+    "text": "{name} was born with the Moon in Aquarius."
    },
    {
     "reason_id": "hour",
     "title": "Why 5:51pm",
-    "text": "5:51 to 6:54pm is the hour that works best with {name}'s chart today, and it stays clear of the day's slower windows."
+    "text": "5:51 to 6:54pm is the hour that works best with {name}'s chart today, and it is outside today's slow patch."
    }
   ],
   "during": "{name} is in their good hour now, until 6:54pm.",
   "later": {
-   "headline": "{name}'s good hour was at 5:51pm. The rest of the day runs steady.",
-   "summary": "Tomorrow's good hour opens at 9:20am."
+   "headline": "{name}'s good hour was at 5:51pm.",
+   "summary": "Tomorrow's good hour starts at 9:20am."
   },
-  "theme": "Today is still a people day. This time, listening counts more than talking.",
-  "theme_past": "We read it as another people day.",
+  "theme": "A day that suits {name} going at an easy pace.",
+  "theme_past": "We read it as a day to listen more than they talk.",
   "headlines": {
-   "before": "A steady day, with its best hour at 5:51pm.",
-   "during": "Right now is the clearest it gets today, until 6:54pm.",
-   "after": "An even evening, with a slow patch until 5:51pm.",
-   "after_day": "An even afternoon ahead, with a slow patch from 4:26pm to 5:51pm."
+   "before": "A slower day, with its best hour at 5:51pm.",
+   "during": "{name} is in their good hour now, until 6:54pm.",
+   "after": "An ordinary evening, with a slow patch until 5:51pm.",
+   "after_day": "An ordinary afternoon ahead, with a slow patch from 4:26pm to 5:51pm."
   },
   "unders": {
-   "before": "Today is still a people day. This time, listening counts more than talking.",
-   "during": "Today is still a people day. This time, listening counts more than talking.",
-   "after": "The day is still a people day.",
-   "after_day": "Today is still a people day. This time, listening counts more than talking."
+   "before": "A day that suits {name} going at an easy pace.",
+   "during": "A day that suits {name} going at an easy pace.",
+   "after": "A day that suits {name} going at an easy pace.",
+   "after_day": "A day that suits {name} going at an easy pace."
   },
   "tomorrow": {
    "label": "Tomorrow's hour",
@@ -242,7 +262,7 @@
     "range": "until 12pm",
     "start": "2026-12-06T06:29:34+05:30",
     "end": "2026-12-06T12:00:00+05:30",
-    "feel": "Even",
+    "feel": "Ordinary",
     "band": "steady",
     "line": "An unhurried start, which suits routine work."
    },
@@ -254,7 +274,7 @@
     "end": "2026-12-06T17:00:00+05:30",
     "feel": "A slow patch",
     "band": "steady",
-    "line": "A slow patch from 4:26pm to 5:51pm, better for routine things than for starting something new. Before 4:26pm, the afternoon is ordinary, with nothing pressing."
+    "line": "4:26pm to 5:51pm is a slow patch, better kept for routine tasks. Before 4:26pm, the afternoon is ordinary, fine for anything on their list."
    },
    {
     "id": "evening",
@@ -262,18 +282,34 @@
     "range": "5 to 10pm",
     "start": "2026-12-06T17:00:00+05:30",
     "end": "2026-12-06T22:00:00+05:30",
-    "feel": "Patchy, then clear",
+    "feel": "Slow, then clear",
     "band": "steady",
-    "line": "The slow patch runs on until 5:51pm. Then the clearest part of the day from 5:51pm."
+    "line": "The slow patch runs on until 5:51pm. Then {name}'s good hour starts at 5:51pm, a good time for listening to someone close to them."
    }
   ],
   "parts_summary": null,
-  "areas_now": [],
-  "areas_evening": [],
+  "areas_now": [
+   {
+    "area": "love",
+    "name": "People",
+    "word": "listen first",
+    "text": "Short, kind messages suit the day more than a serious talk.",
+    "lean": false
+   }
+  ],
+  "areas_evening": [
+   {
+    "area": "love",
+    "name": "People",
+    "word": "listen first",
+    "text": "Keep tonight's conversations light.",
+    "lean": false
+   }
+  ],
   "why_tagged": [
    {
     "tag": "The day",
-    "text": "Today's Moon sits in the part of their chart about partners, deals and agreements."
+    "text": "Today's Moon sits in the part of their chart about partners and the people they deal with. That's why today is about people."
    },
    {
     "tag": "Good hour",

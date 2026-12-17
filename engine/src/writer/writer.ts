@@ -11,7 +11,7 @@ import Anthropic from "@anthropic-ai/sdk";
 import { zodOutputFormat } from "@anthropic-ai/sdk/helpers/zod";
 import { z } from "zod";
 import type { DayBrief } from "../rules.ts";
-import { applyDraft, draftFrom, factsFrom, type WriterDraft } from "./brief.ts";
+import { applyDraft, draftFrom, factsFrom, guardFrom, type WriterDraft } from "./brief.ts";
 import { SYSTEM_PROMPT, userMessage, WRITER_PROMPT_VERSION } from "./prompt.ts";
 import { validate } from "./validate.ts";
 import { headlineShape } from "../reading.ts";
@@ -68,7 +68,7 @@ export function checkOutput(text: string, templateReading: unknown): { reading: 
   } catch {
     return { reading: null, problems: ["unparseable output"] };
   }
-  const problems = validate(out, draftFrom(templateReading), nameOf(templateReading));
+  const problems = validate(out, draftFrom(templateReading), nameOf(templateReading), guardFrom(templateReading));
   return problems.length ? { reading: null, problems } : { reading: applyDraft(templateReading, out), problems };
 }
 
@@ -115,7 +115,7 @@ export async function writeReading(
       meta.output_tokens += usage.output;
       meta.cache_read_tokens += usage.cacheRead;
       meta.cache_write_tokens += usage.cacheWrite;
-      const problems = out ? validate(out, draft, name) : [reason!];
+      const problems = out ? validate(out, draft, name, guardFrom(templateReading)) : [reason!];
       // Never the same headline as yesterday's, times aside (6 Dec 2026).
       if (out && brief.prev_headline && headlineShape(out.headline) === headlineShape(brief.prev_headline)) {
         problems.push("headline reads the same as yesterday_headline; say today's shape in other words");

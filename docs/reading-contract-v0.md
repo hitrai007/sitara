@@ -34,8 +34,8 @@ so the UI has realistic data. Mocks live in `mocks/readings/`.
     "why": [{"reason_id": "moon | turn | hour", "title": "...", "text": "plain, no houses, stars or rising sign"}],
     "small_thing": {"id": "moon-1", "planet": "Moon", "kind": "action | wear | kindness | mantra", "text": "one short instruction", "why": "one line", "day": true, "until": "ISO sunset, only when day"},
     "small_thing_after_dark": "same shape without day/until, or null; shown instead after until",
-    "theme": "the line under the headline. When the area repeats from yesterday (v0.9.6): Today is still a people day, but quieter than yesterday. <a new angle>",
-    "theme_past": "the same day seen from the next day's Yesterday tab: We read it as another people day.",
+    "theme": "the line under the headline: what the day suits, by area and direction (17 Dec 2026): A good day to sort out money, like paying a bill or planning this month's spending. When the same area and direction repeat from yesterday: Today is still a good day to sort out money, but quieter than yesterday. <a new angle>",
+    "theme_past": "the same day seen from the next day's Yesterday tab: We read it as a good day to sort out money.",
     "during": "You're in your good hour now, until 1:55pm.",
     "later": {"headline": "Your good hour was at 1:03pm. The rest of the day ...", "summary": "Tomorrow starts lighter, and its good hour opens at 5:22pm."}
   }

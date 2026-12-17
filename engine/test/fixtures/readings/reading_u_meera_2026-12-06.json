@@ -9,18 +9,24 @@
  "start_flag": "maintain",
  "headline_area": "work",
  "topic_area": "work",
+ "theme_good": false,
  "hard": false,
- "notification": "An even day. 10:28am is a good hour for steady, careful work.",
+ "notification": "A slower day. 10:28am is a good hour for finishing a task you've started.",
  "lines_used": [
-  "It's a good hour for {use}.",
-  "A steady afternoon, nothing out of the ordinary.",
+  "That hour suits {use}.",
+  "An ordinary afternoon, good for routine tasks.",
+  "A slow patch from {a} to {b}, better for routine tasks than for starting something new.",
+  "is plain, with no rush in it",
   "A quiet evening, with nothing pressing.",
-  "This is the easiest stretch of your day, until {t}.",
+  "The slow patch lasts until {b}, so keep to routine tasks until then.",
+  "is ordinary, with nothing pressing",
+  "Your good hour is now, until {t}.",
+  "Finishing suits the day more than starting.",
   "small:moon-4"
  ],
  "home": {
-  "headline": "An even day. Its clearest hour is 10:28am.",
-  "summary": "It's a good hour for steady, careful work.",
+  "headline": "A slower day, with its best hour at 10:28am.",
+  "summary": "That hour suits finishing a task you've started.",
   "chapters": [
    {
     "label": "Until 10:28am",
@@ -28,7 +34,7 @@
    },
    {
     "label": "10:28 to 11:20am",
-    "text": "Your good hour, if something needs it."
+    "text": "Your good hour, if a task needs it."
    },
    {
     "label": "After that",
@@ -40,12 +46,12 @@
    "best": {
     "start": "2026-12-06T10:28:21+05:30",
     "end": "2026-12-06T11:20:11+05:30",
-    "text": "Good for steady, careful work."
+    "text": "Good for finishing a task you've started."
    },
    "avoid": {
     "start": "2026-12-06T16:05:13+05:30",
     "end": "2026-12-06T17:22:57+05:30",
-    "text": "Better for routine things. New starts and big decisions fit better after 5:22pm."
+    "text": "Better for routine tasks than for starting something new."
    }
   },
   "segments": [
@@ -64,32 +70,32 @@
    {
     "reason_id": "moon",
     "title": "Your Moon sign is Aquarius",
-    "text": "You were born with the Moon in Aquarius. Today the Moon is in a spot where you look for meaning, advice and a bigger picture."
+    "text": "You were born with the Moon in Aquarius."
    },
    {
     "reason_id": "hour",
     "title": "Why 10:28am",
-    "text": "10:28 to 11:20am is the hour that works best with your chart today, and it stays clear of the day's slower windows."
+    "text": "10:28 to 11:20am is the hour that works best with your chart today, and it is outside today's slow patch."
    }
   ],
   "during": "You're in your good hour now, until 11:20am.",
   "later": {
-   "headline": "Your good hour was at 10:28am. The rest of the day runs steady.",
-   "summary": "Tomorrow's good hour opens at 6:31pm."
+   "headline": "Your good hour was at 10:28am. The rest of the day stays ordinary.",
+   "summary": "Tomorrow's good hour starts at 6:31pm."
   },
-  "theme": "Today is still a work day. This time, the details are where the progress is.",
-  "theme_past": "We read it as another work day.",
+  "theme": "A day to finish tasks you've started, and leave new ones for another day.",
+  "theme_past": "We read it as a day for finishing, not starting.",
   "headlines": {
-   "before": "An even day. Its clearest hour is 10:28am.",
-   "during": "This is the easiest stretch of your day, until 11:20am.",
-   "after": "An even evening, with a slow patch until 5:22pm.",
-   "after_day": "An even afternoon ahead, with a slow patch from 4:05pm to 5:22pm."
+   "before": "A slower day, with its best hour at 10:28am.",
+   "during": "Your good hour is now, until 11:20am.",
+   "after": "An ordinary evening, with a slow patch until 5:22pm.",
+   "after_day": "An ordinary afternoon ahead, with a slow patch from 4:05pm to 5:22pm."
   },
   "unders": {
-   "before": "Today is still a work day. This time, the details are where the progress is.",
-   "during": "Today is still a work day. This time, the details are where the progress is.",
-   "after": "The day is still a work day.",
-   "after_day": "Today is still a work day. This time, the details are where the progress is."
+   "before": "A day to finish tasks you've started, and leave new ones for another day.",
+   "during": "A day to finish tasks you've started, and leave new ones for another day.",
+   "after": "This evening suits finishing what you started, not starting something new.",
+   "after_day": "A day to finish tasks you've started, and leave new ones for another day."
   },
   "tomorrow": {
    "label": "Tomorrow's hour",
@@ -106,7 +112,7 @@
     "end": "2026-12-06T12:00:00+05:30",
     "feel": "Easy",
     "band": "good",
-    "line": "The clearest part of the day from 10:28am. If there's a task you've been putting off, the morning suits it."
+    "line": "Your good hour starts at 10:28am, a good time for finishing a task you've started."
    },
    {
     "id": "afternoon",
@@ -116,7 +122,7 @@
     "end": "2026-12-06T17:00:00+05:30",
     "feel": "A slow patch",
     "band": "steady",
-    "line": "A slow patch from 4:05pm to 5:22pm, better for routine things than for starting something new. Before 4:05pm, the afternoon is ordinary, with nothing pressing."
+    "line": "A slow patch from 4:05pm to 5:22pm, better for routine tasks than for starting something new. Before 4:05pm, the afternoon is plain, with no rush in it."
    },
    {
     "id": "evening",
@@ -126,16 +132,32 @@
     "end": "2026-12-06T22:00:00+05:30",
     "feel": "Still a slow patch",
     "band": "steady",
-    "line": "The slow patch runs on until 5:22pm. The rest of the evening is ordinary, with nothing pressing."
+    "line": "The slow patch lasts until 5:22pm, so keep to routine tasks until then. The rest of the evening is ordinary, with nothing pressing."
    }
   ],
   "parts_summary": null,
-  "areas_now": [],
-  "areas_evening": [],
+  "areas_now": [
+   {
+    "area": "work",
+    "name": "Work",
+    "word": "finish things",
+    "text": "Finishing suits the day more than starting.",
+    "lean": false
+   }
+  ],
+  "areas_evening": [
+   {
+    "area": "work",
+    "name": "Work",
+    "word": "finish things",
+    "text": "Leave new work for another day.",
+    "lean": false
+   }
+  ],
   "why_tagged": [
    {
     "tag": "The day",
-    "text": "Today's Moon sits in the part of your chart about chores, competition and health routines."
+    "text": "Today's Moon sits in the part of your chart about daily work, chores and routines. That's why today is about work."
    },
    {
     "tag": "Good hour",
@@ -156,8 +178,8 @@
   "small_thing_after_dark": null
  },
  "home_third": {
-  "headline": "An even day. Its clearest hour is 10:28am.",
-  "summary": "It's a good hour for steady, careful work.",
+  "headline": "A slower day, with its best hour at 10:28am.",
+  "summary": "That hour suits finishing a task they've started.",
   "chapters": [
    {
     "label": "Until 10:28am",
@@ -165,7 +187,7 @@
    },
    {
     "label": "10:28 to 11:20am",
-    "text": "{name}'s good hour, if something needs it."
+    "text": "{name}'s good hour, if a task needs it."
    },
    {
     "label": "After that",
@@ -177,12 +199,12 @@
    "best": {
     "start": "2026-12-06T10:28:21+05:30",
     "end": "2026-12-06T11:20:11+05:30",
-    "text": "Good for steady, careful work."
+    "text": "Good for finishing a task they've started."
    },
    "avoid": {
     "start": "2026-12-06T16:05:13+05:30",
     "end": "2026-12-06T17:22:57+05:30",
-    "text": "Better for routine things. New starts and big decisions fit better after 5:22pm."
+    "text": "Better for routine tasks than for starting something new."
    }
   },
   "segments": [
@@ -201,32 +223,32 @@
    {
     "reason_id": "moon",
     "title": "{name}'s Moon sign is Aquarius",
-    "text": "{name} was born with the Moon in Aquarius. Today the Moon is in a spot where they look for meaning, advice and a bigger picture."
+    "text": "{name} was born with the Moon in Aquarius."
    },
    {
     "reason_id": "hour",
     "title": "Why 10:28am",
-    "text": "10:28 to 11:20am is the hour that works best with {name}'s chart today, and it stays clear of the day's slower windows."
+    "text": "10:28 to 11:20am is the hour that works best with {name}'s chart today, and it is outside today's slow patch."
    }
   ],
   "during": "{name} is in their good hour now, until 11:20am.",
   "later": {
-   "headline": "{name}'s good hour was at 10:28am. The rest of the day runs steady.",
-   "summary": "Tomorrow's good hour opens at 6:31pm."
+   "headline": "{name}'s good hour was at 10:28am. The rest of the day stays ordinary.",
+   "summary": "Tomorrow's good hour starts at 6:31pm."
   },
-  "theme": "Today is still a work day. This time, the details are where the progress is.",
-  "theme_past": "We read it as another work day.",
+  "theme": "A day that suits {name} going at an easy pace.",
+  "theme_past": "We read it as a day for finishing, not starting.",
   "headlines": {
-   "before": "An even day. Its clearest hour is 10:28am.",
-   "during": "This is the easiest stretch of {name}'s day, until 11:20am.",
-   "after": "An even evening, with a slow patch until 5:22pm.",
-   "after_day": "An even afternoon ahead, with a slow patch from 4:05pm to 5:22pm."
+   "before": "A slower day, with its best hour at 10:28am.",
+   "during": "{name}'s good hour is now, until 11:20am.",
+   "after": "An ordinary evening, with a slow patch until 5:22pm.",
+   "after_day": "An ordinary afternoon ahead, with a slow patch from 4:05pm to 5:22pm."
   },
   "unders": {
-   "before": "Today is still a work day. This time, the details are where the progress is.",
-   "during": "Today is still a work day. This time, the details are where the progress is.",
-   "after": "The day is still a work day.",
-   "after_day": "Today is still a work day. This time, the details are where the progress is."
+   "before": "A day that suits {name} going at an easy pace.",
+   "during": "A day that suits {name} going at an easy pace.",
+   "after": "A day that suits {name} going at an easy pace.",
+   "after_day": "A day that suits {name} going at an easy pace."
   },
   "tomorrow": {
    "label": "Tomorrow's hour",
@@ -243,7 +265,7 @@
     "end": "2026-12-06T12:00:00+05:30",
     "feel": "Easy",
     "band": "good",
-    "line": "The clearest part of the day from 10:28am. If there's a task they've been putting off, the morning suits it."
+    "line": "{name}'s good hour starts at 10:28am, a good time for finishing a task they've started."
    },
    {
     "id": "afternoon",
@@ -253,7 +275,7 @@
     "end": "2026-12-06T17:00:00+05:30",
     "feel": "A slow patch",
     "band": "steady",
-    "line": "A slow patch from 4:05pm to 5:22pm, better for routine things than for starting something new. Before 4:05pm, the afternoon is ordinary, with nothing pressing."
+    "line": "A slow patch from 4:05pm to 5:22pm, better for routine tasks than for starting something new. Before 4:05pm, the afternoon is plain, with no rush in it."
    },
    {
     "id": "evening",
@@ -263,16 +285,32 @@
     "end": "2026-12-06T22:00:00+05:30",
     "feel": "Still a slow patch",
     "band": "steady",
-    "line": "The slow patch runs on until 5:22pm. The rest of the evening is ordinary, with nothing pressing."
+    "line": "The slow patch lasts until 5:22pm, so keep to routine tasks until then. The rest of the evening is ordinary, with nothing pressing."
    }
   ],
   "parts_summary": null,
-  "areas_now": [],
-  "areas_evening": [],
+  "areas_now": [
+   {
+    "area": "work",
+    "name": "Work",
+    "word": "finish things",
+    "text": "Finishing suits the day more than starting.",
+    "lean": false
+   }
+  ],
+  "areas_evening": [
+   {
+    "area": "work",
+    "name": "Work",
+    "word": "finish things",
+    "text": "Leave new work for another day.",
+    "lean": false
+   }
+  ],
   "why_tagged": [
    {
     "tag": "The day",
-    "text": "Today's Moon sits in the part of their chart about chores, competition and health routines."
+    "text": "Today's Moon sits in the part of their chart about daily work, chores and routines. That's why today is about work."
    },
    {
     "tag": "Good hour",

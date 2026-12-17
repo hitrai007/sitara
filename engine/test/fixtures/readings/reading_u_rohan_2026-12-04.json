@@ -9,21 +9,22 @@
  "start_flag": "maintain",
  "headline_area": "mind",
  "topic_area": "work",
+ "theme_good": false,
  "hard": true,
- "notification": "A heavy morning. It should feel easier from 6:31pm.",
+ "notification": "A heavy morning. It should feel lighter from 6:31pm.",
  "lines_used": [
-  "and it's the sky, not you",
-  "A day for everyday spending, not big purchases.",
-  "The day is at its easiest now, until {t}.",
+  "and it isn't you",
+  "Big purchases can wait for another day.",
+  "A slow patch from {a} to {b}, good for chores and routine work.",
+  "You're in your good hour now, until {t}.",
   "An evening with an easy feel.",
-  "Energy runs a little low today, so a gentler pace suits it.",
-  "Not a day for new starts at work. Finishing things suits it better.",
-  "Money choices that are not urgent can wait until tomorrow.",
-  "small:moon-9"
+  "Small unfinished tasks suit the day better than new ones.",
+  "A slower pace suits the day, with small breaks.",
+  "small:moon-2"
  ],
  "home": {
-  "headline": "A heavy morning, and it's the sky, not you. It should feel lighter from 6:31pm.",
-  "summary": "From 6:31pm, the day should ask less of you. Tomorrow starts lighter.",
+  "headline": "A heavy morning, and it isn't you. It should feel lighter from 6:31pm.",
+  "summary": "6:31pm suits small leftover tasks, if you feel like it. Tomorrow starts lighter.",
   "chapters": [
    {
     "label": "Until 6:31pm",
@@ -31,7 +32,7 @@
    },
    {
     "label": "6:31 to 7:51pm",
-    "text": "Your good hour, if something needs it."
+    "text": "Your good hour, if a task needs it."
    },
    {
     "label": "After that",
@@ -43,7 +44,7 @@
     "area": "feel",
     "band": "careful",
     "lean": false,
-    "text": "Energy is lower. Plan fewer things today."
+    "text": "A slower pace suits the day, so plan fewer tasks."
    },
    {
     "area": "work",
@@ -55,19 +56,19 @@
     "area": "money",
     "band": "steady",
     "lean": false,
-    "text": "A day for everyday spending, not big purchases."
+    "text": "Big purchases can wait for another day."
    }
   ],
   "window_lines": {
    "best": {
     "start": "2026-12-04T18:31:24+00:00",
     "end": "2026-12-04T19:51:21+00:00",
-    "text": "Your good hour today."
+    "text": "Good for small leftover tasks."
    },
    "avoid": {
     "start": "2026-12-04T10:50:17+00:00",
     "end": "2026-12-04T11:50:32+00:00",
-    "text": "Better for routine things. New starts and big decisions fit better after 11:50am."
+    "text": "Better for routine tasks than for starting something new."
    }
   },
   "segments": [
@@ -86,38 +87,38 @@
    {
     "reason_id": "moon",
     "title": "Your Moon sign is Leo",
-    "text": "You were born with the Moon in Leo. Today the Moon is in a spot where your mind turns to money, food and family."
+    "text": "You were born with the Moon in Leo."
    },
    {
     "reason_id": "hour",
     "title": "Why 6:31pm",
-    "text": "6:31 to 7:51pm is the hour that works best with your chart today, and it stays clear of the day's slower windows."
+    "text": "6:31 to 7:51pm is the hour that works best with your chart today, and it is outside today's slow patch."
    }
   ],
   "during": "You're in your good hour now, until 7:51pm.",
   "later": {
-   "headline": "Your good hour was at 6:31pm. The rest of the day runs steady.",
-   "summary": "Tomorrow starts lighter, and its good hour opens at 5:11pm."
+   "headline": "Your good hour was at 6:31pm.",
+   "summary": "Tomorrow starts lighter, and its good hour starts at 5:11pm."
   },
-  "theme": "Today is still a work day, but quieter than yesterday. This time, the details are where the progress is.",
-  "theme_past": "We read it as another work day.",
+  "theme": "Today is still a day for finishing, not starting. Clearing your inbox or desk suits the day.",
+  "theme_past": "We read it as a day for finishing, not starting.",
   "headlines": {
-   "before": "A heavy morning, and it's the sky, not you. It should feel lighter from 6:31pm.",
-   "during": "The day is at its easiest now, until 7:51pm.",
+   "before": "A heavy morning, and it isn't you. It should feel lighter from 6:31pm.",
+   "during": "You're in your good hour now, until 7:51pm.",
    "after": "An evening with an easy feel.",
    "after_day": "A slower afternoon, better kept light."
   },
   "unders": {
-   "before": "Today is still a work day, but quieter than yesterday. This time, the details are where the progress is.",
-   "during": "Today is still a work day, but quieter than yesterday. This time, the details are where the progress is.",
-   "after": "The day is still a work day, and tonight is the best of it.",
-   "after_day": "Today is still a work day, but quieter than yesterday. This time, the details are where the progress is."
+   "before": "Today is still a day for finishing, not starting. Clearing your inbox or desk suits the day.",
+   "during": "Today is still a day for finishing, not starting. Clearing your inbox or desk suits the day.",
+   "after": "This evening suits finishing what you started, not starting something new.",
+   "after_day": "Today is still a day for finishing, not starting. Clearing your inbox or desk suits the day."
   },
   "tomorrow": {
    "label": "Tomorrow's hour",
    "start": "2026-12-05T17:11:09+00:00",
    "end": "2026-12-05T18:31:14+00:00",
-   "text": "Good for family and the people closest to you."
+   "text": "Good for being with family or the people closest to you."
   },
   "parts": [
    {
@@ -128,7 +129,7 @@
     "end": "2026-12-04T12:00:00+00:00",
     "feel": "Slow to get going",
     "band": "careful",
-    "line": "A slow patch from 10:50am to 11:50am, better for routine things than for starting something new. The rest of the morning is slower, so plan fewer things for it."
+    "line": "A slow patch from 10:50am to 11:50am, good for chores and routine work. The rest of the morning is slower, so plan fewer tasks for it."
    },
    {
     "id": "afternoon",
@@ -136,9 +137,9 @@
     "range": "12 to 5pm",
     "start": "2026-12-04T12:00:00+00:00",
     "end": "2026-12-04T17:00:00+00:00",
-    "feel": "Patchy",
+    "feel": "Slower",
     "band": "careful",
-    "line": "Things may take longer than you want."
+    "line": "A slower afternoon, so plan fewer tasks for it."
    },
    {
     "id": "evening",
@@ -148,53 +149,46 @@
     "end": "2026-12-04T22:00:00+00:00",
     "feel": "Easy",
     "band": "good",
-    "line": "The clearest part of the day from 6:31pm. Good for unhurried time with people."
+    "line": "Your good hour starts at 6:31pm, a good time for small leftover tasks."
    }
   ],
   "parts_summary": null,
   "areas_now": [
    {
-    "area": "feel",
-    "name": "How you feel",
-    "word": "low",
-    "text": "Energy runs a little low today, so a gentler pace suits it.",
-    "lean": false
-   },
-   {
     "area": "work",
     "name": "Work",
-    "word": "slow start",
-    "text": "Not a day for new starts at work. Finishing things suits it better.",
+    "word": "finish things",
+    "text": "Small unfinished tasks suit the day better than new ones.",
     "lean": false
    },
    {
-    "area": "money",
-    "name": "Money",
-    "word": "hold back",
-    "text": "Money choices that are not urgent can wait until tomorrow.",
+    "area": "feel",
+    "name": "How you feel",
+    "word": "slow down",
+    "text": "A slower pace suits the day, with small breaks.",
     "lean": false
    }
   ],
   "areas_evening": [
    {
-    "area": "feel",
-    "name": "How you feel",
-    "word": "low",
-    "text": "Wind down a little earlier than usual.",
+    "area": "work",
+    "name": "Work",
+    "word": "finish things",
+    "text": "Leave new work for another day.",
     "lean": false
    },
    {
-    "area": "money",
-    "name": "Money",
-    "word": "hold back",
-    "text": "Spending decisions can wait until tomorrow.",
+    "area": "feel",
+    "name": "How you feel",
+    "word": "slow down",
+    "text": "Wind down a little earlier than usual.",
     "lean": false
    }
   ],
   "why_tagged": [
    {
     "tag": "The day",
-    "text": "Today's Moon sits in the part of your chart about messages, outreach and short trips."
+    "text": "Today's Moon sits in the part of your chart about everyday tasks, messages and short trips. That's why today is about work."
    },
    {
     "tag": "Morning",
@@ -210,17 +204,17 @@
    }
   ],
   "small_thing": {
-   "id": "moon-9",
-   "kind": "kindness",
-   "text": "Offer to do one small chore for someone you live with or see often.",
-   "why": "The Moon stands for care and home, and looking after someone is its part in the tradition of giving.",
+   "id": "moon-2",
+   "kind": "action",
+   "text": "Take five slow breaths. Breathe out for longer than you breathe in.",
+   "why": "The Moon stands for the mind, and a slow moment suits it.",
    "planet": "Moon"
   },
   "small_thing_after_dark": null
  },
  "home_third": {
-  "headline": "A heavy morning, and it's the sky, not {name}. It should feel lighter from 6:31pm.",
-  "summary": "From 6:31pm, the day should ask less of {name}. Tomorrow starts lighter.",
+  "headline": "A heavy morning, and it isn't {name}. It should feel lighter from 6:31pm.",
+  "summary": "6:31pm suits small leftover tasks, if {name} feels like it. Tomorrow starts lighter.",
   "chapters": [
    {
     "label": "Until 6:31pm",
@@ -228,7 +222,7 @@
    },
    {
     "label": "6:31 to 7:51pm",
-    "text": "{name}'s good hour, if something needs it."
+    "text": "{name}'s good hour, if a task needs it."
    },
    {
     "label": "After that",
@@ -240,7 +234,7 @@
     "area": "feel",
     "band": "careful",
     "lean": false,
-    "text": "Energy is lower. Plan fewer things today."
+    "text": "A slower pace suits the day, so plan fewer tasks."
    },
    {
     "area": "work",
@@ -252,19 +246,19 @@
     "area": "money",
     "band": "steady",
     "lean": false,
-    "text": "A day for everyday spending, not big purchases."
+    "text": "Big purchases can wait for another day."
    }
   ],
   "window_lines": {
    "best": {
     "start": "2026-12-04T18:31:24+00:00",
     "end": "2026-12-04T19:51:21+00:00",
-    "text": "{name}'s good hour today."
+    "text": "Good for small leftover tasks."
    },
    "avoid": {
     "start": "2026-12-04T10:50:17+00:00",
     "end": "2026-12-04T11:50:32+00:00",
-    "text": "Better for routine things. New starts and big decisions fit better after 11:50am."
+    "text": "Better for routine tasks than for starting something new."
    }
   },
   "segments": [
@@ -283,38 +277,38 @@
    {
     "reason_id": "moon",
     "title": "{name}'s Moon sign is Leo",
-    "text": "{name} was born with the Moon in Leo. Today the Moon is in a spot where their mind turns to money, food and family."
+    "text": "{name} was born with the Moon in Leo."
    },
    {
     "reason_id": "hour",
     "title": "Why 6:31pm",
-    "text": "6:31 to 7:51pm is the hour that works best with {name}'s chart today, and it stays clear of the day's slower windows."
+    "text": "6:31 to 7:51pm is the hour that works best with {name}'s chart today, and it is outside today's slow patch."
    }
   ],
   "during": "{name} is in their good hour now, until 7:51pm.",
   "later": {
-   "headline": "{name}'s good hour was at 6:31pm. The rest of the day runs steady.",
-   "summary": "Tomorrow starts lighter, and its good hour opens at 5:11pm."
+   "headline": "{name}'s good hour was at 6:31pm.",
+   "summary": "Tomorrow starts lighter, and its good hour starts at 5:11pm."
   },
-  "theme": "Today is still a work day, but quieter than yesterday. This time, the details are where the progress is.",
-  "theme_past": "We read it as another work day.",
+  "theme": "A day that suits {name} going at an easy pace.",
+  "theme_past": "We read it as a day for finishing, not starting.",
   "headlines": {
-   "before": "A heavy morning, and it's the sky, not {name}. It should feel lighter from 6:31pm.",
-   "during": "The day is at its easiest now, until 7:51pm.",
+   "before": "A heavy morning, and it isn't {name}. It should feel lighter from 6:31pm.",
+   "during": "{name} is in their good hour now, until 7:51pm.",
    "after": "An evening with an easy feel.",
    "after_day": "A slower afternoon, better kept light."
   },
   "unders": {
-   "before": "Today is still a work day, but quieter than yesterday. This time, the details are where the progress is.",
-   "during": "Today is still a work day, but quieter than yesterday. This time, the details are where the progress is.",
-   "after": "The day is still a work day, and tonight is the best of it.",
-   "after_day": "Today is still a work day, but quieter than yesterday. This time, the details are where the progress is."
+   "before": "A day that suits {name} going at an easy pace.",
+   "during": "A day that suits {name} going at an easy pace.",
+   "after": "A day that suits {name} going at an easy pace.",
+   "after_day": "A day that suits {name} going at an easy pace."
   },
   "tomorrow": {
    "label": "Tomorrow's hour",
    "start": "2026-12-05T17:11:09+00:00",
    "end": "2026-12-05T18:31:14+00:00",
-   "text": "Good for family and the people closest to them."
+   "text": "Good for being with family or the people closest to them."
   },
   "parts": [
    {
@@ -325,7 +319,7 @@
     "end": "2026-12-04T12:00:00+00:00",
     "feel": "Slow to get going",
     "band": "careful",
-    "line": "A slow patch from 10:50am to 11:50am, better for routine things than for starting something new. The rest of the morning is slower, so plan fewer things for it."
+    "line": "A slow patch from 10:50am to 11:50am, good for chores and routine work. The rest of the morning is slower, so plan fewer tasks for it."
    },
    {
     "id": "afternoon",
@@ -333,9 +327,9 @@
     "range": "12 to 5pm",
     "start": "2026-12-04T12:00:00+00:00",
     "end": "2026-12-04T17:00:00+00:00",
-    "feel": "Patchy",
+    "feel": "Slower",
     "band": "careful",
-    "line": "Things may take longer than they want."
+    "line": "A slower afternoon, so plan fewer tasks for it."
    },
    {
     "id": "evening",
@@ -345,53 +339,46 @@
     "end": "2026-12-04T22:00:00+00:00",
     "feel": "Easy",
     "band": "good",
-    "line": "The clearest part of the day from 6:31pm. Good for unhurried time with people."
+    "line": "{name}'s good hour starts at 6:31pm, a good time for small leftover tasks."
    }
   ],
   "parts_summary": null,
   "areas_now": [
    {
-    "area": "feel",
-    "name": "How they feel",
-    "word": "low",
-    "text": "Energy runs a little low today, so a gentler pace suits it.",
-    "lean": false
-   },
-   {
     "area": "work",
     "name": "Work",
-    "word": "slow start",
-    "text": "Not a day for new starts at work. Finishing things suits it better.",
+    "word": "finish things",
+    "text": "Small unfinished tasks suit the day better than new ones.",
     "lean": false
    },
    {
-    "area": "money",
-    "name": "Money",
-    "word": "hold back",
-    "text": "Money choices that are not urgent can wait until tomorrow.",
+    "area": "feel",
+    "name": "How they feel",
+    "word": "slow down",
+    "text": "A slower pace suits the day, with small breaks.",
     "lean": false
    }
   ],
   "areas_evening": [
    {
-    "area": "feel",
-    "name": "How they feel",
-    "word": "low",
-    "text": "Wind down a little earlier than usual.",
+    "area": "work",
+    "name": "Work",
+    "word": "finish things",
+    "text": "Leave new work for another day.",
     "lean": false
    },
    {
-    "area": "money",
-    "name": "Money",
-    "word": "hold back",
-    "text": "Spending decisions can wait until tomorrow.",
+    "area": "feel",
+    "name": "How they feel",
+    "word": "slow down",
+    "text": "Wind down a little earlier than usual.",
     "lean": false
    }
   ],
   "why_tagged": [
    {
     "tag": "The day",
-    "text": "Today's Moon sits in the part of their chart about messages, outreach and short trips."
+    "text": "Today's Moon sits in the part of their chart about everyday tasks, messages and short trips. That's why today is about work."
    },
    {
     "tag": "Morning",

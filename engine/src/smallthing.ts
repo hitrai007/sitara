@@ -21,7 +21,12 @@ export const isMantraId = (id: string) => BY_ID.get(id)?.kind === "mantra";
 /** What came before: each earlier day's small thing ids (oldest first; any length, only the last
  *  14 days by date count). `india`: current city in India. `startedOn`: the person's first day (their
  *  local date of consent); null means unknown, so no mantras. */
-export interface SmallContext { history?: { date: string; ids: string[] }[]; india?: boolean; startedOn?: string | null }
+export interface SmallContext {
+  history?: { date: string; ids: string[] }[]; india?: boolean; startedOn?: string | null;
+  /** Ids never picked today: small things that would pull against the day's direction (17 Dec 2026,
+   *  SMALL_HOLD_BACK_SKIP in content.ts, set by buildReadings). */
+  skip?: string[];
+}
 
 export interface SmallPick extends SmallThing { planet: string; until?: string }
 
@@ -35,7 +40,8 @@ export function pickSmallThing(
   const used = new Set(recent.flatMap((h) => h.ids));
   const mantraLately = recent.some((h) => today - dayNum(h.date) < 10 && h.ids.some(isMantraId));
   const mantraOk = !!ctx.india && !!ctx.startedOn && today - dayNum(ctx.startedOn) >= 14 && !mantraLately;
-  const allowed = (t: SmallThing) => (t.kind !== "mantra" || mantraOk) && (!t.day || !!sunset);
+  const skip = new Set(ctx.skip ?? []);
+  const allowed = (t: SmallThing) => (t.kind !== "mantra" || mantraOk) && (!t.day || !!sunset) && !skip.has(t.id);
   const order = (planet: string) => {
     const list = SMALL_THINGS[planet] ?? [];
     const start = pickIndex(list.length || 1, uid, date, planet, "small");
