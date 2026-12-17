@@ -5,8 +5,11 @@ asking anyone. It explains what was built, how, and **why**. Keep it current: **
 changes behaviour, copy rules, data shapes or setup updates this file in the same commit** (project
 rule, Hitesh, 4 Dec 2026).
 
-Last updated: 8 Dec 2026 (IST), with a reinstall starts fresh (8.5). App version 1.0.1 (build 21, tested by Hitesh, on TestFlight and tagged `v1.0.1` on 8 Dec 2026). Covers
-everything built or decided up to decision D101 in the decisions log (write on open: branch `claude/engine-on-open`).
+Last updated: 17 Dec 2026 (IST): 1.0.5 (build 31) merged to `main`, tagged `v1.0.5`, live on the
+App Store and in Google Play review; reading lines v2 live on the server. Covers everything built or decided up to decision D101 in the
+decisions log, plus the approved items listed in `docs/NEXT-BUILD.md`. **Important:** the live server
+functions `refresh`, `person`, `nightly` and `collect` run code that is not on `main` yet (open PR 25, 10.6);
+never deploy those four from `main` alone until PR 25 is merged.
 
 Companion documents (read them when you work in that area; this handbook summarises each):
 
@@ -62,16 +65,19 @@ in Mumbai, London or Texas. Positioning: premium, soothing, never scary.
 default), then a home screen with today's reading. People can also look at yesterday and tomorrow,
 add someone close and see the hour they share, and ask questions (an "early access" door for now).
 
-**Where things stand on 5 Dec 2026:**
+**Where things stand on 17 Dec 2026:**
 
 | Area | State |
 | --- | --- |
-| Android app | v0.9.1 on main and tagged: real readings from our own engine, written by an AI writer, stored in each person's private account. In Google Play **closed testing**: 12 testers opted in on 5 Dec 2026, so the 14-day clock runs to about 19 Dec, when production unlocks. |
-| iPhone app | Built from the same code. 0.8.0 (build 9) on **TestFlight**. Ships alongside Android and may release first (D70). |
-| Engine (server) | Live on Supabase since 4 Dec 2026: computes charts, writes every reading the evening before with Claude Sonnet 5.5, emails alerts if writing fails. |
-| Daily note (push) | Built on a branch, waiting on Hitesh's Firebase setup and an Apple push key. |
-| Four reading fixes (D84 to D87) | Built and live (server functions v3 deployed 5 Dec 2026, app v0.9.1) (10.4). |
-| Website | https://sitara.today is live: privacy policy, /delete page, and smart install and invite links (merged 5 Dec 2026). |
+| iPhone app | **Public on the App Store** since 11 Dec 2026 (app id 6842907706; 1.0.1 first, then 1.0.4 live 12 Dec 2026, 9:34am IST). **1.0.5 (build 31) is live** since 17 Dec 2026: submitted 1:18am IST, approved and released the same morning (App Store Connect shows "Ready for Distribution"), with the new listing (14.3, 19). |
+| Android app | 1.0.5 (build 31) uploaded to Google Play's **closed test** and sent for review by Hitesh on 17 Dec 2026, 1:20am IST, with the new listing. Production cannot be applied for until the 14-day, 12-tester closed test ends, about **19 Dec 2026** (14.1). The website shows "coming soon" for Android until then. |
+| What 1.0.5 adds | A welcome screen that says what Sitara does (the stars gather into the bindu, then "How is your day?"); consent on the birth date screen; the daily note can come when your good hour starts; kinder words on "You and Riya"; friend fixes; times kept on one line; accounts unopened for 12 months deleted (8, 12, 19, `docs/NEXT-BUILD.md`). |
+| Engine (server) | Writes a reading **when the app is opened** ("write on open", D96 to D99) with Claude Sonnet 5.5. Since 17 Dec 2026 the **reading lines v2** are live: one story per reading, every line passes the "misread test", with Fable's copy audit fixes (10.6). That code is in open PR 25, not on `main` yet. |
+| Daily note (push) | Live: one note a day at a time the person picks, or when their good hour starts (1.0.5); Firebase for Android, Apple push for iPhone (12). |
+| Privacy | Policy updated 17 Dec 2026 (sitara-web PR 10): the note's timing and the 12-month deletion rule (14.2). |
+| Launch | Launch posts went out on 12 Dec 2026, about 2:27pm IST. sitara.today's install buttons point to the App Store. |
+| Website | https://sitara.today is live: privacy policy, /delete page, App Store links, smart install and invite links (15). |
+| Next build | The queue after 1.0.5 lives in `docs/NEXT-BUILD.md`. |
 | Markets | Every country except China mainland, **EU included from day 1** (Hitesh, 5 Dec 2026), on both stores (14.3). |
 | Money | Free for launch. Two one-off purchases are designed and priced for Phase 2 (D63 to D79). |
 
@@ -90,7 +96,7 @@ D-number.
 | Resend | Alert emails to hello@sitara.today | Free tier |
 | Google Play Console | Android app `today.sitara.app`, developer name "Sitara Today" | Personal account, $25 paid |
 | Apple Developer (Individual) | iPhone app, Team ID `U74B27F6Y8` | $99 a year paid |
-| Firebase | Push notifications (FCM, and APNs for iPhone) | **Not created yet** (Hitesh, see 12) |
+| Firebase | Push notifications (FCM, and APNs for iPhone) | Project "Sitara", set up 5 Dec 2026 with the Apple push key for both environments (12) |
 | Cloudflare | DNS for sitara.today, website hosting (Pages), email forwarding | Domain registered at GoDaddy |
 | Meta | Future ads | Not used yet |
 
@@ -1921,6 +1927,40 @@ doc closely enough to feel real:
 Run it after any change to mocks or templates, then `flutter test` (which checks every reading
 parses, has at most 3 areas, 0 or 3 chapters, and that the push and headline share the hour).
 
+### 10.6 Reading lines v2: one story per reading (live 17 Dec 2026, PR 25)
+
+**The problem.** On 15 and 16 Dec 2026 Hitesh's reading said "Today leans towards money" under the
+headline, while a row below said "Money · hold back", and nothing else mentioned money. People also read
+"leans towards money" as money coming in. Measured over 9,000 template readings, the day's area showed up
+as a row on only half of days, and pointed the same way as the line under the headline 85% of the time.
+A reading that contradicts itself reads as random, and random is not worth opening on a second day.
+
+**The misread test (Hitesh, 15 Dec 2026).** Every line must: (1) not read as something that will happen
+to you (say what the day *suits*, never what it brings); (2) name something you can do today; (3) point one
+way, the same way as the line under the headline; (4) make sense read cold by someone who has never
+opened the app.
+
+**The chain.** A reading is one story, top to bottom: the headline (how the day feels and its best
+hour); the line under it (the day's area, such as people, work or money, and its direction: good or hold
+back); the part of the day holding the good hour names the same area with a time; the first row in What
+moved today is that area, same direction, with an action label ("Money · only what you need"); nothing
+else pulls against it. The AI writer (writer v6) receives the direction and the good-hour words, and the
+validator rejects drafts that drop them, call a hold-back area good, or use a banned phrase. After: 100% on
+every measure above, `engine/test/coherence.test.ts` checks 120 readings on every test run.
+
+**Fable's copy audit.** Before it went live, Claude Fable proofread every line; Hitesh approved the list
+on 17 Dec 2026, 12:06am IST. The approved before-and-after list is the Claude Doc "Reading lines v2"
+(https://claude.ai/artifact/YMG8Ed5C5qmh5Gn34fdNwd); the reasoning is in
+`docs/review/reading-lines-2026-12-17.md` on the PR 25 branch.
+
+**Where it runs, and the deploy rule.** Deployed 17 Dec 2026 about 12:40am IST and again at 2:12am IST
+with the audit fixes: refresh v19, person v15, nightly v18, collect v18, from a local merge of PR 25's
+branch (`claude/project-thread-sq6wv1`) with the 1.0.5 branch, so `person` keeps its 1.0.5 friend-link
+change. No app build needed. **Until PR 25 is merged, never deploy those four functions from `main`**: it
+would undo the reading lines v2. Rollback: refresh, nightly and collect from `main` 3fe4e7d, person from the
+1.0.5 code. One app follow-up is not built yet: the app's own `Band.label` still says "Even" in the pair
+view.
+
 ## 11. Backend: Supabase, server functions, secrets
 
 Supabase (a hosted Postgres database with accounts, row-level security, Deno "Edge Functions" and the
@@ -1933,20 +1973,21 @@ Firebase once the daily note ships. Nothing else.
 
 ### 11.1 Status of every piece
 
-| Piece | What | Status (4 Dec 2026) |
+| Piece | What | Status (17 Dec 2026) |
 | --- | --- | --- |
-| Accounts | Invisible anonymous account per install (D47); Google sign-in to survive a new phone later (D51) | **Live**; Google link not built |
-| Friend loop | `invites`, `friend_links`, RPCs `get_invite`, `accept_invite` | **Live** |
+| Accounts | Invisible anonymous account per install (D47); Google sign-in to survive a new phone later (D51) | **Live**; Google sign-in hidden until Phase 2 |
+| Friend loop | `invites`, `friend_links`, RPCs `get_invite`, `accept_invite` (re-join without duplicates since SQL 0012) | **Live** |
 | Engine storage | `profiles`, `readings`, `reading_memory`, `engine_runs`, `alerts_sent` | **Live** (D83) |
-| Engine functions | `refresh`, `nightly`, `collect` | **Deployed** |
+| Engine functions | `refresh` (write on open), `nightly`, `collect` | **Live**: refresh v19, nightly v18, collect v18 (17 Dec 2026, from PR 25 merged with 1.0.5; 10.6) |
 | Alerts | Email via Resend when writing fails silently | **Live** |
 | Delete my data | `delete_my_account()` deletes the auth user; every table cascades | **Live** |
-| Daily note | `push_devices`, `save_push_device`, `notify` function, `sitara-notify` cron | Built on a branch; needs Firebase (12) |
-| iPhone invite matching | `invite_taps` (website repo) | In website PR #1 (13.3) |
-| Added people's days and shared hour | `person` function: an added person's real days and the shared hour from both real charts, stored nowhere (D100) | Built 5 Dec 2026; the app wiring is next (app thread) |
+| Delete unopened accounts | `delete_unopened_accounts()`, daily cron `sitara-unopened-accounts` at 03:40 UTC: an account not opened for 12 months (or never opened and older than 12 months) is deleted, and every table cascades (SQL 0012, Hitesh 12 Dec 2026). The privacy policy says so | **Live** since 16 Dec 2026 |
+| Daily note | `push_devices` (with `note_mode`: a set time or the good hour, 1.0.5), `save_push_device`, `notify` function, `sitara-notify` cron | **Live**: notify v6 |
+| iPhone invite matching | `invite_taps` (website repo) | **Live** (13.3) |
+| Added people's days and shared hour | `person` function: an added person's real days and the shared hour from both real charts, stored nowhere (D100); `link_gone` when a joined friend deletes their data (1.0.5) | **Live**: person v15 |
 | Payments | Receipt verification function, ownership table (D74) | Phase 2 |
-| Analytics | First-party usage events: `events` function (whitelist), `engine_events.props`, report views in schema `analytics`, `invites.taps` (`docs/analytics.md`) | Built 6 Dec 2026; needs 0009 run and `events` deployed |
-| Good wish | `home.wish` written into Today by the engine; `profiles.wish_seen` no-repeat memory (`docs/good-wish.md`) | Built 6 Dec 2026; needs 0009 and the engine redeploy |
+| Analytics | First-party usage events: `events` function (whitelist), `engine_events.props`, report views in schema `analytics`, `invites.taps` (`docs/analytics.md`); setup events sent as they happen, only after consent (1.0.5) | **Live**: events v8 |
+| Good wish | `home.wish` written into Today by the engine; `profiles.wish_seen` no-repeat memory (`docs/good-wish.md`) | **Live** |
 
 ### 11.2 SQL migrations and the order to run them
 
@@ -2029,6 +2070,8 @@ he says go): `sh engine/scripts/sync_supabase.sh` (copies `engine/src` into the 
 `supabase functions deploy refresh --import-map supabase/functions/import_map.json --project-ref kjnpvzagetqrtottsiql`,
 and the same for `person` and `events` (JWT on, like refresh), and for `nightly`, `collect` and `notify` with `--no-verify-jwt` (they check the cron secret instead).
 Full first-time steps: `docs/ENGINE.md` section 11, step 5.
+
+**As of 17 Dec 2026, deploy `refresh`, `person`, `nightly` and `collect` only from a merge that includes PR 25** (10.6); `notify` and `events` are safe to deploy from `main`.
 
 
 ### 11.7 When things go wrong (error plan, v0.9.6, decided by Hitesh 6 Dec 2026)
@@ -2408,6 +2451,9 @@ which forwards to Play; new installs still work through the referrer.
   friend's details stay on your phone, and what the writer (Anthropic) receives.
 - https://sitara.today/delete (with `/delete-my-data` redirecting): how to delete in the app
   (Settings, Delete my data) or by email, as Play requires.
+- **12-month rule (live 17 Dec 2026, sitara-web PR 10):** "If you don't open Sitara for 12 months, we
+  delete your account and everything in it." The server job that does it is in 11.1. The same update says
+  the daily note comes at a time you chose, or when your good hour starts.
 - **First name and the writer (fixed 5 Dec 2026):** the policy says Anthropic never receives your
   name, but the writer prompt used to include the first name. Found while writing this handbook,
   fixed the next morning: the name, birth details and account id never reach the model now (11.3),
@@ -2708,12 +2754,14 @@ the unknown-time persona, and the one-story rule. `test/cities_test.dart` covers
 
 ## 18. Known gaps, open questions and who owes what
 
-As of 7 Dec 2026 (1.0.0 built, not yet tested by Hitesh). Update this section whenever an item closes.
+As of 17 Dec 2026 (1.0.5 live on the App Store, in review on Google Play; Android in the Play closed test). Items closed since 7 Dec say "done" or "Fixed". The 18.1 table has not been fully re-checked since 7 Dec; the three rows at its top are the current ones. Update this section whenever an item closes.
 
 ### 18.1 Hitesh's open tasks (only he can do these)
 
 | Task | Why it matters | Where the steps are |
 | --- | --- | --- |
+| Apply for Play production about 19 Dec 2026, when the 14-day closed test ends | Android can't go public until then | 14.1, `docs/RELEASE-1.0.md` E3 |
+| Merge PR 25 (reading lines v2, already live on the server) | Until then `main` is behind the live server and must not be used to deploy four functions (10.6) | PR 25 |
 | v0.9.7: SQL 0011 and website 0004 run, privacy line approved, pushed, sitara-web PR 6 merged, all six functions deployed from e3927ed (refresh 10, person 5, events 3, nightly 9, collect 9, notify 3), all done 6 Dec 2026. Left: the Mac builds Android (version code 17) and TestFlight; upload the AAB to the Play closed test; merge the privacy branch when the build is live | The final fixes reach phones | 19, 8.4, `docs/analytics.md` 6a |
 | Once the App Store listing is live: copy the campaign provider token (`pt`) from App Store Connect > Analytics > Acquisition > Campaigns into `IOS_PROVIDER_TOKEN` in sitara-web `functions/_lib/stores.js` | App Store Connect then counts installs per campaign link | `docs/analytics.md` 6a |
 | When the TestFlight external beta review passes: External Testers group > Public Link on, copy it; it goes into `IOS_BETA_URL` in sitara-web `functions/_lib/stores.js`. Later the App Store numeric id goes into `IOS_APP_STORE_ID` | Until then an iPhone invite shows "coming to iPhone" and records no tap | 13.3 |
@@ -2747,13 +2795,13 @@ As of 7 Dec 2026 (1.0.0 built, not yet tested by Hitesh). Update this section wh
 - **Historical time zones** (Bombay Time, Calcutta Time, wartime clocks, P24) for old birth times.
 - **Privacy forms** for Device ID (Play Data safety, App Store answers) when the daily note ships;
   the iPhone manifest already lists it and Coarse Location (13.2, 14.1).
-- **Store screenshots** show mock readings; retake from real engine readings before 1.0.0
-  (`docs/RELEASE-1.0.md` I3, E4).
+- **Store screenshots:** done. Retaken 11 Dec 2026 from 1.0.4 screens with the production engine's
+  readings, both stores (`store/`, `docs/RELEASE-1.0.md` I3, E4).
 - **Headline and day part disagree** (seen 6 Dec 2026, 10:19pm): headline "An even evening" over an
   Evening part labelled "A slow patch". Breaks the rule that every section agrees with the headline.
-  Diagnose in the engine before 1.0.0 (`docs/RELEASE-1.0.md` B1).
-- **iPhone privacy manifest:** add Other Diagnostic Data (not linked) for our own error reports in
-  1.0.0, to match App Store Connect (`docs/RELEASE-1.0.md` B5).
+  Fixed in the engine 7 Dec 2026 (PR 10): evening and afternoon headlines follow the rows shown.
+- **iPhone privacy manifest:** done. Other Diagnostic Data (not linked, our own error reports) is in
+  `app/ios/Runner/PrivacyInfo.xcprivacy`, matching App Store Connect (`docs/RELEASE-1.0.md` B5).
 - **Cleanup:** unused tables in `tools/make_readings.py` (`ACTIONS`, `AREA_GUIDE`, `AREA_STRONG`,
   `AREA_WEAK`, `AREA_LINE`, `SPLIT_FEEL`, `TARA_PLAIN`, `TOPIC`), and unused `Reading.dayShape`,
   `signGlyph`, `bandColor`. Safe to remove in one commit.
@@ -2790,6 +2838,7 @@ slow motion theme, honest notification copy, Supabase anonymous accounts. Every 
 
 | Date | Tag | What changed |
 | --- | --- | --- |
+| 17 Dec 2026 | v1.0.5 released to the stores | PR 20 merged to `main` (1828f1a) and tagged `v1.0.5`. Build 31 submitted to App Review at 1:18am IST with the new App Store listing, approved and live on the App Store the same morning (subtitle, 5 screenshots; listing story from PR 24), and to the Play closed test at 1:20am IST with the matching Play listing. Privacy policy updated (sitara-web PR 10, 12-month rule and good-hour note). Server: reading lines v2 and Fable's copy fixes live (refresh v19, person v15, nightly v18, collect v18; 10.6), from PR 25, not yet on `main` |
 | 17 Dec 2026 | 1.0.5 (build 31; TestFlight 17 Dec, 1:03am IST; not released) | Welcome screen: the stars make the bindu, then "How is your day?" as the headline, the promise in two smaller lines and Begin arrive one at a time, on the left, tap to skip (4.2). Kinder words in "You and Riya" (`docs/pair-view.md`). Times on one line. The note confirmation leaves by itself. The Today / Tomorrow switch on "You and Riya" no longer greys both buttons. No server change |
 | 15 Dec 2026 | v1.0.5 (build 30; SQL 0012 run and person v13, events v8, notify v6 deployed 16 Dec; TestFlight 16 Dec; not released) | Welcome screen that says what Sitara does; consent line and agreement moved to the birth date screen; nothing counted before consent, setup events sent as they happen; daily note "When my good hour starts" option asked once after the first reading (SQL 0012 `note_mode`, `notify` `hourMinutes`); note registration fix (PR 23); friend who deleted their data returns to "added by you" (`person` `link_gone`); re-join without duplicates (SQL 0012 `accept_invite`, `sameFriend`); pair line glow for people added with a birth time; accounts unopened 12 months deleted (SQL 0012 cron); "Your people" and "Where you are today" titles (PR 19). `docs/NEXT-BUILD.md` 1.0.5 |
 | 30 Nov 2026 | | Repo set up: CLAUDE.md, PRD, contracts, mocks, accuracy kit, Flutter scaffold written before Flutter was installed |
@@ -2797,6 +2846,7 @@ slow motion theme, honest notification copy, Supabase anonymous accounts. Every 
 | 1 Dec 2026 | v0.1.1 | After Grok's review: one story per day, type-only hour block, chapters, only moved areas, plain Why, wider window for unknown birth time, coming-soon follow-up question |
 | 1 Dec 2026 | v0.2.0 | Forecast-first voice ("It's the sky, not you, and it passes"), voice guide, what-the-hour-suits, when-it-gets-better look-ahead |
 | 1 Dec 2026 | | App named "Sitara" on the home screen; INTERNET permission for fonts; release APK side-loaded on Hitesh's phone; this handbook |
+| 12 Dec 2026 | 1.0.4 (build 29) | **Launch day.** Apple approved 1.0.4 and it went public on the App Store at 9:34am IST, replacing 1.0.1. Launch posts out about 2:27pm IST; sitara.today's install buttons point to the App Store, Android shows "coming soon" (sitara-web PR 9). Android 1.0.4 sent to the Play closed test, in Google's review; production can be applied for about 19 Dec |
 | 11 Dec 2026 | 1.0.1 (build 21) | **First public release, iPhone.** Approved by Apple and released by Hitesh at 11:59pm IST. App Store id 6842907706. 1.0.4 (29) was submitted as an update on 12 Dec, 12:05am IST, and was live the same day, 9:34am IST (`docs/RELEASE-1.0.md` I6) |
 | 11 Dec 2026 | 1.0.4 (build 29) | Same app as build 28 with the right version number inside it. Build 28 showed "Version 1.0.1" in Settings and sent 1.0.1 in usage and error counts, because `kAppVersion` was not raised with `pubspec.yaml`; `app/test/app_version_test.dart` now fails when they differ. Use 29, not 28, for the stores. No server change. On TestFlight 11 Dec, 11:41pm IST. Store screenshots retaken from this version the same night (`store/`). Sent to Google review for the Play closed test, with the new screenshots, 12 Dec |
 | 11 Dec 2026 | 1.0.4 (build 28) | Rubber-band pull, visible Today reveal, plain pair words, Yesterday after a skipped day (8.3, 8.4, `docs/pair-view.md`). Built for testing from branch `claude/project-thread-ijce7r`, before merge. Server deployed from this branch on 11 Dec 2026 (person 12, refresh 17, events 7, nightly 16, collect 16; notify stays 5). Uploaded to TestFlight the same day, 10:59pm IST. To undo the deploy, redeploy those five from commit 7956355 (the 1.0.3 code that was live before), not from `main`: `main` does not have 1.0.3 yet and would also take away the 1.0.3 pair words |
