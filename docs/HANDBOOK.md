@@ -6,10 +6,10 @@ changes behaviour, copy rules, data shapes or setup updates this file in the sam
 rule, Hitesh, 4 Dec 2026).
 
 Last updated: 17 Dec 2026 (IST): 1.0.5 (build 31) merged to `main`, tagged `v1.0.5`, live on the
-App Store and in Google Play review; reading lines v2 live on the server. Covers everything built or decided up to decision D101 in the
-decisions log, plus the approved items listed in `docs/NEXT-BUILD.md`. **Important:** the live server
-functions `refresh`, `person`, `nightly` and `collect` run code that is not on `main` yet (open PR 25, 10.6);
-never deploy those four from `main` alone until PR 25 is merged.
+App Store and in Google Play review; reading lines v2 live on the server and merged to `main` (PR 25, 17 Dec 2026, 8:40pm IST).
+Covers everything built or decided up to decision D101 in the
+decisions log, plus the approved items listed in `docs/NEXT-BUILD.md`. `main` now matches the live server
+functions: all six can be deployed from `main`.
 
 Companion documents (read them when you work in that area; this handbook summarises each):
 
@@ -72,7 +72,7 @@ add someone close and see the hour they share, and ask questions (an "early acce
 | iPhone app | **Public on the App Store** since 11 Dec 2026 (app id 6842907706; 1.0.1 first, then 1.0.4 live 12 Dec 2026, 9:34am IST). **1.0.5 (build 31) is live** since 17 Dec 2026: submitted 1:18am IST, approved and released the same morning (App Store Connect shows "Ready for Distribution"), with the new listing (14.3, 19). |
 | Android app | 1.0.5 (build 31) uploaded to Google Play's **closed test** and sent for review by Hitesh on 17 Dec 2026, 1:20am IST, with the new listing. Production cannot be applied for until the 14-day, 12-tester closed test ends, about **19 Dec 2026** (14.1). The website shows "coming soon" for Android until then. |
 | What 1.0.5 adds | A welcome screen that says what Sitara does (the stars gather into the bindu, then "How is your day?"); consent on the birth date screen; the daily note can come when your good hour starts; kinder words on "You and Riya"; friend fixes; times kept on one line; accounts unopened for 12 months deleted (8, 12, 19, `docs/NEXT-BUILD.md`). |
-| Engine (server) | Writes a reading **when the app is opened** ("write on open", D96 to D99) with Claude Sonnet 5.5. Since 17 Dec 2026 the **reading lines v2** are live: one story per reading, every line passes the "misread test", with Fable's copy audit fixes (10.6). That code is in open PR 25, not on `main` yet. |
+| Engine (server) | Writes a reading **when the app is opened** ("write on open", D96 to D99) with Claude Sonnet 5.5. Since 17 Dec 2026 the **reading lines v2** are live: one story per reading, every line passes the "misread test", with Fable's copy audit fixes (10.6). That code is on `main` (PR 25, merged 17 Dec 2026). |
 | Daily note (push) | Live: one note a day at a time the person picks, or when their good hour starts (1.0.5); Firebase for Android, Apple push for iPhone (12). |
 | Privacy | Policy updated 17 Dec 2026 (sitara-web PR 10): the note's timing and the 12-month deletion rule (14.2). |
 | Launch | Launch posts went out on 12 Dec 2026, about 2:27pm IST. sitara.today's install buttons point to the App Store. |
@@ -1957,13 +1957,14 @@ every measure above, `engine/test/coherence.test.ts` checks 120 readings on ever
 **Fable's copy audit.** Before it went live, Claude Fable proofread every line; Hitesh approved the list
 on 17 Dec 2026, 12:06am IST. The approved before-and-after list is the Claude Doc "Reading lines v2"
 (https://claude.ai/artifact/YMG8Ed5C5qmh5Gn34fdNwd); the reasoning is in
-`docs/review/reading-lines-2026-12-17.md` on the PR 25 branch.
+`docs/review/reading-lines-2026-12-17.md`.
 
 **Where it runs, and the deploy rule.** Deployed 17 Dec 2026 about 12:40am IST and again at 2:12am IST
 with the audit fixes: refresh v19, person v15, nightly v18, collect v18, from a local merge of PR 25's
 branch (`claude/project-thread-sq6wv1`) with the 1.0.5 branch, so `person` keeps its 1.0.5 friend-link
-change. No app build needed. **Until PR 25 is merged, never deploy those four functions from `main`**: it
-would undo the reading lines v2. Rollback: refresh, nightly and collect from `main` 3fe4e7d, person from the
+change. No app build needed. PR 25 was merged to `main` on 17 Dec 2026 (8:40pm IST, merge 037afdb); the engine
+and function source on `main` is identical to what was deployed (checked file by file), so `main` is safe to
+deploy from again. Rollback: refresh, nightly and collect from `main` 3fe4e7d, person from the
 1.0.5 code. One app follow-up is not built yet: the app's own `Band.label` still says "Even" in the pair
 view.
 
@@ -2077,7 +2078,7 @@ he says go): `sh engine/scripts/sync_supabase.sh` (copies `engine/src` into the 
 and the same for `person` and `events` (JWT on, like refresh), and for `nightly`, `collect` and `notify` with `--no-verify-jwt` (they check the cron secret instead).
 Full first-time steps: `docs/ENGINE.md` section 11, step 5.
 
-**As of 17 Dec 2026, deploy `refresh`, `person`, `nightly` and `collect` only from a merge that includes PR 25** (10.6); `notify` and `events` are safe to deploy from `main`.
+Deploy every function from `main`. (For a few hours on 17 Dec 2026 the live server ran code from the open PR 25; it was merged that evening, so `main` and the server match again; 10.6.)
 
 
 ### 11.7 When things go wrong (error plan, v0.9.6, decided by Hitesh 6 Dec 2026)
@@ -2767,7 +2768,6 @@ As of 17 Dec 2026 (1.0.5 live on the App Store, in review on Google Play; Androi
 | Task | Why it matters | Where the steps are |
 | --- | --- | --- |
 | Apply for Play production about 19 Dec 2026, when the 14-day closed test ends | Android can't go public until then | 14.1, `docs/RELEASE-1.0.md` E3 |
-| Merge PR 25 (reading lines v2, already live on the server) | Until then `main` is behind the live server and must not be used to deploy four functions (10.6) | PR 25 |
 | v0.9.7: SQL 0011 and website 0004 run, privacy line approved, pushed, sitara-web PR 6 merged, all six functions deployed from e3927ed (refresh 10, person 5, events 3, nightly 9, collect 9, notify 3), all done 6 Dec 2026. Left: the Mac builds Android (version code 17) and TestFlight; upload the AAB to the Play closed test; merge the privacy branch when the build is live | The final fixes reach phones | 19, 8.4, `docs/analytics.md` 6a |
 | Once the App Store listing is live: copy the campaign provider token (`pt`) from App Store Connect > Analytics > Acquisition > Campaigns into `IOS_PROVIDER_TOKEN` in sitara-web `functions/_lib/stores.js` | App Store Connect then counts installs per campaign link | `docs/analytics.md` 6a |
 | When the TestFlight external beta review passes: External Testers group > Public Link on, copy it; it goes into `IOS_BETA_URL` in sitara-web `functions/_lib/stores.js`. Later the App Store numeric id goes into `IOS_APP_STORE_ID` | Until then an iPhone invite shows "coming to iPhone" and records no tap | 13.3 |
@@ -2844,6 +2844,7 @@ slow motion theme, honest notification copy, Supabase anonymous accounts. Every 
 
 | Date | Tag | What changed |
 | --- | --- | --- |
+| 17 Dec 2026 | | PR 22 (handbook to 17 Dec) and PR 25 (reading lines v2 with Fable's copy audit fixes, live on the server since 2:12am IST) merged to `main` about 8:40pm IST on Hitesh's go. Engine and function source on `main` checked identical to the deployed code. The 12-month line on sitara.today/privacy confirmed live (sitara-web PR 10, merged 16 Dec). |
 | 17 Dec 2026 | v1.0.5 released to the stores | PR 20 merged to `main` (1828f1a) and tagged `v1.0.5`. Build 31 submitted to App Review at 1:18am IST with the new App Store listing, approved and live on the App Store the same morning (subtitle, 5 screenshots; listing story from PR 24), and to the Play closed test at 1:20am IST with the matching Play listing. Privacy policy updated (sitara-web PR 10, 12-month rule and good-hour note). Server: reading lines v2 and Fable's copy fixes live (refresh v19, person v15, nightly v18, collect v18; 10.6), from PR 25, not yet on `main` |
 | 17 Dec 2026 | 1.0.5 (build 31; TestFlight 17 Dec, 1:03am IST; not released) | Welcome screen: the stars make the bindu, then "How is your day?" as the headline, the promise in two smaller lines and Begin arrive one at a time, on the left, tap to skip (4.2). Kinder words in "You and Riya" (`docs/pair-view.md`). Times on one line. The note confirmation leaves by itself. The Today / Tomorrow switch on "You and Riya" no longer greys both buttons. No server change |
 | 15 Dec 2026 | v1.0.5 (build 30; SQL 0012 run and person v13, events v8, notify v6 deployed 16 Dec; TestFlight 16 Dec; not released) | Welcome screen that says what Sitara does; consent line and agreement moved to the birth date screen; nothing counted before consent, setup events sent as they happen; daily note "When my good hour starts" option asked once after the first reading (SQL 0012 `note_mode`, `notify` `hourMinutes`); note registration fix (PR 23); friend who deleted their data returns to "added by you" (`person` `link_gone`); re-join without duplicates (SQL 0012 `accept_invite`, `sameFriend`); pair line glow for people added with a birth time; accounts unopened 12 months deleted (SQL 0012 cron); "Your people" and "Where you are today" titles (PR 19). `docs/NEXT-BUILD.md` 1.0.5 |
