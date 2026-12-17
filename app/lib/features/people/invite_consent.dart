@@ -21,6 +21,32 @@ void applyDetails(Person f, String name, Map<String, dynamic> d) {
   f.personaId = sent != null && sent != 'me' ? sent : MockRepository.personaFor(dob: f.dob, timeKnown: f.timeMode != BirthTimeMode.unknown);
 }
 
+/// The person already on this phone that a joined link [l] is about, when the link itself is new to
+/// the phone (1.0.5): the same first name (any case, spaces trimmed) and the same birth date. This is
+/// a friend who reinstalled Sitara and joined again from a new link; without it they were listed twice.
+Person? sameFriend(List<Person> people, Map<String, dynamic> l) {
+  String norm(String? s) => (s ?? '').trim().toLowerCase();
+  final name = norm(l['invitee_name'] as String?);
+  final dob = DateTime.tryParse(((l['invitee_details'] as Map?)?['dob'] as String?) ?? '');
+  if (name.isEmpty || dob == null) return null;
+  for (final f in people) {
+    if (norm(f.name) == name && f.dob.year == dob.year && f.dob.month == dob.month && f.dob.day == dob.day) {
+      return f;
+    }
+  }
+  return null;
+}
+
+/// Whether link [a] was joined after link [b] (their `joined_at`). The newest link wins, so an older
+/// link of the same friend (their account before a reinstall) never takes them back.
+bool joinedLater(Map<String, dynamic> a, Map<String, dynamic>? b) {
+  if (b == null) return true;
+  final ta = DateTime.tryParse(a['joined_at'] as String? ?? '');
+  final tb = DateTime.tryParse(b['joined_at'] as String? ?? '');
+  if (ta == null || tb == null) return ta != null;
+  return ta.isAfter(tb);
+}
+
 /// The invited friend, after onboarding: "Share your good hours with Hitesh?" Asked once.
 Future<void> showInviteConsent(BuildContext context, String code, String from) async {
   final yes = await showModalBottomSheet<bool>(

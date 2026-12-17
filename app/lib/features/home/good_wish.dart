@@ -153,7 +153,7 @@ Future<WishCardData?> decideWish(ProfileController p, Reading r, String date, in
     for (final f in p.onToday) {
       final last = mem.named[f.id];
       if (last != null && _days(last, date) < 30) continue;
-      final days = await PersonDays.of(f, fallbackCity: p.currentPlace);
+      final days = await PersonDays.of(f, fallbackCity: p.currentPlace, profile: p);
       final tone = days?.reading(0)?.tone;
       if (days == null || tone == null || !_slower.contains(tone) || days.natal.moonSign == null) continue;
       candidates.add(f);
@@ -312,8 +312,10 @@ class _GoodWishCardState extends State<GoodWishCard> {
         Row(crossAxisAlignment: CrossAxisAlignment.baseline, textBaseline: TextBaseline.alphabetic, children: [
           Text(during ? "Jupiter's hour is on now, until " : "Jupiter's hour  ",
               style: SitaraType.body(13.5, color: SitaraColors.muted)),
-          Text(during ? LocalClock.fromIso(h.end).format() : formatSpan(h.start, h.end),
-              style: SitaraType.display(19, color: SitaraColors.dusk)),
+          Flexible(
+            child: OneLineTime(during ? LocalClock.fromIso(h.end).format() : formatSpan(h.start, h.end),
+                style: SitaraType.display(19, color: SitaraColors.dusk)),
+          ),
         ]),
         const SizedBox(height: 16),
         if (during)
@@ -358,7 +360,7 @@ Future<void> showJupiterSheet(BuildContext context, {TimeWindow? hour, required 
             Text('Sitara works out the Jupiter hours from sunrise and sunset in $cityName. Today, '
                 "your Jupiter's hour during waking hours is:", style: SitaraType.body(16)),
             const SizedBox(height: 6),
-            Text(formatSpan(hour.start, hour.end), style: SitaraType.display(22, color: SitaraColors.dusk)),
+            OneLineTime(formatSpan(hour.start, hour.end), style: SitaraType.display(22, color: SitaraColors.dusk)),
           ],
           const SizedBox(height: 14),
           Text("This is a tradition, not a promise. Jupiter's hour suits kindness. A good wish does not change "

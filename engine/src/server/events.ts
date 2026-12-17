@@ -25,6 +25,8 @@ export const APP_ERROR_WHERE = [
 /** What failed (app_error.code). */
 export const APP_ERROR_CODES = [
   "timeout", "offline", "server_error", "bad_answer", "share_failed", "upload_failed", "save_failed", "version_blocked",
+  // The daily note: the phone could not get a push token (iPhone: no APNs address in time).
+  "no_push_token",
 ] as const;
 
 /** Event kinds that must never be stored with the account id. */
@@ -69,7 +71,8 @@ export const EVENT_RULES: Record<string, Record<string, Rule>> = {
   fake_door: { door: e("muhurat", "pair_deep", "compatibility", "ask_sitara"), answer: e(...answerList()), notify: bool },
   ask_sent: {},
   // The daily note ask.
-  note_prompt: { result: e("yes", "later", "granted", "denied") },
+  // 1.0.5: "hour" (When my good hour starts) and "time" (At a time I pick) are the new card's yes.
+  note_prompt: { result: e("yes", "hour", "time", "later", "granted", "denied") },
   // A fault on the phone (error plan, 6 Dec 2026). NOT linked to the person: the events function
   // stores these in ops_events without the account id (0010_errors.sql). Codes and places only.
   app_error: {

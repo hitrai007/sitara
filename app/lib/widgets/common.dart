@@ -3,6 +3,21 @@ import 'package:flutter/services.dart';
 
 import '../core/theme.dart';
 
+/// A time span such as "11:35am to 12:30pm" on one line: it shrinks to fit instead of wrapping, so a
+/// long span never breaks into two big lines (Hitesh, 16 Dec 2026). Short spans keep their full size.
+class OneLineTime extends StatelessWidget {
+  const OneLineTime(this.text, {super.key, required this.style});
+  final String text;
+  final TextStyle style;
+
+  @override
+  Widget build(BuildContext context) => FittedBox(
+        fit: BoxFit.scaleDown,
+        alignment: Alignment.centerLeft,
+        child: Text(text, style: style, maxLines: 1, softWrap: false),
+      );
+}
+
 /// The one primary action on a screen. A soft pill that fades when disabled.
 class SitaraButton extends StatelessWidget {
   const SitaraButton({super.key, required this.label, required this.onPressed, this.dark = false});

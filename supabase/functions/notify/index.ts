@@ -1,12 +1,13 @@
 // notify: run by pg_cron every 15 minutes (supabase/0007_push.sql). Sends each phone its daily note
-// when the time the person chose arrives in their profile city. The text comes from that day's
+// when the time the person chose arrives in their profile city, or (note_mode 'hour', 1.0.5,
+// supabase/0012_build_105.sql) as that day's good hour starts. The text comes from that day's
 // stored reading (pick.ts, noteText), so nothing is written here and no AI is called.
 // Deploy with --no-verify-jwt: it checks the cron secret instead.
 
 import { admin, fromCron, json, opsEvent } from "../_shared/common.ts";
 import { noteProblem } from "../_shared/engine/server/alerts.ts";
 import { sendAlerts } from "../_shared/alert.ts";
-import { type DeviceRow, dueDate, noteText } from "./pick.ts";
+import { cityClock, type DeviceRow, dueDate, hourMinutes, noteText } from "./pick.ts";
 import { sendNote, serviceAccount } from "./fcm.ts";
 
 Deno.serve(async (req) => {
@@ -43,16 +44,37 @@ Deno.serve(async (req) => {
   for (const d of devices) {
     const tz = zones.get(d.user_id);
     if (!tz) continue; // no profile yet: nothing to say
-    const date = dueDate(d, tz, now);
-    if (!date) continue;
-    const { data: row } = await db.from("readings").select("reading").eq("user_id", d.user_id).eq("date", date).maybeSingle();
+    let date: string | null;
+    // deno-lint-ignore no-explicit-any
+    let row: { reading: any } | null = null;
+    if (d.note_mode === "hour") {
+      // "When my good hour starts" (1.0.5): the time comes from today's reading, so read it first.
+      // Skipped quickly when today's note already went or the phone is paused.
+      const today = cityClock(tz, now).date;
+      if (d.paused || d.last_sent_date === today) continue;
+      ({ data: row } = await db.from("readings").select("reading").eq("user_id", d.user_id).eq("date", today).maybeSingle());
+      date = dueDate(d, tz, now, hourMinutes(row?.reading));
+      if (!date) continue;
+    } else {
+      date = dueDate(d, tz, now);
+      if (!date) continue;
+      ({ data: row } = await db.from("readings").select("reading").eq("user_id", d.user_id).eq("date", date).maybeSingle());
+    }
     const text = row ? noteText(row.reading, now) : null;
     if (!text) { noReading++; t(d.platform).no_reading++; continue; }
     // Mark first, so an error or a slow run can never send the same note twice.
     await db.from("push_devices").update({ last_sent_date: date }).eq("token", d.token);
     const r = await sendNote(sa, d.token, text, date);
     if (r.result === "sent") { sent++; t(d.platform).sent++; }
-    else if (r.result === "gone") { gone++; t(d.platform).gone++; await db.from("push_devices").delete().eq("token", d.token); }
+    else if (r.result === "gone") {
+      gone++; t(d.platform).gone++;
+      await db.from("push_devices").delete().eq("token", d.token);
+      // The app is gone from that phone. If it was this person's last phone, their note is no longer
+      // on: clear notes_on so the counts are true and the nightly batch stops writing tomorrow for
+      // them (13 Dec 2026). If they reinstall and say yes again, the app sets it back.
+      const { count } = await db.from("push_devices").select("token", { count: "exact", head: true }).eq("user_id", d.user_id);
+      if (count === 0) await db.from("profiles").update({ notes_on: false }).eq("user_id", d.user_id);
+    }
     else { failed.push(String(r.detail ?? "unknown").slice(0, 120)); t(d.platform).failed++; } // no account id in alerts or ops_events
   }
 

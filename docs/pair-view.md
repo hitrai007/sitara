@@ -36,20 +36,43 @@ Something I can take a screenshot of and share with that someone."
 
 Top to bottom:
 
-1. "JOINED" or "ADDED BY YOU", "You and Riya", the Moon-sign line and chips (unchanged).
+1. "JOINED" or "ADDED BY YOU", "You and Riya", the Moon-sign line and chips. Since build 31 the four
+   lines for pairs whose elements differ say what each one brings ("One of you brings the spark, the
+   other brings the calm. A warm mix.") instead of "Different rhythms: ... Give each other a little
+   room.", which read like a verdict on the relationship (Hitesh, 16 Dec 2026).
 2. **Today / Tomorrow** switch.
 3. **Your hour together**, large, in your city's time. When the friend lives elsewhere, their own clock
    time under it ("Richa's time in London: 12:30 to 1:30pm"). Then "Good for {what it suits}." and "You
    are both in an easy stretch then."
-   - **After the hour has passed** (Hitesh, 11 Dec): it stays on Today and shows "Was 6 to 7pm" in grey,
-     "Today's hour together has passed." and a "See tomorrow's hour together" link. It never jumps to
-     Tomorrow by itself, because people glance at the big time and read it as today's.
-   - **No hour suits both**: "No single hour suits you both today." plus the easiest stretch and, on
-     Today, tomorrow's hour.
-   - **Friend not joined and no birth time**: the easiest stretch, then "Ask Riya for the exact hour".
+   - **The kinder words (build 31, Hitesh 16 Dec 2026).** The headline is never an absence: it names
+     what suits you both next, and never invents an hour. One function decides it, `hourHeadFor` in
+     `friend_screen.dart`, used by both this screen and the Home card:
+     - **During the hour**: "Now, until 7pm" instead of the span, so the best moment of the day says so.
+     - **After the hour**: it stays on Today (the 11 Dec rule) but leads with tomorrow: "Tomorrow, 6 to
+       7pm suits you both." and, small and grey, "Today's was 6 to 7pm.", then "See tomorrow together".
+       Without an hour tomorrow: "Tomorrow morning suits you both."
+     - **No hour suits both**: the label becomes "YOUR TIME TOGETHER" and the headline is the easiest
+       part still ahead: "The morning suits you both." / "A good time for plans together."; with only
+       steady parts left, "A steady afternoon for you both." / "Good for ordinary plans together."; with
+       only slow parts left, "A quiet day for you two." / "A day for simple plans and an easy pace."
+     - **Today over, no hour today**: "Tomorrow, 6 to 7pm suits you both." (or "Tomorrow morning ...")
+       with "Today is complete." and "See tomorrow together".
+     - Why: Hitesh found "No hour suits you both today." under "Different rhythms" disheartening; it
+       broke the comforting experience. Fable reviewed the lines (no "easiest", which implies the rest
+       is hard; no "It's the day, not you", which answers an accusation nobody made).
+     - **Tomorrow has nothing easy** (after the day): "A steady day for you both tomorrow." or "A quiet day
+       for you two tomorrow.", because a steady part does not "suit" you both.
+     - **No hour, and the friend joined before 1.0.3** (only the hour is shared): "Go with the time that
+       works for you both." / "No single hour stands out today." Nothing is claimed about the day.
+     - On a day with no hour but parts still ahead, tomorrow's hour is added in grey when there is one.
+     - The screen checks the clock once a minute, so "Now" starts and ends on time while it is open.
+   - **Friend not joined and no birth time**: the same headlines, then "Ask Riya for the
+     exact hour".
 4. **Your day together**: Morning, Afternoon, Evening as "Easy for you both", "Even" or "Slow for you
-   both". Parts that are over read "done".
-5. **Good for you two**: 2 or 3 lines. **Easier another day**: 1 or 2 lines.
+   both". Parts that are over keep their word, dimmed (they read "done" until build 31: three "done"s at
+   night read like a closed shop).
+5. **Good for you two**: 2 or 3 lines. **Go easy on**: at most 2 lines, and hidden once the whole day
+   is over (build 31), since cautions for a finished day only weigh.
 6. **Send this to Riya**: the card (section 3). Shown only while the hour is still ahead.
 7. "See Riya's day", the paid "How you two really are together" door, the privacy line.
 
@@ -194,6 +217,12 @@ noon would break that. So on "You and Riya":
   a bindu at a glance, so for a moment there would be three "nows" on the line, and hollow rings are a
   different kind of thing. Hitesh compared both in the mockup and chose the rings. Clay (#B8776A) and teal
   (#4F8A99) were picked to avoid pink and blue, so the pair never reads as a gender pair.
+- **The meeting on Tomorrow (build 31, 16 Dec 2026).** When today has no hour together still to come
+  (none today, or it has passed), the meeting also plays once on the Tomorrow tab, because tomorrow's
+  hour is then the one that matters and the screen already points there. It has its own slot
+  (`pair_met_<id>_next`), so it plays again on the real day. While today's hour is still ahead,
+  Tomorrow stays still, as before. Why: Hitesh saw the meeting on Today but not on Tomorrow and asked
+  why; he left the call to Claude (`pairMeetsOn` in `friend_screen.dart`).
 - **When now is inside the hour**, the bindu breathes slowly there (about 4 seconds a breath).
 - **No hour, or a friend who has not joined:** no glow and no rings, just the bindu. The meeting is the
   reward for joining. Reduce Motion: no meeting; the glow is simply there.

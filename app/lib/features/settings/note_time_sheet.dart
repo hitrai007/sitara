@@ -44,6 +44,20 @@ String sampleNoteText() {
   }
 }
 
+/// What a "When my good hour starts" note says (1.0.5): today's "you're in your good hour now" line
+/// when the phone has today's reading, else a plain example. The server sends exactly this line.
+String sampleHourNoteText() {
+  const fallback = "You're in your good hour now, until 10:10am.";
+  final e = Engine.instance;
+  if (e == null || e.readings.isEmpty) return fallback;
+  try {
+    final line = e.readings[e.cityToday()]?['home']?['during'];
+    return line is String && line.isNotEmpty ? line : fallback;
+  } catch (_) {
+    return fallback;
+  }
+}
+
 /// The home nudge card's sample (v0.9.6, Hitesh's v0.9.5 review): a preview of TOMORROW's note, so
 /// the card shows something new instead of repeating the reading just read. Reads tomorrow's good
 /// hour from tomorrow's reading when the phone has it, else from today's reading (`home.tomorrow`).
@@ -125,6 +139,9 @@ class _NoteTimeSheetState extends State<NoteTimeSheet> {
   late int _index;
   late final FixedExtentScrollController _wheel;
 
+  /// "When my good hour starts" (1.0.5) instead of a fixed time.
+  bool _hour = LocalStore.instance.noteMode == 'hour';
+
   @override
   void initState() {
     super.initState();
@@ -160,11 +177,26 @@ class _NoteTimeSheetState extends State<NoteTimeSheet> {
               style: SitaraType.body(14, color: SitaraColors.inkSoft),
             ),
             const SizedBox(height: 12),
-            NotePreview(text: sampleNoteText(), time: noteTimeLabel(noteSlots[_index])),
+            NotePreview(
+                text: _hour ? sampleHourNoteText() : sampleNoteText(),
+                time: _hour ? 'now' : noteTimeLabel(noteSlots[_index])),
             const SizedBox(height: 16),
             Text('When should it come?', style: SitaraType.body(14, color: SitaraColors.ink, weight: FontWeight.w600)),
-            if (city != null) Text('$city time', style: SitaraType.body(12.5, color: SitaraColors.muted)),
-            SizedBox(
+            const SizedBox(height: 8),
+            _Choice(
+              label: 'When my good hour starts',
+              note: 'Each day at a different time. Before 7am or after 9pm, it comes at 7am.',
+              selected: _hour,
+              onTap: () => setState(() => _hour = true),
+            ),
+            const SizedBox(height: 8),
+            _Choice(
+              label: 'At a time I pick',
+              note: city != null ? 'The same time every day, $city time.' : 'The same time every day.',
+              selected: !_hour,
+              onTap: () => setState(() => _hour = false),
+            ),
+            if (!_hour) SizedBox(
               height: 156, // three rows, so the sheet fits small phones
               child: Stack(
                 alignment: Alignment.center,
@@ -211,9 +243,17 @@ class _NoteTimeSheetState extends State<NoteTimeSheet> {
                 label: 'Save',
                 onPressed: () async {
                   final nav = Navigator.of(context);
-                  await Push.instance?.setMinutes(noteSlots[_index]);
+                  if (_hour) {
+                    await Push.instance?.setGoodHour();
+                    if (!LocalStore.instance.noteOn) LocalStore.instance.noteMode = 'hour';
+                  } else {
+                    await Push.instance?.setMinutes(noteSlots[_index]);
+                    if (!LocalStore.instance.noteOn) {
+                      LocalStore.instance.dailyNoteMinutes = noteSlots[_index];
+                      LocalStore.instance.noteMode = 'time';
+                    }
+                  }
                   if (paused) await Push.instance?.setPaused(false);
-                  if (!LocalStore.instance.noteOn) LocalStore.instance.dailyNoteMinutes = noteSlots[_index];
                   nav.pop();
                 },
               ),
@@ -230,6 +270,44 @@ class _NoteTimeSheetState extends State<NoteTimeSheet> {
                 ),
               ),
           ],
+        ),
+      ),
+    );
+  }
+}
+
+/// One of the two "When should it come?" choices (1.0.5): a bordered row, ink when chosen.
+class _Choice extends StatelessWidget {
+  const _Choice({required this.label, required this.note, required this.selected, required this.onTap});
+  final String label;
+  final String note;
+  final bool selected;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return Semantics(
+      selected: selected,
+      button: true,
+      child: InkWell(
+        borderRadius: BorderRadius.circular(16),
+        onTap: () {
+          HapticFeedback.selectionClick();
+          onTap();
+        },
+        child: AnimatedContainer(
+          duration: SitaraMotion.quick,
+          width: double.infinity,
+          padding: const EdgeInsets.fromLTRB(16, 12, 16, 12),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(16),
+            border: Border.all(color: selected ? SitaraColors.ink : const Color(0xFFDDD5C9), width: selected ? 1.4 : 1),
+          ),
+          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Text(label, style: SitaraType.body(15, color: SitaraColors.ink, weight: FontWeight.w500)),
+            const SizedBox(height: 2),
+            Text(note, style: SitaraType.body(12.5, color: SitaraColors.muted)),
+          ]),
         ),
       ),
     );

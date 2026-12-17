@@ -8,9 +8,48 @@ If anything changes in App Store Connect, change it here too.
 ## Why the App Store listing differs from Play
 
 App Store Review guideline **4.3(b)** rejects apps in "saturated categories" (astrology is named)
-unless they offer something distinct. So everything leads with what only Sitara does: the good hour
-to the minute (subtitle, first screenshot) and the hour you share with someone close (second
-screenshot, promotional text, review notes). The first three screenshots show in search results.
+unless they offer something distinct. So everything leads with what only Sitara does: how today is
+likely to feel plus your best hour to the minute (search card, first screenshot) and the hour you
+share with someone close (second screenshot, promotional text, review notes).
+
+## The listing story (reworked 15 Dec 2026, ships with version 1.0.5)
+
+Hitesh reviewed the live 1.0.4 listing on an iPhone on 15 Dec 2026. What was wrong, and the rule each
+problem taught (these rules apply to every future listing change):
+
+- **The search result card said only "sitara / How is your day?"**, wasting the one image most people
+  see. Rule: the search card answers the question with a real sample reading.
+- **The subtitle "Your good hour, to the minute" was not dumb proof** (what is a "good hour"?). Rule:
+  the subtitle says what the app is in words anyone gets at a glance.
+- **Captions sold feelings or non-features**: "Hard days, said kindly" (a feeling), "One small, free
+  thing" (free is not a feature), "Tell Sitara how yesterday felt" and "Share your day as a simple card"
+  (not reasons to download). Rule: every caption names something the app does for you; never sell a
+  feeling ("calm", "kind", "plain words") as a feature; never say "free" as a feature.
+- **Eight screenshots were too many and told no story.** Rule: five, in story order.
+
+Decided by Hitesh on the mockup canvas (https://claude.ai/artifact/88FviuzMbWMfMabFQ8wLvz), with a
+review by Fable and a prompt for Grok in `/mnt/project-files/appstore-listing/story-2026-12-15/`:
+
+| Item | Decision | Why |
+| --- | --- | --- |
+| Subtitle | "Your day, read from the stars" | Says what the app is. "Horoscope" was rejected because it pushes away people who glance at newspaper horoscopes but don't "do astrology"; "horoscope" stays in the hidden keywords for search |
+| Search card + header | "How is your day?" / "Slow until 1pm, then **lighter**." / "Your best hour: 1:03 to 1:54pm" | The brand question, answered the way the app answers it. A soft, realistic day, not a perfect one. A heavier "it's the day, not you" line felt disconnected and less soft, so it moved to ads only (see Custom Product Page) |
+| Screenshots | 5, see below | One story: your day and hour, with someone, on heavy days, part by part, why |
+| Promotional text + description | Dropped "Calm, plain words" (a feeling) and "free" (not a feature); Yesterday check-in no longer sold | Same rules as the captions |
+
+**iOS 27 fact (checked 15 Dec 2026):** on iOS 27 the optional **Search Results asset replaces the
+three screenshots** in search results, and the optional **Header asset** sits at the top of the
+product page and pushes the screenshots below the fold. On older iOS, search still shows the first
+three screenshots. So both the search card and the first three screenshots must tell the story alone.
+
+**Custom Product Page (planned, for ads):** a second product page for paid traffic that opens on the
+heavier line that matches the "it's not you" ad ("A heavy start. That's the day, not you. It should
+feel lighter from 1:03pm."), so the ad and the store page match. Custom Product Pages need only a metadata review and
+report their traffic separately in App Store Connect. Not made yet.
+
+**When this goes live:** subtitle and screenshots can only change with a new version, so all of this is
+entered in App Store Connect when 1.0.5 is submitted (Hitesh does it; steps in the PR that added this
+section). Promotional text can change any time.
 
 ## Text fields
 
@@ -18,8 +57,8 @@ screenshot, promotional text, review notes). The first three screenshots show in
 | --- | --- | --- |
 | Name | `Sitara: How is your day?` (reserved) | 30 (24) |
 | Subtitle | `subtitle.txt` | 30 (29) |
-| Promotional text | `promotional-text.txt` (can change any time without review) | 170 (141) |
-| Description | `description.txt` (same as Play) | 4,000 (968) |
+| Promotional text | `promotional-text.txt` (can change any time without review) | 170 (110) |
+| Description | `description.txt` (differs from Play since 15 Dec 2026: no "free", no Yesterday, heavy-day and reason lines) | 4,000 (959) |
 | Keywords | `keywords.txt` | 100 (97) |
 | Support URL | `https://sitara.today` (must show a way to contact us: hello@sitara.today) | |
 | Marketing URL | `https://sitara.today` | |
@@ -32,34 +71,40 @@ screenshot, promotional text, review notes). The first three screenshots show in
 | App Review: notes | `review-notes.txt` | 4,000 (863) |
 | App Review: contact | Hitesh's name, phone and an email he reads (Apple calls if review is stuck); not shown publicly | |
 | Version release | **Manually release this version**, so the store launch can line up with Play and the website | |
-| Header asset (Header tab) | `header-3840x1646.png` (optional; source `header-3840x1646.html`) | 1 |
-| Search Results asset | `search-3840x2560.png` (optional; Apple wants 5244x2950, 3840x2560 or 1920x1280 here). Leaving it empty shows the first screenshots instead | 1 |
+| Header asset (Header tab) | `header-3840x1646.png` (source `header-3840x1646.html`): top of the product page | 1 |
+| Search Results asset | `search-3840x2560.png` (source `search-3840x2560.html`; Apple takes 5244x2950, 3840x2560 or 1920x1280). On iOS 27 it replaces the three screenshots in search; leaving it empty shows the first screenshots | 1 |
 
 **Keywords, how Apple uses them:** Apple searches the name, subtitle and keyword field together, so
-no keyword repeats a word from the name or subtitle (sitara, how, your, day, good, hour, minute).
+no keyword repeats a word from the name or subtitle (sitara, how, is, your, day, read, from, the, stars).
 Commas only, no spaces after them. Apple does not search the description, which is why it can stay
 plain. The keyword field is never shown to users, so it can carry search terms (horoscope, kundli,
 jyotish, muhurat, rahu kaal) that the visible copy avoids.
 
-## Header asset
+## Header and search assets
 
-App Store Connect (2026) offers one optional header image at the top of the product page and in
-search results, at 5244x2950 or 3840x1646. `header-3840x1646.png` is the Play feature graphic's
-layout at that size: wordmark, "How is your day?" with "day" in lavender, the faint day arc with the
-Bindu dot. Everything sits in the middle third, because Apple crops the sides differently by
-orientation. Rebuild it by opening the HTML in a browser at 3840x1646 and taking a screenshot.
+Both are the same card at two sizes: wordmark, the small lavender question "How is your day?", the
+answer "Slow until 1pm, then lighter." (only "lighter" in lavender, one lavender word per image), the
+line "Your best hour: 1:03 to 1:54pm", and the faint day arc with the Bindu dot. Text stays in the
+middle third because Apple crops the sides by orientation. The sample day is illustrative, written in
+the engine's own wording. Rebuild either PNG by rendering its HTML at its exact size (Playwright or a
+browser screenshot); fonts load from Google Fonts.
 
 ## Screenshots
 
-`screenshots-6.3/01` to `08`, 1206x2622 PNG: App Store Connect (Dec 2026) asks for "iPhone with
+`screenshots-6.3/01` to `05`, 1206x2622 PNG: App Store Connect (Dec 2026) asks for "iPhone with
 Dynamic Island (medium display)", 6.1 or 6.3 inch, at 1206x2622 or 1179x2556, and rejected 1320x2868
-there. They are the 1320x2868 set in `screenshots/` scaled down (kept in case a 6.9-inch slot is needed). Same real 1.0.4 screens (retaken 11 Dec 2026) and capture tooling as Play
-(`tools/store-screens/`, preset `ios`), reordered so the distinct features come first:
+there. They are the 1320x2868 set in `screenshots/` scaled down (kept in case a 6.9-inch slot is needed).
+The screens are the real 1.0.4 screens retaken 11 Dec 2026 with `tools/store-screens/` (preset `ios`);
+on 15 Dec 2026 only the captions were redrawn (the top 640px repainted in the background colour and the
+new caption set in the preset's type), so no recapture was needed. Order and captions (decided 15 Dec):
 
-1. Your good hour, to the minute. 2. Find the hour you share with someone close. 3. Hard days, said
-kindly. 4. The whole day, part by part. 5. One small, free thing for today. 6. The reasons, in plain
-words. 7. Tell Sitara how yesterday felt. 8. Share your day as a simple card.
+1. How today is likely to feel, and your best hour.
+2. Find the hour that suits you and someone close.
+3. Heavy day? It's the day, not you. See when it eases.
+4. Plan around the easier part of your day.
+5. See the reason behind every reading.
 
+Dropped on 15 Dec: one small thing, Yesterday, share card (not reasons to download).
 Not live features are kept out, as on Play (see `store/play/README.md`). The people are made up;
 what they read comes from the live engine. No. 2 shows Thursday 3 Dec, because James and Riya have no shared
 hour on the 5th.
